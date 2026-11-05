@@ -142,6 +142,21 @@ say plainly it was not discussed or unknown rather than guess. R7 found memory a
 (sentence on minus full ICE, positive = helps) on S9's questions, its never-said questions and its no-memory
 messages; an ablation that is reported, not adopted. S9's parts test: 15 reads a question.
 
+**Revision 11 — APPROVED by the maintainer 2026-11-05, before any FINAL answer:** **blind integrity checks
+during the local phase.** Counts alone cannot show a stage writing broken output (empty prompts, a background
+model failing on every turn, a read missing its question), and the local phase runs about two weeks before
+anything is graded. So the run is checked by hand — never by the runner — whenever the maintainer asks:
+`experiments/final/health.py` plus a manual look at the same plumbing. It reports **PASS/FAIL per rule and
+operational counts only**: runner processes alive and logs moving; stored turns = replayed turns; every
+stored turn embedded; switched-off parts wrote nothing; facts being written; failure-type warnings ≤ 2% of
+turns; every read unit parses, has a prompt, holds its ask, ran with the frozen settings, and every ask was
+read under the same conditions; GPU and background model up. **Never reported**, by the script or by hand:
+evidence coverage, prompt sizes, memory-gate rates, fragment counts, answers or grades (revision 9's sealed
+set). A FAIL is traced in that stage's log: a runner or harness bug re-runs the stages it touched; a bug in
+ICE itself restarts the local phase from scratch (revision 9). The check was shown to fail on planted
+breakage (a corrupt unit, a prompt without its ask, a wrong rescue setting, a missing condition, a missing
+store) before its first use on FINAL.
+
 ## 1. The system and the data are frozen
 - ICE at the commit recorded at freeze (after Z2's fix pass and the D9 simplification pass).
 - Datasets (how they are reported: §3, revised 2026-10-28): LSREP private — A, SW, LAP, ICE2 (held out; ICE2 added in revision 4)
