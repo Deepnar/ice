@@ -157,6 +157,20 @@ ICE itself restarts the local phase from scratch (revision 9). The check was sho
 breakage (a corrupt unit, a prompt without its ask, a wrong rescue setting, a missing condition, a missing
 store) before its first use on FINAL.
 
+**Revision 12 — APPROVED by the maintainer 2026-11-06, before any FINAL answer** (external feedback on the
+research briefing, the first reply of the feedback window): **reporting and judge validation only; nothing
+read or replayed changes.**
+- **SCA's parts are reported beside SCA.** Per suite and condition, the share of answers failing SCA for
+  each reason — judged not correct, an outdated value, an invented claim, no decline on a never-said
+  question — with an answer counted under every reason it fails (rows can overlap; the combined SCA is
+  unchanged). This shows where a system succeeds or fails, which one combined score hides.
+- **The blind human check of the judge is stratified, never-said first.** The judge-vs-maintainer sample
+  (§4) draws, blind to condition: at least 50 answers to never-said questions (all of them if fewer),
+  50 answers whose claim check found an invented claim and 50 where it found none, spread evenly over
+  `full_default`, `bare_vector` and `long_context`. Agreement (exact, kappa, 95% interval) is reported per
+  stratum, never pooled away. Disagreement on never-said answers is reported as a limit of NSR and SCA, not
+  corrected after the fact. Human grades still never enter an aggregate.
+
 ## 1. The system and the data are frozen
 - ICE at the commit recorded at freeze (after Z2's fix pass and the D9 simplification pass).
 - Datasets (how they are reported: §3, revised 2026-10-28): LSREP private — A, SW, LAP, ICE2 (held out; ICE2 added in revision 4)
