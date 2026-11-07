@@ -1,0 +1,103 @@
+# Z4 — the published memory systems through LSREP (paper 3's protocol)
+
+**Status: DRAFT, 2026-11-07. Not yet sealed.** Written before any Z4 output exists. It is sealed
+(a commit, then numbered revisions only, as FINAL's pre-registration) once the maintainer has
+answered §8, and before the first exchange is ingested. Roadmap: [Z4](../ROADMAP.md#z4).
+Version: **v3**. Z4 measures Graphiti, Mem0 and A-Mem, not ICE; ICE's numbers come from FINAL
+(`v3-z3-freeze`) and are not re-run.
+
+## 1. What Z4 is
+
+LSREP is a **protocol**, not ICE's way of doing anything. Each memory system keeps its memory **its
+own way**: it ingests the conversation and searches its store as its own documentation says. Everything
+else is the protocol's, done by the runner, identically for every system and identically to FINAL:
+
+| The protocol's (runner, same for all) | The system's (its own way) |
+|---|---|
+| which conversations, in what order, on what clock | how a turn becomes memory (extraction, notes, graph) |
+| when a question is asked (its checkpoint) and what may be known then | how its store is searched for a question |
+| the questions, repeats and no-memory controls | which memories it returns (top 10, as in FINAL's LoCoMo) |
+| the answer prompt, the answerer, the judges, the measures | its own LLM calls, on FINAL's background model |
+
+One set of numbers, reported identically in paper 2 (ICE v3) and paper 3 (LSREP); paper 2 cites paper 3.
+
+## 2. Data — exactly FINAL's
+
+- **Synthetic:** S1–S9 (`logs/final-synth/<id>/originals.json`, 4,900 exchanges). S9 stays in as a normal
+  conversation; the synthetic headline is reported **with and without S9**.
+- **Private:** B, A, SW, LAP, ICE2 (`experiments/z2/histories.py` paths, 1,969 exchanges, ~2.5M tokens).
+  Results are on the originals, which are not released (roadmap Z4: verification under a
+  confidentiality agreement; the redacted release is re-scored after paper 3).
+- **Questions:** the very files FINAL read — `logs/final-questions/B/asks.json` for B,
+  `HISTORIES[h].path("asks")` for the rest: the same questions, repeats and no-memory controls, the
+  same answer-key-defect drops. Nothing is re-derived for Z4.
+- **Clock:** `experiments/z2/clock.table()` — the same sessions and turn times FINAL's replay used,
+  so every checkpoint lands on the same session end.
+
+## 3. The checkpoint rule (the protocol's core)
+
+At checkpoint *T* (a session's last turn) a system's store holds **exactly turns 1..T**, ingested in
+order, each at its declared time. Every ask whose `checkpoint_turn` is *T* is searched **before turn
+T+1 is ingested**. This is what FINAL's ICE store saw at `cp-T` (`experiments/z2/replay.py`), and it
+is LSREP's evolving answer key: a question asked twice at two checkpoints may have two right answers.
+
+## 4. Each system, its own way
+
+- **Model:** FINAL's background model `gemma4:e4b`, temperature 0, through Ollama, with its context
+  window set **explicitly to its full 131,072 tokens** (an Ollama tag `gemma4-e4b-z4` with
+  `PARAMETER num_ctx 131072`, same weights) and recorded. Ollama's default here is 32,768, and Ollama
+  **cuts an over-window prompt silently** — so the setting is ours to fix, never left to the server.
+- **Embedders:** each system's own documented local one (Graphiti, Mem0: `nomic-embed-text` via
+  Ollama; A-Mem: `all-MiniLM-L6-v2` on CPU), as in FINAL's LoCoMo run. Library versions: the
+  `experiments/final/baselines/uv.lock` pins.
+- **Unit of ingest: one exchange** (the user's message and the assistant's reply), at the time it
+  happened — how each system is fed in live use. Graphiti: one `add_episode` per exchange
+  (`EpisodeType.message`, `user:` / `assistant:` lines, `reference_time` = the exchange's time);
+  Mem0: one `add` per exchange, the person as its `user_id` (it remembers facts about its user);
+  A-Mem: one note per message, as in FINAL's LoCoMo run. *Why not whole sessions (FINAL's LoCoMo
+  unit):* an LSREP session is 25 exchanges on the declared clock — our construction — and in ICE2
+  averages ~82K tokens, so some sessions alone exceed the window; no single exchange in any private
+  history does (rough count, characters ÷ 4). LoCoMo keeps its FINAL unit (sessions ≤ ~1,650 tokens).
+- **Search:** each system's own search with the raw question, its top 10 (`MEMORIES`), as in FINAL's
+  LoCoMo run. Mem0's date patch (`session_clock`) and Graphiti's counted list repair carry over
+  unchanged from `run_baseline.py`.
+
+## 5. Failures are results, never fixed for a system
+
+- An exchange a system cannot ingest is retried 3 times, then **recorded as skipped with its reason**;
+  ingestion continues. Reported per system and history: exchanges ingested / skipped / cut.
+- **Cuts are counted, not assumed absent:** the runner captures the Ollama server log for the whole
+  run (the journal keeps ~30 minutes here) and counts requests logged `truncated = 1` per stage; each
+  exchange's size is also counted before it is handed over.
+- Counted repairs and fallbacks (Graphiti's wrapped list, A-Mem's empty-JSON fallbacks) are reported
+  as in FINAL. No other change to any system's code or prompts.
+
+## 6. Answer, grade, measure — FINAL's path
+
+- **Answer prompt:** FINAL's `recent_only` unit for the same ask (`logs/final-run-main/local-read-<h>`,
+  found through `read_passes.unit_path`), with the system's memories in the evidence position —
+  exactly as plain search (`bare_vector`) and FINAL's LoCoMo baselines. ICE and each system then differ
+  **only in the memory**.
+- Answerer, grading (grade-2), judges, cloud streaming: FINAL's, unchanged.
+- Measures: FINAL pre-registration §2's LSREP measures, and revision 12's SCA parts, per system,
+  beside ICE's and plain search's from FINAL. No new primary test is claimed for ICE here; the systems
+  are comparisons (FINAL §4's standing).
+
+## 7. Running it
+
+- `experiments/z4/run_z4.py` on the runner framework (`run --only`, `status --watch`): per system and
+  history a local **search** stage (ingest + checkpoint searches), a **wrap** stage (needs FINAL's
+  read of that history), then cloud answers and grades through `run_final`'s stages.
+- **Stop is safe anywhere.** The store is saved after each checkpoint's questions are searched; a stop
+  goes back to the last saved checkpoint and continues from its next turn — never one turn twice into
+  one store. Saved hits are kept.
+- **GPU:** none while FINAL's local phase runs (the systems would share FINAL's Ollama). Before the full
+  run: one live slice (the first checkpoints of S3) through the runner's own command, **every phase**
+  (search, wrap, answer, grade) — TRAPS 154, 157 — and its timing sizes the run. LoCoMo's 2,951 short
+  exchanges took Graphiti 6.5 h, A-Mem 6.0 h, Mem0 3.0 h; Z4 is ~2.3× the exchanges and far more text.
+- Health checks by hand, as FINAL's revision 11.
+
+## 8. Open — the maintainer's to decide before sealing
+
+1. Ingest unit — one exchange (proposed, §4) or whole sessions.
+2. Run order across systems — all three per history, or one system across all histories first.
