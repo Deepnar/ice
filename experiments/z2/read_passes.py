@@ -401,6 +401,15 @@ def long_context_chunks(chunks, budget, count):
     return list(reversed(picked)), used
 
 
+def always_retrieve(real_decide):
+    """S9 group 7: the learned decision does not gate memory. The real decision with only `retrieve`
+    set — its p_need_mem and breakdown are still recorded, and a field added to MemoryDecision later
+    is carried, never missing (FINAL 2026-11-07: a two-field stand-in crashed every S9 read once
+    579d4cc started recording the breakdown)."""
+    import dataclasses
+    return lambda *a, **k: dataclasses.replace(real_decide(*a, **k), retrieve=True)
+
+
 def bare_messages(recent_stage, chosen, question):
     """recent_only's envelope with bare vector's chunks in ICE's evidence-pair position."""
     messages = copy.deepcopy(recent_stage["prompt_messages"])
@@ -478,7 +487,6 @@ class Reader:
 
     def read(self, db, cid, ask, arm, now, *, fixed_budget=None, overrides=None, flags=None, harness=()):
         from contextlib import ExitStack
-        from types import SimpleNamespace
         from scripts.z1 import production_parity as pp, seed_v3
         from src.api import memory_preparation as mp
         from src.api.config import settings
@@ -523,9 +531,8 @@ class Reader:
             if "no_fold" in harness:          # group 5: the conversation fold is not shown
                 stack.enter_context(patch.object(mp, "conversation_summary_block", lambda *_a, **_k: []))
             if "always_retrieve" in harness:  # group 7: the learned decision does not gate memory
-                real_decide = pp.decide_memory_retrieval
-                stack.enter_context(patch.object(pp, "decide_memory_retrieval", lambda *a, **k: SimpleNamespace(
-                    retrieve=True, p_need_mem=real_decide(*a, **k).p_need_mem)))
+                stack.enter_context(patch.object(pp, "decide_memory_retrieval",
+                                                 always_retrieve(pp.decide_memory_retrieval)))
             if "no_slots" in harness:         # group 11: reflection's slots are not shown
                 real_prepare = pp.prepare
                 stack.enter_context(patch.object(pp, "prepare", lambda *a, **k: real_prepare(
