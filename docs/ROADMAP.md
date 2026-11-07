@@ -685,6 +685,16 @@ The experiments showed Codex is the most ambitious *and* most handicapped subsys
 - [x] <a id="e12"></a>**E12 Consume the classifier's coding signals (or delete them)** — DONE 2026-07-28. → [full record](ROADMAP_DONE.md#e12)
 ## Track F — Frontend & UX (custom frontend era)
 
+> **⚑ THE STARTING POINT IS NOW THE POST-FINAL DOSSIER (maintainer, 2026-11-07).** A detailed Track F
+> product and runtime plan (2026-10-30: architecture boundaries, conversation / tools / coding modes,
+> packaging, data lifecycle, milestones P0–P6 and their gates) lives **outside this repository**, as the
+> maintainer's working dossier. It replaces the entries below as the input to the design conversation,
+> which still comes first. It is **a draft, not a spec**: much of it is to be worked out and refined
+> while building, against the code as it is then. Outside projects it names (T3 Code, Pi, OpenCode)
+> are **candidates to reuse, not to absorb** — fork, copy a part or depend on, decided piece by piece at
+> the time, with licence and attribution checked; ICE stays the memory core either way. The F1–F16
+> entries below remain the obligation ledger the design must cover.
+
 > **⚠ DESIGN FIRST — ask the user.** The whole frontend is a large, opinion-heavy consolidation. Before building any of F, hold a dedicated design conversation with the user (layout, stack, which panels, the graph view, telemetry, how modes/scoping surface). Do NOT build straight from these entries — they are intent, not a spec.
 >
 > **End state — the scripts go away.** `./ice`, `./stop_ice`, and `setup.sh` are development scaffolding. In the final product they are **replaced** by a single combined frontend+backend application: one installer sets everything up, and opening the app boots the whole stack automatically — no manual scripts, no terminal. *(C7 made this dramatically smaller, 2026-07-11: the stack is now docker/postgres + the proxy process, which owns its own maintenance in-process via `create_core()` — no redis, no celery worker+beat, no default vLLM side-server. The packaged app boots postgres + one process; `create_core()` is also E7's headless entrypoint.)* Plan the frontend so this packaging is the target.
@@ -1898,4 +1908,10 @@ Mechanical G items: opportunistic per [G_mechanical.md](specs/G_mechanical.md), 
   - Ablations are ICE's analysis (paper 2), not part of LSREP. **S9** (built for ICE's parts test, ~250 questions per ICE component) stays in as a normal synthetic conversation; the synthetic headline is reported with and without S9.
   - Ingestion is fully local (gemma4:e4b via Ollama; nomic-embed-text / all-MiniLM-L6-v2); answers and grades take FINAL's path (Muse 1.2 / 1.3, grade-2 with the fixed judges).
   - Rough size: 2–4 GPU days, ~$30–40 cloud (Go Plus).
+  - **Harness built 2026-11-07, branch `z4-lsrep-baselines`** (merged after FINAL's local phase): checkpoint
+    loop `experiments/final/baselines/lsrep.py`, runner `experiments/z4/run_z4.py`, spec
+    `docs/specs/Z4_LSREP_MEMORY_SYSTEMS.md` on the branch (draft, sealed before the first ingest).
+    One exchange per ingest; each memory piece carries its system's own source turns for LSREP's grader.
+    Only the three systems run — plain search, recent-only and long context are FINAL's. Owed: the live
+    slice, every phase, before the full run; the size estimate is re-measured there.
   - **Private histories:** results are on the originals, which are **not released** — available to reviewers or auditors for verification under a confidentiality agreement; paper 3 says so, and that a redacted release follows. **⚑ At that time (after paper 3 is on arXiv / published):** the redacted release, with every system **re-scored on the redacted version** and those numbers published beside the originals (an arXiv v2, or the dataset card), so the release has scores that match what can be downloaded.
