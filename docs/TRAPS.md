@@ -3032,3 +3032,16 @@ retried or recorded unjudged — never as a "no".** (2026-11-03, Z2 F27; `aux_ju
 "true" claim plants were claims whose timestamp is a real turn's — but 33 of ICE's 49 put that real
 date on content from elsewhere, so the plants were wrong and the "judge error" partly ICE's. A true
 plant is one whose content is verified in its source, not one that merely looks right.
+
+
+### 157. A test fixture written by the reader's assumption agrees with the reader's bug
+
+The LoCoMo baselines' wrap step (`run_baseline.wrap`) opened ICE's read unit as
+`units/recent_only/<ask id>.json`; `read_passes.unit_path` saves it as `sha256(ask id)[:24].json`.
+Its smoke test wrote the stand-in units by hand under the plain id — the reader's own guess at the
+layout — so it passed, and #154's live trial ran the search step only, never the wrap. Every wrap
+would have stopped on its first question once FINAL's LoCoMo read existed (found 2026-11-07 while
+building Z4, fixed `fad0be0` before the step ran). **A fixture standing in for another component's
+output is written by that component's own writer (`R.write_unit(R.unit_path(…))`), never by hand,
+and a test asserts the two sides name the same file. And a live trial covers every phase the runner
+will call, not just the slow one.** (FINAL; same family as #154.)
