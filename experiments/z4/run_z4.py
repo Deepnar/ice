@@ -37,8 +37,9 @@ SYSTEMS = ("mem0", "amem", "graphiti")                 # LoCoMo's ingest: 3.0 h,
 HISTORY_ORDER = tuple(sorted(F.PRIVATE + list(SYNTHETIC), key=lambda h: HISTORIES[h].turns))
 FINAL_RUN = ROOT / "logs/final-run-main"
 BASE_MODEL, Z4_MODEL, WINDOW = "gemma4:e4b", "gemma4-e4b-z4", 131_072     # lsrep.py's; a test checks they agree
-# grade.py was built for ICE's conditions (its context judging names them); grading a system's units
-# waits until a slice trial has shown it grades a non-ICE condition correctly — then set True here.
+# LSREP's grader (experiments/z2/grade.py) judges a system's answers, and its pieces through their own
+# source turns (SEMANTIC_CONDITIONS). The whole grader has not yet run on a system's units: grading
+# waits until the slice trial has shown it does, every phase — then set True here.
 GRADE_CHECKED = False
 CUT, REQUEST = re.compile(r"truncated = 1\b"), re.compile(r"slot\s+release:")
 

@@ -36,7 +36,7 @@ import shutil
 import sys
 import time
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 import run_baseline as B
@@ -72,14 +72,34 @@ def by_checkpoint(asks, ends):
     return out
 
 
+def turn_of(name):
+    """The exchange an episode or note was added as ("turn-N" -> N)."""
+    return int(str(name).removeprefix("turn-"))
+
+
 def labelled(msgs):
     """The exchange as Graphiti and A-Mem read text: each message names who said it."""
     return [dict(m, content=f"{m['role']}: {m['content']}") for m in msgs]
 
 
+# Every search returns pieces: {text, source_turns}. The text is exactly what the system's own search
+# gives the answerer; source_turns is the exchanges the system ITSELF records the piece as coming from
+# (LSREP's grader judges a piece only if it cites a turn that holds the answer). Nothing in a system
+# changes; only its own record is read.
+
 class Graphiti(B.GraphitiMemory):
+    """Source: each fact's own episode list (Graphiti keeps every episode a fact was drawn from)."""
+
     async def add(self, when, sid, msgs):
         await super().add(when, sid, labelled(msgs))
+
+    async def search(self, question):
+        from graphiti_core.nodes import EpisodicNode
+        edges = await self.g.search(question, num_results=B.MEMORIES)
+        uuids = sorted({u for e in edges for u in (e.episodes or [])})
+        names = {n.uuid: n.name for n in await EpisodicNode.get_by_uuids(self.g.driver, uuids)} if uuids else {}
+        return [dict(text=B.fact_text(e), source_turns=sorted({turn_of(names[u]) for u in e.episodes or [] if u in names}))
+                for e in edges]
 
     async def close(self):
         """Kuzu's own driver.close() is a no-op (it relies on GC): close its connection and database
@@ -91,9 +111,13 @@ class Graphiti(B.GraphitiMemory):
 
 
 class Mem0(B.Mem0Memory):
-    """Mem0's own use: it remembers facts about its user, from the user's and assistant's messages."""
+    """Mem0's own use: it remembers facts about its user, from the user's and assistant's messages.
+    Source: its own history of each memory (every ADD and UPDATE), stamped with the clock session_clock
+    sets to the exchange's time — FINAL's clock gives every exchange its own time, so a stamp names
+    exactly one exchange (turn_at, set by the loop)."""
 
     USER = "user"
+    turn_at = {}                                   # exchange time (UTC isoformat) -> turn
 
     async def add(self, when, sid, msgs):
         import mem0.configs.prompts
@@ -104,8 +128,13 @@ class Mem0(B.Mem0Memory):
     async def search(self, question):
         found = self.m.search(question, filters=dict(user_id=self.USER), top_k=B.MEMORIES)
         items = found.get("results", found) if isinstance(found, dict) else found
-        return [i.get("memory", "") + (f" (from {i['metadata']['date'][:10]})" if i.get("metadata", {}).get("date") else "")
-                for i in items]
+        return [dict(text=i.get("memory", "") + (f" (from {i['metadata']['date'][:10]})" if i.get("metadata", {}).get("date") else ""),
+                     source_turns=self.sources(i["id"])) for i in items]
+
+    def sources(self, memory_id):
+        stamps = [h.get("created_at") if h.get("event") == "ADD" else h.get("updated_at")
+                  for h in self.m.history(memory_id) if h.get("event") in ("ADD", "UPDATE")]
+        return sorted({self.turn_at[t] for t in stamps if t in self.turn_at})
 
     async def close(self):
         self.m.vector_store.client.close()
@@ -115,22 +144,51 @@ class Mem0(B.Mem0Memory):
 
 
 class AMem(B.AMemMemory):
-    """A-Mem's store lives in memory; its state is saved with the retriever's own save format."""
+    """A-Mem's store lives in memory; its state is saved with the retriever's own save format.
+    Source: the note each piece is (one note per message, so its exchange). Its search gives one text
+    block; the pieces are that block cut at its own note boundaries — the same retriever indices and
+    link walk as find_related_memories_raw, so joined they are exactly its block (a test checks)."""
+
+    note_turn = None
 
     async def add(self, when, sid, msgs):
-        await super().add(when, sid, labelled(msgs))
+        self.note_turn = self.note_turn or {}
+        for m in labelled(msgs):                   # one note per message; it names who said it
+            self.note_turn[self.m.add_note(m["content"], time=when.strftime("%Y-%m-%d %H:%M"))] = turn_of(sid)
+
+    async def search(self, question):
+        if not self.m.memories:
+            return []
+        notes = list(self.m.memories.values())
+        k = B.MEMORIES
+        pieces = []
+        for i in self.m.retriever.search(question, k):
+            pieces.append(notes[i])
+            j = 0
+            for n in notes[i].links:
+                if not self.mod.valid_link(n, len(notes)):
+                    continue
+                pieces.append(notes[n])
+                if j >= k:
+                    break
+                j += 1
+        line = lambda m: ("talk start time:" + m.timestamp + "memory content: " + m.content + "memory context: "
+                          + m.context + "memory keywords: " + str(m.keywords) + "memory tags: " + str(m.tags) + "\n")
+        return [dict(text=line(m), source_turns=[(self.note_turn or {})[m.id]] if m.id in (self.note_turn or {}) else [])
+                for m in pieces]
 
     def save_state(self, d):
         d.mkdir(parents=True, exist_ok=True)
         self.m.retriever.save(str(d / "retriever.pkl"), str(d / "embeddings.npy"))
         with open(d / "notes.pkl", "wb") as f:
             pickle.dump(dict(memories=self.m.memories, evo_cnt=self.m.evo_cnt, calls=self.calls,
-                             failures=dict(self.mod.FAILURES)), f)
+                             failures=dict(self.mod.FAILURES), note_turn=self.note_turn or {}), f)
 
     def load_state(self, d):
         with open(d / "notes.pkl", "rb") as f:
             state = pickle.load(f)
         self.m.memories, self.m.evo_cnt, self.calls = state["memories"], state["evo_cnt"], state["calls"]
+        self.note_turn = state["note_turn"]
         self.mod.FAILURES.clear()
         self.mod.FAILURES.update(state["failures"])
         self.m.retriever.load(str(d / "retriever.pkl"), str(d / "embeddings.npy"))
@@ -167,10 +225,11 @@ class Store:
     """One system's store for one history: open, closed and saved at session ends, restored on resume.
     A snapshot carries its own progress mark, so the store and the turn it reached never disagree."""
 
-    def __init__(self, system, d):
+    def __init__(self, system, d, turn_at=None):
         self.system, self.d = system, d
         self.live = d / "store"
         self.memory = None
+        self.turn_at = turn_at or {}
 
     def snapshots(self):
         return [self.d / n for n in ("snapshot", "snapshot.tmp", "snapshot.old")]
@@ -182,6 +241,7 @@ class Store:
 
     async def open(self):
         self.memory = SYSTEMS[self.system](self.live)
+        self.memory.turn_at = self.turn_at
         await self.memory.setup()
 
     async def restore(self):
@@ -257,7 +317,7 @@ async def search(system, history, originals, asks, out, check_model=True, limit=
     turns, asks = sliced(turns, asks, limit)
     at = by_checkpoint(asks, ends)
     d.mkdir(parents=True, exist_ok=True)
-    store = Store(system, d)
+    store = Store(system, d, {when.astimezone(timezone.utc).isoformat(): turn for turn, when, _ in turns})
     start = await store.restore()
     print(json.dumps(dict(history=history, system=system, resumed_after=start or None)), flush=True)
     started, skipped_in_row = time.time(), 0
@@ -274,9 +334,11 @@ async def search(system, history, originals, asks, out, check_model=True, limit=
         for ask in at.get(turn, []):
             path = d / "hits" / f"{ask['id']}.json"
             if not path.exists():
+                pieces = await store.memory.search(ask["question"])
                 B.write_json(path, dict(policy=POLICY, history=history, system=system, ask_id=ask["id"],
                                         checkpoint=turn, question=ask["question"],
-                                        memories=await store.memory.search(ask["question"])))
+                                        memories=[p["text"] for p in pieces],
+                                        sources=[p["source_turns"] for p in pieces]))
         await store.save(turn)
     skipped = [json.loads(line) for line in (d / "skipped.jsonl").read_text().splitlines()] \
         if (d / "skipped.jsonl").exists() else []
@@ -286,6 +348,22 @@ async def search(system, history, originals, asks, out, check_model=True, limit=
                                        exchanges=len(turns), limit=limit, skipped=len(skipped), over_window_estimate=over_window,
                                        questions=sum(len(v) for v in at.values()), checkpoints=len(at),
                                        last_part_seconds=round(time.time() - started, 1), stats=B.stats(store.memory)))
+
+
+def wrap(system, history, asks, search_out, ice_units, out):
+    """The saved hits in FINAL's recent_only frame for the same ask (run_baseline.wrap's units), each
+    piece also listed as `selected` with its source turns — what LSREP's grader judges for context
+    precision, as it does plain search's chunks. Tokens are characters / 4 (a share within one
+    system, so the count's scale cancels)."""
+    B.wrap(system, history, asks, search_out, ice_units, out)
+    hits = search_out / "instances" / history / "hits"
+    for ask in B.questions(asks):
+        hit = json.loads((hits / f"{ask['id']}.json").read_text())
+        path = out / "units" / system / f"{ask['id']}.json"
+        unit = json.loads(path.read_text())
+        unit["stage"]["selected"] = [dict(type=system, text=t, source_turns=s, tokens=len(t) // 4)
+                                     for t, s in zip(hit["memories"], hit["sources"])]
+        B.write_json(path, unit)
 
 
 def main() -> int:
@@ -308,7 +386,7 @@ def main() -> int:
         originals = json.loads(HISTORIES[args.history].path("originals").read_text())
         asyncio.run(search(args.system, args.history, originals, asks, args.out, limit=args.limit))
     else:
-        B.wrap(args.system, args.history, sliced([], asks, args.limit)[1], args.search, args.ice_units, args.out)
+        wrap(args.system, args.history, sliced([], asks, args.limit)[1], args.search, args.ice_units, args.out)
     print(json.dumps(dict(history=args.history, system=args.system, phase=args.phase, done=True)), flush=True)
     return 0
 

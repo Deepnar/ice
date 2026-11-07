@@ -55,8 +55,8 @@ class FakeDisk:
         check(sid)
         self.f.write_text(json.dumps(self.held() + [sid]))
 
-    async def search(self, question):
-        return self.held()
+    async def search(self, question):            # pieces, each with the exchange it came from
+        return [dict(text=sid, source_turns=[L.turn_of(sid)]) for sid in self.held()]
 
     async def close(self):
         return None
@@ -262,3 +262,51 @@ def test_a_wrap_waits_for_finals_read_and_a_slice_keeps_its_asks(tmp_path, monke
     assert "--limit" in wrap.args(type("Ctx", (), dict(dir=tmp_path))())
     search = Z4.Z4Search("mem0", "S3", limit=50)
     assert search.exchanges() == 50
+
+
+
+# ── source turns: each piece carries the exchanges its system records, through to LSREP's grader ──
+
+def test_each_hit_saves_its_pieces_source_turns_beside_their_text(tmp_path, fakes):
+    rows, asks = history()
+    run("fakedisk", tmp_path, rows, asks)
+    hit = json.loads((tmp_path / "instances/H/hits/f6@6#0.json").read_text())
+    assert hit["memories"] == [f"turn-{i}" for i in range(1, 7)] and hit["sources"] == [[i] for i in range(1, 7)]
+
+
+def wrapped(tmp_path, rows, asks):
+    run("fakedisk", tmp_path / "search", rows, asks)
+    ice = tmp_path / "ice"
+    for a in asks:
+        R.write_unit(R.unit_path(ice, "recent_only", a["id"]),
+                     dict(ask=a, checkpoint=a["checkpoint_turn"], question_time="t",
+                          stage=dict(prompt_messages=[dict(role="system", content="S"), dict(role="user", content=a["question"])])))
+    L.wrap("fakedisk", "H", asks, tmp_path / "search", ice, tmp_path / "out")
+    return {p.stem: json.loads(p.read_text()) for p in (tmp_path / "out/units/fakedisk").glob("*.json")}
+
+
+def test_lsreps_wrap_lists_every_piece_with_its_turns_for_the_grader(tmp_path, fakes):
+    rows, asks = history()
+    unit = wrapped(tmp_path, rows, asks)["f3@3#0"]
+    assert [(p["text"], p["source_turns"], p["type"]) for p in unit["stage"]["selected"]] == \
+        [(f"turn-{i}", [i], "fakedisk") for i in (1, 2, 3)]
+    assert unit["stage"]["memories"] == ["turn-1", "turn-2", "turn-3"]          # the prompt is unchanged
+
+
+def test_lsreps_grader_judges_a_systems_pieces_that_cite_the_answer_turn(tmp_path, fakes, monkeypatch):
+    from experiments.z2 import grade as G
+    rows, asks = history()
+    unit = wrapped(tmp_path, rows, asks)["f6@6#0"]
+    unit["condition"] = "mem0"                                   # a system LSREP's grader now judges
+    occ = dict(reference=dict(citations=[dict(turn=5)], required=["the answer"]))
+    sent = []
+
+    def judge(system, body):
+        sent.append(json.loads(body))
+        return dict(carried={"0": ["F1"]}, wrong=[])
+    result, pending = G.semantic_credit([(unit, "an answer", occ)], judge, tmp_path)
+    assert pending == 0 and [f["text"] for f in sent[0]["FRAGMENTS"]] == ["turn-5"]   # only the piece citing turn 5
+    r = result["mem0|f6@6#0"]
+    assert r["fragments_total"] == 6 and r["fragments_carrying"] == 1 and r["items_carried"] == 1
+    for system in ("graphiti", "mem0", "amem"):
+        assert system in G.SEMANTIC_CONDITIONS

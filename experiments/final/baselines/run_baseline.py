@@ -111,6 +111,12 @@ def graphiti_client(cfg):
     return Client(config=cfg)
 
 
+def fact_text(e):
+    """One Graphiti fact as the answerer reads it: the fact and its validity dates."""
+    return (e.fact + (f" (valid from {e.valid_at:%Y-%m-%d})" if getattr(e, "valid_at", None) else "")
+            + (f" (no longer valid from {e.invalid_at:%Y-%m-%d})" if getattr(e, "invalid_at", None) else ""))
+
+
 class GraphitiMemory:
     """Graphiti with its embedded Kuzu graph, an OpenAI-compatible client to Ollama for the LLM
     and embedder, and the LLM itself as reranker (Graphiti's documented local setup)."""
@@ -151,10 +157,7 @@ class GraphitiMemory:
                                  source_description="chat session", reference_time=when)
 
     async def search(self, question):
-        edges = await self.g.search(question, num_results=MEMORIES)
-        return [e.fact + (f" (valid from {e.valid_at:%Y-%m-%d})" if getattr(e, "valid_at", None) else "")
-                + (f" (no longer valid from {e.invalid_at:%Y-%m-%d})" if getattr(e, "invalid_at", None) else "")
-                for e in edges]
+        return [fact_text(e) for e in await self.g.search(question, num_results=MEMORIES)]
 
 
 class session_clock:
