@@ -78,7 +78,15 @@ is LSREP's evolving answer key: a question asked twice at two checkpoints may ha
   found through `read_passes.unit_path`), with the system's memories in the evidence position —
   exactly as plain search (`bare_vector`) and FINAL's LoCoMo baselines. ICE and each system then differ
   **only in the memory**.
-- Answerer, grading (grade-2), judges, cloud streaming: FINAL's, unchanged.
+- Answerer, grading (grade-2), judges, cloud streaming: FINAL's — **LSREP's grader**, unchanged but
+  for one list: its memory check (do the retrieved pieces carry the answer; context precision) now
+  names the three systems beside plain search.
+- **Each piece carries its source turns, from the system's OWN record** (read at search time, nothing
+  in a system changed): Graphiti — the episodes each fact lists (exact, often several); Mem0 — its own
+  ADD/UPDATE history, stamped at the exchange's time on FINAL's clock (every exchange's time is unique
+  in all 14 histories, so a stamp names one exchange); A-Mem — the note each piece is, one note per
+  message (its search block cut at its own note boundaries; joined, the pieces are exactly its block).
+  Piece tokens are characters ÷ 4 — precision is a share within one system, so the scale cancels.
 - Measures: FINAL pre-registration §2's LSREP measures, and revision 12's SCA parts, per system,
   beside ICE's and plain search's from FINAL. No new primary test is claimed for ICE here; the systems
   are comparisons (FINAL §4's standing).
@@ -106,14 +114,16 @@ within a system the shortest history first, so a failure shows early and cheaply
 
 **Built (branch `z4-lsrep-baselines`, 2026-11-07):** `experiments/final/baselines/lsrep.py` (the
 checkpoint loop over `run_baseline.py`'s plugs), `experiments/z4/run_z4.py` (the runner),
-`tests/smoke/test_z4_lsrep.py`. Checked on the real inputs: all 14 histories' 1,698 asks land on
+`tests/smoke/test_z4_lsrep.py`, `experiments/final/baselines/check_sources.py`. Only the three systems
+run: plain search, recent-only and long context are FINAL's and are not repeated. Checked on the real inputs: all 14 histories' 1,698 asks land on
 session ends of FINAL's clock (6,869 exchanges; B's 154 asks = FINAL's).
 
 **Open before the full run:**
 1. The live slice (§7), every phase, through `run_z4.py run --limit`; its rates replace the meter's
    30 s/step guess.
-2. **Grading a system's units.** `grade.py` judges *contexts* (precision, coverage) only for ICE's named
-   conditions; answers are graded for any condition. Whether and how the systems' contexts are judged
-   is decided, and `grade.py` shown on a non-ICE condition by the slice, before `GRADE_CHECKED` is set.
+2. **Grading a system's units.** Decided (maintainer, 2026-11-07): LSREP's grader, with each system's own
+   source record (§6). Built and checked on the installed libraries (`check_sources.py`) and through the
+   grader's own memory-check code (fakes). Still owed: the whole grader on a system's units in the
+   slice, every phase, before `GRADE_CHECKED` is set.
 3. S9's asks (`experiments/synth/plans/S9.asks.json`) are derived and gitignored: the runner reads
    them from main's checkout, where FINAL's prep wrote them.
