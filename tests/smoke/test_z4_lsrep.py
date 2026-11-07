@@ -1,0 +1,264 @@
+"""Z4 (docs/specs/Z4_LSREP_MEMORY_SYSTEMS.md): a memory system through LSREP's checkpoint loop —
+a question at checkpoint T sees exchanges 1..T only; a stop anywhere (mid-ingest, mid-snapshot)
+resumes with every exchange in the store exactly once and the same hits; a skip is recorded, an
+outage stops; the wrap finds ICE's units by the read pass's own names. Fake systems, no model."""
+
+import asyncio
+import importlib.util
+import json
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import pytest
+
+from experiments.z2 import read_passes as R
+from experiments.z2.clock import table
+
+BASE = Path("experiments/final/baselines")
+sys.path.insert(0, str(BASE))
+spec = importlib.util.spec_from_file_location("lsrep", BASE / "lsrep.py")
+L = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(L)
+B = L.B
+
+
+class Stop(BaseException):
+    """A kill mid-run: not an error the loop may retry."""
+
+
+FAIL = {}                                        # sid -> "stop" (a crash) | "bad" (the system rejects it)
+
+
+def check(sid):
+    kind = FAIL.get(sid)
+    if kind == "stop":
+        FAIL.pop(sid)                            # a crash happens once; the rerun gets past it
+        raise Stop(sid)
+    if kind == "bad":
+        raise ValueError(f"cannot ingest {sid}")
+
+
+class FakeDisk:
+    """A store on disk: the exchanges it holds, in order (a duplicate would show)."""
+
+    def __init__(self, store):
+        self.f = store / "log.json"
+
+    async def setup(self):
+        return None
+
+    def held(self):
+        return json.loads(self.f.read_text()) if self.f.exists() else []
+
+    async def add(self, when, sid, msgs):
+        check(sid)
+        self.f.write_text(json.dumps(self.held() + [sid]))
+
+    async def search(self, question):
+        return self.held()
+
+    async def close(self):
+        return None
+
+
+class FakeMem(FakeDisk):
+    """A store in memory, saved through save_state / load_state."""
+
+    def __init__(self, store):
+        self.log = []
+
+    def held(self):
+        return list(self.log)
+
+    async def add(self, when, sid, msgs):
+        check(sid)
+        self.log.append(sid)
+
+    def save_state(self, d):
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "state.json").write_text(json.dumps(self.log))
+
+    def load_state(self, d):
+        self.log = json.loads((d / "state.json").read_text())
+
+
+def history():
+    """Nine exchanges in three sessions a day apart (source clock): checkpoints 3, 6, 9."""
+    t0 = datetime(2024, 1, 1, 9, tzinfo=timezone.utc)
+    rows = [dict(turn_number=i + 1, prompt=f"q{i + 1}", response=f"a{i + 1}", timestamp_provenance="synthetic_plan",
+                 timestamp=(t0 + timedelta(days=i // 3, minutes=3 * (i % 3))).isoformat()) for i in range(9)]
+    asks = [dict(id=f"f{t}@{t}#0", checkpoint_turn=t, question=f"what by {t}?", kind="question") for t in (3, 6, 9)]
+    asks.append(dict(id="ctl@6", checkpoint_turn=6, question="hello", kind="control"))
+    return rows, asks
+
+
+@pytest.fixture
+def fakes(monkeypatch):
+    monkeypatch.setitem(L.SYSTEMS, "fakedisk", FakeDisk)
+    monkeypatch.setitem(L.SYSTEMS, "fakemem", FakeMem)
+    monkeypatch.setattr(L, "IN_MEMORY", {"fakemem"})
+    monkeypatch.setattr(L, "RETRIES", (0, 0, 0))
+    monkeypatch.setattr(L, "ollama_up", lambda: True)
+    monkeypatch.setattr(B, "LLM_MODEL", B.LLM_MODEL)  # search() sets it; restored after
+    FAIL.clear()
+    yield
+    FAIL.clear()
+
+
+def run(system, out, rows, asks):
+    asyncio.run(L.search(system, "H", rows, asks, out, check_model=False))
+
+
+def hits(out):
+    return {p.stem: json.loads(p.read_text())["memories"] for p in sorted((out / "instances/H/hits").glob("*.json"))}
+
+
+def held(system, out):
+    d = out / "instances/H"
+    if system == "fakedisk":
+        return json.loads((d / "store/log.json").read_text())
+    return json.loads((d / "snapshot/state.json").read_text())
+
+
+def test_checkpoints_are_the_session_ends_on_finals_clock():
+    rows, asks = history()
+    turns, ends = L.exchanges("H", rows)
+    assert ends == {3, 6, 9} == {s["last_turn"] for s in table("H", rows)["sessions"]}
+    assert [m["role"] for m in turns[0][2]] == ["user", "assistant"]
+    with pytest.raises(SystemExit):
+        L.by_checkpoint([dict(id="x", checkpoint_turn=4, question="?", kind="question")], ends)
+
+
+@pytest.mark.parametrize("system", ["fakedisk", "fakemem"])
+def test_a_question_at_checkpoint_t_sees_exchanges_one_to_t_only(tmp_path, fakes, system):
+    rows, asks = history()
+    run(system, tmp_path, rows, asks)
+    got = hits(tmp_path)
+    for a in asks:
+        t = a["checkpoint_turn"]
+        assert got[a["id"]] == [f"turn-{i}" for i in range(1, t + 1)], a["id"]
+    done = json.loads((tmp_path / "instances/H/done.json").read_text())
+    assert done["skipped"] == 0 and done["questions"] == 4 and done["window"] == L.WINDOW
+
+
+@pytest.mark.parametrize("system", ["fakedisk", "fakemem"])
+@pytest.mark.parametrize("crash_at", ["turn-2", "turn-4", "turn-5", "turn-7", "turn-9"])
+def test_a_stop_anywhere_resumes_with_each_exchange_once_and_the_same_hits(tmp_path, fakes, system, crash_at):
+    rows, asks = history()
+    run(system, tmp_path / "clean", rows, asks)
+    FAIL[crash_at] = "stop"
+    with pytest.raises(Stop):
+        run(system, tmp_path / "crashed", rows, asks)
+    run(system, tmp_path / "crashed", rows, asks)
+    assert held(system, tmp_path / "crashed") == [f"turn-{i}" for i in range(1, 10)]
+    assert hits(tmp_path / "crashed") == hits(tmp_path / "clean")
+
+
+def test_a_stop_mid_snapshot_swap_resumes_from_the_newest_complete_copy(tmp_path, fakes):
+    rows, asks = history()
+    run("fakedisk", tmp_path, rows, asks)
+    d = tmp_path / "instances/H"
+    (d / "done.json").unlink()
+    snap = d / "snapshot"
+    snap.replace(d / "snapshot.tmp")             # stopped after snapshot -> .old, before .tmp -> snapshot
+    assert L.Store("fakedisk", d).latest() == d / "snapshot.tmp"
+    for name, turn in (("snapshot.old", 6),):     # an older complete copy beside it loses
+        B.write_json(d / name / L.MARK, dict(turn=turn))
+    assert L.Store("fakedisk", d).latest() == d / "snapshot.tmp"
+    (d / "snapshot.tmp" / L.MARK).unlink()        # an unmarked copy is incomplete: never chosen
+    assert L.Store("fakedisk", d).latest() == d / "snapshot.old"
+
+
+def test_a_rejected_exchange_is_recorded_and_ingestion_goes_on(tmp_path, fakes):
+    rows, asks = history()
+    FAIL["turn-5"] = "bad"
+    run("fakedisk", tmp_path, rows, asks)
+    d = tmp_path / "instances/H"
+    assert [json.loads(x)["turn"] for x in (d / "skipped.jsonl").read_text().splitlines()] == [5]
+    assert json.loads((d / "done.json").read_text())["skipped"] == 1
+    assert "turn-5" not in hits(tmp_path)["f9@9#0"] and "turn-6" in hits(tmp_path)["f9@9#0"]
+
+
+def test_skips_in_a_row_or_ollama_down_stop_the_stage_instead_of_skipping(tmp_path, fakes, monkeypatch):
+    rows, asks = history()
+    for t in range(2, 2 + L.SKIP_RUN):
+        FAIL[f"turn-{t}"] = "bad"
+    with pytest.raises(RuntimeError, match="in a row"):
+        run("fakedisk", tmp_path / "a", rows, asks)
+    FAIL.clear()
+    FAIL["turn-2"] = "bad"
+    monkeypatch.setattr(L, "ollama_up", lambda: False)
+    with pytest.raises(RuntimeError, match="Ollama is down"):
+        run("fakedisk", tmp_path / "b", rows, asks)
+    assert not (tmp_path / "b/instances/H/skipped.jsonl").exists()
+
+
+def test_wrap_finds_ices_units_by_the_read_passes_own_names(tmp_path, fakes):
+    rows, asks = history()
+    run("fakedisk", tmp_path / "search", rows, asks)
+    ice = tmp_path / "ice"
+    for a in asks:                               # written by the producer's own writer (TRAPS 157)
+        R.write_unit(R.unit_path(ice, "recent_only", a["id"]),
+                     dict(ask=a, checkpoint=a["checkpoint_turn"], question_time="t",
+                          stage=dict(prompt_messages=[dict(role="system", content="S"),
+                                                      dict(role="user", content=a["question"])])))
+    B.wrap("fakedisk", "H", asks, tmp_path / "search", ice, tmp_path / "out")
+    units = list((tmp_path / "out/units/fakedisk").glob("*.json"))
+    assert len(units) == len(asks)
+    unit = json.loads((tmp_path / "out/units/fakedisk" / "f6@6#0.json").read_text())
+    assert unit["stage"]["memories"] == [f"turn-{i}" for i in range(1, 7)] and unit["checkpoint"] == 6
+
+
+def test_the_plugs_are_lsreps_views_one_person_and_an_assistant():
+    msgs = [dict(role="user", content="hi"), dict(role="assistant", content="hello")]
+    assert [m["content"] for m in L.labelled(msgs)] == ["user: hi", "assistant: hello"]
+    assert set(L.SYSTEMS) >= {"graphiti", "mem0", "amem"} and L.IN_MEMORY == {"amem"}
+
+
+# ── the runner (experiments/z4/run_z4.py) ────────────────────────────────────────────────────────
+
+def runner():
+    spec = importlib.util.spec_from_file_location("run_z4", "experiments/z4/run_z4.py")
+    Z4 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(Z4)
+    return Z4
+
+
+def test_the_runner_and_the_loop_agree_on_model_and_window():
+    Z4 = runner()
+    assert (Z4.Z4_MODEL, Z4.WINDOW) == (L.Z4_MODEL, L.WINDOW) and Z4.BASE_MODEL == B.LLM_MODEL
+
+
+def test_one_system_through_every_history_shortest_first_and_grading_waits_until_checked():
+    Z4 = runner()
+    stages = Z4.z4_stages()
+    searches = [s for s in stages if s.key.startswith("local-z4-search-")]
+    assert [s.system for s in searches] == [s for s in Z4.SYSTEMS for _ in Z4.HISTORY_ORDER]
+    turns = [Z4.HISTORIES[h].turns for h in Z4.HISTORY_ORDER]
+    assert turns == sorted(turns) and set(Z4.HISTORY_ORDER) == set(Z4.F.PRIVATE) | set(Z4.SYNTHETIC)
+    assert all(s.SCRIPT == "lsrep.py" for s in stages if isinstance(s, (Z4.Z4Search, Z4.Z4Wrap)))
+    grades = [s for s in stages if s.key.startswith("grade-z4-")]
+    assert grades and not Z4.GRADE_CHECKED and all(g.missing(None) for g in grades)
+
+
+def test_cuts_are_counted_from_ollamas_own_log_lines(tmp_path):
+    Z4 = runner()
+    log = tmp_path / "x.ollama.log"
+    log.write_text("slot      release: id  1 | task 7 | stop processing: n_tokens = 2498, truncated = 0\n"
+                   "slot      release: id  0 | task 8 | stop processing: n_tokens = 131072, truncated = 1\n"
+                   "something else entirely\n")
+    assert Z4.count_cuts(log, tmp_path / "x.cuts.json") == 1
+    assert json.loads((tmp_path / "x.cuts.json").read_text()) == dict(requests=2, cut=1, log="x.ollama.log")
+
+
+def test_a_wrap_waits_for_finals_read_and_a_slice_keeps_its_asks(tmp_path, monkeypatch):
+    Z4 = runner()
+    monkeypatch.setattr(Z4, "FINAL_RUN", tmp_path)
+    wrap = Z4.Z4Wrap("mem0", "S3", limit=50)
+    assert wrap.missing(None)
+    (tmp_path / "local-read-S3/units/recent_only").mkdir(parents=True)
+    assert not wrap.missing(None)
+    assert "--limit" in wrap.args(type("Ctx", (), dict(dir=tmp_path))())
+    search = Z4.Z4Search("mem0", "S3", limit=50)
+    assert search.exchanges() == 50
