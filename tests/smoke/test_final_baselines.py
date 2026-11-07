@@ -138,8 +138,9 @@ def test_wrap_places_saved_hits_in_ices_envelope_and_waits_for_the_search(tmp_pa
     import pytest
     go, asks = fake_run(tmp_path, monkeypatch, on_disk=True)
     ice = tmp_path / "ice"
-    for a in asks:
-        R.write_unit(ice / "units" / "recent_only" / f"{a['id']}.json",
+    for a in asks:                                 # named exactly as the read pass names them
+        assert B.ice_unit(ice, "recent_only", a["id"]) == R.unit_path(ice, "recent_only", a["id"])
+        R.write_unit(R.unit_path(ice, "recent_only", a["id"]),
                      dict(ask=dict(id=a["id"]), checkpoint=9, question_time="t",
                           stage=dict(prompt_messages=[dict(role="system", content="S"), dict(role="user", content=a["question"])])))
     with pytest.raises(SystemExit):

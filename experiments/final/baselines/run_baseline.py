@@ -36,6 +36,7 @@ conversation is ingested again. A finished conversation (done.json) is never tou
 
 import argparse
 import asyncio
+import hashlib
 import json
 import shutil
 import time
@@ -351,6 +352,12 @@ async def search(system, history, originals, asks, out):
                                      sessions=len(groups), questions=len(asks), stats=stats(memory)))
 
 
+def ice_unit(ice_units, condition, ask_id):
+    """Where ICE's read pass saved one ask's unit: experiments/z2/read_passes.py unit_path names it by
+    a hash of the ask id, not the id itself (tests/smoke/test_final_baselines.py checks the two agree)."""
+    return ice_units / "units" / condition / (hashlib.sha256(ask_id.encode()).hexdigest()[:24] + ".json")
+
+
 def wrap(system, history, asks, search_out, ice_units, out):
     """The saved hits in ICE's recent_only envelope for the same question, as read units."""
     d = search_out / "instances" / history
@@ -358,7 +365,7 @@ def wrap(system, history, asks, search_out, ice_units, out):
         raise SystemExit(f"{system} {history}: search not finished ({d}/done.json missing)")
     for ask in questions(asks):
         hit = json.loads((d / "hits" / f"{ask['id']}.json").read_text())
-        recent = json.loads((ice_units / "units" / "recent_only" / f"{ask['id']}.json").read_text())
+        recent = json.loads(ice_unit(ice_units, "recent_only", ask["id"]).read_text())
         memories = hit["memories"]
         write_json(out / "units" / system / f"{ask['id']}.json",
                    dict(policy=POLICY, history=history, condition=system, ask=recent["ask"],
