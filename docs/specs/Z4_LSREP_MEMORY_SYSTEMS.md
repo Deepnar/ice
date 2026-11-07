@@ -97,7 +97,23 @@ is LSREP's evolving answer key: a question asked twice at two checkpoints may ha
   exchanges took Graphiti 6.5 h, A-Mem 6.0 h, Mem0 3.0 h; Z4 is ~2.3× the exchanges and far more text.
 - Health checks by hand, as FINAL's revision 11.
 
-## 8. Open — the maintainer's to decide before sealing
+## 8. Decided, and still open
 
-1. Ingest unit — one exchange (proposed, §4) or whole sessions.
-2. Run order across systems — all three per history, or one system across all histories first.
+**Decided (maintainer, 2026-11-07):** LSREP is the protocol and the memory is each system's own (§1);
+ingest is **one exchange at a time** (§4). **Run order** (left to the implementer): one system through
+every history before the next — Mem0, A-Mem, Graphiti (LoCoMo's ingest times, fastest first) — and
+within a system the shortest history first, so a failure shows early and cheaply.
+
+**Built (branch `z4-lsrep-baselines`, 2026-11-07):** `experiments/final/baselines/lsrep.py` (the
+checkpoint loop over `run_baseline.py`'s plugs), `experiments/z4/run_z4.py` (the runner),
+`tests/smoke/test_z4_lsrep.py`. Checked on the real inputs: all 14 histories' 1,698 asks land on
+session ends of FINAL's clock (6,869 exchanges; B's 154 asks = FINAL's).
+
+**Open before the full run:**
+1. The live slice (§7), every phase, through `run_z4.py run --limit`; its rates replace the meter's
+   30 s/step guess.
+2. **Grading a system's units.** `grade.py` judges *contexts* (precision, coverage) only for ICE's named
+   conditions; answers are graded for any condition. Whether and how the systems' contexts are judged
+   is decided, and `grade.py` shown on a non-ICE condition by the slice, before `GRADE_CHECKED` is set.
+3. S9's asks (`experiments/synth/plans/S9.asks.json`) are derived and gitignored: the runner reads
+   them from main's checkout, where FINAL's prep wrote them.
