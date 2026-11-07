@@ -537,7 +537,8 @@ conversation turns that hold the answer. For each required item, list the fragme
 (meaning, not wording). Also list fragment ids that state something wrong about it (a contradicted or
 stale value).
 Return only JSON: {"carried": {"<item index>": ["F1", ...]}, "wrong": ["F2", ...]}"""
-SEMANTIC_CONDITIONS = ("full_default", "full", "warm_vector", "bare_vector", "r7_frozen")   # bare_vector: precision, D6e
+SEMANTIC_CONDITIONS = ("full_default", "full", "warm_vector", "bare_vector", "r7_frozen",   # bare_vector: precision, D6e
+                       "graphiti", "mem0", "amem")    # Z4: the memory systems' pieces, with their own source turns
 
 
 def semantic_credit(contexts, ask, out, conditions=SEMANTIC_CONDITIONS):
