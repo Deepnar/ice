@@ -3044,4 +3044,8 @@ would have stopped on its first question once FINAL's LoCoMo read existed (found
 building Z4, fixed `fad0be0` before the step ran). **A fixture standing in for another component's
 output is written by that component's own writer (`R.write_unit(R.unit_path(…))`), never by hand,
 and a test asserts the two sides name the same file. And a live trial covers every phase the runner
-will call, not just the slow one.** (FINAL; same family as #154.)
+will call, not just the slow one.** (FINAL; same family as #154.) **Same shape, the same day, inside FINAL:** S9's
+`always_retrieve` arm replaced the memory decision with a two-field stand-in; a later commit made
+every read record a third field (`breakdown`), and S9's read crashed on its first unit of that arm
+(fixed by building the arm from the real decision, `dataclasses.replace(…, retrieve=True)`). **A
+stand-in for another component's object is derived from the real one, never re-typed by hand.**
