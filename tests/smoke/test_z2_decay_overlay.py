@@ -64,6 +64,18 @@ def test_resurrection_restores_probation_only_where_the_row_was_cold():
     assert kept["score"] == 1.0 and kept["access"] == 0
 
 
+def test_a_resurrected_row_that_decays_cold_again_is_reproduced_by_the_default_profile():
+    """FINAL 2026-11-08, S9 cp-925: resurrected at turn 703, sent cold again before 925. The row is in
+    cold storage at the checkpoint, so its flags are not in the store; they are the resurrect INSERT's
+    (both FALSE). Read as None, the row never decayed again and validate refused the checkpoint."""
+    cold = dict(a=row())                          # where the row is at the checkpoint: cold again
+    resurrect = dict(event="resurrect", episodic_ids=["a"], score=settings.timescope_probation_score)
+    events = [decay(8 + k, 96) for k in range(30)] + [resurrect] + [decay(40 + k, 96) for k in range(30)]
+    target = O.trajectory(events, {}, cold, [], {})
+    assert target["episodic"]["a"]["present"] is False
+    assert O.validate(target, {}, cold, {})["mismatches"] == 0
+
+
 def test_codex_usage_counts_applied_exposures_and_decays_only_live_changed_facts():
     events = [dict(event="fact_usage", fact_ids=["f", "g"], applied_ids=["f"]),
               decay(1, 16, changed=[("f", 1.0, 0.99)], job="decay_codex")]
