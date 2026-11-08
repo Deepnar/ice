@@ -252,7 +252,7 @@ def _warm(db, i, s):
     db.execute(text("""
         INSERT INTO episodic_cluster_links (episodic_id, cluster_id)
         SELECT CAST(:i AS uuid), c.id FROM context_clusters c
-        WHERE c.id = ANY((SELECT cluster_ids FROM cold_storage WHERE id = CAST(:i AS uuid)))
+        WHERE c.id = ANY(CAST((SELECT cluster_ids FROM cold_storage WHERE id = CAST(:i AS uuid)) AS uuid[]))
         ON CONFLICT DO NOTHING
     """), dict(i=i))
     db.execute(text("DELETE FROM cold_chunks WHERE turn_id = CAST(:i AS uuid)"), dict(i=i))

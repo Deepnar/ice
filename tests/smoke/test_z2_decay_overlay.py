@@ -83,3 +83,44 @@ def test_procedural_off_undoes_decay_retirements():
     events = [decay(1, 1, changed=[("p", True, False)], job="decay_procedural")]
     assert O.trajectory(events, {}, {}, [], {})["reactivate"] == []
     assert O.trajectory(events, {}, {}, [], O.PROFILES["neutral"])["reactivate"] == ["p"]
+
+
+def test_a_row_decay_sent_cold_is_warmed_back_with_its_cluster_link():
+    """FINAL 2026-11-08: _warm's cluster-link insert compared a uuid to a uuid[] row (ANY((SELECT ...))
+    is the subquery form) and S9's read stopped at its first warm-from-cold row. The real round trip:
+    ICE's own apply_decay sends the row cold, the overlay brings it back."""
+    import os
+    import uuid
+
+    if not os.environ.get("ICE_TEST_DATABASE", "").startswith("ice_test_"):
+        pytest.skip("Use disposable_database.py.")
+    from src.api.db import SessionLocal
+    from src.memory.models import ColdStorage, ContextCluster, Conversation, EpisodicClusterLink, EpisodicMemory
+    from src.memory.source import single_provenance
+    from src.workers.decay import apply_decay
+    with SessionLocal() as db:
+        cid, cluster_id = uuid.uuid4(), uuid.uuid4()
+        db.add(Conversation(id=cid)); db.flush()
+        db.add(ContextCluster(id=cluster_id, conversation_id=cid, name="Cobalt", embedding=[1.] + [0.] * 1023)); db.flush()
+        raw = "Cobalt deployment note."
+        row = EpisodicMemory(conversation_id=cid, batch_id=uuid.uuid4(), raw_text=raw, source_spans=single_provenance(raw, "user"),
+                             embedding=[1.] + [0.] * 1023, context_reliance="Long_Term_Memory", idempotency_key=str(uuid.uuid4()),
+                             timestamp=datetime.now(timezone.utc) - timedelta(days=100), decay_score=.001, is_archived=True)
+        db.add(row); db.flush(); rid = row.id
+        db.add(EpisodicClusterLink(cluster_id=cluster_id, episodic_id=rid)); db.commit()
+        try:
+            apply_decay(); db.expire_all()
+            cold = db.get(ColdStorage, rid)
+            assert cold is not None and list(cold.cluster_ids) == [cluster_id] and db.get(EpisodicMemory, rid) is None
+            O._warm(db, str(rid), dict(score=.5, access=2, archived=False)); db.commit(); db.expire_all()
+            back = db.get(EpisodicMemory, rid)
+            assert back is not None and back.decay_score == pytest.approx(.5) and back.access_count == 2 and not back.is_archived
+            assert db.query(EpisodicClusterLink).filter_by(episodic_id=rid, cluster_id=cluster_id).count() == 1
+            assert db.get(ColdStorage, rid) is None
+        finally:
+            db.rollback()
+            db.query(EpisodicClusterLink).filter_by(episodic_id=rid).delete(synchronize_session=False)
+            db.query(EpisodicMemory).filter_by(conversation_id=cid).delete(synchronize_session=False)
+            db.query(ColdStorage).filter_by(conversation_id=cid).delete(synchronize_session=False)
+            db.query(ContextCluster).filter_by(id=cluster_id).delete(synchronize_session=False)
+            db.query(Conversation).filter_by(id=cid).delete(synchronize_session=False); db.commit()
