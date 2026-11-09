@@ -171,6 +171,27 @@ read or replayed changes.**
   stratum, never pooled away. Disagreement on never-said answers is reported as a limit of NSR and SCA, not
   corrected after the fact. Human grades still never enter an aggregate.
 
+**Revision 13 — APPROVED by the maintainer 2026-11-09, before any FINAL answer:** **cloud answers may start
+before the feedback window closes; grading, and any look at what FINAL produced, still wait for it.** The
+cloud plan (Go Plus) is metered in 5-hour, weekly and monthly allowances: a week's unused allowance is lost,
+and the monthly one resets about 4 December. Holding all cloud work until the window closes leaves about two
+and a half weekly allowances before that reset instead of three and a half, and answering — the long-context
+prompts above all — is most of FINAL's cloud tokens. Revision 9's hold is narrowed to grading:
+- **What may start, from 13 November:** only the answer stages (`cloud-answers-<history>`) of histories whose
+  read passes are complete, run by name in their own lane
+  (`run_final.py run --name main --lane cloud --only cloud-answers-…`). Not `stream_cloud.py`, which grades
+  as it answers.
+- **Still held until the window closes:** every grade stage (correctness, claims, controls, ranking, context
+  credit), the audits, the cloud-answerer subset and the cross-family judge, and `stream_cloud.py`.
+- **Blindness is unchanged** (revisions 9 and 11): no answer is read — by the maintainer or an assistant —
+  until the window closes; checks report counts only (answers written, failures), never content.
+- **Feedback still changes the experiment.** A reply before the window closes that changes a question, a
+  condition, a prompt frame, the answerer or a baseline discards and re-answers exactly the stages it touches,
+  recorded as a revision; the allowance spent on discarded answers is an accepted cost. A change to measures,
+  judging or reporting costs nothing, since nothing is graded yet.
+- **The window itself is unchanged:** it closes on 20 November — the date the briefing gave its readers — or
+  earlier once every reply is in. One reply so far (revision 12).
+
 ## 1. The system and the data are frozen
 - ICE at the commit recorded at freeze (after Z2's fix pass and the D9 simplification pass).
 - Datasets (how they are reported: §3, revised 2026-10-28): LSREP private — A, SW, LAP, ICE2 (held out; ICE2 added in revision 4)
