@@ -3049,3 +3049,20 @@ will call, not just the slow one.** (FINAL; same family as #154.) **Same shape, 
 every read record a third field (`breakdown`), and S9's read crashed on its first unit of that arm
 (fixed by building the arm from the real decision, `dataclasses.replace(…, retrieve=True)`). **A
 stand-in for another component's object is derived from the real one, never re-typed by hand.**
+
+
+### 158. The writer could resume; its caller deleted the work first
+
+FINAL's LongMemEval-S replays each question through `seed_v3`, which saves a durable checkpoint
+(store snapshot + trace position) at every session end — median 6 turns. The caller,
+`oracle.run`, never asked for a resume: it `rmtree`'d any unfinished question and replayed it
+from turn 1. A question is ~250 turns and ~2.5 h, so every stop threw away up to 2.5 h per
+worker; at the maintainer's habit of stopping runs at night the 4.8-day stage would have run for
+weeks, and its meter (questions, 0/100 for hours) could not show it. Found 2026-11-13 after one
+stop discarded 327 turns; fixed `dd02c6d` (resume from the checkpoint; a refused resume warns and
+restarts) and `c890714` (meter in turns). **When a stage is stoppable, check the whole chain
+honours it: the writer's checkpoints are worth nothing if a wrapper wipes their directory on
+start. Ask "what does a stop at minute N cost?" of every long stage, and meter it in a unit that
+moves every few minutes.** Also: a process started in the background from a non-interactive
+shell ignores SIGINT — a stop test there must signal the real Python process (not the `uv`
+wrapper), or use SIGTERM.
