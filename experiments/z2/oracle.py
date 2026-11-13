@@ -57,6 +57,7 @@ def select_dataset(name):
     key, POLICY = DATASETS[name]
     DATA, DATASET = ROOT / "experiments/lme/data" / key, name
 TURN_GAP = timedelta(minutes=2)
+GAP_FALLBACKS = [timedelta(minutes=1), timedelta(seconds=30), timedelta(seconds=10), timedelta(seconds=1)]
 CONDITIONS = ("full", "warm_vector", "recent_only", "bare_vector", "all_evidence")
 ARMS = {"full": "full", "warm_vector": "vector_only", "recent_only": "recent_only"}
 # FINAL's LongMemEval-S slice (2026-10-28): run the way LongMemEval's own field runs it — ICE,
@@ -121,8 +122,9 @@ def pairs(session):
     return out
 
 
-def layout(inst):
-    """Sessions sorted by date as seed_v3 conversations, plus the question time."""
+def layout(inst, gap=TURN_GAP):
+    """Sessions sorted by date as seed_v3 conversations, plus the question time. *gap*: the time
+    between turns (TURN_GAP; smaller only to keep a same-day question on its own date, below)."""
     sessions, answer_sessions = [], set(inst.get("answer_session_ids") or [])
     for index, messages in enumerate(inst["haystack_sessions"]):
         sessions.append(dict(index=index, session_id=inst["haystack_session_ids"][index],
@@ -136,21 +138,39 @@ def layout(inst):
     conversations, evidence, previous_end = {}, [], None
     for k, s in enumerate(sessions):
         slug = f"lme{k:02d}"
-        start = s["start"] if previous_end is None or s["start"] > previous_end else previous_end + TURN_GAP
+        start = s["start"] if previous_end is None or s["start"] > previous_end else previous_end + gap
         rows = []
         for n, (user, assistant, marked) in enumerate(s["pairs"], 1):
-            rows.append(dict(turn_number=n, timestamp=start + (n - 1) * TURN_GAP, ts_provenance="original",
+            rows.append(dict(turn_number=n, timestamp=start + (n - 1) * gap, ts_provenance="original",
                              prompt=user, response=assistant))
             if marked:
                 evidence.append(dict(slug=slug, turn=n, session_id=s["session_id"]))
         conversations[slug] = rows
         previous_end = rows[-1]["timestamp"] if rows else previous_end
     asked = parse_date(inst["question_date"])
-    return dict(conversations=conversations, evidence=evidence, question_time=asked,
+    question_time, moved = asked, None
+    if previous_end is not None and asked <= previous_end and sessions \
+            and asked.date() >= sessions[-1]["start"].date():
+        # FINAL revision 14 (2026-11-14): LongMemEval asks on its history's LAST DAY and gives that day's
+        # sessions hours, some after the question (evidence among them), and our 2-minute turn spacing
+        # pushes a session past a question asked minutes after it starts — 23 of FINAL's 100 were
+        # dropped this way. Same day: ask just after the replayed history ends (the date is unchanged;
+        # LongMemEval itself feeds every haystack session). A later day stays never-replayable.
+        question_time = previous_end + gap
+        if question_time.date() != asked.date():
+            # the spaced-out turns run past midnight: pack them closer so the question keeps its date
+            # (a day off changes a temporal question's answer); 6 of the 23, all others unchanged
+            smaller = [g for g in GAP_FALLBACKS if g < gap]
+            if smaller:
+                return layout(inst, smaller[0])
+            question_time = previous_end            # nothing fits: stays never-replayable below
+        moved = round((question_time - asked).total_seconds() / 60)
+    return dict(conversations=conversations, evidence=evidence, question_time=question_time,
+                question_time_moved_minutes=moved, turn_gap_seconds=int(gap.total_seconds()),
                 sessions=[dict(slug=f"lme{k:02d}", session_id=s["session_id"], start=s["start"].isoformat(),
                                evidence=s["session_id"] in answer_sessions)
                           for k, s in enumerate(sessions)],
-                empty_sessions=empty, eligible=previous_end is None or asked > previous_end)
+                empty_sessions=empty, eligible=previous_end is None or question_time > previous_end)
 
 
 def ask_of(inst):
@@ -379,7 +399,9 @@ def run(out, *, limit=None, only=None, shard=None):
                                         sessions=len(plan["conversations"]),
                                         empty_sessions=len(plan["empty_sessions"]), evidence_decay=decay,
                                         seconds=round(time.time() - started),
-                                        replayed_turns=turns - before, resumed_after=before),
+                                        replayed_turns=turns - before, resumed_after=before,
+                                        question_time_moved_minutes=plan["question_time_moved_minutes"],
+                                        turn_gap_seconds=plan["turn_gap_seconds"]),
                                    default=str) + "\n")
         print(json.dumps(dict(question=inst["question_id"], seconds=round(time.time() - started),
                               evidence_decay=decay), default=str), flush=True)

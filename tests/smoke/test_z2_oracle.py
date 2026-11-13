@@ -245,3 +245,42 @@ def test_the_turn_plan_lists_only_replayable_questions(tmp_path, monkeypatch):
     late = dict(_one_turn_inst("late"), question_date="2023/04/01 (Sat) 10:00")   # before its history
     O.write_turn_plan(tmp_path, [_one_turn_inst("q1"), late])
     assert json.loads((tmp_path / "turn_plan.json").read_text()) == {"q1": 1}
+
+
+# ── revision 14: a question asked on its history's last day (23 of FINAL's 100 were dropped) ──
+
+def _same_day(question_date, sessions):
+    return dict(question_id="q", question="?", question_type="temporal-reasoning", answer="a",
+                question_date=question_date, haystack_session_ids=[f"s{k}" for k in range(len(sessions))],
+                haystack_dates=[d for d, _ in sessions],
+                haystack_sessions=[[m for t in range(n) for m in (dict(role="user", content=f"u{t}"),
+                                                                    dict(role="assistant", content=f"a{t}"))]
+                                   for _, n in sessions])
+
+
+def test_a_question_minutes_after_its_last_session_starts_is_asked_after_the_history():
+    plan = O.layout(_same_day("2023/05/30 (Tue) 17:09", [("2023/05/30 (Tue) 17:04", 6)]))
+    end = plan["conversations"]["lme00"][-1]["timestamp"]
+    assert plan["eligible"] and plan["question_time"] > end and plan["question_time"].date().isoformat() == "2023-05-30"
+    assert plan["turn_gap_seconds"] == 120 and plan["question_time_moved_minutes"] == 7
+
+
+def test_a_session_dated_after_the_question_on_the_same_day_is_replayed_before_it():
+    plan = O.layout(_same_day("2023/05/29 (Mon) 08:51", [("2023/05/28 (Sun) 10:00", 2), ("2023/05/29 (Mon) 23:50", 3)]))
+    assert plan["eligible"] and plan["question_time"] > plan["conversations"]["lme01"][-1]["timestamp"]
+
+
+def test_spaced_turns_past_midnight_are_packed_so_the_question_keeps_its_date():
+    plan = O.layout(_same_day("2023/03/08 (Wed) 23:58", [("2023/03/08 (Wed) 23:57", 6)]))
+    assert plan["eligible"] and plan["question_time"].date().isoformat() == "2023-03-08"
+    assert plan["turn_gap_seconds"] < 120
+
+
+def test_a_history_reaching_a_later_day_than_the_question_stays_unreplayable():
+    plan = O.layout(_same_day("2023/05/29 (Mon) 08:51", [("2023/05/30 (Tue) 09:00", 2)]))
+    assert not plan["eligible"]
+
+
+def test_a_question_already_after_its_history_is_untouched():
+    plan = O.layout(_same_day("2023/06/01 (Thu) 10:00", [("2023/05/30 (Tue) 17:04", 6)]))
+    assert plan["eligible"] and plan["question_time_moved_minutes"] is None and plan["turn_gap_seconds"] == 120
