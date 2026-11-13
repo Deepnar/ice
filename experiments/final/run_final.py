@@ -414,19 +414,48 @@ class LongMemEvalS(Z.Oracle):
     """The pinned 100-instance LongMemEval-S slice (experiments/z2/oracle.py --dataset s)."""
 
     SLICE = ROOT / "experiments/lme/final_slice.json"
+    WORKERS = int(os.environ.get("Z2_S12_WORKERS", "2"))
 
     def __init__(self):
         super().__init__()
-        self.key, self.title, self.estimate = "local-lmes", "LongMemEval-S slice (replay + reads)", 3_500.0
+        # metered in TURNS (2026-11-13): a question is ~250 turns and ~2.5 h, so a question meter
+        # sat at 0/100 for hours; the title carries the question count. Estimate: the first two
+        # questions took 33-38 s a turn per worker, two workers side by side.
+        self.key, self.unit, self.estimate = "local-lmes", "turns", 17.0
+        self._questions = None
+
+    @property
+    def title(self):
+        q = self._questions
+        return f"LongMemEval-S, {q[0]}/{q[1]} questions" if q else "LongMemEval-S slice (replay + reads)"
+
+    @title.setter
+    def title(self, value):
+        pass                                         # the dataclass sets one; this one is computed
 
     def database(self, ctx):
         return f"ice_final_{safe(ctx.name)}_lmes"
 
+    def _progress(self, ctx):
+        from experiments.z2 import oracle
+        p = oracle.turn_progress(self.out(ctx))
+        size = json.loads(self.SLICE.read_text())["size"]
+        self._questions = (p["questions"], p["total_questions"] or size)
+        return p
+
     def total(self, ctx):
-        return json.loads(self.SLICE.read_text())["size"]
+        return self._progress(ctx)["total_turns"] or 25_000   # until a run writes turn_plan.json
+
+    def done(self, ctx):
+        return self._progress(ctx)["turns"]
+
+    def rate(self, ctx):
+        pace = self._progress(ctx)["seconds_per_turn"]
+        return pace / self.WORKERS if pace else None
 
     def complete(self, ctx):
-        return self.done(ctx) >= self.total(ctx)
+        p = self._progress(ctx)
+        return p["questions"] >= (p["total_questions"] or json.loads(self.SLICE.read_text())["size"])
 
     def run(self, ctx):
         log_path = ctx.dir / f"{self.key}.log"
