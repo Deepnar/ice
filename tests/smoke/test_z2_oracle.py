@@ -149,3 +149,99 @@ def test_outputs_under_a_linked_logs_folder_are_accepted_and_others_refused(tmp_
     monkeypatch.setattr(sys, "argv", ["oracle.py", "run", "--database", "ice_z2_x", "--out", "logs/../src"])
     with pytest.raises(ValueError, match="private"):
         O.main()
+
+
+# ── resume and the turn meter (2026-11-13: a stop restarted each unfinished question at turn 1) ──
+
+def _one_turn_inst(qid):
+    return dict(question_id=qid, question="?", question_type="multi-session", answer="a",
+                question_date="2023/06/01 (Thu) 10:00", haystack_session_ids=["s1"],
+                haystack_dates=["2023/05/01 (Mon) 09:00"],
+                haystack_sessions=[[dict(role="user", content="u1"), dict(role="assistant", content="a1")]])
+
+
+def _fake_run(tmp_path, monkeypatch, *, replay=None):
+    """O.run with the database, replay and reads stubbed; returns the calls made."""
+    import sqlalchemy
+    from experiments.z2 import read_passes
+    calls = []
+    monkeypatch.setattr(O, "load_instances", lambda: [_one_turn_inst("q1")])
+    monkeypatch.setattr(sqlalchemy, "create_engine", lambda url: "engine")
+    monkeypatch.setattr(read_passes, "Reader", lambda: "reader")
+    monkeypatch.setattr(O, "wipe", lambda engine: calls.append("wipe"))
+    monkeypatch.setattr(O, "restore_final", lambda d: calls.append("restore_final"))
+    monkeypatch.setattr(O, "read", lambda inst, plan, out, reader: {"turns": 1})
+
+    def fake_replay(inst, plan, directory, resume=False):
+        calls.append(("replay", resume))
+        if replay:
+            replay(directory, resume)
+    monkeypatch.setattr(O, "replay", fake_replay)
+    return calls
+
+
+def _checkpointed(directory, trace, completed=None):
+    import json
+    (directory / "seed.recovery" / "generation-x").mkdir(parents=True)
+    (directory / "seed.recovery" / "current.json").write_text('{"generation": "generation-x"}')
+    (directory / "seed.recovery" / "generation-x" / "recovery.json").write_text(
+        json.dumps({"state": {"completed": completed or {"lme00": 1}}}))
+    (directory / "seed.jsonl").write_text(trace)
+
+
+def test_an_unfinished_question_with_a_checkpoint_resumes_instead_of_restarting(tmp_path, monkeypatch, capsys):
+    calls = _fake_run(tmp_path, monkeypatch)
+    q = tmp_path / "instances" / "q1"
+    # the trace ran 5 turns past nothing; the checkpoint holds 3 — the resume point is the checkpoint
+    _checkpointed(q, '{"event": "written"}\n' * 5, completed={"lme00": 2, "lme01": 1})
+    assert O.run(tmp_path) == []
+    assert calls == [("replay", True)]                       # no wipe, the trace kept
+    assert (q / "seed.jsonl").exists()
+    done = __import__("json").loads((q / "done.json").read_text())
+    assert done["resumed_after"] == 3 and "resuming q1 after turn 3" in capsys.readouterr().out
+
+
+def test_a_stop_during_the_reads_restores_the_finished_store_first(tmp_path, monkeypatch):
+    calls = _fake_run(tmp_path, monkeypatch)
+    _checkpointed(tmp_path / "instances" / "q1", '{"event": "written"}\n{"event": "complete"}\n')
+    O.run(tmp_path)
+    assert calls == ["restore_final", ("replay", True)]
+
+
+def test_a_refused_resume_says_so_and_replays_from_turn_one(tmp_path, monkeypatch, capsys):
+    def refuse(directory, resume):
+        if resume:
+            raise ValueError("replay inputs changed; refusing resume")
+    calls = _fake_run(tmp_path, monkeypatch, replay=refuse)
+    _checkpointed(tmp_path / "instances" / "q1", '{"event": "written"}\n')
+    assert O.run(tmp_path) == []
+    assert calls == [("replay", True), "wipe", ("replay", False)]
+    assert "WARNING: q1 cannot resume" in capsys.readouterr().out
+
+
+def test_an_attempt_without_a_checkpoint_starts_afresh(tmp_path, monkeypatch):
+    calls = _fake_run(tmp_path, monkeypatch)
+    q = tmp_path / "instances" / "q1"
+    q.mkdir(parents=True)
+    (q / "stale.txt").write_text("x")
+    O.run(tmp_path)
+    assert calls == ["wipe", ("replay", False)] and not (q / "stale.txt").exists()
+
+
+def test_turn_progress_counts_turns_inside_unfinished_questions(tmp_path):
+    import json
+    (tmp_path / "turn_plan.json").write_text(json.dumps({"a": 200, "b": 250, "c": 300}))
+    a, b = tmp_path / "instances" / "a", tmp_path / "instances" / "b"
+    a.mkdir(parents=True), b.mkdir(parents=True)
+    (a / "done.json").write_text(json.dumps(dict(turns=200, seconds=6000)))
+    (b / "seed.jsonl").write_text('{"event": "turn"}\n{"event": "written"}\n' * 40)
+    p = O.turn_progress(tmp_path)
+    assert (p["turns"], p["total_turns"], p["questions"], p["total_questions"]) == (240, 750, 1, 3)
+    assert p["seconds_per_turn"] == 30
+
+
+def test_the_turn_plan_lists_only_replayable_questions(tmp_path, monkeypatch):
+    import json
+    late = dict(_one_turn_inst("late"), question_date="2023/04/01 (Sat) 10:00")   # before its history
+    O.write_turn_plan(tmp_path, [_one_turn_inst("q1"), late])
+    assert json.loads((tmp_path / "turn_plan.json").read_text()) == {"q1": 1}
