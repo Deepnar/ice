@@ -1,7 +1,8 @@
 """Answer stages FINAL may run now under pre-registration revision 13: answers only, before grading.
 
 Prints, comma-separated, every `cloud-answers-<history>` stage whose read passes are complete and which is
-not finished yet — never a grade, audit, subset or cross-judge stage (those wait for the feedback window).
+not finished yet — never a grade, audit, subset or cross-judge stage (those wait for the feedback window),
+and never a `-special` stage (revision 15: the long/full-context answers are tier 2; cloud_tier.py).
 Read-only: it looks at the run's state and starts nothing.
 
     uv run --no-sync python experiments/final/run_final.py run --name main --lane cloud \\
@@ -25,8 +26,8 @@ def ready(ctx, stages):
     """Answer stages whose every prerequisite stage is complete and which are not complete themselves."""
     by_key = {s.key: s for s in stages}
     return [s.key for s in stages
-            if s.key.startswith("cloud-answers-") and not s.complete(ctx)
-            and all(by_key[n].complete(ctx) for n in s.needs if n in by_key)]
+            if s.key.startswith("cloud-answers-") and not s.key.endswith("-special")   # revision 15: tier 1 only
+            and not s.complete(ctx) and all(by_key[n].complete(ctx) for n in s.needs if n in by_key)]
 
 
 def main() -> int:

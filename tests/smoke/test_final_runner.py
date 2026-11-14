@@ -63,9 +63,14 @@ def test_each_kind_of_data_answers_only_its_own_conditions():
     assert R.LONG_CONTEXT_PROMPT_TOKENS == 256_000
     stages = {s.key: s for s in F.final_stages()}
     assert stages["cloud-answers-B"].conditions is None                             # our data: all read conditions
-    assert stages["cloud-answers-BEAM100K"].members[0].conditions == F.BEAM_ANSWERED
-    assert stages["cloud-answers-LOCOMO"].members[0].conditions == F.LOCOMO_ANSWERED
-    assert stages["cloud-answers-lmes"].conditions == F.LMES_ANSWERED
+    # revision 15: main conditions first, the long/full-context ones later — together, exactly these
+    both = lambda main, special: set(main) | set(special)
+    assert both(stages["cloud-answers-BEAM100K"].members[0].conditions,
+                stages["cloud-answers-BEAM100K-special"].members[0].conditions) == set(F.BEAM_ANSWERED)
+    assert both(stages["cloud-answers-LOCOMO"].members[0].conditions,
+                stages["cloud-answers-LOCOMO-special"].members[0].conditions) == set(F.LOCOMO_ANSWERED)
+    assert both(stages["cloud-answers-lmes"].conditions, stages["cloud-answers-lmes-special"].conditions) \
+        == set(F.LMES_ANSWERED)
     assert "recent_only" not in F.BEAM_ANSWERED + F.LOCOMO_ANSWERED + F.LMES_ANSWERED
 
 
