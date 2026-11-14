@@ -224,6 +224,15 @@ work was sized at ~$45–65 against $22 left in the month, so what runs first is
 Results, conditions, judges and measures are unchanged. `experiments/final/cloud_tier.py --tier` lists each
 tier's runnable stages; revision 13's answer list (`ready_answers.py`) now offers tier 1 only.
 
+**Revision 16 — recorded 2026-11-14, maintainer's decision: a deviation found, kept as run.** §4 (the
+LoCoMo baselines) states each system's model calls run at temperature 0. **Graphiti's did not**: its
+`LLMConfig` set no temperature, so graphiti-core 0.31.2 used its default, **1**, for the whole LoCoMo
+ingest and search (Mem0 and A-Mem did run at 0). Found 2026-11-14 while auditing Z4, before any LoCoMo
+baseline answer. The maintainer's decision: **not re-run** — FINAL and Z4 are different papers' setups.
+Graphiti's LoCoMo numbers are reported as run, with this sentence beside them: "Graphiti ran at its
+library's default temperature (1); Mem0, A-Mem and ICE at 0." Z4 (paper 3) runs Graphiti at 0, so where
+paper 2 cites Z4 beside this LoCoMo table, the note says the two differ in this one setting.
+
 ## 1. The system and the data are frozen
 - ICE at the commit recorded at freeze (after Z2's fix pass and the D9 simplification pass).
 - Datasets (how they are reported: §3, revised 2026-10-28): LSREP private — A, SW, LAP, ICE2 (held out; ICE2 added in revision 4)
