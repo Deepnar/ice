@@ -1,12 +1,22 @@
 # Z4 — the published memory systems through LSREP (paper 3's protocol)
 
-**Status: DRAFT, 2026-11-07; Z4 CONFIRMED by the maintainer 2026-11-14. Not yet sealed.** Written before any Z4 output exists. It is sealed
-(a commit, then numbered revisions only, as FINAL's pre-registration) once the maintainer has
-answered §8, and before the first exchange is ingested. Roadmap: [Z4](../ROADMAP.md#z4).
+**Status: SEALED 2026-11-14 by the maintainer — before any Z4 exchange was ingested** (drafted
+2026-11-07; Z4 confirmed 2026-11-14; §8's decisions answered, the pre-seal audit of §6 done on the real
+inputs). From here it changes only by **numbered revisions**, each recorded below with its date and
+reason, as FINAL's pre-registration. The live slice (§8) is a check of the sealed protocol, not a change
+to it. Roadmap: [Z4](../ROADMAP.md#z4).
 Version: **v3**. Z4 measures Graphiti, Mem0 and A-Mem, not ICE; ICE's numbers come from FINAL
 (`v3-z3-freeze`) and are not re-run.
 
 ## 1. What Z4 is
+
+**Paper 3 is an evaluation paper about LSREP — not a competition (maintainer, 2026-11-14).** Its
+subject is the protocol: what checkpointed questions with an evolving answer key, no-memory controls
+and source-grounded grading reveal about a memory system that other benchmarks do not. Graphiti, Mem0,
+A-Mem (and ICE, from FINAL) are the systems LSREP is demonstrated on, not rivals to beat. Every choice
+gives each system its best fair footing and holds everything but the memory fixed; results are reported
+as what LSREP shows about each system, in neutral words — no "ICE beats X" framing, in the paper, the
+spec or any session's summary. (Paper 2, ICE v3, cites these numbers; it is ICE's paper, not paper 3.)
 
 LSREP is a **protocol**, not ICE's way of doing anything. Each memory system keeps its memory **its
 own way**: it ingests the conversation and searches its store as its own documentation says. Everything
@@ -17,7 +27,7 @@ else is the protocol's, done by the runner, identically for every system and ide
 | which conversations, in what order, on what clock | how a turn becomes memory (extraction, notes, graph) |
 | when a question is asked (its checkpoint) and what may be known then | how its store is searched for a question |
 | the questions, repeats and no-memory controls | which memories it returns (top 10, as in FINAL's LoCoMo) |
-| the answer prompt, the answerer, the judges, the measures | its own LLM calls, on FINAL's background model |
+| the answer prompt, the answerer, the judges, the measures | its own LLM calls, on FINAL's background model, at temperature 0 (§4) |
 
 One set of numbers, reported identically in paper 2 (ICE v3) and paper 3 (LSREP); paper 2 cites paper 3.
 
@@ -43,7 +53,10 @@ is LSREP's evolving answer key: a question asked twice at two checkpoints may ha
 
 ## 4. Each system, its own way
 
-- **Model:** FINAL's background model `gemma4:e4b`, temperature 0, through Ollama, with its context
+- **Model:** FINAL's background model `gemma4:e4b`, temperature 0 **for every system** (Graphiti's
+  library default is 1 and its config set none — Z4 sets 0, `lsrep.TEMPERATURE`; decided 2026-11-14: the
+  model is already substituted, so decoding is held fixed like ICE's own calls and only the memory differs),
+  through Ollama, with its context
   window set **explicitly to its full 131,072 tokens** (an Ollama tag `gemma4-e4b-z4` with
   `PARAMETER num_ctx 131072`, same weights) and recorded. Ollama's default here is 32,768, and Ollama
   **cuts an over-window prompt silently** — so the setting is ours to fix, never left to the server.
@@ -143,10 +156,9 @@ checkpoint loop over `run_baseline.py`'s plugs), `experiments/z4/run_z4.py` (the
 run: plain search, recent-only and long context are FINAL's and are not repeated. Checked on the real inputs: all 14 histories' 1,698 asks land on
 session ends of FINAL's clock (6,869 exchanges; B's 154 asks = FINAL's).
 
-**Open before sealing (maintainer):** Graphiti's temperature. Its `LLMConfig` sets none, so it runs at
-the library's default, **1** — FINAL's LoCoMo Graphiti run already did — while Mem0 and A-Mem run at 0.
-Keep 1 (matches the LoCoMo run) or set 0 (matches the other systems; the LoCoMo run then differs and says
-so).
+**Decided (maintainer, 2026-11-14):** Graphiti at **temperature 0** in Z4, as every other system and
+ICE. FINAL's LoCoMo Graphiti run went at the library default 1 and is **kept as run, not redone** — FINAL
+pre-registration revision 16 records it; paper 2's LoCoMo table says so beside the cited Z4 numbers.
 
 **Run from the worktree:** its `logs` is a link to main's `logs` (FINAL's reads, the asks, the backup), and
 `experiments/final/baselines/.venv` a link to main's baselines environment; both are git-excluded. Older
