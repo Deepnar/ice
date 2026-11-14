@@ -1,6 +1,6 @@
 # Z4 — the published memory systems through LSREP (paper 3's protocol)
 
-**Status: DRAFT, 2026-11-07. Not yet sealed.** Written before any Z4 output exists. It is sealed
+**Status: DRAFT, 2026-11-07; Z4 CONFIRMED by the maintainer 2026-11-14. Not yet sealed.** Written before any Z4 output exists. It is sealed
 (a commit, then numbered revisions only, as FINAL's pre-registration) once the maintainer has
 answered §8, and before the first exchange is ingested. Roadmap: [Z4](../ROADMAP.md#z4).
 Version: **v3**. Z4 measures Graphiti, Mem0 and A-Mem, not ICE; ICE's numbers come from FINAL
@@ -99,7 +99,21 @@ is LSREP's evolving answer key: a question asked twice at two checkpoints may ha
 - **Stop is safe anywhere.** The store is saved after each checkpoint's questions are searched; a stop
   goes back to the last saved checkpoint and continues from its next turn — never one turn twice into
   one store. Saved hits are kept.
-- **GPU:** none while FINAL's local phase runs (the systems would share FINAL's Ollama). Before the full
+- **GPU (revised by the maintainer 2026-11-14):** Z4's local part may run **beside FINAL's LongMemEval-S
+  once BEAM 500K's replay and read are done** — in BEAM's place, the same trade FINAL already makes
+  (three model clients share the GPU; more work done in total). It never starts while BEAM runs. Before
+  the Z4 tag is first loaded: at least 8 GB of GPU memory free (measured 2026-11-14: Ollama 4.95 GB,
+  BEAM 3.3 GB, each LongMemEval worker 3.4 GB of 24.5 GB; ~11 GB free once BEAM ends; the tag's 2 ×
+  131,072-token q4 cache estimated at ~5–6 GB with its weights). After loading: FINAL's `gemma4:e4b`
+  still loaded, at least 2 GB free (a LongMemEval worker restarted without room puts its embedder on the
+  CPU — FINAL's 14 Nov Wi-Fi incident), and LongMemEval's turn meter still moving. If any fails, the tag
+  is unloaded (`keep_alive` 0) and Z4 waits for LongMemEval to finish. Only the local part runs then:
+  `experiments/z4/part.py --part local` lists it.
+- **Cloud order (FINAL revision 15):** Z4's answers and grades are tier 3 — after FINAL's main results
+  and its special cases, before the second-model checks (`part.py --part cloud`). The one exception is
+  the live slice's few calls below. Cost sized 2026-11-14 from FINAL's billed price ($0.10 / 1M input,
+  $0.20 / 1M output): ~5,094 answers, ~$6–13, and their grades ~$10–14 — ~$16–27 in all.
+- Before the full
   run: one live slice (the first checkpoints of S3) through the runner's own command, **every phase**
   (search, wrap, answer, grade) — TRAPS 154, 157 — and its timing sizes the run. LoCoMo's 2,951 short
   exchanges took Graphiti 6.5 h, A-Mem 6.0 h, Mem0 3.0 h; Z4 is ~2.3× the exchanges and far more text.
