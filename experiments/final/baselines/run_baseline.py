@@ -4,7 +4,9 @@ locally, so only the memory system differs from ICE.
 
 Runs in this folder's own environment (isolated from ICE's). A fresh store per LoCoMo
 conversation; every session ingested in date order through the system's own write path, with
-FINAL's background model (gemma4:e4b via Ollama, temperature 0) doing its LLM work and the
+FINAL's background model (gemma4:e4b via Ollama) doing its LLM work — Mem0 and A-Mem at
+temperature 0; Graphiti at its library's default, 1 (its LLMConfig sets none; found 2026-11-14,
+true of FINAL's LoCoMo run too) — and the
 system's own documented local embedder (Graphiti, Mem0: nomic-embed-text via Ollama; A-Mem:
 all-MiniLM-L6-v2 on CPU). LoCoMo is two named people talking; each system gets them as its own
 LoCoMo evaluation did: Graphiti and A-Mem read the messages with each speaker's name in the text;
