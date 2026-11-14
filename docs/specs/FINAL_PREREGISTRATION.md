@@ -208,6 +208,22 @@ after that session starts and the 2-minute turn spacing pushed the session past 
   re-run. A history reaching a later day than its question stays never-replayable (none in the slice).
 - Reported per question type with the moved questions marked, so a reader can drop them.
 
+**Revision 15 — APPROVED by the maintainer 2026-11-14:** **the cloud work runs in a fixed order of
+importance; nothing is dropped.** The plan's allowance is metered (revision 13), and the remaining FINAL
+work was sized at ~$45–65 against $22 left in the month, so what runs first is a decision:
+1. **Main results** — the answers to every main condition, then the background audits and the grades.
+2. **Special cases, at the end of FINAL** — the long/full-context conditions (`long_context`,
+   LongMemEval-S's `full_context` and `all_evidence`) and the BEAM full-history upper bound: their answers
+   go into the same answer folders afterwards, and a second grading pass scores only them, into the same
+   reports (each grader takes `--exclude-conditions` on the first pass; a rerun scores only what is
+   missing). Where these answers already exist (our histories; part of BEAM 128K) they are graded in the
+   second pass.
+3. **Z4** (paper 3's memory systems through LSREP) — confirmed by the maintainer the same day.
+4. **Second-model checks, last** — the cloud-answerer subset and the cross-family judge. They test the
+   main result's dependence on one model family; they are not the main result.
+Results, conditions, judges and measures are unchanged. `experiments/final/cloud_tier.py --tier` lists each
+tier's runnable stages; revision 13's answer list (`ready_answers.py`) now offers tier 1 only.
+
 ## 1. The system and the data are frozen
 - ICE at the commit recorded at freeze (after Z2's fix pass and the D9 simplification pass).
 - Datasets (how they are reported: §3, revised 2026-10-28): LSREP private — A, SW, LAP, ICE2 (held out; ICE2 added in revision 4)
