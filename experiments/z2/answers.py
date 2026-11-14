@@ -297,7 +297,10 @@ def run(units_dir, out, *, generate, meta, say=print, reload_env=None, workers=1
                              f"this run answers with {meta.get('model')} — move the old file aside first")
     units = load_units(units_dir, conditions, checkpoints)
     index = {f"{c}|{a}": prompt_sha(m) for c, a, m, _ in units}
-    if checkpoints is not None and (out / "index.json").exists():   # a partial pass keeps earlier entries
+    if (out / "index.json").exists():
+        # a partial pass keeps earlier entries: by checkpoint (FINAL streaming), or by condition
+        # (FINAL revision 15: main conditions answered first, long/full context into the same folder
+        # later — a rewrite would have dropped the main answers from every grader's index)
         index = {**json.loads((out / "index.json").read_text())["index"], **index}
     prompts = {prompt_sha(m): m for _, _, m, _ in units}
     sessions = {prompt_sha(m): s for _, _, m, s in units if s}
