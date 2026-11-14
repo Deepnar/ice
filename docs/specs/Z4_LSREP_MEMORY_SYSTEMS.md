@@ -78,6 +78,17 @@ is LSREP's evolving answer key: a question asked twice at two checkpoints may ha
   found through `read_passes.unit_path`), with the system's memories in the evidence position —
   exactly as plain search (`bare_vector`) and FINAL's LoCoMo baselines. ICE and each system then differ
   **only in the memory**.
+- **Checked on the real inputs (2026-11-14, before sealing):** Z4 reads the same asks files as FINAL's
+  reads (byte-identical, 14 histories), 1,698 asks, every one on a session end of FINAL's clock and every
+  one with FINAL's `recent_only` frame; on 70 sampled asks a wrapped prompt equals FINAL's `bare_vector`
+  prompt in every message but the evidence text (same position, same header and acknowledgement).
+  Answerer Muse 1.2 and judge Muse 1.3, as FINAL.
+- **No-memory controls (fixed 2026-11-14):** a system's folder holds only its own replies, so grade.py's
+  controls had no `recent_only` reply to compare with and would have come out **empty** for every system
+  while ICE has them. grade.py now takes `--baseline-units/--baseline-answers` (FINAL's read and answers of
+  the history): FINAL's recent-only control replies join the controls and their planned count, nothing
+  else — the comparison ICE's conditions get, and FINAL's LoCoMo baselines already get. All 178 control
+  asks have a complete FINAL recent-only reply.
 - Answerer, grading (grade-2), judges, cloud streaming: FINAL's — **LSREP's grader**, unchanged but
   for one list: its memory check (do the retrieved pieces carry the answer; context precision) now
   names the three systems beside plain search.
@@ -131,6 +142,16 @@ checkpoint loop over `run_baseline.py`'s plugs), `experiments/z4/run_z4.py` (the
 `tests/smoke/test_z4_lsrep.py`, `experiments/final/baselines/check_sources.py`. Only the three systems
 run: plain search, recent-only and long context are FINAL's and are not repeated. Checked on the real inputs: all 14 histories' 1,698 asks land on
 session ends of FINAL's clock (6,869 exchanges; B's 154 asks = FINAL's).
+
+**Open before sealing (maintainer):** Graphiti's temperature. Its `LLMConfig` sets none, so it runs at
+the library's default, **1** — FINAL's LoCoMo Graphiti run already did — while Mem0 and A-Mem run at 0.
+Keep 1 (matches the LoCoMo run) or set 0 (matches the other systems; the LoCoMo run then differs and says
+so).
+
+**Run from the worktree:** its `logs` is a link to main's `logs` (FINAL's reads, the asks, the backup), and
+`experiments/final/baselines/.venv` a link to main's baselines environment; both are git-excluded. Older
+scripts' privacy guard rejects paths under the linked `logs` in tests (31 such tests fail in the worktree,
+pass in main); no Z4 code path uses that guard.
 
 **Open before the full run:**
 1. The live slice (§7), every phase, through `run_z4.py run --limit`; its rates replace the meter's
