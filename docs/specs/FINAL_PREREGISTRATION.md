@@ -171,6 +171,59 @@ read or replayed changes.**
   stratum, never pooled away. Disagreement on never-said answers is reported as a limit of NSR and SCA, not
   corrected after the fact. Human grades still never enter an aggregate.
 
+**Revision 13 — APPROVED by the maintainer 2026-11-09, before any FINAL answer:** **cloud answers may start
+before the feedback window closes; grading, and any look at what FINAL produced, still wait for it.** The
+cloud plan (Go Plus) is metered in 5-hour, weekly and monthly allowances: a week's unused allowance is lost,
+and the monthly one resets about 4 December. Holding all cloud work until the window closes leaves about two
+and a half weekly allowances before that reset instead of three and a half, and answering — the long-context
+prompts above all — is most of FINAL's cloud tokens. Revision 9's hold is narrowed to grading:
+- **What may start, from 13 November:** only the answer stages (`cloud-answers-<history>`) of histories whose
+  read passes are complete, run by name in their own lane
+  (`run_final.py run --name main --lane cloud --only cloud-answers-…`). Not `stream_cloud.py`, which grades
+  as it answers.
+- **Still held until the window closes:** every grade stage (correctness, claims, controls, ranking, context
+  credit), the audits, the cloud-answerer subset and the cross-family judge, and `stream_cloud.py`.
+- **Blindness is unchanged** (revisions 9 and 11): no answer is read — by the maintainer or an assistant —
+  until the window closes; checks report counts only (answers written, failures), never content.
+- **Feedback still changes the experiment.** A reply before the window closes that changes a question, a
+  condition, a prompt frame, the answerer or a baseline discards and re-answers exactly the stages it touches,
+  recorded as a revision; the allowance spent on discarded answers is an accepted cost. A change to measures,
+  judging or reporting costs nothing, since nothing is graded yet.
+- **The window itself is unchanged:** it closes on 20 November — the date the briefing gave its readers — or
+  earlier once every reply is in. One reply so far (revision 12).
+
+**Revision 14 — APPROVED by the maintainer 2026-11-14, before any LongMemEval-S answer:** **all 100
+LongMemEval-S questions are replayed; a question asked on its history's last day is asked just after the
+replayed history.** The replay dropped as "never replayable" any question whose time was not after the
+replayed history's end — 23 of the pinned 100 (11 of the 26 temporal-reasoning), found 2026-11-13 when the
+stage was first metered in turns; §1's "100 instances" was not being met, and the stage could never have
+finished. All 23 are asked on the same calendar day as their last session: in 9 the question comes minutes
+after that session starts and the 2-minute turn spacing pushed the session past it; in 14 LongMemEval dates
+1–44 same-day sessions after the question (some of them answer sessions). From now on:
+- A question on its history's last day is asked 2 minutes after the replayed history's last turn — always
+  on its own date (median move 268 minutes, at most 1,283; 2 not moved). Where the 2-minute spacing would
+  carry that past midnight, the question's turns are spaced 60, 30 or 10 seconds apart instead (6 of the
+  23); `done.json` records `question_time_moved_minutes` and `turn_gap_seconds` for every question.
+- The 77 questions already replayable are unchanged byte for byte (layouts compared old vs new); none is
+  re-run. A history reaching a later day than its question stays never-replayable (none in the slice).
+- Reported per question type with the moved questions marked, so a reader can drop them.
+
+**Revision 15 — APPROVED by the maintainer 2026-11-14:** **the cloud work runs in a fixed order of
+importance; nothing is dropped.** The plan's allowance is metered (revision 13), and the remaining FINAL
+work was sized at ~$45–65 against $22 left in the month, so what runs first is a decision:
+1. **Main results** — the answers to every main condition, then the background audits and the grades.
+2. **Special cases, at the end of FINAL** — the long/full-context conditions (`long_context`,
+   LongMemEval-S's `full_context` and `all_evidence`) and the BEAM full-history upper bound: their answers
+   go into the same answer folders afterwards, and a second grading pass scores only them, into the same
+   reports (each grader takes `--exclude-conditions` on the first pass; a rerun scores only what is
+   missing). Where these answers already exist (our histories; part of BEAM 128K) they are graded in the
+   second pass.
+3. **Z4** (paper 3's memory systems through LSREP) — confirmed by the maintainer the same day.
+4. **Second-model checks, last** — the cloud-answerer subset and the cross-family judge. They test the
+   main result's dependence on one model family; they are not the main result.
+Results, conditions, judges and measures are unchanged. `experiments/final/cloud_tier.py --tier` lists each
+tier's runnable stages; revision 13's answer list (`ready_answers.py`) now offers tier 1 only.
+
 ## 1. The system and the data are frozen
 - ICE at the commit recorded at freeze (after Z2's fix pass and the D9 simplification pass).
 - Datasets (how they are reported: §3, revised 2026-10-28): LSREP private — A, SW, LAP, ICE2 (held out; ICE2 added in revision 4)

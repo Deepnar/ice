@@ -170,3 +170,22 @@ def test_r7_switches_off_d9_parts_the_way_z2_measured_them(tmp_path):
     path.write_text(json.dumps(dict(settings={}, off=["temporal"])))
     with pytest.raises(ValueError, match="existing switches only"):
         R.r7_condition(path)
+
+
+def test_s9s_always_retrieve_arm_is_the_real_decision_with_only_retrieve_set():
+    """FINAL 2026-11-07: a two-field stand-in crashed every S9 read at production_parity.build's
+    dict(decision.breakdown). The arm must carry every field the real decision carries."""
+    import dataclasses
+
+    from experiments.z2 import read_passes as R
+    from src.api.config import settings
+    from src.api.memory_decision import MemoryDecision, decide_memory_retrieval
+    from src.classifier.schemas import ClassificationResult
+    quiet = ClassificationResult(topic_tags=[], intent_tags=[], context_reliance="Self_Contained", raw_probs=[0.0] * 27,
+                                 max_confidence=0.9, prompt="hi", p_ltm=0.01, p_rts=0.0, ctx_confidence=0.9)
+    args = dict(turn_count=3, total_tokens=200.0, settings=settings)
+    real = decide_memory_retrieval(quiet, **args)
+    forced = R.always_retrieve(decide_memory_retrieval)(quiet, **args)
+    assert isinstance(forced, MemoryDecision) and forced.retrieve is True and real.retrieve is False
+    assert {f.name for f in dataclasses.fields(forced)} == {f.name for f in dataclasses.fields(real)}
+    assert forced.p_need_mem == real.p_need_mem and dict(forced.breakdown) == dict(real.breakdown)   # the crash site

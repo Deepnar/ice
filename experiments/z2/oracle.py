@@ -57,6 +57,7 @@ def select_dataset(name):
     key, POLICY = DATASETS[name]
     DATA, DATASET = ROOT / "experiments/lme/data" / key, name
 TURN_GAP = timedelta(minutes=2)
+GAP_FALLBACKS = [timedelta(minutes=1), timedelta(seconds=30), timedelta(seconds=10), timedelta(seconds=1)]
 CONDITIONS = ("full", "warm_vector", "recent_only", "bare_vector", "all_evidence")
 ARMS = {"full": "full", "warm_vector": "vector_only", "recent_only": "recent_only"}
 # FINAL's LongMemEval-S slice (2026-10-28): run the way LongMemEval's own field runs it — ICE,
@@ -121,8 +122,9 @@ def pairs(session):
     return out
 
 
-def layout(inst):
-    """Sessions sorted by date as seed_v3 conversations, plus the question time."""
+def layout(inst, gap=TURN_GAP):
+    """Sessions sorted by date as seed_v3 conversations, plus the question time. *gap*: the time
+    between turns (TURN_GAP; smaller only to keep a same-day question on its own date, below)."""
     sessions, answer_sessions = [], set(inst.get("answer_session_ids") or [])
     for index, messages in enumerate(inst["haystack_sessions"]):
         sessions.append(dict(index=index, session_id=inst["haystack_session_ids"][index],
@@ -136,21 +138,39 @@ def layout(inst):
     conversations, evidence, previous_end = {}, [], None
     for k, s in enumerate(sessions):
         slug = f"lme{k:02d}"
-        start = s["start"] if previous_end is None or s["start"] > previous_end else previous_end + TURN_GAP
+        start = s["start"] if previous_end is None or s["start"] > previous_end else previous_end + gap
         rows = []
         for n, (user, assistant, marked) in enumerate(s["pairs"], 1):
-            rows.append(dict(turn_number=n, timestamp=start + (n - 1) * TURN_GAP, ts_provenance="original",
+            rows.append(dict(turn_number=n, timestamp=start + (n - 1) * gap, ts_provenance="original",
                              prompt=user, response=assistant))
             if marked:
                 evidence.append(dict(slug=slug, turn=n, session_id=s["session_id"]))
         conversations[slug] = rows
         previous_end = rows[-1]["timestamp"] if rows else previous_end
     asked = parse_date(inst["question_date"])
-    return dict(conversations=conversations, evidence=evidence, question_time=asked,
+    question_time, moved = asked, None
+    if previous_end is not None and asked <= previous_end and sessions \
+            and asked.date() >= sessions[-1]["start"].date():
+        # FINAL revision 14 (2026-11-14): LongMemEval asks on its history's LAST DAY and gives that day's
+        # sessions hours, some after the question (evidence among them), and our 2-minute turn spacing
+        # pushes a session past a question asked minutes after it starts — 23 of FINAL's 100 were
+        # dropped this way. Same day: ask just after the replayed history ends (the date is unchanged;
+        # LongMemEval itself feeds every haystack session). A later day stays never-replayable.
+        question_time = previous_end + gap
+        if question_time.date() != asked.date():
+            # the spaced-out turns run past midnight: pack them closer so the question keeps its date
+            # (a day off changes a temporal question's answer); 6 of the 23, all others unchanged
+            smaller = [g for g in GAP_FALLBACKS if g < gap]
+            if smaller:
+                return layout(inst, smaller[0])
+            question_time = previous_end            # nothing fits: stays never-replayable below
+        moved = round((question_time - asked).total_seconds() / 60)
+    return dict(conversations=conversations, evidence=evidence, question_time=question_time,
+                question_time_moved_minutes=moved, turn_gap_seconds=int(gap.total_seconds()),
                 sessions=[dict(slug=f"lme{k:02d}", session_id=s["session_id"], start=s["start"].isoformat(),
                                evidence=s["session_id"] in answer_sessions)
                           for k, s in enumerate(sessions)],
-                empty_sessions=empty, eligible=previous_end is None or asked > previous_end)
+                empty_sessions=empty, eligible=previous_end is None or question_time > previous_end)
 
 
 def ask_of(inst):
@@ -171,8 +191,40 @@ def wipe(engine):
         conn.execute(text("TRUNCATE " + ", ".join(f'"{t}"' for t in Base.metadata.tables) + " RESTART IDENTITY CASCADE"))
 
 
-def replay(inst, plan, directory):
-    """Every session through seed_v3.run; overdue maintenance at the question time."""
+def resumable(directory):
+    """An unfinished question that left a durable checkpoint: seed_v3 saves the store at the end
+    of every session, so a stop loses at most the session in flight, not the whole question."""
+    return (directory / "seed.recovery" / "current.json").exists() and (directory / "seed.jsonl").exists()
+
+
+def checkpoint_turns(directory):
+    """Turns the last durable checkpoint holds — where a resume really continues from (the trace
+    may run past it; seed_v3 cuts the trace back to it)."""
+    recovery = directory / "seed.recovery"
+    generation = json.loads((recovery / "current.json").read_text())["generation"]
+    return sum(json.loads((recovery / generation / "recovery.json").read_text())["state"]["completed"].values())
+
+
+def replay_finished(directory):
+    """The trace ends in seed_v3's `complete` event: the stop came during the reads."""
+    with (directory / "seed.jsonl").open() as trace:
+        return any('"event": "complete"' in line for line in trace)
+
+
+def restore_final(directory):
+    """The reads write a query conversation into the store; put back the replay's last checkpoint
+    (taken after the question-time maintenance) before the reads run again."""
+    from scripts.z1 import snapshot
+    generation = json.loads((directory / "seed.recovery" / "current.json").read_text())["generation"]
+    with patch.object(snapshot, "SNAPDIR", directory / "seed.recovery" / generation):
+        if snapshot.restore("store"):
+            raise RuntimeError("could not restore the finished replay's store")
+
+
+def replay(inst, plan, directory, resume=False):
+    """Every session through seed_v3.run; overdue maintenance at the question time. *resume*
+    continues from the last durable checkpoint (seed_v3 --resume: restores the store, cuts the
+    trace back to it); the checkpoint identity refuses a changed writer, settings or input."""
     from scripts.z1 import seed_v3
     from experiments.z2.replay import boundary_clock
     convs = plan["conversations"]
@@ -189,7 +241,7 @@ def replay(inst, plan, directory):
                      dict(context, stage="question_time"))
         return result
 
-    args = SimpleNamespace(out=str((directory / "seed.jsonl").relative_to(ROOT)), resume=False, checkpoint_every=100_000,
+    args = SimpleNamespace(out=str((directory / "seed.jsonl").relative_to(ROOT)), resume=resume, checkpoint_every=100_000,
                            checkpoint_dir=str((directory / "seed.recovery").relative_to(ROOT)),
                            worker_failure_policy="continue", development_repeat_review=None, limit=0,
                            conversation=None, no_maintenance=False, no_probe_controls=True, probe_panel="immediate")
@@ -295,6 +347,7 @@ def run(out, *, limit=None, only=None, shard=None):
         instances = [i for i in instances if i["question_id"] in only]
     if limit:
         instances = instances[:limit]
+    write_turn_plan(out, instances)
     if shard:
         instances = [inst for k, inst in enumerate(instances) if k % shard[1] == shard[0]]
     engine = create_engine(settings.database_url)
@@ -312,28 +365,100 @@ def run(out, *, limit=None, only=None, shard=None):
             # (a failure made the runner relaunch S12 forever; 44 of 500, 2026-10-29)
             skipped.append(dict(question_id=inst["question_id"], reason="question date is not after the history"))
             continue
-        if directory.exists():
-            shutil.rmtree(directory)                 # an unfinished attempt: start the question afresh
-        directory.mkdir(parents=True)
+        resume = directory.exists() and resumable(directory)
+        before = checkpoint_turns(directory) if resume else 0
+        if directory.exists() and not resume:
+            shutil.rmtree(directory)                 # no checkpoint yet: nothing to continue from
+        directory.mkdir(parents=True, exist_ok=True)
         try:
-            wipe(engine)
-            replay(inst, plan, directory)
+            if resume:
+                print(f"resuming {inst['question_id']} after turn {before} (its last saved session)", flush=True)
+                try:
+                    if replay_finished(directory):
+                        restore_final(directory)
+                    replay(inst, plan, directory, resume=True)
+                except ValueError as exc:
+                    # the checkpoint refused (changed writer, settings or trace): said every time
+                    print(f"WARNING: {inst['question_id']} cannot resume ({exc}); replaying it from turn 1",
+                          flush=True)
+                    shutil.rmtree(directory)
+                    directory.mkdir(parents=True)
+                    before = 0
+                    wipe(engine)
+                    replay(inst, plan, directory)
+            else:
+                wipe(engine)
+                replay(inst, plan, directory)
             reader = reader or Reader()
             decay = read(inst, plan, out, reader)
         except Exception as exc:                     # this question only; the next run retries it
             failures.append(dict(question_id=inst["question_id"], reason=f"{type(exc).__name__}: {exc}"[:500]))
             continue
-        done.write_text(json.dumps(dict(policy=POLICY, question_id=inst["question_id"],
-                                        turns=sum(len(r) for r in plan["conversations"].values()),
+        turns = sum(len(r) for r in plan["conversations"].values())
+        done.write_text(json.dumps(dict(policy=POLICY, question_id=inst["question_id"], turns=turns,
                                         sessions=len(plan["conversations"]),
                                         empty_sessions=len(plan["empty_sessions"]), evidence_decay=decay,
-                                        seconds=round(time.time() - started)), default=str) + "\n")
+                                        seconds=round(time.time() - started),
+                                        replayed_turns=turns - before, resumed_after=before,
+                                        question_time_moved_minutes=plan["question_time_moved_minutes"],
+                                        turn_gap_seconds=plan["turn_gap_seconds"]),
+                                   default=str) + "\n")
         print(json.dumps(dict(question=inst["question_id"], seconds=round(time.time() - started),
                               evidence_decay=decay), default=str), flush=True)
     suffix = f"-{shard[0]}" if shard else ""
     (out / f"failures{suffix}.json").write_text(json.dumps(failures, indent=1) + "\n")
     (out / f"skipped{suffix}.json").write_text(json.dumps(skipped, indent=1) + "\n")
     return failures
+
+
+def write_turn_plan(out, instances):
+    """turn_plan.json: every replayable question and its turn count, so a meter can count turns —
+    a question is ~250 turns and ~2.5 h, too coarse to watch. Every worker writes the same file."""
+    plan = {}
+    for inst in instances:
+        laid = layout(inst)
+        if laid["eligible"]:
+            plan[inst["question_id"]] = sum(len(r) for r in laid["conversations"].values())
+    path = Path(out) / "turn_plan.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp = path.with_name(f".turn_plan.{os.getpid()}.tmp")
+    temp.write_text(json.dumps(plan, indent=1, sort_keys=True) + "\n")
+    temp.replace(path)
+
+
+def written_turns(directory):
+    """Turns this question's trace has written (a resumed trace was cut back to its checkpoint)."""
+    trace = Path(directory) / "seed.jsonl"
+    if not trace.exists():
+        return 0
+    with trace.open() as source:
+        return sum(1 for line in source if '"event": "written"' in line)
+
+
+def turn_progress(out):
+    """Turns and questions done, from files only: finished questions count all their turns, an
+    unfinished one the turns its trace has written. Totals come from turn_plan.json (None until a
+    run has written it). seconds_per_turn: median over finished questions of seconds per turn
+    replayed in that attempt, one worker's pace."""
+    out = Path(out)
+    path = out / "turn_plan.json"
+    plan = json.loads(path.read_text()) if path.exists() else {}
+    turns = questions = 0
+    paces = []
+    for directory in (out / "instances").glob("*") if (out / "instances").exists() else []:
+        done = directory / "done.json"
+        if done.exists():
+            record = json.loads(done.read_text())
+            questions += 1
+            turns += record["turns"]
+            replayed = record.get("replayed_turns", record["turns"])
+            if replayed >= 50:                       # a short resumed tail is mostly the reads
+                paces.append(record["seconds"] / replayed)
+        else:
+            turns += written_turns(directory)
+    paces.sort()
+    return dict(turns=turns, total_turns=sum(plan.values()) or None, questions=questions,
+                total_questions=len(plan) or None, seconds_per_turn=paces[len(paces) // 2] if paces else None)
 
 
 def progress(out, total=500):
@@ -345,7 +470,7 @@ def progress(out, total=500):
 
 # ── grading ─────────────────────────────────────────────────────────────────
 
-def grade_oracle(units, answers, out, *, ask, ask_text, upstream_only=False):
+def grade_oracle(units, answers, out, *, ask, ask_text, upstream_only=False, exclude=()):
     """Upstream LongMemEval yes/no (its prompts, verbatim) and the qualified Muse grade.
     *upstream_only* (FINAL's LongMemEval-S, 2026-10-28): LongMemEval's own judge only, as the
     field reports it."""
@@ -359,6 +484,8 @@ def grade_oracle(units, answers, out, *, ask, ask_text, upstream_only=False):
     instances = {i["question_id"]: i for i in load_instances()}
     for path in sorted(Path(units).glob("units/*/*.json")):
         unit = json.loads(path.read_text())
+        if unit["condition"] in exclude:         # FINAL revision 15: graded in a later pass
+            continue
         answer = rows.get(index.get(f"{unit['condition']}|{unit['ask']['id']}"))
         if answer:
             contexts.append((unit, answer))
@@ -488,6 +615,8 @@ def main() -> int:
     g.add_argument("--answers", type=Path, required=True)
     g.add_argument("--out", type=Path, required=True)
     g.add_argument("--upstream-only", action="store_true", help="LongMemEval's own judge only (FINAL)")
+    g.add_argument("--exclude-conditions", default="",
+                   help="conditions not graded in this pass (FINAL revision 15); a later pass grades the rest")
     args = parser.parse_args()
     select_dataset(args.dataset)
     global RESCUE_READ
@@ -509,7 +638,8 @@ def main() -> int:
         ask = judge_caller(calls, generator(args.judge).generate, metadata(args.judge), "lme-oracle", role=args.judge)
         ask_text = text_caller(calls, generator(args.judge).generate, metadata(args.judge), "ice-z2-lme-oracle-upstream")
         _, pending = grade_oracle(args.units, args.answers, out, ask=ask, ask_text=ask_text,
-                                  upstream_only=args.upstream_only)
+                                  upstream_only=args.upstream_only,
+                                  exclude=tuple(c for c in args.exclude_conditions.split(",") if c))
         return 3 if pending else 0
     if args.workers > 1 and not args.shard:
         import signal

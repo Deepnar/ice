@@ -1,0 +1,122 @@
+"""Pre-registration revision 15: FINAL's cloud work runs in tiers — main results, then the long/full-context
+special cases, then (after Z4) the second-model checks. The special answers go into the main stages'
+folders later, and a second grading pass scores only them; each stage keeps its own finished mark."""
+
+import json
+from types import SimpleNamespace as NS
+
+from experiments.final import cloud_tier as CT
+from experiments.final import ready_answers as RA
+from experiments.final import run_final as F
+from experiments.z2 import answers as A
+from experiments.z2 import read_passes as R
+
+
+def units(root, rows):
+    for cond, ask, text in rows:
+        R.write_unit(R.unit_path(root, cond, ask), dict(condition=cond, ask=dict(id=ask, kind="question"),
+                                                        stage=dict(prompt_messages=[dict(role="user", content=text)])))
+    return root
+
+
+def test_a_later_pass_by_condition_keeps_the_earlier_answers_in_the_index(tmp_path):
+    src = units(tmp_path / "read", [("full_default", "a", "q1"), ("long_context", "a", "q1 long")])
+    gen = lambda messages, **_: NS(text="ans", usage={})
+    A.run(src, tmp_path / "ans", generate=gen, meta={}, say=lambda *_: None, conditions=["full_default"])
+    A.run(src, tmp_path / "ans", generate=gen, meta={}, say=lambda *_: None, conditions=["long_context"])
+    index = json.loads((tmp_path / "ans" / "index.json").read_text())["index"]
+    assert set(index) == {"full_default|a", "long_context|a"}      # the rewrite used to drop full_default
+
+
+def _answered(tmp_path):
+    src = units(tmp_path / "read", [("full_default", "a", "q1"), ("long_context", "a", "q1 long")])
+    A.run(src, tmp_path / "ans", generate=lambda m, **_: NS(text="ans", usage={}), meta={}, say=lambda *_: None)
+    return src, tmp_path / "ans"
+
+
+def test_the_beam_and_locomo_graders_leave_excluded_conditions_for_the_later_pass(tmp_path):
+    from experiments.beam import grade as BG
+    from experiments.locomo import grade as LG
+    src, ans = _answered(tmp_path)
+    for grader in (BG, LG):
+        assert {u["condition"] for u, _ in grader.contexts(src, ans)} == {"full_default", "long_context"}
+        assert {u["condition"] for u, _ in grader.contexts(src, ans, ("long_context",))} == {"full_default"}
+
+
+def test_grade_py_leaves_excluded_conditions_for_the_later_pass(tmp_path):
+    from experiments.z2 import grade as G
+    src, ans = _answered(tmp_path)
+    occ = tmp_path / "occ.json"
+    occ.write_text("[]")
+    every = G.load(src, ans, None, "X", occurrences=occ)
+    main = G.load(src, ans, None, "X", occurrences=occ, exclude=("long_context",))
+    assert {u["condition"] for u, _, _ in every} == {"full_default", "long_context"}
+    assert {u["condition"] for u, _, _ in main} == {"full_default"}
+
+
+def test_main_and_special_answer_stages_share_a_folder_and_keep_their_own_marks(tmp_path):
+    main = F.tiered_answers("BEAM-100K-1", 60, F.BEAM_ANSWERED, tier="main")
+    special = F.tiered_answers("BEAM-100K-1", 60, F.BEAM_ANSWERED, tier="special")
+    assert (main.key, special.key) == ("cloud-answers-BEAM-100K-1", "cloud-answers-BEAM-100K-1-special")
+    assert main.conditions == ("full_default", "bare_vector") and special.conditions == ("long_context",)
+    ctx = NS(dir=tmp_path)
+    assert main.out(ctx) == special.out(ctx)
+    main.out(ctx).mkdir()
+    (main.out(ctx) / "status.json").write_text(json.dumps(dict(finished=True)))     # answers.py's, last pass
+    assert not main.complete(ctx) and not special.complete(ctx)
+    main.mark(ctx).write_text(json.dumps(dict(finished=True)))
+    assert main.complete(ctx) and not special.complete(ctx)
+
+
+def test_a_later_grading_pass_counts_only_its_own_mark(tmp_path):
+    main = F.beam_grade("BEAM-100K-1", exclude=F.SPECIAL)
+    later = F.beam_grade("BEAM-100K-1", stage_key="grade-BEAM-100K-1-special")
+    ctx = NS(dir=tmp_path)
+    assert main.out(ctx) == later.out(ctx)
+    main.out(ctx).mkdir()
+    (main.out(ctx) / "status.json").write_text(json.dumps(dict(finished=True)))
+    assert main.complete(ctx) and not later.complete(ctx)
+    assert "--exclude-conditions" in main.cmd_args(ctx, main.out(ctx))
+    assert "--exclude-conditions" not in later.cmd_args(ctx, later.out(ctx))
+
+
+def test_the_cloud_order_is_main_then_special_then_second_model():
+    keys = [s.key for s in F.final_stages() if CT.tier_of(s.key)]
+    order = [CT.TIERS.index(CT.tier_of(k)) for k in keys]
+    assert order == sorted(order)                      # main answers, main grades, special, second model
+    assert "cloud-answers-LOCOMO-special" in keys and "grade-lmes-special" in keys and "grade-B-special" in keys
+    assert keys[-1].startswith("crossjudge-") and "subset" in keys
+
+
+def stage(key, needs=(), done=False):
+    return NS(key=key, needs=tuple(needs), complete=lambda ctx, d=done: d)
+
+
+def test_revision_13s_answer_list_and_the_tiers_never_offer_a_special_stage_early():
+    stages = [stage("local-read-B", done=True), stage("cloud-answers-B", ["local-read-B"]),
+              stage("cloud-answers-B-special", ["local-read-B"]), stage("grade-B", ["cloud-answers-B"]),
+              stage("grade-B-special", ["grade-B"]), stage("subset", ["grade-B"])]
+    assert RA.ready(None, stages) == ["cloud-answers-B"]
+    assert CT.ready(None, stages, "main-answers") == ["cloud-answers-B"]
+    assert CT.ready(None, stages, "special") == ["cloud-answers-B-special"]
+    assert CT.ready(None, stages, "second-model") == []
+
+
+def test_the_longmemeval_grader_leaves_full_context_for_the_later_pass(tmp_path, monkeypatch):
+    from experiments.z2 import oracle as O
+    inst = dict(question_id="q1", haystack_sessions=[[dict(role="user", content="my dog is Rex", has_answer=True)]])
+    monkeypatch.setattr(O, "load_instances", lambda: [inst])
+    ask = dict(id="q1", type="single-session-user", question="dog?", answer="Rex", abstention=False)
+    answers = tmp_path / "answers"
+    answers.mkdir()
+    rows = [dict(prompt_sha256="a", finish="complete", text="Rex"), dict(prompt_sha256="b", finish="complete", text="Rex")]
+    (answers / "answers.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    (answers / "index.json").write_text(json.dumps(dict(index={"full|q1": "a", "full_context|q1": "b"})))
+    for cond in ("full", "full_context"):
+        R.write_unit(R.unit_path(tmp_path / "units", cond, "q1"), dict(condition=cond, ask=ask))
+    yes = lambda prompt: "yes"
+    first, _ = O.grade_oracle(tmp_path / "units", answers, tmp_path / "out", ask=None, ask_text=yes,
+                              upstream_only=True, exclude=("full_context",))
+    assert set(first) == {"full|q1"}
+    later, _ = O.grade_oracle(tmp_path / "units", answers, tmp_path / "out", ask=None, ask_text=yes, upstream_only=True)
+    assert set(later) == {"full|q1", "full_context|q1"}

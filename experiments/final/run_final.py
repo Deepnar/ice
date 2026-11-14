@@ -55,6 +55,20 @@ BEAM_ANSWERED = ("full_default", "bare_vector", "long_context")
 LOCOMO_ANSWERED = ("full_default", "full_b2000", "bare_vector", "long_context",
                    "recent_only:control")     # the no-memory answer, for the controls only (revision 5: NMH)
 LMES_ANSWERED = ("full", "bare_vector", "full_context", "all_evidence")    # oracle.py's ICE is `full`
+# Revision 15 (maintainer, 2026-11-14): the cloud work runs in tiers — (1) the main results, answers
+# then grades; (2) the long/full-context special cases, answered and graded at the end of FINAL;
+# (3) Z4; (4) the second-model checks (the cloud-answerer subset, the cross-family judge). These
+# conditions are tier 2: their answers go into the same folders later, and a second grading pass
+# scores only them. Nothing is dropped; only the order changes.
+SPECIAL = ("long_context", "full_context", "all_evidence")
+
+
+def main_of(conditions):
+    return tuple(c for c in conditions if c.split(":")[0] not in SPECIAL)
+
+
+def special_of(conditions):
+    return tuple(c for c in conditions if c.split(":")[0] in SPECIAL)
 # Pre-registration §6 (maintainer, 2026-10-28): the answerer itself, Muse 1.2, within its own
 # 1,048,576-token window — one model answers every condition. Set to None to make the stages wait.
 UPPER_BOUND = dict(answerer="muse12", window=1_048_576)
@@ -162,6 +176,52 @@ def answers(history, planned, repeat="", conditions=None):
     return Z.Answers(history, key=f"cloud-answers-{history}{repeat}", title=f"answers {history}{repeat}",
                      units_key=f"local-read-{history}{repeat}", needs=(f"local-read-{history}{repeat}",),
                      planned=planned, conditions=conditions)
+
+
+class FinalAnswers(Z.Answers):
+    """One tier's answers (revision 15). The main and special stages of a dataset answer into ONE
+    folder (*out_key*), so its grader sees every answer; each stage keeps its own finished mark
+    (status-<key>.json), since answers.py's status.json speaks only for the last pass."""
+
+    def __init__(self, history, *, out_key=None, **kwargs):
+        super().__init__(history, **kwargs)
+        self.out_key = out_key
+
+    def out(self, ctx):
+        return ctx.dir / (self.out_key or self.key)
+
+    def mark(self, ctx):
+        return self.out(ctx) / f"status-{self.key}.json"
+
+    def complete(self, ctx):
+        mark = self.mark(ctx)
+        return mark.exists() and json.loads(mark.read_text()).get("finished") is True
+
+    def run(self, ctx):
+        log_path = ctx.dir / f"{self.key}.log"
+
+        def attempt():
+            status = self.out(ctx) / "status.json"
+            status.unlink(missing_ok=True)
+            cmd = [sys.executable, "experiments/z2/answers.py", "--units", str(self.units(ctx).relative_to(ROOT)),
+                   "--out", str(self.out(ctx).relative_to(ROOT)), "--answerer", self.answerer] \
+                + (["--conditions", ",".join(self.conditions)] if self.conditions else [])
+            rc = ctx.run_child(cmd, log_path)
+            if rc == 0 and status.exists() and json.loads(status.read_text()).get("finished") is True:
+                self.mark(ctx).write_text(status.read_text())
+            return rc, Z._tail(log_path)
+
+        return Z.run_with_retries(ctx, self.key, attempt, lambda: self.done(ctx), lambda: self.complete(ctx))
+
+
+def tiered_answers(history, planned, conditions, *, tier, units_key=None, needs=None):
+    """The main (tier 1) or special (tier 2) answer stage of one history; both write cloud-answers-<history>."""
+    folder = f"cloud-answers-{history}"
+    picked = main_of(conditions) if tier == "main" else special_of(conditions)
+    key = folder if tier == "main" else f"{folder}-special"
+    return FinalAnswers(history, key=key, out_key=folder, title=f"answers {history}" + ("" if tier == "main" else " (special)"),
+                        units_key=units_key or f"local-read-{history}", needs=needs or (units_key or f"local-read-{history}",),
+                        planned=max(1, round(planned * len(picked) / max(1, len(conditions)))), conditions=picked)
 
 
 def references(history):
@@ -414,19 +474,48 @@ class LongMemEvalS(Z.Oracle):
     """The pinned 100-instance LongMemEval-S slice (experiments/z2/oracle.py --dataset s)."""
 
     SLICE = ROOT / "experiments/lme/final_slice.json"
+    WORKERS = int(os.environ.get("Z2_S12_WORKERS", "2"))
 
     def __init__(self):
         super().__init__()
-        self.key, self.title, self.estimate = "local-lmes", "LongMemEval-S slice (replay + reads)", 3_500.0
+        # metered in TURNS (2026-11-13): a question is ~250 turns and ~2.5 h, so a question meter
+        # sat at 0/100 for hours; the title carries the question count. Estimate: the first two
+        # questions took 33-38 s a turn per worker, two workers side by side.
+        self.key, self.unit, self.estimate = "local-lmes", "turns", 17.0
+        self._questions = None
+
+    @property
+    def title(self):
+        q = self._questions
+        return f"LongMemEval-S, {q[0]}/{q[1]} questions" if q else "LongMemEval-S slice (replay + reads)"
+
+    @title.setter
+    def title(self, value):
+        pass                                         # the dataclass sets one; this one is computed
 
     def database(self, ctx):
         return f"ice_final_{safe(ctx.name)}_lmes"
 
+    def _progress(self, ctx):
+        from experiments.z2 import oracle
+        p = oracle.turn_progress(self.out(ctx))
+        size = json.loads(self.SLICE.read_text())["size"]
+        self._questions = (p["questions"], p["total_questions"] or size)
+        return p
+
     def total(self, ctx):
-        return json.loads(self.SLICE.read_text())["size"]
+        return self._progress(ctx)["total_turns"] or 25_000   # until a run writes turn_plan.json
+
+    def done(self, ctx):
+        return self._progress(ctx)["turns"]
+
+    def rate(self, ctx):
+        pace = self._progress(ctx)["seconds_per_turn"]
+        return pace / self.WORKERS if pace else None
 
     def complete(self, ctx):
-        return self.done(ctx) >= self.total(ctx)
+        p = self._progress(ctx)
+        return p["questions"] >= (p["total_questions"] or json.loads(self.SLICE.read_text())["size"])
 
     def run(self, ctx):
         log_path = ctx.dir / f"{self.key}.log"
@@ -445,15 +534,19 @@ class LongMemEvalS(Z.Oracle):
 class FinalGrade(Z.Stage):
     """Cloud judging of one history's answers (experiments/z2/grade.py, or a dataset's own grader)."""
 
-    def __init__(self, key, title, cmd_args, needs, judge="muse", waits=None):
+    def __init__(self, key, title, cmd_args, needs, judge="muse", waits=None, out_key=None):
         super().__init__(key=key, title=title, needs=tuple(needs), unit="calls", estimate=3.0)
-        self.cmd_args, self.judge, self.waits = cmd_args, judge, waits
+        self.cmd_args, self.judge, self.waits, self.out_key = cmd_args, judge, waits, out_key
 
     def missing(self, ctx):
         return self.waits() if self.waits else []
 
     def out(self, ctx):
-        return ctx.dir / self.key
+        return ctx.dir / (self.out_key or self.key)
+
+    def mark(self, ctx):
+        """This stage's own finished mark (revision 15: a later pass grades into the same folder)."""
+        return self.out(ctx) / f"status-{self.key}.json"
 
     # the grader's own count of its work (meter.json: grade.py's judge calls per phase, or the
     # BEAM / LoCoMo graders' answers); done is what its durable results file holds
@@ -477,24 +570,33 @@ class FinalGrade(Z.Stage):
         return 0
 
     def complete(self, ctx):
-        status = self.out(ctx) / "status.json"
+        mark = self.mark(ctx)
+        if mark.exists():
+            return json.loads(mark.read_text()).get("finished") is True
+        if self.out_key and self.out_key != self.key:
+            return False                             # a later pass: only its own mark counts
+        status = self.out(ctx) / "status.json"       # a stage finished before revision 15
         return status.exists() and json.loads(status.read_text()).get("finished") is True
 
     def run(self, ctx):
         log_path = ctx.dir / f"{self.key}.log"
 
         def attempt():
+            status = self.out(ctx) / "status.json"
+            status.unlink(missing_ok=True)
             cmd = [sys.executable, *self.cmd_args(ctx, self.out(ctx)), "--judge", self.judge]
             rc = ctx.run_child(cmd, log_path)
-            if rc == 0 and not (self.out(ctx) / "status.json").exists():
-                (self.out(ctx) / "status.json").write_text(json.dumps(dict(finished=True)) + "\n")
+            if rc == 0 and not status.exists():
+                status.write_text(json.dumps(dict(finished=True)) + "\n")
+            if rc == 0 and json.loads(status.read_text()).get("finished") is True:
+                self.mark(ctx).write_text(status.read_text())
             return rc, Z._tail(log_path)
 
         return Z.run_with_retries(ctx, self.key, attempt, lambda: self.done(ctx), lambda: self.complete(ctx))
 
 
 def grade_stage(history, repeat="", judge="muse", *, units=None, answers_dir=None, key=None, verdicts_only=False,
-                needs=None, replay=True, waits=None):
+                needs=None, replay=True, waits=None, exclude=(), out_key=None):
     """grade.py with the references and ledger each kind of history uses; the scoring report
     gets the replay's timings and, for B and S9, the background audit (fidelity)."""
     rel = lambda path: str(Z._rel(path))
@@ -509,14 +611,16 @@ def grade_stage(history, repeat="", judge="muse", *, units=None, answers_dir=Non
             extra += ["--audit", rel(ctx.dir / f"audit-{history}" / "bg-audit.json")]
         if verdicts_only:
             extra += ["--verdicts-only"]
+        if exclude:
+            extra += ["--exclude-conditions", ",".join(exclude)]
         return ["experiments/z2/grade.py", "--history", history, "--units", rel(ctx.dir / read),
                 "--answers", rel(ctx.dir / ans), *refs["questions"], *refs["ledger"], *extra, "--out", rel(out)]
     key = key or f"grade-{history}{repeat}"
     return FinalGrade(key, key.replace("-", " "), args, needs or ((ans,) + ((f"audit-{history}",) if audited else ())),
-                      judge, waits)
+                      judge, waits, out_key=out_key)
 
 
-def locomo_grade(key, *, units=None, answers_dir=None, out_key=None, judge="muse"):
+def locomo_grade(key, *, units=None, answers_dir=None, out_key=None, judge="muse", exclude=(), stage_key=None):
     """LoCoMo graded the way memory papers grade it — Mem0's J, F1, BLEU-1 (experiments/locomo/grade.py)
     — plus the no-memory controls against ICE's recent-only replies (revision 5: NMH)."""
     rel = lambda path: str(Z._rel(path))
@@ -526,20 +630,24 @@ def locomo_grade(key, *, units=None, answers_dir=None, out_key=None, judge="muse
     args = lambda ctx, out: ["experiments/locomo/grade.py", "--units", rel(ctx.dir / units),
                              "--answers", rel(ctx.dir / answers_dir),
                              "--occurrences", f"logs/final-locomo/{sid}/occurrences.json", "--out", rel(out),
-                             "--no-memory-units", rel(ctx.dir / ice_units), "--no-memory-answers", rel(ctx.dir / ice_answers)]
+                             "--no-memory-units", rel(ctx.dir / ice_units), "--no-memory-answers", rel(ctx.dir / ice_answers)] \
+        + (["--exclude-conditions", ",".join(exclude)] if exclude else [])
     out_key = out_key or f"grade-{key}"
-    return FinalGrade(out_key, out_key.replace("-", " "), args, (), judge)
+    stage_key = stage_key or out_key
+    return FinalGrade(stage_key, stage_key.replace("-", " "), args, (), judge, out_key=out_key)
 
 
-def beam_grade(key, judge="muse", *, units=None, answers_dir=None, out_key=None):
+def beam_grade(key, judge="muse", *, units=None, answers_dir=None, out_key=None, exclude=(), stage_key=None):
     tier, cid = key.split("-")[1], key.split("-")[2]
     rel = lambda path: str(Z._rel(path))
     units, answers_dir = units or f"local-read-{key}", answers_dir or f"cloud-answers-{key}"
     args = lambda ctx, out: ["experiments/beam/grade.py", "--units", rel(ctx.dir / units),
                              "--answers", rel(ctx.dir / answers_dir),
-                             "--asks", f"logs/final-beam/{tier}/{cid}/asks.json", "--out", rel(out)]
+                             "--asks", f"logs/final-beam/{tier}/{cid}/asks.json", "--out", rel(out)] \
+        + (["--exclude-conditions", ",".join(exclude)] if exclude else [])
     out_key = out_key or f"grade-{key}"
-    return FinalGrade(out_key, out_key.replace("-", " "), args, (), judge)
+    stage_key = stage_key or out_key
+    return FinalGrade(stage_key, stage_key.replace("-", " "), args, (), judge, out_key=out_key)
 
 
 class UpperBuild(Z.Stage):
@@ -731,6 +839,7 @@ def final_stages(limit=None):
            *[WaitFor(f"prep-questions-{k}", f"questions {k} (Z2 S1-S6 chain + review)", HISTORIES[k].path("asks"))
              for k in PRIVATE if k != "B"]]
     local, cloud = [], []
+    special_answers, special_grades = [], []      # revision 15: tier 2, appended after the main results
     replays = {}
     for k in PRIVATE + list(SYNTHETIC):
         h = HISTORIES[k]
@@ -762,7 +871,10 @@ def final_stages(limit=None):
                         [FinalRead(k, HISTORIES[k].path("asks"), r) for k, r in zip(keys, beam_replays)], "contexts",
                         needs=(rk,))]
         cloud.append(Group(f"cloud-answers-BEAM{tier}", f"answers BEAM {tier}",
-                           [answers(k, planned=60, conditions=BEAM_ANSWERED) for k in keys], "answers", needs=(dk,)))
+                           [tiered_answers(k, 60, BEAM_ANSWERED, tier="main") for k in keys], "answers", needs=(dk,)))
+        special_answers.append(Group(f"cloud-answers-BEAM{tier}-special", f"answers BEAM {tier} (special)",
+                                     [tiered_answers(k, 60, BEAM_ANSWERED, tier="special") for k in keys], "answers",
+                                     needs=(dk,)))
     lk = sorted(LOCOMO)
     loco_replays = [FinalReplay(k, limit) for k in lk]
     local += [Group("local-replay-LOCOMO", f"replay LoCoMo ({len(lk)})", loco_replays, "turns", needs=("prep-locomo-export",)),
@@ -770,8 +882,11 @@ def final_stages(limit=None):
                     [FinalRead(k, HISTORIES[k].path("asks"), r) for k, r in zip(lk, loco_replays)], "contexts",
                     needs=("local-replay-LOCOMO", "prep-locomo-controls"))]
     cloud.append(Group("cloud-answers-LOCOMO", "answers LoCoMo",
-                       [answers(k, planned=HISTORIES[k].planned_asks * len(LOCOMO_ANSWERED), conditions=LOCOMO_ANSWERED)
+                       [tiered_answers(k, HISTORIES[k].planned_asks * len(LOCOMO_ANSWERED), LOCOMO_ANSWERED, tier="main")
                         for k in lk], "answers", needs=("local-read-LOCOMO",)))
+    special_answers.append(Group("cloud-answers-LOCOMO-special", "answers LoCoMo (special)",
+                                 [tiered_answers(k, HISTORIES[k].planned_asks * len(LOCOMO_ANSWERED), LOCOMO_ANSWERED,
+                                                 tier="special") for k in lk], "answers", needs=("local-read-LOCOMO",)))
     for system in MEMORY_SYSTEMS:
         cloud.append(Group(f"cloud-answers-baseline-{system}-LOCOMO", f"answers baseline {system} LoCoMo",
                            [Z.Answers(f"baseline-{system}-{k}", key=f"cloud-answers-baseline-{system}-{k}",
@@ -790,24 +905,44 @@ def final_stages(limit=None):
                     [LoCoMoBaseline(system, k) for k in lk], "questions",
                     needs=("local-read-LOCOMO", f"local-baseline-search-{system}-LOCOMO"))
               for system in MEMORY_SYSTEMS]
-    cloud.append(Z.Answers("lmes", key="cloud-answers-lmes", title="answers LongMemEval-S", units_key="local-lmes",
-                           needs=("local-lmes",), planned=100 * len(LMES_ANSWERED), conditions=LMES_ANSWERED))
+    cloud.append(tiered_answers("lmes", 100 * len(LMES_ANSWERED), LMES_ANSWERED, tier="main", units_key="local-lmes"))
+    special_answers.append(tiered_answers("lmes", 100 * len(LMES_ANSWERED), LMES_ANSWERED, tier="special",
+                                          units_key="local-lmes"))
 
     # ── cloud: answers above, then audits, grading, the subset, the cross-family judge
     cloud += [FinalAudit(k, replays[k]) for k in AUDITED]
-    cloud += [grade_stage(k) for k in PRIVATE + list(SYNTHETIC)]
-    cloud.append(grade_stage("S1", repeat="-repeat"))
+    ours = [(k, "") for k in PRIVATE + list(SYNTHETIC)] + [("S1", "-repeat")]
+    cloud += [grade_stage(k, repeat=r, exclude=SPECIAL) for k, r in ours]
+    # tier 2: their long-context answers already exist — a second pass grades only those
+    special_grades += [grade_stage(k, repeat=r, key=f"grade-{k}{r}-special", out_key=f"grade-{k}{r}",
+                                   needs=(f"cloud-answers-{k}{r}", f"grade-{k}{r}")) for k, r in ours]
     for tier in BEAM_TIERS:
         keys = [k for k in BEAM if k.startswith(f"BEAM-{tier}-")]
-        cloud.append(Group(f"grade-BEAM{tier}", f"grade BEAM {tier}", [beam_grade(k) for k in keys], "conversations",
-                           needs=(f"cloud-answers-BEAM{tier}",)))
-    cloud.append(Group("grade-LOCOMO", "grade LoCoMo (Mem0's protocol)", [locomo_grade(k) for k in lk], "conversations",
-                       needs=("cloud-answers-LOCOMO",)))
+        cloud.append(Group(f"grade-BEAM{tier}", f"grade BEAM {tier}", [beam_grade(k, exclude=SPECIAL) for k in keys],
+                           "conversations", needs=(f"cloud-answers-BEAM{tier}",)))
+        special_grades.append(Group(f"grade-BEAM{tier}-special", f"grade BEAM {tier} (special)",
+                                    [beam_grade(k, stage_key=f"grade-{k}-special") for k in keys], "conversations",
+                                    needs=(f"cloud-answers-BEAM{tier}-special", f"grade-BEAM{tier}")))
+    cloud.append(Group("grade-LOCOMO", "grade LoCoMo (Mem0's protocol)", [locomo_grade(k, exclude=SPECIAL) for k in lk],
+                       "conversations", needs=("cloud-answers-LOCOMO",)))
+    special_grades.append(Group("grade-LOCOMO-special", "grade LoCoMo (special)",
+                                [locomo_grade(k, stage_key=f"grade-{k}-special") for k in lk], "conversations",
+                                needs=("cloud-answers-LOCOMO-special", "grade-LOCOMO")))
     for system in MEMORY_SYSTEMS:
         cloud.append(Group(f"grade-baseline-{system}-LOCOMO", f"grade baseline {system} LoCoMo",
                            [locomo_grade(k, units=f"local-baseline-{system}-{k}", answers_dir=f"cloud-answers-baseline-{system}-{k}",
                                          out_key=f"grade-baseline-{system}-{k}")
                             for k in lk], "conversations", needs=(f"cloud-answers-baseline-{system}-LOCOMO",)))
+    lmes = lambda exclude: lambda ctx, out: ["experiments/z2/oracle.py", "grade", "--dataset", "s",
+                                             "--units", str(Z._rel(ctx.dir / "local-lmes")), "--answers",
+                                             str(Z._rel(ctx.dir / "cloud-answers-lmes")), "--out", str(Z._rel(out)),
+                                             "--upstream-only"] + (["--exclude-conditions", ",".join(exclude)] if exclude else [])
+    cloud.append(FinalGrade("grade-lmes", "grade LongMemEval-S", lmes(SPECIAL), ("cloud-answers-lmes",)))
+    special_grades.append(FinalGrade("grade-lmes-special", "grade LongMemEval-S (special)", lmes(()),
+                                     ("cloud-answers-lmes-special", "grade-lmes"), out_key="grade-lmes"))
+
+    # ── tier 2, at the end of FINAL: the special cases' answers, the full-history upper bound, their grades
+    cloud += special_answers
     upper = sorted(k for k in BEAM if k.split("-")[1] in UPPER_TIERS)
     cloud += [Group("upper-build-BEAM", "full-history prompts BEAM " + " + ".join(UPPER_TIERS),
                     [UpperBuild(k) for k in upper], "files",
@@ -820,10 +955,8 @@ def final_stages(limit=None):
               Group("upper-grade-BEAM", "grade full history BEAM " + " + ".join(UPPER_TIERS),
                     [beam_grade(k, units=f"upper-read-{k}", answers_dir=f"upper-answers-{k}", out_key=f"upper-grade-{k}")
                      for k in upper], "conversations", needs=("upper-answers-BEAM",))]
-    lmes = lambda ctx, out: ["experiments/z2/oracle.py", "grade", "--dataset", "s",
-                             "--units", str(Z._rel(ctx.dir / "local-lmes")), "--answers",
-                             str(Z._rel(ctx.dir / "cloud-answers-lmes")), "--out", str(Z._rel(out)), "--upstream-only"]
-    cloud.append(FinalGrade("grade-lmes", "grade LongMemEval-S", lmes, ("cloud-answers-lmes",)))
+    cloud += special_grades
+    # ── tier 4, after Z4: the second-model checks
     subset = lambda ctx, out: ["experiments/final/cloud_subset.py", "--run", str(Z._rel(ctx.dir)),
                                "--answerer", SUBSET_ANSWERER]
     cloud.append(FinalGrade("subset", f"cloud-answerer subset ({SUBSET_ANSWERER})", subset,

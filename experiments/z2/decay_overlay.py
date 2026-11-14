@@ -38,6 +38,9 @@ sys.path.insert(0, str(ROOT))
 POLICY = "ice-z2-decay-overlay-1"
 CREATIVE = "Creative_&_Media"
 AGE_DAYS = 7                                    # decay.apply_decay's hard-coded cutoff
+# What the cold resurrection INSERT writes (src/retrieval/orchestrator.py, T3 D-U1): explicit FALSE
+# for both flags, no immunity window.
+RESURRECT_FLAGS = dict(decay_immune=False, is_bookmarked=False, decay_immune_until=None)
 EPISODIC_KEYS = ("decay_daily_unaccessed", "decay_daily_accessed", "decay_daily_creative",
                  "decay_creative_floor", "decay_archive_threshold", "decay_cold_threshold",
                  "decay_strengthen_amount", "timescope_probation_score")
@@ -115,9 +118,13 @@ def trajectory(events, episodic, cold, facts, profile):
                 s = state.get(i)
                 if s and not s["present"]:
                     s.update(score=p["timescope_probation_score"], access=1, archived=False, present=True)
-                    # the resurrect INSERT writes these flags; the store row holds what it wrote
-                    for flag in ("decay_immune", "is_bookmarked", "decay_immune_until"):
-                        meta[i][flag] = episodic.get(i, {}).get(flag)
+                    # The resurrect INSERT writes these flags; a row still warm in the store holds what
+                    # it wrote (or a later bookmark). A row decay sent cold AGAIN is not in the store, so
+                    # it takes the INSERT's own values — reading them from the store gave None, the
+                    # `is False` eligibility test then failed and the row never decayed again (FINAL
+                    # 2026-11-08, S9 cp-925: resurrected at turn 703, cold again by 925).
+                    for flag, written in RESURRECT_FLAGS.items():
+                        meta[i][flag] = episodic[i][flag] if i in episodic else written
         elif kind == "fact_usage":
             if "applied_ids" not in e:
                 raise ValueError("event log predates applied_ids; re-run the replay")
@@ -252,7 +259,7 @@ def _warm(db, i, s):
     db.execute(text("""
         INSERT INTO episodic_cluster_links (episodic_id, cluster_id)
         SELECT CAST(:i AS uuid), c.id FROM context_clusters c
-        WHERE c.id = ANY((SELECT cluster_ids FROM cold_storage WHERE id = CAST(:i AS uuid)))
+        WHERE c.id = ANY(CAST((SELECT cluster_ids FROM cold_storage WHERE id = CAST(:i AS uuid)) AS uuid[]))
         ON CONFLICT DO NOTHING
     """), dict(i=i))
     db.execute(text("DELETE FROM cold_chunks WHERE turn_id = CAST(:i AS uuid)"), dict(i=i))
