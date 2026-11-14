@@ -3066,3 +3066,17 @@ start. Ask "what does a stop at minute N cost?" of every long stage, and meter i
 moves every few minutes.** Also: a process started in the background from a non-interactive
 shell ignores SIGINT — a stop test there must signal the real Python process (not the `uv`
 wrapper), or use SIGTERM.
+
+
+### 159. Two Ollama tags of the same weights cannot be loaded at once — free memory does not matter
+
+Z4's model is FINAL's `gemma4:e4b` under its own tag (`gemma4-e4b-z4`, `num_ctx` 131072): the
+same weights blob, a larger window. The plan to run Z4's local part beside FINAL's LongMemEval
+sized the GPU — ~11 GB free, the tag estimated at 5–6 GB — and assumed the two would sit side by
+side. They cannot. Ollama keeps one runner per weights file: loading the tag unloaded
+`gemma4:e4b` (`loaded runners count=1`), and LongMemEval's next call loaded it back, with
+16.6 GiB free on the card at that moment (2026-11-14, the load check of Z4's spec §7; one call
+took 11 s, no failure recorded). Run together, the two would reload the model on almost every
+alternating call. **Before planning two jobs on one Ollama server, check whether their models
+share a blob (`ollama show --modelfile` → `FROM`), not just whether the memory adds up; same
+weights with different options means one at a time. Two at once needs a second Ollama server.**
