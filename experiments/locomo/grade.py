@@ -85,7 +85,7 @@ def label(text):
     return 1 if value == "CORRECT" else 0 if value == "WRONG" else None
 
 
-def contexts(units_dir, answers_dir):
+def contexts(units_dir, answers_dir, exclude=()):
     index = json.loads((Path(answers_dir) / "index.json").read_text())["index"]
     rows = {}
     for line in (Path(answers_dir) / "answers.jsonl").read_text().splitlines():
@@ -94,19 +94,21 @@ def contexts(units_dir, answers_dir):
             rows[r["prompt_sha256"]] = r
     for path in sorted(Path(units_dir).glob("units/*/*.json")):
         unit = json.loads(path.read_text())
+        if unit["condition"] in exclude:         # FINAL revision 15: graded in a later pass
+            continue
         answer = rows.get(index.get(f"{unit['condition']}|{unit['ask']['id']}"))
         if answer is not None:
             yield unit, answer
 
 
-def no_memory_harm(units_dir, answers_dir, out, ask, *, no_memory_units=None, no_memory_answers=None):
+def no_memory_harm(units_dir, answers_dir, out, ask, *, no_memory_units=None, no_memory_answers=None, exclude=()):
     """FINAL revision 5 (NMH): each condition's reply to a no-memory control against the recent-only
     reply, blind, both orders (experiments/z2/grade.controls). The memory systems are graded from
     their own folders, so the recent-only replies may come from ICE's (*no_memory_units/answers*).
     "B" = the no-memory reply was better: memory hurt."""
     from experiments.z2 import grade as G
     ctl = lambda pairs: [(u, a, None) for u, a in pairs if u["ask"].get("kind") == "control"]
-    jobs = ctl(contexts(units_dir, answers_dir))
+    jobs = ctl(contexts(units_dir, answers_dir, exclude))
     if no_memory_units:
         jobs += [j for j in ctl(contexts(no_memory_units, no_memory_answers or answers_dir))
                  if j[0]["condition"] == "recent_only"]
@@ -124,7 +126,7 @@ def no_memory_harm(units_dir, answers_dir, out, ask, *, no_memory_units=None, no
     return pending
 
 
-def run(units_dir, answers_dir, occurrences_path, out, judge, *, say=print):
+def run(units_dir, answers_dir, occurrences_path, out, judge, *, say=print, exclude=()):
     """judge(prompt) -> reply text (a durable call)."""
     occ = {f"{o['family']}@{o['checkpoint_turn']}#{o['repeat_index']}": o
            for o in json.loads(Path(occurrences_path).read_text())}
@@ -138,7 +140,7 @@ def run(units_dir, answers_dir, occurrences_path, out, judge, *, say=print):
                 done[row["key"]] = row
     unlabelled = 0
     todo = [(f"{unit['condition']}|{unit['ask']['id']}", unit, answer, occ.get(unit["ask"]["id"]))
-            for unit, answer in contexts(units_dir, answers_dir)
+            for unit, answer in contexts(units_dir, answers_dir, exclude)
             if unit["ask"].get("kind", "question") == "question"]      # controls: the blind no-memory comparison
 
     import threading
@@ -205,6 +207,8 @@ def main() -> int:
     parser.add_argument("--occurrences", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--judge", default="muse")
+    parser.add_argument("--exclude-conditions", default="",
+                        help="conditions not graded in this pass (FINAL revision 15); a later pass grades the rest")
     parser.add_argument("--no-memory-units", type=Path, help="ICE's read folder: its recent-only control replies")
     parser.add_argument("--no-memory-answers", type=Path, help="ICE's answers folder for --no-memory-units")
     args = parser.parse_args()
@@ -229,11 +233,12 @@ def main() -> int:
             return result.text, result.usage
         return calls.get(identity, call)["text"]
 
-    pending = run(args.units, args.answers, args.occurrences, args.out, judge)
+    exclude = tuple(c for c in args.exclude_conditions.split(",") if c)
+    pending = run(args.units, args.answers, args.occurrences, args.out, judge, exclude=exclude)
     from experiments.z2.grade import judge_caller
     ask = judge_caller(M.Calls(args.out / "locomo-controls-raw.jsonl"), generate, meta, "locomo-controls", role=args.judge)
     pending += no_memory_harm(args.units, args.answers, args.out, ask, no_memory_units=args.no_memory_units,
-                              no_memory_answers=args.no_memory_answers)
+                              no_memory_answers=args.no_memory_answers, exclude=exclude)
     print(json.dumps(dict(pending=pending)))
     return 3 if pending else 0
 

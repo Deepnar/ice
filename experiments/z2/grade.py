@@ -180,9 +180,10 @@ def jsonl_lines(path):
     return complete_lines(path)
 
 
-def load(units_dir, answers_dir, questions_dir, history, occurrences=None):
+def load(units_dir, answers_dir, questions_dir, history, occurrences=None, exclude=()):
     """[(unit, answer row, occurrence or None)] for every answered context. *occurrences*
-    (a file) replaces questions_dir/<history>/occurrences.json (FINAL synthetic sets)."""
+    (a file) replaces questions_dir/<history>/occurrences.json (FINAL synthetic sets). *exclude*:
+    conditions left out (FINAL revision 15: long/full context graded after the main results)."""
     answers_dir = Path(answers_dir)
     index = json.loads((answers_dir / "index.json").read_text())["index"]
     rows = {}
@@ -194,7 +195,11 @@ def load(units_dir, answers_dir, questions_dir, history, occurrences=None):
            for o in json.loads(Path(occurrences or Path(questions_dir) / history / "occurrences.json").read_text())}
     out = []
     for path in sorted(Path(units_dir).glob("units/*/*.json")):
+        if path.parent.name in exclude:
+            continue
         unit = json.loads(path.read_text())
+        if unit["condition"] in exclude:
+            continue
         sha = index.get(f"{unit['condition']}|{unit['ask']['id']}")
         answer = rows.get(sha)
         if answer is None:
@@ -626,7 +631,7 @@ def write_meter(out, **update):
 
 
 def run(history, units, answers, questions, ledger_path, out, *, ask, changes=None, occurrences=None, audit=None,
-        replay=None, ranking=True, verdicts_only=False, partial=False, primary=None):
+        replay=None, ranking=True, verdicts_only=False, partial=False, primary=None, exclude=()):
     """Grade one history's answers. FINAL passes ranking=False (pre-registration r2 §4 drops the
     multi-answer ranking); the cross-family judge passes verdicts_only=True (the judge's verdict
     per answer, nothing else)."""
@@ -634,7 +639,7 @@ def run(history, units, answers, questions, ledger_path, out, *, ask, changes=No
     from experiments.z2 import questions as Q
     from experiments.z2.ledger import load_history
     out.mkdir(parents=True, exist_ok=True)
-    contexts = load(units, answers, questions, history, occurrences)
+    contexts = load(units, answers, questions, history, occurrences, exclude=exclude)
     dates = turn_dates(history)
     plan = planned_calls(contexts, dates=dates)
     if verdicts_only:                              # the cross-family judge: its verdicts only
@@ -723,6 +728,9 @@ def main() -> int:
     parser.add_argument("--verdicts-only", action="store_true", help="the cross-family judge: verdicts only")
     parser.add_argument("--partial", action="store_true",
                         help="FINAL streaming: grade what is answered so far; never marked finished, no report")
+    parser.add_argument("--exclude-conditions", default="",
+                        help="conditions not graded in this pass (FINAL revision 15: long/full context after the "
+                             "main results; a later pass without it grades only what is missing)")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     if not args.out.resolve().is_relative_to(ROOT / "logs"):
@@ -742,7 +750,8 @@ def main() -> int:
     pending = run(args.history, args.units, args.answers, args.questions, args.ledger, args.out, ask=ask,
                   changes=args.changes, occurrences=args.occurrences,
                   audit=args.audit, replay=args.replay, ranking=not args.no_ranking,
-                  verdicts_only=args.verdicts_only, partial=args.partial, primary=args.primary)
+                  verdicts_only=args.verdicts_only, partial=args.partial, primary=args.primary,
+                  exclude=tuple(c for c in args.exclude_conditions.split(",") if c))
     print(json.dumps(dict(pending_errors=pending)))
     return 3 if pending else 0
 

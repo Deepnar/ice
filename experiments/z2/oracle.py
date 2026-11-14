@@ -470,7 +470,7 @@ def progress(out, total=500):
 
 # ── grading ─────────────────────────────────────────────────────────────────
 
-def grade_oracle(units, answers, out, *, ask, ask_text, upstream_only=False):
+def grade_oracle(units, answers, out, *, ask, ask_text, upstream_only=False, exclude=()):
     """Upstream LongMemEval yes/no (its prompts, verbatim) and the qualified Muse grade.
     *upstream_only* (FINAL's LongMemEval-S, 2026-10-28): LongMemEval's own judge only, as the
     field reports it."""
@@ -484,6 +484,8 @@ def grade_oracle(units, answers, out, *, ask, ask_text, upstream_only=False):
     instances = {i["question_id"]: i for i in load_instances()}
     for path in sorted(Path(units).glob("units/*/*.json")):
         unit = json.loads(path.read_text())
+        if unit["condition"] in exclude:         # FINAL revision 15: graded in a later pass
+            continue
         answer = rows.get(index.get(f"{unit['condition']}|{unit['ask']['id']}"))
         if answer:
             contexts.append((unit, answer))
@@ -613,6 +615,8 @@ def main() -> int:
     g.add_argument("--answers", type=Path, required=True)
     g.add_argument("--out", type=Path, required=True)
     g.add_argument("--upstream-only", action="store_true", help="LongMemEval's own judge only (FINAL)")
+    g.add_argument("--exclude-conditions", default="",
+                   help="conditions not graded in this pass (FINAL revision 15); a later pass grades the rest")
     args = parser.parse_args()
     select_dataset(args.dataset)
     global RESCUE_READ
@@ -634,7 +638,8 @@ def main() -> int:
         ask = judge_caller(calls, generator(args.judge).generate, metadata(args.judge), "lme-oracle", role=args.judge)
         ask_text = text_caller(calls, generator(args.judge).generate, metadata(args.judge), "ice-z2-lme-oracle-upstream")
         _, pending = grade_oracle(args.units, args.answers, out, ask=ask, ask_text=ask_text,
-                                  upstream_only=args.upstream_only)
+                                  upstream_only=args.upstream_only,
+                                  exclude=tuple(c for c in args.exclude_conditions.split(",") if c))
         return 3 if pending else 0
     if args.workers > 1 and not args.shard:
         import signal

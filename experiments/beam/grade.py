@@ -27,7 +27,7 @@ from experiments.beam.adapter import score  # noqa: E402
 WORKERS = 4                             # answers graded side by side, like the other graders
 
 
-def contexts(units_dir, answers_dir):
+def contexts(units_dir, answers_dir, exclude=()):
     index = json.loads((Path(answers_dir) / "index.json").read_text())["index"]
     rows = {}
     for line in (Path(answers_dir) / "answers.jsonl").read_text().splitlines():
@@ -36,6 +36,8 @@ def contexts(units_dir, answers_dir):
             rows[r["prompt_sha256"]] = r
     for path in sorted(Path(units_dir).glob("units/*/*.json")):
         unit = json.loads(path.read_text())
+        if unit["condition"] in exclude:         # FINAL revision 15: graded in a later pass
+            continue
         answer = rows.get(index.get(f"{unit['condition']}|{unit['ask']['id']}"))
         if answer is not None:
             yield unit, answer
@@ -47,7 +49,7 @@ POLICY = "ice-final-beam-grade-2"       # 2: BEAM's own prompts and metrics (was
 OUTPUT_TOKENS = 16_000
 
 
-def run(units_dir, answers_dir, asks_path, out, judge, *, say=print):
+def run(units_dir, answers_dir, asks_path, out, judge, *, say=print, exclude=()):
     """judge(messages) -> reply text (a durable call)."""
     asks = {a["id"]: a for a in json.loads(Path(asks_path).read_text())}
     out.mkdir(parents=True, exist_ok=True)
@@ -59,7 +61,7 @@ def run(units_dir, answers_dir, asks_path, out, judge, *, say=print):
                 row = json.loads(line)
                 done[row["key"]] = row
     todo = [(f"{unit['condition']}|{unit['ask']['id']}", unit, answer, asks.get(unit["ask"]["id"]))
-            for unit, answer in contexts(units_dir, answers_dir)]
+            for unit, answer in contexts(units_dir, answers_dir, exclude)]
 
     from experiments.z2.grade import Errors
     errors, lock = Errors(out / "beam-errors.json"), threading.Lock()
@@ -120,6 +122,8 @@ def main() -> int:
     parser.add_argument("--asks", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--judge", default="muse")
+    parser.add_argument("--exclude-conditions", default="",
+                        help="conditions not graded in this pass (FINAL revision 15); a later pass grades the rest")
     args = parser.parse_args()
     if not args.out.resolve().is_relative_to(ROOT / "logs"):
         raise ValueError("grades stay under logs/")
@@ -132,7 +136,8 @@ def main() -> int:
     calls = M.Calls(args.out / "beam-grade-raw.jsonl")
     session = f"ice-final-beam-{hashlib.sha256(str(args.out.resolve()).encode()).hexdigest()[:16]}"
     judge = message_judge(calls, generate, meta, session)
-    unread = run(args.units, args.answers, args.asks, args.out, judge)
+    unread = run(args.units, args.answers, args.asks, args.out, judge,
+                 exclude=tuple(c for c in args.exclude_conditions.split(",") if c))
     print(json.dumps(dict(pending=unread)))
     return 3 if unread else 0
 
