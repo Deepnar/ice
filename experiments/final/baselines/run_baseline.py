@@ -5,8 +5,8 @@ locally, so only the memory system differs from ICE.
 Runs in this folder's own environment (isolated from ICE's). A fresh store per LoCoMo
 conversation; every session ingested in date order through the system's own write path, with
 FINAL's background model (gemma4:e4b via Ollama) doing its LLM work — Mem0 and A-Mem at
-temperature 0; Graphiti at its library's default, 1 (its LLMConfig sets none; found 2026-11-14,
-true of FINAL's LoCoMo run too) — and the
+temperature 0; Graphiti, in FINAL's LoCoMo run, at its library's default, 1 (GRAPHITI_TEMPERATURE
+None; found 2026-11-14, kept as run), and at 0 in Z4 (lsrep.py) — and the
 system's own documented local embedder (Graphiti, Mem0: nomic-embed-text via Ollama; A-Mem:
 all-MiniLM-L6-v2 on CPU). LoCoMo is two named people talking; each system gets them as its own
 LoCoMo evaluation did: Graphiti and A-Mem read the messages with each speaker's name in the text;
@@ -49,6 +49,9 @@ ROOT = Path(__file__).resolve().parents[3]
 OLLAMA = "http://localhost:11434"
 LLM_MODEL, EMBED_MODEL = "gemma4:e4b", "nomic-embed-text"
 MEMORIES = 10
+# Graphiti's LLM temperature: None leaves graphiti-core's default (1) — how FINAL's LoCoMo run went,
+# kept as run (maintainer, 2026-11-14). Z4 sets 0, as Mem0, A-Mem and ICE itself (lsrep.search).
+GRAPHITI_TEMPERATURE = None
 POLICY = "ice-final-baseline-1"
 # The evidence pair of ICE's prompt assembler (experiments/z2/read_passes.py CONTEXT_HEADER /
 # CONTEXT_ACK) — kept identical; tests/smoke/test_final_baselines.py checks it.
@@ -129,7 +132,8 @@ class GraphitiMemory:
         from graphiti_core.driver.kuzu_driver import KuzuDriver
         from graphiti_core.embedder.openai import OpenAIEmbedder, OpenAIEmbedderConfig
         from graphiti_core.llm_client.config import LLMConfig
-        cfg = LLMConfig(api_key="local", model=LLM_MODEL, small_model=LLM_MODEL, base_url=f"{OLLAMA}/v1")
+        cfg = LLMConfig(api_key="local", model=LLM_MODEL, small_model=LLM_MODEL, base_url=f"{OLLAMA}/v1",
+                        **({} if GRAPHITI_TEMPERATURE is None else dict(temperature=GRAPHITI_TEMPERATURE)))
         llm = graphiti_client(cfg)
         self.g = Graphiti(graph_driver=KuzuDriver(db=str(store / "graph.kuzu")), llm_client=llm,
                           embedder=OpenAIEmbedder(config=OpenAIEmbedderConfig(api_key="local", embedding_model=EMBED_MODEL,

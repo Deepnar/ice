@@ -350,3 +350,18 @@ def test_a_memory_systems_controls_are_compared_with_finals_recent_only_replies(
     paired, _ = G.controls(contexts + base, ask, tmp_path / "o2")
     assert alone == {} and set(paired) == {"mem0|c1"}
     assert G.planned_calls(contexts + base)["controls"] == 2 and G.planned_calls(contexts)["controls"] == 0
+
+
+def test_z4_runs_graphiti_at_temperature_0_and_finals_locomo_setting_is_untouched(tmp_path, fakes, monkeypatch):
+    # maintainer, 2026-11-14: Z4 decodes every system as ICE does (temperature 0); FINAL's LoCoMo
+    # Graphiti ran at graphiti-core's default (1) and is kept as run — the module default stays None
+    monkeypatch.setattr(B, "GRAPHITI_TEMPERATURE", None)
+    assert L.TEMPERATURE == 0
+    rows, asks = history()
+    run("fakedisk", tmp_path, rows, asks)
+    assert B.GRAPHITI_TEMPERATURE == 0
+    import importlib.util
+    fresh = importlib.util.spec_from_file_location("rb_fresh", BASE / "run_baseline.py")
+    module = importlib.util.module_from_spec(fresh)
+    fresh.loader.exec_module(module)
+    assert module.GRAPHITI_TEMPERATURE is None

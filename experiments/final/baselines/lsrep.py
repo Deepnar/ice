@@ -46,6 +46,9 @@ from experiments.z2.clock import table  # noqa: E402 — stdlib only, shared wit
 
 POLICY = "ice-z4-lsrep-1"
 Z4_MODEL, WINDOW = "gemma4-e4b-z4", 131_072          # FINAL's gemma4:e4b, its full window
+# Every system's LLM work at temperature 0, as ICE's own background calls (maintainer, 2026-11-14):
+# the model is already substituted, so its decoding is held fixed — only the memory differs.
+TEMPERATURE = 0
 RETRIES = (5, 30, 120)                                 # seconds before each retry of one exchange
 SKIP_RUN = 5                                           # this many skipped in a row: stop, it is an outage
 
@@ -313,6 +316,7 @@ async def search(system, history, originals, asks, out, check_model=True, limit=
     if check_model and (why := ollama_ready()):
         raise SystemExit(why)
     B.LLM_MODEL = Z4_MODEL                             # the plugs read it when they are built
+    B.GRAPHITI_TEMPERATURE = TEMPERATURE                # Graphiti decodes as Mem0, A-Mem and ICE do
     turns, ends = exchanges(history, originals)
     turns, asks = sliced(turns, asks, limit)
     at = by_checkpoint(asks, ends)
