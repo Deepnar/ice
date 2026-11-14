@@ -310,3 +310,14 @@ def test_lsreps_grader_judges_a_systems_pieces_that_cite_the_answer_turn(tmp_pat
     assert r["fragments_total"] == 6 and r["fragments_carrying"] == 1 and r["items_carried"] == 1
     for system in ("graphiti", "mem0", "amem"):
         assert system in G.SEMANTIC_CONDITIONS
+
+
+def test_z4s_local_and_cloud_parts_split_every_stage_once():
+    # FINAL revision 15: Z4's local part may run beside LongMemEval; its cloud part is tier 3
+    from experiments.z4 import part as P
+    from experiments.z4 import run_z4 as R
+    every = [s.key for s in R.z4_stages()]
+    local, cloud = P.keys("local"), P.keys("cloud")
+    assert sorted(local + cloud) == sorted(every) and not set(local) & set(cloud)
+    assert all(k.startswith(("cloud-answers-z4-", "grade-z4-")) for k in cloud)
+    assert "prep-z4-model" in local and any(k.startswith("local-z4-search-") for k in local)
