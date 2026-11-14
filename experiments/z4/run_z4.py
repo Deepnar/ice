@@ -193,7 +193,10 @@ def grade(system, history):
     def args(ctx, out):
         return ["experiments/z2/grade.py", "--history", history, "--units", rel(ctx.dir / units),
                 "--answers", rel(ctx.dir / answers), *refs["questions"], *refs["ledger"],
-                "--no-ranking", "--primary", system, "--out", rel(out)]
+                "--no-ranking", "--primary", system,
+                # the no-memory controls: compared with FINAL's recent-only replies, as ICE's are
+                "--baseline-units", rel(FINAL_RUN / f"local-read-{history}"),
+                "--baseline-answers", rel(FINAL_RUN / f"cloud-answers-{history}"), "--out", rel(out)]
     return F.FinalGrade(f"grade-z4-{system}-{history}", f"grade Z4 {system} {history}", args, (answers,),
                         waits=lambda: [] if GRADE_CHECKED else
                         ["GRADE_CHECKED in experiments/z4/run_z4.py — grade.py shown on a non-ICE condition by a slice trial"])

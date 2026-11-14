@@ -596,6 +596,18 @@ def semantic_credit(contexts, ask, out, conditions=SEMANTIC_CONDITIONS):
 CLAIM_SHARE = 0.73          # B, 2026-10-28: 3,120 of 4,300 graded answers had unsupported claims
 
 
+def baseline_controls(baseline, questions, history, occurrences=None):
+    """Z4: a memory system's folder holds only its own replies, so its no-memory controls had no
+    recent-only reply to be compared with and came out empty. *baseline* (FINAL's read and answers
+    folders of the history) gives FINAL's recent-only CONTROL replies, which the controls (and their
+    planned count) use and nothing else — as FINAL's LoCoMo baselines are compared
+    (locomo/grade.py --no-memory-units)."""
+    if not baseline:
+        return []
+    return [c for c in load(*baseline, questions, history, occurrences)
+            if c[0]["condition"] == "recent_only" and c[0]["ask"]["kind"] == "control"]
+
+
 def planned_calls(contexts, ranked=RANKED, semantic=SEMANTIC_CONDITIONS, baseline="recent_only", dates=None):
     """How many judge calls each phase makes, from the contexts alone (the runner's meter guessed
     contexts x 1.4 and B needed far more): grading one per distinct (answer, reference); claims
@@ -632,7 +644,7 @@ def write_meter(out, **update):
 
 
 def run(history, units, answers, questions, ledger_path, out, *, ask, changes=None, occurrences=None, audit=None,
-        replay=None, ranking=True, verdicts_only=False, partial=False, primary=None, exclude=()):
+        replay=None, ranking=True, verdicts_only=False, partial=False, primary=None, exclude=(), baseline=None):
     """Grade one history's answers. FINAL passes ranking=False (pre-registration r2 §4 drops the
     multi-answer ranking); the cross-family judge passes verdicts_only=True (the judge's verdict
     per answer, nothing else)."""
@@ -641,8 +653,9 @@ def run(history, units, answers, questions, ledger_path, out, *, ask, changes=No
     from experiments.z2.ledger import load_history
     out.mkdir(parents=True, exist_ok=True)
     contexts = load(units, answers, questions, history, occurrences, exclude=exclude)
+    base = baseline_controls(baseline, questions, history, occurrences)
     dates = turn_dates(history)
-    plan = planned_calls(contexts, dates=dates)
+    plan = planned_calls(contexts + base, dates=dates)
     if verdicts_only:                              # the cross-family judge: its verdicts only
         plan.update(claims=0, rank=0, controls=0, semantic=0, claims_estimated=False)
     elif not ranking:                              # FINAL: no multi-answer ranking (r2 §4)
@@ -660,7 +673,7 @@ def run(history, units, answers, questions, ledger_path, out, *, ask, changes=No
     verdicts, p2 = check_claims(graded, contexts, ledger, originals,
                                 Q.passage_index(originals, cache=out / "claim-passages.npz"), ask, out, dates=dates)
     ranks, p3 = rank(contexts, ask, out, dates=dates) if ranking else ({}, 0)
-    ctl, p4 = controls(contexts, ask, out)
+    ctl, p4 = controls(contexts + base, ask, out)
     semantic, p5 = semantic_credit(contexts, ask, out)
     pending = p1 + p2 + p3 + p4 + p5
     (out / "grades.json").write_text(json.dumps(dict(policy=POLICY, history=history, graded=graded,
@@ -729,6 +742,10 @@ def main() -> int:
     parser.add_argument("--verdicts-only", action="store_true", help="the cross-family judge: verdicts only")
     parser.add_argument("--partial", action="store_true",
                         help="FINAL streaming: grade what is answered so far; never marked finished, no report")
+    parser.add_argument("--baseline-units", type=Path,
+                        help="Z4: FINAL's read folder of this history — its recent-only control replies are the "
+                             "no-memory baseline the controls compare with (with --baseline-answers)")
+    parser.add_argument("--baseline-answers", type=Path, help="Z4: FINAL's answers folder for --baseline-units")
     parser.add_argument("--exclude-conditions", default="",
                         help="conditions not graded in this pass (FINAL revision 15: long/full context after the "
                              "main results; a later pass without it grades only what is missing)")
@@ -752,7 +769,8 @@ def main() -> int:
                   changes=args.changes, occurrences=args.occurrences,
                   audit=args.audit, replay=args.replay, ranking=not args.no_ranking,
                   verdicts_only=args.verdicts_only, partial=args.partial, primary=args.primary,
-                  exclude=tuple(c for c in args.exclude_conditions.split(",") if c))
+                  exclude=tuple(c for c in args.exclude_conditions.split(",") if c),
+                  baseline=(args.baseline_units, args.baseline_answers) if args.baseline_units else None)
     print(json.dumps(dict(pending_errors=pending)))
     return 3 if pending else 0
 

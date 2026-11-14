@@ -321,3 +321,32 @@ def test_z4s_local_and_cloud_parts_split_every_stage_once():
     assert sorted(local + cloud) == sorted(every) and not set(local) & set(cloud)
     assert all(k.startswith(("cloud-answers-z4-", "grade-z4-")) for k in cloud)
     assert "prep-z4-model" in local and any(k.startswith("local-z4-search-") for k in local)
+
+
+def test_a_memory_systems_controls_are_compared_with_finals_recent_only_replies(tmp_path):
+    # Z4: a system's folder holds only its own replies — without FINAL's recent-only control replies
+    # the no-memory controls found nothing to compare and came out empty (found 2026-11-14)
+    import json
+    from types import SimpleNamespace as NS
+    from experiments.z2 import answers as A
+    from experiments.z2 import grade as G
+    from experiments.z2 import read_passes as R
+
+    def folder(root, cond, text):
+        R.write_unit(R.unit_path(root / "read", cond, "c1"),
+                     dict(condition=cond, ask=dict(id="c1", kind="control", question="hi"),
+                          stage=dict(prompt_messages=[dict(role="user", content=f"{cond} prompt")])))
+        A.run(root / "read", root / "ans", generate=lambda m, **_: NS(text=text, usage={}), meta={}, say=lambda *_: None)
+        return root / "read", root / "ans"
+    system = folder(tmp_path / "z4", "mem0", "memory reply")
+    final = folder(tmp_path / "final", "recent_only", "plain reply")
+    (tmp_path / "occ.json").write_text("[]")
+    occ = tmp_path / "occ.json"
+    contexts = G.load(*system, None, "X", occurrences=occ)
+    base = G.baseline_controls(final, None, "X", occ)
+    assert [c[0]["condition"] for c in base] == ["recent_only"]
+    ask = lambda system_prompt, body: dict(better="A")
+    alone, _ = G.controls(contexts, ask, tmp_path / "o1")
+    paired, _ = G.controls(contexts + base, ask, tmp_path / "o2")
+    assert alone == {} and set(paired) == {"mem0|c1"}
+    assert G.planned_calls(contexts + base)["controls"] == 2 and G.planned_calls(contexts)["controls"] == 0
