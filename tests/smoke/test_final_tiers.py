@@ -120,3 +120,14 @@ def test_the_longmemeval_grader_leaves_full_context_for_the_later_pass(tmp_path,
     assert set(first) == {"full|q1"}
     later, _ = O.grade_oracle(tmp_path / "units", answers, tmp_path / "out", ask=None, ask_text=yes, upstream_only=True)
     assert set(later) == {"full|q1", "full_context|q1"}
+
+
+def test_a_tier_chains_a_need_listed_before_it_and_tiers_chain_in_order():
+    # audit-B → grade-B in one run: the runner counts a need it finished earlier in the same run
+    stages = [stage("cloud-answers-B", done=True), stage("audit-B"), stage("grade-B", ["cloud-answers-B", "audit-B"]),
+              stage("grade-B-special", ["grade-B"]), stage("grade-L", ["cloud-answers-L"]),
+              stage("cloud-answers-L")]
+    assert CT.ready(None, stages, "main-grades") == ["audit-B", "grade-B"]
+    assert CT.ready(None, stages, "special") == []                       # its main grade is not done
+    assert CT.ready(None, stages, ["main-grades", "special"]) == ["audit-B", "grade-B", "grade-B-special"]
+
