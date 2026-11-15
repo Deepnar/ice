@@ -131,3 +131,16 @@ def test_a_tier_chains_a_need_listed_before_it_and_tiers_chain_in_order():
     assert CT.ready(None, stages, "special") == []                       # its main grade is not done
     assert CT.ready(None, stages, ["main-grades", "special"]) == ["audit-B", "grade-B", "grade-B-special"]
 
+
+def test_a_grade_stage_plans_its_own_calls_and_a_later_pass_counts_only_its_share(tmp_path):
+    ctx = NS(dir=tmp_path, need_status=lambda key: "done")
+    args = lambda ctx, out: ["-c", "import sys, json; open(sys.argv[sys.argv.index('--plan-only') + 1], 'w')"
+                                   ".write(json.dumps({'grade': 10, 'claims': 7}))"]
+    first = F.FinalGrade("grade-X", "grade X", args, ())
+    later = F.FinalGrade("grade-X-special", "grade X special", args, (), out_key="grade-X")
+    assert first.total(ctx) == 17 and first.done(ctx) == 0           # planned before it starts
+    (tmp_path / "grade-X" / "meter-plan-grade-X-special.json").write_text(json.dumps({"grade": 13, "claims": 9}))
+    assert later.total(ctx) == 22 - 17 and later.done(ctx) == 0       # its own share, nothing done yet
+    (tmp_path / "grade-X" / "grade-raw.jsonl").write_text('{"seconds": 8}\n' * 17)
+    assert first.done(ctx) == 17 and later.done(ctx) == 0              # the first pass's rows are not its own
+    assert first.rate(ctx) == 2.0                                      # 8 s calls, 4 side by side

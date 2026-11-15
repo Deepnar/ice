@@ -631,10 +631,10 @@ def write_meter(out, **update):
 
 
 def run(history, units, answers, questions, ledger_path, out, *, ask, changes=None, occurrences=None, audit=None,
-        replay=None, ranking=True, verdicts_only=False, partial=False, primary=None, exclude=()):
+        replay=None, ranking=True, verdicts_only=False, partial=False, primary=None, exclude=(), plan_only=False):
     """Grade one history's answers. FINAL passes ranking=False (pre-registration r2 §4 drops the
     multi-answer ranking); the cross-family judge passes verdicts_only=True (the judge's verdict
-    per answer, nothing else)."""
+    per answer, nothing else); plan_only=<file> writes the meter's call count there and stops (no judge call)."""
     from experiments.z2 import bg_audit
     from experiments.z2 import questions as Q
     from experiments.z2.ledger import load_history
@@ -646,6 +646,9 @@ def run(history, units, answers, questions, ledger_path, out, *, ask, changes=No
         plan.update(claims=0, rank=0, controls=0, semantic=0, claims_estimated=False)
     elif not ranking:                              # FINAL: no multi-answer ranking (r2 §4)
         plan.update(rank=0)
+    if plan_only:                                  # the runner's meter, before the stage starts: no judge call
+        Path(plan_only).write_text(json.dumps(plan, indent=1) + "\n")
+        return 0
     write_meter(out, **plan)
     graded, p1 = grade_answers(contexts, out, ask, dates=dates)
     if verdicts_only:
@@ -732,16 +735,24 @@ def main() -> int:
                         help="conditions not graded in this pass (FINAL revision 15: long/full context after the "
                              "main results; a later pass without it grades only what is missing)")
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--plan-only", type=Path, metavar="FILE",
+                        help="write each phase's planned judge calls to FILE and stop; no judge call")
     args = parser.parse_args()
     if not args.out.resolve().is_relative_to(ROOT / "logs"):
         raise ValueError("grades are private: keep them under logs/")
+    if not (args.questions or args.occurrences):
+        parser.error("one of --questions / --occurrences is required")
+    if args.plan_only:                    # no writer lock: it writes meter.json only
+        return run(args.history, args.units, args.answers, args.questions, args.ledger, args.out, ask=None,
+                   changes=args.changes, occurrences=args.occurrences, audit=args.audit, replay=args.replay,
+                   ranking=not args.no_ranking, verdicts_only=args.verdicts_only, partial=args.partial,
+                   primary=args.primary, exclude=tuple(c for c in args.exclude_conditions.split(",") if c),
+                   plan_only=args.plan_only)
     from experiments.lme.cloud_provider import load_selected_env
     from experiments.z2 import ledger_merge as M
     from experiments.z2.profiles import generator, metadata
     load_selected_env()
     writer = M.one_writer(args.out)  # noqa: F841 — held until exit; before Calls reads the saved calls
-    if not (args.questions or args.occurrences):
-        parser.error("one of --questions / --occurrences is required")
     def refresh():
         load_selected_env()
         return generator(args.judge).generate

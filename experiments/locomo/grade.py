@@ -126,7 +126,7 @@ def no_memory_harm(units_dir, answers_dir, out, ask, *, no_memory_units=None, no
     return pending
 
 
-def run(units_dir, answers_dir, occurrences_path, out, judge, *, say=print, exclude=()):
+def run(units_dir, answers_dir, occurrences_path, out, judge, *, say=print, exclude=(), plan_only=False):
     """judge(prompt) -> reply text (a durable call)."""
     occ = {f"{o['family']}@{o['checkpoint_turn']}#{o['repeat_index']}": o
            for o in json.loads(Path(occurrences_path).read_text())}
@@ -170,7 +170,11 @@ def run(units_dir, answers_dir, occurrences_path, out, judge, *, say=print, excl
         return dict(key=key, condition=unit["condition"], category=o["type"], status="graded", j=j,
                     f1=round(f1(answer["text"], gold), 4), bleu1=round(bleu1(answer["text"], gold), 4))
 
-    (out / "meter.json").write_text(json.dumps(dict(answers=len([j for j in todo if j[3] is not None])), indent=1) + "\n")
+    meter = json.dumps(dict(answers=len([j for j in todo if j[3] is not None])), indent=1) + "\n"
+    if plan_only:                                  # the runner's meter, before the stage starts; no judge call
+        Path(plan_only).write_text(meter)
+        return 0
+    (out / "meter.json").write_text(meter)
     # answers side by side (one at a time, FINAL's ~10,800 LoCoMo answers were ~40 hours); one writer
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
         for row in pool.map(one, [j for j in todo if j[0] not in done and j[3] is not None]):
@@ -211,9 +215,14 @@ def main() -> int:
                         help="conditions not graded in this pass (FINAL revision 15); a later pass grades the rest")
     parser.add_argument("--no-memory-units", type=Path, help="ICE's read folder: its recent-only control replies")
     parser.add_argument("--no-memory-answers", type=Path, help="ICE's answers folder for --no-memory-units")
+    parser.add_argument("--plan-only", type=Path, metavar="FILE",
+                        help="write the planned judge calls to FILE and stop; no judge call")
     args = parser.parse_args()
     if not args.out.resolve().is_relative_to(ROOT / "logs"):
         raise ValueError("grades are private: keep them under logs/")
+    if args.plan_only:
+        return run(args.units, args.answers, args.occurrences, args.out, None,
+                   exclude=tuple(c for c in args.exclude_conditions.split(",") if c), plan_only=args.plan_only)
     from experiments.lme.cloud_provider import load_selected_env
     from experiments.z2 import ledger_merge as M
     from experiments.z2.profiles import generator, metadata
