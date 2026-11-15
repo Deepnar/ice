@@ -237,7 +237,9 @@ def references(history):
                     ledger=["--ledger", "logs/z2-ledger-detail-2026-10-18-r2/B/ledger.json",
                             "--changes", "logs/z2-questions-final/B/changes.json"])
     return dict(questions=["--questions", "logs/final-questions"],
-                ledger=["--ledger", f"logs/final-ledger-detail/{history}/ledger.json",
+                # the detail-pass ledger the questions were written from (private_chain.sh; the
+                # registry's HISTORIES[h].ledger) — `final-ledger-detail/` was never written (2026-11-15)
+                ledger=["--ledger", f"logs/final-questions/{history}/ledger.json",
                         "--changes", f"logs/final-questions/{history}/changes.json"])
 
 

@@ -144,3 +144,12 @@ def test_a_grade_stage_plans_its_own_calls_and_a_later_pass_counts_only_its_shar
     (tmp_path / "grade-X" / "grade-raw.jsonl").write_text('{"seconds": 8}\n' * 17)
     assert first.done(ctx) == 17 and later.done(ctx) == 0              # the first pass's rows are not its own
     assert first.rate(ctx) == 2.0                                      # 8 s calls, 4 side by side
+
+
+def test_a_private_historys_grader_reads_the_ledger_its_questions_were_written_from():
+    # run_final named logs/final-ledger-detail/<h>/, which the private chain never wrote: every
+    # private grade crashed after its verdicts, at the claim check (2026-11-15)
+    from experiments.z2.histories import FINAL_PRIVATE
+    for h, history in FINAL_PRIVATE.items():
+        ledger = F.references(h)["ledger"]
+        assert ledger[ledger.index("--ledger") + 1] == history.ledger, h
