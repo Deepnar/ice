@@ -3080,3 +3080,20 @@ took 11 s, no failure recorded). Run together, the two would reload the model on
 alternating call. **Before planning two jobs on one Ollama server, check whether their models
 share a blob (`ollama show --modelfile` → `FROM`), not just whether the memory adds up; same
 weights with different options means one at a time. Two at once needs a second Ollama server.**
+
+
+### 160. A cloud key inside a local replay's fingerprint: swapping the key broke the replay's resume
+
+`replay_checkpoint.run_identity` pins `settings_sha256` over the whole `settings.model_dump()`, and
+`Settings` carries the cloud credential `probe_api_key` (read from `.env`). On 2026-11-15 the cloud key
+in `.env` was swapped at 01:30:13 — three minutes after FINAL's LongMemEval replay had started (01:27:41)
+with the old one loaded. Its overnight checkpoints carried the old key's settings hash; at the next start
+(11:38, after a reboot) the hash differed, and both in-flight questions refused to resume and replayed
+from turn 1 (99 + 71 turns, ~1 h). The refusal said "replay code changed" — `continuation()` reports
+every identity mismatch that way, whatever field differs; `git status` showed no code change, which is
+how the real cause (settings) was found. Earlier stops and restarts all resumed (eight in the log), and
+the reboot played no part. The replay never calls the cloud. **A fingerprint meant to catch a changed
+experiment must cover only what changes the experiment — never credentials, hosts or anything an
+operator rotates. And an error message naming one cause must be raised only for that cause.** Until
+fixed (after FINAL; LSREP repo), a cloud key change while a replay is unfinished costs the in-flight
+questions; Z4's runner does not fingerprint settings.
