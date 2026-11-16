@@ -28,6 +28,7 @@ import json
 import statistics
 import sys
 import tempfile
+import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -58,18 +59,36 @@ def f1(prediction, reference):
     return 2 * precision * recall / (precision + recall)
 
 
+_NLTK = None
+_NLTK_LOCK = threading.Lock()
+
+
+def load_nltk():
+    """NLTK, imported once from a neutral working directory: it refuses to import packages under
+    the working directory, and ICE's environment lives inside the repository. Call it before any
+    worker thread starts — the working directory is the whole process's, so a switch inside a
+    worker sent the other workers' relative writes to /tmp and crashed the run (2026-11-16)."""
+    global _NLTK
+    with _NLTK_LOCK:                               # two first calls at once would restore each other's /tmp
+        if _NLTK is not None:
+            return _NLTK
+        with contextlib.chdir(tempfile.gettempdir()):
+            import nltk
+            from nltk.translate.bleu_score import SmoothingFunction, sentence_bleu
+            nltk.word_tokenize("warm up", preserve_line=True)   # any lazy import happens here too
+            _NLTK = nltk, SmoothingFunction, sentence_bleu
+    return _NLTK
+
+
 def bleu1(prediction, reference):
-    """Mem0's BLEU-1. NLTK refuses to import packages under the working directory, and ICE's
-    environment lives inside the repository, so NLTK runs from a neutral one."""
-    with contextlib.chdir(tempfile.gettempdir()):
-        import nltk
-        from nltk.translate.bleu_score import SmoothingFunction, sentence_bleu
-        tok = lambda s: nltk.word_tokenize(str(s).lower(), preserve_line=True)
-        try:
-            return sentence_bleu([tok(reference)], tok(prediction), weights=(1, 0, 0, 0),
-                                 smoothing_function=SmoothingFunction().method1)
-        except Exception:                                   # noqa: BLE001 — Mem0 scores these 0
-            return 0.0
+    """Mem0's BLEU-1. NLTK comes from load_nltk(); this never changes the working directory."""
+    nltk, SmoothingFunction, sentence_bleu = load_nltk()
+    tok = lambda s: nltk.word_tokenize(str(s).lower(), preserve_line=True)
+    try:
+        return sentence_bleu([tok(reference)], tok(prediction), weights=(1, 0, 0, 0),
+                             smoothing_function=SmoothingFunction().method1)
+    except Exception:                                       # noqa: BLE001 — Mem0 scores these 0
+        return 0.0
 
 
 def label(text):
@@ -143,7 +162,6 @@ def run(units_dir, answers_dir, occurrences_path, out, judge, *, say=print, excl
             for unit, answer in contexts(units_dir, answers_dir, exclude)
             if unit["ask"].get("kind", "question") == "question"]      # controls: the blind no-memory comparison
 
-    import threading
     from experiments.z2.grade import Errors
     errors, lock = Errors(out / "locomo-errors.json"), threading.Lock()
 
@@ -175,6 +193,7 @@ def run(units_dir, answers_dir, occurrences_path, out, judge, *, say=print, excl
         Path(plan_only).write_text(meter)
         return 0
     (out / "meter.json").write_text(meter)
+    load_nltk()                                    # here, in the one thread, never inside a worker
     # answers side by side (one at a time, FINAL's ~10,800 LoCoMo answers were ~40 hours); one writer
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
         for row in pool.map(one, [j for j in todo if j[0] not in done and j[3] is not None]):
