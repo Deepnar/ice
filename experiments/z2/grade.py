@@ -594,10 +594,20 @@ def semantic_credit(contexts, ask, out, conditions=SEMANTIC_CONDITIONS):
     return result, pending
 
 
-CLAIM_SHARE = 0.73          # B, 2026-10-28: 3,120 of 4,300 graded answers had unsupported claims
+# Claim-check calls per graded answer, the meter's estimate until grading is done (check_claims then
+# writes the real count). Measured on FINAL's main grades, 2026-11-17: the private histories A, B, SW,
+# LAP, ICE2 1,702 / 1,031 = 1.65; the synthetic S1-S9 and S1-repeat 16,671 / 6,744 = 2.47. The 0.73
+# used before was the share of answers with any unsupported claim, not the calls they make.
+CLAIM_SHARE = {"private": 1.65, "synthetic": 2.47}
 
 
-def planned_calls(contexts, ranked=RANKED, semantic=SEMANTIC_CONDITIONS, baseline="recent_only", dates=None):
+def claim_share(history):
+    from experiments.z2.histories import SYNTHETIC
+    return CLAIM_SHARE["synthetic" if history in SYNTHETIC else "private"]
+
+
+def planned_calls(contexts, ranked=RANKED, semantic=SEMANTIC_CONDITIONS, baseline="recent_only", dates=None,
+                  share=CLAIM_SHARE["private"]):
     """How many judge calls each phase makes, from the contexts alone (the runner's meter guessed
     contexts x 1.4 and B needed far more): grading one per distinct (answer, reference); claims
     estimated until grading is done (then check_claims writes the real count); ranking two orders
@@ -620,7 +630,7 @@ def planned_calls(contexts, ranked=RANKED, semantic=SEMANTIC_CONDITIONS, baselin
             precision += any(gold & set(f.get("source_turns") or []) for f in unit["stage"].get("selected") or [])
     controls_n = sum(2 for texts in by_control.values() for c, t in texts.items()
                      if c != baseline and texts.get(baseline) is not None and t != texts[baseline])
-    return dict(grade=len(graded), claims=round(len(graded) * CLAIM_SHARE), claims_estimated=True,
+    return dict(grade=len(graded), claims=round(len(graded) * share), claims_estimated=True,
                 rank=sum(2 for answers in by_rank.values() if len(answers) >= 2), controls=controls_n, semantic=precision)
 
 
@@ -643,7 +653,7 @@ def run(history, units, answers, questions, ledger_path, out, *, ask, changes=No
     out.mkdir(parents=True, exist_ok=True)
     contexts = load(units, answers, questions, history, occurrences, exclude=exclude)
     dates = turn_dates(history)
-    plan = planned_calls(contexts, dates=dates)
+    plan = planned_calls(contexts, dates=dates, share=claim_share(history))
     if verdicts_only:                              # the cross-family judge: its verdicts only
         plan.update(claims=0, rank=0, controls=0, semantic=0, claims_estimated=False)
     elif not ranking:                              # FINAL: no multi-answer ranking (r2 §4)

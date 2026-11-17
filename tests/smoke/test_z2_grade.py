@@ -221,6 +221,17 @@ def test_planned_calls_count_each_phase_and_claims_replace_the_estimate(tmp_path
     assert meter["claims"] == 7 and meter["grade"] == 2 and not meter["claims_estimated"]
 
 
+def test_claim_estimate_uses_the_measured_share_for_the_kind_of_history():
+    # 2026-11-17: 0.73 was the share of answers with any unsupported claim; FINAL's main grades made
+    # 1.65 claim calls per graded answer on private histories and 2.47 on synthetic ones.
+    assert G.claim_share("A") == 1.65 and G.claim_share("B") == 1.65
+    assert G.claim_share("S1") == 2.47 and G.claim_share("S9") == 2.47
+    contexts = [ctx("full", "f@50#0", "Tofu."), ctx("bare_vector", "f@50#0", "Miso.")]
+    for unit, _, _ in contexts:
+        unit["stage"] = dict(selected=[])
+    assert G.planned_calls(contexts, share=2.47)["claims"] == 5 and G.planned_calls(contexts)["claims"] == 3
+
+
 def test_sources_carry_the_date_the_system_saw():
     # Z2 F12: undated SOURCES made every dated answer look invented to the judge.
     from experiments.z2 import grade as G
