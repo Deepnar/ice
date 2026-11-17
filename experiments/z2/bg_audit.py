@@ -385,7 +385,7 @@ class Errors:
 
 
 def judge_workers():
-    """Judging calls in flight at once in this process: ICE_JUDGE_WORKERS (1-16) given on a lane's own
+    """Judging calls in flight at once in this process: ICE_JUDGE_WORKERS (1-32) given on a lane's own
     command, else 4. Read from the process environment, not .env or settings, so it reaches only the
     lanes started with it: LongMemEval's lane, started without it, keeps 4 (2026-11-17). It changes no
     prompt and no saved call — only how many are out at once."""
@@ -393,8 +393,8 @@ def judge_workers():
     if not raw:
         return 4
     n = int(raw)
-    if not 1 <= n <= 16:
-        raise ValueError(f"ICE_JUDGE_WORKERS={raw}: one of 1-16")
+    if not 1 <= n <= 32:
+        raise ValueError(f"ICE_JUDGE_WORKERS={raw}: one of 1-32")
     return n
 
 
