@@ -40,6 +40,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
+from experiments.z2.bg_audit import judge_workers  # noqa: E402
+
 # grade-2 (2026-10-29, Z2 FINDINGS F12): the grade is decided by REQUIRED alone — B's grade-1
 # verdicts marked 65% of partials and 206 "incorrect" answers down although every required
 # point was covered, for details the judge could not see (SOURCES showed only the cited
@@ -50,7 +52,7 @@ JUDGE = "muse"
 OUTPUT_TOKENS = 16_000        # was 8,000: one answer's claims checked together cut it (2026-10-28)
 MAX_ERRORS = 3
 SEARCH_K = 8
-CLAIM_WORKERS = 4                  # claim checks side by side, like the answers (were one at a time)
+CLAIM_WORKERS = judge_workers()    # claim checks side by side, like the answers (were one at a time)
 # per call (one answer's claims, B: median 7, at most 23): each claim's best entries and passages
 # taken in turn up to these, so every claim keeps its strongest evidence and no call balloons
 CLAIM_ENTRIES, CLAIM_PASSAGES = 32, 36       # passages are 1,500 characters (were whole messages cut at 3,000)

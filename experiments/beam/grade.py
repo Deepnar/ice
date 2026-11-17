@@ -23,8 +23,9 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from experiments.beam.adapter import score  # noqa: E402
+from experiments.z2.bg_audit import judge_workers  # noqa: E402
 
-WORKERS = 4                             # answers graded side by side, like the other graders
+WORKERS = judge_workers()               # answers graded side by side, like the other graders
 
 
 def contexts(units_dir, answers_dir, exclude=()):

@@ -33,6 +33,7 @@ import collections
 import hashlib
 import json
 import math
+import os
 import re
 import sys
 import uuid
@@ -383,7 +384,21 @@ class Errors:
         return self.counts.get(key, {}).get("n", 0) >= MAX_ITEM_ERRORS
 
 
-WORKERS = 4                     # judging calls in flight at once (Muse/DeepSeek limits are five-digit)
+def judge_workers():
+    """Judging calls in flight at once in this process: ICE_JUDGE_WORKERS (1-16) given on a lane's own
+    command, else 4. Read from the process environment, not .env or settings, so it reaches only the
+    lanes started with it: LongMemEval's lane, started without it, keeps 4 (2026-11-17). It changes no
+    prompt and no saved call — only how many are out at once."""
+    raw = os.environ.get("ICE_JUDGE_WORKERS", "").strip()
+    if not raw:
+        return 4
+    n = int(raw)
+    if not 1 <= n <= 16:
+        raise ValueError(f"ICE_JUDGE_WORKERS={raw}: one of 1-16")
+    return n
+
+
+WORKERS = judge_workers()       # judging calls in flight at once (Muse/DeepSeek limits are five-digit)
 
 
 def _parallel(items, work):

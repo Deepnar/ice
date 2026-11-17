@@ -38,6 +38,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from experiments.z2 import run_z2 as Z  # noqa: E402
+from experiments.z2.bg_audit import judge_workers  # noqa: E402
 from experiments.z2.histories import BEAM, HISTORIES, LOCOMO, SYNTHETIC  # noqa: E402
 
 PRIVATE = ["B", "A", "SW", "LAP", "ICE2"]  # D dropped 2026-10-28: the v3 hyper-parameter tuning history; ICE2 added 2026-10-31
@@ -560,7 +561,7 @@ class FinalGrade(Z.Stage):
     RESULTS = ("grade-raw.jsonl", "beam-grades.jsonl", "locomo-grades.jsonl")
 
     RAW = ("grade-raw.jsonl", "beam-grade-raw.jsonl", "locomo-raw.jsonl")
-    WORKERS = 4                                  # every grader's calls side by side
+    WORKERS = judge_workers()                    # every grader's calls side by side (its rate divides by it)
 
     def planned(self, ctx):
         """This stage's own plan (`--plan-only`), kept apart from the grader's live meter.json:

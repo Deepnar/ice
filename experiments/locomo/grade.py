@@ -33,8 +33,11 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-WORKERS = 4                             # answers graded side by side, like the other graders
 sys.path.insert(0, str(ROOT))
+
+from experiments.z2.bg_audit import judge_workers  # noqa: E402
+
+WORKERS = judge_workers()               # answers graded side by side, like the other graders
 
 POLICY = "ice-final-locomo-grade-1"
 # Muse reasons in hidden tokens that count against the cap: 2,000 cut BEAM's judge replies
