@@ -146,6 +146,21 @@ def test_a_grade_stage_plans_its_own_calls_and_a_later_pass_counts_only_its_shar
     assert first.rate(ctx) == 2.0                                      # 8 s calls, 4 side by side
 
 
+def test_a_later_pass_is_sized_against_the_first_pass_on_the_plans_own_terms(tmp_path):
+    # 2026-11-17: the first pass's meter held its REAL claim count (2-2.5 per answer), the later
+    # pass's plan an estimate (0.73 per answer); the difference went below zero and every special
+    # stage read 0/1. The first pass's claims are now re-estimated at the plan's own share.
+    ctx = NS(dir=tmp_path, need_status=lambda key: "done")
+    later = F.FinalGrade("grade-X-special", "grade X special", None, (), out_key="grade-X")
+    out = tmp_path / "grade-X"
+    out.mkdir()
+    (out / "meter.json").write_text(json.dumps({"grade": 16, "claims": 30, "claims_estimated": False, "controls": 4}))
+    (out / "meter-plan-grade-X-special.json").write_text(json.dumps({"grade": 20, "claims": 10, "controls": 4}))
+    assert later.total(ctx) == 6                                       # 4 more answers + their 2 claims
+    (out / "meter.json").write_text(json.dumps({"grade": 16, "claims": 8, "claims_estimated": True, "controls": 4}))
+    assert later.total(ctx) == 6                                       # an estimate is already on the same terms
+
+
 def test_a_private_historys_grader_reads_the_ledger_its_questions_were_written_from():
     # run_final named logs/final-ledger-detail/<h>/, which the private chain never wrote: every
     # private grade crashed after its verdicts, at the claim check (2026-11-15)

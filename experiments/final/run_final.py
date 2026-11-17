@@ -584,16 +584,32 @@ class FinalGrade(Z.Stage):
         if calls is None:                        # not planned yet (inputs missing) or mid-write
             return 1
         if path == plan and later:               # its own share: the first pass's calls are in its plan too
-            first = self._calls(live)
+            first = self._first_pass(live, plan)
             calls -= first if first is not None else (self._calls(self.out(ctx) / f"meter-plan-{self.out_key}.json") or 0)
         return max(1, calls)
 
-    def _calls(self, path):
+    def _phases(self, path):
         try:
-            m = json.loads(path.read_text())
+            return json.loads(path.read_text())
         except (OSError, ValueError):
             return None
-        return sum(m.get(k, 0) for k in self.PHASES)
+
+    def _calls(self, path):
+        m = self._phases(path)
+        return None if m is None else sum(m.get(k, 0) for k in self.PHASES)
+
+    def _first_pass(self, live, plan):
+        """The first pass's calls on the plan's own terms. Its meter holds the REAL claim count once
+        grading is done, while the plan's claims are an estimate (graded x a share); subtracting the
+        real count from the estimate went below zero and showed every later pass as 0/1 (2026-11-17:
+        S4 2,109 planned - 2,527 done). So its claims are re-estimated at the plan's own share."""
+        first, whole = self._phases(live), self._phases(plan)
+        if first is None:
+            return None
+        share = whole.get("claims", 0) / whole["grade"] if whole and whole.get("grade") else None
+        if share is not None and not first.get("claims_estimated", True):
+            first = dict(first, claims=round(first.get("grade", 0) * share))
+        return sum(first.get(k, 0) for k in self.PHASES)
 
     def plan(self, ctx):
         """The grader's own call count before the stage starts (`--plan-only FILE`, no judge call),
