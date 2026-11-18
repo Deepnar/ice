@@ -15,7 +15,7 @@ case "${1:-}" in
   arxiv) mk "$HERE/arxiv" ICE_paper_v2 ;;
   arxiv-zip)
     rm -f "$HERE/arxiv_upload.zip"
-    (cd "$HERE/arxiv" && zip -r -X "$HERE/arxiv_upload.zip" ICE_paper_v2.tex ICE_references.bib generated)
+    (cd "$HERE/arxiv" && zip -r -X "$HERE/arxiv_upload.zip" ICE_paper_v2.tex body.tex shared_preamble.tex ICE_references.bib generated)
     unzip -l "$HERE/arxiv_upload.zip" ;;
   publish)
     # README and an external link point at this exact path: it changes only when arXiv gets a new version
