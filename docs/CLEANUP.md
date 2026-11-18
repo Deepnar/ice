@@ -1177,3 +1177,32 @@ Recover at **`f7cc2f1`** (last commit before the change).
 | what | action | note |
 |---|---|---|
 | `questions.originals_index` | **REPLACED** by `questions.passage_index` | indexed whole messages, embedded their first 2,000 characters; its three users (claim check, never-said check, forward walk) showed them cut at 3,000 / 1,500 or searched them by their opening only — 25–36% of "invented" claims were stated later in a long message |
+
+## 2026-11-18 — paper folder reorganised by version (moves only, nothing deleted)
+
+`experiments/paper/` had eight paper versions, three style kits and two submission packages in one
+flat folder. Every file was moved with `git mv` (history kept); the folder index is
+`experiments/paper/README.md`.
+
+| From `experiments/paper/` | To |
+|---|---|
+| `ICE_paper_v2.tex`, `ICE_references.bib`, `generated/` | `arxiv/` (canonical source in arXiv's upload shape) |
+| `ICE_paper_JMLR{,_online_appendix}.{tex,pdf}`, `JMLR_COVER_LETTER.txt`, `JMLR_MANUSCRIPT_PACKAGE.zip`, `JMLR_SUBMISSION.md`, `jmlr2e.sty` | `submissions/jmlr-2026-10/` |
+| `ICE_paper_NORA.{tex,pdf}`, `NORA_SUBMISSION.md`, `acl.sty`, `acl_natbib.bst` | `submissions/nora-2026-09/` |
+| `ICE_paper_tist{,_MAIN,_APPENDIX}.pdf`, `ICE_paper_tist.tex` | `submissions/tist-2026-08/` |
+| `ICE_paper_tmlr.{tex,pdf}`, `ICE_paper_v2_tmlr.{tex,pdf}`, `tmlr.{sty,bst}` | `submissions/tmlr-2026-07/` |
+| `ICE_paper.{tex,pdf}` | `submissions/first-draft-2026-07/` |
+
+- **`ICE_paper_v2.pdf` did NOT move** — it is the published link (README, and the external link
+  of the 2026-08-29 naming rule above). `build.sh publish` refreshes it from `arxiv/` only when
+  arXiv receives a new version. The naming rule stands: no `ICE_paper_v3`, no rename.
+- Frozen records got **copies** of the shared inputs (`ICE_references.bib`, `generated/`,
+  unchanged since 2026-09-12, i.e. what they were built with) so each folder compiles alone;
+  their submitted PDFs are the committed bytes, not rebuilds.
+- Verified: before and after the move, the v2, NORA, JMLR and JMLR-appendix sources compile to
+  PDFs whose extracted text is identical to the committed PDFs (md5 of `pdftotext`) with the same
+  page counts (37, 11, 35, 10). `generate_analysis_tables.py` now writes `arxiv/generated/` and
+  reproduces both files byte for byte.
+- Updated paths: `ARTIFACTS.md`, `generate_analysis_tables.py`, `.claude/skills/ice-git/SKILL.md`,
+  `.gitignore` (build outputs in subfolders). README's three paper links are unchanged paths.
+- Stale untracked LaTeX aux files at the old top-level paths were removed (regenerable).

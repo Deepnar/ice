@@ -59,8 +59,8 @@ logs/
 *.synctex.gz
 *.bbl
 *.blg
-experiments/paper/*.log
-experiments/paper/*.out
+experiments/paper/**/*.log
+experiments/paper/**/*.out
 
 # DB / memory backups (personal, potentially large)
 backups/
@@ -82,7 +82,7 @@ docs/PUBLISHING.md
 experiments/paper/notes/REVISION_PLAN_v2.md
 
 # submission bundles (regenerable from source)
-experiments/paper/*_source.zip
+experiments/paper/**/*_source.zip
 
 # Personal context that findings reference but must never be published.
 # See CLAUDE.md, "Private detail in a tracked doc".
@@ -103,3 +103,8 @@ experiments/beam/data/
 # Frozen-v2 LongMemEval raw outputs and calibration evidence remain local.
 # Aggregate reports under experiments/lme/results/ stay versioned.
 experiments/lme/runs/
+# paper build outputs: the published copy is experiments/paper/ICE_paper_v2.pdf; venue PDFs are tracked in submissions/
+experiments/paper/arxiv/*.pdf
+experiments/paper/**/*.fls
+experiments/paper/**/*.blg
+experiments/paper/arxiv_upload.zip

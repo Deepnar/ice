@@ -1,20 +1,16 @@
 # ICE v2 / LSREP paper artifacts
 
-The canonical archive is `ICE_paper_v2.tex` / `ICE_paper_v2.pdf`.
-`ICE_paper_NORA.tex` / `ICE_paper_NORA.pdf` is a separate anonymous ACL-style
-review version prepared for the NORA 2026 research track (see `NORA_SUBMISSION.md`). Frozen rejected-submission sources are not build targets.
-The evaluated system is ICE **v2**, tag `v2-paper-eval`, not current v3 on main.
+The canonical source is `arxiv/ICE_paper_v2.tex` (arXiv:2609.16730); its published copy is
+`ICE_paper_v2.pdf` in this folder. Venue versions and frozen submission records live in
+`submissions/` — the folder index is `README.md`. The evaluated system is ICE **v2**, tag
+`v2-paper-eval`, not current v3 on main.
 
-`ICE_paper_JMLR.tex` / `ICE_paper_JMLR.pdf` is the 35-page JMLR initial-submission
-twin. Sections 1–10 and the central evidence appendices remain in the main paper.
-`ICE_paper_JMLR_online_appendix.tex` / `.pdf` is the separate 10-page Online
-Appendix 1, preserving the historical pilot, detailed replay distributions,
-frozen implementation reference, cost strata, and invalidated-adapter history.
-`JMLR_SUBMISSION.md` records the exact relocation map, reference audit, official
-page-count interpretation, and upload ambiguity; `JMLR_COVER_LETTER.txt` is the
-plain-text cover letter. `JMLR_MANUSCRIPT_PACKAGE.zip` contains the two PDFs only,
-for the author guide's multi-file archive route; the cover letter remains separate.
-Preparation does not submit the manuscript or imply acceptance.
+Frozen records (not build targets of the current paper, kept exactly as submitted):
+`submissions/jmlr-2026-10/` — the 35-page JMLR main manuscript, its 10-page Online Appendix 1,
+`JMLR_SUBMISSION.md` (relocation map, reference audit, page-count interpretation),
+`JMLR_COVER_LETTER.txt` and `JMLR_MANUSCRIPT_PACKAGE.zip` (the two PDFs as uploaded);
+`submissions/nora-2026-09/` — the anonymous ACL-style NORA version and `NORA_SUBMISSION.md`;
+`submissions/tist-2026-08/`, `submissions/tmlr-2026-07/`, `submissions/first-draft-2026-07/`.
 
 The original paper-specific [classifier](https://huggingface.co/Deepnar/ice-v2-classifier)
 and [MicroNER](https://huggingface.co/Deepnar/ice-v2-microner) are public in the
@@ -35,10 +31,9 @@ uv run python experiments/mature/scoring_sensitivity.py
 uv run python experiments/mature/test_scoring_sensitivity.py
 uv run python experiments/flaw_ablation/buildup/exp3_bootstrap.py
 uv run python experiments/paper/generate_analysis_tables.py
-latexmk -pdf -interaction=nonstopmode -halt-on-error -cd experiments/paper/ICE_paper_v2.tex
-latexmk -pdf -interaction=nonstopmode -halt-on-error -cd experiments/paper/ICE_paper_NORA.tex
-latexmk -pdf -interaction=nonstopmode -halt-on-error -cd experiments/paper/ICE_paper_JMLR.tex
-latexmk -pdf -interaction=nonstopmode -halt-on-error -cd experiments/paper/ICE_paper_JMLR_online_appendix.tex
+experiments/paper/build.sh arxiv
+# frozen records still compile from their own folders, e.g.:
+latexmk -pdf -interaction=nonstopmode -halt-on-error -cd experiments/paper/submissions/jmlr-2026-10/ICE_paper_JMLR.tex
 ```
 
 Build the JMLR main manuscript before its Online Appendix: the latter imports
