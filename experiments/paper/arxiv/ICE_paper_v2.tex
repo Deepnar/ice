@@ -146,42 +146,59 @@ The third question concerns transfer between regimes, not a contest between eval
 \label{sec:related-work}
 \subsection{Persistent and Structured Memory}
 \label{sec:related-memory}
-MemGPT manages a bounded context through a hierarchy of working and external memory~\citep{packer2023memgpt}. MemoryBank combines memory storage with time-dependent forgetting and reinforcement~\citep{zhong2024memorybank}. Generative Agents uses observations, reflection, and retrieval to support simulated agents~\citep{park2023generative}. These establish persistent memory and memory lifecycle management as existing ideas; ICE v2's contribution is their integration into an inspectable local middleware and the audit of that integration.
+MemGPT manages a bounded context through a hierarchy of working and external memory~\citep{packer2023memgpt}. MemoryBank combines memory storage with time-dependent forgetting and reinforcement~\citep{zhong2024memorybank}. Generative Agents uses observations, reflection, and retrieval to support simulated agents~\citep{park2023generative}. These establish persistent memory, forgetting and lifecycle management as existing ideas. ICE v2 combines them in one inspectable local layer; what this paper adds is an evaluation that checks whether each of them actually ran during use and what it changed.
 
-Mem0 explicitly extracts and updates memories, including ADD, UPDATE, DELETE, and NOOP operations; its graph variant adds relational representations, and its cited evaluation uses LoCoMo~\citep{chhikara2025mem0}. It should therefore not be characterised as append-only or unable to reconcile contradictions. Zep's Graphiti engine represents temporally qualified relationships and combines episodic, semantic, and community information~\citep{rasmussen2025zep}. Temporal graph memory is consequently not unique to ICE v2. The relevant architectural choices here are typed stores, explicit retrieval control, local deployment, and the observable boundary between an implemented mechanism and an evaluated capability.
+Mem0 explicitly extracts and updates memories, including ADD, UPDATE, DELETE, and NOOP operations; its graph variant adds relational representations, and its cited evaluation uses LoCoMo~\citep{chhikara2025mem0}. It should therefore not be characterised as append-only or unable to reconcile contradictions. Zep's Graphiti engine represents temporally qualified relationships and combines episodic, semantic, and community information~\citep{rasmussen2025zep}. Temporal graph memory is consequently not unique to ICE v2. What matters for this paper is not the novelty of any component but the boundary between a mechanism being \emph{implemented} and a capability being \emph{demonstrated}---a boundary that an aggregate score does not reveal.
 
 \subsection{Graph and Adaptive Retrieval}
 \label{sec:related-kg}\label{sec:related-rag}\label{sec:related-primitives}
-GraphRAG uses extracted graphs and community summaries for query-focused summarisation~\citep{edge2024graphrag}; KGP navigates passage graphs for multi-document QA~\citep{wang2023kgp}; Think-on-Graph explores reasoning paths over a knowledge graph~\citep{sun2024tog}; HippoRAG combines a graph with personalised PageRank for associative retrieval~\citep{gutierrez2024hipporag}. These works motivate structural retrieval, but their reported experiments do not establish the correctness of ICE v2's evolving graph. That must be measured in the implementation under study.
+GraphRAG uses extracted graphs and community summaries for query-focused summarisation~\citep{edge2024graphrag}; KGP navigates passage graphs for multi-document QA~\citep{wang2023kgp}; Think-on-Graph explores reasoning paths over a knowledge graph~\citep{sun2024tog}; HippoRAG combines a graph with personalised PageRank for associative retrieval~\citep{gutierrez2024hipporag}. These works motivate retrieval through structure, but their experiments do not establish that ICE v2's evolving graph is correct or useful; that has to be measured in the implementation under study.
 
-RAG, REALM, Fusion-in-Decoder, and REPLUG develop different couplings between retrieval and generation~\citep{lewis2020rag,guu2020realm,izacard2021fid,shi2024replug}. CRAG evaluates retrieved evidence, and Self-RAG learns retrieval and critique decisions~\citep{yan2024crag,asai2024selfrag}. These methods are not intrinsically incompatible with changing corpora. LSREP adds a specification of when that corpus and the system's derived state change, and what answer is valid at each observation.
+RAG, REALM, Fusion-in-Decoder, and REPLUG develop different couplings between retrieval and generation~\citep{lewis2020rag,guu2020realm,izacard2021fid,shi2024replug}. CRAG evaluates retrieved evidence, and Self-RAG learns retrieval and critique decisions~\citep{yan2024crag,asai2024selfrag}. None of these methods is inherently limited to a fixed corpus. LSREP adds a specification of \emph{when} the corpus and the system's derived state change, and which answer is valid at each moment it is asked.
 
-ICE v2 builds on lexical ranking, weighted reciprocal rank fusion (RRF), and an optional HyDE rewrite~\citep{robertson2009bm25,cormack2009rrf,gao2023hyde}. Its lexical leg uses PostgreSQL full-text ranking, historically named ``BM25'' in the code; it is not an implementation of the canonical BM25 scoring formula. RRF combines ranks without requiring comparable native scores. The v2 ablation supports a corrective effect after adding the lexical leg; HyDE was not isolated (Section~\ref{sec:ablation}).
+ICE v2's retrieval builds on keyword ranking, weighted reciprocal rank fusion (RRF) and optional query rewriting with HyDE, which searches with a generated hypothetical answer~\citep{robertson2009bm25,cormack2009rrf,gao2023hyde}. Its keyword search uses PostgreSQL's built-in full-text ranking; the code calls it ``BM25'', but it does not implement the BM25 formula. RRF merges ranked lists using rank positions only, so the lists' native scores need not be comparable. In the v2 ablation, fusion corrects the damage done by adding keyword search; query rewriting was never isolated (Section~\ref{sec:ablation}).
 
 \subsection{Evaluation Regimes}
 \label{sec:related-eval}
-Multi-Session Chat evaluates dialogue that uses earlier sessions~\citep{xu2022msc}; Conversation Chronicles incorporates time intervals and speaker relationships~\citep{jang2023chronicles}. LoCoMo evaluates long conversational histories through QA and other tasks~\citep{maharana2024locomo}; LongMemEval separately tests information extraction, updates, multi-session reasoning, temporal reasoning, and abstention~\citep{wu2025longmemeval}. LaMP studies personalisation from user profiles~\citep{salemi2024lamp}. Their targets differ, and they should not all be reduced to static single-shot retrieval.
+Multi-Session Chat evaluates dialogue that uses earlier sessions~\citep{xu2022msc}; Conversation Chronicles incorporates time intervals and speaker relationships~\citep{jang2023chronicles}. LoCoMo evaluates long conversational histories through QA and other tasks~\citep{maharana2024locomo}; LongMemEval separately tests information extraction, updates, multi-session reasoning, temporal reasoning, and abstention~\citep{wu2025longmemeval}. LaMP studies personalisation from user profiles~\citep{salemi2024lamp}. Their targets differ, and none should be reduced to single-shot retrieval over a static store.
 
-LSREP's proposed unit is the \emph{state trajectory}: a specified history prefix, lifecycle schedule, reference version, and access history at each checkpoint. LongMemEval's supplied histories allow public endpoint comparisons that this paper's private replay corpus cannot provide. Conversely, repeated checkpoint observations allow us to inspect changes that a single endpoint score leaves unresolved. Neither regime subsumes the other.
+LSREP's unit of evaluation is the \emph{state trajectory}: the memory state at each checkpoint, defined by the history so far, the declared maintenance schedule, the version of each reference answer, and the questions already asked. LongMemEval's public histories allow end-of-history comparisons that this paper's private replay corpus cannot. Conversely, repeated observations at successive checkpoints expose changes that a single end-of-history score leaves unresolved. Neither regime subsumes the other (\cref{tab:regimes}).
 
-LLM judging makes free-form evaluation practical but introduces position, verbosity, and other biases~\citep{zheng2023judging,liu2023geval,wang2024unfair}. Blinding and fixed rubrics mitigate some risks; they do not establish unbiased labels. This distinction matters when comparing our Muse-judged LongMemEval results with published GPT-4o-judged results.
+\begin{table}[htbp]
+\centering\small
+\caption{What each kind of evaluation observes.}
+\label{tab:regimes}
+\begin{tabular}{@{}L{4.2cm}L{4.0cm}L{4.4cm}@{}}\toprule
+ & End-of-history benchmark & LSREP\\\midrule
+When questions are asked & once, after the history & at every checkpoint\\
+Reference answer & fixed & rebuilt as the history revises facts\\
+Memory state between questions & not observed & rebuilt, aged and recorded\\
+Side effects of the questions & not recorded & recorded\\
+Which mechanisms ran & not recorded & recorded for every observation\\
+Who can repeat it & anyone, from public data & needs the history and a resettable system\\\bottomrule
+\end{tabular}
+\end{table}
+
+Scoring free-form answers with a language-model judge makes evaluation practical but brings position, length and other biases~\citep{zheng2023judging,liu2023geval,wang2024unfair}. Hiding which system produced an answer and fixing the rubric reduce some of these risks; they do not make the labels unbiased. This distinction matters when comparing our Muse-judged LongMemEval results with published GPT-4o-judged results.
 
 \section{LSREP: Requirements, Algorithm, and Validity}
 \label{sec:exp-design}\label{sec:lsrep}
 \subsection{Evaluation Object and Requirements}
-LSREP evaluates a \emph{reconstructed trajectory}, not an exact recovery of an unlogged historical deployment. Let $H_{\leq t}$ contain the supplied turns available by checkpoint $t$, $S_t$ the persistent state, $L_t$ the declared maintenance and ageing schedule, and $A_t$ the access events allowed to affect memory. A replay implementation realises
+\textbf{Terms.} A \emph{history} is one person's conversation with an assistant, as an ordered list of turns; a \emph{turn} is one user message and the assistant's reply. A \emph{checkpoint} is a point in the history at which the replay stops and asks questions. A \emph{probe} is a question put to the memory system; once introduced, the same probe is asked again at every later checkpoint. An \emph{observation} is one probe asked at one checkpoint---one answer, one score. The \emph{memory state} is everything the system has stored at a checkpoint: records, indices, graph and metadata. The \emph{lifecycle schedule} is the maintenance the system is allowed to run between checkpoints---ageing, summarising, consolidating---declared before the run. A \emph{fragment} is one retrieved piece of stored text placed in the answering model's prompt.
+
+LSREP evaluates a \emph{reconstructed trajectory}: the memory state rebuilt by replaying the history, not an exact recovery of a deployment that was never logged. Let $H_{\leq t}$ contain the supplied turns available by checkpoint $t$, $S_t$ the persistent state, $L_t$ the declared maintenance and ageing schedule, and $A_t$ the access events allowed to affect memory. A replay implementation realises
 \[
 S_t = F(S_{t-1}, H_{(t-1,t]}, L_t, A_{t-1};\theta),
 \]
-where $\theta$ fixes the system version, models, configuration, and runtime contract. A probe $q$ has an origin checkpoint $o(q)$ and a reference $G(q,t)$ derived only from $H_{\leq t}$. The observation is the answer, its score against $G(q,t)$, the actual context supplied, and the observable state transition caused by the query.
+where $\theta$ fixes the system version, models, configuration, and runtime contract. In words: the state at a checkpoint is the previous state, updated with the turns that arrived since, the maintenance scheduled for this interval, and the side effects of the questions already asked. A probe $q$ has an origin checkpoint $o(q)$ and a reference $G(q,t)$ derived only from $H_{\leq t}$. The observation is the answer, its score against $G(q,t)$, the actual context supplied, and the observable state transition caused by the query.
 
-An admissible system must expose an ingestion path, a query interface, a reset or snapshot mechanism, and enough control to declare maintenance and query side effects. A chat endpoint alone is insufficient. The protocol requires ordered history, explicit checkpoint boundaries, temporally grounded references, consistent treatment of conditions, and versioned evidence of what ran. It does not require graphs, decay, or any ICE-specific store: a vector index is a valid instance whose lifecycle may simply append turns.
+A system can be evaluated if it exposes a way to ingest turns in order, a query interface, a reset or snapshot mechanism, and enough control to declare its maintenance and the side effects of queries. A chat interface whose state cannot be reset or inspected is not enough. The protocol requires ordered history, explicit checkpoint boundaries, temporally grounded references, consistent treatment of conditions, and versioned evidence of what ran. It does not require graphs, decay, or any ICE-specific store: a vector index is a valid instance whose lifecycle may simply append turns.
 
 \subsection{Protocol Algorithm}
 \begin{figure}[htbp]
 \centering\fbox{\begin{minipage}{0.93\linewidth}\small
 \textbf{Algorithm 1: Longitudinal state replay}\par
-\textbf{Input:} ordered history $H$; checkpoints $T$; system conditions $C$; lifecycle schedule $L$; probes with origins; versioned references $G$; query-mutation policy $A$.\par
+\textbf{Input:} ordered history $H$; checkpoints $T$; systems or configurations to compare $C$; lifecycle schedule $L$; probes with the checkpoint at which each first applies; versioned references $G$; policy $A$ for the side effects of questions.\par
 \begin{enumerate}[leftmargin=*,nosep]
 \item Freeze code, model identities, parameters, clocks, and randomisation policy. Initialise each condition's declared state.
 \item For each checkpoint $t\in T$, ingest only newly available turns, in order. Complete the declared write and maintenance jobs; record completion and failures.
@@ -196,16 +213,33 @@ An admissible system must expose an ingestion path, a query interface, a reset o
 \label{fig:lsrep-algorithm}
 \end{figure}
 
-Independent reconstruction of each checkpoint is also possible, but it must reproduce every permitted prior access event to represent the same trajectory. Replaying the same turns without those events is a different experimental condition. A deterministic schedule does not guarantee identical model outputs across executions.
+Each checkpoint could also be rebuilt independently from scratch, but then every earlier question that was allowed to change the state must be replayed too; replaying the same turns without them is a different experiment, not a cleaner version of the same one. A deterministic schedule does not guarantee that model outputs are identical across executions.
+
+\cref{tab:record} lists the minimum record LSREP keeps per observation. A system that cannot report a field is evaluated with that field marked missing, never silently.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The record LSREP keeps for every observation.}
+\label{tab:record}
+\begin{tabular}{@{}L{3.4cm}L{9.2cm}@{}}\toprule
+Field & Content\\\midrule
+Identity & history, checkpoint, probe, system, reference version\\
+Answer and score & the answer text, its score, and the rule applied if it is missing\\
+Context supplied & every fragment placed in the prompt, its source, and the prompt's size\\
+Execution & for each mechanism: eligible, ran, failed, or returned nothing; what it supplied\\
+Side effects & state changes caused by the question (for example, memories strengthened)\\
+Versions & system release, models, parameters, lifecycle schedule\\\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Evolving Ground Truth}
-A reference records the tracked referent, supporting evidence available by the checkpoint, current answer, and prior versions. When a new turn revises a fact, a current-truth probe changes its reference; a question explicitly anchored to an earlier time retains its historical answer. Ambiguous revisions require adjudication or an uncertainty label, rather than silently changing the subject. References must remain outside the system's retrievable memory. Repeatedly answering an outdated reference correctly is not successful memory updating.
+A reference records what the probe is about, the supporting evidence available by the checkpoint, the current answer, and its earlier versions. LSREP distinguishes three kinds of probe. A \emph{current-value} probe (``When is the review?'') changes its reference when a new turn revises the fact; an \emph{earlier-value} probe, explicitly anchored to a past moment (``What day was first planned?''), keeps its historical answer; an \emph{evolution} probe asks how the fact changed. Ambiguous revisions require adjudication or an uncertainty label, rather than silently changing the subject. References must remain outside the system's retrievable memory. Repeatedly answering an outdated reference correctly is not successful memory updating.
 
 \subsection{Validity Conditions and Scope}
 \label{sec:lsrep-standing}
-\textbf{Temporal validity} prohibits future evidence in state or references. \textbf{Replay validity} requires an explicit lifecycle and access schedule, including whether evaluation queries reinforce memory. \textbf{Measurement validity} requires complete prompt accounting, inspectable missing-output rules, and judges that can discriminate relevant errors. \textbf{Mechanism validity} requires evidence that a claimed component executes and its output reaches a decision or answer context; non-empty output alone does not establish utility. \textbf{Statistical validity} requires stating the resampling unit and the population to which uncertainty applies.
+LSREP's validity conditions say what a replay must satisfy for its numbers to mean what they claim. \textbf{Temporal validity} prohibits future evidence in state or references. \textbf{Replay validity} requires an explicit lifecycle and access schedule, including whether evaluation queries reinforce memory. \textbf{Measurement validity} requires complete prompt accounting, inspectable missing-output rules, and judges that can discriminate relevant errors. \textbf{Mechanism validity} requires evidence that a claimed component executes and its output reaches a decision or answer context; non-empty output alone does not establish utility. \textbf{Statistical validity} requires stating the resampling unit and the population to which uncertainty applies.
 
-The protocol was developed alongside ICE and instantiated on one user's private history. This creates selection and authoring risks even when the system obtains negative results: an unflattering result is not proof of an unbiased instrument. The v1 pilot exposed deficiencies in context accounting and judging (Appendix~\ref{app:exp1}); the v2 audit exposed defective and unexercised components. These motivate explicit validity conditions rather than establish universal validation of LSREP. Independent users, systems, and publicly releasable trajectories remain needed.
+The protocol was developed alongside ICE and instantiated on one user's private history. This creates selection and authoring risks even when the system obtains negative results: an unflattering result is not proof of an unbiased instrument. An earlier pilot on an immature build exposed deficiencies in context accounting and judging (Appendix~\ref{app:exp1}); the v2 audit exposed components that were broken or never triggered. These motivate explicit validity conditions rather than establish universal validation of LSREP. Independent users, systems, and publicly releasable trajectories remain needed.
 
 \section{Synthetic Worked Example}
 \label{sec:worked-example}
@@ -220,7 +254,7 @@ T1 & ``Project Atlas will use SQLite for storage.'' & ``Which database does Atla
 T2 & ``We have replaced SQLite with PostgreSQL for Atlas.'' & Same question $\to$ PostgreSQL & Same question $\to$ SQLite\\\bottomrule
 \end{tabular}
 \end{table}
-At T1, answering PostgreSQL leaks future evidence. At T2, answering SQLite to the current-truth question repeats a superseded decision; answering PostgreSQL to the historical question erases the revision history. An answer that states both versions and their order may satisfy a richer evolution probe. The present v2 LSREP corpus tests current truth; historical and evolution probes in this illustration specify capabilities a future instantiation could test, not capabilities demonstrated by the present results.
+At T1, answering PostgreSQL leaks future evidence. At T2, answering SQLite to the current-truth question repeats a superseded decision; answering PostgreSQL to the historical question erases the revision history. An answer that states both versions and their order may satisfy a richer evolution probe. Every observation in the present replay is a current-value probe. The earlier-value and evolution probes in this illustration are capabilities LSREP specifies and a future instantiation could test; they are not demonstrated by the present results.
 
 \section{ICE v2 Architecture and Audit Contract}
 \label{sec:architecture}
