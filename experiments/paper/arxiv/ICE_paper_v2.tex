@@ -421,12 +421,14 @@ The initial flattened-session adapter was invalidated after an identifier-type m
 \label{sec:results}
 
 \subsection{RQ1: Longitudinal Behaviour under LSREP}
+Throughout the results, the \emph{ordinary-length} histories are A, B and D; the \emph{dense} history is C, whose turns are long pasted documents and code, often over 8{,}000 tokens each. The \emph{uncapped baseline} is the vector-search baseline, which has no token limit.
+
 \label{sec:exp2}
 
 \begin{table}[htbp]
 \centering
 \small
-\caption{ICE v2 results for all four datasets (generalist conditions). Scores are 1--5; tokens are estimated complete-prompt counts; wins are first places in four-condition tournaments. Dataset C is the density stress case.}
+\caption{ICE v2 results for all four datasets (generalist conditions). Scores are 1--5; tokens are estimated complete-prompt counts; wins are first places in four-condition tournaments. Dataset C is the dense-history stress case.}
 \label{tab:exp2-perconv}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lrrrrrr@{}}
@@ -466,9 +468,9 @@ Full ICE MoE          & \textbf{4.28} $\pm$ 0.99 & 22{,}411 & 20.4 & 0.21 & 0.19
 
 The rounded mean scores are 4.26 and 4.25. The historical paired aggregation gives $\Delta=+0.002$, reported as $+0.00$ with a record-level 95\% CI $[-0.07,+0.07]$. The unrounded means are 4.25544 and 4.25355; rounding them separately makes their displayed difference 0.01. This is no detected mean-score difference under the archived analysis; repeated-probe dependence and manual-score merging limit its interpretation (Section~\ref{sec:exp2-env}).
 
-\textbf{Repeated-probe sensitivity.} Resampling entire probe trajectories gives an ordinary-density paired interval of $[-0.148,+0.158]$ around $+0.002$ (182 probes), wider than the historical record-bootstrap interval. All-data and density-only clustered intervals remain positive: $[+0.192,+0.618]$ and $[+2.721,+3.470]$. These retain the qualitative findings but do not estimate variation across users (Appendix~\ref{app:clustered}).
+\textbf{Repeated-probe sensitivity.} Resampling entire probe trajectories gives an ordinary-length paired interval of $[-0.148,+0.158]$ around $+0.002$ (182 probes), wider than the historical record-bootstrap interval. All-data and dense-history-only clustered intervals remain positive: $[+0.192,+0.618]$ and $[+2.721,+3.470]$. These retain the qualitative findings but do not estimate variation across users (Appendix~\ref{app:clustered}).
 
-\textbf{Scoring and ordinal sensitivity.} Removing the manual replacements gives an ordinary-density mean difference of $-0.020$ (probe-cluster 95\% CI $[-0.169,+0.136]$), consistent with no detected advantage. An ordinal comparison avoids assuming equal distances between rubric levels: across the 1,057 ordinary-density paired observations, ICE v2 scores higher on 216, vector on 215, and 626 tie. The net proportion favouring ICE is $+0.1$ percentage points (cluster CI $[-7.6,+8.0]$). In the archived merged scores, 130 vector-generalist failed answers receive score 1 and two scores use the sibling routing condition; ICE-generalist has all 1,211 explicit scores. Excluding every pair without two explicit scores reduces the all-data difference to $+0.046$ ($[-0.101,+0.199]$, $n=1,079$). This selected subset omits most density failures; it cannot replace the reliability analysis. Appendix~\ref{app:scoring} reports both views.
+\textbf{Scoring and ordinal sensitivity.} Removing the manual replacements gives an ordinary-length mean difference of $-0.020$ (probe-cluster 95\% CI $[-0.169,+0.136]$), consistent with no detected advantage. An ordinal comparison avoids assuming equal distances between rubric levels: across the 1,057 ordinary-length paired observations, ICE v2 scores higher on 216, vector on 215, and 626 tie. The net proportion favouring ICE is $+0.1$ percentage points (cluster CI $[-7.6,+8.0]$). In the archived merged scores, 130 vector-generalist failed answers receive score 1 and two scores use the sibling routing condition; ICE-generalist has all 1,211 explicit scores. Excluding every pair without two explicit scores reduces the all-data difference to $+0.046$ ($[-0.101,+0.199]$, $n=1,079$). This selected subset omits most overflow failures; it cannot replace the reliability analysis. Appendix~\ref{app:scoring} reports both views.
 
 
 \textbf{Context use.} ICE v2 selects 20.4 rather than 30.0 fragments on average (32.0\% fewer), but uses 22,411 rather than 21,025 estimated prompt tokens (6.6\% more). Its recent window, persistent slots, and instruction structure are part of the full-system condition. The observed benefit is fragment economy at similar mean scores, not a token saving. A matched-prompt or matched-budget intervention was not run, so the costs and quality contributions of individual assembly choices remain unidentified.
@@ -477,7 +479,7 @@ The rounded mean scores are 4.26 and 4.25. The historical paired aggregation giv
 
 \textbf{Fragment--score association.} Recorded correlations are $r=0.193$ for ICE v2 generalist and $r=-0.015$ for vector generalist. The latter is near zero. These observational associations do not establish that curation removes noise, that longer answers are better, or that additional context causes higher quality.
 
-\textbf{Longitudinal behaviour.} \cref{fig:longitudinal} plots mean probe score against turn-index bin. All four conditions track closely through early and middle bins---the tie is visible as four overlapping curves. The separation appears at the deepest bin (turn 1{,}100 of Dataset B): both vector conditions drop sharply, to 3.80 and 3.87, while both ICE conditions hold at 4.18 and 4.14. This final-bin difference is descriptive; it does not identify retrieval reach as the cause, and the bin represents one conversation.
+\textbf{Longitudinal behaviour.} \cref{fig:longitudinal} plots mean probe score against turn-position bin. All four conditions track closely through early and middle bins---the tie is visible as four overlapping curves. The separation appears at the deepest bin (turn 1{,}100 of Dataset B): both vector conditions drop sharply, to 3.80 and 3.87, while both ICE conditions hold at 4.18 and 4.14. This final-bin difference is descriptive; it does not identify retrieval reach as the cause, and the bin represents one conversation.
 
 \textbf{Context cost changes with position.} The 6.6\% figure above is an average over conditions that differ sharply, and two mechanisms push against each other. Per-turn \emph{density} favours ICE: the baseline retrieves a fixed top-30, so its injected tokens scale with how large each turn is, without bound. Conversation \emph{length} favours the baseline: ICE's growth cap deliberately widens the budget as turns accumulate ($2{,}000 + 150n$ below 30 turns, then $5{,}000 + 100(n-30)$, then $10{,}000 + 30(n-100)$), while top-30 is indifferent to how long a conversation has run. \cref{tab:token-crossover} contrasts the first and last quartile of each conversation, paired per probe and bootstrapped. These are observational position contrasts: query mix, evidence density, and state also vary with checkpoint.
 
@@ -530,11 +532,11 @@ Dataset D changes from fewer ICE v2 prompt tokens in the first quartile to more 
 \legend{ICE generalist, ICE MoE, Vector generalist, Vector MoE}
 \end{axis}
 \end{tikzpicture}
-\caption{Longitudinal mean score by turn-index bin (1{,}057 probe--checkpoint observations, Dataset C excluded; real per-bin data). The four conditions track closely mid-conversation, but at the final turn-1{,}100 bin---the deep long-horizon regime of Dataset B---both vector conditions drop sharply while both ICE conditions hold.}
+\caption{Longitudinal mean score by turn-position bin (1{,}057 probe--checkpoint observations, Dataset C excluded; real per-bin data). The four conditions track closely mid-conversation, but at the final turn-1{,}100 bin---the deep long-horizon regime of Dataset B---both vector conditions drop sharply while both ICE conditions hold.}
 \label{fig:longitudinal}
 \end{figure}
 
-\textbf{Routing.} The ordinary-density MoE-versus-generalist score delta is $+0.03$ for ICE and $-0.02$ for vector; the effect is too small to claim in either direction. MoE gives a 3.1\% hallucination reduction under vector and a 0.3\% increase under ICE, and no token savings. The routing condition has a small observed mean difference; we return to its scope in Section~\ref{sec:exercised}.
+\textbf{Routing.} The ordinary-length MoE-versus-generalist score delta is $+0.03$ for ICE and $-0.02$ for vector; the effect is too small to claim in either direction. MoE gives a 3.1\% hallucination reduction under vector and a 0.3\% increase under ICE, and no token savings. The routing condition has a small observed mean difference; we return to its scope in Section~\ref{sec:exercised}.
 
 \textbf{Memory maturity and reliability.} Simulated decay days at the final checkpoint were 93 for Dataset B, 24 for A, 27 for C, 20 for D. Gating failures---probes where the classifier blocked retrieval that was needed---fell from 22 in the pilot to 2 here, the single largest reliability improvement in the mature deployment.
 
@@ -565,7 +567,7 @@ Dataset C contains architecture documents that frequently exceed 8{,}000 tokens 
 \begin{table}[htbp]
 \centering
 \small
-\caption{ICE v2 density stress test on Dataset C (154 probe--checkpoint observations). The vector baseline collapses because it has no token-budget cap. ICE survives with a mean score of 4.33 and 77\% fewer tokens injected. The baseline's 0\% hallucination rate is an artefact: 94.2\% of its responses are complete failures, so there is no answer to evaluate.}
+\caption{ICE v2 dense-history stress test on Dataset C (154 probe--checkpoint observations). The vector baseline collapses because it has no token-budget cap. ICE survives with a mean score of 4.33 and 77\% fewer tokens injected. The baseline's 0\% hallucination rate is an artefact: 94.2\% of its responses are complete failures, so there is no answer to evaluate.}
 \label{tab:stress}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lrrrrrrrr@{}}
@@ -592,7 +594,7 @@ ICE v2's 41.4\% hallucination rate remains a substantial limitation. The baselin
 \begin{table}[htbp]
 \centering
 \small
-\caption{ICE v2 over all four conversations, including the density stress case (1,211 observations). The aggregate combines answer quality with the unbudgeted baseline\'s high failure rate on Dataset C.}
+\caption{ICE v2 over all four conversations, including the dense-history stress case (1,211 observations). The aggregate combines answer quality with the uncapped baseline\'s high failure rate on Dataset C.}
 \label{tab:exp2-alldata}
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
@@ -606,7 +608,7 @@ Full ICE MoE          & 4.25 $\pm$ 1.03 & 22{,}099 & 19.1 & 0.22 & 31.7 & 22.5 \
 \end{tabular}
 \end{table}
 
-The historical paired record-bootstrap differences are $+0.40$ (95\% CI $[+0.31,+0.49]$) over all data and $+3.10$ ($[+2.85,+3.33]$) on Dataset C. Probe-clustered intervals remain positive but wider (Appendix~\ref{app:clustered}). Both the all-data view and the ordinary-density view are needed: the first includes deployment failures, while the second shows that those failures account for most of the aggregate quality gap.
+The historical paired record-bootstrap differences are $+0.40$ (95\% CI $[+0.31,+0.49]$) over all data and $+3.10$ ($[+2.85,+3.33]$) on Dataset C. Probe-clustered intervals remain positive but wider (Appendix~\ref{app:clustered}). Both the all-data view and the ordinary-length view are needed: the first includes deployment failures, while the second shows that those failures account for most of the aggregate quality gap.
 
 \subsection{RQ2: Mechanism Fidelity}
 \subsubsection{Cumulative Ablation}
@@ -617,7 +619,7 @@ To understand which mechanisms matter, we ran a cumulative feature buildup on Da
 \begin{table}[htbp]
 \centering
 \small
-\caption{ICE v2 ablation steps that clear a paired within-probe bootstrap 95\% CI (10{,}000 resamples, 67 probes scored under every condition), with the endpoints for context. Every other step's interval spans zero; the full table is \cref{tab:ablation-full}. The single-leg vector baseline is a reference point, not a buildup step.}
+\caption{ICE v2 ablation steps that clear a paired within-probe bootstrap 95\% CI (10{,}000 resamples, 67 probes scored under every condition), with the endpoints for context. Every other step's interval spans zero; the full table is \cref{tab:ablation-full}. The single-method vector baseline is a reference point, not a buildup step.}
 \label{tab:ablation-main}
 \begin{tabular}{@{}lrrl@{}}
 \toprule
@@ -634,9 +636,9 @@ vector\_baseline (ref.)  & 3.42 & ---     & --- \\
 \end{tabular}
 \end{table}
 
-\textbf{Adding an unfused lexical leg is harmful} ($-0.74$, $\LexicalCI$). The observed damage is consistent with additional unfused matches admitting distracting context. This buildup shows that adding a lexical leg without fusion can worsen quality; it does not isolate the content responsible for each error.
+\textbf{Adding an unfused keyword-search method is harmful} ($-0.74$, $\LexicalCI$). The observed damage is consistent with additional unfused matches admitting distracting context. This buildup shows that adding a keyword-search method without fusion can worsen quality; it does not isolate the content responsible for each error.
 
-\textbf{Rank fusion is corrective} ($+0.82$, $\FusionCI$). Adding RRF on top recovers the damage. Its role is precisely that: recovery. Neither RRF-on-vector nor the fully built configuration is statistically distinguishable from the single-leg baseline on answer quality---both contrasts span zero, consistent with the Experiment 2 tie. RRF corrects the damage from adding the lexical leg in this buildup; no general safety guarantee follows. We state this deliberately because the earlier draft of this work claimed RRF was the single most impactful component; the paired intervals do not support that, and the corrected claim is the smaller one.
+\textbf{Rank fusion is corrective} ($+0.82$, $\FusionCI$). Adding RRF on top recovers the damage. Its role is precisely that: recovery. Neither RRF-on-vector nor the fully built configuration is statistically distinguishable from the single-method baseline on answer quality---both contrasts span zero, consistent with the Experiment 2 tie. RRF corrects the damage from adding the keyword-search method in this buildup; no general safety guarantee follows. We state this deliberately because the earlier draft of this work claimed RRF was the single most impactful component; the paired intervals do not support that, and the corrected claim is the smaller one.
 
 The remaining steps must be read with care, and Section~\ref{sec:exercised} explains why: several toggled features were not functioning or not varying at the snapshot, so their near-zero deltas measure nothing about the mechanism. The small observed contrasts---which do not establish equivalence---are cluster restriction and session diversification ($\Delta \leq 0.01$). One inconclusive contrast concerns the budget: the dynamic budget's step is $-0.11$, alongside a fill-to-cap policy that allocates more tokens to longer conversations and selects more fragments on Dataset B (21.2 fragments against 11.3 at the pre-budget step). The paired budget-step estimate is $-0.08$ with CI $[-0.36,+0.18]$; it is inconclusive, and does not establish that an alternative budget policy would improve quality.
 
@@ -644,11 +646,11 @@ The remaining steps must be read with care, and Section~\ref{sec:exercised} expl
 \label{sec:carried}\label{sec:exercised}
 The frozen v2 audit finds episodic fragments accounting for 62.3\% of recorded selections, Codex for 3.3\%, and unattributable source records for 34.5\%. The graph concatenates a traversal into one fragment, so fragment share cannot be equated with token share, fact coverage, or utility. The trained NER model was loaded, but that fact alone establishes neither task-specific recall nor graph correctness.
 
-Procedural retrieval is \textbf{defective}: its untyped embedding bind raises a pgvector operator error and returns an empty list. The document leg shares that defect and additionally had no ingested documents. Batch summaries had no eligible stored content; archival retrieval was not exercised. HyDE was disabled in the mature run and constant across the ablation arms rather than controlled by its nominal flag. These are not neutral quality results.
+Procedural retrieval is \textbf{defective}: its untyped embedding bind raises a pgvector operator error and returns an empty list. The document-retrieval method shares that defect and additionally had no ingested documents. Batch summaries had no eligible stored content; archival retrieval was not exercised. HyDE was disabled in the mature run and constant across the ablation arms rather than controlled by its nominal flag. These are not neutral quality results.
 
 Cluster restriction and model routing executed with small observed differences; they support ``no detected effect in this setting'', not equivalence. Session diversification did not exercise its central cross-conversation cap in the within-conversation replay. Graph and enumeration-fallback contrasts are inconclusive. Current-truth probes can reward correct updates but do not validate as-of graph querying or historical composition. RQ3 supplies the separate cross-session test.
 
-The fusion contrast supports a local causal attribution within this buildup: an unfused lexical leg hurts, and RRF recovers that loss. The density stress case supports the bounded \emph{full-system} configuration against the unbudgeted baseline; it does not isolate the budget from assembly and retrieval. Decay and reinforcement ran but were not independently switched off. The observed fragment reduction belongs to the complete selection-and-assembly condition. Appendix~\ref{app:fidelity} records the component evidence and its limits.
+The fusion contrast supports a local causal attribution within this buildup: an unfused keyword-search method hurts, and RRF recovers that loss. The dense-history stress case supports the bounded \emph{full-system} configuration against the uncapped baseline; it does not isolate the budget from assembly and retrieval. Decay and reinforcement ran but were not independently switched off. The observed fragment reduction belongs to the complete selection-and-assembly condition. Appendix~\ref{app:fidelity} records the component evidence and its limits.
 
 \subsection{RQ3: External Transfer under LongMemEval}
 \label{sec:lme-oracle}
@@ -698,7 +700,7 @@ Full-S & Vector & 30.0 [30.0, 30.0] & 11,718 [10,437, 12,923] & 2.6 [2.1, 3.5]\\
 \end{table}
 Both phases have 500 non-empty answers per arm and no final answer failure; this does not measure transient retry frequency. Judgement missingness is 0/500 per arm in oracle and 0/500 ICE versus 1/500 vector in full-S. ICE's configured retrieval ceiling is 2,000 estimated tokens; vector's top-30 limit is active and has \emph{no} token ceiling. A retrieval-budget field recorded in vector artifacts belongs to an unused orchestrator object and must not be presented as a vector cap.
 
-The recorded word-based estimate includes system instructions and the question, not only retrieved text. Provider input-token metadata is complete for all 2,000 answers. Per-leg candidate counts, retrieval-only token counts, retrieval latency, and arm-specific memory-construction cost were not persisted at the required granularity. They cannot be recovered exactly from summary fields; the paper reports them as unavailable instead of subtracting an assumed overhead. Selected fragment counts equal the fragments joined by the adapter's assembler, but are not pre-selection candidate counts.
+The recorded word-based estimate includes system instructions and the question, not only retrieved text. Provider input-token metadata is complete for all 2,000 answers. Per-method candidate counts, retrieval-only token counts, retrieval latency, and arm-specific memory-construction cost were not persisted at the required granularity. They cannot be recovered exactly from summary fields; the paper reports them as unavailable instead of subtracting an assumed overhead. Selected fragment counts equal the fragments joined by the adapter's assembler, but are not pre-selection candidate counts.
 
 Outcome stratification does not support a simple ``more context fixes the error'' reading. Full-S ICE v2 correct and incorrect answers have nearly identical median inputs (2,224 versus 2,219 tokens); vector's are 11,650 versus 11,855. For full-S multi-session questions, vector answers 90/121 correctly while supplying 30 fragments per answer, yet still fails on 31; ICE answers 26/121. Cost by category and correctness, including dispersion, is preserved in Appendix~\ref{app:lme-cost-strata} and the aggregate artifact. No causal claim follows from these observational strata.
 
@@ -748,7 +750,7 @@ LSREP's implementation and specification can be reused with other histories; its
 \subsection{Replay and Mechanism Boundaries}
 Replay cannot model how a generated answer changes a user's next turn, because the future transcript is fixed. Evaluation accesses reinforce ICE v2's memory, so the probe schedule itself affects subsequent state. The historical four-condition harness shares stored memory rather than maintaining independent long-lived states for every arm; results concern that declared shared-state comparison. A separate-arm replay would be a different experiment. Simulated horizons are ageing schedules, not elapsed deployment durations.
 
-Graph output presence does not validate graph truth or historical reasoning. Procedural retrieval was defective, document retrieval unexercised and defective, and several lifecycle paths produced no measurable result. The quality effect of decay, prompt scaffolding, and individual curation steps is not independently identified. The density case compares the full system with an unbudgeted top-30 baseline, so it does not show an advantage over a properly budgeted vector baseline. Session placement, model stack, corpus, and grading differ between LSREP and LongMemEval; their scores cannot be subtracted to estimate a causal session effect.
+Graph output presence does not validate graph truth or historical reasoning. Procedural retrieval was defective, document retrieval unexercised and defective, and several lifecycle paths produced no measurable result. The quality effect of decay, prompt scaffolding, and individual curation steps is not independently identified. The dense-history case compares the full system with an uncapped top-30 baseline, so it does not show an advantage over a properly budgeted vector baseline. Session placement, model stack, corpus, and grading differ between LSREP and LongMemEval; their scores cannot be subtracted to estimate a causal session effect.
 
 \subsection{Judging and Cost Boundaries}
 The v2 LSREP aggregation includes manual scores and imputation. Its hallucination audit and the uncorrected ablation labels have different status; neither absolute rates nor relative arm differences are guaranteed free of judge bias. The matched LongMemEval study uses a non-official Muse judge. Muse passed a three-case discrimination check; its prior 15-item human-labelled calibration had 73\% agreement in a different setting. Neither is a broad benchmark-specific human-agreement study, and bootstrap intervals do not include judge misclassification or run-to-run writer and answerer variation. The answerer was selected using a small sample from the same public benchmark, which further limits confirmatory interpretation.
@@ -765,7 +767,7 @@ An observed benchmark score belongs to the whole evaluation stack: memory system
 \label{sec:conclusion}
 LSREP specifies how to evaluate reconstructed conversational memory over time: declare state transitions and access effects, repeat probes against evolving references, and audit whether the mechanisms named in a result actually ran. ICE v2 provides a substantial architectural case study with typed stores, local operation, retrieval fusion, and bounded prompt construction, together with clear limits on which mechanisms were effective.
 
-The v2 results are regime-dependent. Continuing-use replay shows similar ordinary-density mean scores with fewer fragments, and robustness relative to an unbudgeted baseline under extreme density. Matched LongMemEval shows decisive overall losses, conservative abstention, and severe multi-session and temporal failures. ICE v2 uses less public-benchmark context while giving less accurate answers. The disagreement demonstrates why longitudinal evaluation, mechanism fidelity, and public end-task testing are jointly necessary for a credible memory-system claim.
+The v2 results are regime-dependent. Continuing-use replay shows similar ordinary-length mean scores with fewer fragments, and robustness relative to an uncapped baseline under extreme density. Matched LongMemEval shows decisive overall losses, conservative abstention, and severe multi-session and temporal failures. ICE v2 uses less public-benchmark context while giving less accurate answers. The disagreement demonstrates why longitudinal evaluation, mechanism fidelity, and public end-task testing are jointly necessary for a credible memory-system claim.
 
 \section*{Reproducibility and Ethics}
 \label{sec:repro}
@@ -795,10 +797,10 @@ The private corpora are the sole author's conversational records; no private tra
 \toprule
 \textbf{Component} & \textbf{State} & \textbf{Evidence} & \textbf{Claimable as} \\
 \midrule
-Vector leg (decay-weighted) & Contributing & Typed vector bind present; dominates leg contributions & Validated \\
-BM25 leg & Contributing & tsvector leg, no embedding bind needed; with vector, 62.3\% of fragments & Validated \\
-RRF fusion & Contributing & $+0.82$ $\FusionCI$ over a lexical and a dense leg & Validated, scoped to two legs \\
-Dynamic token budget & Contributing & Stress: unbudgeted baseline 94.2\% score-1; full ICE mean 4.33 & Full-system contrast; budget not isolated \\
+Vector search (decay-weighted) & Contributing & Typed vector bind present; dominates the methods' contributions & Validated \\
+Keyword search (``BM25'') & Contributing & PostgreSQL full-text search, no embedding bind needed; with vector, 62.3\% of fragments & Validated \\
+RRF fusion & Contributing & $+0.82$ $\FusionCI$ over a lexical and a vector-search method & Validated, scoped to two retrieval methods \\
+Dynamic token budget & Contributing & Stress: uncapped baseline 94.2\% score-1; full ICE mean 4.33 & Full-system contrast; budget not isolated \\
 Post-fusion curation & Contributing & 32\% fewer fragments; near-zero mean-score difference & Observed aggregate reduction \\
 Decay + reinforcement & Contributing & Simulated decay days per conversation (93/24/27/20); access-count and score restoration on every hit & Running; size not isolated \\
 Cluster scoping & Contributing & Correct bind; ablation $\approx +0.01$ & Small observed effect \\
@@ -807,9 +809,9 @@ Codex graph & Contributing, under-weighted & 3.3\% of fragments, one concatenate
 Classifier + gate & Contributing & Gating failures 22 $\to$ 2 & Validated, with the override caveat \\
 MoE routing & Small observed effect & Ran on every probe; $\Delta +0.03$ / $-0.02$ (ordinary density) & No detected effect \\
 \midrule
-Procedural leg & \textbf{Defective} & Untyped array bind $\Rightarrow$ \texttt{vector <=> double precision[]} $\Rightarrow$ rollback $\Rightarrow$ \texttt{[]}; 0.0 fragments & Bug; no claim \\
+Procedure retrieval & \textbf{Defective} & Untyped array bind $\Rightarrow$ \texttt{vector <=> double precision[]} $\Rightarrow$ rollback $\Rightarrow$ \texttt{[]}; 0.0 fragments & Bug; no claim \\
 \midrule
-Document (RAG) leg & Never exercised & No documents ingested; store empty; leg also shared the bind defect & No claim either way \\
+Document (RAG) retrieval method & Never exercised & No documents ingested; store empty; method also shared the bind defect & No claim either way \\
 Batch summaries & Never exercised & Bind correct; nothing decayed far enough to batch; store empty & No claim either way \\
 Cold storage & Never exercised & Replay horizon never reached the archival regime & No claim either way \\
 Temporal / timeline retrieval & Never exercised & All 1{,}211 probe--checkpoint observations ask for current truth & No claim either way \\
@@ -834,10 +836,10 @@ The 34.5\% unattributable source records are an instrumentation limitation. Grap
 \toprule
 \textbf{Dimension} & \textbf{Experiment 1 (pilot)} & \textbf{Experiment 2 (mature)} \\
 \midrule
-System maturity & Vector + BM25 legs; MiniLM classifier; static budget; uncapped sliding window; graph non-functional & All legs enabled; Qwen3 classifier + routing override; dynamic budget; cluster-scoped retrieval \\
+System maturity & Vector + Keyword search (``BM25'')s; MiniLM classifier; static budget; uncapped sliding window; graph non-functional & All retrieval methods enabled; Qwen3 classifier + routing override; dynamic budget; cluster-scoped retrieval \\
 Corpus & 18 conversations (isolated checkpoints) & 4 long-horizon conversations (full-lifespan replay) \\
 Split range & $[\max(10,0.30L),\,0.95L]$, 3 splits/conv & Length-adaptive checkpoints (8--20), even spacing with jitter \\
-Probes & Hand-written (8--30/conv) & Auto-generated, leg-aware (147) plus 72 inherited hand-written \\
+Probes & Hand-written (8--30/conv) & Auto-generated, aimed at retrieval methods (147) plus 72 inherited hand-written \\
 Ground truth & Single retrieval-assisted pass, \emph{frozen} & Three-stage forensic regeneration + forward propagation, \emph{evolving} \\
 Checkpoint state & Independent per checkpoint & Preserved across checkpoints; lifecycle runs between them \\
 Probe evaluation & Each probe once & Incremental: re-scored at every later checkpoint \\
@@ -847,7 +849,7 @@ Conditions & Six (incl.\ sliding-window controls) & Four (controls dropped) \\
 \end{tabular}
 \end{table}
 
-\textbf{System under test.} The pilot evaluated an immature build with only the vector and BM25 legs meaningfully active. The classifier used a frozen MiniLM backbone; retrieval used static per-leg limits, a static 5{,}000-token global budget, and an uncapped 10-turn sliding window; the knowledge graph effectively did not exist---a regex tagger and an under-powered 1.5B extractor produced almost no usable edges---so the graph, procedural, and document legs contributed nothing and the system reduced to essentially the same vector-plus-BM25 retrieval as the baseline; cluster-scoped retrieval did not exist yet.
+\textbf{System under test.} The pilot evaluated an immature build with only the vector and keyword-search methods meaningfully active. The classifier used a frozen MiniLM backbone; retrieval used static per-method limits, a static 5{,}000-token global budget, and an uncapped 10-turn sliding window; the knowledge graph effectively did not exist---a regex tagger and an under-powered 1.5B extractor produced almost no usable edges---so the graph, procedural, and document-retrieval methods contributed nothing and the system reduced to essentially the same vector-plus-BM25 retrieval as the baseline; cluster-scoped retrieval did not exist yet.
 
 \textbf{Protocol instantiation.} Conversations shorter than 10 turns were excluded, reducing the corpus from 42 to 18. Split points were drawn from $[\max(10,0.30L),\,0.95L]$, three per conversation with a fixed seed; each split defined a historical block and a 10-turn future reference block. Probes were hand-written, 8--30 per conversation, and probes from earlier splits were re-asked at later ones. Ground truth used a single retrieval-assisted pass, frozen thereafter. Six conditions ran per probe.
 
@@ -911,7 +913,7 @@ vector\_baseline (ref.)  & 3.42 & ---      & ---     & ---                & 0.11
 }
 \end{table}
 
-Headline contrasts under the same paired bootstrap: the BM25 damage is $-0.74$ $\LexicalCI$ and the RRF rescue $+0.82$ $\FusionCI$, both excluding zero; RRF-versus-bare is $+0.09$ $\FusionBareCI$, full ICE versus bare is $+0.09$ $\FullBareCI$, and full ICE versus the single-leg baseline is $-0.06$ $\FullVectorCI$, all spanning zero.
+Headline contrasts under the same paired bootstrap: the BM25 damage is $-0.74$ $\LexicalCI$ and the RRF rescue $+0.82$ $\FusionCI$, both excluding zero; RRF-versus-bare is $+0.09$ $\FusionBareCI$, full ICE versus bare is $+0.09$ $\FullBareCI$, and full ICE versus the single-method baseline is $-0.06$ $\FullVectorCI$, all spanning zero.
 
 Two steps warrant individual comment. \textbf{MERA}, the enumeration fallback for category queries ($-0.21$, $[-0.43,+0.01]$, not significant), fires only when entity extraction returns nothing; the audit reports a narrow trigger subset, so this delta rests on a small effective sample and is a downstream indicator of extraction gaps rather than an independent evaluation. \textbf{Codex} ($+0.03$) was live but emitted its entire traversal as one fragment, so fragment counts alone do not measure graph quality.
 
@@ -942,14 +944,14 @@ Two steps warrant individual comment. \textbf{MERA}, the enumeration fallback fo
   node[pos=0.12, above, font=\scriptsize, red!70!black] {vector baseline 3.42};
 \end{axis}
 \end{tikzpicture}
-\caption{Feature ablation buildup (Dataset B, 67 probes). Each bar is the cumulative mean score after adding one feature to all previous ones. The only two movements clearing a paired bootstrap CI are the $+$BM25 drop and the $+$RRF recovery. The dashed line marks the single-leg vector baseline, which is not a buildup step; the full-build contrast has uncertainty spanning zero.}
+\caption{Feature ablation buildup (Dataset B, 67 probes). Each bar is the cumulative mean score after adding one feature to all previous ones. The only two movements clearing a paired bootstrap CI are the $+$BM25 drop and the $+$RRF recovery. The dashed line marks the single-method vector baseline, which is not a buildup step; the full-build contrast has uncertainty spanning zero.}
 \label{fig:ablation-waterfall}
 \end{figure}
 
 \begin{table}[htbp]
 \centering
 \small
-\caption{Recency effect by origin split (fact age). Probes grouped by the turn index at which they were created. Recency $\Delta$ is mean(late) $-$ mean(early). The fused configurations show positive recency---newer-origin probes have higher scores at the fixed final snapshot---while the single-leg baseline is slightly negative.}
+\caption{Recency effect by origin split (fact age). Probes grouped by the turn index at which they were created. Recency $\Delta$ is mean(late) $-$ mean(early). The fused configurations show positive recency---newer-origin probes have higher scores at the fixed final snapshot---while the single-method baseline is slightly negative.}
 \label{tab:ablation-recency}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
@@ -1035,7 +1037,7 @@ This appendix collects operational detail supporting Section~\ref{sec:architectu
 \subsection{Classification Engine}
 \label{app:classifier}
 
-The engine produces, per user turn, a set of topic tags, a set of intent tags, and one context-reliance label. These drive every downstream decision: which legs are weighted, how the budget is split, whether the wide-net fallback fires, and which model the router selects.
+The engine produces, per user turn, a set of topic tags, a set of intent tags, and one context-reliance label. These drive every downstream decision: which retrieval methods are weighted, how the budget is split, whether the wide-net fallback fires, and which model the router selects.
 
 The learned head is deliberately tiny---a $384 \rightarrow 128 \rightarrow 25$ multi-layer perceptron with ReLU and 0.3 dropout. Its input is a single 384-dimensional embedding from a frozen \texttt{Qwen3-Embedding-0.6B} encoder; the shared linear head is sliced at inference into three blocks: 11 topic labels, 11 intent labels, and 3 context-reliance classes. Topic and intent decode multi-label (sigmoid, threshold 0.3, argmax fallback); context-reliance decodes single-label.
 
@@ -1054,7 +1056,7 @@ The triplet write path is the heart of temporal versioning. Entity resolution is
 
 \textbf{Micro-NER} is a BIO tagger (a $384 \rightarrow 128 \rightarrow 64 \rightarrow 3$ MLP over per-token embeddings). When the trained model is unavailable the system falls back to a capitalisation regex minus a stoplist; at the Experiment 2 snapshot the trained model was present and loaded. \textbf{Vector fuzzy matching} embeds the extracted entity strings, scans entity embeddings, and takes the best above a cosine threshold of 0.85---the mechanism that resolves a slightly misspelled proper noun to its canonical entity.
 
-The retrieval leg extracts prompt entities, resolves them by fuzzy matching, optionally restricts to a conversation scope, and performs a BFS traversal to depth 3 over edges where \texttt{valid\_until IS NULL}, appending a labelled context payload per visited entity. \textbf{MERA}, the enumeration fallback for category queries, activates only when NER extracts no entities \emph{and} the prompt contains both a category trigger and an enumeration hint; candidates are deduplicated and ranked by 30-day mention count.
+The graph retrieval method extracts prompt entities, resolves them by fuzzy matching, optionally restricts to a conversation scope, and performs a BFS traversal to depth 3 over edges where \texttt{valid\_until IS NULL}, appending a labelled context payload per visited entity. \textbf{MERA}, the enumeration fallback for category queries, activates only when NER extracts no entities \emph{and} the prompt contains both a category trigger and an enumeration hint; candidates are deduplicated and ranked by 30-day mention count.
 
 \subsection{Codex Limitations in Detail}
 \label{app:codex-limits}
@@ -1118,38 +1120,38 @@ The system is a single service exposing an OpenAI-compatible chat-completions en
 
 The orchestrator is the core of pre-flight and the component this study measures most directly.
 
-\textbf{Retrieval legs.} Six legs are defined: \textbf{BM25} over a Postgres tsvector of raw and summary text, filtered on decay score and archival status; \textbf{vector} with decay weighting, scoring $(1 - (\text{embedding} \Leftrightarrow \text{query}))\cdot\text{decay\_score}$, which is what distinguishes this leg from pure semantic search---a highly similar but decayed turn is down-ranked; \textbf{Codex graph traversal}; \textbf{procedural} behind a hard intent gate; \textbf{RAG}, triple-gated and global rather than conversation-scoped; and \textbf{batch summaries}, conversation-scoped. Section~\ref{sec:exercised} reports which of these actually contributed during the evaluation, and why.
+\textbf{Retrieval methods.} Six retrieval methods are defined: \textbf{BM25} over a Postgres tsvector of raw and summary text, filtered on decay score and archival status; \textbf{vector} with decay weighting, scoring $(1 - (\text{embedding} \Leftrightarrow \text{query}))\cdot\text{decay\_score}$, which is what distinguishes this method from pure semantic search---a highly similar but decayed turn is down-ranked; \textbf{Codex graph traversal}; \textbf{procedural} behind a hard intent gate; \textbf{RAG}, triple-gated and global rather than conversation-scoped; and \textbf{batch summaries}, conversation-scoped. Section~\ref{sec:exercised} reports which of these actually contributed during the evaluation, and why.
 
-\textbf{Dynamic leg weighting.} Base weights are $\{$bm25 0.8, vector 1.0, codex 0.5, procedural 0.2, rag 1.0$\}$. Five intent profiles override them---Factual\_Retrieval boosts vector and demotes codex; Generation, Ideation, and Open\_Exploration do the reverse---and two cumulative topic overrides then apply. This is the mechanism by which inferred intent conditions retrieval, and it is the least-explored lever in the system.
+\textbf{Dynamic method weighting.} Base weights are $\{$bm25 0.8, vector 1.0, codex 0.5, procedural 0.2, rag 1.0$\}$. Five intent profiles override them---Factual\_Retrieval boosts vector and demotes codex; Generation, Ideation, and Open\_Exploration do the reverse---and two cumulative topic overrides then apply. This is the mechanism by which inferred intent conditions retrieval, and it is the least-explored lever in the system.
 
-\textbf{Reciprocal Rank Fusion} combines the legs:
+\textbf{Reciprocal Rank Fusion} combines the retrieval methods:
 \begin{equation}
-\mathrm{score}_{\mathrm{RRF}}(f) = \sum_{\ell \in \mathrm{legs}} \frac{\alpha_\ell}{k + \mathrm{rank}_\ell(f)}, \quad k = 60,
+\mathrm{score}_{\mathrm{RRF}}(f) = \sum_{\ell \in \mathrm{retrieval methods}} \frac{\alpha_\ell}{k + \mathrm{rank}_\ell(f)}, \quad k = 60,
 \end{equation}
-where $\alpha_\ell$ is the blended leg weight and $\mathrm{rank}_\ell(f)$ starts at 1. Fragments are deduplicated \emph{during} fusion: the first occurrence is registered and later occurrences add to its score, so agreement across legs is rewarded. Because RRF consumes ranks rather than scores, heterogeneous legs need no score normalisation to be combined---a plausible explanation for the observed corrective effect (Section~\ref{sec:ablation}).
+where $\alpha_\ell$ is the blended method weight and $\mathrm{rank}_\ell(f)$ starts at 1. Fragments are deduplicated \emph{during} fusion: the first occurrence is registered and later occurrences add to its score, so agreement across retrieval methods is rewarded. Because RRF consumes ranks rather than scores, heterogeneous retrieval methods need no score normalisation to be combined---a plausible explanation for the observed corrective effect (Section~\ref{sec:ablation}).
 
 \textbf{Post-fusion curation} applies a sequence of transforms; their combined condition has the reported fragment reduction, without individual causal attribution. Additive bonuses reward keyword overlap and length and penalise very short fragments; a recency bonus favours the most recent decile but is \emph{skipped} for creative turns, because recent meta-discussion is noise for narrative work. Session diversification caps foreign conversations at three fragments each while leaving the active conversation uncapped. Deduplication hashes fragment text. A two-phase token budget then prioritises source-type diversity---the best fragment of each source type is admitted first if it fits---before greedily filling the remainder. Finally the strengthening step writes back the access-count and decay-score restoration described above.
 
 \textbf{Cluster-scoped retrieval} restricts episodic search to the most relevant topical clusters, falling back to global search when no cluster clears a threshold.
 
-\textbf{Dynamic token budget.} A total context budget of 23{,}000 tokens less an overhead reserve leaves 21{,}200 available. A length-based recent-window fraction, reduced by token density and shifted by intent and topic, splits this between recent turns and retrieval, and a \emph{growth cap} bracketed by turn count prevents long conversations from over-allocating. Leftover budget is intentionally left unused: this constrains the retrieved set and, under extreme per-turn density, averts the context overflow that sinks an unbudgeted baseline (Section~\ref{sec:stress}). On ordinary turns ICE's total token count is comparable to the baseline's---the curation shows up as fewer \emph{fragments}, not fewer tokens. A configurable subclass of the orchestrator exposes flags that switch legs and post-processing steps on and off without redefining classification or fusion; Section~\ref{sec:ablation}'s buildup uses that mechanism.
+\textbf{Dynamic token budget.} A total context budget of 23{,}000 tokens less an overhead reserve leaves 21{,}200 available. A length-based recent-window fraction, reduced by token density and shifted by intent and topic, splits this between recent turns and retrieval, and a \emph{growth cap} bracketed by turn count prevents long conversations from over-allocating. Leftover budget is intentionally left unused: this constrains the retrieved set and, under extreme per-turn density, averts the context overflow that sinks an uncapped baseline (Section~\ref{sec:stress}). On ordinary turns ICE's total token count is comparable to the baseline's---the curation shows up as fewer \emph{fragments}, not fewer tokens. A configurable subclass of the orchestrator exposes flags that switch retrieval methods and post-processing steps on and off without redefining classification or fusion; Section~\ref{sec:ablation}'s buildup uses that mechanism.
 
 \begin{figure}[t]
 \centering
 \resizebox{\columnwidth}{!}{%
 \begin{tikzpicture}[node distance=4mm]
-\node[icephase, text width=34mm] (legs) {Six defined retrieval legs\\[3pt]
+\node[icephase, text width=34mm] (retrieval methods) {Six defined retrieval methods\\[3pt]
 \normalfont lexical (``BM25'')\\decay-weighted vector\\Codex traversal\\procedural\\documents\\batch summaries};
-\node[icecore, right=10mm of legs, text width=24mm] (rrf) {Leg weights\\$\downarrow$\\RRF fusion};
+\node[icecore, right=10mm of retrieval methods, text width=24mm] (rrf) {Leg weights\\$\downarrow$\\RRF fusion};
 \node[icephase, right=10mm of rrf, text width=45mm] (curation) {Sequential curation\\[3pt]
 \normalfont bonuses $\to$ session diversity\\$\to$ deduplication\\$\to$ two-phase token budget\\$\to$ strengthen selected memory};
 \node[icebox, below=10mm of rrf, text width=65mm] (out) {Selected fragments $\to$ prompt assembler};
-\draw[iceflow] (legs) -- (rrf);
+\draw[iceflow] (retrieval methods) -- (rrf);
 \draw[iceflow] (rrf) -- (curation);
 \draw[iceflow] (curation.south) |- (out.east);
 \end{tikzpicture}%
 }
-\caption{Retrieval orchestrator. The legs are heterogeneous in retrieval semantics; RRF is what allows them to be combined without score normalisation; the two-phase budget prioritises source-type diversity under budget pressure. Section~\ref{sec:exercised} reports which legs contributed during evaluation.}
+\caption{Retrieval orchestrator. The retrieval methods are heterogeneous in retrieval semantics; RRF is what allows them to be combined without score normalisation; the two-phase budget prioritises source-type diversity under budget pressure. Section~\ref{sec:exercised} reports which retrieval methods contributed during evaluation.}
 \label{fig:orchestrator}
 \end{figure}
 
@@ -1198,7 +1200,7 @@ The full-S missing vector judgement is in the preference category. Its paired IC
 \FloatBarrier
 \section{Matched LongMemEval Cost Strata}
 \label{app:lme-cost-strata}
-The following table reports median [25th, 75th percentile] for provider input tokens by category and outcome, plus median selected fragments and generation seconds. C/W are correct/incorrect according to Muse; the single missing verdict is excluded from this stratification. The machine-readable aggregate artifact also includes word-estimated prompt-token distributions and 95th percentiles for every stratum. Retrieval-only context tokens, per-leg candidates, retrieval latency, construction cost per arm, and transient failure rates are unavailable. These tables describe associations, not interventions on context size.
+The following table reports median [25th, 75th percentile] for provider input tokens by category and outcome, plus median selected fragments and generation seconds. C/W are correct/incorrect according to Muse; the single missing verdict is excluded from this stratification. The machine-readable aggregate artifact also includes word-estimated prompt-token distributions and 95th percentiles for every stratum. Retrieval-only context tokens, per-method candidates, retrieval latency, construction cost per arm, and transient failure rates are unavailable. These tables describe associations, not interventions on context size.
 \small
 \begin{longtable}{@{}L{1.0cm}L{1.0cm}L{2.6cm}crrrL{3.6cm}@{}}
 \caption{ICE v2 public diagnostic: cost conditioned on category and correctness.}\\
@@ -1280,14 +1282,14 @@ The earlier flattened-session adapter is invalid. A trace showed 45 lexical plus
 \FloatBarrier
 \section{LSREP Sensitivity and Reproduction}
 \label{app:clustered}
-The historical record-level bootstrap treats repeated checkpoint observations as separate sampling units. A sensitivity analysis resamples 219 distinct probe clusters, retaining all observations within each selected probe and the ICE/vector pair. It targets the same observation-weighted score difference rather than giving every distinct probe equal weight. With 20,000 resamples and seed 20260911, all-data $\Delta=+0.396$, CI $[+0.192,+0.618]$; ordinary-density $\Delta=+0.002$, CI $[-0.148,+0.158]$ (182 clusters); density-only $\Delta=+3.097$, CI $[+2.721,+3.470]$ (37 clusters). Thus the principal qualitative findings survive while the uncertainty is wider. Conversations and users are not independently resampled; no population claim follows.
+The historical record-level bootstrap treats repeated checkpoint observations as separate sampling units. A sensitivity analysis resamples 219 distinct probe clusters, retaining all observations within each selected probe and the ICE/vector pair. It targets the same observation-weighted score difference rather than giving every distinct probe equal weight. With 20,000 resamples and seed 20260911, all-data $\Delta=+0.396$, CI $[+0.192,+0.618]$; ordinary-length $\Delta=+0.002$, CI $[-0.148,+0.158]$ (182 clusters); dense-history-only $\Delta=+3.097$, CI $[+2.721,+3.470]$ (37 clusters). Thus the principal qualitative findings survive while the uncertainty is wider. Conversations and users are not independently resampled; no population claim follows.
 
 The public analysis entry points are \path{experiments/lme/analyze_matched.py} and \path{experiments/mature/clustered_sensitivity.py}. The former reads local arm verdicts and cost metadata and exports only aggregate cells and distributions; the latter reuses the archived manual-merge and score-imputation semantics. No models are rerun. Both must be run from the repository root through \texttt{uv run python}. The aggregate files contain no question text, answers, judgements, or personal identifiers.
 
 
 \subsection{Scoring-Source, Missing-Score, and Ordinal Sensitivity}
 \label{app:scoring}
-Table~\ref{tab:scoring-sensitivity} crosses two choices: retaining versus removing the 72 manual replacements, and using the archived fallback chain versus requiring explicit scores in both generalist arms. All intervals resample entire probe trajectories with pairs preserved (20,000 resamples, seed 20260911). Complete-case selection is informative: a failed vector answer often has no explicit score. The automatic-only complete-case density subset contains just 13 of 154 observations, and therefore says little about reliability over the original workload. No missing-at-random assumption is made.
+Table~\ref{tab:scoring-sensitivity} crosses two choices: retaining versus removing the 72 manual replacements, and using the archived fallback chain versus requiring explicit scores in both generalist arms. All intervals resample entire probe trajectories with pairs preserved (20,000 resamples, seed 20260911). Complete-case selection is informative: a failed vector answer often has no explicit score. The automatic-only complete-case dense-history subset contains just 13 of 154 observations, and therefore says little about reliability over the original workload. No missing-at-random assumption is made.
 
 \begin{table}[htbp]
 \centering\small
@@ -1298,7 +1300,7 @@ Table~\ref{tab:scoring-sensitivity} crosses two choices: retaining versus removi
 
 The merged generalist vector scores comprise 1,079 explicit labels, 130 failed-answer assignments to 1, and two sibling-routing substitutions. Without manual replacements the counts are 1,067, 141, and three. ICE generalist has 1,211 explicit scores under both policies. Across the other two routing arms, vector-MoE has 34 failed-answer assignments and ICE-MoE one sibling substitution. Neither policy uses the rounded-record-mean or default-3 fallback. The analysis reproduces every merged score from the archived aggregation before estimating sensitivity.
 
-As an ordinal check, we use the direction-only principle of paired sign comparisons~\citep{nistSignTest}, reporting paired win/tie/loss counts and the net superiority proportion $\Pr(S_{\mathrm{ICE}}>S_{\mathrm{vector}})-\Pr(S_{\mathrm{ICE}}<S_{\mathrm{vector}})$. We use probe-cluster bootstrap intervals rather than an independent-observation binomial sign test. This compares ordering alone; it does not claim that a change from 1 to 2 equals a change from 4 to 5. In all data, the merged scores give 355 ICE-higher observations, 220 vector-higher, and 636 ties: net $+11.1$ points (cluster CI $[+3.2,+19.5]$). Ordinary-density net superiority is $+0.1$ ($[-7.6,+8.0]$), and density-only is $+87.0$ ($[+77.5,+95.3]$). Failure assignment remains part of this ordinal reliability comparison. These results supplement the historical mean rubric scores; SPF and TUR remain descriptive engineering summaries, not validated substitutes for answer quality.
+As an ordinal check, we use the direction-only principle of paired sign comparisons~\citep{nistSignTest}, reporting paired win/tie/loss counts and the net superiority proportion $\Pr(S_{\mathrm{ICE}}>S_{\mathrm{vector}})-\Pr(S_{\mathrm{ICE}}<S_{\mathrm{vector}})$. We use probe-cluster bootstrap intervals rather than an independent-observation binomial sign test. This compares ordering alone; it does not claim that a change from 1 to 2 equals a change from 4 to 5. In all data, the merged scores give 355 ICE-higher observations, 220 vector-higher, and 636 ties: net $+11.1$ points (cluster CI $[+3.2,+19.5]$). Ordinary-length net superiority is $+0.1$ ($[-7.6,+8.0]$), and dense-history-only is $+87.0$ ($[+77.5,+95.3]$). Failure assignment remains part of this ordinal reliability comparison. These results supplement the historical mean rubric scores; SPF and TUR remain descriptive engineering summaries, not validated substitutes for answer quality.
 
 The reproducible entry point is \path{experiments/mature/scoring_sensitivity.py}; \path{experiments/paper/generate_analysis_tables.py} emits the aggregate TeX table and shared ablation macros. The ablation report now reuses each paired contrast across its step, cumulative, and headline views, eliminating small Monte Carlo discrepancies caused by resampling the same contrast repeatedly.
 
