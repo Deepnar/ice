@@ -1,0 +1,319 @@
+% Trust4RSI-Agent @ AAAI-27 workshop version of paper 1 (non-archival, anonymous).
+% Derived from ../../arxiv/ICE_paper_v2.tex; vocabulary and framing: ../../notes/CLARITY_REWRITE.md.
+% Every number reports frozen system ICE v2, tag v2-paper-eval. Official AAAI-27 kit, unmodified.
+\documentclass[letterpaper]{article} % DO NOT CHANGE THIS
+\usepackage[submission]{aaai2027}  % DO NOT CHANGE THIS
+\usepackage[hyphens]{url}  % DO NOT CHANGE THIS
+\usepackage{graphicx} % DO NOT CHANGE THIS
+\urlstyle{rm} % DO NOT CHANGE THIS
+\def\UrlFont{\rm}  % DO NOT CHANGE THIS
+\usepackage{natbib}  % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\usepackage{caption} % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\frenchspacing  % DO NOT CHANGE THIS
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\pdfinfo{
+/TemplateVersion (2027.1)
+}
+\setcounter{secnumdepth}{1}
+\input{../../arxiv/generated/ablation_macros.tex}
+
+\title{Did It Update, and Did It Run? Replaying Conversational Memory over Time,\\with an Execution Audit of One System}
+\author{Anonymous Submission}
+\affiliations{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Memory-equipped assistants change their own state as they are used: they store new facts, revise old ones, let unused memories fade, and strengthen the ones they retrieve. A benchmark that asks its questions once, at the end of a fixed history, cannot tell whether such a system updated a changed fact at the right time, or whether the mechanism credited with an answer ever ran. We present LSREP (Longitudinal State-Replay Evaluation Protocol), a testbed that replays a conversation in order, rebuilds the memory state at successive checkpoints, asks the same questions again at each one, and changes the expected answer when the conversation revises a fact. With every score it records the context the system actually supplied and which of its mechanisms executed. We apply LSREP to ICE v2, a local memory layer that sits between a chat client and a language model, on four long conversation histories from one person (1,985 turns; 219 questions asked 1,211 times across 52 checkpoints). On three of them ICE v2 scores the same as a plain vector-search baseline (mean difference $+0.002$ on a 1--5 scale). On the fourth, whose turns are long pasted documents, the baseline---which has no token limit---overflows and fails, while ICE does not. The execution audit finds several ICE mechanisms broken or never triggered, so no result can be credited to them. On the public LongMemEval benchmark, under the same answer model and judge, ICE v2 loses decisively to the baseline (43.0\% versus 69.5\%), mostly on questions that combine several sessions or reason about time. Each view exposes a failure the others hide, and together they show eight evaluation pitfalls that an end-of-history score would have fallen into.
+\end{abstract}
+
+\section{Introduction}
+
+\textbf{A memory system is evaluated by its state, not only its answers.} Suppose a user tells an assistant on Monday, ``The review is on Tuesday,'' and on Wednesday, ``Move the review to Thursday.'' Asked afterwards ``When is the review?'', the correct answer is \emph{Thursday}; asked ``What day was first planned?'', it is still \emph{Tuesday}. A memory system that answers \emph{Tuesday} to the first question has retrieved a fact that was once true. Whether that is a failure depends on \emph{when} it is asked. Benchmarks such as LoCoMo and LongMemEval ask their questions once, after a complete history has been supplied \citep{maharana2024locomo,wu2025longmemeval}. That design measures valuable capabilities, but it cannot observe a memory store as it grows, ages and is revised during continuing use.
+
+\textbf{The credited mechanism may not have run.} Memory architectures describe many components: knowledge graphs, ageing, consolidation, rank fusion. A score obtained by the whole system does not show which of them executed. If a component silently fails, the score still exists, and it is easily credited to a component that contributed nothing.
+
+\textbf{Contributions.} This is an evaluation paper demonstrated on one system.
+(1)~\textbf{LSREP}, a testbed specification for memory systems that keep state. It replays a conversation in order; at each checkpoint it rebuilds the memory state, runs any declared maintenance, asks every question again, and scores against a reference answer written only from the conversation so far---so the expected answer changes when the conversation revises a fact. It records, for every answer, the context actually supplied and which mechanisms executed.
+(2)~\textbf{An execution audit} that separates four cases a single score conflates: a mechanism that ran and changed the result, ran without a measurable effect, failed with an error, or never triggered.
+(3)~\textbf{A case study of evaluation pitfalls}, found by turning LSREP and the audit on our own system, ICE v2 (§\ref{sec:pitfalls}). Each pitfall is shown with the number that exposes it.
+
+\textbf{Scope.} The replay corpus is four long conversation histories from one person: a narrative, a world-building project, technical planning and academic planning. ICE v2 is compared with one baseline, plain vector search over the same stored embeddings. Results describe this system on these histories; LSREP itself is written for any memory system that can ingest turns, answer queries and be reset. We pair it with the public LongMemEval benchmark, run under the same answer model and judge, so that one part of the evaluation can be repeated by anyone.
+
+\textbf{Findings in brief.} (i)~On three of the four histories ICE v2 and the baseline are indistinguishable. On the fourth, whose turns are long pasted documents, the baseline's unlimited prompt overflows ($\approx$88,000 tokens) and fails, while the complete ICE configuration, which caps its prompt, does not---a contrast of whole configurations, not proof that the cap alone caused it. (ii)~The audit finds procedural-pattern retrieval broken by a database error, document retrieval empty, and query rewriting switched off. Vector search, keyword search, their fusion, the token budget and memory strengthening are confirmed to run; graph traversal runs but supplies 3.3\% of fragments, and its usefulness is not established. (iii)~On LongMemEval ICE v2 loses by 22.0 points with only the relevant sessions supplied and by 26.5 points with the full history, failing mostly on questions that combine several sessions or reason about time.
+
+\section{Related Work}
+
+\textbf{Long-history benchmarks.} Multi-session dialogue \citep{xu2022msc}, LoCoMo \citep{maharana2024locomo} and LongMemEval \citep{wu2025longmemeval} test whether a system can answer from a long supplied history, including knowledge updates and temporal reasoning; long-context studies show that evidence present in the input is not always used \citep{liu2024lost,hsieh2024ruler}. Their unit is a question asked once at the end. LSREP's unit is a \emph{trajectory}: the same question asked at successive checkpoints of one continuing history, with a reference answer that may change.
+
+\textbf{Memory architectures.} MemGPT, MemoryBank and Generative Agents keep persistent or hierarchical memory with forgetting and reflection \citep{packer2023memgpt,zhong2024memorybank,park2023generative}; Mem0 adds explicit update operations \citep{chhikara2025mem0}; Zep and Hindsight organise memory temporally or semantically \citep{rasmussen2025zep,latimer2025hindsight}; graph retrieval connects evidence through relations \citep{gutierrez2024hipporag,edge2024graphrag}. These designs are why an evaluation must check storage, retrieval and updating separately: a system that \emph{has} a component is not thereby shown to \emph{use} it.
+
+\textbf{Language-model judges.} Free-form answers are commonly scored by a model judge, which brings position, length and other biases \citep{zheng2023judging,liu2023geval,wang2024unfair}. We use a fixed rubric and hide which system produced each answer; this reduces but does not remove those risks.
+
+\section{LSREP}
+\label{sec:lsrep}
+
+\textbf{Terms.} A \emph{history} is one person's conversation with an assistant, an ordered list of turns. A \emph{checkpoint} is a point in the history where the replay stops and asks questions. A \emph{probe} is a question asked of the memory system; the same probe is asked again at every later checkpoint. An \emph{observation} is one probe asked at one checkpoint: one answer, one score. The \emph{memory state} is everything the system has stored at a checkpoint. The \emph{lifecycle schedule} is the maintenance the system may run between checkpoints---ageing, summarising, consolidating---declared before the run.
+
+\textbf{What is replayed.} The system starts from a declared empty state. At each checkpoint it ingests only the turns that arrived since the previous checkpoint, in order, then runs its scheduled maintenance. Every probe whose evidence has already appeared is then asked. Nothing from later in the history may be visible: not in the stored state, and not in the reference answer.
+
+\textbf{Reference answers that change.} Each probe's reference answer is written only from the history up to that checkpoint. A probe about the \emph{current} value of a fact (``When is the review?'') changes its reference when a later turn revises the fact; a probe about an \emph{earlier} value (``What day was first planned?'') keeps it. In the example (Figure~\ref{fig:example}), a system that answers \emph{Tuesday} is correct at the first checkpoint and wrong at the second, although it retrieved the same once-true fact both times. An end-of-history benchmark sees only the second observation.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize,
+  turn/.style={draw,rounded corners,fill=gray!8,align=left,text width=0.8\columnwidth,inner sep=2pt},
+  ck/.style={draw,thick,fill=blue!6,align=left,text width=0.8\columnwidth,inner sep=2pt}]
+\node[turn,anchor=north west] (t1) at (0.3,0) {Turn: ``The review is on Tuesday.''};
+\node[ck,anchor=north west,yshift=-2mm] (c1) at (t1.south west) {\textbf{Checkpoint $T_1$.} ``When is the review?'' $\to$ reference \emph{Tuesday}.\\ \emph{A system answering Tuesday is correct.}};
+\node[turn,anchor=north west,yshift=-2mm] (t2) at (c1.south west) {Turn: ``Move the review to Thursday.''};
+\node[ck,anchor=north west,yshift=-2mm] (c2) at (t2.south west) {\textbf{Checkpoint $T_2$.} ``When is the review?'' $\to$ reference \emph{Thursday}; ``What day was first planned?'' $\to$ reference \emph{Tuesday}.\\ \emph{A system answering Tuesday to the first is now wrong.}};
+\draw[-{Stealth},thick] (0,0)--(0,0|-c2.south) node[below,font=\scriptsize] {time};
+\foreach \n in {t1,c1,t2,c2} \fill (0,0|-\n.west) circle (1.5pt);
+\end{tikzpicture}
+\caption{The same probe at two checkpoints. Its reference answer changes when the history revises the fact; a probe about the earlier value keeps its answer. An end-of-history benchmark sees only $T_2$. (Invented example, not from the replay corpus.)}
+\label{fig:example}
+\end{figure}
+
+\begin{figure}[t]
+\fbox{\begin{minipage}{0.95\columnwidth}\footnotesize
+\textbf{LSREP, one replay}\par
+\textbf{Input:} a history, checkpoints, the systems to compare, a declared lifecycle schedule, probes with their reference answers.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item Freeze the system, models, parameters and clock. Start from the declared empty state.
+\item At each checkpoint, ingest only the turns that arrived since the last one, in order; run the scheduled maintenance; check that it ran.
+\item For every probe whose evidence has appeared, load its reference answer as of this checkpoint.
+\item Ask every probe under every system. Record the answer, the supplied context and its size, which mechanisms ran, and any change the question made to the state.
+\item Score with a fixed rubric and stated missing-answer rule. Keep probe and conversation identity so repeats can be resampled together.
+\end{enumerate}
+\textbf{Output:} a ledger of observations, the per-probe trajectories, and an execution record per mechanism.
+\end{minipage}}
+\caption{The protocol as steps.}
+\label{fig:protocol}
+\end{figure}
+
+\textbf{What is recorded per observation.} The answer; its score; the exact context the system supplied to the answer model, with its size; which mechanisms executed and what each supplied; and any change the question itself made to the state. That last item matters because many memory systems strengthen a memory when it is retrieved, so the evaluation's own questions change what later questions find. LSREP records these effects instead of pretending the state is untouched.
+
+\textbf{What a system must expose.} Ingesting turns in order, answering a query, and being reset or snapshotted, plus enough control to declare its maintenance. A plain vector index qualifies---its ``lifecycle'' is simply appending turns. Graphs, ageing and ICE-specific stores are not required. A chat endpoint whose state cannot be reset does not qualify.
+
+\textbf{Validity checklist.} \emph{Temporal}: no evidence from the future. \emph{Replay}: ageing, maintenance and question side effects are declared; replaying a checkpoint without the earlier questions is a different trajectory. \emph{Measurement}: the whole prompt is counted, and the rules for missing answers and for judging are stated. \emph{Mechanism}: whether a component ran is traced separately from whether it helped; helping additionally needs a controlled comparison. \emph{Statistical}: the sampling unit and the population a claim covers are named.
+
+\section{The System Under Test}
+\label{sec:ice}
+
+\textbf{ICE v2} is an open-source memory layer that sits between a chat client and a language model (Figure~\ref{fig:ice}); it presents itself to the client as an ordinary chat API. Before each answer it classifies the message, retrieves stored material, merges it, and fits it into a token budget; after the answer it stores the turn and extracts memories in the background. It keeps several kinds of record: every turn, with its embedding; a knowledge graph of entities and their relations, with the period each relation held; recurring behavioural patterns (``procedures''); documents; and short user-managed facts that are always included. It can search them with six retrieval methods---keyword search, vector search, graph traversal, procedures, documents and conversation summaries---and merges their ranked lists with reciprocal rank fusion, a standard rule that combines lists by rank position only \citep{cormack2009rrf}. Unused memories age daily and retrieved ones are strengthened. The evaluated code is frozen at a tagged release; all results describe that release.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[box/.style={draw,rounded corners,align=center,font=\footnotesize,text width=0.86\columnwidth,inner sep=3pt},arr/.style={-{Stealth},thick}]
+\node[box,fill=blue!5] (pre) {\textbf{Before the answer:} classify the message $\to$ retrieve with up to six methods $\to$ merge (fusion) $\to$ fit into the token budget $\to$ assemble the prompt};
+\node[box,below=3mm of pre] (answer) {\textbf{Answer:} the language model replies};
+\node[box,below=3mm of answer,fill=orange!7] (post) {\textbf{After the answer:} store the turn; extract graph entries, procedures and summaries};
+\node[box,below=3mm of post,fill=green!5] (state) {\textbf{Memory state} + scheduled maintenance (ageing, clustering, summarising)};
+\draw[arr] (pre)--(answer);\draw[arr] (answer)--(post);\draw[arr] (post)--(state);
+\draw[arr,dashed] (state.west)--++(-3mm,0)|-(pre.west);
+\end{tikzpicture}
+\caption{ICE v2's request cycle. The dashed path is what LSREP evaluates: state written by earlier turns is read by later ones. Whether each box executed is a separate question from whether it helped.}
+\label{fig:ice}
+\end{figure}
+
+\textbf{The baseline} is plain vector search over the same stored embeddings: the 30 turns most similar to the question go into the prompt, with no token limit and none of ICE's other mechanisms. It is deliberately simple and deliberately uncapped; the comparison is between two complete configurations, not between two retrieval algorithms under equal prompts.
+
+\section{Setup}
+
+\textbf{Replay corpus.} Four histories (Table~\ref{tab:data}) from one person, chosen before scoring for length, different domains, and the presence of revised facts and recurring entities. Together they hold 1,985 turns and about 1.98 million estimated tokens; 52 checkpoints ask 219 distinct probes, giving 1,211 observations. Between checkpoints the replay simulates the passage of time (up to 24, 93, 27 and 20 days for A--D) so that ageing runs; these are replay schedules, not the original elapsed times. Probes sample early, recent and intermediate parts of the history. No private text appears in this paper.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+History & Turns & Probes & Obs. & ICE & Vector\\\midrule
+A: narrative & 290 & 45 & 173 & 3.63 & 3.50\\
+B: world-building & 1,119 & 91 & 638 & 4.28 & 4.33\\
+C: technical planning & 325 & 37 & 154 & 4.33 & 1.23\\
+D: academic planning & 251 & 46 & 246 & 4.63 & 4.57\\\bottomrule
+\end{tabular}
+\caption{The four replay histories and mean scores (1--5 rubric) with one general answer model. C's turns are long pasted documents and code. Observations repeat probes and are not independent.}
+\label{tab:data}
+\end{table}
+
+\textbf{Answering and judging the replay.} One general open-weight answer model (26B parameters, run locally) answers every observation for both systems; a separate local model judges each answer against the reference on a 1--5 rubric that accounts for when facts changed, without being told which system produced it. A variant that routes each question to a specialised model is reported in Appendix~\ref{app:more}; it changes no conclusion. Model names and settings are in Appendix~\ref{app:stack}.
+
+\textbf{Public benchmark.} We run all 500 LongMemEval questions twice: with only the sessions that contain the evidence (``relevant sessions only'') and with the full history including distractor sessions (``full history''). For each question, ICE's state is wiped, each supplied session is stored as its own conversation, and the question is asked from a new, empty conversation. Both systems use the same cloud answer model and the same judge, with the benchmark's own task-specific judging prompts. The judge is not LongMemEval's official one, so our numbers compare the two systems with each other, not with published leaderboards.
+
+\textbf{Statistics.} A probe is asked repeatedly, so its observations are not independent. Confidence intervals resample whole probes with all their repeats (20,000 resamples). They capture repeated-question dependence, not variation across users. On LongMemEval, intervals resample questions, keeping both systems' answers paired.
+
+\section{What the Replay Shows}
+
+\textbf{On histories A, B and D the systems are indistinguishable.} The paired mean difference is $+0.002$, probe-resampled 95\% interval $[-0.148,+0.158]$: no detected difference, which is not the same as shown equivalence. Counting observation by observation, ICE scores higher 216 times, the baseline 215 times, and 626 are ties. ICE selects 32\% fewer fragments but uses 6.6\% more estimated prompt tokens. Scores stay close across the whole length of the histories (Figure~\ref{fig:time}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.0063cm,y=2.45cm]
+\draw[gray!25] (0,3.6) grid[xstep=200,ystep=0.5] (1100,5.1);
+\draw (0,3.6)--(1100,3.6) (0,3.6)--(0,5.1);
+\foreach \y in {3.6,4.0,4.5,5.0} \node[left,font=\scriptsize] at (0,\y) {\y};
+\foreach \x in {0,200,400,600,800,1000} \node[below,font=\scriptsize] at (\x,3.6) {\x};
+\node[font=\scriptsize] at (550,3.36) {Turn position in the history};
+\node[rotate=90,font=\scriptsize] at (-150,4.35) {Mean score (1--5)};
+\draw[blue!70!black,thick] plot coordinates {(0,5) (50,4.32) (100,4.21) (150,4.1) (200,4.27) (250,4.11) (300,4.56) (350,4.5) (400,4.5) (450,4.38) (550,4.29) (600,4.52) (650,4.18) (700,4.22) (750,4.21) (800,4.26) (850,4.2) (950,4.33) (1000,4.29) (1050,4.4) (1100,4.18)};
+\draw[red!70!black,thick,dashed] plot coordinates {(0,4.5) (50,4.34) (100,4.29) (150,4.12) (200,4.26) (250,3.98) (300,4.5) (350,4.65) (400,4.55) (450,4.58) (550,4.39) (600,4.29) (650,4.29) (700,4.56) (750,4.29) (800,4.21) (850,4.27) (950,4.45) (1000,4.49) (1050,4.47) (1100,3.8)};
+\draw[blue!70!black,thick] (620,5.0)--(700,5.0) node[right,font=\scriptsize,black] {ICE};
+\draw[red!70!black,thick,dashed] (620,4.87)--(700,4.87) node[right,font=\scriptsize,black] {Vector baseline};
+\end{tikzpicture}
+\caption{Mean score by position in the history, histories A, B and D, general answer model. The question mix differs between positions, and the last point comes from history B alone; the curve is descriptive, not a measured forgetting effect.}
+\label{fig:time}
+\end{figure}
+
+\textbf{On history C the baseline overflows.} C's turns are long pasted documents and code, so the baseline's 30 retrieved turns become a prompt of about 88,000 tokens. Its mean score is 1.23 against ICE's 4.33; 94.2\% of its observations score 1, against 3.9\% for ICE. Across all four histories the difference is therefore $+0.396$ ($[+0.192,+0.618]$), and on C alone $+3.097$ ($[+2.721,+3.470]$). This shows that the complete ICE configuration survives a workload that breaks an uncapped baseline; it does not isolate which part of ICE is responsible.
+
+\textbf{How unanswered cases are counted changes the headline.} The baseline produced no usable answer 130 times (scored 1) and needed two substitutions; ICE has 1,211 scored answers. Keeping only pairs where both systems produced a scored answer reduces the all-history difference from $+0.396$ to $+0.046$ ($[-0.101,+0.199]$, 1,079 pairs)---because it removes most of C's failures. Neither number is wrong; they answer different questions (reliability versus quality-when-answered), and a paper must say which one it reports. Appendix~\ref{app:sens} shows every variant, including dropping the 72 manually corrected scores (ordinary histories: $-0.020$, $[-0.169,+0.136]$).
+
+\section{What the Execution Audit Shows}
+
+We checked, from logs and the database, whether each mechanism executed during the replay and what it supplied (Table~\ref{tab:audit}). A cumulative ablation on history B (67 probes, a smaller 14B answer model, mechanisms added one at a time to the baseline) gives the only effects whose 95\% intervals exclude zero: adding keyword search \emph{without} any rule for merging its results with vector search lowers the mean score by $\LexicalDelta$ ($\LexicalCI$), and adding fusion then recovers $\FusionDelta$ ($\FusionCI$). Fusion repairs the damage of an unmerged second list; it does not show that more retrieval methods help.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}p{0.27\columnwidth}p{0.18\columnwidth}p{0.47\columnwidth}@{}}\toprule
+Mechanism & Ran? & What the audit found\\\midrule
+Vector + keyword search & yes & execute on every replayed query path\\
+Fusion (RRF) & yes & only measurable effect: repairs unmerged keyword search\\
+Token budget & yes & ran; its own ablation step $-0.08$ $[-0.36,+0.18]$\\
+Memory strengthening & yes & retrieval changes later state\\
+Graph traversal & yes & 3.3\% of fragments; usefulness not established\\
+Procedure retrieval & broken & database type error; returns nothing\\
+Document retrieval & broken, empty & same error; no documents stored\\
+Summary retrieval & never & no eligible content\\
+Query rewriting & off & disabled in the run\\
+Cross-conversation cap & rarely & single-conversation replay seldom reaches it\\\bottomrule
+\end{tabular}
+\caption{Execution audit of ICE v2 during the replay. ``Ran'' is not ``helped'': only the fusion step has a measured effect.}
+\label{tab:audit}
+\end{table}
+
+The audit is what makes the small ablation deltas readable. An ablation step that ``shows no effect'' for procedure or document retrieval says nothing about those designs: in this run they returned nothing. A mechanism that ran is not thereby shown to help; it has only become eligible for a controlled test. Switching the general answer model for specialised routing moves scores by only $+0.03$ (ICE) and $-0.02$ (baseline) on A, B and D.
+
+\section{What the Public Benchmark Shows}
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Question type ($n$) & Relevant only: ICE & Vector & Full history: ICE & Vector\\\midrule
+Abstention: correct answer is ``never mentioned'' (30) & 83.3 & 60.0 & 83.3 & 63.3\\
+Knowledge update (72) & 58.3 & 73.6 & 51.4 & 69.4\\
+Multi-session: needs facts from several sessions (121) & 29.8 & 86.0 & 21.5 & 74.4\\
+Single session, assistant's statement (56) & 91.1 & 94.6 & 75.0 & 94.6\\
+Single session, user preference (30) & 70.0 & 70.0 & 43.3 & 51.7$^*$\\
+Single session, user's statement (64) & 78.1 & 95.3 & 71.9 & 93.8\\
+Temporal reasoning: dates and order (127) & 22.8 & 42.5 & 20.5 & 47.2\\\midrule
+Overall & 50.8 & 72.8 & 43.0 & 69.5$^*$\\
+Paired ICE $-$ vector, points (95\% CI) & \multicolumn{2}{c}{$-22.0\;[-26.6,-17.4]$} & \multicolumn{2}{c}{$-26.5\;[-31.3,-21.8]$}\\\bottomrule
+\end{tabular}
+\caption{LongMemEval correctness (\%), same answer model and judge for both systems. $^*$One missing vector judgement (preference $n=29$, overall $n=499$); bounding it either way gives 69.4--69.6\%.}
+\label{tab:lme}
+\end{table*}
+
+\textbf{ICE v2 loses decisively} (Table~\ref{tab:lme}). The 22-point deficit already appears with only the relevant sessions supplied, so distractor sessions are not the root cause. With the full history, multi-session correctness is 21.5\% against 74.4\%, and temporal reasoning 20.5\% against 47.2\%: ICE v2 fails to combine facts across sessions and to reason about their order. The replay could not show this, because its questions come from one continuing conversation; here each question starts from a new, empty conversation and must reach back into separately stored sessions.
+
+\textbf{The one exception is not confirmed.} ICE answers abstention questions better (25 versus 19 of 30 with the full history), but only eight questions separate the systems and an exact test gives $p=0.070$; we report it as an observation, not a finding.
+
+\textbf{Less context, worse answers.} ICE supplies a median of 5 fragments and 2,222 input tokens with the full history, against the baseline's 30 fragments and 11,718 tokens. Using less context while answering much worse is a quality--cost trade-off, not efficiency; showing efficiency would need equal accuracy or an accuracy-versus-tokens curve.
+
+\section{Eight Evaluation Pitfalls This Case Exposes}
+\label{sec:pitfalls}
+
+Each pitfall below is one an ordinary evaluation of ICE v2 would have fallen into; each is shown on our own system, with the number that exposes it.
+
+\textbf{1. Crediting a mechanism that never ran.} ICE v2 is documented with six retrieval methods; in the run, two returned nothing because of a database error, one never triggered, and query rewriting was off (Table~\ref{tab:audit}). Without the audit, their ``null'' ablation steps would read as evidence that the designs do not help.
+
+\textbf{2. Scoring only at the end.} The same retrieved fact is correct at one checkpoint and wrong at the next (§\ref{sec:lsrep}). An end-of-history score observes one of the two.
+
+\textbf{3. Ignoring the evaluation's own side effects.} Retrieval strengthens memories, so the questions change later state; replaying a checkpoint without the earlier questions produces a different trajectory.
+
+\textbf{4. Leaving the missing-answer rule unstated.} The same runs give $+0.396$ or $+0.046$ depending on whether the baseline's 130 failed answers count.
+
+\textbf{5. Crediting a component for a configuration's win.} History C's $+3.097$ compares a capped system with an uncapped one; the budget's own ablation step is $-0.08$ with an interval spanning zero.
+
+\textbf{6. Letting one aggregate hide opposite behaviours.} Overall $-26.5$ points; abstention $+20.0$; multi-session $-52.9$.
+
+\textbf{7. Ranking against published numbers.} The baseline's 69.5\% sits near some published system scores, but those use other answer models, judges and prompts (Appendix~\ref{app:context}); no ranking follows.
+
+\textbf{8. Treating a judge as neutral.} Our LongMemEval judge is not the benchmark's official judge; a different judge family could move absolute scores. The comparison is internal to one stack.
+
+\section{Limitations and Conclusion}
+
+The replay histories come from one person, and LSREP was developed alongside ICE; the protocol is written for other systems, but that portability is untested here. The 1,211 observations repeat 219 probes within four conversations, so intervals cannot support claims about users in general. Manual score corrections were made by the person who wrote the histories, and some reference answers were drafted with model assistance and then checked. Replay reconstructs a trajectory; it is not a recording of real use. The ablation uses one history and a smaller answer model. Appendix~\ref{app:limits} lists the remaining boundaries.
+
+LSREP and LongMemEval measure different things---continuing use versus answering from a fresh session---and ICE v2's replay parity did not carry over to the public benchmark. The execution audit stops either result from being credited to mechanisms that failed or never ran. A memory system's score belongs to the whole stack: memory, answer model, judge, prompt and budget. Replaying the state over time, checking what executed, and testing on a public benchmark make both an apparent success and a decisive failure more informative than any one of them alone.
+
+\bibliography{../../arxiv/ICE_references}
+
+\appendix
+
+\section{Glossary}
+\label{app:glossary}
+\begin{description}\small
+\item[Checkpoint] A point in the history where the replay stops and asks questions.
+\item[Probe; observation] A question asked of the memory system; one probe asked at one checkpoint.
+\item[Reference answer] The expected answer, written only from the history up to the checkpoint; it changes when the history revises the fact.
+\item[Memory state] Everything stored at a checkpoint: records, indices, graph, metadata.
+\item[Lifecycle schedule] Maintenance allowed between checkpoints (ageing, summarising, consolidating), declared in advance.
+\item[Fragment] One retrieved piece of stored text placed in the prompt.
+\item[Retrieval method] One way of searching memory (keyword, vector, graph, procedures, documents, summaries).
+\item[Fusion (RRF)] Reciprocal rank fusion: merges ranked lists by rank position only.
+\item[Token budget] The maximum (estimated) number of memory tokens ICE may place in the prompt.
+\item[Vector baseline] The 30 most similar stored turns, no token limit, no other mechanism.
+\item[Execution audit] Checking from logs and the database whether each mechanism ran and what it supplied.
+\item[Ageing; strengthening] Unused memories lose weight daily; a retrieved memory loses less, so queries change later state.
+\item[Knowledge graph] Entities and their relations with the period each relation held (ICE's name: the Codex; unrelated to OpenAI's Codex).
+\item[Relevant sessions only; full history] LongMemEval's ``oracle'' and ``S'' settings: evidence sessions only, or the full history with distractor sessions.
+\item[Abstention question] One whose correct answer is that the fact was never mentioned.
+\item[Complete-case] Only pairs where both systems produced a scored answer.
+\item[Probe-resampled interval] A bootstrap that resamples whole probes with all their repeats.
+\end{description}
+
+\section{Answering and Judging Stack}
+\label{app:stack}
+Replay: answer model \texttt{gemma4:26b-a4b-it-q4\_K\_M} (general); judge \texttt{gemma-4-12B-AWQ} on SGLang, 150,000-token context, temperature 0.0. Scores use a temporal-aware 1--5 rubric; a separate judgement ranks the four conditions with system identities hidden. Ablation: \texttt{Qwen3-14B-AWQ} answers, same judge. LongMemEval: both systems answered by \texttt{gpt-5.6-luna} through OpenCode Go's Responses endpoint, 4,096 output tokens (temperature control unsupported); ICE's background model \texttt{qwen3:4b-instruct-bg}, local; judge Muse Spark 1.3 Contributor with LongMemEval's task-specific prompts and yes/no rule, 4,096-token cap. ICE v2 runs as a local server with a PostgreSQL/pgvector database; embeddings are 384-dimensional. Two operational changes were needed to run the frozen code on LongMemEval: the background model's address, and moving the unchanged embedder to the GPU (recorded CPU--GPU cosine agreement 0.99986). No logic was changed. The LongMemEval adapter calls ICE's classification, budget, retrieval and assembly directly; it omits the HTTP wrapper's word check, which counts only the instructions and question.
+
+\section{More Replay Results}
+\label{app:more}
+\textbf{Specialised routing.} Four conditions cross ICE versus the baseline with one general model versus routing to specialised models. Routing changes ordinary-history scores by $+0.03$ (ICE) and $-0.02$ (baseline); the specialised-routing baseline has 34 failed answers and ICE with routing one substitution.
+\textbf{Position effects.} Token differences do not change monotonically with position: on D, ICE uses 2,309 fewer estimated tokens than the baseline in the first quartile and 4,994 more in the last. Such position contrasts are descriptive, not budget interventions or forgetting estimates.
+\textbf{Ordinal view.} Counting higher/lower/tie per observation without treating rubric levels as equally spaced: all histories 355 ICE-higher, 220 baseline-higher, 636 ties (net $+11.1$ points, $[+3.2,+19.5]$); history C alone net $+87.0$ ($[+77.5,+95.3]$); A, B and D net $+0.1$ ($[-7.6,+8.0]$).
+
+\section{Scoring Sensitivity}
+\label{app:sens}
+\begin{table}[h]
+\centering\scriptsize
+\setlength{\tabcolsep}{2pt}
+\input{../../arxiv/generated/scoring_sensitivity.tex}
+\caption{ICE $-$ baseline, general answer model, under each scoring policy. ``Merged'' includes the 72 manual corrections; ``automated'' drops them. ``Complete'' keeps only pairs where both systems produced a scored answer. ``Ordinary'' = histories A, B, D; ``Density'' = history C.}
+\end{table}
+Missing scores are filled, in order, by: an explicit score; 1 for a failed answer; the same question's score under the other routing; the record's rounded mean; 3. The last two are never used. Without manual corrections the baseline has 1,067 explicit scores, 141 failed answers and three substitutions; with them, 1,079, 130 and two. ICE has 1,211 explicit scores either way. The automated-only complete-case subset of history C keeps 13 of 154 observations; it measures quality-when-answered on a tiny selected subset, not reliability on the workload.
+
+\section{LongMemEval Details}
+\label{app:lme}
+\textbf{Paired outcomes.} Full history, abstention: 18 both correct, 7 ICE only, 1 baseline only, 4 both wrong; exact two-sided McNemar $p=0.0703$. Multi-session: 24, 2, 66, 29. Temporal: 22, 4, 38, 63.
+\textbf{From relevant-only to full history}, ICE has 68 correct-to-wrong and 29 wrong-to-correct changes over 500 questions (a 7.8-point loss, $[4.0,11.6]$); the baseline 44 and 28 over 499 (3.2 points, $[-0.2,6.4]$). On the common 499 questions ICE degrades 4.4 points more ($[-0.2,+9.2]$); the interval includes zero.
+\textbf{Context.} Median [quartiles] fragments and input tokens: relevant only, ICE 3 [3,4] and 2,006, baseline 11.5 [6,12] and 5,529; full history, ICE 5 [4,6] and 2,222, baseline 30 [30,30] and 11,718. Correct and incorrect ICE answers use almost identical input (2,224 versus 2,219 tokens); the baseline still fails 31 of 121 multi-session questions with 30 fragments. Median generation times: 2.8/2.0 s (relevant only, ICE/baseline) and 3.1/2.6 s (full history). No answer is empty or incomplete. Retrieval latency and construction cost were not recorded at the needed granularity.
+\textbf{An earlier adapter was invalidated.} A first, flattened-session adapter wrongly treated sessions as foreign conversations because of an ID-type mismatch; only the corrected session-preserving adapter is reported.
+
+\section{Published-System Context}
+\label{app:context}
+Published LongMemEval-S numbers are context, not a ranking. Zep reports 63.8\% (GPT-4o-mini) and 71.2\% (GPT-4o) with GPT-4o judging and official prompts, at about 1.6K tokens of context \citep{rasmussen2025zep}. Hindsight v1 reports 83.6\% (GPT-OSS-20B) and 91.4\% (Gemini-3 Pro) with GPT-OSS-120B judging and its own templates \citep{latimer2025hindsight}. Answer models, judges, prompts, retrieval and memory protocol all differ from ours; a direct comparison needs a matched rerun.
+
+\section{Further Boundaries}
+\label{app:limits}
+The two complete configurations differ in prompts and budgets, so their contrast does not isolate the memory architecture. Mean rubric scores assume equal spacing between levels, hence the ordinal view. The LongMemEval judge's earlier 15-item calibration (73\% agreement, different setting) and a three-case discrimination check are not a broad validation; the answer model was selected on a small sample from the same benchmark. Intervals exclude judge error and rerun variation; category tests are exploratory and unadjusted. Prompt sizes in the replay are word-based estimates ($\lfloor1.33\times\text{words}\rfloor$), not the answer model's tokenizer. The public benchmark ran on a cloud answer model; it does not test ICE's local-only operation.
+
+\section{Data, Ethics and Use of AI Tools}
+The replay histories are one person's private conversations and are not released; this paper contains no excerpt from them, so the replay results cannot be reproduced exactly by others. Aggregate results, analysis scripts and the frozen system are available; LongMemEval must be obtained from its original release. Generative AI tools assisted drafting, literature search and analysis scripts; every claim was checked against the frozen experiment records, and numbers were recomputed by script. Model-assisted reference construction, answering and judging are described in the methods. Responsibility for the paper rests with the authors.
+
+\end{document}
