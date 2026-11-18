@@ -413,7 +413,7 @@ We use all 500 questions in each of LongMemEval's two settings~\citep{wu2025long
 
 Both arms use OpenCode Go \texttt{gpt-5.6-luna} through the Responses endpoint, with a 4,096-output-token cap. The provider does not support the requested temperature parameter, so we do not claim temperature-controlled generation. ICE's background model, which builds its memory, is the evaluated Ollama \texttt{qwen3:4b-instruct-bg}. The judge is \texttt{muse-spark-1.3-contributor}, using the official LongMemEval task-specific judgement prompts and yes/no rule, with a 4,096-token judge cap. Muse is not the benchmark's official GPT-4o judge: these are within-study comparisons, not leaderboard-comparable scores. Judge identity, the decision prompt, and the answerer are distinct parts of the experimental stack.
 
-Run-enablement changes restore the tag's background route to shared Ollama and run the same 384-dimensional embedder on CUDA (recorded CPU--CUDA cosine agreement 0.99986). The adapter calls v2 classification, budget setting, retrieval, and prompt assembly directly; it does not replay the entire HTTP lifecycle. In particular, it omits the API wrapper's faulty secondary word check (Appendix~\ref{app:assembly}). The measurement is of this documented v2 adapter path. No v3 repair is included.
+Two operational changes were needed to run the frozen code (``run-enablement changes''): the tagged release's background-model route was pointed back at the shared Ollama server, and the unchanged 384-dimensional embedder was run on the GPU (recorded CPU--GPU cosine agreement 0.99986). No logic was changed. The adapter calls v2 classification, budget setting, retrieval, and prompt assembly directly; it does not replay the entire HTTP lifecycle. In particular, it omits the API wrapper's faulty secondary word check (Appendix~\ref{app:assembly}). The measurement is of this documented v2 adapter path; no later repair is included.
 
 The initial flattened-session adapter was invalidated after an identifier-type mismatch incorrectly capped the active conversation at three fragments. The admitted adapter preserves session boundaries and string identifiers, validates clean-store layout, and records its version. A historical local-Gemma oracle preceded the matched cloud run; the historical decision to stop before full-S was superseded when the matched study completed both phases. Appendix~\ref{app:lme-history} preserves that history without mixing its scores into RQ3.
 
@@ -654,7 +654,7 @@ The fusion contrast supports a local causal attribution within this buildup: an 
 
 \subsection{RQ3: Answering from a Fresh Session---LongMemEval}
 \label{sec:lme-oracle}
-\textbf{ICE v2 loses decisively overall in both settings.} Table~\ref{tab:lme-oracle} places pure vector-RAG beside ICE v2 under the same cloud answerer and judge. With only the relevant sessions supplied, the deficit is already 22.0 percentage points; distractors therefore cannot be its root cause. LSREP's continuing-conversation observations did not transfer to strong endpoint QA across separately supplied sessions.
+\textbf{ICE v2 loses decisively overall in both settings.} Table~\ref{tab:lme-oracle} places pure vector-RAG beside ICE v2 under the same cloud answerer and judge. With only the relevant sessions supplied, the deficit is already 22.0 percentage points; distractors therefore cannot be its root cause. LSREP's continuing-conversation observations did not transfer to strong end-of-history question answering across separately supplied sessions.
 
 \begin{table}[htbp]
 \centering\small
@@ -781,15 +781,15 @@ Lower token use with lower accuracy is not superior efficiency. A matched-budget
 
 \subsection{Implications for the Next Evaluation}
 \label{sec:future-work}
-The immediate methodological requirement is to evaluate both evolving state and public endpoint performance, accompanied by an execution audit.
+The immediate methodological requirement is to evaluate both evolving state and public end-of-history performance, accompanied by an execution audit.
 An observed benchmark score belongs to the whole evaluation stack: memory system, answerer, judge, prompt, context budget, and dataset. Future work should rerun fixed memory systems with newer answerers and cross answerer and judge families to test ranking stability. This study does not establish family-related judge bias. The pure vector baseline's 69.5\% full-S score numerically overlaps some contextual published scores, but their different stacks preclude a system ranking. The relevant test of architectural complexity is its incremental benefit over a strong simple baseline under matched conditions, including a budget sweep: overall quality, specific capabilities, and cost at a declared quality level. These are requirements for future comparisons, not results of the present experiments.
- Future experiments should vary prompt scaffolding and budgets independently, use separate state trajectories where conditions mutate memory, and test historical references as well as current truth. Graph quality and cross-session synthesis require explicit evidence-level controls. These are unmeasured research questions. ICE v3 development proceeds independently; no v3 behaviour or repair is used to explain a v2 result here.
+ Future experiments should vary prompt scaffolding and budgets independently, use separate state trajectories where conditions mutate memory, and test historical references as well as current truth. Graph quality and cross-session synthesis require explicit evidence-level controls. These are unmeasured research questions.
 
 \section{Conclusion}
 \label{sec:conclusion}
-LSREP specifies how to evaluate reconstructed conversational memory over time: declare state transitions and access effects, repeat probes against evolving references, and audit whether the mechanisms named in a result actually ran. ICE v2 provides a substantial architectural case study with typed stores, local operation, retrieval fusion, and bounded prompt construction, together with clear limits on which mechanisms were effective.
+LSREP specifies how to evaluate a conversational memory over time: declare how the state may change and what the questions themselves do to it, ask the same questions again against reference answers that move with the history, and audit whether the mechanisms named in a result actually ran. ICE v2, an inspectable local memory layer with typed stores, rank fusion and a bounded prompt, is the system the protocol was demonstrated on---including the places where that system fails.
 
-The v2 results are regime-dependent. Continuing-use replay shows similar ordinary-length mean scores with fewer fragments, and robustness relative to an uncapped baseline under extreme density. Matched LongMemEval shows decisive overall losses, conservative abstention, and severe multi-session and temporal failures. ICE v2 uses less public-benchmark context while giving less accurate answers. The disagreement demonstrates why longitudinal evaluation, execution auditing, and public end-of-history testing are jointly necessary for a credible memory-system claim.
+The results depend on the regime. Replay within continuing conversations shows ICE v2 matching a plain vector-search baseline on ordinary-length histories with fewer fragments, and surviving a dense history on which the uncapped baseline collapses. The execution audit shows that half the advertised retrieval methods contributed nothing. Matched LongMemEval shows decisive overall losses, more conservative abstention, and severe failures when facts must be combined across sessions or reasoned about in time, with less context supplied and much less accurate answers. Each view alone would have supported a wrong summary; together they expose eight evaluation pitfalls (Section~\ref{sec:pitfalls}) and show why replay over time, execution auditing and public end-of-history testing are jointly necessary for a credible claim about a memory system.
 
 \section*{Reproducibility and Ethics}
 \label{sec:repro}
@@ -802,6 +802,35 @@ The private corpora are the sole author's conversational records; no private tra
 \bibliography{ICE_references}
 
 \appendix
+
+\section{Glossary}
+\label{app:glossary}
+\begin{description}\small
+\item[History; turn] One person's conversation with an assistant, as an ordered list of turns; a turn is one user message and the assistant's reply.
+\item[Checkpoint] A point in the history at which the replay stops and asks questions.
+\item[Probe; observation] A question asked of the memory system, asked again at every later checkpoint; one probe asked at one checkpoint.
+\item[Reference answer] The expected answer, written only from the history up to the checkpoint; it changes when the history revises the fact. Current-value, earlier-value and evolution probes differ in how their references move (Section~\ref{sec:worked-example}).
+\item[Memory state] Everything the system has stored at a checkpoint: records, indices, graph, metadata.
+\item[Lifecycle schedule] The maintenance the system may run between checkpoints (ageing, summarising, consolidating), declared in advance.
+\item[Fragment] One retrieved piece of stored text placed in the answering model's prompt.
+\item[Retrieval method] One way of searching memory: keyword search (called ``BM25'' in the code, PostgreSQL full-text ranking), age-weighted vector search, graph traversal, procedure lookup, document lookup, batch summaries.
+\item[Fusion (RRF)] Reciprocal rank fusion: merges ranked lists using rank positions only.
+\item[Token budget; growth cap] The maximum estimated tokens of memory ICE may place in a prompt; for an empty current conversation, retrieval is capped at 2,000 estimated tokens.
+\item[Ageing; strengthening] Unused memories lose weight daily; each retrieval restores part of a memory's weight, so the evaluation's questions change later state.
+\item[Codex] ICE's knowledge graph: entities and typed relations, each with the period it held (unrelated to OpenAI's Codex).
+\item[Vector-RAG baseline; uncapped] Plain retrieval of the 30 most similar stored turns, with no token limit and none of ICE's other mechanisms.
+\item[Generalist; MoE] One general answering model; routing each question to one of several specialised models.
+\item[Ordinary-length; dense history] Histories A, B and D; history C, whose turns are long pasted documents and code.
+\item[Oracle; full-S] LongMemEval with only the sessions containing the evidence; with the full history including distractor sessions.
+\item[Abstention; multi-session; temporal-reasoning questions] Questions whose correct answer is that the fact was never mentioned; that need facts from several sessions; that need reasoning about dates and order.
+\item[Execution audit] Checking from logs and the database whether each mechanism ran and what it supplied, separately from whether it helped.
+\item[Defective; never exercised; contributing] Ran and failed; never triggered by this workload; ran and changed what was supplied.
+\item[Cumulative ablation (buildup)] Adding mechanisms one at a time to a bare vector start and scoring each step.
+\item[Complete-case] Only the pairs where both systems produced a scored answer.
+\item[Record bootstrap; probe-cluster bootstrap] Confidence intervals that resample individual observations; that resample whole probes with all their repeats.
+\item[SPF; TUR] Mean score per fragment; mean score per thousand estimated prompt tokens. Descriptive ratios, not efficiency measures.
+\end{description}
+
 
 \FloatBarrier
 \section{Component Execution Audit}
@@ -838,7 +867,7 @@ Batch summaries & Never exercised & Bind correct; nothing decayed far enough to 
 Cold storage & Never exercised & Replay horizon never reached the archival regime & No claim either way \\
 Temporal / timeline retrieval & Never exercised & All 1{,}211 probe--checkpoint observations ask for current truth & No claim either way \\
 Cross-conversation retrieval & Not exercised by LSREP & Every LSREP probe scoped to one conversation; LongMemEval oracle later exposes a fresh-session deficit & Within-conversation claim only \\
-HyDE rewrite & Never isolated & Exp 2: disabled. Exp 3: gated by context-reliance, so active in \emph{all} arms including bare vector; the flag toggled nothing & No claim either way \\
+HyDE rewrite & Never isolated & Replay: disabled. Ablation: gated by context-reliance, so active in \emph{all} arms including bare vector; the flag toggled nothing & No claim either way \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1059,7 +1088,7 @@ This appendix collects operational detail supporting Section~\ref{sec:architectu
 \subsection{Classification Engine}
 \label{app:classifier}
 
-The engine produces, per user turn, a set of topic tags, a set of intent tags, and one context-reliance label. These drive every downstream decision: which retrieval methods are weighted, how the budget is split, whether the wide-net fallback fires, and which model the router selects.
+The engine produces, per user turn, a set of topic tags, a set of intent tags, and one context-reliance label. These drive every downstream decision: which retrieval methods are weighted, how the budget is split, whether the broader low-confidence fallback search fires, and which model the router selects.
 
 The learned head is deliberately tiny---a $384 \rightarrow 128 \rightarrow 25$ multi-layer perceptron with ReLU and 0.3 dropout. Its input is a single 384-dimensional embedding from a frozen \texttt{Qwen3-Embedding-0.6B} encoder; the shared linear head is sliced at inference into three blocks: 11 topic labels, 11 intent labels, and 3 context-reliance classes. Topic and intent decode multi-label (sigmoid, threshold 0.3, argmax fallback); context-reliance decodes single-label.
 
@@ -1152,7 +1181,7 @@ The orchestrator is the core of pre-flight and the component this study measures
 \end{equation}
 where $\alpha_\ell$ is the blended method weight and $\mathrm{rank}_\ell(f)$ starts at 1. Fragments are deduplicated \emph{during} fusion: the first occurrence is registered and later occurrences add to its score, so agreement across retrieval methods is rewarded. Because RRF consumes ranks rather than scores, heterogeneous retrieval methods need no score normalisation to be combined---a plausible explanation for the observed corrective effect (Section~\ref{sec:ablation}).
 
-\textbf{Post-fusion curation} applies a sequence of transforms; their combined condition has the reported fragment reduction, without individual causal attribution. Additive bonuses reward keyword overlap and length and penalise very short fragments; a recency bonus favours the most recent decile but is \emph{skipped} for creative turns, because recent meta-discussion is noise for narrative work. Session diversification caps foreign conversations at three fragments each while leaving the active conversation uncapped. Deduplication hashes fragment text. A two-phase token budget then prioritises source-type diversity---the best fragment of each source type is admitted first if it fits---before greedily filling the remainder. Finally the strengthening step writes back the access-count and decay-score restoration described above.
+\textbf{Post-fusion curation} applies a sequence of transforms; their combined condition has the reported fragment reduction, without individual causal attribution. Additive bonuses reward keyword overlap and length and penalise very short fragments; a recency bonus favours the most recent decile but is \emph{skipped} for creative turns, because recent meta-discussion is noise for narrative work. Session diversification takes at most three fragments from each other conversation while leaving the active conversation uncapped. Deduplication hashes fragment text. A two-phase token budget then prioritises source-type diversity---the best fragment of each source type is admitted first if it fits---before greedily filling the remainder. Finally the strengthening step writes back the access-count and decay-score restoration described above.
 
 \textbf{Cluster-scoped retrieval} restricts episodic search to the most relevant topical clusters, falling back to global search when no cluster clears a threshold.
 
@@ -1164,7 +1193,7 @@ where $\alpha_\ell$ is the blended method weight and $\mathrm{rank}_\ell(f)$ sta
 \begin{tikzpicture}[node distance=4mm]
 \node[icephase, text width=34mm] (retrieval methods) {Six defined retrieval methods\\[3pt]
 \normalfont lexical (``BM25'')\\decay-weighted vector\\Codex traversal\\procedural\\documents\\batch summaries};
-\node[icecore, right=10mm of retrieval methods, text width=24mm] (rrf) {Leg weights\\$\downarrow$\\RRF fusion};
+\node[icecore, right=10mm of retrieval methods, text width=24mm] (rrf) {Retrieval-method weights\\$\downarrow$\\RRF fusion};
 \node[icephase, right=10mm of rrf, text width=45mm] (curation) {Sequential curation\\[3pt]
 \normalfont bonuses $\to$ session diversity\\$\to$ deduplication\\$\to$ two-phase token budget\\$\to$ strengthen selected memory};
 \node[icebox, below=10mm of rrf, text width=65mm] (out) {Selected fragments $\to$ prompt assembler};
