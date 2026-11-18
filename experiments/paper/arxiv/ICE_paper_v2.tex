@@ -256,10 +256,30 @@ T2 & ``We have replaced SQLite with PostgreSQL for Atlas.'' & Same question $\to
 \end{table}
 At T1, answering PostgreSQL leaks future evidence. At T2, answering SQLite to the current-truth question repeats a superseded decision; answering PostgreSQL to the historical question erases the revision history. An answer that states both versions and their order may satisfy a richer evolution probe. Every observation in the present replay is a current-value probe. The earlier-value and evolution probes in this illustration are capabilities LSREP specifies and a future instantiation could test; they are not demonstrated by the present results.
 
-\section{The System Under Test: ICE v2}
+\section{The System Under Test: ICE v2, Read as Claims to Check}
 \label{sec:architecture}
 
 ICE v2 is a memory layer that sits between a chat client and a pool of locally served language models, and speaks the same API as an ordinary chat endpoint. It is not a model. Every request addressed to its model name (\texttt{ice-proxy}) passes through it: ICE classifies the message, retrieves material from its long-lived stores, assembles a prompt whose fixed parts stay in the same order so that the model's cache can be reused, sends the request to a model chosen for that turn, streams the reply back, and then hands the new turn to background workers that extract, age, cluster and consolidate it into long-term memory. The store can grow far beyond the answering model's context window, but each request receives a bounded view of it, rebuilt for that request. This section describes the mechanisms the evaluation exercises; Appendix~\ref{app:implementation} carries the implementation detail (classification engine, Codex internals, prompt assembly, worker cluster, operational infrastructure), and the archived technical report in the repository describes the system exactly as evaluated.
+
+LSREP needs a description of a system only for one purpose: to know what the system claims to do, so that the evaluation can check each claim. This section therefore describes ICE v2 as a list of such claims. Every mechanism below makes one; \cref{tab:claims} pairs each with what LSREP records to test it and where the result is reported. The rule for reading the results is the same for every row. A claim that a mechanism \emph{ran} requires tracing whether its input was eligible, whether it executed, what it produced, whether that was selected, and whether it reached the final prompt. A claim that it \emph{helped} additionally requires a controlled comparison in which only that mechanism changes. A failed retrieval method, an empty store, an ablation switch that changes nothing, and a component that ran with an uncertain effect are four different outcomes. The historical harness did not enforce this full contract; RQ2 reports the retrospective audit rather than retroactively claiming it did.
+
+\begin{table}[htbp]
+\centering\small
+\caption{ICE v2's mechanisms as testable claims. ``Answered in'' points to the result that tests each claim; several are answered negatively.}
+\label{tab:claims}
+\begin{tabular}{@{}L{2.9cm}L{3.6cm}L{3.9cm}L{2.2cm}@{}}\toprule
+Mechanism & What the design claims & What LSREP records to check it & Answered in\\\midrule
+Typed stores (turns, graph, procedures, documents) & each kind of memory is kept and can be retrieved & the state at each checkpoint; the store every fragment came from & Table~\ref{tab:fidelity}\\
+Classifier and retrieval override & retrieval runs whenever memory is needed & whether retrieval ran for each observation; gating failures & Section~\ref{sec:exercised}\\
+Six retrieval methods with RRF fusion & combining methods finds better evidence & execution and output of each method; one-at-a-time ablation & Section~\ref{sec:ablation}\\
+Token budget and growth cap & prompts stay bounded without losing needed evidence & the size and content of the supplied context & Sections~\ref{sec:stress}, \ref{sec:lme-oracle}\\
+Ageing and strengthening & unused memory fades; used memory stays reachable & the declared lifecycle schedule; state changes caused by questions & Sections~\ref{sec:lsrep-standing}, \ref{sec:limitations}\\
+Knowledge graph with validity periods & revisions are tracked and history is kept & graph fragments; current-value references & Section~\ref{sec:exercised}\\
+Routing to specialised models & per-question routing improves answers & routed versus general-model conditions & Section~\ref{sec:exp2}\\
+Lossless versus summary injection & distinctive turns are supplied verbatim & which form each fragment took & not isolated here\\\bottomrule
+\end{tabular}
+\end{table}
+
 
 \begin{figure}[t]
 \centering
@@ -287,7 +307,9 @@ ICE v2 is a memory layer that sits between a chat client and a pool of locally s
 \label{fig:system-overview}
 \end{figure}
 
-\subsection{Request Lifecycle}
+\subsection{Per-Request Processing: What LSREP Records}
+
+For every observation, LSREP records which of the following steps ran and what each supplied.
 
 Each turn traverses a \textbf{pre-flight} phase (synchronous, in the request path) and a \textbf{post-flight} phase (asynchronous, after the stream closes).
 
@@ -295,7 +317,9 @@ In pre-flight, the user message is classified into topic tags, intent tags, and 
 
 In post-flight, the raw turn is stored first, and an evaluator decides whether it is later supplied verbatim (\emph{lossless}) or as a summary---the code's guiding principle is that \emph{memory is earned}, so how dense and distinctive a turn is decides its form, not whether it is kept. The evaluator then dispatches extraction tasks, safe to repeat, for the knowledge graph and for procedural patterns. Scheduled workers (decay, clustering, reflection, batch summarisation, sentinel monitoring, and a weekly classifier fine-tune) maintain the stores over time; \cref{tab:workers} in the appendix lists them.
 
-\subsection{Memory Stores}
+\subsection{The State LSREP Rebuilds}
+
+These stores are the memory state that LSREP rebuilds at each checkpoint, and the store each fragment comes from is part of every observation record.
 
 ICE maintains four stores plus two structured overlays, all in one PostgreSQL database with the pgvector extension; every vector column is 384-dimensional because a single embedder is shared throughout.
 
@@ -319,11 +343,13 @@ Context clusters & Conversation-scoped topical groupings with unit-norm centroid
 \end{tabular}
 \end{table}
 
-The \textbf{Codex}---ICE's name for its knowledge graph, unrelated to OpenAI's Codex---is the store most specific to conversation. Its entities are the named things a conversation keeps returning to (people, places, projects, tools); its relations join them and carry the period each held. Its central design lever is a three-bucket controlled relation vocabulary---\emph{property} relations overwrite, \emph{multi-valued} relations accumulate, and \emph{single-valued} relations auto-expire the prior edge of the same (source, relation) pair---with generic relations such as \texttt{is} and \texttt{has} deliberately absent so the extractor is forced to be specific. Setting \texttt{valid\_until} rather than deleting is what makes the graph temporal: an edge with \texttt{valid\_until IS NULL} is treated by the store as current (not independently verified true), and a non-NULL value means historically superseded but still auditable. Appendix~\ref{app:codex} details the write path and entity resolution.
+The \textbf{Codex}---ICE's name for its knowledge graph, unrelated to OpenAI's Codex---is the store most specific to conversation. Its entities are the named things a conversation keeps returning to (people, places, projects, tools); its relations join them and carry the period each held. What the audit has to check here is its handling of revisions, which rests on a three-bucket controlled relation vocabulary---\emph{property} relations overwrite, \emph{multi-valued} relations accumulate, and \emph{single-valued} relations auto-expire the prior edge of the same (source, relation) pair---with generic relations such as \texttt{is} and \texttt{has} deliberately absent so the extractor is forced to be specific. Setting \texttt{valid\_until} rather than deleting is what makes the graph temporal: an edge with \texttt{valid\_until IS NULL} is treated by the store as current (not independently verified true), and a non-NULL value means historically superseded but still auditable. Appendix~\ref{app:codex} details the write path and entity resolution.
 
-\textbf{Ageing (decay)} is weighted by access. Three decay workers apply multipliers corresponding to roughly 5\%, 2\%, and 1\% decay per day for unaccessed, accessed, and creative-tagged turns respectively, with a \emph{creative floor} clamping decay score at 0.3 for narrative turns regardless of age---long-form fiction should not be summarised away for being old. Turns below 0.1 are archived and below 0.05 moved to cold storage. Codex edges decay similarly and are demoted from active to pending below a strength threshold; procedural patterns deactivate after 180 days with fewer than three reinforcements. Crucially, decay is not one-directional: every retrieval increments a fragment's access count and restores 0.15 to its decay score, so \textbf{retrieval is a partial reversal of forgetting} and what the system used yesterday is cheaper to reach today.
+\textbf{Ageing and strengthening} are what LSREP's lifecycle schedule and side-effect policy must declare for ICE. Ageing (decay) is weighted by access. Three decay workers apply multipliers corresponding to roughly 5\%, 2\%, and 1\% decay per day for unaccessed, accessed, and creative-tagged turns respectively, with a \emph{creative floor} clamping decay score at 0.3 for narrative turns regardless of age---long-form fiction should not be summarised away for being old. Turns below 0.1 are archived and below 0.05 moved to cold storage. Codex edges decay similarly and are demoted from active to pending below a strength threshold; procedural patterns deactivate after 180 days with fewer than three reinforcements. Crucially, decay is not one-directional: every retrieval increments a fragment's access count and restores 0.15 to its decay score, so \textbf{retrieval is a partial reversal of forgetting} and what the system used yesterday is cheaper to reach today.
 
-\subsection{Retrieval, Fusion, and Budget}
+\subsection{What Decides the Supplied Context}
+
+LSREP scores the context a system actually supplies, so the mechanisms that select it are the ones the execution audit must trace.
 \label{sec:orchestrator}
 The v2 design has six retrieval methods: keyword search and age-weighted vector search over turns, graph traversal, procedure lookup, document lookup, and batch summaries. ``BM25'' in tables and the code is the historical name of the PostgreSQL keyword search. The two turn-search methods work; procedure lookup is broken, and the document and batch-summary stores were empty throughout the replay. Graph traversal returns content, but its contribution to quality is unconfirmed. The design must not be read as six validated mechanisms.
 
@@ -346,10 +372,8 @@ For a candidate fragment $f$, weighted fusion computes $s(f)=\sum_\ell\alpha_\el
 
 The nominal context allowance is 23,000 estimated tokens with a 1,800-token overhead reserve. A growth cap limits retrieval to 2,000 estimated tokens for an empty current conversation, regardless of how much history exists in other conversations. This makes the transition from continuing-use LSREP to fresh-session LongMemEval architecturally consequential. Unused allowance is not reallocated. Token estimates use $\lfloor1.33\times\text{word count}\rfloor$; they are not model-tokenizer limits.
 
-\subsection{Local Operation and What an Audit Must Show}
+\subsection{Local Operation}
 The frozen v2 deployment is a local Python server (FastAPI) over a PostgreSQL database with vector search (pgvector), local model serving, and a background task queue (Celery with Redis). The cloud answerer and judge used in the later public diagnostic are evaluation substitutions; they do not make that diagnostic an all-local run. The stores and control interfaces make state inspectable, while lossless flags, graph validity intervals, retrieval traces, and configuration pins provide audit surfaces.
-
-A claim that a mechanism \emph{ran} requires tracing whether its input was eligible, whether it executed, what it produced, whether that was selected, and whether it reached the final prompt. A claim that it \emph{helped} additionally requires a controlled comparison in which only that mechanism changes. A failed retrieval method, an empty store, an ablation switch that changes nothing, and a component that ran with an uncertain effect are four different outcomes. The historical harness did not enforce this full contract; RQ2 reports the retrospective audit rather than retroactively claiming it did.
 
 \section{Evaluation Instantiation}
 \subsection{Four LSREP Datasets}
@@ -384,7 +408,7 @@ The four were selected before scoring for three properties: 251--1{,}119 turns, 
 \subsection{ICE v2 Replay and Answer Conditions}
 \label{sec:exp2-env}
 
-\textbf{System under test.} The replay reported in this paper---called Experiment~2 in the released code and results---evaluated frozen ICE v2. Relative to the earlier pilot build (Appendix~\ref{app:exp1}), v2 has the classifier backbone upgraded to Qwen3-Embedding-0.6B with the head retrained from scratch; a small trained named-entity recogniser (micro-NER) replacing the pilot's pattern-matching entity tagger, so the graph extractor works from real entity detection (loaded checkpoint; no task-specific NER recall estimate is established here); the conservative routing override added; the fixed budget and unlimited window of recent turns replaced by the single dynamic token budget of Section~\ref{sec:orchestrator}; and cluster-scoped retrieval introduced.
+\textbf{System under test.} The replay reported in this paper---called Experiment~2 in the released code and results---evaluated frozen ICE v2 exactly as described in Section~\ref{sec:architecture}. Appendix~\ref{app:exp1} lists what changed since the earlier pilot build; those changes matter here only because they determine which mechanisms the execution audit could expect to find running.
 
 \textbf{Protocol instantiation.} Rather than many conversations observed at isolated checkpoints, the replay follows four long conversations across their entire lifespan. Three choices differ sharply from the pilot. \emph{(1)~Continuous replay with preserved state}: each conversation is replayed chronologically into one fresh deployment, and memory stored at an early checkpoint remains available at every later one; a simulated memory lifecycle---ageing of turns, of graph relations and of procedures, reflection, clustering, consolidation and a monitoring job---runs \emph{between} checkpoints, so retrieval reflects aged, consolidated memory rather than fresh storage. \emph{(2)~Automatic probe generation aimed at retrieval methods}: probes are generated at each checkpoint from a sample of the history (its first 5 turns, the last 10 before the checkpoint, and 15 random turns between) using only information available up to that checkpoint; each targets a particular retrieval method and is tied to a unique moment in the history, so that it cannot be confused with a similar event hundreds of turns later. These are combined with 72 hand-written probes inherited from the pilot. \emph{(3)~Incremental evaluation}: every probe that first applies at or before a checkpoint is asked again at that checkpoint, so a probe generated early is scored repeatedly as history accumulates---which is what makes longitudinal memory growth directly observable.
 
@@ -925,7 +949,9 @@ Full ICE (MoE)                & 3.96 $\pm$ 1.33 & 8{,}586  & 72.3 & 0.46 & 20.6 
 \end{tabular}
 \end{table}
 
-The headline numbers were a defeat: 4.04 against 4.06, 47\% more tokens, more hallucination, a worse TUR. The picture brightened only on the longitudinal axis---193 tracked question curves showed scores improving over time on repeated probes, demonstrating memory accumulation. Several subsystems were broken or immature: only three decay cycles had run; the graph effectively did not exist; 22 gating failures meant the classifier was actively blocking retrieval on probes that needed it; and the budget was static.
+The headline numbers were a defeat: 4.04 against 4.06, 47\% more tokens, more hallucination, a worse TUR. The picture brightened only on the longitudinal axis---193 tracked question curves showed scores improving over time on repeated probes, consistent with memory accumulating. Several subsystems were broken or immature: only three decay cycles had run; the graph effectively did not exist; 22 gating failures meant the classifier was actively blocking retrieval on probes that needed it; and the budget was static.
+
+\textbf{What changed for the evaluated v2 build.} Relative to the pilot build, v2 has the classifier backbone upgraded to Qwen3-Embedding-0.6B with the head retrained from scratch; a small trained named-entity recogniser (micro-NER) replacing the pilot's pattern-matching entity tagger, so the graph extractor works from real entity detection (loaded checkpoint; no task-specific NER recall estimate is established here); the conservative routing override added; the fixed budget and unlimited window of recent turns replaced by the single dynamic token budget of Section~\ref{sec:orchestrator}; and cluster-scoped retrieval introduced.
 
 \textbf{Lessons.} A short replay with incomplete consolidation tests that particular state, not mature lifecycle behaviour. Honest token counting is essential---the under-count would have made ICE look more efficient than it was. And a broken subsystem can drag down an entire system, which is itself a finding about the fragility of multi-component architectures and a direct ancestor of the execution audit in Appendix~\ref{app:fidelity}.
 
@@ -1080,10 +1106,10 @@ Full ICE MoE           & 77.7 & 16.6 & 5.8 \\
 \end{table}
 
 \FloatBarrier
-\section{Frozen ICE v2 Implementation Reference}
+\section{What the Audit Checked Against: ICE v2 Implementation Reference}
 \label{app:implementation}
 
-This appendix collects operational detail supporting Section~\ref{sec:architecture} but not required to follow the argument. A complete technical reference---the full training pipeline for the classifier and NER models, the controlled relation vocabulary in its entirety, GPU resource management, and the idempotency architecture---is the archived technical report in the repository, which describes the system at the tagged evaluation snapshot.
+This appendix is the ground truth the execution audit was checked against: the implementation detail behind each claim in \cref{tab:claims}. It is not needed to follow the argument; it is what a reader needs to verify the audit's classification of each mechanism. A complete technical reference---the full training pipeline for the classifier and NER models, the controlled relation vocabulary in its entirety, GPU resource management, and the idempotency architecture---is the archived technical report in the repository, which describes the system at the tagged evaluation snapshot.
 
 \subsection{Classification Engine}
 \label{app:classifier}
@@ -1103,7 +1129,7 @@ The rule-based pre-classifier computes five density signals in $[0,1]$ from the 
 
 The graph spans four tables: entities (canonical name, aliases, properties JSONB, auto-regenerated context payload, embedding); edges (typed relations with strength, a confidence flag in \{pending, active\}, \texttt{valid\_from}, and \texttt{valid\_until}, where NULL means treated as current by the store); an append-only event log; and snapshots.
 
-The triplet write path is the heart of temporal versioning. Entity resolution is two-stage---exact canonical-name match, then alias match, else create with a deterministic UUIDv5. The write branch then depends on the relation bucket: a property observation expires prior active edges of the same (source, relation) pair, writes a new edge, and overwrites the JSONB key; a reinforcement of an existing non-property edge increases strength and promotes from pending to active at strength $\geq 2$; a new relation between the same pair expires the old one only if the old relation is not multi-valued. Every state change emits an event, and the entity's context payload is rebuilt from the property map plus the ten most recent active outgoing edges. The event log is compacted by a worker that snapshots any entity exceeding 100 uncompacted events---textbook event sourcing, with the live edge table as current state, the log as audit trail, and snapshots as bounded replay.
+The triplet write path is the heart of temporal versioning. Entity resolution is two-stage---exact canonical-name match, then alias match, else create with a deterministic UUIDv5. The write branch then depends on the relation bucket: a property observation expires prior active edges of the same (source, relation) pair, writes a new edge, and overwrites the JSONB key; a reinforcement of an existing non-property edge increases strength and promotes from pending to active at strength $\geq 2$; a new relation between the same pair expires the old one only if the old relation is not multi-valued. Every state change emits an event, and the entity's context payload is rebuilt from the property map plus the ten most recent active outgoing edges. The event log is compacted by a worker that snapshots any entity exceeding 100 uncompacted events---a standard event-sourcing design, with the live edge table as current state, the log as audit trail, and snapshots as bounded replay.
 
 \textbf{Micro-NER} is a BIO tagger (a $384 \rightarrow 128 \rightarrow 64 \rightarrow 3$ MLP over per-token embeddings). When the trained model is unavailable the system falls back to a capitalisation regex minus a stoplist; at the Experiment 2 snapshot the trained model was present and loaded. \textbf{Vector fuzzy matching} embeds the extracted entity strings, scans entity embeddings, and takes the best above a cosine threshold of 0.85---the mechanism that resolves a slightly misspelled proper noun to its canonical entity.
 
@@ -1165,8 +1191,8 @@ The system is a single service exposing an OpenAI-compatible chat-completions en
 
 
 \FloatBarrier
-\section{Detailed ICE v2 Retrieval Configuration}
-\subsection{Hybrid Retrieval Orchestrator}
+\section{The Retrieval Configuration the Audit Traced}
+\subsection{Retrieval Orchestrator}
 \label{app:orchestrator}
 
 The orchestrator is the core of pre-flight and the component this study measures most directly.
