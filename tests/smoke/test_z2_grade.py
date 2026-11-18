@@ -222,7 +222,7 @@ def test_planned_calls_count_each_phase_and_claims_replace_the_estimate(tmp_path
 
 
 def test_claim_estimate_uses_the_measured_share_for_the_kind_of_history():
-    # 2026-11-17: 0.73 was the share of answers with any unsupported claim; FINAL's main grades made
+    # 2026-11-17: 0.73 fitted the 27 Oct one-call-per-answer design, stale since 2c0411d; FINAL's main grades made
     # 1.65 claim calls per graded answer on private histories and 2.47 on synthetic ones.
     assert G.claim_share("A") == 1.65 and G.claim_share("B") == 1.65
     assert G.claim_share("S1") == 2.47 and G.claim_share("S9") == 2.47

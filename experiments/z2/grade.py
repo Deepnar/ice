@@ -597,7 +597,8 @@ def semantic_credit(contexts, ask, out, conditions=SEMANTIC_CONDITIONS):
 # Claim-check calls per graded answer, the meter's estimate until grading is done (check_claims then
 # writes the real count). Measured on FINAL's main grades, 2026-11-17: the private histories A, B, SW,
 # LAP, ICE2 1,702 / 1,031 = 1.65; the synthetic S1-S9 and S1-repeat 16,671 / 6,744 = 2.47. The 0.73
-# used before was the share of answers with any unsupported claim, not the calls they make.
+# used before was right for the 27 Oct design (one batched claim call per answer with claims, 86a6112);
+# it went stale on 3 Nov when checking became one call per dated claim (2c0411d).
 CLAIM_SHARE = {"private": 1.65, "synthetic": 2.47}
 
 
