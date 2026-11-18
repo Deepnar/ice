@@ -11,7 +11,7 @@ other live version is derived from it and uses the same vocabulary
 |---|---|---|
 | `ICE_paper_v2.pdf` | **Published copy** — README and an external link point at this exact path. Replaced only when arXiv gets a new version (`build.sh publish`). | live link |
 | `arxiv/` | Canonical source in arXiv's upload shape: `ICE_paper_v2.tex`, `ICE_references.bib`, `generated/`. arXiv runs BibTeX itself. arXiv:2609.16730 v1 = this source as of 2026-09-15. | **live** |
-| `submissions/trust4rsi-aaai27/` | AAAI-27 workshop *Trustworthy Evolution of AI Agents*: anonymous, AAAI-27 kit, 8 pp + appendix, non-archival. Inputs come from `../../arxiv/`. | **live** — due 2026-11-20 AoE |
+| `submissions/trust4rsi-aaai27/` | AAAI-27 workshop *Trustworthy Evolution of AI Agents*: anonymous, AAAI-27 kit, 8 pp + appendix, non-archival. Inputs come from `../../arxiv/`. | **submitted 2026-11-18** (non-archival; decision 2026-12-02). The PDF here is the submitted file. |
 | `submissions/dmlr/` | Journal of Data-centric Machine Learning Research: named, DMLR template, no page limit. | **live** — after the canonical rewrite |
 | `submissions/jmlr-2026-10/` | JMLR 26-3203, submitted 2026-10-07, desk-rejected 2026-11-18. Main + online appendix, cover letter, package, record. | frozen record |
 | `submissions/nora-2026-09/` | NORA @ AACL-IJCNLP 2026 (#9), rejected 2026-10-06. ACL format. | frozen record |
