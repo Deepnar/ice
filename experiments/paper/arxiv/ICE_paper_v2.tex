@@ -205,7 +205,7 @@ A system can be evaluated if it exposes a way to ingest turns in order, a query 
 \item Construct or load $G(q,t)$ for every eligible probe $o(q)\leq t$, using only the prefix $H_{\leq t}$. Preserve the probe's referent and evidence provenance when updating its answer.
 \item Query all conditions under the same checkpoint and reference version. Record scope, selected context, costs, answer, and component activity. Apply the declared query side effects before the next observation, or restore a snapshot if side effects are excluded.
 \item Judge answers with the fixed rubric and missing-output rule. Aggregate paired differences while retaining repeated-probe and conversation identities.
-\item Report trajectories, quality--cost trade-offs, missingness, and mechanism-fidelity status. Separate unexercised mechanisms from executed failures and measured effects.
+\item Report trajectories, quality--cost trade-offs, missingness, and the execution status of each mechanism. Separate unexercised mechanisms from executed failures and measured effects.
 \end{enumerate}
 \textbf{Output:} a versioned observation ledger and scoped claims about that replay process.
 \end{minipage}}
@@ -420,7 +420,7 @@ The initial flattened-session adapter was invalidated after an identifier-type m
 \section{Results}
 \label{sec:results}
 
-\subsection{RQ1: Longitudinal Behaviour under LSREP}
+\subsection{RQ1: What the Replay Shows}
 Throughout the results, the \emph{ordinary-length} histories are A, B and D; the \emph{dense} history is C, whose turns are long pasted documents and code, often over 8{,}000 tokens each. The \emph{uncapped baseline} is the vector-search baseline, which has no token limit.
 
 \label{sec:exp2}
@@ -559,7 +559,7 @@ Full ICE (MoE)          & 4.24 & $[4.01, 4.43]$ & \textbf{69.4} \\
 \end{tabular}
 \end{table}
 
-\subsubsection{Density Stress and the All-Dataset View}
+\subsubsection{The Dense History and the All-Dataset View}
 \label{sec:stress}
 
 Dataset C contains architecture documents that frequently exceed 8{,}000 tokens in a single turn. The vector baseline, which always retrieves the top-30 fragments with no per-query budget, injects a mean of 88{,}061 tokens---failed cases reach 100{,}505---overwhelming the model's context window. Of 154 probe--checkpoint observations, 145 receive score 1 (94.2\%); score 1 is a poor-answer/failure category, not a direct telemetry count of context-overflow exceptions. The retrieval subsystem did find relevant information; the generation model could not process the assembled context and produced empty or degenerate responses. ICE, with its dynamic budget capping retrieval, holds a mean of 19{,}953 tokens and a mean score of 4.33.
@@ -610,7 +610,7 @@ Full ICE MoE          & 4.25 $\pm$ 1.03 & 22{,}099 & 19.1 & 0.22 & 31.7 & 22.5 \
 
 The historical paired record-bootstrap differences are $+0.40$ (95\% CI $[+0.31,+0.49]$) over all data and $+3.10$ ($[+2.85,+3.33]$) on Dataset C. Probe-clustered intervals remain positive but wider (Appendix~\ref{app:clustered}). Both the all-data view and the ordinary-length view are needed: the first includes deployment failures, while the second shows that those failures account for most of the aggregate quality gap.
 
-\subsection{RQ2: Mechanism Fidelity}
+\subsection{RQ2: What Actually Ran---the Execution Audit}
 \subsubsection{Cumulative Ablation}
 \label{sec:ablation}
 
@@ -644,17 +644,17 @@ The remaining steps must be read with care, and Section~\ref{sec:exercised} expl
 
 \subsubsection{Execution, Reach, and Identifiable Effects}
 \label{sec:carried}\label{sec:exercised}
-The frozen v2 audit finds episodic fragments accounting for 62.3\% of recorded selections, Codex for 3.3\%, and unattributable source records for 34.5\%. The graph concatenates a traversal into one fragment, so fragment share cannot be equated with token share, fact coverage, or utility. The trained NER model was loaded, but that fact alone establishes neither task-specific recall nor graph correctness.
+The frozen v2 audit finds fragments from the turn store (keyword and vector search) accounting for 62.3\% of recorded selections, the knowledge graph (Codex) for 3.3\%, and source records that cannot be attributed to any method for 34.5\%. The graph concatenates a traversal into one fragment, so fragment share cannot be equated with token share, fact coverage, or utility. The trained NER model was loaded, but that fact alone establishes neither task-specific recall nor graph correctness.
 
-Procedural retrieval is \textbf{defective}: its untyped embedding bind raises a pgvector operator error and returns an empty list. The document-retrieval method shares that defect and additionally had no ingested documents. Batch summaries had no eligible stored content; archival retrieval was not exercised. HyDE was disabled in the mature run and constant across the ablation arms rather than controlled by its nominal flag. These are not neutral quality results.
+Procedure retrieval is \textbf{defective}: its database query passes the embedding without a vector type, so PostgreSQL raises an operator error, the query is rolled back, and it returns an empty list. The document-retrieval method shares that defect and additionally had no ingested documents. Batch summaries had no eligible stored content; archival retrieval was not exercised. HyDE was disabled in the mature run and constant across the ablation arms rather than controlled by its nominal flag. These are not neutral quality results.
 
 Cluster restriction and model routing executed with small observed differences; they support ``no detected effect in this setting'', not equivalence. Session diversification did not exercise its central cross-conversation cap in the within-conversation replay. Graph and enumeration-fallback contrasts are inconclusive. Current-truth probes can reward correct updates but do not validate as-of graph querying or historical composition. RQ3 supplies the separate cross-session test.
 
 The fusion contrast supports a local causal attribution within this buildup: an unfused keyword-search method hurts, and RRF recovers that loss. The dense-history stress case supports the bounded \emph{full-system} configuration against the uncapped baseline; it does not isolate the budget from assembly and retrieval. Decay and reinforcement ran but were not independently switched off. The observed fragment reduction belongs to the complete selection-and-assembly condition. Appendix~\ref{app:fidelity} records the component evidence and its limits.
 
-\subsection{RQ3: External Transfer under LongMemEval}
+\subsection{RQ3: Answering from a Fresh Session---LongMemEval}
 \label{sec:lme-oracle}
-\textbf{ICE v2 loses decisively overall in both phases.} Table~\ref{tab:lme-oracle} places pure vector-RAG beside ICE v2 under the same cloud answerer and judge. The evidence-only deficit is already 22.0 percentage points; distractors therefore cannot be its root cause. LSREP's continuing-conversation observations did not transfer to strong endpoint QA across separately supplied sessions.
+\textbf{ICE v2 loses decisively overall in both settings.} Table~\ref{tab:lme-oracle} places pure vector-RAG beside ICE v2 under the same cloud answerer and judge. With only the relevant sessions supplied, the deficit is already 22.0 percentage points; distractors therefore cannot be its root cause. LSREP's continuing-conversation observations did not transfer to strong endpoint QA across separately supplied sessions.
 
 \begin{table}[htbp]
 \centering\small
@@ -673,14 +673,14 @@ Temporal reasoning & 22.8 (29/127) & 42.5 (54/127) & 20.5 (26/127) & 47.2 (60/12
 Overall & 50.8 (254/500) & 72.8 (364/500) & 43.0 (215/500) & 69.5 (347/499)\\
 \bottomrule\end{tabular}
 \end{table}
-Oracle's paired difference is $-22.0$ points, CI $[-26.6,-17.4]$ ($n=500$). Full-S's paired difference is $-26.5$, CI $[-31.3,-21.8]$ ($n=499$). One vector judgement is missing: all-500 bounds are 69.4--69.6\% for vector and exactly 43.0\% for ICE v2. Its assignment cannot change the ordering. The full-S paired ICE rate is $215/499$; the displayed ICE marginal is $215/500$. Comparisons of rounded marginal percentages and paired estimates consequently differ slightly.
+With relevant sessions only (oracle), the paired difference is $-22.0$ points, CI $[-26.6,-17.4]$ ($n=500$); with the full history (full-S) it is $-26.5$, CI $[-31.3,-21.8]$ ($n=499$). One vector judgement is missing: all-500 bounds are 69.4--69.6\% for vector and exactly 43.0\% for ICE v2. Its assignment cannot change the ordering. The full-S paired ICE rate is $215/499$; the displayed ICE marginal is $215/500$. Comparisons of rounded marginal percentages and paired estimates consequently differ slightly.
 
 \paragraph{Category structure.}
 Full-S multi-session accuracy is 21.5\% versus 74.4\%, and temporal accuracy is 20.5\% versus 47.2\%. Their paired differences are $-52.9$ points, CI $[-62.8,-43.0]$ ($n=121$), and $-26.8$, CI $[-35.4,-18.1]$ ($n=127$). These expose severe synthesis and temporal-composition failures. They do not identify whether a particular answer failed during construction, retrieval, or reasoning.
 
 Abstention is a descriptive strength: full-S ICE v2 is correct on 25/30 questions versus 19/30 for vector. The paired table contains 18 both-correct, 7 ICE-only, 1 vector-only, and 4 both-wrong outcomes. The +20.0-point percentile-bootstrap interval is $[+3.3,+36.7]$, but there are only eight discordant pairs; a two-sided exact McNemar test gives $p=0.0703$. Oracle abstention is +23.3 points, CI $[+6.7,+40.0]$, with 8 versus 1 discordant pairs. These small exploratory subsets, unadjusted for multiple comparisons and conditional on Muse labels, support cautious reporting of conservative abstention rather than a general superiority claim. Appendix~\ref{app:lme-paired} gives every paired category count and interval.
 
-\paragraph{Phase transitions.}
+\paragraph{From relevant sessions to full history.}
 ICE v2 changes from correct to wrong on 68 questions and wrong to correct on 29, losing 7.8 points over 500. Vector changes 44 and 28 times respectively, losing 3.2 points on its 499 complete phase pairs (the marginal table drops approximately 3.3 points). On the common 499 four-way-complete questions, ICE loses 7.6 points and vector 3.2: the \emph{difference in degradation} is 4.4 points, CI $[-0.2,+9.2]$. Its point estimate widens the deficit, but uncertainty includes no extra degradation. Oracle is not a mathematical upper bound: both arms improve on some individual questions after other histories are added.
 
 \paragraph{Quality and context cost.}
@@ -719,6 +719,28 @@ Hindsight & GPT-OSS-20B & GPT-OSS-120B & 83.6\% & Retain/recall/reflect; paper-s
 Hindsight & Gemini-3 Pro & GPT-OSS-120B & 91.4\% & OSS-120B memory construction; Gemini answer generation; same v1 budget disclosure gap~\citep{latimer2025hindsight}\\
 \bottomrule\end{tabular}
 \end{table}
+\subsection{Reading the Three Views Together}
+\label{sec:three-views}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Which view revealed each main finding. No single view shows all of them.}
+\label{tab:three-views}
+\begin{tabular}{@{}L{8.6cm}ccc@{}}\toprule
+Finding & Replay & Audit & LongMemEval\\\midrule
+ICE v2 and the baseline are indistinguishable on the ordinary-length histories & $\bullet$ & & \\
+The uncapped baseline fails on the dense history & $\bullet$ & & \\
+The missing-answer rule moves the all-data headline & $\bullet$ & & \\
+Three retrieval methods returned nothing; query rewriting was never isolated & & $\bullet$ & \\
+Only fusion has an isolated, measured effect & & $\bullet$ & \\
+The evaluation's own questions change later state & $\bullet$ & $\bullet$ & \\
+ICE v2 fails to combine sessions and to reason about time & & & $\bullet$\\
+ICE v2 supplies far less context and answers much worse & & & $\bullet$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\cref{tab:three-views} lists the main findings and the view that revealed each. The replay showed the overflow failure and the sensitivity to the missing-answer rule, but on its own it would have described a system that matches its baseline. The audit showed that half the advertised retrieval methods contributed nothing, which no score can reveal. LongMemEval showed the decisive weakness---combining facts across separately stored sessions---which the replay could not reach, because its questions stay inside one continuing conversation. Each view alone would have supported a different, and wrong, one-line summary of ICE v2.
+
 \section{Eight Evaluation Pitfalls This Case Exposes}
 \label{sec:pitfalls}
 
@@ -767,7 +789,7 @@ An observed benchmark score belongs to the whole evaluation stack: memory system
 \label{sec:conclusion}
 LSREP specifies how to evaluate reconstructed conversational memory over time: declare state transitions and access effects, repeat probes against evolving references, and audit whether the mechanisms named in a result actually ran. ICE v2 provides a substantial architectural case study with typed stores, local operation, retrieval fusion, and bounded prompt construction, together with clear limits on which mechanisms were effective.
 
-The v2 results are regime-dependent. Continuing-use replay shows similar ordinary-length mean scores with fewer fragments, and robustness relative to an uncapped baseline under extreme density. Matched LongMemEval shows decisive overall losses, conservative abstention, and severe multi-session and temporal failures. ICE v2 uses less public-benchmark context while giving less accurate answers. The disagreement demonstrates why longitudinal evaluation, mechanism fidelity, and public end-task testing are jointly necessary for a credible memory-system claim.
+The v2 results are regime-dependent. Continuing-use replay shows similar ordinary-length mean scores with fewer fragments, and robustness relative to an uncapped baseline under extreme density. Matched LongMemEval shows decisive overall losses, conservative abstention, and severe multi-session and temporal failures. ICE v2 uses less public-benchmark context while giving less accurate answers. The disagreement demonstrates why longitudinal evaluation, execution auditing, and public end-of-history testing are jointly necessary for a credible memory-system claim.
 
 \section*{Reproducibility and Ethics}
 \label{sec:repro}
@@ -782,7 +804,7 @@ The private corpora are the sole author's conversational records; no private tra
 \appendix
 
 \FloatBarrier
-\section{Component Fidelity Audit}
+\section{Component Execution Audit}
 \label{app:fidelity}
 
 \cref{tab:fidelity} is the component-by-component audit summarised in Section~\ref{sec:exercised}, grounded in the code at tag \texttt{v2-paper-eval} and in the frozen Experiment 2 result JSON. It is reproduced in full because the three-way classification---defective, never exercised, contributing---is only checkable if the per-component evidence is visible.
@@ -876,7 +898,7 @@ Full ICE (MoE)                & 3.96 $\pm$ 1.33 & 8{,}586  & 72.3 & 0.46 & 20.6 
 
 The headline numbers were a defeat: 4.04 against 4.06, 47\% more tokens, more hallucination, a worse TUR. The picture brightened only on the longitudinal axis---193 tracked question curves showed scores improving over time on repeated probes, demonstrating memory accumulation. Several subsystems were broken or immature: only three decay cycles had run; the graph effectively did not exist; 22 gating failures meant the classifier was actively blocking retrieval on probes that needed it; and the budget was static.
 
-\textbf{Lessons.} A short replay with incomplete consolidation tests that particular state, not mature lifecycle behaviour. Honest token counting is essential---the under-count would have made ICE look more efficient than it was. And a broken subsystem can drag down an entire system, which is itself a finding about the fragility of multi-component architectures and a direct ancestor of the fidelity audit in Appendix~\ref{app:fidelity}.
+\textbf{Lessons.} A short replay with incomplete consolidation tests that particular state, not mature lifecycle behaviour. Honest token counting is essential---the under-count would have made ICE look more efficient than it was. And a broken subsystem can drag down an entire system, which is itself a finding about the fragility of multi-component architectures and a direct ancestor of the execution audit in Appendix~\ref{app:fidelity}.
 
 \FloatBarrier
 \section{ICE v2 Full Ablation Results}
