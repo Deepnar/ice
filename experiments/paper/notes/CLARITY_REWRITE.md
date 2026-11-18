@@ -41,6 +41,10 @@ you don't*. It is self-critical, not accusatory: every pitfall is demonstrated o
 
 ## 2. Rules for every version
 
+0. **The title never changes**, in any version: *LSREP: A Longitudinal State-Replay Protocol for
+   Evaluating Conversational Memory, with ICE v2 as an Audited Local-First Architecture* — it is
+   on arXiv, Google Scholar, the author's CV and a citation. The content changes; the identity
+   does not (decided 2026-11-18).
 1. **One identity** (§0) in every section, every caption. "ICE's contribution" language goes.
 2. Every technical term is defined in plain words at first use, or replaced by plain words. The
    glossary (§3) is the single source; no version invents its own phrasing. The appendix carries
