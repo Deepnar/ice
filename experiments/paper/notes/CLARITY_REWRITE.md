@@ -202,3 +202,29 @@ about time. Each view exposes a failure the others hide, and together they show 
 pitfalls that an end-of-history score would have fallen into.
 
 ### 1 Introduction — as drafted (see the .tex for the current text)
+
+## 7. Status and rules added during the work (2026-11-18)
+
+**Where to edit:** the paper lives in `arxiv/body.tex`. `arxiv/ICE_paper_v2.tex` (arXiv) and
+`submissions/dmlr/ICE_paper_dmlr.tex` (DMLR) only set the template, title page and four hooks
+(`\GenDir`, `\PaperBib`, `\PaperKeywords`, `\BroaderImpact`); template-neutral tools are in
+`arxiv/shared_preamble.tex`. The split changed nothing in the arXiv output (pdftotext md5 identical).
+The workshop version (`submissions/trust4rsi-aaai27/`) is a separate, shorter text — never the source
+for the canonical, which is rewritten from its own full text so it is not constricted by 8 pages.
+
+**Done in the canonical:** abstract and introduction; related work; LSREP (terms, state equation in
+words, three probe kinds, observation-record table); the system section; setup; results (RQ titles by
+what each view shows, "execution audit" throughout, every "leg" and density term replaced); a
+three-views synthesis table; the pitfalls (now one table); limitations, future work and conclusion
+trimmed; glossary (Appendix A); Broader Impact Statement. Verified after every step with
+`notes/check_numbers.py`: 0 numbers that the pre-rewrite source does not state.
+
+**Rules added:**
+8. **ICE is described as claims for LSREP to check, never as a product.** The system section opens
+   with the ran-versus-helped rule and the "mechanisms as testable claims" table; each subsection
+   says why the evaluation needs it; the implementation appendix is "what the audit checked against".
+   The middle of the paper must not switch from "how to evaluate" to "what ICE is".
+9. **No equivalence language.** The A/B/D result is "no detectable difference" (+0.002, interval
+   spanning zero, not an equivalence test) — never "indistinguishable", "the same as", "matches",
+   or "tie" (per-observation tie counts excepted).
+10. **The title never changes** (rule 0) — applies to every venue version.
