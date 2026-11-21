@@ -378,14 +378,21 @@ def run(out, *, limit=None, only=None, shard=None):
                         restore_final(directory)
                     replay(inst, plan, directory, resume=True)
                 except ValueError as exc:
-                    # the checkpoint refused (changed writer, settings or trace): said every time
-                    print(f"WARNING: {inst['question_id']} cannot resume ({exc}); replaying it from turn 1",
-                          flush=True)
+                    # Either the checkpoint refused (changed writer, settings or trace) or the
+                    # replay itself raised after resuming — one exception type, so the message
+                    # names both (2026-11-21: ten "cannot resume" lines were a blank turn
+                    # failing the fact writer, not a checkpoint). Said every time.
+                    print(f"WARNING: {inst['question_id']} resume stopped ({exc}): a refused checkpoint "
+                          f"or an error in the replay; replaying it from turn 1", flush=True)
                     shutil.rmtree(directory)
                     directory.mkdir(parents=True)
                     before = 0
                     wipe(engine)
-                    replay(inst, plan, directory)
+                    try:
+                        replay(inst, plan, directory)
+                    except Exception as again:
+                        # the same failure from turn 1 is the replay's, not the checkpoint's
+                        raise RuntimeError(f"fails from turn 1 too: {type(again).__name__}: {again}") from again
             else:
                 wipe(engine)
                 replay(inst, plan, directory)
