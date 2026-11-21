@@ -120,3 +120,51 @@ def test_the_longmemeval_grader_leaves_full_context_for_the_later_pass(tmp_path,
     assert set(first) == {"full|q1"}
     later, _ = O.grade_oracle(tmp_path / "units", answers, tmp_path / "out", ask=None, ask_text=yes, upstream_only=True)
     assert set(later) == {"full|q1", "full_context|q1"}
+
+
+def test_a_tier_chains_a_need_listed_before_it_and_tiers_chain_in_order():
+    # audit-B → grade-B in one run: the runner counts a need it finished earlier in the same run
+    stages = [stage("cloud-answers-B", done=True), stage("audit-B"), stage("grade-B", ["cloud-answers-B", "audit-B"]),
+              stage("grade-B-special", ["grade-B"]), stage("grade-L", ["cloud-answers-L"]),
+              stage("cloud-answers-L")]
+    assert CT.ready(None, stages, "main-grades") == ["audit-B", "grade-B"]
+    assert CT.ready(None, stages, "special") == []                       # its main grade is not done
+    assert CT.ready(None, stages, ["main-grades", "special"]) == ["audit-B", "grade-B", "grade-B-special"]
+
+
+def test_a_grade_stage_plans_its_own_calls_and_a_later_pass_counts_only_its_share(tmp_path):
+    ctx = NS(dir=tmp_path, need_status=lambda key: "done")
+    args = lambda ctx, out: ["-c", "import sys, json; open(sys.argv[sys.argv.index('--plan-only') + 1], 'w')"
+                                   ".write(json.dumps({'grade': 10, 'claims': 7}))"]
+    first = F.FinalGrade("grade-X", "grade X", args, ())
+    later = F.FinalGrade("grade-X-special", "grade X special", args, (), out_key="grade-X")
+    assert first.total(ctx) == 17 and first.done(ctx) == 0           # planned before it starts
+    (tmp_path / "grade-X" / "meter-plan-grade-X-special.json").write_text(json.dumps({"grade": 13, "claims": 9}))
+    assert later.total(ctx) == 22 - 17 and later.done(ctx) == 0       # its own share, nothing done yet
+    (tmp_path / "grade-X" / "grade-raw.jsonl").write_text('{"seconds": 8}\n' * 17)
+    assert first.done(ctx) == 17 and later.done(ctx) == 0              # the first pass's rows are not its own
+    assert first.rate(ctx) == 8 / F.FinalGrade.WORKERS                 # 8 s calls, WORKERS side by side
+
+
+def test_a_later_pass_is_sized_against_the_first_pass_on_the_plans_own_terms(tmp_path):
+    # 2026-11-17: the first pass's meter held its REAL claim count (2-2.5 per answer), the later
+    # pass's plan an estimate (0.73 per answer); the difference went below zero and every special
+    # stage read 0/1. The first pass's claims are now re-estimated at the plan's own share.
+    ctx = NS(dir=tmp_path, need_status=lambda key: "done")
+    later = F.FinalGrade("grade-X-special", "grade X special", None, (), out_key="grade-X")
+    out = tmp_path / "grade-X"
+    out.mkdir()
+    (out / "meter.json").write_text(json.dumps({"grade": 16, "claims": 30, "claims_estimated": False, "controls": 4}))
+    (out / "meter-plan-grade-X-special.json").write_text(json.dumps({"grade": 20, "claims": 10, "controls": 4}))
+    assert later.total(ctx) == 6                                       # 4 more answers + their 2 claims
+    (out / "meter.json").write_text(json.dumps({"grade": 16, "claims": 8, "claims_estimated": True, "controls": 4}))
+    assert later.total(ctx) == 6                                       # an estimate is already on the same terms
+
+
+def test_a_private_historys_grader_reads_the_ledger_its_questions_were_written_from():
+    # run_final named logs/final-ledger-detail/<h>/, which the private chain never wrote: every
+    # private grade crashed after its verdicts, at the claim check (2026-11-15)
+    from experiments.z2.histories import FINAL_PRIVATE
+    for h, history in FINAL_PRIVATE.items():
+        ledger = F.references(h)["ledger"]
+        assert ledger[ledger.index("--ledger") + 1] == history.ledger, h

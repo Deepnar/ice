@@ -233,6 +233,26 @@ Graphiti's LoCoMo numbers are reported as run, with this sentence beside them: "
 library's default temperature (1); Mem0, A-Mem and ICE at 0." Z4 (paper 3) runs Graphiti at 0, so where
 paper 2 cites Z4 beside this LoCoMo table, the note says the two differ in this one setting.
 
+**Revision 17 — APPROVED by the maintainer 2026-11-15, before any FINAL grade:** **the feedback window
+closes when the cloud has no answer left to run, if that comes before 20 November; answering runs before
+grading.** One reply came in (revision 12); the maintainer expects no further replies, and holding the
+grades to 20 November would leave the cloud idle once the answers run out. Revision 13's hold and
+revision 15's order change only this far:
+- **Order of the cloud work:** every answer stage that can run comes first — the main answers (revision
+  15 tier 1), then the special-case answers whose reads exist (BEAM 128K and 500K and LoCoMo long/full
+  context, the BEAM full-history upper bound: build, then answers). LongMemEval-S's answers (main and
+  special) run when its replay finishes; they are not split to answer finished questions early.
+- **Grading starts when no answer stage is runnable** (or on 20 November, whichever is first), in
+  revision 15's order: audits and main grades, then the special grades; Z4 and the second-model checks
+  keep their places.
+- **Blindness still holds until 20 November** (or until every reply is in): grades are written, but no
+  answer, grade or report is read — by the maintainer or an assistant — before then; checks report counts
+  and failures only. So a late reply still lands on an unseen experiment.
+- **A late reply still changes the experiment**, as revision 13 says: a change to a question, condition,
+  prompt frame, answerer or baseline re-answers and re-grades exactly the stages it touches; a change to
+  measures, judging or reporting re-grades them. The cost of grades redone is accepted.
+Results, conditions, judges and measures are unchanged; only when grading starts moves.
+
 ## 1. The system and the data are frozen
 - ICE at the commit recorded at freeze (after Z2's fix pass and the D9 simplification pass).
 - Datasets (how they are reported: §3, revised 2026-10-28): LSREP private — A, SW, LAP, ICE2 (held out; ICE2 added in revision 4)

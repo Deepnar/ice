@@ -105,8 +105,8 @@ scripts/git/check_history_clean.sh --clone
   Update it in the same session as anything that changes what the project *is*
   or how it is run.
 - **⚑ README links the VENUE-AGNOSTIC paper, never a venue submission.**
-  `experiments/paper/` holds one canonical paper (`ICE_paper_v2.tex`) plus venue
-  twins. A twin carries that venue's branding and a dummy DOI, which on a public
+  `experiments/paper/` holds one canonical paper (`arxiv/ICE_paper_v2.tex`) plus venue
+  twins in `submissions/`. A twin carries that venue's branding and a dummy DOI, which on a public
   repo reads as *"published there"* — a false claim about work merely submitted.
   When a twin's content is better, **back-port it**; never repoint the link.
 - **README and ICE_Architecture follow the same contract** — both describe `main`

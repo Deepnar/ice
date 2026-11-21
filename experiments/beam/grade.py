@@ -23,8 +23,9 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from experiments.beam.adapter import score  # noqa: E402
+from experiments.z2.bg_audit import judge_workers  # noqa: E402
 
-WORKERS = 4                             # answers graded side by side, like the other graders
+WORKERS = judge_workers()               # answers graded side by side, like the other graders
 
 
 def contexts(units_dir, answers_dir, exclude=()):
@@ -49,7 +50,7 @@ POLICY = "ice-final-beam-grade-2"       # 2: BEAM's own prompts and metrics (was
 OUTPUT_TOKENS = 16_000
 
 
-def run(units_dir, answers_dir, asks_path, out, judge, *, say=print, exclude=()):
+def run(units_dir, answers_dir, asks_path, out, judge, *, say=print, exclude=(), plan_only=False):
     """judge(messages) -> reply text (a durable call)."""
     asks = {a["id"]: a for a in json.loads(Path(asks_path).read_text())}
     out.mkdir(parents=True, exist_ok=True)
@@ -85,7 +86,11 @@ def run(units_dir, answers_dir, asks_path, out, judge, *, say=print, exclude=())
                                 reason=errors.counts[key]["last"])
             return key, f"{type(exc).__name__}: {exc}"[:200]
 
-    (out / "meter.json").write_text(json.dumps(dict(answers=len([j for j in todo if j[3] is not None])), indent=1) + "\n")
+    meter = json.dumps(dict(answers=len([j for j in todo if j[3] is not None])), indent=1) + "\n"
+    if plan_only:                                  # the runner's meter, before the stage starts; no judge call
+        Path(plan_only).write_text(meter)
+        return 0
+    (out / "meter.json").write_text(meter)
     # answers side by side (one at a time, FINAL's ~1,600 BEAM answers were hours); one writer
     unread = 0
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
@@ -124,9 +129,14 @@ def main() -> int:
     parser.add_argument("--judge", default="muse")
     parser.add_argument("--exclude-conditions", default="",
                         help="conditions not graded in this pass (FINAL revision 15); a later pass grades the rest")
+    parser.add_argument("--plan-only", type=Path, metavar="FILE",
+                        help="write the planned judge calls to FILE and stop; no judge call")
     args = parser.parse_args()
     if not args.out.resolve().is_relative_to(ROOT / "logs"):
         raise ValueError("grades stay under logs/")
+    if args.plan_only:
+        return run(args.units, args.answers, args.asks, args.out, None,
+                   exclude=tuple(c for c in args.exclude_conditions.split(",") if c), plan_only=args.plan_only)
     from experiments.lme.cloud_provider import load_selected_env
     from experiments.z2 import ledger_merge as M
     from experiments.z2.profiles import generator, metadata

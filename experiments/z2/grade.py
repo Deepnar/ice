@@ -40,6 +40,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
+from experiments.z2.bg_audit import judge_workers  # noqa: E402
+
 # grade-2 (2026-10-29, Z2 FINDINGS F12): the grade is decided by REQUIRED alone — B's grade-1
 # verdicts marked 65% of partials and 206 "incorrect" answers down although every required
 # point was covered, for details the judge could not see (SOURCES showed only the cited
@@ -50,7 +52,7 @@ JUDGE = "muse"
 OUTPUT_TOKENS = 16_000        # was 8,000: one answer's claims checked together cut it (2026-10-28)
 MAX_ERRORS = 3
 SEARCH_K = 8
-CLAIM_WORKERS = 4                  # claim checks side by side, like the answers (were one at a time)
+CLAIM_WORKERS = judge_workers()    # claim checks side by side, like the answers (were one at a time)
 # per call (one answer's claims, B: median 7, at most 23): each claim's best entries and passages
 # taken in turn up to these, so every claim keeps its strongest evidence and no call balloons
 CLAIM_ENTRIES, CLAIM_PASSAGES = 32, 36       # passages are 1,500 characters (were whole messages cut at 3,000)
@@ -593,7 +595,12 @@ def semantic_credit(contexts, ask, out, conditions=SEMANTIC_CONDITIONS):
     return result, pending
 
 
-CLAIM_SHARE = 0.73          # B, 2026-10-28: 3,120 of 4,300 graded answers had unsupported claims
+# Claim-check calls per graded answer, the meter's estimate until grading is done (check_claims then
+# writes the real count). Measured on FINAL's main grades, 2026-11-17: the private histories A, B, SW,
+# LAP, ICE2 1,702 / 1,031 = 1.65; the synthetic S1-S9 and S1-repeat 16,671 / 6,744 = 2.47. The 0.73
+# used before was right for the 27 Oct design (one batched claim call per answer with claims, 86a6112);
+# it went stale on 3 Nov when checking became one call per dated claim (2c0411d).
+CLAIM_SHARE = {"private": 1.65, "synthetic": 2.47}
 
 
 def baseline_controls(baseline, questions, history, occurrences=None):
@@ -608,7 +615,13 @@ def baseline_controls(baseline, questions, history, occurrences=None):
             if c[0]["condition"] == "recent_only" and c[0]["ask"]["kind"] == "control"]
 
 
-def planned_calls(contexts, ranked=RANKED, semantic=SEMANTIC_CONDITIONS, baseline="recent_only", dates=None):
+def claim_share(history):
+    from experiments.z2.histories import SYNTHETIC
+    return CLAIM_SHARE["synthetic" if history in SYNTHETIC else "private"]
+
+
+def planned_calls(contexts, ranked=RANKED, semantic=SEMANTIC_CONDITIONS, baseline="recent_only", dates=None,
+                  share=CLAIM_SHARE["private"]):
     """How many judge calls each phase makes, from the contexts alone (the runner's meter guessed
     contexts x 1.4 and B needed far more): grading one per distinct (answer, reference); claims
     estimated until grading is done (then check_claims writes the real count); ranking two orders
@@ -631,7 +644,7 @@ def planned_calls(contexts, ranked=RANKED, semantic=SEMANTIC_CONDITIONS, baselin
             precision += any(gold & set(f.get("source_turns") or []) for f in unit["stage"].get("selected") or [])
     controls_n = sum(2 for texts in by_control.values() for c, t in texts.items()
                      if c != baseline and texts.get(baseline) is not None and t != texts[baseline])
-    return dict(grade=len(graded), claims=round(len(graded) * CLAIM_SHARE), claims_estimated=True,
+    return dict(grade=len(graded), claims=round(len(graded) * share), claims_estimated=True,
                 rank=sum(2 for answers in by_rank.values() if len(answers) >= 2), controls=controls_n, semantic=precision)
 
 
@@ -644,10 +657,11 @@ def write_meter(out, **update):
 
 
 def run(history, units, answers, questions, ledger_path, out, *, ask, changes=None, occurrences=None, audit=None,
-        replay=None, ranking=True, verdicts_only=False, partial=False, primary=None, exclude=(), baseline=None):
+        replay=None, ranking=True, verdicts_only=False, partial=False, primary=None, exclude=(), baseline=None,
+        plan_only=False):
     """Grade one history's answers. FINAL passes ranking=False (pre-registration r2 §4 drops the
     multi-answer ranking); the cross-family judge passes verdicts_only=True (the judge's verdict
-    per answer, nothing else)."""
+    per answer, nothing else); plan_only=<file> writes the meter's call count there and stops (no judge call)."""
     from experiments.z2 import bg_audit
     from experiments.z2 import questions as Q
     from experiments.z2.ledger import load_history
@@ -655,11 +669,14 @@ def run(history, units, answers, questions, ledger_path, out, *, ask, changes=No
     contexts = load(units, answers, questions, history, occurrences, exclude=exclude)
     base = baseline_controls(baseline, questions, history, occurrences)
     dates = turn_dates(history)
-    plan = planned_calls(contexts + base, dates=dates)
+    plan = planned_calls(contexts + base, dates=dates, share=claim_share(history))
     if verdicts_only:                              # the cross-family judge: its verdicts only
         plan.update(claims=0, rank=0, controls=0, semantic=0, claims_estimated=False)
     elif not ranking:                              # FINAL: no multi-answer ranking (r2 §4)
         plan.update(rank=0)
+    if plan_only:                                  # the runner's meter, before the stage starts: no judge call
+        Path(plan_only).write_text(json.dumps(plan, indent=1) + "\n")
+        return 0
     write_meter(out, **plan)
     graded, p1 = grade_answers(contexts, out, ask, dates=dates)
     if verdicts_only:
@@ -750,16 +767,25 @@ def main() -> int:
                         help="conditions not graded in this pass (FINAL revision 15: long/full context after the "
                              "main results; a later pass without it grades only what is missing)")
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--plan-only", type=Path, metavar="FILE",
+                        help="write each phase's planned judge calls to FILE and stop; no judge call")
     args = parser.parse_args()
     if not args.out.resolve().is_relative_to(ROOT / "logs"):
         raise ValueError("grades are private: keep them under logs/")
+    if not (args.questions or args.occurrences):
+        parser.error("one of --questions / --occurrences is required")
+    if args.plan_only:                    # no writer lock: it writes meter.json only
+        return run(args.history, args.units, args.answers, args.questions, args.ledger, args.out, ask=None,
+                   changes=args.changes, occurrences=args.occurrences, audit=args.audit, replay=args.replay,
+                   ranking=not args.no_ranking, verdicts_only=args.verdicts_only, partial=args.partial,
+                   primary=args.primary, exclude=tuple(c for c in args.exclude_conditions.split(",") if c),
+                   baseline=(args.baseline_units, args.baseline_answers) if args.baseline_units else None,
+                   plan_only=args.plan_only)
     from experiments.lme.cloud_provider import load_selected_env
     from experiments.z2 import ledger_merge as M
     from experiments.z2.profiles import generator, metadata
     load_selected_env()
     writer = M.one_writer(args.out)  # noqa: F841 — held until exit; before Calls reads the saved calls
-    if not (args.questions or args.occurrences):
-        parser.error("one of --questions / --occurrences is required")
     def refresh():
         load_selected_env()
         return generator(args.judge).generate

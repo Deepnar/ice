@@ -30,6 +30,7 @@ same phases.
 import json
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -37,6 +38,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from experiments.z2 import run_z2 as Z  # noqa: E402
+from experiments.z2.bg_audit import judge_workers  # noqa: E402
 from experiments.z2.histories import BEAM, HISTORIES, LOCOMO, SYNTHETIC  # noqa: E402
 
 PRIVATE = ["B", "A", "SW", "LAP", "ICE2"]  # D dropped 2026-10-28: the v3 hyper-parameter tuning history; ICE2 added 2026-10-31
@@ -236,7 +238,9 @@ def references(history):
                     ledger=["--ledger", "logs/z2-ledger-detail-2026-10-18-r2/B/ledger.json",
                             "--changes", "logs/z2-questions-final/B/changes.json"])
     return dict(questions=["--questions", "logs/final-questions"],
-                ledger=["--ledger", f"logs/final-ledger-detail/{history}/ledger.json",
+                # the detail-pass ledger the questions were written from (private_chain.sh; the
+                # registry's HISTORIES[h].ledger) — `final-ledger-detail/` was never written (2026-11-15)
+                ledger=["--ledger", f"logs/final-questions/{history}/ledger.json",
                         "--changes", f"logs/final-questions/{history}/changes.json"])
 
 
@@ -305,6 +309,9 @@ class Group(Z.Stage):
         super().__init__(key=key, title=title, unit=unit, needs=tuple(needs),
                          estimate=members[0].estimate if members else 0.0)
         self.members = members
+        for m in members:                        # a grade member plans only once the group's inputs are in
+            if isinstance(m, FinalGrade):
+                m.group_needs = self.needs
 
     def total(self, ctx):
         return sum(m.total(ctx) for m in self.members)
@@ -553,16 +560,99 @@ class FinalGrade(Z.Stage):
     PHASES = ("grade", "claims", "rank", "controls", "semantic", "answers")
     RESULTS = ("grade-raw.jsonl", "beam-grades.jsonl", "locomo-grades.jsonl")
 
+    RAW = ("grade-raw.jsonl", "beam-grade-raw.jsonl", "locomo-raw.jsonl")
+    WORKERS = judge_workers()                    # every grader's calls side by side (its rate divides by it)
+
+    def planned(self, ctx):
+        """This stage's own plan (`--plan-only`), kept apart from the grader's live meter.json:
+        a later pass (revision 15) grades into the same folder, so meter.json is the first pass's."""
+        return self.out(ctx) / f"meter-plan-{self.key}.json"
+
+    def started(self, ctx):
+        return (self.out(ctx) / f"started-{self.key}").exists()
+
     def total(self, ctx):
-        meter = self.out(ctx) / "meter.json"
-        if not meter.exists():
+        live, plan = self.out(ctx) / "meter.json", self.planned(ctx)
+        later = bool(self.out_key) and self.out_key != self.key
+        if self.started(ctx) or (not later and live.exists()):
+            path = live
+        else:
+            if not plan.exists():
+                self.plan(ctx)
+            path = plan
+        calls = self._calls(path)
+        if calls is None:                        # not planned yet (inputs missing) or mid-write
             return 1
-        m = json.loads(meter.read_text())
-        return max(1, sum(m.get(k, 0) for k in self.PHASES))
+        if path == plan and later:               # its own share: the first pass's calls are in its plan too
+            first = self._first_pass(live, plan)
+            calls -= first if first is not None else (self._calls(self.out(ctx) / f"meter-plan-{self.out_key}.json") or 0)
+        return max(1, calls)
+
+    def _phases(self, path):
+        try:
+            return json.loads(path.read_text())
+        except (OSError, ValueError):
+            return None
+
+    def _calls(self, path):
+        m = self._phases(path)
+        return None if m is None else sum(m.get(k, 0) for k in self.PHASES)
+
+    def _first_pass(self, live, plan):
+        """The first pass's calls on the plan's own terms. Its meter holds the REAL claim count once
+        grading is done, while the plan's claims are an estimate (graded x a share); subtracting the
+        real count from the estimate went below zero and showed every later pass as 0/1 (2026-11-17:
+        S4 2,109 planned - 2,527 done). So its claims are re-estimated at the plan's own share."""
+        first, whole = self._phases(live), self._phases(plan)
+        if first is None:
+            return None
+        share = whole.get("claims", 0) / whole["grade"] if whole and whole.get("grade") else None
+        if share is not None and not first.get("claims_estimated", True):
+            first = dict(first, claims=round(first.get("grade", 0) * share))
+        return sum(first.get(k, 0) for k in self.PHASES)
+
+    def plan(self, ctx):
+        """The grader's own call count before the stage starts (`--plan-only FILE`, no judge call),
+        once per process — a stage not started used to show 0/1 and left ~0 (2026-11-15)."""
+        tried = ctx.__dict__.setdefault("_planned", set())
+        needs = self.needs or getattr(self, "group_needs", ())
+        inputs = [n for n in needs if not n.startswith(("grade-", "audit-"))]   # those only order the run
+        if self.key in tried or self.missing(ctx) or any(ctx.need_status(n) != "done" for n in inputs):
+            return                               # its answers are not all in: the count would be short
+        tried.add(self.key)
+        self.out(ctx).mkdir(parents=True, exist_ok=True)
+        cmd = [sys.executable, *self.cmd_args(ctx, self.out(ctx)), "--judge", self.judge,
+               "--plan-only", str(self.planned(ctx))]
+        try:
+            subprocess.run(cmd, cwd=ROOT, capture_output=True, timeout=600, check=False)
+        except subprocess.TimeoutExpired:
+            pass
+
+    def rate(self, ctx):
+        """Measured seconds per judge call: the median of the last calls' own durations over the
+        graders' 4 side by side (none until 8 calls are saved)."""
+        for name in self.RAW:
+            path = self.out(ctx) / name
+            if not path.exists():
+                continue
+            with path.open("rb") as handle:
+                handle.seek(max(0, path.stat().st_size - 400_000))
+                lines = handle.read().decode("utf-8", "replace").splitlines()[1:]
+            secs = []
+            for line in lines[-64:]:
+                try:
+                    secs.append(float(json.loads(line)["seconds"]))
+                except (ValueError, KeyError, TypeError):
+                    continue
+            if len(secs) >= 8:
+                return sorted(secs)[len(secs) // 2] / self.WORKERS
+        return None
 
     def done(self, ctx):
         if self.complete(ctx):
             return self.total(ctx)
+        if self.out_key and self.out_key != self.key and not self.started(ctx):
+            return 0                             # a later pass not begun: what is there is the first pass's
         for name in self.RESULTS:
             path = self.out(ctx) / name
             if path.exists():
@@ -584,6 +674,8 @@ class FinalGrade(Z.Stage):
         def attempt():
             status = self.out(ctx) / "status.json"
             status.unlink(missing_ok=True)
+            self.out(ctx).mkdir(parents=True, exist_ok=True)
+            (self.out(ctx) / f"started-{self.key}").touch()   # from here the grader's live meter.json counts
             cmd = [sys.executable, *self.cmd_args(ctx, self.out(ctx)), "--judge", self.judge]
             rc = ctx.run_child(cmd, log_path)
             if rc == 0 and not status.exists():
@@ -919,20 +1011,20 @@ def final_stages(limit=None):
     for tier in BEAM_TIERS:
         keys = [k for k in BEAM if k.startswith(f"BEAM-{tier}-")]
         cloud.append(Group(f"grade-BEAM{tier}", f"grade BEAM {tier}", [beam_grade(k, exclude=SPECIAL) for k in keys],
-                           "conversations", needs=(f"cloud-answers-BEAM{tier}",)))
+                           "calls", needs=(f"cloud-answers-BEAM{tier}",)))
         special_grades.append(Group(f"grade-BEAM{tier}-special", f"grade BEAM {tier} (special)",
-                                    [beam_grade(k, stage_key=f"grade-{k}-special") for k in keys], "conversations",
+                                    [beam_grade(k, stage_key=f"grade-{k}-special") for k in keys], "calls",
                                     needs=(f"cloud-answers-BEAM{tier}-special", f"grade-BEAM{tier}")))
     cloud.append(Group("grade-LOCOMO", "grade LoCoMo (Mem0's protocol)", [locomo_grade(k, exclude=SPECIAL) for k in lk],
-                       "conversations", needs=("cloud-answers-LOCOMO",)))
+                       "calls", needs=("cloud-answers-LOCOMO",)))
     special_grades.append(Group("grade-LOCOMO-special", "grade LoCoMo (special)",
-                                [locomo_grade(k, stage_key=f"grade-{k}-special") for k in lk], "conversations",
+                                [locomo_grade(k, stage_key=f"grade-{k}-special") for k in lk], "calls",
                                 needs=("cloud-answers-LOCOMO-special", "grade-LOCOMO")))
     for system in MEMORY_SYSTEMS:
         cloud.append(Group(f"grade-baseline-{system}-LOCOMO", f"grade baseline {system} LoCoMo",
                            [locomo_grade(k, units=f"local-baseline-{system}-{k}", answers_dir=f"cloud-answers-baseline-{system}-{k}",
                                          out_key=f"grade-baseline-{system}-{k}")
-                            for k in lk], "conversations", needs=(f"cloud-answers-baseline-{system}-LOCOMO",)))
+                            for k in lk], "calls", needs=(f"cloud-answers-baseline-{system}-LOCOMO",)))
     lmes = lambda exclude: lambda ctx, out: ["experiments/z2/oracle.py", "grade", "--dataset", "s",
                                              "--units", str(Z._rel(ctx.dir / "local-lmes")), "--answers",
                                              str(Z._rel(ctx.dir / "cloud-answers-lmes")), "--out", str(Z._rel(out)),
@@ -954,7 +1046,7 @@ def final_stages(limit=None):
                     "answers", needs=("upper-build-BEAM",)),
               Group("upper-grade-BEAM", "grade full history BEAM " + " + ".join(UPPER_TIERS),
                     [beam_grade(k, units=f"upper-read-{k}", answers_dir=f"upper-answers-{k}", out_key=f"upper-grade-{k}")
-                     for k in upper], "conversations", needs=("upper-answers-BEAM",))]
+                     for k in upper], "calls", needs=("upper-answers-BEAM",))]
     cloud += special_grades
     # ── tier 4, after Z4: the second-model checks
     subset = lambda ctx, out: ["experiments/final/cloud_subset.py", "--run", str(Z._rel(ctx.dir)),

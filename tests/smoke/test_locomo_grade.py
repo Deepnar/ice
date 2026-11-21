@@ -62,3 +62,29 @@ def test_a_cut_or_unlabelled_reply_is_retried_then_unjudged_never_a_crash(tmp_pa
     rows = [json.loads(l) for l in (tmp_path / "out/locomo-grades.jsonl").read_text().splitlines()]
     assert rows[0]["status"] == "unjudged" and "incomplete" in rows[0]["reason"]
     assert G.OUTPUT_TOKENS == 16_000
+
+
+def test_bleu_never_moves_the_working_directory_under_the_workers():
+    """NLTK is imported from a neutral directory once, before the workers; a switch inside a worker
+    sent the other workers' relative writes to /tmp and crashed lane 3 (FINAL, 2026-11-16)."""
+    import os
+    import threading
+
+    G.load_nltk()
+    root, moved, stop = os.getcwd(), [], threading.Event()
+
+    def watch():
+        while not stop.is_set():
+            moved.extend([1] if os.getcwd() != root else [])
+
+    def work():
+        for i in range(500):
+            G.bleu1(f"answer {i} about paris", "she went to paris")
+
+    watcher, workers = threading.Thread(target=watch), [threading.Thread(target=work) for _ in range(G.WORKERS)]
+    watcher.start()
+    [w.start() for w in workers]
+    [w.join() for w in workers]
+    stop.set()
+    watcher.join()
+    assert not moved and os.getcwd() == root

@@ -1,0 +1,94 @@
+% ICE: Infinite Context Engine — Research Paper
+% Generic, venue-agnostic academic format (no conference-specific class required).
+% Self-contained — no external files required for compilation.
+% Once you pick a target venue, swap this preamble for that venue's template;
+% the body content (sections, tables, references) will carry over unchanged.
+%
+%=====================================================================
+% ⚑ THIS IS THE CANONICAL WORKING FILE. Substantive edits happen HERE.
+%
+% ⚑ "v2" IN THIS FILENAME IS A PAPER DRAFT NUMBER, *NOT* A SYSTEM VERSION.
+%   CLAUDE.md's v1/v2/v3 are SYSTEM versions. This file's "v2" means
+%   "paper draft 2" (the post-TMLR-desk-reject reframe). The two scales
+%   collide on the same token and MUST NEVER be read across.
+%   It happens to REPORT system v2 (git tag `v2-paper-eval`) — that is a
+%   coincidence of history, not what the filename means.
+%
+% ⚑ THERE IS NO `ICE_paper_v3` AND THERE MUST NEVER BE ONE. A future
+%   session would read "paper v3" as "the paper about system v3", which is
+%   false: this paper reports system-v2 numbers and will continue to, even
+%   as v3 work lands on main.
+%
+% ⚑ DO NOT RENAME THIS FILE. `ICE_paper_v2.pdf` is a PUBLISHED URL —
+%   README.md:153 links it, and it was sent to an external researcher in
+%   endorsement correspondence. Renaming breaks a live external link.
+%
+% Sibling files: `ICE_paper_tist.tex` is the FROZEN record of what ACM TIST
+% received (rejected 2026-08-28); `ICE_paper_tmlr.tex` / `ICE_paper_v2_tmlr.tex`
+% are the frozen TMLR submissions. None of those take new edits.
+%=====================================================================
+
+\documentclass[11pt,a4paper]{article}
+
+% --- Page geometry: comfortable single-column layout ---
+\usepackage[margin=1in]{geometry}
+
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{placeins}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage[htt]{hyphenat} % allow hyphenation of \texttt{} content (long code identifiers)
+\sloppy
+\tolerance=2000
+\emergencystretch=3em
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+% Hooks the shared body uses; each version of the paper defines them for its own template.
+\newcommand{\GenDir}{generated}
+\newcommand{\PaperBib}{ICE_references}
+\newcommand{\PaperKeywords}{}
+\newcommand{\BroaderImpact}[1]{\section*{Broader Impact Statement}#1}
+\input{shared_preamble}
+
+% --- Section spacing (compact, journal-article feel) ---
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{1.4em}{0.7em}
+\titlespacing*{\subsection}{0pt}{1.1em}{0.5em}
+
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+% --- Float placement: let floats fill more of a page and drift less far ---
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.7}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\renewcommand{\arraystretch}{1.15}
+\captionsetup{font=small,labelfont=bf}
+
+\title{\bfseries LSREP: A Longitudinal State-Replay Protocol for Evaluating Conversational Memory, with ICE v2 as an Audited Local-First Architecture}
+
+\author{Deepesh Sonar\\[2pt]
+  \normalsize Thakur College of Engineering and Technology, Computer Engineering, Mumbai, India\\
+  \normalsize\href{mailto:18deepnar@gmail.com}{\texttt{18deepnar@gmail.com}}}
+
+\date{}
+
+\input{\GenDir/ablation_macros.tex}
+\bibliographystyle{plainnat}
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\input{body}
+\end{document}

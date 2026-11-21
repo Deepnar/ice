@@ -33,11 +33,14 @@ def _summary_record(turn):
 
 
 def _claim_record(turn, model_used: str):
-    """The claim pass for a turn with no v4 summary record (short turns, documents)."""
-    from src.workers.post_flight import _summary_llm_call
+    """The claim pass for a turn with no v4 summary record (short turns, documents).
+    None for a turn with no text at all (a blank message): there is nothing to claim."""
     from src.workers.bg_client_factory import get_bg_model_name
+    from src.workers.post_flight import _summary_llm_call
 
-    windows = source_windows(original_units([turn]))
+    windows = source_windows(original_units([turn]), allow_empty=True)
+    if not windows:
+        return None
     kind = "document" if turn.is_document else "chat"
     model = get_bg_model_name()
 
@@ -74,7 +77,14 @@ def extract_facts(batch_id, model_used: str = ""):
         reused = record is not None
         if record is None:
             record = _claim_record(turn, model_used)
-        counts = facts.write_turn_facts(db, turn, record, embedder=get_embedder(),
+        if record is None:
+            # A blank message (LongMemEval-S has back-to-back empty user turns): no
+            # facts, said every time, and the turn's post-flight is kept, not rolled back.
+            db.add(IdempotencyKey(key=key, processed_at=datetime.now(timezone.utc)))
+            db.commit()
+            log.info("facts_skipped_empty_turn")
+            return
+        counts =facts.write_turn_facts(db, turn, record, embedder=get_embedder(),
                                         ask=_ask, mentions=_mentions, ask_many=_ask_many)
         words = len((turn.raw_text or "").split())
         if counts["new"] + counts["supported"] == 0 and words > 50:

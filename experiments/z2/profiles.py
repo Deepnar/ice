@@ -158,16 +158,179 @@ def retrying(generate, role, *, waits=RETRY_WAITS, sleep=None):
     return call
 
 
-def generator(role):
-    from experiments.lme.cloud_provider import TextGenerator, load_selected_env
-    load_selected_env()
-    generator = TextGenerator(profile(role))
+# ── Cloud keys (2026-11-21) ──────────────────────────────────────────────────────────────────
+# Every cloud key lives in .env, one per line below; a blank or commented line is no key. Each key
+# gets its own PER_KEY call slots, so two keys carry twice the calls in flight, side by side. A key
+# its provider refuses (usage limit, or rejected) has its slots closed for QUOTA_WAIT and the calls go
+# through the other key; with every key closed the call waits, warning each time. .env is re-read
+# whenever it is saved, so a replaced key is used by the next call, without a restart. A key never
+# enters a call's identity (ProviderProfile.metadata cannot hold one), so no saved call changes.
+KEY_LINES = ("PROBE_API_KEY", "PROBE_API_KEY_2")
+PER_KEY = 32
+
+
+def per_key():
+    """Calls in flight per key: ICE_JUDGE_WORKERS (1-32) on a lane's command, else PER_KEY."""
+    raw = os.environ.get("ICE_JUDGE_WORKERS", "").strip()
+    if not raw:
+        return PER_KEY
+    n = int(raw)
+    if not 1 <= n <= 32:
+        raise ValueError(f"ICE_JUDGE_WORKERS={raw}: one of 1-32")
+    return n
+
+
+def _key_lines(path):
+    """{line name: key} for the uncommented, non-blank KEY_LINES in the .env file at `path`."""
+    keys = {}
+    if path.is_file():
+        for raw in path.read_text().splitlines():
+            name, sep, value = raw.strip().partition("=")
+            value = value.strip().strip('"').strip("'")
+            if sep and name.strip() in KEY_LINES and value:
+                keys[name.strip()] = value
+    return keys
+
+
+def cloud_key_count(path=None):
+    """How many cloud keys .env holds now (at least 1: a run with none fails on its first call)."""
+    from experiments.lme.cloud_provider import MAIN_ENV
+    return max(1, len(_key_lines(path or MAIN_ENV)))
+
+
+class KeyPool:
+    """The cloud keys from .env and their call slots, shared by every generator in the process."""
+
+    def __init__(self, path, *, per_key=PER_KEY, clock=None, say=None):
+        import threading
+        import time
+        self.path, self.per_key = Path(path), per_key
+        self.clock, self.say = clock or time.monotonic, say or (lambda m: print(m, file=sys.stderr, flush=True))
+        self.cond = threading.Condition()
+        self.keys, self.stamp = {}, None
+        self.busy, self.closed = {}, {}       # line -> calls in flight; line -> (reopens at, key it closed)
+
+    def _reload(self):
+        try:
+            stat = self.path.stat()
+            stamp = (stat.st_mtime_ns, stat.st_size)
+        except FileNotFoundError:
+            stamp = None
+        if stamp == self.stamp:
+            return
+        self.stamp, keys = stamp, _key_lines(self.path)
+        for line, key in keys.items():
+            if self.keys.get(line) not in (None, key):
+                self.say(f"cloud key {line} changed in .env; its calls now use the new key")
+        self.keys = keys                     # a replaced key opens at once (acquire drops its closure)
+        self.cond.notify_all()
+
+    def acquire(self):
+        """A key line with a free slot, waiting while none is open; returns (line, key)."""
+        with self.cond:
+            warned = None
+            while True:
+                self._reload()
+                now = self.clock()
+                for line, (until, key) in list(self.closed.items()):
+                    if now >= until or self.keys.get(line) != key:
+                        del self.closed[line]
+                open_lines = [line for line in self.keys if line not in self.closed]
+                free = [line for line in open_lines if self.busy.get(line, 0) < self.per_key]
+                if free:
+                    line = min(free, key=lambda n: self.busy.get(n, 0))
+                    self.busy[line] = self.busy.get(line, 0) + 1
+                    return line, self.keys[line]
+                if not open_lines and warned != self.stamp:
+                    warned = self.stamp
+                    lines = ", ".join(KEY_LINES)
+                    self.say(f"WARNING: no usable cloud key in .env ({lines} all blank, at a usage limit or "
+                             f"rejected); calls wait — retried every {QUOTA_WAIT} s and whenever .env is saved")
+                reopen = min((u for u, _ in self.closed.values()), default=now + 5)
+                self.cond.wait(timeout=max(0.05, min(5.0, reopen - now)))
+
+    def release(self, line):
+        with self.cond:
+            self.busy[line] = max(0, self.busy.get(line, 0) - 1)
+            self.cond.notify_all()
+
+    def close(self, line, key, reason, seconds=None):
+        seconds = QUOTA_WAIT if seconds is None else seconds
+        with self.cond:
+            self.closed[line] = (self.clock() + seconds, key)
+            others = [n for n in self.keys if n not in self.closed]
+            self.say(f"WARNING: cloud key {line} {reason}; its calls are closed for {seconds} s"
+                     + (f" — continuing on {', '.join(others)}" if others else " — no other key open; waiting"))
+            self.cond.notify_all()
+
+
+_POOL = None
+
+
+def key_pool():
+    global _POOL
+    if _POOL is None:
+        from experiments.lme.cloud_provider import MAIN_ENV
+        _POOL = KeyPool(MAIN_ENV, per_key=per_key())
+    return _POOL
+
+
+class _Pooled:
+    """One role's generator over every key in the pool: each call takes a slot on an open key; a
+    usage limit or a rejected key closes that key and the same call goes again on another."""
+
+    def __init__(self, role, pool, build):
+        import threading
+        self.role, self.pool, self.build = role, pool, build
+        self.lock, self.by_key = threading.Lock(), {}
+        self.profile = profile(role)
+
+    def _for(self, key):
+        with self.lock:
+            if key not in self.by_key:
+                self.by_key[key] = self.build(key)
+            return self.by_key[key]
+
+    def generate(self, *args, **kwargs):
+        from experiments.lme.cloud_provider import ProviderAccessError
+        while True:
+            line, key = self.pool.acquire()
+            try:
+                return self._for(key).generate(*args, **kwargs)
+            except ProviderAccessError as exc:
+                if transient(exc):
+                    raise                       # the provider's load, retried by `retrying`
+                what = "was rejected" if exc.kind == "authentication" else "hit a usage limit"
+                self.pool.close(line, key, f"{what} ({exc.status_code}) on {self.role}")
+            finally:
+                self.pool.release(line)
+
+
+def _text_generator(role, key=None):
+    from experiments.lme.cloud_provider import TextGenerator
+    prof = profile(role)
+    client = None
+    if key is not None:
+        from openai import OpenAI
+        client = OpenAI(base_url=prof.resolved_base_url(), api_key=key,
+                        timeout=prof.timeout_seconds, max_retries=prof.max_retries)
+    gen = TextGenerator(prof, client=client)
     if _thinking_off(role):
-        generator.client = _Injecting(generator.client, WRITER_EXTRA_BODY)
+        gen.client = _Injecting(gen.client, WRITER_EXTRA_BODY)
     elif role in SPEAKERS:
-        generator.client = _Injecting(generator.client, SPEAKER_EXTRA_BODY)
-    generator.generate = retrying(generator.generate, role)
-    return generator
+        gen.client = _Injecting(gen.client, SPEAKER_EXTRA_BODY)
+    return gen
+
+
+def generator(role):
+    from experiments.lme.cloud_provider import load_selected_env
+    load_selected_env()
+    if profile(role).api_key_env == "PROBE_API_KEY":
+        gen = _Pooled(role, key_pool(), lambda key: _text_generator(role, key))
+    else:
+        gen = _text_generator(role)     # a local model: no key, no pool
+    gen.generate = retrying(gen.generate, role)
+    return gen
 
 
 def metadata(role):

@@ -28,12 +28,16 @@ import json
 import statistics
 import sys
 import tempfile
+import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-WORKERS = 4                             # answers graded side by side, like the other graders
 sys.path.insert(0, str(ROOT))
+
+from experiments.z2.bg_audit import judge_workers  # noqa: E402
+
+WORKERS = judge_workers()               # answers graded side by side, like the other graders
 
 POLICY = "ice-final-locomo-grade-1"
 # Muse reasons in hidden tokens that count against the cap: 2,000 cut BEAM's judge replies
@@ -58,18 +62,36 @@ def f1(prediction, reference):
     return 2 * precision * recall / (precision + recall)
 
 
+_NLTK = None
+_NLTK_LOCK = threading.Lock()
+
+
+def load_nltk():
+    """NLTK, imported once from a neutral working directory: it refuses to import packages under
+    the working directory, and ICE's environment lives inside the repository. Call it before any
+    worker thread starts — the working directory is the whole process's, so a switch inside a
+    worker sent the other workers' relative writes to /tmp and crashed the run (2026-11-16)."""
+    global _NLTK
+    with _NLTK_LOCK:                               # two first calls at once would restore each other's /tmp
+        if _NLTK is not None:
+            return _NLTK
+        with contextlib.chdir(tempfile.gettempdir()):
+            import nltk
+            from nltk.translate.bleu_score import SmoothingFunction, sentence_bleu
+            nltk.word_tokenize("warm up", preserve_line=True)   # any lazy import happens here too
+            _NLTK = nltk, SmoothingFunction, sentence_bleu
+    return _NLTK
+
+
 def bleu1(prediction, reference):
-    """Mem0's BLEU-1. NLTK refuses to import packages under the working directory, and ICE's
-    environment lives inside the repository, so NLTK runs from a neutral one."""
-    with contextlib.chdir(tempfile.gettempdir()):
-        import nltk
-        from nltk.translate.bleu_score import SmoothingFunction, sentence_bleu
-        tok = lambda s: nltk.word_tokenize(str(s).lower(), preserve_line=True)
-        try:
-            return sentence_bleu([tok(reference)], tok(prediction), weights=(1, 0, 0, 0),
-                                 smoothing_function=SmoothingFunction().method1)
-        except Exception:                                   # noqa: BLE001 — Mem0 scores these 0
-            return 0.0
+    """Mem0's BLEU-1. NLTK comes from load_nltk(); this never changes the working directory."""
+    nltk, SmoothingFunction, sentence_bleu = load_nltk()
+    tok = lambda s: nltk.word_tokenize(str(s).lower(), preserve_line=True)
+    try:
+        return sentence_bleu([tok(reference)], tok(prediction), weights=(1, 0, 0, 0),
+                             smoothing_function=SmoothingFunction().method1)
+    except Exception:                                       # noqa: BLE001 — Mem0 scores these 0
+        return 0.0
 
 
 def label(text):
@@ -126,7 +148,7 @@ def no_memory_harm(units_dir, answers_dir, out, ask, *, no_memory_units=None, no
     return pending
 
 
-def run(units_dir, answers_dir, occurrences_path, out, judge, *, say=print, exclude=()):
+def run(units_dir, answers_dir, occurrences_path, out, judge, *, say=print, exclude=(), plan_only=False):
     """judge(prompt) -> reply text (a durable call)."""
     occ = {f"{o['family']}@{o['checkpoint_turn']}#{o['repeat_index']}": o
            for o in json.loads(Path(occurrences_path).read_text())}
@@ -143,7 +165,6 @@ def run(units_dir, answers_dir, occurrences_path, out, judge, *, say=print, excl
             for unit, answer in contexts(units_dir, answers_dir, exclude)
             if unit["ask"].get("kind", "question") == "question"]      # controls: the blind no-memory comparison
 
-    import threading
     from experiments.z2.grade import Errors
     errors, lock = Errors(out / "locomo-errors.json"), threading.Lock()
 
@@ -170,7 +191,12 @@ def run(units_dir, answers_dir, occurrences_path, out, judge, *, say=print, excl
         return dict(key=key, condition=unit["condition"], category=o["type"], status="graded", j=j,
                     f1=round(f1(answer["text"], gold), 4), bleu1=round(bleu1(answer["text"], gold), 4))
 
-    (out / "meter.json").write_text(json.dumps(dict(answers=len([j for j in todo if j[3] is not None])), indent=1) + "\n")
+    meter = json.dumps(dict(answers=len([j for j in todo if j[3] is not None])), indent=1) + "\n"
+    if plan_only:                                  # the runner's meter, before the stage starts; no judge call
+        Path(plan_only).write_text(meter)
+        return 0
+    (out / "meter.json").write_text(meter)
+    load_nltk()                                    # here, in the one thread, never inside a worker
     # answers side by side (one at a time, FINAL's ~10,800 LoCoMo answers were ~40 hours); one writer
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
         for row in pool.map(one, [j for j in todo if j[0] not in done and j[3] is not None]):
@@ -211,9 +237,14 @@ def main() -> int:
                         help="conditions not graded in this pass (FINAL revision 15); a later pass grades the rest")
     parser.add_argument("--no-memory-units", type=Path, help="ICE's read folder: its recent-only control replies")
     parser.add_argument("--no-memory-answers", type=Path, help="ICE's answers folder for --no-memory-units")
+    parser.add_argument("--plan-only", type=Path, metavar="FILE",
+                        help="write the planned judge calls to FILE and stop; no judge call")
     args = parser.parse_args()
     if not args.out.resolve().is_relative_to(ROOT / "logs"):
         raise ValueError("grades are private: keep them under logs/")
+    if args.plan_only:
+        return run(args.units, args.answers, args.occurrences, args.out, None,
+                   exclude=tuple(c for c in args.exclude_conditions.split(",") if c), plan_only=args.plan_only)
     from experiments.lme.cloud_provider import load_selected_env
     from experiments.z2 import ledger_merge as M
     from experiments.z2.profiles import generator, metadata

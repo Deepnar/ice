@@ -67,7 +67,9 @@ def original_units(turns):
     return units
 
 
-def source_windows(units, *, tokenizer=None):
+def source_windows(units, *, tokenizer=None, allow_empty=False):
+    """Token windows over *units*. A source with no text at all raises, unless
+    *allow_empty* — the caller then handles a blank turn itself."""
     from src.memory.support import support_tokenizer
     tokenizer = tokenizer or support_tokenizer()
     limit = settings.source_support_max_tokens // 2 - 32
@@ -105,7 +107,7 @@ def source_windows(units, *, tokenizer=None):
                 break
             overlap = min(last - first - 1, max(1, (last - first) // 4))
             first = last - overlap
-    if not windows:
+    if not windows and not allow_empty:
         raise ValueError("missing_source_windows")
     return windows
 

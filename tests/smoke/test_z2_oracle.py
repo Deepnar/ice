@@ -216,7 +216,23 @@ def test_a_refused_resume_says_so_and_replays_from_turn_one(tmp_path, monkeypatc
     _checkpointed(tmp_path / "instances" / "q1", '{"event": "written"}\n')
     assert O.run(tmp_path) == []
     assert calls == [("replay", True), "wipe", ("replay", False)]
-    assert "WARNING: q1 cannot resume" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert "WARNING: q1 resume stopped (replay inputs changed; refusing resume)" in out
+    assert "a refused checkpoint or an error in the replay" in out
+
+
+def test_an_error_that_recurs_from_turn_one_is_recorded_as_the_replays(tmp_path, monkeypatch):
+    # 2026-11-21: a blank LongMemEval turn failed the fact writer on resume AND from turn 1,
+    # ten times, each logged as "cannot resume"; the recorded reason now says it recurred
+    def broken(directory, resume):
+        raise ValueError("missing_source_windows")
+    calls = _fake_run(tmp_path, monkeypatch, replay=broken)
+    _checkpointed(tmp_path / "instances" / "q1", '{"event": "written"}\n')
+    failures = O.run(tmp_path)
+    assert calls == [("replay", True), "wipe", ("replay", False)]
+    assert failures == [dict(question_id="q1", reason="RuntimeError: fails from turn 1 too: "
+                                                      "ValueError: missing_source_windows")]
+    assert not (tmp_path / "instances" / "q1" / "done.json").exists()
 
 
 def test_an_attempt_without_a_checkpoint_starts_afresh(tmp_path, monkeypatch):

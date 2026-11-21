@@ -1,0 +1,52 @@
+% DMLR (Journal of Data-centric Machine Learning Research) version of paper 1.
+% The paper itself is ../../arxiv/body.tex (shared with the arXiv version); this file sets only the
+% template, title page and hooks. Official dmlr2e.sty, unmodified (github.com/JmlrOrg/dmlr-style-file).
+% Title is fixed: identical to arXiv:2609.16730. Every number reports frozen ICE v2, tag v2-paper-eval.
+\documentclass[twoside,11pt]{article}
+\usepackage[preprint]{dmlr2e}   % preprint: no invented volume, dates or paper id before acceptance
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{placeins}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage[htt]{hyphenat}
+\sloppy
+\tolerance=2000
+\emergencystretch=3em
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,
+  pdftitle={LSREP: A Longitudinal State-Replay Protocol for Evaluating Conversational Memory, with ICE v2 as an Audited Local-First Architecture},
+  pdfauthor={Deepesh Sonar}}
+
+% Hooks the shared body uses.
+\newcommand{\GenDir}{../../arxiv/generated}
+\newcommand{\PaperBib}{../../arxiv/ICE_references}
+\newcommand{\PaperKeywords}{\begin{keywords}conversational memory, evaluation methodology, longitudinal evaluation, memory auditing, retrieval-augmented generation, LongMemEval\end{keywords}}
+\newcommand{\BroaderImpact}[1]{\impact{#1}}
+\input{../../arxiv/shared_preamble}
+\input{\GenDir/ablation_macros.tex}
+
+% The template prints 'Reviewed on OpenReview:' on the title page; this is its own placeholder, replaced
+% with the real forum link only at camera-ready (template instruction).
+\def\openreview{\url{https://openreview.net/forum?id=XXXX}}
+\ShortHeadings{LSREP: Evaluating Conversational Memory}{Sonar}
+\firstpageno{1}
+
+\begin{document}
+
+\title{LSREP: A Longitudinal State-Replay Protocol for Evaluating Conversational Memory, with ICE v2 as an Audited Local-First Architecture}
+
+\author{\name Deepesh Sonar \email 18deepnar@gmail.com \\
+  \addr Department of Computer Engineering\\
+  Thakur College of Engineering and Technology\\
+  Mumbai 400101, India}
+
+\maketitle
+
+\input{../../arxiv/body}
+\end{document}
