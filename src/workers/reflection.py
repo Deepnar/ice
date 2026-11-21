@@ -154,7 +154,7 @@ def _slot_windows(turns):
     if not units:
         return [], unknown
     chosen, used = [], 0
-    for window in reversed(source_windows(units)):
+    for window in reversed(source_windows(units, allow_empty=True)):
         size = tokens.count(window_prompt([window])) + 2
         if chosen and used + size > settings.summary_piece_tokens:
             break
