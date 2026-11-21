@@ -257,6 +257,9 @@ class AMemMemory:
         self.mod.FAILURES.clear()
         self.m = self.mod.AgenticMemorySystem(model_name="all-MiniLM-L6-v2", llm_backend="ollama", llm_model=LLM_MODEL)
         llm, self.calls = self.m.llm_controller.llm, 0
+        # A-Mem hard-wires api_base="http://localhost:11434"; OLLAMA is that same server for FINAL,
+        # and Z4's token recorder in front of it (2026-11-22: A-Mem's calls bypassed the recorder)
+        llm.api_base = OLLAMA
         real = llm.get_completion
 
         def at_zero(prompt, response_format=None, temperature=0.7):
