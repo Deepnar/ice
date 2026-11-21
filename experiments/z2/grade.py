@@ -544,7 +544,8 @@ conversation turns that hold the answer. For each required item, list the fragme
 (meaning, not wording). Also list fragment ids that state something wrong about it (a contradicted or
 stale value).
 Return only JSON: {"carried": {"<item index>": ["F1", ...]}, "wrong": ["F2", ...]}"""
-SEMANTIC_CONDITIONS = ("full_default", "full", "warm_vector", "bare_vector", "r7_frozen")   # bare_vector: precision, D6e
+SEMANTIC_CONDITIONS = ("full_default", "full", "warm_vector", "bare_vector", "r7_frozen",   # bare_vector: precision, D6e
+                       "graphiti", "mem0", "amem")    # Z4: the memory systems' pieces, with their own source turns
 
 
 def semantic_credit(contexts, ask, out, conditions=SEMANTIC_CONDITIONS):
@@ -602,6 +603,18 @@ def semantic_credit(contexts, ask, out, conditions=SEMANTIC_CONDITIONS):
 CLAIM_SHARE = {"private": 1.65, "synthetic": 2.47}
 
 
+def baseline_controls(baseline, questions, history, occurrences=None):
+    """Z4: a memory system's folder holds only its own replies, so its no-memory controls had no
+    recent-only reply to be compared with and came out empty. *baseline* (FINAL's read and answers
+    folders of the history) gives FINAL's recent-only CONTROL replies, which the controls (and their
+    planned count) use and nothing else — as FINAL's LoCoMo baselines are compared
+    (locomo/grade.py --no-memory-units)."""
+    if not baseline:
+        return []
+    return [c for c in load(*baseline, questions, history, occurrences)
+            if c[0]["condition"] == "recent_only" and c[0]["ask"]["kind"] == "control"]
+
+
 def claim_share(history):
     from experiments.z2.histories import SYNTHETIC
     return CLAIM_SHARE["synthetic" if history in SYNTHETIC else "private"]
@@ -644,7 +657,8 @@ def write_meter(out, **update):
 
 
 def run(history, units, answers, questions, ledger_path, out, *, ask, changes=None, occurrences=None, audit=None,
-        replay=None, ranking=True, verdicts_only=False, partial=False, primary=None, exclude=(), plan_only=False):
+        replay=None, ranking=True, verdicts_only=False, partial=False, primary=None, exclude=(), baseline=None,
+        plan_only=False):
     """Grade one history's answers. FINAL passes ranking=False (pre-registration r2 §4 drops the
     multi-answer ranking); the cross-family judge passes verdicts_only=True (the judge's verdict
     per answer, nothing else); plan_only=<file> writes the meter's call count there and stops (no judge call)."""
@@ -653,8 +667,9 @@ def run(history, units, answers, questions, ledger_path, out, *, ask, changes=No
     from experiments.z2.ledger import load_history
     out.mkdir(parents=True, exist_ok=True)
     contexts = load(units, answers, questions, history, occurrences, exclude=exclude)
+    base = baseline_controls(baseline, questions, history, occurrences)
     dates = turn_dates(history)
-    plan = planned_calls(contexts, dates=dates, share=claim_share(history))
+    plan = planned_calls(contexts + base, dates=dates, share=claim_share(history))
     if verdicts_only:                              # the cross-family judge: its verdicts only
         plan.update(claims=0, rank=0, controls=0, semantic=0, claims_estimated=False)
     elif not ranking:                              # FINAL: no multi-answer ranking (r2 §4)
@@ -675,7 +690,7 @@ def run(history, units, answers, questions, ledger_path, out, *, ask, changes=No
     verdicts, p2 = check_claims(graded, contexts, ledger, originals,
                                 Q.passage_index(originals, cache=out / "claim-passages.npz"), ask, out, dates=dates)
     ranks, p3 = rank(contexts, ask, out, dates=dates) if ranking else ({}, 0)
-    ctl, p4 = controls(contexts, ask, out)
+    ctl, p4 = controls(contexts + base, ask, out)
     semantic, p5 = semantic_credit(contexts, ask, out)
     pending = p1 + p2 + p3 + p4 + p5
     (out / "grades.json").write_text(json.dumps(dict(policy=POLICY, history=history, graded=graded,
@@ -744,6 +759,10 @@ def main() -> int:
     parser.add_argument("--verdicts-only", action="store_true", help="the cross-family judge: verdicts only")
     parser.add_argument("--partial", action="store_true",
                         help="FINAL streaming: grade what is answered so far; never marked finished, no report")
+    parser.add_argument("--baseline-units", type=Path,
+                        help="Z4: FINAL's read folder of this history — its recent-only control replies are the "
+                             "no-memory baseline the controls compare with (with --baseline-answers)")
+    parser.add_argument("--baseline-answers", type=Path, help="Z4: FINAL's answers folder for --baseline-units")
     parser.add_argument("--exclude-conditions", default="",
                         help="conditions not graded in this pass (FINAL revision 15: long/full context after the "
                              "main results; a later pass without it grades only what is missing)")
@@ -751,7 +770,7 @@ def main() -> int:
     parser.add_argument("--plan-only", type=Path, metavar="FILE",
                         help="write each phase's planned judge calls to FILE and stop; no judge call")
     args = parser.parse_args()
-    if not args.out.resolve().is_relative_to(ROOT / "logs"):
+    if not args.out.resolve().is_relative_to((ROOT / "logs").resolve()):
         raise ValueError("grades are private: keep them under logs/")
     if not (args.questions or args.occurrences):
         parser.error("one of --questions / --occurrences is required")
@@ -760,6 +779,7 @@ def main() -> int:
                    changes=args.changes, occurrences=args.occurrences, audit=args.audit, replay=args.replay,
                    ranking=not args.no_ranking, verdicts_only=args.verdicts_only, partial=args.partial,
                    primary=args.primary, exclude=tuple(c for c in args.exclude_conditions.split(",") if c),
+                   baseline=(args.baseline_units, args.baseline_answers) if args.baseline_units else None,
                    plan_only=args.plan_only)
     from experiments.lme.cloud_provider import load_selected_env
     from experiments.z2 import ledger_merge as M
@@ -775,7 +795,8 @@ def main() -> int:
                   changes=args.changes, occurrences=args.occurrences,
                   audit=args.audit, replay=args.replay, ranking=not args.no_ranking,
                   verdicts_only=args.verdicts_only, partial=args.partial, primary=args.primary,
-                  exclude=tuple(c for c in args.exclude_conditions.split(",") if c))
+                  exclude=tuple(c for c in args.exclude_conditions.split(",") if c),
+                  baseline=(args.baseline_units, args.baseline_answers) if args.baseline_units else None)
     print(json.dumps(dict(pending_errors=pending)))
     return 3 if pending else 0
 

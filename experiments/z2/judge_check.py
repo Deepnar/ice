@@ -169,7 +169,7 @@ def main() -> int:
     parser.add_argument("--scale", type=float, default=1.0, help="B 1.0 (230 answers); C 0.22 (~50)")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
-    if not args.out.resolve().is_relative_to(ROOT / "logs"):
+    if not args.out.resolve().is_relative_to((ROOT / "logs").resolve()):
         raise ValueError("grades are private: keep them under logs/")
     graded = json.loads(args.grades.read_text())
     graded = graded.get("graded", graded)

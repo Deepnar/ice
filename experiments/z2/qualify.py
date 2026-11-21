@@ -258,7 +258,7 @@ def main() -> int:
                         "the planted answers are shared — run it in the same --out")
     args = parser.parse_args()
     JUDGE = args.judge
-    if not args.out.resolve().is_relative_to(ROOT / "logs"):
+    if not args.out.resolve().is_relative_to((ROOT / "logs").resolve()):
         raise ValueError("qualification material is private: keep it under logs/")
     from experiments.lme.cloud_provider import load_selected_env
     from experiments.z2.profiles import generator, metadata

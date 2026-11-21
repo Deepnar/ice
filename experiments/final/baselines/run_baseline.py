@@ -4,7 +4,9 @@ locally, so only the memory system differs from ICE.
 
 Runs in this folder's own environment (isolated from ICE's). A fresh store per LoCoMo
 conversation; every session ingested in date order through the system's own write path, with
-FINAL's background model (gemma4:e4b via Ollama, temperature 0) doing its LLM work and the
+FINAL's background model (gemma4:e4b via Ollama) doing its LLM work — Mem0 and A-Mem at
+temperature 0; Graphiti, in FINAL's LoCoMo run, at its library's default, 1 (GRAPHITI_TEMPERATURE
+None; found 2026-11-14, kept as run), and at 0 in Z4 (lsrep.py) — and the
 system's own documented local embedder (Graphiti, Mem0: nomic-embed-text via Ollama; A-Mem:
 all-MiniLM-L6-v2 on CPU). LoCoMo is two named people talking; each system gets them as its own
 LoCoMo evaluation did: Graphiti and A-Mem read the messages with each speaker's name in the text;
@@ -47,6 +49,9 @@ ROOT = Path(__file__).resolve().parents[3]
 OLLAMA = "http://localhost:11434"
 LLM_MODEL, EMBED_MODEL = "gemma4:e4b", "nomic-embed-text"
 MEMORIES = 10
+# Graphiti's LLM temperature: None leaves graphiti-core's default (1) — how FINAL's LoCoMo run went,
+# kept as run (maintainer, 2026-11-14). Z4 sets 0, as Mem0, A-Mem and ICE itself (lsrep.search).
+GRAPHITI_TEMPERATURE = None
 POLICY = "ice-final-baseline-1"
 # The evidence pair of ICE's prompt assembler (experiments/z2/read_passes.py CONTEXT_HEADER /
 # CONTEXT_ACK) — kept identical; tests/smoke/test_final_baselines.py checks it.
@@ -111,6 +116,12 @@ def graphiti_client(cfg):
     return Client(config=cfg)
 
 
+def fact_text(e):
+    """One Graphiti fact as the answerer reads it: the fact and its validity dates."""
+    return (e.fact + (f" (valid from {e.valid_at:%Y-%m-%d})" if getattr(e, "valid_at", None) else "")
+            + (f" (no longer valid from {e.invalid_at:%Y-%m-%d})" if getattr(e, "invalid_at", None) else ""))
+
+
 class GraphitiMemory:
     """Graphiti with its embedded Kuzu graph, an OpenAI-compatible client to Ollama for the LLM
     and embedder, and the LLM itself as reranker (Graphiti's documented local setup)."""
@@ -121,7 +132,8 @@ class GraphitiMemory:
         from graphiti_core.driver.kuzu_driver import KuzuDriver
         from graphiti_core.embedder.openai import OpenAIEmbedder, OpenAIEmbedderConfig
         from graphiti_core.llm_client.config import LLMConfig
-        cfg = LLMConfig(api_key="local", model=LLM_MODEL, small_model=LLM_MODEL, base_url=f"{OLLAMA}/v1")
+        cfg = LLMConfig(api_key="local", model=LLM_MODEL, small_model=LLM_MODEL, base_url=f"{OLLAMA}/v1",
+                        **({} if GRAPHITI_TEMPERATURE is None else dict(temperature=GRAPHITI_TEMPERATURE)))
         llm = graphiti_client(cfg)
         self.g = Graphiti(graph_driver=KuzuDriver(db=str(store / "graph.kuzu")), llm_client=llm,
                           embedder=OpenAIEmbedder(config=OpenAIEmbedderConfig(api_key="local", embedding_model=EMBED_MODEL,
@@ -151,10 +163,7 @@ class GraphitiMemory:
                                  source_description="chat session", reference_time=when)
 
     async def search(self, question):
-        edges = await self.g.search(question, num_results=MEMORIES)
-        return [e.fact + (f" (valid from {e.valid_at:%Y-%m-%d})" if getattr(e, "valid_at", None) else "")
-                + (f" (no longer valid from {e.invalid_at:%Y-%m-%d})" if getattr(e, "invalid_at", None) else "")
-                for e in edges]
+        return [fact_text(e) for e in await self.g.search(question, num_results=MEMORIES)]
 
 
 class session_clock:
@@ -237,9 +246,13 @@ class AMemMemory:
 
     def __init__(self, store):
         import importlib.util
+        import sys
         from vendor import fetch
         spec = importlib.util.spec_from_file_location("amem_memory_layer", fetch())
         self.mod = importlib.util.module_from_spec(spec)
+        # registered under its name, so pickle can find MemoryNote when Z4 checkpoints the notes
+        # (2026-11-21 slice: "Can't pickle MemoryNote: import of module 'amem_memory_layer' failed")
+        sys.modules[spec.name] = self.mod
         spec.loader.exec_module(self.mod)
         self.mod.FAILURES.clear()
         self.m = self.mod.AgenticMemorySystem(model_name="all-MiniLM-L6-v2", llm_backend="ollama", llm_model=LLM_MODEL)

@@ -171,7 +171,7 @@ def main() -> int:
     args = parser.parse_args()
     tie_breaker = None if args.tie_breaker == "none" else args.tie_breaker
     for path in (args.ledger, args.out):
-        if not path.resolve().is_relative_to(ROOT / "logs"):
+        if not path.resolve().is_relative_to((ROOT / "logs").resolve()):
             raise ValueError("ledger data is private: keep it under logs/")
     from experiments.lme.cloud_provider import load_selected_env
     from experiments.z2.profiles import generator, metadata

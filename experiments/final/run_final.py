@@ -812,6 +812,7 @@ class Baseline(Z.Stage):
     run_baseline.py) — subclassed per dataset (LoCoMo only since 2026-10-28)."""
 
     BASE = ROOT / "experiments/final/baselines"
+    SCRIPT = "run_baseline.py"                         # Z4's LSREP stages run lsrep.py (experiments/z4/run_z4.py)
 
     def out(self, ctx):
         return ctx.dir / self.key
@@ -821,7 +822,7 @@ class Baseline(Z.Stage):
         log_path = ctx.dir / f"{self.key}.log"
 
         def attempt():
-            cmd = ["uv", "run", "--no-sync", "--project", str(self.BASE), "python", str(self.BASE / "run_baseline.py"),
+            cmd = ["uv", "run", "--no-sync", "--project", str(self.BASE), "python", str(self.BASE / self.SCRIPT),
                    self.phase, "--system", self.system, *self.args(ctx), "--out", str(self.out(ctx))]
             os.environ.setdefault("MEM0_TELEMETRY", "False")
             env_before = os.environ.get("UV_PROJECT_ENVIRONMENT")

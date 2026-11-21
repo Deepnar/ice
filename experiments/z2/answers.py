@@ -408,7 +408,7 @@ def main() -> int:
     parser.add_argument("--answerer", default="muse12",
                         help="muse12 (D6d, default) | local | luna | cloud:<role> (FINAL's cloud-answerer subset)")
     args = parser.parse_args()
-    if not args.out.resolve().is_relative_to(ROOT / "logs"):
+    if not args.out.resolve().is_relative_to((ROOT / "logs").resolve()):
         raise ValueError("answers are private: keep them under logs/")
     from experiments.z2.ledger_merge import one_writer
     writer = one_writer(args.out)  # noqa: F841 — held until exit

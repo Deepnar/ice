@@ -824,7 +824,7 @@ def main() -> int:
     if args.switch_report:
         print(json.dumps(switch_report(args.out, json.loads(args.asks.read_text())), indent=1))
         return 0
-    if not args.out.resolve().is_relative_to(ROOT / "logs"):
+    if not args.out.resolve().is_relative_to((ROOT / "logs").resolve()):
         raise ValueError("read-pass output is private: keep it under logs/")
     if os.environ.get("ICE_TEST_DATABASE") != args.database:
         from sqlalchemy.engine import make_url

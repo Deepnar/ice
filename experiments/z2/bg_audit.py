@@ -773,7 +773,7 @@ def main() -> int:
     parser.add_argument("--inventory-only", action="store_true",
                         help="freeze the final store's inventory and stop (local; no model calls)")
     args = parser.parse_args()
-    if not args.out.resolve().is_relative_to(ROOT / "logs"):
+    if not args.out.resolve().is_relative_to((ROOT / "logs").resolve()):
         raise ValueError("audit output is private: keep it under logs/")
     if args.inventory_only:
         print(json.dumps(dict(frozen=str(freeze(args.history, args.database, args.out, args.per_kind)))))

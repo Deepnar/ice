@@ -1,0 +1,399 @@
+"""Z4: one published memory system through LSREP (docs/specs/Z4_LSREP_MEMORY_SYSTEMS.md).
+
+LSREP is the protocol; the memory is the system's own. The runner's part, identical for every
+system and to FINAL: the history's exchanges in order on FINAL's clock (experiments/z2/clock.py
+table — the same sessions, so the same checkpoints), FINAL's questions, and the checkpoint rule:
+at checkpoint T the store holds exactly exchanges 1..T, and every question of T is searched before
+exchange T+1 is ingested. The system's part: its own write path, one exchange at a time at the time
+it happened (maintainer, 2026-11-07), and its own search (top MEMORIES). The plugs are
+run_baseline.py's (Graphiti, Mem0, A-Mem, with their counted repairs), unchanged; only the view of
+an exchange differs from LoCoMo's: one person and an assistant, not two named speakers.
+
+FINAL's background model runs every system's LLM work through an Ollama tag with its full window
+(Z4_MODEL, num_ctx WINDOW) — checked before anything is ingested, because Ollama's default here is
+32,768 and it cuts an over-window prompt silently.
+
+Stopping is safe at any moment. At every session end the store is closed, saved (snapshot/) and
+reopened; a stop goes back to the last snapshot and continues from its next exchange — never one
+exchange twice into one store. Hits already saved are kept. An exchange the system cannot ingest is
+retried, then recorded in skipped.jsonl with its reason (a result about the system, never fixed for
+it) — unless Ollama itself is down, or SKIP_RUN exchanges fail in a row: then the stage stops
+loudly, because a skip that fires on everything is an outage, not a result.
+
+    cd experiments/final/baselines
+    UV_PROJECT_ENVIRONMENT=$PWD/.venv uv run --no-sync python lsrep.py search --system mem0 \\
+        --history S3 --asks <asks.json> --out <dir>
+    UV_PROJECT_ENVIRONMENT=$PWD/.venv uv run --no-sync python lsrep.py wrap --system mem0 \\
+        --history S3 --asks <asks.json> --search <dir> --ice-units <FINAL's local-read-S3> --out <dir>
+"""
+
+import argparse
+import asyncio
+import gc
+import json
+import pickle
+import shutil
+import sys
+import time
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+import run_baseline as B
+
+sys.path.insert(0, str(B.ROOT))
+from experiments.z2.clock import table  # noqa: E402 — stdlib only, shared with ICE's replay
+
+POLICY = "ice-z4-lsrep-1"
+Z4_MODEL, WINDOW = "gemma4-e4b-z4", 131_072          # FINAL's gemma4:e4b, its full window
+# Every system's LLM work at temperature 0, as ICE's own background calls (maintainer, 2026-11-14):
+# the model is already substituted, so its decoding is held fixed — only the memory differs.
+TEMPERATURE = 0
+RETRIES = (5, 30, 120)                                 # seconds before each retry of one exchange
+SKIP_RUN = 5                                           # this many skipped in a row: stop, it is an outage
+
+
+def exchanges(history, originals):
+    """[(turn, time, messages)] on FINAL's clock, and the checkpoint turns (session ends)."""
+    clock = table(history, originals)
+    times = [datetime.fromisoformat(t) for t in clock["turn_times"]]
+    out = []
+    for r, when in zip(originals, times):
+        msgs = [dict(role=role, content=text) for role, text in (("user", r["prompt"]), ("assistant", r["response"]))
+                if text]
+        out.append((r["turn_number"], when, msgs))
+    return out, {s["last_turn"] for s in clock["sessions"]}
+
+
+def by_checkpoint(asks, ends):
+    """{checkpoint turn: [ask]} for every ask searched; an ask off a session end is a protocol error."""
+    out = {}
+    for a in B.questions(asks):
+        if a["checkpoint_turn"] not in ends:
+            raise SystemExit(f"{a['id']}: checkpoint {a['checkpoint_turn']} is not a session end on FINAL's clock")
+        out.setdefault(a["checkpoint_turn"], []).append(a)
+    return out
+
+
+def turn_of(name):
+    """The exchange an episode or note was added as ("turn-N" -> N)."""
+    return int(str(name).removeprefix("turn-"))
+
+
+def labelled(msgs):
+    """The exchange as Graphiti and A-Mem read text: each message names who said it."""
+    return [dict(m, content=f"{m['role']}: {m['content']}") for m in msgs]
+
+
+# Every search returns pieces: {text, source_turns}. The text is exactly what the system's own search
+# gives the answerer; source_turns is the exchanges the system ITSELF records the piece as coming from
+# (LSREP's grader judges a piece only if it cites a turn that holds the answer). Nothing in a system
+# changes; only its own record is read.
+
+class Graphiti(B.GraphitiMemory):
+    """Source: each fact's own episode list (Graphiti keeps every episode a fact was drawn from)."""
+
+    async def add(self, when, sid, msgs):
+        await super().add(when, sid, labelled(msgs))
+
+    async def search(self, question):
+        from graphiti_core.nodes import EpisodicNode
+        edges = await self.g.search(question, num_results=B.MEMORIES)
+        uuids = sorted({u for e in edges for u in (e.episodes or [])})
+        names = {n.uuid: n.name for n in await EpisodicNode.get_by_uuids(self.g.driver, uuids)} if uuids else {}
+        return [dict(text=B.fact_text(e), source_turns=sorted({turn_of(names[u]) for u in e.episodes or [] if u in names}))
+                for e in edges]
+
+    async def close(self):
+        """Kuzu's own driver.close() is a no-op (it relies on GC): close its connection and database
+        so the files on disk are complete before they are copied."""
+        self.g.driver.client.close()
+        self.g.driver.db.close()
+        self.g = None
+        gc.collect()
+
+
+class Mem0(B.Mem0Memory):
+    """Mem0's own use: it remembers facts about its user, from the user's and assistant's messages.
+    Source: its own history of each memory (every ADD and UPDATE), stamped with the clock session_clock
+    sets to the exchange's time — FINAL's clock gives every exchange its own time, so a stamp names
+    exactly one exchange (turn_at, set by the loop)."""
+
+    USER = "user"
+    turn_at = {}                                   # exchange time (UTC isoformat) -> turn
+
+    async def add(self, when, sid, msgs):
+        import mem0.configs.prompts
+        import mem0.memory.main
+        with B.session_clock(when, (mem0.configs.prompts, mem0.memory.main)):
+            self.m.add(msgs, user_id=self.USER, metadata=dict(exchange=sid, date=when.isoformat()))
+
+    async def search(self, question):
+        found = self.m.search(question, filters=dict(user_id=self.USER), top_k=B.MEMORIES)
+        items = found.get("results", found) if isinstance(found, dict) else found
+        return [dict(text=i.get("memory", "") + (f" (from {i['metadata']['date'][:10]})" if i.get("metadata", {}).get("date") else ""),
+                     source_turns=self.sources(i["id"])) for i in items]
+
+    def sources(self, memory_id):
+        stamps = [h.get("created_at") if h.get("event") == "ADD" else h.get("updated_at")
+                  for h in self.m.history(memory_id) if h.get("event") in ("ADD", "UPDATE")]
+        return sorted({self.turn_at[t] for t in stamps if t in self.turn_at})
+
+    async def close(self):
+        self.m.vector_store.client.close()
+        self.m.close()
+        self.m = None
+        gc.collect()
+
+
+class AMem(B.AMemMemory):
+    """A-Mem's store lives in memory; its state is saved with the retriever's own save format.
+    Source: the note each piece is (one note per message, so its exchange). Its search gives one text
+    block; the pieces are that block cut at its own note boundaries — the same retriever indices and
+    link walk as find_related_memories_raw, so joined they are exactly its block (a test checks)."""
+
+    note_turn = None
+
+    async def add(self, when, sid, msgs):
+        self.note_turn = self.note_turn or {}
+        for m in labelled(msgs):                   # one note per message; it names who said it
+            self.note_turn[self.m.add_note(m["content"], time=when.strftime("%Y-%m-%d %H:%M"))] = turn_of(sid)
+
+    async def search(self, question):
+        if not self.m.memories:
+            return []
+        notes = list(self.m.memories.values())
+        k = B.MEMORIES
+        pieces = []
+        for i in self.m.retriever.search(question, k):
+            pieces.append(notes[i])
+            j = 0
+            for n in notes[i].links:
+                if not self.mod.valid_link(n, len(notes)):
+                    continue
+                pieces.append(notes[n])
+                if j >= k:
+                    break
+                j += 1
+        line = lambda m: ("talk start time:" + m.timestamp + "memory content: " + m.content + "memory context: "
+                          + m.context + "memory keywords: " + str(m.keywords) + "memory tags: " + str(m.tags) + "\n")
+        return [dict(text=line(m), source_turns=[(self.note_turn or {})[m.id]] if m.id in (self.note_turn or {}) else [])
+                for m in pieces]
+
+    def save_state(self, d):
+        d.mkdir(parents=True, exist_ok=True)
+        self.m.retriever.save(str(d / "retriever.pkl"), str(d / "embeddings.npy"))
+        with open(d / "notes.pkl", "wb") as f:
+            pickle.dump(dict(memories=self.m.memories, evo_cnt=self.m.evo_cnt, calls=self.calls,
+                             failures=dict(self.mod.FAILURES), note_turn=self.note_turn or {}), f)
+
+    def load_state(self, d):
+        with open(d / "notes.pkl", "rb") as f:
+            state = pickle.load(f)
+        self.m.memories, self.m.evo_cnt, self.calls = state["memories"], state["evo_cnt"], state["calls"]
+        self.note_turn = state["note_turn"]
+        self.mod.FAILURES.clear()
+        self.mod.FAILURES.update(state["failures"])
+        self.m.retriever.load(str(d / "retriever.pkl"), str(d / "embeddings.npy"))
+
+
+SYSTEMS = {"graphiti": Graphiti, "mem0": Mem0, "amem": AMem}
+IN_MEMORY = {"amem"}
+
+
+def ollama_ready():
+    """None when the Z4 tag answers with its full window, else why not."""
+    try:
+        req = urllib.request.Request(f"{B.OLLAMA}/api/show", data=json.dumps(dict(model=Z4_MODEL)).encode(),
+                                     headers={"Content-Type": "application/json"})
+        params = json.loads(urllib.request.urlopen(req, timeout=30).read()).get("parameters", "")
+    except Exception as exc:  # noqa: BLE001 — reported, never swallowed
+        return f"Ollama tag {Z4_MODEL} not reachable: {exc}"
+    window = next((int(line.split()[1]) for line in params.splitlines() if line.startswith("num_ctx")), None)
+    return None if window == WINDOW else f"{Z4_MODEL} has num_ctx {window}, not {WINDOW}"
+
+
+def ollama_up():
+    try:
+        urllib.request.urlopen(f"{B.OLLAMA}/api/version", timeout=10)
+        return True
+    except Exception:  # noqa: BLE001
+        return False
+
+
+MARK = "z4-progress.json"                              # written LAST into a snapshot: present = complete
+
+
+class Store:
+    """One system's store for one history: open, closed and saved at session ends, restored on resume.
+    A snapshot carries its own progress mark, so the store and the turn it reached never disagree."""
+
+    def __init__(self, system, d, turn_at=None):
+        self.system, self.d = system, d
+        self.live = d / "store"
+        self.memory = None
+        self.turn_at = turn_at or {}
+
+    def snapshots(self):
+        return [self.d / n for n in ("snapshot", "snapshot.tmp", "snapshot.old")]
+
+    def latest(self):
+        """The newest complete snapshot (a stop mid-swap may leave it under .tmp or .old), or None."""
+        found = [(json.loads((p / MARK).read_text())["turn"], p) for p in self.snapshots() if (p / MARK).exists()]
+        return max(found)[1] if found else None
+
+    async def open(self):
+        self.memory = SYSTEMS[self.system](self.live)
+        self.memory.turn_at = self.turn_at
+        await self.memory.setup()
+
+    async def restore(self):
+        """Back to the newest complete snapshot (or to nothing): whatever was ingested after it is
+        dropped. Returns the last turn the store holds (0 for none)."""
+        snap = self.latest()
+        if self.live.exists():
+            shutil.rmtree(self.live)
+        if snap and self.system not in IN_MEMORY:
+            shutil.copytree(snap, self.live)
+            (self.live / MARK).unlink()
+        self.live.mkdir(parents=True, exist_ok=True)
+        await self.open()
+        if snap and self.system in IN_MEMORY:
+            self.memory.load_state(snap)
+        return json.loads((snap / MARK).read_text())["turn"] if snap else 0
+
+    async def save(self, turn):
+        """Close, copy whole, mark, reopen. The copy replaces the old one only once marked complete."""
+        snap, tmp, old = self.snapshots()
+        for p in (tmp, old):
+            if p.exists():
+                shutil.rmtree(p)
+        if self.system in IN_MEMORY:
+            self.memory.save_state(tmp)
+        else:
+            await self.memory.close()
+            shutil.copytree(self.live, tmp)
+        B.write_json(tmp / MARK, dict(turn=turn, at=time.strftime("%Y-%m-%d %H:%M:%S")))
+        if snap.exists():
+            snap.replace(old)
+        tmp.replace(snap)
+        if old.exists():
+            shutil.rmtree(old)
+        if self.system not in IN_MEMORY:
+            await self.open()
+
+
+async def ingest(memory, turn, when, msgs, d):
+    """One exchange through the system's own write path. Returns None, or the reason it was skipped."""
+    for wait in (*RETRIES, None):
+        try:
+            await memory.add(when, f"turn-{turn}", msgs)
+            return None
+        except Exception as exc:  # noqa: BLE001 — retried, then recorded; an outage stops the stage
+            if not ollama_up():
+                raise RuntimeError(f"Ollama is down at exchange {turn}; stopping (resume continues from the snapshot)") from exc
+            if wait is None:
+                reason = f"{type(exc).__name__}: {exc}"[:500]
+                with open(d / "skipped.jsonl", "a") as f:
+                    f.write(json.dumps(dict(turn=turn, reason=reason)) + "\n")
+                print(f"WARNING: exchange {turn} skipped after {len(RETRIES)} retries: {reason}", file=sys.stderr, flush=True)
+                return reason
+            print(f"WARNING: exchange {turn} failed ({type(exc).__name__}); retry in {wait}s", file=sys.stderr, flush=True)
+            await asyncio.sleep(wait)
+
+
+def sliced(turns, asks, limit):
+    """A --limit slice (the runner's trial): exchanges 1..limit and the asks of checkpoints within it."""
+    if not limit:
+        return turns, asks
+    return [t for t in turns if t[0] <= limit], [a for a in asks if a["checkpoint_turn"] <= limit]
+
+
+async def search(system, history, originals, asks, out, check_model=True, limit=None):
+    d = out / "instances" / history
+    if (d / "done.json").exists():
+        return
+    if check_model and (why := ollama_ready()):
+        raise SystemExit(why)
+    B.LLM_MODEL = Z4_MODEL                             # the plugs read it when they are built
+    B.GRAPHITI_TEMPERATURE = TEMPERATURE                # Graphiti decodes as Mem0, A-Mem and ICE do
+    turns, ends = exchanges(history, originals)
+    turns, asks = sliced(turns, asks, limit)
+    at = by_checkpoint(asks, ends)
+    d.mkdir(parents=True, exist_ok=True)
+    store = Store(system, d, {when.astimezone(timezone.utc).isoformat(): turn for turn, when, _ in turns})
+    start = await store.restore()
+    print(json.dumps(dict(history=history, system=system, resumed_after=start or None)), flush=True)
+    started, skipped_in_row = time.time(), 0
+    for turn, when, msgs in turns:
+        if turn <= start:
+            continue
+        reason = await ingest(store.memory, turn, when, msgs, d) if msgs else None
+        skipped_in_row = skipped_in_row + 1 if reason else 0
+        if skipped_in_row >= SKIP_RUN:
+            raise RuntimeError(f"{SKIP_RUN} exchanges skipped in a row (last: {reason}); stopping — an outage, not a result")
+        B.write_json(d / "ingest-progress.json", dict(turn=turn, of=len(turns)))      # the runner's meter
+        if turn not in ends:
+            continue
+        for ask in at.get(turn, []):
+            path = d / "hits" / f"{ask['id']}.json"
+            if not path.exists():
+                pieces = await store.memory.search(ask["question"])
+                B.write_json(path, dict(policy=POLICY, history=history, system=system, ask_id=ask["id"],
+                                        checkpoint=turn, question=ask["question"],
+                                        memories=[p["text"] for p in pieces],
+                                        sources=[p["source_turns"] for p in pieces]))
+        await store.save(turn)
+    skipped = [json.loads(line) for line in (d / "skipped.jsonl").read_text().splitlines()] \
+        if (d / "skipped.jsonl").exists() else []
+    # a rough size (characters / 4); the cuts themselves are counted from Ollama's own log by the runner
+    over_window = [turn for turn, _, msgs in turns if sum(len(m["content"]) for m in msgs) // 4 > WINDOW]
+    B.write_json(d / "done.json", dict(policy=POLICY, system=system, history=history, model=Z4_MODEL, window=WINDOW,
+                                       exchanges=len(turns), limit=limit, skipped=len(skipped), over_window_estimate=over_window,
+                                       questions=sum(len(v) for v in at.values()), checkpoints=len(at),
+                                       last_part_seconds=round(time.time() - started, 1), stats=B.stats(store.memory)))
+
+
+def wrap(system, history, asks, search_out, ice_units, out):
+    """The saved hits in FINAL's recent_only frame for the same ask (run_baseline.wrap's units), each
+    piece also listed as `selected` with its source turns — what LSREP's grader judges for context
+    precision, as it does plain search's chunks. Tokens are characters / 4 (a share within one
+    system, so the count's scale cancels)."""
+    B.wrap(system, history, asks, search_out, ice_units, out)
+    hits = search_out / "instances" / history / "hits"
+    for ask in B.questions(asks):
+        hit = json.loads((hits / f"{ask['id']}.json").read_text())
+        path = out / "units" / system / f"{ask['id']}.json"
+        unit = json.loads(path.read_text())
+        unit["stage"]["selected"] = [dict(type=system, text=t, source_turns=s, tokens=len(t) // 4)
+                                     for t, s in zip(hit["memories"], hit["sources"])]
+        B.write_json(path, unit)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    sub = parser.add_subparsers(dest="phase", required=True)
+    for phase in ("search", "wrap"):
+        p = sub.add_parser(phase)
+        p.add_argument("--system", choices=sorted(SYSTEMS), required=True)
+        p.add_argument("--history", required=True, help="an LSREP history: S1-S9, B, A, SW, LAP, ICE2")
+        p.add_argument("--asks", type=Path, required=True, help="the asks file FINAL read for it")
+        p.add_argument("--out", type=Path, required=True)
+        p.add_argument("--limit", type=int, help="a slice: exchanges 1..N and the asks within them (a trial, not a result)")
+        if phase == "wrap":
+            p.add_argument("--search", type=Path, required=True, help="the search phase's --out")
+            p.add_argument("--ice-units", type=Path, required=True, help="FINAL's read folder (recent_only units)")
+    args = parser.parse_args()
+    from experiments.z2.histories import HISTORIES
+    asks = json.loads(args.asks.read_text())
+    if args.phase == "search":
+        originals = json.loads(HISTORIES[args.history].path("originals").read_text())
+        asyncio.run(search(args.system, args.history, originals, asks, args.out, limit=args.limit))
+    else:
+        wrap(args.system, args.history, sliced([], asks, args.limit)[1], args.search, args.ice_units, args.out)
+    print(json.dumps(dict(history=args.history, system=args.system, phase=args.phase, done=True)), flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -182,7 +182,7 @@ def frozen_tuning_view(producer, tuning_plan, reader_profile):
 
     producer, tuning_plan, reader_profile = map(Path, (producer, tuning_plan, reader_profile))
     producer, tuning_plan, reader_profile = (p.resolve() for p in (producer, tuning_plan, reader_profile))
-    if any(not p.is_relative_to(ROOT / "logs") for p in (producer, tuning_plan, reader_profile)):
+    if any(not p.is_relative_to((ROOT / "logs").resolve()) for p in (producer, tuning_plan, reader_profile)):
         raise ValueError("frozen tuning view requires private existing bundles")
     config = json.loads((producer / "development-run.json").read_text())
     if config["identity"].get("partition") != "tuning" or len(config["identity"]["expected_turns"]) != 1:
@@ -194,7 +194,7 @@ def frozen_tuning_view(producer, tuning_plan, reader_profile):
     with (producer / "seed.jsonl").open() as source:
         inputs = json.loads(next(source))["meta"]["inputs"]
     paths = [Path(r["path"]).resolve() for r in inputs if Path(r["path"]).name == "development-originals.json"]
-    if len(paths) != 1 or not paths[0].is_relative_to(ROOT / "logs"):
+    if len(paths) != 1 or not paths[0].is_relative_to((ROOT / "logs").resolve()):
         raise ValueError("frozen original source path is missing or ambiguous")
     originals_path = paths[0]
     body = originals_path.read_bytes()
