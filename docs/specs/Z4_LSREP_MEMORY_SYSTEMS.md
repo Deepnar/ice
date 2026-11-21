@@ -161,9 +161,12 @@ ICE. FINAL's LoCoMo Graphiti run went at the library default 1 and is **kept as 
 pre-registration revision 16 records it; paper 2's LoCoMo table says so beside the cited Z4 numbers.
 
 **Run from the worktree:** its `logs` is a link to main's `logs` (FINAL's reads, the asks, the backup), and
-`experiments/final/baselines/.venv` a link to main's baselines environment; both are git-excluded. Older
-scripts' privacy guard rejects paths under the linked `logs` in tests (31 such tests fail in the worktree,
-pass in main); no Z4 code path uses that guard.
+`experiments/final/baselines/.venv` a link to main's baselines environment; both are git-excluded. The
+"keep it under logs/" privacy checks compared a resolved path with the unresolved `logs`, so they refused
+paths under the linked `logs`; **Z4's cloud answers did use one** (`answers.py`, found by the slice
+2026-11-21 — the earlier "no Z4 code path uses that guard" was wrong). Fixed for every such check and
+`private_logs.under_logs` (both sides resolved; outside paths and `..` still refused); 16 older v3
+tests still fail in the worktree on paths printed relative to the checkout, pass in main.
 
 **Open before the full run:**
 1. The live slice (§7), every phase, through `run_z4.py run --limit`; its rates replace the meter's

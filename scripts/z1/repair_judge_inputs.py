@@ -48,7 +48,7 @@ def restored_input(raw, expected):
 
 def repair(root, *, apply=False):
     root = root.resolve()
-    if not root.is_relative_to(ROOT / "logs"):
+    if not root.is_relative_to((ROOT / "logs").resolve()):
         raise ValueError("private input recovery must stay under logs/")
     config = json.loads((root / "campaign.json").read_text())
     profile = config.get("judge_profile")

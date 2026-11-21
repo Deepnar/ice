@@ -70,7 +70,7 @@ def main() -> int:
     parser.add_argument("--tie-breaker", default=TIE_BREAK, help="a role, or none (FINAL: no Muse in the ground truth)")
     args = parser.parse_args()
     tie_breaker = None if args.tie_breaker == "none" else args.tie_breaker
-    if not args.out.resolve().is_relative_to(ROOT / "logs"):
+    if not args.out.resolve().is_relative_to((ROOT / "logs").resolve()):
         raise ValueError("ledger data is private: put it under logs/")
     load_tokenizer()
     failed = []

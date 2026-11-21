@@ -770,7 +770,7 @@ def main() -> int:
     parser.add_argument("--plan-only", type=Path, metavar="FILE",
                         help="write each phase's planned judge calls to FILE and stop; no judge call")
     args = parser.parse_args()
-    if not args.out.resolve().is_relative_to(ROOT / "logs"):
+    if not args.out.resolve().is_relative_to((ROOT / "logs").resolve()):
         raise ValueError("grades are private: keep them under logs/")
     if not (args.questions or args.occurrences):
         parser.error("one of --questions / --occurrences is required")

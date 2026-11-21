@@ -255,7 +255,7 @@ def run(root, plan, originals, probes, *, resume=False, enabled=maintenance.CORE
         raise ValueError("unknown/duplicate diagnostic preparation arms")
     seed_v3.isolated_database()
     root = Path(root).resolve()
-    if not root.is_relative_to(ROOT / "logs"):
+    if not root.is_relative_to((ROOT / "logs").resolve()):
         raise ValueError("chronological parent artifacts require private logs")
     trace = root / "chronological.jsonl"
     if trace.exists() != resume:

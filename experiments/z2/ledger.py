@@ -463,7 +463,7 @@ def main() -> int:
     parser.add_argument("--out", type=Path, required=True, help="private run directory under logs/")
     parser.add_argument("--limit", type=int, help="first N windows only (qualification)")
     args = parser.parse_args()
-    if not args.out.resolve().is_relative_to(ROOT / "logs"):
+    if not args.out.resolve().is_relative_to((ROOT / "logs").resolve()):
         raise ValueError("ledger output is private: put it under logs/")
     run_writer(args.history, args.writer, args.out, limit=args.limit)
     return 0

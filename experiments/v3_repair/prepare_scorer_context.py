@@ -21,7 +21,7 @@ POLICY = "ice-v3-supplemental-scorer-context-1"
 
 def private(path):
     path = Path(path).resolve()
-    if not path.is_relative_to(ROOT / "logs"):
+    if not path.is_relative_to((ROOT / "logs").resolve()):
         raise ValueError("scorer artifacts must remain under private logs")
     return path
 

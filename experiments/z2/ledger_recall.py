@@ -87,7 +87,7 @@ def main() -> int:
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     for path in (args.ledger, args.out):
-        if not path.resolve().is_relative_to(ROOT / "logs"):
+        if not path.resolve().is_relative_to((ROOT / "logs").resolve()):
             raise ValueError("private data: keep it under logs/")
     from experiments.lme.cloud_provider import load_selected_env
     from experiments.z2.profiles import generator, metadata

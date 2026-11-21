@@ -356,7 +356,7 @@ def main() -> int:
         if os.environ.get("ICE_TEST_DATABASE") != args.database:
             raise RuntimeError("child started without its scratch database")
         return run_replay(args)
-    if not args.out.resolve().is_relative_to(ROOT / "logs"):
+    if not args.out.resolve().is_relative_to((ROOT / "logs").resolve()):
         raise ValueError("replay output is private: put it under logs/")
     if args.create_db == args.resume:
         raise ValueError("pass exactly one of --create-db (new run) or --resume")

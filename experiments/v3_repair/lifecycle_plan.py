@@ -170,7 +170,7 @@ def main():
         parameters_sha256=digest({k: value[k] for k in ("policy", "intervals", "start", "end", "clock_basis")}))
     value["identity_sha256"] = digest(value["identity"])
     out = args.out.resolve()
-    if not out.is_relative_to(ROOT / "logs"):
+    if not out.is_relative_to((ROOT / "logs").resolve()):
         raise ValueError("lifecycle reports must stay in private logs")
     out.parent.mkdir(parents=True, exist_ok=True)
     with (out.parent / (out.name + ".lock")).open("a") as lock:

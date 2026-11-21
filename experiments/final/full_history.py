@@ -84,7 +84,7 @@ def main() -> int:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--window", type=int, required=True, help="the chosen model's context window (tokens)")
     args = parser.parse_args()
-    if not args.out.resolve().is_relative_to(ROOT / "logs"):
+    if not args.out.resolve().is_relative_to((ROOT / "logs").resolve()):
         raise ValueError("prompts carry the conversation: keep them under logs/")
     print(json.dumps(build(args.history, args.read, args.out, args.window)))
     return 0
