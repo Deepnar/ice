@@ -143,7 +143,7 @@ def test_a_grade_stage_plans_its_own_calls_and_a_later_pass_counts_only_its_shar
     assert later.total(ctx) == 22 - 17 and later.done(ctx) == 0       # its own share, nothing done yet
     (tmp_path / "grade-X" / "grade-raw.jsonl").write_text('{"seconds": 8}\n' * 17)
     assert first.done(ctx) == 17 and later.done(ctx) == 0              # the first pass's rows are not its own
-    assert first.rate(ctx) == 2.0                                      # 8 s calls, 4 side by side
+    assert first.rate(ctx) == 8 / F.FinalGrade.WORKERS                 # 8 s calls, WORKERS side by side
 
 
 def test_a_later_pass_is_sized_against_the_first_pass_on_the_plans_own_terms(tmp_path):

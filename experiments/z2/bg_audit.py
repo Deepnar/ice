@@ -385,17 +385,12 @@ class Errors:
 
 
 def judge_workers():
-    """Judging calls in flight at once in this process: ICE_JUDGE_WORKERS (1-32) given on a lane's own
-    command, else 4. Read from the process environment, not .env or settings, so it reaches only the
-    lanes started with it: LongMemEval's lane, started without it, keeps 4 (2026-11-17). It changes no
-    prompt and no saved call — only how many are out at once."""
-    raw = os.environ.get("ICE_JUDGE_WORKERS", "").strip()
-    if not raw:
-        return 4
-    n = int(raw)
-    if not 1 <= n <= 32:
-        raise ValueError(f"ICE_JUDGE_WORKERS={raw}: one of 1-32")
-    return n
+    """Judging calls in flight at once in this process: 32 per cloud key in .env (2026-11-21; was 4
+    before 17 Nov, then set per lane), so two keys carry 64 side by side, each key its own 32
+    (profiles.KeyPool). ICE_JUDGE_WORKERS (1-32) on a lane's command sets the number per key instead.
+    It changes no prompt and no saved call — only how many are out at once."""
+    from experiments.z2.profiles import cloud_key_count, per_key
+    return per_key() * cloud_key_count()
 
 
 WORKERS = judge_workers()       # judging calls in flight at once (Muse/DeepSeek limits are five-digit)
