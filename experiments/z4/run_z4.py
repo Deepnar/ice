@@ -21,6 +21,7 @@ over-window prompt silently, and its journal here keeps only ~30 minutes.
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -127,18 +128,34 @@ class Z4Search(F.Baseline):
             (["--limit", str(self.limit)] if self.limit else [])
 
     def run(self, ctx):
-        """The search, with the Ollama server's log streamed beside it and its cuts counted."""
+        """The search, with the Ollama server's log streamed beside it and its cuts counted, and every
+        model request through this stage's own token recorder (experiments/z4/token_recorder.py):
+        <key>.tokens.jsonl, one line per request, and <key>.tokens.json, its totals. The server log
+        holds every lane's requests; the recorder's lines are this stage's alone."""
+        from experiments.z4 import token_recorder
         ctx.dir.mkdir(parents=True, exist_ok=True)
         log = ctx.dir / f"{self.key}.ollama.log"
+        lines = ctx.dir / f"{self.key}.tokens.jsonl"
+        recorder = subprocess.Popen([sys.executable, str(ROOT / "experiments/z4/token_recorder.py"), "--out", str(lines)],
+                                    stdout=subprocess.PIPE, text=True)
+        port = recorder.stdout.readline().strip()
+        if not port.isdigit():
+            recorder.kill()
+            raise RuntimeError(f"token recorder did not start (said {port!r})")
+        os.environ["Z4_OLLAMA"] = f"http://127.0.0.1:{port}"     # lsrep.py points its system here
         with open(log, "a") as sink:
             tail = subprocess.Popen(["journalctl", "-u", "ollama", "-f", "-o", "cat", "--since", "now"],
                                     stdout=sink, stderr=subprocess.STDOUT)
             try:
                 return super().run(ctx)
             finally:
+                os.environ.pop("Z4_OLLAMA", None)
                 tail.terminate()
                 tail.wait(timeout=30)
+                recorder.terminate()
+                recorder.wait(timeout=30)
                 count_cuts(log, ctx.dir / f"{self.key}.cuts.json")
+                token_recorder.summary(lines, ctx.dir / f"{self.key}.tokens.json")
 
 
 def count_cuts(log, out):
@@ -221,6 +238,29 @@ def z4_stages(limit=None):
     return out + local + cloud
 
 
+# Lanes (2026-11-22): each system's histories in two halves of near-equal turns (3,418 and 3,451 of
+# 6,869), so two lanes of one system — or of two systems — share the GPU. `run --name main --lane
+# mem0_a` with no --only runs that lane's local stages (search + wrap), shortest history first. One
+# runner without a lane does the preparation first (prep-z4-model, prep-amem-vendor).
+HALVES = (("S4", "S7", "S5", "S8", "S2", "A", "SW"), ("B", "S9", "S1", "ICE2", "S6", "S3", "LAP"))
+LANES = {f"{system}_{side}": (system, half) for system in SYSTEMS for side, half in zip("ab", HALVES)}
+
+
+def lane_keys(lane):
+    system, histories = LANES[lane]
+    return [f"local-z4-{kind}-{system}-{h}" for h in HISTORY_ORDER if h in histories for kind in ("search", "wrap")]
+
+
+def with_lane_stages(argv):
+    """`--lane <one of LANES>` without --only: that lane's stages."""
+    if "--lane" in argv and "--only" not in argv:
+        lane = argv[argv.index("--lane") + 1]
+        if lane in LANES:
+            return argv + ["--only", ",".join(lane_keys(lane))]
+    return argv
+
+
 if __name__ == "__main__":
+    sys.argv = with_lane_stages(sys.argv)
     raise SystemExit(Z.main(z4_stages, run_dir=lambda name: ROOT / "logs" / f"z4-run-{name}", prog="run_z4.py",
                             description=__doc__.split("\n\n")[0], runs="logs/z4-run-<name>"))

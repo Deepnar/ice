@@ -31,6 +31,7 @@ import argparse
 import asyncio
 import gc
 import json
+import os
 import pickle
 import shutil
 import sys
@@ -50,6 +51,11 @@ Z4_MODEL, WINDOW = "gemma4-e4b-z4", 131_072          # FINAL's gemma4:e4b, its f
 # the model is already substituted, so its decoding is held fixed — only the memory differs.
 TEMPERATURE = 0
 RETRIES = (5, 30, 120)                                 # seconds before each retry of one exchange
+# A-Mem calls LiteLLM with no timeout, so a reply that never ends (its JSON looping on repeated tags)
+# waited LiteLLM's default 600 s; A-Mem then stores the note unevolved and counts the fallback. The
+# slice (2026-11-22): 498 calls ended in <= 22.6 s, 2 hung to 600 s. 180 s ends a hung call sooner
+# with the same outcome, and cuts no call the slice saw finish.
+AMEM_TIMEOUT = 180
 SKIP_RUN = 5                                           # this many skipped in a row: stop, it is an outage
 
 
@@ -260,7 +266,16 @@ class Store:
         await self.open()
         if snap and self.system in IN_MEMORY:
             self.memory.load_state(snap)
+        elif snap:
+            self.carry(json.loads((snap / MARK).read_text()).get("stats"))
         return json.loads((snap / MARK).read_text())["turn"] if snap else 0
+
+    def carry(self, stats):
+        """An on-disk system is reopened at every snapshot as a fresh object: its counted repairs
+        (Graphiti's wrapped_list) go with it, so done.json's stats count the whole history
+        (2026-11-22: the slice's 12 repairs were reported as none)."""
+        if stats and stats.get("repairs") and hasattr(self.memory, "g"):
+            self.memory.g.llm_client.repairs.update(stats["repairs"])
 
     async def save(self, turn):
         """Close, copy whole, mark, reopen. The copy replaces the old one only once marked complete."""
@@ -268,12 +283,13 @@ class Store:
         for p in (tmp, old):
             if p.exists():
                 shutil.rmtree(p)
+        kept = B.stats(self.memory)
         if self.system in IN_MEMORY:
             self.memory.save_state(tmp)
         else:
             await self.memory.close()
             shutil.copytree(self.live, tmp)
-        B.write_json(tmp / MARK, dict(turn=turn, at=time.strftime("%Y-%m-%d %H:%M:%S")))
+        B.write_json(tmp / MARK, dict(turn=turn, at=time.strftime("%Y-%m-%d %H:%M:%S"), stats=kept))
         if snap.exists():
             snap.replace(old)
         tmp.replace(snap)
@@ -281,6 +297,7 @@ class Store:
             shutil.rmtree(old)
         if self.system not in IN_MEMORY:
             await self.open()
+            self.carry(kept)
 
 
 async def ingest(memory, turn, when, msgs, d):
@@ -317,6 +334,12 @@ async def search(system, history, originals, asks, out, check_model=True, limit=
         raise SystemExit(why)
     B.LLM_MODEL = Z4_MODEL                             # the plugs read it when they are built
     B.GRAPHITI_TEMPERATURE = TEMPERATURE                # Graphiti decodes as Mem0, A-Mem and ICE do
+    if os.environ.get("Z4_OLLAMA"):                     # the stage's token recorder (run_z4.py)
+        B.OLLAMA = os.environ["Z4_OLLAMA"]              # Mem0's and Graphiti's plugs read it when built
+        os.environ["OLLAMA_API_BASE"] = B.OLLAMA         # A-Mem's LiteLLM reads this
+    if system == "amem":
+        import litellm
+        litellm.request_timeout = AMEM_TIMEOUT
     turns, ends = exchanges(history, originals)
     turns, asks = sliced(turns, asks, limit)
     at = by_checkpoint(asks, ends)

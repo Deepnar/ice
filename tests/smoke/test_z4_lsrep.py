@@ -368,3 +368,47 @@ def test_z4_runs_graphiti_at_temperature_0_and_finals_locomo_setting_is_untouche
     module = importlib.util.module_from_spec(fresh)
     fresh.loader.exec_module(module)
     assert module.GRAPHITI_TEMPERATURE is None
+
+
+class FakeRepairing(FakeDisk):
+    """An on-disk system that counts one repair per exchange, like Graphiti's wrapped_list."""
+
+    def __init__(self, store):
+        super().__init__(store)
+        from types import SimpleNamespace
+        self.g = SimpleNamespace(llm_client=SimpleNamespace(repairs={}))
+
+    async def add(self, when, sid, msgs):
+        await super().add(when, sid, msgs)
+        r = self.g.llm_client.repairs
+        r["NodeResolutions"] = r.get("NodeResolutions", 0) + 1
+
+    def stats(self):
+        return dict(repairs=dict(self.g.llm_client.repairs))
+
+
+def test_repairs_counted_across_every_snapshot_reopen(tmp_path, fakes, monkeypatch):
+    # 2026-11-22 slice: an on-disk store is reopened at each snapshot as a fresh object, and the
+    # repairs before the last snapshot were lost (12 in the log, none in done.json)
+    monkeypatch.setitem(L.SYSTEMS, "fakerepair", FakeRepairing)
+    rows, asks = history()
+    run("fakerepair", tmp_path, rows, asks)
+    done = json.loads((tmp_path / "instances/H/done.json").read_text())
+    assert done["stats"] == dict(repairs=dict(NodeResolutions=9))
+    mark = json.loads((tmp_path / "instances/H/snapshot" / L.MARK).read_text())
+    assert mark["stats"]["repairs"]["NodeResolutions"] == 9
+
+
+def test_lanes_split_every_history_once_per_system_and_fill_only():
+    Z4 = runner()
+    for system in Z4.SYSTEMS:
+        halves = [set(Z4.LANES[f"{system}_{s}"][1]) for s in "ab"]
+        assert not halves[0] & halves[1] and halves[0] | halves[1] == set(Z4.HISTORY_ORDER)
+    turns = [sum(Z4.HISTORIES[h].turns for h in half) for half in Z4.HALVES]
+    assert abs(turns[0] - turns[1]) < 100
+    every = {s.key for s in Z4.z4_stages()}
+    keys = Z4.lane_keys("mem0_a")
+    assert keys and set(keys) <= every and all("-mem0-" in k for k in keys)
+    argv = Z4.with_lane_stages(["run_z4.py", "run", "--name", "main", "--lane", "mem0_a"])
+    assert argv[-2:] == ["--only", ",".join(keys)]
+    assert Z4.with_lane_stages(["x", "run", "--lane", "cloud", "--only", "a"]) == ["x", "run", "--lane", "cloud", "--only", "a"]
