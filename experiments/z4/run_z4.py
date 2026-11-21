@@ -184,8 +184,9 @@ class Z4Wrap(F.Baseline):
                 "--ice-units", str(self.read())] + (["--limit", str(self.limit)] if self.limit else [])
 
 
-def grade(system, history):
-    """grade.py on a system's answers, with the history's own references — no ICE replay or audit."""
+def grade(system, history, limit=None):
+    """grade.py on a system's answers, with the history's own references — no ICE replay or audit.
+    A slice (*limit*) is the trial GRADE_CHECKED waits for, so it grades; the full run waits."""
     rel = lambda path: str(Z._rel(path))
     refs = F.references(history)
     units, answers = f"local-z4-wrap-{system}-{history}", f"cloud-answers-z4-{system}-{history}"
@@ -198,7 +199,7 @@ def grade(system, history):
                 "--baseline-units", rel(FINAL_RUN / f"local-read-{history}"),
                 "--baseline-answers", rel(FINAL_RUN / f"cloud-answers-{history}"), "--out", rel(out)]
     return F.FinalGrade(f"grade-z4-{system}-{history}", f"grade Z4 {system} {history}", args, (answers,),
-                        waits=lambda: [] if GRADE_CHECKED else
+                        waits=lambda: [] if GRADE_CHECKED or limit else
                         ["GRADE_CHECKED in experiments/z4/run_z4.py — grade.py shown on a non-ICE condition by a slice trial"])
 
 
@@ -213,7 +214,7 @@ def z4_stages(limit=None):
             cloud += [Z.Answers(f"z4-{system}-{h}", key=f"cloud-answers-z4-{system}-{h}",
                                 title=f"answers Z4 {system} {h}", units_key=wrap.key, needs=(wrap.key,),
                                 planned=max(1, len(searched(h, limit)))),
-                      grade(system, h)]
+                      grade(system, h, limit)]
     return out + local + cloud
 
 
