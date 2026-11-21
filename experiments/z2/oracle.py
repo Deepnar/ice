@@ -475,6 +475,40 @@ def progress(out, total=500):
     return len(list((Path(out) / "instances").glob("*/done.json"))), total - len(skipped)
 
 
+# ── the memory-use sentence (post-FINAL exploratory, PUBLISHING 2026-11-16) ───────────
+
+RELEVANCE = "instr_relevance"
+# The base system prompt's closing words; settings.memory_use_instruction="relevance" appends the
+# sentence right after them (src/api/prompt_assembler.py, the only place the setting acts).
+RELEVANCE_ANCHOR = "response complete and well-grounded."
+
+
+def relevance_units(units, out):
+    """S9's `instr_relevance` condition for every finished question, made from its `full` unit:
+    the same prompt with MEMORY_USE_RELEVANCE appended to the system prompt. No read is needed —
+    the setting changes nothing else, and on S9's real reads all 271 `instr_relevance` prompts
+    equal `full` + the sentence byte for byte (2026-11-21). Refuses a prompt without exactly one
+    anchor, or one that already holds the sentence. Returns the number of units written."""
+    from experiments.z2 import read_passes as R
+    from src.api.prompt_assembler import MEMORY_USE_RELEVANCE
+    sources = sorted((Path(units) / "units" / "full").glob("*.json"))
+    if not sources:
+        raise ValueError(f"no full units under {units}")
+    for source in sources:
+        unit = json.loads(source.read_text())
+        messages = unit["stage"]["prompt_messages"]
+        system = messages[0]
+        if system.get("role") != "system" or system["content"].count(RELEVANCE_ANCHOR) != 1 \
+                or MEMORY_USE_RELEVANCE in system["content"]:
+            raise ValueError(f"{source.name}: system prompt is not the base one the sentence follows")
+        system["content"] = system["content"].replace(RELEVANCE_ANCHOR, RELEVANCE_ANCHOR + MEMORY_USE_RELEVANCE)
+        unit["condition"] = RELEVANCE
+        unit["derived"] = dict(from_condition="full", from_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
+                               method="MEMORY_USE_RELEVANCE appended to the system prompt (no re-read)")
+        R.write_unit(R.unit_path(out, RELEVANCE, unit["ask"]["id"]), unit)
+    return len(sources)
+
+
 # ── grading ─────────────────────────────────────────────────────────────────
 
 def grade_oracle(units, answers, out, *, ask, ask_text, upstream_only=False, exclude=()):

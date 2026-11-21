@@ -363,6 +363,33 @@ class Once(Z.Stage):
         return "done" if self.complete(ctx) else "stuck"
 
 
+class RelevanceUnits(Z.Stage):
+    """LongMemEval-S's `full` prompts with the memory-use sentence appended (oracle.relevance_units):
+    CPU only, seconds — no read, no GPU."""
+    KEY = "explore-lmes-instr-units"
+
+    def __init__(self):
+        super().__init__(key=self.KEY, title="LongMemEval-S + memory-use sentence: prompts (exploratory)",
+                         needs=("local-lmes",), unit="questions")
+
+    def _count(self, ctx, condition, folder):
+        return len(list((ctx.dir / folder / "units" / condition).glob("*.json")))
+
+    def total(self, ctx):
+        return self._count(ctx, "full", "local-lmes") or 100
+
+    def done(self, ctx):
+        return self._count(ctx, "instr_relevance", self.KEY)
+
+    def complete(self, ctx):
+        return self._count(ctx, "full", "local-lmes") > 0 and self.done(ctx) == self.total(ctx)
+
+    def run(self, ctx):
+        from experiments.z2 import oracle
+        oracle.relevance_units(ctx.dir / "local-lmes", ctx.dir / self.KEY)
+        return "done" if self.complete(ctx) else "stuck"
+
+
 class ControlCalls(Z.Stage):
     """No-memory controls written by a child process (experiments/final/no_memory_controls.py), metered
     by its cloud calls — one write and one check per control — so the meter moves while it works
@@ -1047,6 +1074,19 @@ def final_stages(limit=None):
                     [beam_grade(k, units=f"upper-read-{k}", answers_dir=f"upper-answers-{k}", out_key=f"upper-grade-{k}")
                      for k in upper], "calls", needs=("upper-answers-BEAM",))]
     cloud += special_grades
+    # ── post-FINAL exploratory (PUBLISHING 2026-11-16): LongMemEval-S with the memory-use sentence —
+    # not pre-registered, outside revision 15's tiers (`explore-` keys), its own folders
+    cloud += [RelevanceUnits(),
+              FinalAnswers("lmes-instr", key="explore-lmes-instr-answers",
+                           title="answers LongMemEval-S + memory-use sentence (exploratory)",
+                           units_key=RelevanceUnits.KEY, needs=(RelevanceUnits.KEY,), planned=100,
+                           conditions=("instr_relevance",)),
+              FinalGrade("explore-lmes-instr-grade", "grade LongMemEval-S + memory-use sentence (exploratory)",
+                         lambda ctx, out: ["experiments/z2/oracle.py", "grade", "--dataset", "s",
+                                           "--units", str(Z._rel(ctx.dir / RelevanceUnits.KEY)),
+                                           "--answers", str(Z._rel(ctx.dir / "explore-lmes-instr-answers")),
+                                           "--out", str(Z._rel(out)), "--upstream-only"],
+                         ("explore-lmes-instr-answers",))]
     # ── tier 4, after Z4: the second-model checks
     subset = lambda ctx, out: ["experiments/final/cloud_subset.py", "--run", str(Z._rel(ctx.dir)),
                                "--answerer", SUBSET_ANSWERER]

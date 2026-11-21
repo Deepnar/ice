@@ -300,3 +300,50 @@ def test_a_history_reaching_a_later_day_than_the_question_stays_unreplayable():
 def test_a_question_already_after_its_history_is_untouched():
     plan = O.layout(_same_day("2023/06/01 (Thu) 10:00", [("2023/05/30 (Tue) 17:04", 6)]))
     assert plan["eligible"] and plan["question_time_moved_minutes"] is None and plan["turn_gap_seconds"] == 120
+
+
+def _full_unit(tmp_path, ask_id, system):
+    import json
+    from experiments.z2 import read_passes as R
+    unit = dict(policy="p", history="lme-oracle", condition="full", ask=dict(id=ask_id),
+                stage=dict(prompt_messages=[dict(role="system", content=system), dict(role="user", content="q?")]))
+    R.write_unit(R.unit_path(tmp_path / "local-lmes", "full", ask_id), unit)
+    return unit
+
+
+def test_relevance_units_append_the_sentence_and_change_nothing_else(tmp_path):
+    import json
+    from src.api.prompt_assembler import MEMORY_USE_RELEVANCE
+    base = "Be specific. Answer ... response complete and well-grounded."
+    _full_unit(tmp_path, "q1", base + "\n\n[memory block]")
+    assert O.relevance_units(tmp_path / "local-lmes", tmp_path / "out") == 1
+    [path] = (tmp_path / "out" / "units" / "instr_relevance").glob("*.json")
+    unit = json.loads(path.read_text())
+    full = json.loads(next((tmp_path / "local-lmes" / "units" / "full").glob("*.json")).read_text())
+    assert unit["condition"] == "instr_relevance" and unit["derived"]["from_condition"] == "full"
+    assert unit["stage"]["prompt_messages"][0]["content"] == \
+        "Be specific. Answer ... response complete and well-grounded." + MEMORY_USE_RELEVANCE + "\n\n[memory block]"
+    assert unit["stage"]["prompt_messages"][1:] == full["stage"]["prompt_messages"][1:]
+    assert path.name == next((tmp_path / "local-lmes" / "units" / "full").glob("*.json")).name
+
+
+def test_relevance_units_refuse_a_prompt_they_cannot_place_the_sentence_in(tmp_path):
+    import pytest
+    from src.api.prompt_assembler import MEMORY_USE_RELEVANCE
+    _full_unit(tmp_path, "q1", "no anchor here")
+    with pytest.raises(ValueError, match="not the base one"):
+        O.relevance_units(tmp_path / "local-lmes", tmp_path / "out")
+    _full_unit(tmp_path, "q1", "x response complete and well-grounded." + MEMORY_USE_RELEVANCE)
+    with pytest.raises(ValueError, match="not the base one"):
+        O.relevance_units(tmp_path / "local-lmes", tmp_path / "out2")
+    with pytest.raises(ValueError, match="no full units"):
+        O.relevance_units(tmp_path / "empty", tmp_path / "out3")
+
+
+def test_the_exploratory_stages_sit_outside_finals_tiers():
+    from experiments.final import cloud_tier as CT
+    from experiments.final import run_final as F
+    keys = [s.key for s in F.final_stages()]
+    explore = ["explore-lmes-instr-units", "explore-lmes-instr-answers", "explore-lmes-instr-grade"]
+    assert all(k in keys for k in explore) and all(CT.tier_of(k) is None for k in explore)
+    assert keys.index("explore-lmes-instr-units") > keys.index("grade-lmes-special")
