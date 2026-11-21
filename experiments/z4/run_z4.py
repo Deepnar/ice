@@ -40,7 +40,10 @@ BASE_MODEL, Z4_MODEL, WINDOW = "gemma4:e4b", "gemma4-e4b-z4", 131_072     # lsre
 # LSREP's grader (experiments/z2/grade.py) judges a system's answers, and its pieces through their own
 # source turns (SEMANTIC_CONDITIONS). The whole grader has not yet run on a system's units: grading
 # waits until the slice trial has shown it does, every phase — then set True here.
-GRADE_CHECKED = False
+# Checked 2026-11-22 on the slice (S3, --limit 50): all three systems graded every phase — judge calls
+# = planned (30/41/29, 0 errors), the system's own condition graded, the memory check on its own
+# fragments (8/8 questions each), controls against FINAL's recent-only replies.
+GRADE_CHECKED = True
 CUT, REQUEST = re.compile(r"truncated = 1\b"), re.compile(r"slot\s+release:")
 
 

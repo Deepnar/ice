@@ -239,7 +239,7 @@ def test_one_system_through_every_history_shortest_first_and_grading_waits_until
     assert turns == sorted(turns) and set(Z4.HISTORY_ORDER) == set(Z4.F.PRIVATE) | set(Z4.SYNTHETIC)
     assert all(s.SCRIPT == "lsrep.py" for s in stages if isinstance(s, (Z4.Z4Search, Z4.Z4Wrap)))
     grades = [s for s in stages if s.key.startswith("grade-z4-")]
-    assert grades and not Z4.GRADE_CHECKED and all(g.missing(None) for g in grades)
+    assert grades and Z4.GRADE_CHECKED and not any(g.missing(None) for g in grades)   # checked on the slice
     # a slice is the trial the gate waits for: its grades run
     sliced = [s for s in Z4.z4_stages(limit=50) if s.key.startswith("grade-z4-")]
     assert sliced and not any(g.missing(None) for g in sliced)
