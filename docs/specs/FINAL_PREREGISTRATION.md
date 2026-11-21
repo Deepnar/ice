@@ -253,6 +253,21 @@ revision 15's order change only this far:
   measures, judging or reporting re-grades them. The cost of grades redone is accepted.
 Results, conditions, judges and measures are unchanged; only when grading starts moves.
 
+**Revision 18 — APPROVED by the maintainer 2026-11-21: a setup fault found, the baseline re-run.** §4's
+LoCoMo Mem0 baseline ran on an install missing two optional pieces mem0ai 2.2.1 uses when present:
+**spaCy** (`mem0ai[nlp]`) — without it Mem0 extracts no entities and does not lemmatize its keyword
+text — and **fastembed**, its BM25 encoder — without it Mem0's keyword search is disabled. So the
+LoCoMo Mem0 run searched by vector alone; its own logs said so ("fastembed not installed - BM25 keyword
+search disabled"). Found 2026-11-21 in Z4's live slice, from those log lines; the decision rests on the
+cause, not on any result. Unlike revision 16's one setting, a whole search leg was off, which weakens
+the baseline in ICE's favour. **Decision: re-run Mem0's LoCoMo baseline in full** (ingest and search,
+the wrap, answers, grades) on the completed install — mem0ai 2.2.1 unchanged, plus spaCy 3.8 with
+`en_core_web_sm` 3.8.0 and fastembed, no other package changed — after Z4's local runs. The re-run is
+the reported Mem0 result; the first run is kept, not deleted, and named in one sentence beside it.
+Graphiti stays as revision 16 recorded it. Before Z4's full run, A-Mem and Graphiti get the same check
+(every optional piece, fallback and disabled feature in their logs and installs); anything found is
+recorded as its own revision.
+
 ## 1. The system and the data are frozen
 - ICE at the commit recorded at freeze (after Z2's fix pass and the D9 simplification pass).
 - Datasets (how they are reported: §3, revised 2026-10-28): LSREP private — A, SW, LAP, ICE2 (held out; ICE2 added in revision 4)
