@@ -263,7 +263,8 @@ cause, not on any result. Unlike revision 16's one setting, a whole search leg w
 the baseline in ICE's favour. **Decision: re-run Mem0's LoCoMo baseline in full** (ingest and search,
 the wrap, answers, grades) on the completed install — mem0ai 2.2.1 unchanged, plus spaCy 3.8 with
 `en_core_web_sm` 3.8.0 and fastembed, no other package changed — after Z4's local runs. The re-run is
-the reported Mem0 result; the first run is kept, not deleted, and named in one sentence beside it.
+the reported Mem0 result; the first run is kept, never deleted or overwritten (the re-run writes new
+folders), and reported beside it — a sentence, or its own column in the LoCoMo table.
 Graphiti stays as revision 16 recorded it. Before Z4's full run, A-Mem and Graphiti get the same check
 (every optional piece, fallback and disabled feature in their logs and installs); anything found is
 recorded as its own revision.
