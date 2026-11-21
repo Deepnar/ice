@@ -705,6 +705,9 @@ class Settings(BaseSettings):
     # ⚠ probe_api_key is a CREDENTIAL. Never log it, never echo it, never write
     # it into a tracked file. `.env` is gitignored (.gitignore:5) and untracked.
     probe_api_key: str = ""
+    # A second key on the same provider: cloud calls spread over every key set
+    # (experiments/z2/profiles.KeyPool, 32 slots each). Same ⚠ CREDENTIAL rule.
+    probe_api_key_2: str = ""
     probe_api_base_url: str = ""
     probe_model: str = "deepseek-v4-flash"
 
