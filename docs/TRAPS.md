@@ -3097,3 +3097,16 @@ experiment must cover only what changes the experiment — never credentials, ho
 operator rotates. And an error message naming one cause must be raised only for that cause.** Until
 fixed (after FINAL; LSREP repo), a cloud key change while a replay is unfinished costs the in-flight
 questions; Z4's runner does not fingerprint settings.
+
+### 161. "Cannot resume" ten times — the checkpoint was fine; a blank turn failed the replay
+
+FINAL's LongMemEval-S replay logged `WARNING: gpt4_7fce9456 cannot resume (missing_source_windows);
+replaying it from turn 1` eleven times over five days (2026-11-16 → 11-21), each followed by an hour's
+replay that failed the same way, while the runner relaunched the lane forever. `oracle.run` caught every
+`ValueError` from a resume as a checkpoint refusal — but the resume had been *accepted*; the replay then
+reached a turn blank on both sides (the dataset's back-to-back empty user messages) and the fact writer
+raised. Same failure shape as **TRAPS 160**: one handler, two causes, a message naming one. What found it:
+reading `failures-0.json` and grepping the question id, not the progress meter ("99/100, left 0h04m").
+**A retry loop whose attempts all fail the same way at the same turn is a deterministic bug, not
+bad luck — count the attempts per item before letting a runner retry.** Fix and the evidence that no
+finished result was touched: PROVENANCE 2026-11-21.

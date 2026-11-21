@@ -1,3 +1,31 @@
+## 2026-11-21 — v3 FINAL: production change mid-run for LongMemEval-S blank turns
+
+**What changed, mid-FINAL.** LongMemEval-S question `gpt4_7fce9456` holds two replay turns that
+are blank on both sides (session `lme40`, turns 3 and 6: empty prompt, empty reply — the
+dataset has back-to-back empty user messages). The fact writer raised `missing_source_windows`
+on the first, rolled the turn's post-flight back, and the replay failed the question. It failed
+that way on every attempt from 2026-11-16 to 2026-11-21 (eleven resumes, each followed by a
+full replay from turn 1, ~1 h of GPU each), logged each time as "cannot resume" though the
+checkpoint was never at fault (TRAPS 161). 99 of 100 questions had finished.
+
+**The change.** `source_windows(..., allow_empty=True)` returns no windows instead of raising;
+`fact_extractor._claim_record` returns None for a turn with no text and `extract_facts` writes
+no facts, keeps the turn's post-flight, and logs `facts_skipped_empty_turn` every time.
+`reflection._slot_windows` passes `allow_empty` too (its early return already covered blank
+turns; this closes text that tokenizes to nothing). The harness's resume warning in
+`experiments/z2/oracle.py` now names both causes, and a failure that recurs from turn 1 is
+recorded as "fails from turn 1 too".
+
+**Why no finished result is affected.** The changed path runs only for a turn whose source has
+no tokens. Before the change such a turn raised, and the replay tolerates only model and
+transport failures (`worker_recovery.call`): any other error fails the question, and this one
+depends on the text alone, so it recurs on every replay. A question that reached the path
+could therefore never finish — the 99 finished questions did not reach it. No other FINAL log
+(`logs/final-run-main/*.log`: S1–S12, BEAM, repeats) contains `missing_source_windows`; only
+`local-lmes.log` does. The remaining question replays from turn 1 on the changed code.
+Three other finished questions contain blank messages (`gpt4_4edbafa2`, `gpt4_fe651585_abs`,
+`affe2881`); each is paired with text on the other side, so their turns have windows.
+
 ## 2026-10-26 — v3 Z2 run: S7–S9 complete; S10 answerer moved to local Qwen (D6c)
 
 All v3; private outputs under `logs/z2-run-main/` (gitignored). Runner `run_z2.py`, run
