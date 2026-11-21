@@ -246,9 +246,13 @@ class AMemMemory:
 
     def __init__(self, store):
         import importlib.util
+        import sys
         from vendor import fetch
         spec = importlib.util.spec_from_file_location("amem_memory_layer", fetch())
         self.mod = importlib.util.module_from_spec(spec)
+        # registered under its name, so pickle can find MemoryNote when Z4 checkpoints the notes
+        # (2026-11-21 slice: "Can't pickle MemoryNote: import of module 'amem_memory_layer' failed")
+        sys.modules[spec.name] = self.mod
         spec.loader.exec_module(self.mod)
         self.mod.FAILURES.clear()
         self.m = self.mod.AgenticMemorySystem(model_name="all-MiniLM-L6-v2", llm_backend="ollama", llm_model=LLM_MODEL)
