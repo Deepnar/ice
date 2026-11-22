@@ -41,6 +41,7 @@ import asyncio
 import hashlib
 import json
 import shutil
+import sys
 import time
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -233,6 +234,34 @@ class Mem0Memory:
         return out
 
 
+class ModelUnreachable(BaseException):
+    """A model call that could not connect, retried and still failing. A BaseException, so it passes
+    A-Mem's own `except Exception` — which would save the note EMPTY and carry on — and stops the
+    stage; the next run resumes from the last snapshot. Found 2026-11-22: in Z4's night run ~200 refused
+    calls per history wrote blank notes (no keywords, context, tags, links) into A-Mem's A and S3, and
+    nothing stopped (TRAPS 162)."""
+
+
+CONNECT_WAITS = (5, 15, 30)                        # seconds before each retry of a call that failed to connect
+
+
+def reaching(send, connect_error, timeout_error, waits=CONNECT_WAITS, sleep=time.sleep):
+    """*send* with its failed connections retried, then raised as ModelUnreachable. A timeout is not
+    one: it stays the system's own counted fallback (a reply that never ends), as does any other error."""
+    def call(**kw):
+        for wait in (*waits, None):
+            try:
+                return send(**kw)
+            except timeout_error:
+                raise
+            except connect_error as exc:
+                if wait is None:
+                    raise ModelUnreachable(f"model call failed to connect {len(waits) + 1} times: {exc}") from exc
+                print(f"WARNING: model call failed to connect ({exc}); retry in {wait}s", file=sys.stderr, flush=True)
+                sleep(wait)
+    return call
+
+
 class AMemMemory:
     """A-Mem — the memory layer its paper evaluated (WujiangXu/A-mem @ b31a1dd, MIT, pinned in
     AMEM.json and fetched by vendor.py; the agiresearch/A-mem package skips note construction).
@@ -242,11 +271,12 @@ class AMemMemory:
     question, as Graphiti and Mem0 are (its paper harness first rewrites the question into keywords
     with another model call); its own text block — each hit plus its linked notes — is the
     evidence. Every model call at temperature 0 (its default is 0.7). A failed call becomes an
-    empty JSON in its code: those fallbacks are counted and reported (stats), never hidden."""
+    empty JSON in its code: those fallbacks are counted and reported (stats), never hidden — except a
+    call that cannot connect, which is retried and then stops the stage (ModelUnreachable)."""
 
     def __init__(self, store):
         import importlib.util
-        import sys
+
         from vendor import fetch
         spec = importlib.util.spec_from_file_location("amem_memory_layer", fetch())
         self.mod = importlib.util.module_from_spec(spec)
@@ -254,6 +284,8 @@ class AMemMemory:
         # (2026-11-21 slice: "Can't pickle MemoryNote: import of module 'amem_memory_layer' failed")
         sys.modules[spec.name] = self.mod
         spec.loader.exec_module(self.mod)
+        import litellm
+        self.mod.completion = reaching(self.mod.completion, litellm.APIConnectionError, litellm.Timeout)
         self.mod.FAILURES.clear()
         self.m = self.mod.AgenticMemorySystem(model_name="all-MiniLM-L6-v2", llm_backend="ollama", llm_model=LLM_MODEL)
         llm, self.calls = self.m.llm_controller.llm, 0

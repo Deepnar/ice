@@ -4,6 +4,8 @@ half-built stores wiped, and search (no ICE) split from the wrap in ICE's frame,
 
 import importlib.util
 
+import pytest
+
 from experiments.z2 import read_passes as R
 
 spec = importlib.util.spec_from_file_location("run_baseline", "experiments/final/baselines/run_baseline.py")
@@ -198,3 +200,37 @@ def test_the_search_meter_counts_sessions_ingested_and_questions_searched(tmp_pa
     (d / "ingested.json").write_text("{}")
     (d / "hits" / "q1.json").write_text("{}")
     assert stage.done(None) == 20 and stage.total(None) == 19 + F.HISTORIES["LOCOMO-conv-26"].planned_asks
+
+
+def test_a_call_that_cannot_connect_is_retried_then_stops_past_the_systems_own_fallback():
+    class Refused(Exception):
+        pass
+
+    class TimedOut(Exception):
+        pass
+
+    def guarded(failures, error):
+        calls, waits = [], []
+
+        def send(**kw):
+            calls.append(kw)
+            if len(calls) <= failures:
+                raise error("[Errno 111] Connection refused")
+            return "reply"
+        return B.reaching(send, Refused, TimedOut, waits=(5, 15, 30), sleep=waits.append), calls, waits
+
+    call, calls, waits = guarded(2, Refused)                 # a blip: retried, then answered
+    assert call(model="m") == "reply" and len(calls) == 3 and waits == [5, 15]
+
+    call, calls, waits = guarded(9, Refused)                 # still refused: stops, past `except Exception`
+    with pytest.raises(B.ModelUnreachable, match="4 times"):
+        try:
+            call(model="m")
+        except Exception:                                    # what A-Mem's own code does: save it empty
+            pytest.fail("ModelUnreachable must not be caught as an ordinary failure")
+    assert len(calls) == 4 and waits == [5, 15, 30]
+
+    call, calls, waits = guarded(9, TimedOut)                # a runaway reply stays the system's own fallback
+    with pytest.raises(TimedOut):
+        call(model="m")
+    assert len(calls) == 1 and waits == []
