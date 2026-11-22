@@ -3110,3 +3110,22 @@ reading `failures-0.json` and grepping the question id, not the progress meter (
 **A retry loop whose attempts all fail the same way at the same turn is a deterministic bug, not
 bad luck — count the attempts per item before letting a runner retry.** Fix and the evidence that no
 finished result was touched: PROVENANCE 2026-11-21.
+
+### 162. A baseline's own "empty on failure" wrote blank notes for 13 minutes — and a snapshot kept them
+
+Z4's night run (2026-11-22, 02:42 → 02:55): A-Mem's histories A and S3 got `[Errno 111] Connection
+refused` on ~225 and ~201 model calls. A-Mem's vendored controller catches every exception and returns an
+empty JSON, so each failed note was saved with no keywords, context or tags and no evolution — and the stage
+went on, faster than before, because a refused call returns at once. It reached the exchange-100 snapshot
+with the blank notes inside, and the next morning's run resumed from it: `done.json` fallbacks A 203,
+S3 162 (17–20 % of calls) against 0.4–1.7 % on every other history. Mem0 had a stop for this (`ollama_up`
+→ "Ollama is down"); A-Mem never raised, so the stop never ran. Ollama stayed up and other calls from the
+same process kept succeeding through the token recorder; each history's refusals started right after one
+`Server disconnected without sending a response` on a call ending at exactly 180 s (its timeout).
+Root cause NOT reproduced (a fake upstream dropping a call at the timeout boundary left later calls fine).
+What found it: the `fallbacks` counter per history read side by side, then the error lines in the stage log
+counted by kind and placed against the resume line. **A system that turns failure into a plausible empty
+value needs its stop added from OUTSIDE, at the call — the harness's own guard only sees what raises.**
+Fix: `run_baseline.reaching` wraps A-Mem's `completion` — a failed connection is retried (5, 15, 30 s),
+then raises `ModelUnreachable` (a BaseException, past A-Mem's `except Exception`), stopping the stage with
+no snapshot written; timeouts stay A-Mem's counted fallback. A and S3 are re-run from exchange 1.
