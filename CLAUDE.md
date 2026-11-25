@@ -272,6 +272,12 @@ Package/deps are managed with **uv** (Python 3.11.9, pinned in `.python-version`
 Always run project code through `uv run`, **from the repo root** (model paths and
 `.env` resolve relative to it — see TRAPS #10).
 
+**⚠ Commands handed to the maintainer run in their interactive zsh, where `grep` is
+`rg`, `cat` is `bat` and `ls` is `eza`.** grep's flags break there: `grep -E -- …` in a
+`--only "$(…)"` list made ripgrep error, the list came out empty and the runner started
+nothing (2026-11-25). In any command meant to be pasted, write `command grep` /
+`command cat` / `command ls`. The agent's own Bash tool is not affected.
+
 ```bash
 ./ice          # start everything: docker postgres, uvicorn proxy; tails logs
 ./stop_ice     # stop all services
