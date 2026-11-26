@@ -60,6 +60,14 @@ is LSREP's evolving answer key: a question asked twice at two checkpoints may ha
   window set **explicitly to its full 131,072 tokens** (an Ollama tag `gemma4-e4b-z4` with
   `PARAMETER num_ctx 131072`, same weights) and recorded. Ollama's default here is 32,768, and Ollama
   **cuts an over-window prompt silently** — so the setting is ours to fix, never left to the server.
+- **Thinking.** Gemma 4 thinks before answering unless a call turns it off, and decides per prompt
+  whether to. ICE's background calls and Graphiti's calls set `reasoning_effort: "none"`
+  (`lsrep.GRAPHITI_REASONING_EFFORT`); A-Mem's call path (LiteLLM → `/api/generate`) elicits none.
+  Mem0 runs through its own Ollama client unmodified, which passes no thinking setting (Mem0 2.2.1's
+  `reasoning_effort` option is not sent to Ollama), so Gemma's default — thinking on — applies to
+  Mem0. Mem0 spends more inference per write than the other systems; its recorded output tokens may
+  exclude the thinking and are corrected by a sampled replay before any efficiency figure.
+  (PROVENANCE 2026-11-26.)
 - **Embedders:** each system's own documented local one (Graphiti, Mem0: `nomic-embed-text` via
   Ollama; A-Mem: `all-MiniLM-L6-v2` on CPU), as in FINAL's LoCoMo run. Library versions: the
   `experiments/final/baselines/uv.lock` pins.

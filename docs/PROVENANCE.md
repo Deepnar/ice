@@ -1,3 +1,31 @@
+## 2026-11-26 — v3 Z4: Graphiti re-run with thinking off; Mem0 keeps the model's default
+
+- Gemma 4 (`gemma4-e4b-z4`) thinks before answering unless the call turns it off, and decides
+  per prompt (trivial prompts skip it, so only real prompts settle it). Checked with each system's
+  real prompts and exact call path on S3 exchanges 1–4 (synthetic):
+  - ICE's background calls: off (`reasoning_effort "none"`, `src/workers/bg_client_factory.py`).
+  - A-Mem (vendor `LiteLLMController`, LiteLLM `ollama/` → `/api/generate`, format = schema,
+    temperature 0): no thinking (~100 tokens, ~1.5 s per call).
+  - Mem0 (its own Ollama client → `/api/chat`, format json, no think parameter; Mem0 2.2.1's
+    `reasoning_effort` option is not sent to Ollama): thinking on, 1,873–3,270 thinking characters
+    per extraction call.
+  - Graphiti (OpenAI-compatible `/v1`, json_schema): thinking on, ~570 generated tokens per call
+    (Ollama-side median, Graphiti-only window) for answers of median ~21 reported tokens.
+- Graphiti's thinking-on Z4 outputs (LAP complete; S7, S3, SW, A partial) moved unused to
+  `logs/z4-superseded/graphiti-thinking-on_2026-11-26/` (with the four lanes' state files).
+  Graphiti re-run from the start with `reasoning_effort "none"` (`lsrep.GRAPHITI_REASONING_EFFORT`;
+  each `done.json`'s stats record it). Check: 10 S3 exchanges, median 14 generated tokens per call,
+  ~10 s per exchange (thinking on: ~50 s per exchange, 21 Nov slice, GPU alone); 0 output repairs.
+  First 5 min of the four relaunched lanes: median 33 generated tokens per call.
+- Mem0 was not re-run. It ran through its own Ollama client unchanged, which leaves the model's
+  default, thinking on, so Mem0 received more inference per call than ICE, A-Mem and Graphiti.
+- ⚠ Token counts: with a JSON format constraint Ollama's reported output count can exclude the
+  thinking (a test call reported 43 tokens beside 1,147 thinking characters; via `/v1` json_schema,
+  32 beside 1,745), so Mem0's recorded output tokens may leave its thinking out. To be measured by
+  a sampled replay before any efficiency figure uses them, and labelled as an estimate.
+- Not in Z4: FINAL's LoCoMo Graphiti baseline (`run_baseline.py`, unchanged) also ran with
+  Gemma's default thinking on.
+
 ## 2026-11-21 — v3 FINAL: production change mid-run for LongMemEval-S blank turns
 
 **What changed, mid-FINAL.** LongMemEval-S question `gpt4_7fce9456` holds two replay turns that
