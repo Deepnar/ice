@@ -50,7 +50,13 @@ Z4_MODEL, WINDOW = "gemma4-e4b-z4", 131_072          # FINAL's gemma4:e4b, its f
 # Every system's LLM work at temperature 0, as ICE's own background calls (maintainer, 2026-11-14):
 # the model is already substituted, so its decoding is held fixed — only the memory differs.
 TEMPERATURE = 0
-RETRIES = (5, 30, 120)                                 # seconds before each retry of one exchange
+# Gemma 4 thinks before answering unless a call turns it off, and it decides per prompt. ICE's
+# background calls turn it off (src/workers/bg_client_factory.py: reasoning_effort "none"); A-Mem's
+# call path (LiteLLM -> /api/generate) does not elicit it. Graphiti's OpenAI-compatible calls did think
+# (~570 generated tokens per call, mostly hidden; maintainer 2026-11-26: Graphiti re-run without it).
+# Mem0 is run through its own Ollama client unchanged, which leaves the model's default (thinking on).
+GRAPHITI_REASONING_EFFORT = "none"
+RETRIES = (5, 30, 120)                                # seconds before each retry of one exchange
 # A-Mem calls LiteLLM with no timeout, so a reply that never ends (its JSON looping on repeated tags)
 # waited LiteLLM's default 600 s; A-Mem then stores the note unevolved and counts the fallback. The
 # slice (2026-11-22): 498 calls ended in <= 22.6 s, 2 hung to 600 s. 180 s ends a hung call sooner
@@ -97,7 +103,20 @@ def labelled(msgs):
 # changes; only its own record is read.
 
 class Graphiti(B.GraphitiMemory):
-    """Source: each fact's own episode list (Graphiti keeps every episode a fact was drawn from)."""
+    """Source: each fact's own episode list (Graphiti keeps every episode a fact was drawn from).
+    Every model call goes out with reasoning_effort GRAPHITI_REASONING_EFFORT (thinking off)."""
+
+    def __init__(self, store):
+        super().__init__(store)
+        create = self.g.llm_client.client.chat.completions.create
+
+        async def no_thinking(*args, **kwargs):
+            kwargs["extra_body"] = {**(kwargs.get("extra_body") or {}), "reasoning_effort": GRAPHITI_REASONING_EFFORT}
+            return await create(*args, **kwargs)
+        self.g.llm_client.client.chat.completions.create = no_thinking
+
+    def stats(self):
+        return dict(super().stats(), reasoning_effort=GRAPHITI_REASONING_EFFORT)
 
     async def add(self, when, sid, msgs):
         await super().add(when, sid, labelled(msgs))
