@@ -87,6 +87,13 @@ is LSREP's evolving answer key: a question asked twice at two checkpoints may ha
 
 - An exchange a system cannot ingest is retried 3 times, then **recorded as skipped with its reason**;
   ingestion continues. Reported per system and history: exchanges ingested / skipped / cut.
+- **A hang is a failure too** (maintainer, 2026-11-28). A step that runs 20 min with no model reply
+  and no step finished is ended from outside: the search runs in a worker process under a supervisor,
+  which kills it, records the step (`hung.jsonl`) and restarts it from the last snapshot. A step hung
+  twice is not tried again — an exchange is recorded as skipped (`hung: …`), a search is saved as an
+  empty hit marked `failed` (graded as retrieved nothing). Reported per history in `done.json`
+  (`hangs`, `searches_hung`). A hung store open or snapshot save cannot be skipped: it stops the
+  stage. (PROVENANCE 2026-11-28; TRAPS 163.)
 - **Cuts are counted, not assumed absent:** the runner captures the Ollama server log for the whole
   run (the journal keeps ~30 minutes here) and counts requests logged `truncated = 1` per stage; each
   exchange's size is also counted before it is handed over.

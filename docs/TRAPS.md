@@ -3129,3 +3129,18 @@ value needs its stop added from OUTSIDE, at the call — the harness's own guard
 Fix: `run_baseline.reaching` wraps A-Mem's `completion` — a failed connection is retried (5, 15, 30 s),
 then raises `ModelUnreachable` (a BaseException, past A-Mem's `except Exception`), stopping the stage with
 no snapshot written; timeouts stay A-Mem's counted fallback. A and S3 are re-run from exchange 1.
+
+### 163. A hang never fails, so "retried, then skipped" never ran — and every restart walked back into it
+
+Z4's Graphiti lanes B and ICE2 (2026-11-27/28) sat for hours at 100% of one core with no model call. Kuzu
+(Graphiti's embedded graph) threw an internal `unordered_map::at` on an FTS edge query, and the next query
+spun forever. The harness had a careful failure rule — retry 3 times, then record the exchange as skipped —
+but a hang raises nothing, so the rule never fired; `asyncio` cannot interrupt a call spinning in native
+code. Worse, a restart goes back to the last snapshot (a session end), so each manual restart replayed the
+same ~25 exchanges into the same place: B kept no progress from 01:53 to 14:30 across two restarts.
+What found it: the token log's last-write age per lane (B 84 min, ICE2 40 min, S1 seconds) beside the
+processes' CPU (B and ICE2 at a full core) — busy, silent, and stuck. **A failure rule only covers failures
+that raise. A step that can hang needs a clock outside the process that can kill it, and the record of what
+hung must survive the restart, or the restart just replays the hang.** Fix: `lsrep.supervise` — the search
+runs in a worker; 20 min with no model reply and no step finished, the worker is killed, the step written to
+`hung.jsonl`, and a step hung twice is skipped (spec Z4 §5; PROVENANCE 2026-11-28).

@@ -1,3 +1,29 @@
+## 2026-11-28 — v3 Z4: Graphiti's hangs end from outside; a step hung twice is skipped
+
+- Graphiti on its embedded Kuzu graph hangs: a query fails with Kuzu's internal error
+  `unordered_map::at` (an FTS edge search, `QUERY_FTS_INDEX` on `RelatesToNode_`, its source-node
+  list holding one uuid twice), and the next query spins one core at 100% with no model call, for
+  hours. Seen on B (9 starts since 27 Nov 14:29; its last snapshot, exchange 575, is from 28 Nov
+  01:53, and the two restarts since replayed from it and hung again within 576–601) and ICE2
+  (exchange 296 failed 3 times with that error, then hung; snapshot 275 from 28 Nov 03:23). Some failures recover on the in-process retry (B's
+  533, 539, …), so it is not every error that hangs. Root cause in Kuzu not chased.
+- `lsrep.py search` now runs in a worker process under a supervisor (spec §5 "A hang is a failure
+  too"): 20 min with no model reply and no step finished, the worker is killed, the step written to
+  `hung.jsonl`, the worker restarted from the last snapshot; a step hung twice is skipped (an
+  exchange: `skipped.jsonl`, reason `hung: …`; a search: an empty hit with `failed`). The 20 min:
+  every Z4 Graphiti token log's gaps between replies, 99.9% under 2 min, longest healthy ~10 min.
+  The heartbeat is touched on every httpx reply in the worker (observes only; checked on Graphiti's
+  OpenAI embedder and Mem0's Ollama client).
+- Also fixed: on resume, skip records past the restored snapshot are dropped (their exchanges are
+  retried), so an exchange is never counted skipped twice or skipped while the store holds it. No
+  Z4 history had a skip record when this landed, so no earlier count changes.
+- Validated: `tests/smoke/test_z4_lsrep.py` 38/38 (new: a real spinning process killed, recorded and
+  restarted; 3 hangs on one step stop; hung exchange/search/save; a skip past the snapshot); the real
+  path once — supervisor, worker and Graphiti on S1 exchanges 1–3 (`done.json` hangs 0, heartbeat at
+  step 3); a crashing worker still exits non-zero to the runner.
+- B and ICE2 resume from their snapshots (575 and 275) under the new harness; Graphiti's lanes are
+  otherwise unchanged.
+
 ## 2026-11-26 — v3 Z4: Graphiti re-run with thinking off; Mem0 keeps the model's default
 
 - Gemma 4 (`gemma4-e4b-z4`) thinks before answering unless the call turns it off, and decides
