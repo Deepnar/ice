@@ -61,8 +61,11 @@ TEMPERATURE = 0
 # background calls turn it off (src/workers/bg_client_factory.py: reasoning_effort "none"); A-Mem's
 # call path (LiteLLM -> /api/generate) does not elicit it. Graphiti's OpenAI-compatible calls did think
 # (~570 generated tokens per call, mostly hidden; maintainer 2026-11-26: Graphiti re-run without it).
-# Mem0 is run through its own Ollama client unchanged, which leaves the model's default (thinking on).
+# Mem0's own Ollama client passes no thinking setting (Mem0 2.2.1's reasoning_effort option is not sent
+# to Ollama), so it thought on every call (maintainer 2026-11-28: Mem0 re-run without it, think=False
+# on its client's chat call — Ollama's own switch, the same "off" as ICE's reasoning_effort "none").
 GRAPHITI_REASONING_EFFORT = "none"
+MEM0_THINK = False
 RETRIES = (5, 30, 120)                                # seconds before each retry of one exchange
 # A-Mem calls LiteLLM with no timeout, so a reply that never ends (its JSON looping on repeated tags)
 # waited LiteLLM's default 600 s; A-Mem then stores the note unevolved and counts the fallback. The
@@ -157,10 +160,21 @@ class Mem0(B.Mem0Memory):
     """Mem0's own use: it remembers facts about its user, from the user's and assistant's messages.
     Source: its own history of each memory (every ADD and UPDATE), stamped with the clock session_clock
     sets to the exchange's time — FINAL's clock gives every exchange its own time, so a stamp names
-    exactly one exchange (turn_at, set by the loop)."""
+    exactly one exchange (turn_at, set by the loop). Every model call goes out with think=MEM0_THINK."""
 
     USER = "user"
     turn_at = {}                                   # exchange time (UTC isoformat) -> turn
+
+    def __init__(self, store):
+        super().__init__(store)
+        chat = self.m.llm.client.chat
+
+        def no_thinking(*args, **kwargs):
+            return chat(*args, **{**kwargs, "think": MEM0_THINK})
+        self.m.llm.client.chat = no_thinking
+
+    def stats(self):
+        return dict(think=MEM0_THINK)
 
     async def add(self, when, sid, msgs):
         import mem0.configs.prompts
