@@ -20,6 +20,12 @@ retried, then recorded in skipped.jsonl with its reason (a result about the syst
 it) — unless Ollama itself is down, or SKIP_RUN exchanges fail in a row: then the stage stops
 loudly, because a skip that fires on everything is an outage, not a result.
 
+A step that HANGS cannot be ended from inside (Graphiti's Kuzu spins at 100% CPU after an internal
+error). So `search` runs in a worker process under a supervisor: STALL_MINUTES with no model reply and
+no step finished, and the worker is killed, the hung step recorded in hung.jsonl, and the worker
+restarted from the last snapshot. A step hung HANG_TRIES times is not tried again: an exchange is
+skipped (skipped.jsonl, as above), a search saved as an empty hit marked `failed`.
+
     cd experiments/final/baselines
     UV_PROJECT_ENVIRONMENT=$PWD/.venv uv run --no-sync python lsrep.py search --system mem0 \\
         --history S3 --asks <asks.json> --out <dir>
@@ -34,6 +40,7 @@ import json
 import os
 import pickle
 import shutil
+import subprocess
 import sys
 import time
 import urllib.request
@@ -63,6 +70,14 @@ RETRIES = (5, 30, 120)                                # seconds before each retr
 # with the same outcome, and cuts no call the slice saw finish.
 AMEM_TIMEOUT = 180
 SKIP_RUN = 5                                           # this many skipped in a row: stop, it is an outage
+# A hang (2026-11-27/28: Graphiti's Kuzu threw `unordered_map::at`, then its next query spun at 100%
+# CPU — B and ICE2 sat for hours with no model call, and every restart replayed into the same place).
+# Healthy Graphiti lanes went at most ~10 min between model replies (all Z4 token logs, 2026-11-28;
+# 99.9% of gaps under 2 min), so 20 min with no reply and no step finished is a hang, never a slow step.
+STALL_MINUTES = 20
+HANG_TRIES = 2                                         # a step hung this often is skipped, not tried again
+POLL_SECONDS = 15
+BEAT, HUNG = "heartbeat.json", "hung.jsonl"
 
 
 def exchanges(history, originals):
@@ -329,13 +344,114 @@ async def ingest(memory, turn, when, msgs, d):
             if not ollama_up():
                 raise RuntimeError(f"Ollama is down at exchange {turn}; stopping (resume continues from the snapshot)") from exc
             if wait is None:
-                reason = f"{type(exc).__name__}: {exc}"[:500]
-                with open(d / "skipped.jsonl", "a") as f:
-                    f.write(json.dumps(dict(turn=turn, reason=reason)) + "\n")
-                print(f"WARNING: exchange {turn} skipped after {len(RETRIES)} retries: {reason}", file=sys.stderr, flush=True)
-                return reason
+                return skip(d, turn, f"{type(exc).__name__}: {exc}"[:500], f"after {len(RETRIES)} retries")
             print(f"WARNING: exchange {turn} failed ({type(exc).__name__}); retry in {wait}s", file=sys.stderr, flush=True)
             await asyncio.sleep(wait)
+
+
+def skip(d, turn, reason, how):
+    with open(d / "skipped.jsonl", "a") as f:
+        f.write(json.dumps(dict(turn=turn, reason=reason)) + "\n")
+    print(f"WARNING: exchange {turn} skipped {how}: {reason}", file=sys.stderr, flush=True)
+    return reason
+
+
+def skipped_upto(d, start):
+    """On resume: only the skips the restored store already reflects, one per exchange. A skip after
+    the snapshot belongs to the part that was dropped — its exchange is tried again — so keeping it
+    would count an exchange skipped that the store may end up holding, or count it twice."""
+    path = d / "skipped.jsonl"
+    if not path.exists():
+        return
+    kept = {}
+    for line in path.read_text().splitlines():
+        s = json.loads(line)
+        if s["turn"] <= start:
+            kept[s["turn"]] = s
+    path.write_text("".join(json.dumps(s) + "\n" for s in kept.values()))
+
+
+def beat(d, phase, key):
+    """The supervisor's clock: the step now running. Rewritten at every step, touched at every model reply."""
+    B.write_json(d / BEAT, dict(phase=phase, key=key, pid=os.getpid()))
+
+
+def beat_on_replies(path):
+    """Touch the heartbeat at every HTTP reply in this process: every system's LLM and embedder calls go
+    through httpx (OpenAI's and Ollama's clients, LiteLLM). It only observes — no request or reply changes."""
+    import httpx
+
+    def touch():
+        try:
+            os.utime(path)
+        except OSError:
+            pass
+
+    plain, pooled = httpx.Client.send, httpx.AsyncClient.send
+
+    def send(self, *a, **k):
+        reply = plain(self, *a, **k)
+        touch()
+        return reply
+
+    async def asend(self, *a, **k):
+        reply = await pooled(self, *a, **k)
+        touch()
+        return reply
+
+    httpx.Client.send, httpx.AsyncClient.send = send, asend
+
+
+def hangs(d):
+    """{(phase, key): times that step hung}, from the supervisor's record."""
+    path, out = d / HUNG, {}
+    for line in (path.read_text().splitlines() if path.exists() else []):
+        h = json.loads(line)
+        out[(h["phase"], str(h["key"]))] = out.get((h["phase"], str(h["key"])), 0) + 1
+    return out
+
+
+def hung_out(hung, phase, key):
+    """None, or why this step is not tried again."""
+    n = hung.get((phase, str(key)), 0)
+    return f"hung: no model reply for {STALL_MINUTES} min, {n} times" if n >= HANG_TRIES else None
+
+
+def supervise(argv, d):
+    """Run the search in a worker process; restart it when it hangs. Returns the worker's exit code
+    once it ends on its own (done, or a loud stop)."""
+    import signal
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))    # a runner's stop ends the worker too, never orphans it
+    d.mkdir(parents=True, exist_ok=True)
+    path = d / BEAT
+    while True:
+        B.write_json(path, dict(phase="start", key="-", pid=None))
+        worker = subprocess.Popen([sys.executable, str(Path(__file__).resolve()), *argv, "--worker"])
+        try:
+            while worker.poll() is None:
+                time.sleep(POLL_SECONDS)
+                idle = time.time() - path.stat().st_mtime
+                if idle < STALL_MINUTES * 60 or worker.poll() is not None:
+                    continue
+                step = json.loads(path.read_text())
+                worker.kill()
+                worker.wait()
+                with open(d / HUNG, "a") as f:
+                    f.write(json.dumps(dict(phase=step["phase"], key=step["key"], idle_minutes=round(idle / 60, 1),
+                                            at=time.strftime("%Y-%m-%d %H:%M:%S"))) + "\n")
+                print(f"WARNING: {step['phase']} {step['key']} hung ({idle / 60:.0f} min with no model reply); "
+                      "worker killed, restarting from the last snapshot", file=sys.stderr, flush=True)
+                if hangs(d)[(step["phase"], str(step["key"]))] > HANG_TRIES:   # past skipping: a step that cannot be
+                    print(f"ERROR: {step['phase']} {step['key']} hung {HANG_TRIES + 1} times; stopping",  # skipped
+                          file=sys.stderr, flush=True)
+                    return 3
+                break
+            else:
+                return worker.returncode
+        finally:
+            if worker.poll() is None:
+                worker.kill()
+                worker.wait()
 
 
 def sliced(turns, asks, limit):
@@ -364,13 +480,22 @@ async def search(system, history, originals, asks, out, check_model=True, limit=
     at = by_checkpoint(asks, ends)
     d.mkdir(parents=True, exist_ok=True)
     store = Store(system, d, {when.astimezone(timezone.utc).isoformat(): turn for turn, when, _ in turns})
+    beat(d, "open", "-")
+    if why := hung_out(hangs(d), "open", "-"):
+        raise RuntimeError(f"opening the store {why}; stopping")
     start = await store.restore()
+    skipped_upto(d, start)
+    hung = hangs(d)
     print(json.dumps(dict(history=history, system=system, resumed_after=start or None)), flush=True)
     started, skipped_in_row = time.time(), 0
     for turn, when, msgs in turns:
         if turn <= start:
             continue
-        reason = await ingest(store.memory, turn, when, msgs, d) if msgs else None
+        beat(d, "ingest", turn)
+        if why := hung_out(hung, "ingest", turn):
+            reason = skip(d, turn, why, "without a try")
+        else:
+            reason = await ingest(store.memory, turn, when, msgs, d) if msgs else None
         skipped_in_row = skipped_in_row + 1 if reason else 0
         if skipped_in_row >= SKIP_RUN:
             raise RuntimeError(f"{SKIP_RUN} exchanges skipped in a row (last: {reason}); stopping — an outage, not a result")
@@ -380,18 +505,28 @@ async def search(system, history, originals, asks, out, check_model=True, limit=
         for ask in at.get(turn, []):
             path = d / "hits" / f"{ask['id']}.json"
             if not path.exists():
-                pieces = await store.memory.search(ask["question"])
+                beat(d, "search", ask["id"])
+                failed = hung_out(hung, "search", ask["id"])
+                if failed:                         # a system that hangs on a search returns nothing for it
+                    print(f"WARNING: search {ask['id']} saved empty: {failed}", file=sys.stderr, flush=True)
+                pieces = [] if failed else await store.memory.search(ask["question"])
                 B.write_json(path, dict(policy=POLICY, history=history, system=system, ask_id=ask["id"],
                                         checkpoint=turn, question=ask["question"],
                                         memories=[p["text"] for p in pieces],
-                                        sources=[p["source_turns"] for p in pieces]))
+                                        sources=[p["source_turns"] for p in pieces],
+                                        **(dict(failed=failed) if failed else {})))
+        beat(d, "save", turn)
+        if why := hung_out(hung, "save", turn):
+            raise RuntimeError(f"saving the snapshot at {turn} {why}; stopping")
         await store.save(turn)
     skipped = [json.loads(line) for line in (d / "skipped.jsonl").read_text().splitlines()] \
         if (d / "skipped.jsonl").exists() else []
+    searches_hung = sorted(p.stem for p in (d / "hits").glob("*.json") if "failed" in json.loads(p.read_text()))
     # a rough size (characters / 4); the cuts themselves are counted from Ollama's own log by the runner
     over_window = [turn for turn, _, msgs in turns if sum(len(m["content"]) for m in msgs) // 4 > WINDOW]
     B.write_json(d / "done.json", dict(policy=POLICY, system=system, history=history, model=Z4_MODEL, window=WINDOW,
-                                       exchanges=len(turns), limit=limit, skipped=len(skipped), over_window_estimate=over_window,
+                                       exchanges=len(turns), limit=limit, skipped=len(skipped), searches_hung=searches_hung,
+                                       hangs=sum(hangs(d).values()), over_window_estimate=over_window,
                                        questions=sum(len(v) for v in at.values()), checkpoints=len(at),
                                        last_part_seconds=round(time.time() - started, 1), stats=B.stats(store.memory)))
 
@@ -425,10 +560,15 @@ def main() -> int:
         if phase == "wrap":
             p.add_argument("--search", type=Path, required=True, help="the search phase's --out")
             p.add_argument("--ice-units", type=Path, required=True, help="FINAL's read folder (recent_only units)")
+        else:
+            p.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)   # set by supervise()
     args = parser.parse_args()
+    if args.phase == "search" and not args.worker:
+        return supervise(sys.argv[1:], args.out / "instances" / args.history)
     from experiments.z2.histories import HISTORIES
     asks = json.loads(args.asks.read_text())
     if args.phase == "search":
+        beat_on_replies(args.out / "instances" / args.history / BEAT)
         originals = json.loads(HISTORIES[args.history].path("originals").read_text())
         asyncio.run(search(args.system, args.history, originals, asks, args.out, limit=args.limit))
     else:

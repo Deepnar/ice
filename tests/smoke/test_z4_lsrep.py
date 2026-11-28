@@ -412,3 +412,86 @@ def test_lanes_split_every_history_once_per_system_and_fill_only():
     argv = Z4.with_lane_stages(["run_z4.py", "run", "--name", "main", "--lane", "mem0_a"])
     assert argv[-2:] == ["--only", ",".join(keys)]
     assert Z4.with_lane_stages(["x", "run", "--lane", "cloud", "--only", "a"]) == ["x", "run", "--lane", "cloud", "--only", "a"]
+
+
+def hang(d, phase, key, times):
+    d.mkdir(parents=True, exist_ok=True)
+    with open(d / L.HUNG, "a") as f:
+        for _ in range(times):
+            f.write(json.dumps(dict(phase=phase, key=key, idle_minutes=20.0, at="t")) + "\n")
+
+
+def test_an_exchange_that_hung_twice_is_skipped_once_is_tried_again(tmp_path, fakes):
+    rows, asks = history()
+    hang(tmp_path / "a/instances/H", "ingest", 5, L.HANG_TRIES)
+    hang(tmp_path / "a/instances/H", "ingest", 7, L.HANG_TRIES - 1)
+    run("fakedisk", tmp_path / "a", rows, asks)
+    d = tmp_path / "a/instances/H"
+    skipped = [json.loads(x) for x in (d / "skipped.jsonl").read_text().splitlines()]
+    assert [s["turn"] for s in skipped] == [5] and skipped[0]["reason"].startswith("hung")
+    assert held("fakedisk", tmp_path / "a") == [f"turn-{i}" for i in range(1, 10) if i != 5]
+    done = json.loads((d / "done.json").read_text())
+    assert done["skipped"] == 1 and done["hangs"] == 2 * L.HANG_TRIES - 1 and done["searches_hung"] == []
+
+
+def test_a_search_that_hung_twice_is_saved_empty_and_marked(tmp_path, fakes):
+    rows, asks = history()
+    hang(tmp_path / "instances/H", "search", "f6@6#0", L.HANG_TRIES)
+    run("fakedisk", tmp_path, rows, asks)
+    hit = json.loads((tmp_path / "instances/H/hits/f6@6#0.json").read_text())
+    assert hit["memories"] == [] and hit["sources"] == [] and hit["failed"].startswith("hung")
+    assert hits(tmp_path)["ctl@6"] == [f"turn-{i}" for i in range(1, 7)]       # the other ask at 6 is searched
+    assert json.loads((tmp_path / "instances/H/done.json").read_text())["searches_hung"] == ["f6@6#0"]
+
+
+def test_a_saving_step_that_hung_twice_stops_the_stage(tmp_path, fakes):
+    rows, asks = history()
+    hang(tmp_path / "instances/H", "save", 6, L.HANG_TRIES)
+    with pytest.raises(RuntimeError, match="saving the snapshot at 6"):
+        run("fakedisk", tmp_path, rows, asks)
+
+
+@pytest.mark.parametrize("system", ["fakedisk", "fakemem"])
+def test_a_skip_after_the_snapshot_is_dropped_on_resume_so_nothing_counts_twice(tmp_path, fakes, system):
+    rows, asks = history()
+    FAIL["turn-5"] = "bad"
+    FAIL["turn-6"] = "stop"                      # killed before the snapshot at 6: 4 and 5 are replayed
+    with pytest.raises(Stop):
+        run(system, tmp_path, rows, asks)
+    FAIL.clear()                                 # on the rerun exchange 5 goes in
+    run(system, tmp_path, rows, asks)
+    assert held(system, tmp_path) == [f"turn-{i}" for i in range(1, 10)]
+    assert json.loads((tmp_path / "instances/H/done.json").read_text())["skipped"] == 0
+
+
+WORKER = '''
+import json, sys, time
+from pathlib import Path
+d = Path(sys.argv[1]); runs = d / "runs"
+n = int(runs.read_text()) + 1 if runs.exists() else 1
+runs.write_text(str(n))
+(d / "heartbeat.json").write_text(json.dumps(dict(phase="ingest", key=7, pid=0)))
+if n <= int(sys.argv[2]):
+    while True:                                  # spins at full CPU with no reply, as Kuzu did
+        pass
+print("worker done", flush=True)
+'''
+
+
+@pytest.mark.parametrize("hangs_before,code", [(0, 0), (1, 0), (3, 3)])
+def test_the_supervisor_kills_a_spinning_worker_records_the_step_and_restarts(tmp_path, monkeypatch, hangs_before, code):
+    import signal
+    script = tmp_path / "worker.py"
+    script.write_text(WORKER)
+    monkeypatch.setattr(L, "__file__", str(script))
+    monkeypatch.setattr(L, "STALL_MINUTES", 0.03)                     # ~2 s
+    monkeypatch.setattr(L, "POLL_SECONDS", 0.2)
+    before = signal.getsignal(signal.SIGTERM)
+    try:
+        got = L.supervise([str(tmp_path), str(hangs_before)], tmp_path)
+    finally:
+        signal.signal(signal.SIGTERM, before)
+    hung = [json.loads(x) for x in (tmp_path / L.HUNG).read_text().splitlines()] if hangs_before else []
+    assert got == code
+    assert len(hung) == hangs_before and all((h["phase"], h["key"]) == ("ingest", 7) for h in hung)
+    assert int((tmp_path / "runs").read_text()) == hangs_before + (code == 0)
