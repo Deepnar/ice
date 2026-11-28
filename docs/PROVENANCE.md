@@ -1,3 +1,21 @@
+## 2026-11-28 — v3 Z4: Mem0 re-run with thinking off
+
+- Maintainer's call (2026-11-28), reversing the 2026-11-26 "Mem0 not re-run": Mem0 goes through Z4
+  again with thinking off, so every system's model work — ICE, Graphiti, A-Mem, Mem0 — is decoded
+  the same way (temperature 0, no thinking).
+- How: `lsrep.Mem0` wraps its Ollama client's `chat` and sends `think=False` (`MEM0_THINK`; each
+  `done.json`'s stats carry `think`). Mem0's code and prompts are unchanged. FINAL's LoCoMo Mem0 path
+  (`run_baseline.Mem0Memory`) is untouched.
+- Check on real prompts (S3 exchanges 1–3, `gemma4-e4b-z4`): with the switch, 3 calls, 0 thinking
+  characters (737 / 159 / 349 output tokens, 8–15 s each, GPU shared with Graphiti B); without it,
+  the same first call thought for 2,106 characters. Z4 tests 59/59.
+- The thinking-on run — all 14 histories' search + wrap stages, their 28 cloud answer and grade
+  stages, logs, token records, cut counts, lane state and locks (174 items) — moved unused to
+  `logs/z4-superseded/mem0-thinking-on_2026-11-28/`. Mem0's Z4 restarts from exchange 1 in three
+  lanes (2,328 / 2,320 / 2,221 exchanges), beside Graphiti's last history (B) on the same tag.
+- The owed replay to correct Mem0's thinking-hidden output tokens (2026-11-26) is no longer needed
+  for Z4: the re-run has no hidden thinking.
+
 ## 2026-11-28 — v3 Z4: Graphiti's hangs end from outside; a step hung twice is skipped
 
 - Graphiti on its embedded Kuzu graph hangs: a query fails with Kuzu's internal error

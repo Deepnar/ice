@@ -63,11 +63,11 @@ is LSREP's evolving answer key: a question asked twice at two checkpoints may ha
 - **Thinking.** Gemma 4 thinks before answering unless a call turns it off, and decides per prompt
   whether to. ICE's background calls and Graphiti's calls set `reasoning_effort: "none"`
   (`lsrep.GRAPHITI_REASONING_EFFORT`); A-Mem's call path (LiteLLM → `/api/generate`) elicits none.
-  Mem0 runs through its own Ollama client unmodified, which passes no thinking setting (Mem0 2.2.1's
-  `reasoning_effort` option is not sent to Ollama), so Gemma's default — thinking on — applies to
-  Mem0. Mem0 spends more inference per write than the other systems; its recorded output tokens may
-  exclude the thinking and are corrected by a sampled replay before any efficiency figure.
-  (PROVENANCE 2026-11-26.)
+  Mem0's own Ollama client passes no thinking setting (Mem0 2.2.1's `reasoning_effort` option is not
+  sent to Ollama), so its first Z4 run thought on every call (PROVENANCE 2026-11-26). **Re-run with
+  thinking off (maintainer, 2026-11-28):** its client's chat call gets `think=False`
+  (`lsrep.MEM0_THINK`), Ollama's own switch — so every system's model work is thinking-off, as ICE's.
+  The thinking-on run is kept aside, not used. (PROVENANCE 2026-11-28.)
 - **Embedders:** each system's own documented local one (Graphiti, Mem0: `nomic-embed-text` via
   Ollama; A-Mem: `all-MiniLM-L6-v2` on CPU), as in FINAL's LoCoMo run. Library versions: the
   `experiments/final/baselines/uv.lock` pins.
