@@ -714,6 +714,51 @@ class FinalGrade(Z.Stage):
         return Z.run_with_retries(ctx, self.key, attempt, lambda: self.done(ctx), lambda: self.complete(ctx))
 
 
+class SubsetStage(FinalGrade):
+    """The cloud-answerer subset (experiments/final/cloud_subset.py): the subset answerer's answers,
+    then Muse's grades, for S9, B and S5, on one meter — answers saved plus judge calls saved. As a
+    plain FinalGrade it read only its own empty folder and showed 0/1 throughout, so every grader retry
+    (exit 3, a call pending) counted as a failure without progress and the stage went stuck after
+    three (2026-11-30)."""
+
+    CONTEXTS = 25 * 3          # cloud_subset's default: 25 asks x full ICE, plain vector, long context
+    CALLS_PER_ANSWER = 2.3     # Muse's judge calls per answer before grading starts (measured on S9)
+
+    def __init__(self, key, title, cmd_args, needs):
+        super().__init__(key, title, cmd_args, needs)
+        self.unit = "answers+calls"
+
+    @staticmethod
+    def _lines(path):
+        return sum(1 for line in path.open() if line.strip()) if path.exists() else 0
+
+    def _part(self, ctx, h):
+        """(planned, done) for one history: distinct prompts + judge calls, and what is saved of each."""
+        answers, grades = ctx.dir / f"subset-answers-{h}", ctx.dir / f"subset-grade-{h}"
+        try:
+            prompts = len(set(json.loads((answers / "index.json").read_text())["index"].values()))
+        except (OSError, ValueError, KeyError):
+            prompts = self.CONTEXTS
+        graded = self._lines(grades / "grade-raw.jsonl")
+        calls = self._calls(grades / "meter.json")      # grade.py's own count once it has started
+        calls = round(prompts * self.CALLS_PER_ANSWER) if calls is None else calls
+        return prompts + max(calls, graded), min(self._lines(answers / "answers.jsonl"), prompts) + graded
+
+    def total(self, ctx):
+        return sum(self._part(ctx, h)[0] for h in SUBSET)
+
+    def done(self, ctx):
+        return self.total(ctx) if self.complete(ctx) else sum(self._part(ctx, h)[1] for h in SUBSET)
+
+    def rate(self, ctx):
+        for h in reversed(SUBSET):                     # the history graded most recently first
+            r = grade_stage(h, units=f"subset-read-{h}", answers_dir=f"subset-answers-{h}",
+                            key=f"subset-grade-{h}").rate(ctx)
+            if r:
+                return r
+        return None
+
+
 def grade_stage(history, repeat="", judge="muse", *, units=None, answers_dir=None, key=None, verdicts_only=False,
                 needs=None, replay=True, waits=None, exclude=(), out_key=None):
     """grade.py with the references and ledger each kind of history uses; the scoring report
@@ -1091,8 +1136,8 @@ def final_stages(limit=None):
     # ── tier 4, after Z4: the second-model checks
     subset = lambda ctx, out: ["experiments/final/cloud_subset.py", "--run", str(Z._rel(ctx.dir)),
                                "--answerer", SUBSET_ANSWERER]
-    cloud.append(FinalGrade("subset", f"cloud-answerer subset ({SUBSET_ANSWERER})", subset,
-                            tuple(f"grade-{h}" for h in SUBSET)))
+    cloud.append(SubsetStage("subset", f"cloud-answerer subset ({SUBSET_ANSWERER})", subset,
+                             tuple(f"grade-{h}" for h in SUBSET)))
     for h in SUBSET:
         for side, ans in (("main", f"cloud-answers-{h}"), ("subset", f"subset-answers-{h}")):
             cloud.append(grade_stage(h, judge=CROSS_JUDGE or "unset-cross-judge", units=f"subset-read-{h}",
