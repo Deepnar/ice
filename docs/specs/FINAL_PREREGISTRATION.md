@@ -301,6 +301,28 @@ recorded as its own revision.
   writes fresh folders under the stage names and the first run stays beside it for revision 18's
   report. The re-run's answers and grades are cloud work and wait for the cloud to resume.
 
+**Revision 20 — DECIDED by the maintainer 2026-11-30, before any second-model call: the two models of
+the second-model checks (§6), on the cloud.** No second-model answer or verdict exists yet.
+- **Cloud, not local.** The local plan (a Nemotron answerer, a Qwen judge) is not used for FINAL; a
+  local version may run later, beside the redacted-release re-run.
+- **Answerer of the cloud-answerer subset: GPT-6 Luna** (`gpt-6-luna`, OpenAI family; OpenCode Go
+  Responses API; the existing `luna` role, `SUBSET_ANSWERER = "cloud:luna"`). Its answer settings are
+  the role's own from Z2 (D7: 4,000-token output reserve, reasoning included), unchanged. The 225
+  contexts are as designed (25 asks each from S9, B, S5 × full ICE, plain vector, long context); its
+  1,050,000-token window holds every long-context prompt (B's average 219K). Graded by Muse 1.3 like
+  the main answers.
+- **Cross-family judge: Claude Haiku 5.5** (`claude-haiku-5-5`, Anthropic family; OpenCode Go chat
+  completions; role `haiku`, `CROSS_JUDGE = "haiku"`). No temperature is sent — the model refuses one
+  (both models answered one test call on 2026-11-30). Its thinking is left at the provider's default.
+  It gives verdicts only, on ~450 answers (Muse 1.2's and Luna's on the 225 contexts).
+- **Haiku is deliberately NOT qualified on ICE's planted controls** (Z2 D6a, which §6 said the judge
+  would pass first). The maintainer's reason: the second judge is there to be independent of the
+  instrument it cross-checks; qualifying it against our own controls would make it agree with our
+  judge by construction. Its agreement with Muse 1.3 is reported as measured, never tuned.
+- **Order:** these stages run alongside the remaining cloud work instead of last. Revision 15 ordered
+  the cloud tiers for budget; the whole remainder now prices at ~$15–25, so the order no longer
+  protects anything.
+
 ## 1. The system and the data are frozen
 - ICE at the commit recorded at freeze (after Z2's fix pass and the D9 simplification pass).
 - Datasets (how they are reported: §3, revised 2026-10-28): LSREP private — A, SW, LAP, ICE2 (held out; ICE2 added in revision 4)
@@ -519,10 +541,10 @@ headline (kept as a descriptive column).
   synthetic main runs, LoCoMo (the memory systems' comparison; revision 5).
 
 ## 6. Left open by design (approved as such)
-- The cross-family judge: a fresh non-Meta model picked at the time — a local model or a cheap
+- The cross-family judge — **recorded 2026-11-30 (revision 20): Claude Haiku 5.5, not qualified on the controls**: a fresh non-Meta model picked at the time — a local model or a cheap
   cloud one — qualified on the planted controls before use, run as the last pass; recorded here
   (and in `CROSS_JUDGE`, run_final.py, whose stages wait until it is set).
-- The cloud-answerer subset's model, picked at the time from a non-Meta family (default
+- The cloud-answerer subset's model — **recorded 2026-11-30 (revision 20): GPT-6 Luna** — picked at the time from a non-Meta family (default
   LongCat-2.0); recorded here before use.
 - ~~The full-history model, picked at the time~~ — **recorded 2026-10-28:** Muse 1.2 itself
   (models.dev: a 1,048,576-token window, $0.10/M input, $0.002/M cached — list price matched the
