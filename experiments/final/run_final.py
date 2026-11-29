@@ -44,11 +44,11 @@ from experiments.z2.histories import BEAM, HISTORIES, LOCOMO, SYNTHETIC  # noqa:
 PRIVATE = ["B", "A", "SW", "LAP", "ICE2"]  # D dropped 2026-10-28: the v3 hyper-parameter tuning history; ICE2 added 2026-10-31
 AUDITED = ("B", "S9")                       # fidelity audit (pre-registration r2 §4)
 SUBSET = ("S9", "B", "S5")                  # experiments/final/cloud_subset.py HISTORIES
-SUBSET_ANSWERER = "cloud:longcat"           # a non-Meta family; picked at the time (prereg §6)
-# The cross-family judge (Z3 D13, revised 2026-10-27): a fresh model of a non-Meta family, picked at
-# the time — a local model ("local:<ollama model>") or a cheap cloud role — qualified on the planted
-# controls first, and run last. Until it is set here, its stages wait.
-CROSS_JUDGE = None
+SUBSET_ANSWERER = "cloud:luna"              # GPT-6 Luna, a non-Meta family (pre-registration revision 20)
+# The cross-family judge (Z3 D13; pre-registration revision 20): Claude Haiku 5.5 on the cloud, a
+# family neither answerer belongs to. Deliberately NOT qualified on ICE's planted controls (maintainer,
+# 2026-11-30): the second judge is meant to be independent of the instrument it cross-checks.
+CROSS_JUDGE = "haiku"
 MEMORY_SYSTEMS = ("graphiti", "mem0", "amem")    # on LoCoMo only — the benchmark all three report on
 # Which conditions are ANSWERED per kind of data (maintainer, 2026-10-28). recent_only is read
 # everywhere — it is the prompt frame bare vector and long context are built in — but on the
@@ -1099,7 +1099,7 @@ def final_stages(limit=None):
                                      answers_dir=ans, key=f"crossjudge-{h}-{side}", verdicts_only=True,
                                      needs=("subset",), waits=lambda: [] if CROSS_JUDGE else
                                      ["CROSS_JUDGE in experiments/final/run_final.py — the fresh non-Meta judge "
-                                      "(local:<model> or a cloud role), qualified first (Z3 D13)"]))
+                                      "(local:<model> or a cloud role; pre-registration revision 20)"]))
     return out + local + cloud
 
 

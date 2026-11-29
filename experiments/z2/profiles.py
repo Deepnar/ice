@@ -34,6 +34,12 @@ Z2_PROFILES = {
     # A cheap non-Meta cloud candidate for FINAL's cross-family judge — not chosen: the judge is
     # picked at the time, local or cloud (Z3 D13, revised 2026-10-27), and qualified first (D6a).
     "glm": _go("opencode-glm53-flash", "glm-5.3-flash"),
+    # FINAL's cross-family judge (pre-registration revision 20): Claude Haiku 5.5 on OpenCode Go's
+    # chat completions. It rejects a temperature (models.dev; a call without one answered on
+    # 2026-11-30), so none is sent; its thinking stays at the provider's default.
+    "haiku": ProviderProfile(name="opencode-haiku55", endpoint="chat_completions", model="claude-haiku-5-5",
+                             base_url_env="PROBE_API_BASE_URL", api_key_env="PROBE_API_KEY",
+                             supports_temperature=False),
 }
 
 # FINAL's synthetic conversations on the cloud (maintainer, 2026-10-28): the two writer models
