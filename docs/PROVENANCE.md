@@ -9801,3 +9801,31 @@ candidates left out as stored word for word in B), each read in a fresh chat on 
 `CREATE DATABASE … TEMPLATE ice_z2_main_b` copy (the source was not written: still 1 conversation), with
 the rescue's bar off. 146/146, 0 failures; report `logs/gpu-extra-main/nomem-report.log`. Bar 0 chosen
 (RETESTS R10). Neither run touched `main` or any FINAL store.
+
+## 2026-11-29 — FINAL: LoCoMo Mem0 re-run checked before it starts (pre-registration revision 19)
+
+- What is re-run and why: pre-registration revision 18 (2026-11-21) — FINAL's LoCoMo Mem0 baseline ran
+  2–3 Nov on an install without spaCy and fastembed, so it searched by vector alone. This entry records
+  the checks behind revision 19, made before the re-run starts; no result of either run was read.
+- Same as the first run: the Mem0 path's code (`run_baseline.Mem0Memory`, `run_final.LoCoMoSearch`)
+  is unchanged between the fix-pass worktree (`eefb3b7`, where the first run ran) and `main`; mem0ai
+  2.2.1, qdrant-client 1.20.0, ollama 0.6.3 in both installs; `gemma4:e4b` `c6eb396dbd59` (2026-08-12),
+  `nomic-embed-text` `0a109f422b47` (2026-10-27), Ollama 0.32.13; temperature 0; no thinking setting
+  sent (as in the first run — the maintainer kept LoCoMo's thinking as it ran). The wrap reads the ICE
+  `recent_only` units all three systems' wraps were rebuilt from on 2026-11-13 (same ask block).
+- The two pieces, live, on a throwaway store with `run_baseline`'s Mem0 config and the LLM name
+  pointed at a model that does not exist: spaCy lemma and full models load; a stored memory carries
+  `text_lemmatized` and a 5-term BM25 sparse vector; keyword search returns the matching memory
+  (score 5.5); entity extraction finds the names in a query; a full `add` with its extraction reply
+  supplied links 4 entities into the entity store; the search score breaks down as semantic 0.77,
+  BM25 0.31, entity boost 0.5. fastembed fetched `Qdrant/bm25` snapshot `22b8d2af` to
+  `/tmp/fastembed_cache` on first use. The first run's log has both warnings ("spaCy is not
+  installed", "fastembed not installed - BM25 keyword search disabled").
+- Same scheduling: one lane, the 10 conversations one at a time, as the first run (Mem0 alone ~3 h:
+  conv-26 to conv-49 2 Nov 21:40 – 3 Nov 00:22, conv-50 3 Nov 12:35 – 12:53). `run --only` takes only
+  the whole group (`local-baseline-search-mem0-LOCOMO`), and runner locks are per lane, so a
+  three-lane split by conversation is not possible. `OLLAMA_NUM_PARALLEL=6` (then 2). Starts after all
+  Z4 local work (TRAPS 159).
+- The first run's 80 items (search, wrap, cloud answers, grades, logs) move intact to
+  `logs/final-first-run-mem0-locomo_2026-11-03/`; the re-run writes fresh folders under the same stage
+  names.

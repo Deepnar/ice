@@ -269,6 +269,38 @@ Graphiti stays as revision 16 recorded it. Before Z4's full run, A-Mem and Graph
 (every optional piece, fallback and disabled feature in their logs and installs); anything found is
 recorded as its own revision.
 
+**Revision 19 — recorded 2026-11-29 at the maintainer's request, before the re-run starts: how revision
+18's Mem0 re-run is run, and what was checked first.** No result of either run has been read.
+- **Identical to the first run (2–3 Nov), checked against its code, install and logs:** the Mem0 path
+  is the same code — `run_baseline.Mem0Memory` (config, ingest, search) and the `LoCoMoSearch` stage
+  are unchanged since the first run (it ran from the fix-pass worktree at `eefb3b7`; `main` differs
+  only in other systems' code and in tooling). Same packages: mem0ai 2.2.1, qdrant-client 1.20.0,
+  ollama 0.6.3. Same models and server: `gemma4:e4b` (digest `c6eb396dbd59`, unchanged since
+  2026-08-12), `nomic-embed-text` (`0a109f422b47`, since 2026-10-27), Ollama 0.32.13. Mem0's calls at
+  temperature 0. **Thinking as in the first run**: Mem0's Ollama client sends no thinking setting on
+  LoCoMo, so Gemma decides per prompt, as it did (maintainer, 2026-11-29: LoCoMo is re-run as it ran;
+  only Z4's Mem0 turns thinking off, Z4 spec §4 — so the two Mem0 runs differ in this one setting,
+  and a note says so where paper 2 cites Z4 beside LoCoMo). The wrap reads the same ICE `recent_only`
+  units the first run's wraps were built from (all three systems' wraps rebuilt 2026-11-13).
+- **The only change, the two missing pieces, checked working (2026-11-29)** with `run_baseline`'s own
+  Mem0 config on a throwaway store, the LLM pointed at a model that does not exist so no model ran:
+  spaCy lemmatizes stored text and queries; fastembed's BM25 encoder (`Qdrant/bm25`, snapshot
+  `22b8d2af`, fetched by fastembed on first use) loads, every insert carries a BM25 sparse vector, and
+  keyword search returns the matching memory; a full `add` (its extraction reply supplied in the test)
+  links spaCy's entities (4 for 2 facts) into Mem0's entity store, and one search's score carries all
+  three signals (semantic 0.77, BM25 0.31, entity boost 0.5). The first run's log shows both pieces
+  missing ("spaCy is not installed", "BM25 keyword search disabled"); its search was semantic only.
+- **Scheduling is the same too:** one lane takes the 10 conversations one at a time, as the first run
+  did (Mem0 alone ~3 h: conv-26 to conv-49 on 2 Nov 21:40 – 3 Nov 00:22, conv-50 on 3 Nov 12:35 –
+  12:53). The runner's `--only` names only the whole LoCoMo group, and its lock is per lane, not per
+  conversation, so lanes cannot split one group. Ollama's `OLLAMA_NUM_PARALLEL` is 6 (it was 2); one
+  lane sends one model request at a time. It starts only after Z4's local runs (TRAPS 159: one Ollama cannot
+  hold `gemma4:e4b` and Z4's tag together).
+- **The first run is kept intact** — its search, wrap, cloud answer and grade folders and logs for all
+  10 conversations (80 items) — in `logs/final-first-run-mem0-locomo_2026-11-03/`, so the re-run
+  writes fresh folders under the stage names and the first run stays beside it for revision 18's
+  report. The re-run's answers and grades are cloud work and wait for the cloud to resume.
+
 ## 1. The system and the data are frozen
 - ICE at the commit recorded at freeze (after Z2's fix pass and the D9 simplification pass).
 - Datasets (how they are reported: §3, revised 2026-10-28): LSREP private — A, SW, LAP, ICE2 (held out; ICE2 added in revision 4)
