@@ -50,6 +50,7 @@ def main() -> int:
     parser.add_argument("--judge", default="muse")
     parser.add_argument("--per-history", type=int, default=25)
     args = parser.parse_args()
+    args.run = args.run.resolve()      # the runner passes it relative to the repo; relative_to(ROOT) needs it absolute
     from experiments.final.run_final import grade_stage
     for h in HISTORIES:
         read = args.run / f"local-read-{h}"
