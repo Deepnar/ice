@@ -135,8 +135,30 @@ def sources(reference, dates=None):
     date is the one the system saw for that turn (the replay clock), so a dated answer can be
     checked instead of read as invented (F12)."""
     dates = dates or {}
-    return [dict(turn=c.get("turn"), role=c.get("role"), **({"date": dates[c["turn"]]} if c.get("turn") in dates else {}),
-                 text=c.get("quote")) for c in reference.get("citations", []) if c.get("quote")]
+    out = [dict(turn=c.get("turn"), role=c.get("role"), **({"date": dates[c["turn"]]} if c.get("turn") in dates else {}),
+                text=c.get("quote")) for c in reference.get("citations", []) if c.get("quote")]
+    if reference.get("citations") and not out:
+        # A key that cites passages must show them: empty SOURCES graded every synthetic answer
+        # from REQUIRED alone, unnoticed, through FINAL and Z4 (2026-11-30, TRAPS 164).
+        raise ValueError(f"reference cites {len(reference['citations'])} passage(s) but none has text: "
+                         "fill the quotes (fill_quotes) before grading")
+    return out
+
+
+def role_text(originals, turn, role):
+    from experiments.z2.ledger import role_text as text
+    return text(originals, turn, role)
+
+
+def fill_quotes(occurrences, originals):
+    """Synthetic answer keys (experiments/synth/keys.py, phrase.py) cite a passage by turn and role
+    only; the judge needs its text. Each such citation gets that side of that turn, from the
+    history's own originals. Citations that already quote (the private ledgers) are left alone."""
+    for o in occurrences:
+        for c in (o.get("reference") or {}).get("citations", []):
+            if not c.get("quote") and c.get("turn") is not None and c.get("role"):
+                c["quote"] = role_text(originals, c["turn"], c["role"])
+    return occurrences
 
 
 def turn_dates(history):
@@ -193,8 +215,11 @@ def load(units_dir, answers_dir, questions_dir, history, occurrences=None, exclu
         if line.strip():
             r = json.loads(line)
             rows[r["prompt_sha256"]] = r
-    occ = {f"{o['family']}@{o['checkpoint_turn']}#{o['repeat_index']}": o
-           for o in json.loads(Path(occurrences or Path(questions_dir) / history / "occurrences.json").read_text())}
+    keys = json.loads(Path(occurrences or Path(questions_dir) / history / "occurrences.json").read_text())
+    if occurrences:                          # FINAL's synthetic keys cite by turn only: give the judge the text
+        from experiments.z2.ledger import load_history
+        fill_quotes(keys, load_history(history))
+    occ = {f"{o['family']}@{o['checkpoint_turn']}#{o['repeat_index']}": o for o in keys}
     out = []
     for path in sorted(Path(units_dir).glob("units/*/*.json")):
         if path.parent.name in exclude:
