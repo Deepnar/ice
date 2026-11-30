@@ -9849,4 +9849,11 @@ the rescue's bar off. 146/146, 0 failures; report `logs/gpu-extra-main/nomem-rep
 - Originals backed up before anything was cleared: `logs/backup-grades-sources-empty_2026-11-30` (45
   folders, 522 files, sha256 manifest, 45,187 raw call rows). Re-grade runs through the runners' own
   stages, 8 lanes (`regrade_sources.py start`); unchanged inputs reuse saved calls.
-
+- **Re-grade finished 2026-11-30 ~23:30** (three sittings, 15:22–15:57, 17:57–20:09 incl. key 2 from
+  19:05, 22:59–23:30; each stopped cleanly at the 5-hour limit and resumed with `start`). Checked: 52/52
+  stages finished, nothing pending; all 10,808 grade calls the fix needs are saved (0 missing); 28,660 new
+  judge calls, 0 replies mention empty SOURCES; original call rows byte-identical in all 43 folders;
+  backup untouched. Billed $32.43. Claim checks given up after 3 tries: 32 before (kept), 25 new.
+  Verdict labels changed (label only, no direction read): FINAL main/special/repeat 384 of 9,408 (4.1%),
+  second-model stages 48 of 396 (12.1% — Haiku had flagged the missing passages), Z4 181 of 3,519 (5.1%);
+  all 613 of 13,323 (4.6%). Results still blind.

@@ -341,6 +341,9 @@ is redone with the evidence passages.** Results are still blind; no score was re
 - **The first grades are kept** — every affected folder, sha256-checked, in
   `logs/backup-grades-sources-empty_2026-11-30` — and the papers report the re-graded numbers, with this
   revision and the measured size of the change beside them.
+- **Done 2026-11-30:** all 52 stages re-graded, nothing pending, no judge reply reports empty SOURCES;
+  613 of 13,323 verdicts (4.6%) changed label — FINAL 4.1%, Z4 5.1%, second-model checks 12.1%
+  (PROVENANCE 2026-11-30).
 
 ## 1. The system and the data are frozen
 - ICE at the commit recorded at freeze (after Z2's fix pass and the D9 simplification pass).
