@@ -17,6 +17,7 @@ runner redoes only what is not finished, so `start` again after a stop, crash or
 import argparse
 import json
 import os
+import re
 import signal
 import subprocess
 import sys
@@ -28,7 +29,7 @@ sys.path.insert(0, str(ROOT))
 
 BACKUP = ROOT / "logs/backup-grades-sources-empty_2026-11-30"
 STATE = ROOT / "logs/regrade-sources-2026-11-30"
-NEW_PER_GRADE_CALL = 1.7      # new calls per grade-phase call, measured on Z4 graphiti S3 (113 / 66)
+IDENTITY = re.compile(rb'"identity": "([0-9a-f]+)"')
 
 SYN = [f"S{i}" for i in range(1, 10)]
 FINAL_LANES = {               # (keys in runner order, ICE_JUDGE_WORKERS); a history's passes stay together
@@ -177,33 +178,96 @@ def table():
     man = manifest()
     st = stages()
     alive = {l for _, l, _ in runners_alive()}
-    lines, tot_new, tot_est, done_n = [], 0, 0, 0
+    needed = needed_ids()
+    lines, tot_new, tot_need, tot_got, done_n = [], 0, 0, 0, 0
     for run, (_, _, lanes) in RUNNERS.items():
         for lane, (keys, workers) in lanes.items():
             dirs = {st[(run, k)].out(ctx(run)) for k in keys}
             if "subset" in keys:
                 dirs |= {RUNNERS["FINAL"][1] / d for d in ("subset-grade-S9", "subset-grade-S5")}
-            new = est = 0
+            new = need = got = 0
             for d in dirs:
                 rel = str(d.relative_to(ROOT / "logs"))
                 base = man.get(rel, {}).get("raw_rows", 0)
                 new += max(0, rows(d / "grade-raw.jsonl") - base)
-                try:
-                    g = json.loads((BACKUP / rel / "meter.json").read_text()).get("grade", 0)
-                except (OSError, ValueError):
-                    g = 0
-                est += round(g * NEW_PER_GRADE_CALL)
+                want = needed.get(rel, set())
+                need, got = need + len(want), got + len(want & saved_ids(d / "grade-raw.jsonl"))
             fin = sum(finished(run, k, st[(run, k)]) for k in keys)
             done_n += fin
-            tot_new, tot_est = tot_new + new, tot_est + est
+            tot_new, tot_need, tot_got = tot_new + new, tot_need + need, tot_got + got
             state = "done" if fin == len(keys) else ("running" if lane in alive else "STOPPED")
-            pct = min(100, new * 100 // max(est, 1))
+            pct = got * 100 // max(need, 1)
             bar = "█" * (pct // 5) + "░" * (20 - pct // 5)
-            lines.append(f" {lane:11} {state:8} stages {fin:2}/{len(keys):<2}  new calls {new:6} of ~{est:<6} {bar} {pct:3}%")
+            lines.append(f" {lane:14} {state:8} stages {fin:2}/{len(keys):<2}  grade calls {got:5} of {need:<5} "
+                         f"{bar} {pct:3}%   all new calls {new:6}")
     total = len(st)
     head = (f"Re-grade with SOURCES — {time.strftime('%H:%M:%S')}   stages finished {done_n}/{total}   "
-            f"new calls {tot_new} of ~{tot_est} (estimate: 1.7 per grade call)")
+            f"grade calls {tot_got} of {tot_need} (exact)   all new calls {tot_new} (claims/controls follow the grades)")
     return head, lines, done_n == total
+
+
+def saved_ids(raw):
+    """The call identities a grade folder's log holds (read as bytes: the logs run to ~100 MB)."""
+    if not raw.exists():
+        return set()
+    return {m.decode() for m in IDENTITY.findall(raw.read_bytes())}
+
+
+def needed_ids():
+    """{folder: identities of the grade calls the SOURCES fix needs} — every answer's judge input rebuilt
+    the way grade.py builds it, minus the inputs already graded before the fix (they did not change).
+    Exact, computed once (a few minutes) and kept in STATE/needed.json."""
+    cache = STATE / "needed.json"
+    if cache.exists():
+        return {k: set(v) for k, v in json.loads(cache.read_text()).items()}
+    print("counting the exact grade calls the fix needs (once, a few minutes)…", flush=True)
+    from experiments.lme.cloud_provider import load_selected_env
+    load_selected_env()
+    import experiments.z2.questions as Q
+    from experiments.z2 import grade as G
+    from experiments.z2 import ledger as L
+    from experiments.z2.profiles import metadata
+    man = manifest()
+
+    def ident(role, prompt):
+        return L.sha256(json.dumps(dict(policy=Q.M.CALL_POLICY, role=role, meta=metadata(role),
+                                        system=L.sha256(G.GRADE_SYSTEM), prompt=L.sha256(prompt)), sort_keys=True))
+
+    def arg(cmd, flag):
+        return cmd[cmd.index(flag) + 1] if flag in cmd else None
+
+    jobs = {}
+    for (run, key), s in stages().items():
+        if key == "subset":
+            continue
+        c = ctx(run)
+        cmd = s.cmd_args(c, s.out(c))
+        exclude = tuple(x for x in (arg(cmd, "--exclude-conditions") or "").split(",") if x)
+        jobs.setdefault(s.out(c), []).append((arg(cmd, "--units"), arg(cmd, "--answers"), arg(cmd, "--history"),
+                                              arg(cmd, "--occurrences"), exclude, s.judge))
+    for h in ("S9", "S5"):
+        jobs[RUNNERS["FINAL"][1] / f"subset-grade-{h}"] = [
+            (f"logs/final-run-main/subset-read-{h}", f"logs/final-run-main/subset-answers-{h}", h,
+             f"experiments/synth/plans/{h}.final-occurrences.json", (), "muse")]
+    out = {}
+    for d, specs in jobs.items():
+        rel = str(d.relative_to(ROOT / "logs"))
+        raw = BACKUP / rel / "grade-raw.jsonl"
+        before = saved_ids(raw)
+        want = set()
+        for units, answers, h, occ, exclude, judge in specs:
+            dates = G.turn_dates(h)
+            for unit, answer, o in G.load(units, answers, None, h, occ, exclude=exclude):
+                if unit["ask"]["kind"] != "question" or o is None or answer["finish"] != "complete":
+                    continue
+                ref = o["reference"]
+                body = dict(QUESTION=unit["ask"]["question"], REQUIRED=ref.get("required", []),
+                            SOURCES=G.sources(ref, dates), SUPERSEDED=ref.get("superseded", []),
+                            EXPECT_ABSTENTION=bool(o.get("expected_abstention")), ANSWER=answer["text"])
+                want.add(ident(judge, json.dumps(body, ensure_ascii=False)))
+        out[rel] = sorted(want - before)
+    cache.write_text(json.dumps(out) + "\n")
+    return {k: set(v) for k, v in out.items()}
 
 
 def watch():
