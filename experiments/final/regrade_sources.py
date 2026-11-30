@@ -32,14 +32,14 @@ NEW_PER_GRADE_CALL = 1.7      # new calls per grade-phase call, measured on Z4 g
 
 SYN = [f"S{i}" for i in range(1, 10)]
 FINAL_LANES = {               # (keys in runner order, ICE_JUDGE_WORKERS); a history's passes stay together
-    "rgF1": (["grade-S9", "grade-S9-special"], 32),
-    "rgF2": ([f"grade-{h}{s}" for h in ("S4", "S6", "S3") for s in ("", "-special")], 10),
-    "rgF3": ([f"grade-{h}{s}" for h in ("S7", "S2") for s in ("", "-special")]
+    "rg_f1": (["grade-S9", "grade-S9-special"], 32),
+    "rg_f2": ([f"grade-{h}{s}" for h in ("S4", "S6", "S3") for s in ("", "-special")], 10),
+    "rg_f3": ([f"grade-{h}{s}" for h in ("S7", "S2") for s in ("", "-special")]
              + ["subset", "crossjudge-S9-main", "crossjudge-S9-subset", "crossjudge-S5-main", "crossjudge-S5-subset"], 10),
-    "rgF4": ([f"grade-{h}{s}" for h in ("S1", "S8") for s in ("", "-special")], 10),
-    "rgF5": (["grade-S1-repeat", "grade-S1-repeat-special", "grade-S5", "grade-S5-special"], 10),
+    "rg_f4": ([f"grade-{h}{s}" for h in ("S1", "S8") for s in ("", "-special")], 10),
+    "rg_f5": (["grade-S1-repeat", "grade-S1-repeat-special", "grade-S5", "grade-S5-special"], 10),
 }
-Z4_LANES = {f"rgZ4{s}": ([f"grade-z4-{s}-{h}" for h in SYN], 10) for s in ("mem0", "graphiti", "amem")}
+Z4_LANES = {f"rg_z4_{s}": ([f"grade-z4-{s}-{h}" for h in SYN], 10) for s in ("mem0", "graphiti", "amem")}
 RUNNERS = {"FINAL": ("experiments/final/run_final.py", ROOT / "logs/final-run-main", FINAL_LANES),
            "Z4": ("experiments/z4/run_z4.py", ROOT / "logs/z4-run-main", Z4_LANES)}
 EXTRA_DIRS = ["subset", "subset-grade-S9", "subset-grade-S5"]     # the subset stage grades inside its own script
