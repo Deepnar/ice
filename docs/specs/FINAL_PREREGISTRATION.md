@@ -323,6 +323,25 @@ the second-model checks (§6), on the cloud.** No second-model answer or verdict
   the cloud tiers for budget; the whole remainder now prices at ~$15–25, so the order no longer
   protects anything.
 
+**Revision 21 — DECIDED by the maintainer 2026-11-30: a grading fault found; every synthetic-history grade
+is redone with the evidence passages.** Results are still blind; no score was read to find or size this.
+- **The fault:** the synthetic answer keys (S1–S9) cite their passages by turn and role, without the text,
+  and the grader passes the judge only citations that carry text — so every grade-phase judge call on S1–S9
+  went out with SOURCES empty (TRAPS 164). The judge still had REQUIRED (the facts a correct answer holds)
+  and graded from it; what it could not do was check a value or a date against the conversation. Every
+  condition and system was graded the same way. Shown by rebuilding the judge inputs and matching the
+  recorded call identities (S9 5,130/5,130); the private histories' grades carried their passages (B
+  479/479) and are unaffected, as are LoCoMo (its own grader) and LongMemEval.
+- **The fix:** each turn-only citation is given that side of that turn from the history itself; a key that
+  cites passages can no longer reach the judge without them (the grader stops instead).
+- **Re-graded, nothing else changed:** the same answers, judges (Muse 1.3; Claude Haiku 5.5 for the
+  cross-family checks), prompts and settings, on 52 stages — FINAL's S1–S9 main, special and repeat
+  grades, the second-model checks on S9 and S5, and Z4's three memory systems on S1–S9. Calls whose input
+  did not change are reused. A 66-answer check changed 1 verdict (2%).
+- **The first grades are kept** — every affected folder, sha256-checked, in
+  `logs/backup-grades-sources-empty_2026-11-30` — and the papers report the re-graded numbers, with this
+  revision and the measured size of the change beside them.
+
 ## 1. The system and the data are frozen
 - ICE at the commit recorded at freeze (after Z2's fix pass and the D9 simplification pass).
 - Datasets (how they are reported: §3, revised 2026-10-28): LSREP private — A, SW, LAP, ICE2 (held out; ICE2 added in revision 4)

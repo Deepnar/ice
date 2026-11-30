@@ -3144,3 +3144,21 @@ that raise. A step that can hang needs a clock outside the process that can kill
 hung must survive the restart, or the restart just replays the hang.** Fix: `lsrep.supervise` — the search
 runs in a worker; 20 min with no model reply and no step finished, the worker is killed, the step written to
 `hung.jsonl`, and a step hung twice is skipped (spec Z4 §5; PROVENANCE 2026-11-28).
+
+### 164. The judge's evidence box was empty on every synthetic answer — and only the second judge said so
+
+FINAL's synthetic answer keys (`experiments/synth/keys.py`, `phrase.py`) cite each passage by turn and role
+only; `grade.sources()` keeps only citations that carry a `quote`. So every judge call on S1–S9 — FINAL's
+main, special and repeat grades, Z4's three memory systems, the second-model checks — went out with
+`SOURCES: []`, from 15 Nov to 30 Nov, ~45,000 calls. Nothing failed: the judge still had REQUIRED and graded
+from it, Muse 1.3 never mentioned the gap, and the judge qualification (Z2 D6a) ran on a history whose keys
+quote, so it never met one that did not. It surfaced only because Claude Haiku 5.5, as the cross-family judge,
+wrote "the SOURCES list is empty" in 39–55 of 57–75 replies on S9/S5. Proof was by fingerprint: rebuilt judge
+inputs with `SOURCES=[]` matched 5,130/5,130 recorded S9 call identities (B, which quotes: 479/479 with its
+passages). **"Is everything there?" has to be asked of each input the judge reads, on every kind of data —
+a field that is empty everywhere reads exactly like one that is full.** Fix: `grade.fill_quotes` gives each
+turn-only citation that side of that turn (verified: required-answer words present in the passage, median
+100%); `sources()` now raises on a citing key with no text; `tests/smoke/test_grade_sources.py` checks every
+synthetic key. Re-grade: pre-registration revision 21 (`experiments/final/regrade_sources.py`); a 66-answer
+live check changed 1 verdict (2%). Originals: `logs/backup-grades-sources-empty_2026-11-30`.
+

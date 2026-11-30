@@ -9829,3 +9829,24 @@ the rescue's bar off. 146/146, 0 failures; report `logs/gpu-extra-main/nomem-rep
 - The first run's 80 items (search, wrap, cloud answers, grades, logs) move intact to
   `logs/final-first-run-mem0-locomo_2026-11-03/`; the re-run writes fresh folders under the same stage
   names.
+
+## 2026-11-30 — FINAL + Z4: synthetic grades made with SOURCES empty; fixed and re-graded (pre-registration revision 21)
+
+- Found: on S1–S9 every grade-phase judge call had `SOURCES: []` (TRAPS 164). Verified by rebuilding the
+  judge inputs from the run's own files and matching recorded call identities: S9 5,130/5,130, S5 448/448
+  with SOURCES empty; B (control, quotes present) 479/479 with passages. Synthetic answer files unchanged
+  since `f1e28e2` (26 Oct); FINAL grading began 15 Nov. Private histories, LoCoMo (own grader) and
+  LongMemEval (`oracle.py`, passes the evidence turns) unaffected.
+- Scope: 52 stages — FINAL `grade-S1`…`S9`, their special passes, `grade-S1-repeat` (+special), the
+  `subset` stage's S9/S5 Muse grades, `crossjudge-S9/S5-main/subset` (Haiku); Z4 `grade-z4-{mem0,graphiti,
+  amem}-S1…S9`. Synthetic judging to date: 42,484 calls, $38.60; grade-phase share 11,035 of 41,720 (26%).
+- Fix: `grade.fill_quotes` (synthetic path only — `load(..., occurrences=...)`), `sources()` raises on a
+  citing key without text. Offline: S9 3,502 and S5 396 grade calls change; B 0 (inputs byte-identical).
+  Mapping check on all 1,184 synthetic keys: 0 lookup errors, required-answer words in the passage median
+  100% (S6 80%, paraphrase).
+- Live check on a copy of Z4 graphiti S3: 113 new calls, $0.144, no error; 0 replies mention empty
+  SOURCES; 1 of 66 verdicts changed (2%). Copy kept in `logs/scratch-regrade-test-2026-11-30`.
+- Originals backed up before anything was cleared: `logs/backup-grades-sources-empty_2026-11-30` (45
+  folders, 522 files, sha256 manifest, 45,187 raw call rows). Re-grade runs through the runners' own
+  stages, 8 lanes (`regrade_sources.py start`); unchanged inputs reuse saved calls.
+
