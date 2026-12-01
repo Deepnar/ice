@@ -1,6 +1,6 @@
 # ALL RESULTS — FINAL (LSREP, LongMemEval-S, LoCoMo, BEAM) and Z4 (Mem0, A-Mem, Graphiti)
 
-Generated 2026-12-01 at commit `a9e4e3b` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
+Generated 2026-12-01 at commit `e224a73` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
 
 Grades: judge Muse 1.3, rubric grade-2 (correct / partial / incorrect / uncertain; ACC counts only 'correct'); synthetic grades re-graded with SOURCES filled (pre-registration revision 21). Second-model checks: GPT-6 Luna answers, Claude Haiku 5.5 judges (revision 20).
 
@@ -1543,6 +1543,68 @@ Each invented flag the recheck keeps is counted real with probability 0.122; an 
 | A-Mem | 346 | 11.6 | 14.7 | 35.2 | 32.2 … 38.1 | 41.3 |
 | Mem0 | 346 | 3.8 | 5.8 | 17.2 | 15.8 … 18.4 | 19.7 |
 | Graphiti | 345 | 3.8 | 4.3 | 10.9 | 10.0 … 11.8 | 12.8 |
+
+## D3b. SCA as reported — accepted claims supported, flagged claims judged mechanically (every flag)
+
+The maintainer's decision after the LLM re-check failed its validation (pre-registration revision 22): a claim the check accepted counts as supported; each flagged claim is cleared or kept by a mechanical rule, validated on the human labels. The band runs from **judged** (every flag real) through the rules to **core** (no flag real); the **estimate** counts each flag real with the probability the labels give for its stratum. `sca_mechanical.py`; post-hoc.
+
+| rule | stated flags cleared (human sample) | real inventions cleared |
+|---|---|---|
+| judged | 0 / 94 | 0 / 11 |
+| details | 22 / 94 | 1 / 11 |
+| pairs | 42 / 94 | 2 / 11 |
+| pairs+ent | 35 / 94 | 2 / 11 |
+| nli | 15 / 94 | 1 / 11 |
+| safe | 34 / 94 | 1 / 11 |
+| core | 94 / 94 | 11 / 11 |
+
+Estimate strata (`safe` = names/numbers present OR NLI ≥ 0.9): a cleared flag is real with P = 0.042, a kept one with P = 0.148 (105 labelled flags).
+
+**synthetic (S1–S7, S9)**
+
+| condition | answers | flags | SCA judged | SCA details | SCA pairs | SCA pairs+ent | SCA nli | SCA safe | SCA core | **SCA estimate** | 95% interval |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| plain vector | 1041 | 1220 | 39.3 | 45.6 | 55.1 | 52.9 | 46.0 | 52.9 | 87.6 | **79.0** | 74.9 … 82.7 |
+| ICE | 1041 | 1229 | 35.0 | 42.6 | 49.8 | 47.2 | 42.8 | 49.8 | 88.9 | **79.4** | 74.8 … 83.5 |
+| long context | 1035 | 1458 | 33.4 | 40.2 | 49.1 | 46.4 | 40.3 | 46.6 | 85.2 | **75.4** | 70.9 … 79.6 |
+| recent only | 1043 | 2489 | 7.2 | 8.1 | 11.0 | 10.3 | 8.8 | 9.8 | 25.8 | **21.8** | 19.9 … 23.5 |
+| Mem0 | 1043 | 1180 | 31.8 | 37.9 | 39.4 | 37.3 | 39.5 | 44.2 | 76.1 | **68.6** | 64.9 … 71.8 |
+| A-Mem | 1043 | 1167 | 35.0 | 38.8 | 47.6 | 46.2 | 42.8 | 46.7 | 80.9 | **72.7** | 68.8 … 76.2 |
+| Graphiti | 1043 | 1695 | 20.7 | 23.6 | 26.3 | 24.3 | 24.7 | 28.2 | 63.9 | **54.2** | 49.8 … 58.3 |
+
+| ICE vs · rule | pairs | difference | 95% interval | McNemar p |
+|---|---|---|---|---|
+| bare_vector · judged | 1038 | -2.9 | -6.9 … +1.1 | 0.0263 |
+| bare_vector · safe | 1038 | -1.8 | -5.9 … +2.4 | 0.101 |
+| bare_vector · pairs | 1038 | -4.8 | -8.7 … -0.7 | 0.00651 |
+| bare_vector · core | 1038 | +3.2 | +1.1 … +5.3 | 0.146 |
+| long_context · judged | 1032 | +2.3 | -1.8 … +6.4 | 0.439 |
+| long_context · safe | 1032 | +4.9 | +0.7 … +9.1 | 0.0886 |
+| long_context · pairs | 1032 | +1.3 | -3.0 … +5.5 | 0.687 |
+| long_context · core | 1032 | +5.7 | +3.4 … +8.1 | 6.57e-05 |
+
+**private (A, SW, LAP, ICE2, B)**
+
+| condition | answers | flags | SCA judged | SCA details | SCA pairs | SCA pairs+ent | SCA nli | SCA safe | SCA core | **SCA estimate** | 95% interval |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| plain vector | 345 | 709 | 14.5 | 24.1 | 26.1 | 24.1 | 15.4 | 25.5 | 51.9 | **44.2** | 40.6 … 47.5 |
+| ICE | 343 | 495 | 22.7 | 30.6 | 34.1 | 30.6 | 24.5 | 32.1 | 63.0 | **55.4** | 51.7 … 58.7 |
+| long context | 345 | 875 | 13.0 | 20.3 | 23.2 | 20.9 | 14.2 | 20.9 | 57.1 | **45.9** | 41.0 … 50.6 |
+| recent only | 346 | 1258 | 0.6 | 1.2 | 0.6 | 0.6 | 0.6 | 1.5 | 7.5 | **5.5** | 4.7 … 6.3 |
+| Mem0 | 346 | 502 | 3.8 | 5.8 | 9.8 | 8.1 | 4.9 | 6.9 | 19.7 | **16.7** | 15.2 … 17.9 |
+| A-Mem | 346 | 708 | 11.6 | 14.7 | 21.7 | 19.7 | 13.0 | 16.5 | 41.3 | **33.9** | 30.8 … 37.0 |
+| Graphiti | 345 | 713 | 3.8 | 4.3 | 5.5 | 5.2 | 3.8 | 4.6 | 12.8 | **10.6** | 9.7 … 11.6 |
+
+| ICE vs · rule | pairs | difference | 95% interval | McNemar p |
+|---|---|---|---|---|
+| bare_vector · judged | 342 | +8.1 | +2.7 … +13.6 | 0.00299 |
+| bare_vector · safe | 342 | +5.9 | -0.1 … +12.0 | 0.0428 |
+| bare_vector · pairs | 342 | +6.5 | +0.3 … +12.7 | 0.0116 |
+| bare_vector · core | 342 | +8.4 | +2.8 … +14.1 | 0.000132 |
+| long_context · judged | 342 | +6.7 | +1.1 … +12.3 | 0.000313 |
+| long_context · safe | 342 | +8.3 | +2.0 … +14.7 | 0.00057 |
+| long_context · pairs | 342 | +7.8 | +1.8 … +14.1 | 0.000469 |
+| long_context · core | 342 | +2.7 | -3.0 … +8.5 | 0.0399 |
 
 ## D4. Never-said questions that are advice requests (post-hoc)
 

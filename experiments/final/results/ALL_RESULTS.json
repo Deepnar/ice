@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-01",
- "commit": "a9e4e3b",
+ "commit": "e224a73",
  "version": "v3",
  "part_a": {
   "final-report": {
@@ -28327,6 +28327,510 @@
       0.118
      ],
      "core": 0.1275
+    }
+   }
+  },
+  "sca_mechanical": {
+   "rules": [
+    "judged",
+    "details",
+    "pairs",
+    "pairs+ent",
+    "nli",
+    "safe",
+    "core"
+   ],
+   "pair_share": 0.6,
+   "nli_high": 0.9,
+   "validation": {
+    "judged": {
+     "stated_cleared": 0,
+     "stated": 94,
+     "real_cleared": 0,
+     "real": 11
+    },
+    "details": {
+     "stated_cleared": 22,
+     "stated": 94,
+     "real_cleared": 1,
+     "real": 11
+    },
+    "pairs": {
+     "stated_cleared": 42,
+     "stated": 94,
+     "real_cleared": 2,
+     "real": 11
+    },
+    "pairs+ent": {
+     "stated_cleared": 35,
+     "stated": 94,
+     "real_cleared": 2,
+     "real": 11
+    },
+    "nli": {
+     "stated_cleared": 15,
+     "stated": 94,
+     "real_cleared": 1,
+     "real": 11
+    },
+    "safe": {
+     "stated_cleared": 34,
+     "stated": 94,
+     "real_cleared": 1,
+     "real": 11
+    },
+    "core": {
+     "stated_cleared": 94,
+     "stated": 94,
+     "real_cleared": 11,
+     "real": 11
+    }
+   },
+   "p_real": {
+    "cleared": 0.0417,
+    "kept": 0.1479
+   },
+   "labelled": 105,
+   "suites": {
+    "synthetic (S1–S7, S9)": {
+     "bare_vector": {
+      "answers": 1041,
+      "flags": 1220,
+      "judged": 0.3929,
+      "details": 0.4563,
+      "pairs": 0.5514,
+      "pairs+ent": 0.5293,
+      "nli": 0.4601,
+      "safe": 0.5293,
+      "core": 0.8761,
+      "estimate": 0.7896,
+      "estimate_ci95": [
+       0.7493,
+       0.8266
+      ]
+     },
+     "full_default": {
+      "answers": 1041,
+      "flags": 1229,
+      "judged": 0.3497,
+      "details": 0.4265,
+      "pairs": 0.4976,
+      "pairs+ent": 0.4717,
+      "nli": 0.4275,
+      "safe": 0.4976,
+      "core": 0.8895,
+      "estimate": 0.7936,
+      "estimate_ci95": [
+       0.7477,
+       0.8347
+      ]
+     },
+     "long_context": {
+      "answers": 1035,
+      "flags": 1458,
+      "judged": 0.3343,
+      "details": 0.4019,
+      "pairs": 0.4908,
+      "pairs+ent": 0.4638,
+      "nli": 0.4029,
+      "safe": 0.4657,
+      "core": 0.8522,
+      "estimate": 0.754,
+      "estimate_ci95": [
+       0.7089,
+       0.7958
+      ]
+     },
+     "recent_only": {
+      "answers": 1043,
+      "flags": 2489,
+      "judged": 0.0719,
+      "details": 0.0805,
+      "pairs": 0.1103,
+      "pairs+ent": 0.1026,
+      "nli": 0.0882,
+      "safe": 0.0978,
+      "core": 0.2579,
+      "estimate": 0.2177,
+      "estimate_ci95": [
+       0.1988,
+       0.235
+      ]
+     },
+     "mem0": {
+      "answers": 1043,
+      "flags": 1180,
+      "judged": 0.3183,
+      "details": 0.3787,
+      "pairs": 0.3941,
+      "pairs+ent": 0.373,
+      "nli": 0.395,
+      "safe": 0.442,
+      "core": 0.7613,
+      "estimate": 0.6856,
+      "estimate_ci95": [
+       0.6489,
+       0.7182
+      ]
+     },
+     "amem": {
+      "answers": 1043,
+      "flags": 1167,
+      "judged": 0.35,
+      "details": 0.3883,
+      "pairs": 0.4765,
+      "pairs+ent": 0.4621,
+      "nli": 0.4276,
+      "safe": 0.4669,
+      "core": 0.8092,
+      "estimate": 0.7271,
+      "estimate_ci95": [
+       0.6876,
+       0.7622
+      ]
+     },
+     "graphiti": {
+      "answers": 1043,
+      "flags": 1695,
+      "judged": 0.2071,
+      "details": 0.2359,
+      "pairs": 0.2627,
+      "pairs+ent": 0.2426,
+      "nli": 0.2474,
+      "safe": 0.2819,
+      "core": 0.6395,
+      "estimate": 0.5424,
+      "estimate_ci95": [
+       0.4977,
+       0.5833
+      ]
+     },
+     "ice_vs": {
+      "bare_vector · judged": {
+       "pairs": 1038,
+       "families": 643,
+       "better": 174,
+       "worse": 219,
+       "diff": -0.0295,
+       "ci95": [
+        -0.0692,
+        0.0113
+       ],
+       "p": 0.026326481715321995,
+       "detectable": 0.0534
+      },
+      "bare_vector · safe": {
+       "pairs": 1038,
+       "families": 643,
+       "better": 185,
+       "worse": 219,
+       "diff": -0.018,
+       "ci95": [
+        -0.0588,
+        0.0237
+       ],
+       "p": 0.1005100278809224,
+       "detectable": 0.0542
+      },
+      "bare_vector · pairs": {
+       "pairs": 1038,
+       "families": 643,
+       "better": 170,
+       "worse": 225,
+       "diff": -0.0479,
+       "ci95": [
+        -0.0866,
+        -0.007
+       ],
+       "p": 0.0065140449749289805,
+       "detectable": 0.0536
+      },
+      "bare_vector · core": {
+       "pairs": 1038,
+       "families": 643,
+       "better": 47,
+       "worse": 33,
+       "diff": 0.0318,
+       "ci95": [
+        0.0114,
+        0.0531
+       ],
+       "p": 0.1456354544029827,
+       "detectable": 0.0388
+      },
+      "long_context · judged": {
+       "pairs": 1032,
+       "families": 641,
+       "better": 196,
+       "worse": 180,
+       "diff": 0.0227,
+       "ci95": [
+        -0.0177,
+        0.0637
+       ],
+       "p": 0.43922864231291375,
+       "detectable": 0.0526
+      },
+      "long_context · safe": {
+       "pairs": 1032,
+       "families": 641,
+       "better": 217,
+       "worse": 182,
+       "diff": 0.0485,
+       "ci95": [
+        0.0071,
+        0.0911
+       ],
+       "p": 0.08860470394897896,
+       "detectable": 0.0542
+      },
+      "long_context · pairs": {
+       "pairs": 1032,
+       "families": 641,
+       "better": 201,
+       "worse": 192,
+       "diff": 0.0126,
+       "ci95": [
+        -0.0303,
+        0.055
+       ],
+       "p": 0.6865990674353175,
+       "detectable": 0.0538
+      },
+      "long_context · core": {
+       "pairs": 1032,
+       "families": 641,
+       "better": 69,
+       "worse": 29,
+       "diff": 0.0569,
+       "ci95": [
+        0.0343,
+        0.0806
+       ],
+       "p": 6.572240952992274e-05,
+       "detectable": 0.039
+      }
+     }
+    },
+    "private (A, SW, LAP, ICE2, B)": {
+     "bare_vector": {
+      "answers": 345,
+      "flags": 709,
+      "judged": 0.1449,
+      "details": 0.2406,
+      "pairs": 0.2609,
+      "pairs+ent": 0.2406,
+      "nli": 0.1536,
+      "safe": 0.2551,
+      "core": 0.5188,
+      "estimate": 0.4421,
+      "estimate_ci95": [
+       0.4063,
+       0.4751
+      ]
+     },
+     "full_default": {
+      "answers": 343,
+      "flags": 495,
+      "judged": 0.2274,
+      "details": 0.3061,
+      "pairs": 0.3411,
+      "pairs+ent": 0.3061,
+      "nli": 0.2449,
+      "safe": 0.3207,
+      "core": 0.6297,
+      "estimate": 0.5535,
+      "estimate_ci95": [
+       0.5166,
+       0.5868
+      ]
+     },
+     "long_context": {
+      "answers": 345,
+      "flags": 875,
+      "judged": 0.1304,
+      "details": 0.2029,
+      "pairs": 0.2319,
+      "pairs+ent": 0.2087,
+      "nli": 0.142,
+      "safe": 0.2087,
+      "core": 0.571,
+      "estimate": 0.459,
+      "estimate_ci95": [
+       0.41,
+       0.5062
+      ]
+     },
+     "recent_only": {
+      "answers": 346,
+      "flags": 1258,
+      "judged": 0.0058,
+      "details": 0.0116,
+      "pairs": 0.0058,
+      "pairs+ent": 0.0058,
+      "nli": 0.0058,
+      "safe": 0.0145,
+      "core": 0.0751,
+      "estimate": 0.0548,
+      "estimate_ci95": [
+       0.0465,
+       0.063
+      ]
+     },
+     "mem0": {
+      "answers": 346,
+      "flags": 502,
+      "judged": 0.0376,
+      "details": 0.0578,
+      "pairs": 0.0983,
+      "pairs+ent": 0.0809,
+      "nli": 0.0491,
+      "safe": 0.0694,
+      "core": 0.1965,
+      "estimate": 0.1665,
+      "estimate_ci95": [
+       0.1517,
+       0.1795
+      ]
+     },
+     "amem": {
+      "answers": 346,
+      "flags": 708,
+      "judged": 0.1156,
+      "details": 0.1474,
+      "pairs": 0.2168,
+      "pairs+ent": 0.1965,
+      "nli": 0.1301,
+      "safe": 0.1647,
+      "core": 0.4133,
+      "estimate": 0.3392,
+      "estimate_ci95": [
+       0.3077,
+       0.3695
+      ]
+     },
+     "graphiti": {
+      "answers": 345,
+      "flags": 713,
+      "judged": 0.0377,
+      "details": 0.0435,
+      "pairs": 0.0551,
+      "pairs+ent": 0.0522,
+      "nli": 0.0377,
+      "safe": 0.0464,
+      "core": 0.1275,
+      "estimate": 0.1064,
+      "estimate_ci95": [
+       0.0966,
+       0.1155
+      ]
+     },
+     "ice_vs": {
+      "bare_vector · judged": {
+       "pairs": 342,
+       "families": 231,
+       "better": 56,
+       "worse": 28,
+       "diff": 0.0808,
+       "ci95": [
+        0.0267,
+        0.1356
+       ],
+       "p": 0.0029853231844472294,
+       "detectable": 0.0748
+      },
+      "bare_vector · safe": {
+       "pairs": 342,
+       "families": 231,
+       "better": 65,
+       "worse": 43,
+       "diff": 0.0592,
+       "ci95": [
+        -0.0014,
+        0.1205
+       ],
+       "p": 0.04280722079922561,
+       "detectable": 0.0848
+      },
+      "bare_vector · pairs": {
+       "pairs": 342,
+       "families": 231,
+       "better": 67,
+       "worse": 40,
+       "diff": 0.0649,
+       "ci95": [
+        0.0029,
+        0.127
+       ],
+       "p": 0.011598202043786175,
+       "detectable": 0.0844
+      },
+      "bare_vector · core": {
+       "pairs": 342,
+       "families": 231,
+       "better": 67,
+       "worse": 29,
+       "diff": 0.0844,
+       "ci95": [
+        0.0281,
+        0.1414
+       ],
+       "p": 0.00013222219842746964,
+       "detectable": 0.08
+      },
+      "long_context · judged": {
+       "pairs": 342,
+       "families": 230,
+       "better": 54,
+       "worse": 22,
+       "diff": 0.0667,
+       "ci95": [
+        0.0109,
+        0.1232
+       ],
+       "p": 0.0003129786008370501,
+       "detectable": 0.0712
+      },
+      "long_context · safe": {
+       "pairs": 342,
+       "families": 230,
+       "better": 74,
+       "worse": 37,
+       "diff": 0.0826,
+       "ci95": [
+        0.0196,
+        0.1471
+       ],
+       "p": 0.0005701181048309126,
+       "detectable": 0.086
+      },
+      "long_context · pairs": {
+       "pairs": 342,
+       "families": 230,
+       "better": 69,
+       "worse": 33,
+       "diff": 0.0783,
+       "ci95": [
+        0.0181,
+        0.1406
+       ],
+       "p": 0.0004686043491620891,
+       "detectable": 0.0824
+      },
+      "long_context · core": {
+       "pairs": 342,
+       "families": 230,
+       "better": 53,
+       "worse": 33,
+       "diff": 0.0268,
+       "ci95": [
+        -0.0297,
+        0.0848
+       ],
+       "p": 0.03985362856053516,
+       "detectable": 0.0757
+      }
+     }
     }
    }
   },

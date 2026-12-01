@@ -378,6 +378,14 @@ found by §4's human check; the flagged claims are checked again.** Post-hoc, an
   conversation), and where it was shown the judge still often rejected a paraphrase under "every detail
   must match". Its "found" verdicts were all right (0 real inventions cleared). Per this revision, SCA is
   reported as the human-calibrated range (ALL_RESULTS D3); the failed validation is reported with it.
+- **Decision, maintainer 2026-12-01 — the re-check is closed; SCA is reported as a band.** Claims the check
+  accepted count as supported (stated 250 times of 251 in the human labels). Each flagged claim is judged
+  by mechanical rules over all ~15,600 flags (`experiments/final/sca_mechanical.py`: names and numbers,
+  word pairs, word pairs with GLiNER entities, NLI entailment, and their safe union), each rule validated
+  on the human labels; SCA is given from "every flag real" (judged) through each rule to "no flag real"
+  (core), with one estimate — each flag counted real with the probability the labels give for its
+  stratum — and its interval. That a judge shown the answerer's whole view still failed is reported as a
+  finding about LLM-judged claim checks.
 - **Both reported:** the first claim verdicts stay in every grades.json; the re-checked ones sit beside them
   (`claims-recheck.json`). Papers give SCA and ICR re-checked, with the judged values, this revision and
   the validation result beside them. If it does not pass, SCA is reported as the human-calibrated range

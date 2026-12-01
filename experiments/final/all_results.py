@@ -699,6 +699,34 @@ def part_d():
               f"{pct(v['calibrated_ci95'][0])} … {pct(v['calibrated_ci95'][1])}", pct(v["core"])]
              for cn, v in rows.items()]) + [""]
 
+    mech = load(FINAL / "sca-mechanical.json")
+    res["sca_mechanical"] = mech
+    md += ["## D3b. SCA as reported — accepted claims supported, flagged claims judged mechanically (every flag)", "",
+           "The maintainer's decision after the LLM re-check failed its validation (pre-registration revision 22): "
+           "a claim the check accepted counts as supported; each flagged claim is cleared or kept by a mechanical "
+           "rule, validated on the human labels. The band runs from **judged** (every flag real) through the rules "
+           "to **core** (no flag real); the **estimate** counts each flag real with the probability the labels give "
+           "for its stratum. `sca_mechanical.py`; post-hoc.", ""]
+    if not mech:
+        md += ["- Not computed yet: `uv run --no-sync python experiments/final/sca_mechanical.py`, then re-run this file.", ""]
+    else:
+        v, rules = mech["validation"], mech["rules"]
+        md += table(["rule", "stated flags cleared (human sample)", "real inventions cleared"],
+                    [[r, f"{v[r]['stated_cleared']} / {v[r]['stated']}", f"{v[r]['real_cleared']} / {v[r]['real']}"]
+                     for r in rules]) + [""]
+        md += [f"Estimate strata (`safe` = names/numbers present OR NLI ≥ {mech['nli_high']}): a cleared flag is real "
+               f"with P = {mech['p_real']['cleared']:.3f}, a kept one with P = {mech['p_real']['kept']:.3f} "
+               f"({mech['labelled']} labelled flags).", ""]
+        for suite, conds in mech["suites"].items():
+            md += [f"**{suite}**", ""] + table(
+                ["condition", "answers", "flags", *[f"SCA {r}" for r in rules], "**SCA estimate**", "95% interval"],
+                [[name(c), x["answers"], x["flags"], *[pct(x[r]) for r in rules], f"**{pct(x['estimate'])}**",
+                  f"{pct(x['estimate_ci95'][0])} … {pct(x['estimate_ci95'][1])}"]
+                 for c, x in conds.items() if c != "ice_vs"]) + [""]
+            md += table(["ICE vs · rule", "pairs", "difference", "95% interval", "McNemar p"],
+                        [[k, t["pairs"], f"{100 * t['diff']:+.1f}", ci(t.get("ci95")), f"{t['p']:.3g}"]
+                         for k, t in conds["ice_vs"].items() if t.get("pairs")]) + [""]
+
     res["never_said_advice"] = a = advice_split()
     md += ["## D4. Never-said questions that are advice requests (post-hoc)", "",
            f"Of the {a['negatives']} synthetic never-said questions, **{a['advice_questions']} ask for general advice** "
