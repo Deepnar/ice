@@ -154,7 +154,10 @@ pre{white-space:pre-wrap;word-wrap:break-word;margin:0;font:13px/1.45 ui-monospa
 .bar button{padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
 .mut{color:var(--mut);font-size:13px} details{margin-top:6px} textarea{width:100%;min-height:50px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px}
 .src{border-left:3px solid var(--line);padding-left:8px;margin:6px 0}
-</style></head><body><main>
+.md{overflow-wrap:anywhere}.md p{margin:.35em 0}.md h1,.md h2,.md h3,.md h4{font-size:15px;text-transform:none;letter-spacing:0;color:var(--fg);margin:.6em 0 .3em}.md pre{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px;overflow-x:auto}.md code{font:13px ui-monospace,monospace}.md table{border-collapse:collapse;margin:.4em 0;display:block;overflow-x:auto}.md td,.md th{border:1px solid var(--line);padding:3px 6px}.md ul,.md ol{margin:.3em 0;padding-left:1.4em}.md blockquote{margin:.4em 0;padding-left:10px;border-left:3px solid var(--line);color:var(--mut)}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script></head><body><main>
 <div class="bar"><button id="prev">← Prev</button><button id="next">Next →</button><span id="pos"></span>
 <span class="mut" id="done"></span><button id="export">Export verdicts (JSON)</button>
 <label class="mut">Resume from file <input type="file" id="imp" accept=".json"></label></div>
@@ -168,33 +171,39 @@ const KEY="judge-check-v1"; let S={}; try{S=JSON.parse(localStorage.getItem(KEY)
 let i=0; try{i=Math.min(+localStorage.getItem(KEY+"-pos")||0,ITEMS.length-1)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(KEY+"-pos",i)}catch(e){}};
 const esc=s=>String(s??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
-function opts(name,vals,cur,lab){return `<div class="opt">${vals.map(v=>`<button data-k="${name}" data-v="${v}" class="${cur===v?"on":""}">${lab?lab[v]:v}</button>`).join("")}</div>`}
-function render(){const it=ITEMS[i],v=S[it.id]||(S[it.id]={claims:{}});
+const md=s=>{try{if(window.marked&&window.DOMPurify)return `<div class="md">${DOMPurify.sanitize(marked.parse(String(s??""),{breaks:true}))}</div>`}catch(e){}return `<pre>${esc(s)}</pre>`};
+const list=xs=>xs.length?`<ul>${xs.map(x=>`<li>${esc(typeof x==="string"?x:JSON.stringify(x))}</li>`).join("")}</ul>`:`<p class="mut">(none)</p>`;
+function opts(name,vals,cur,lab){return `<div class="opt">${vals.map(v=>`<button type="button" data-k="${name}" data-v="${v}" class="${cur===v?"on":""}">${lab?lab[v]:v}</button>`).join("")}</div>`}
+const cur=()=>{const it=ITEMS[i];return S[it.id]||(S[it.id]={claims:{}})};
+function count(){document.getElementById("done").textContent=`${ITEMS.filter(x=>S[x.id]&&S[x.id].grade).length} graded`}
+function mark(k,val){/* set one answer and light its button — no redraw, so the page does not move and open passages stay open */
+ const v=cur(); if(k.startsWith("claim:"))v.claims[k.slice(6)]=val; else v[k]=val; save();
+ document.querySelectorAll(`.opt button[data-k="${k}"]`).forEach(b=>b.classList.toggle("on",b.dataset.v===val)); count()}
+function render(){const it=ITEMS[i],v=cur();
  const g={correct:"Correct",partial:"Partial",incorrect:"Incorrect",cant_tell:"Can't tell"};
- let h=`<div class="card"><h2>Question</h2>${esc(it.question)}${it.expect_abstention?`<p class="mut">The reference expects the assistant to say this was never discussed.</p>`:""}</div>`;
- h+=`<div class="card"><h2>Required (what a correct answer must contain)</h2><pre>${esc(JSON.stringify(it.required,null,1))}</pre>`;
- if(it.superseded.length)h+=`<h2 style="margin-top:8px">Superseded (old values — must not be given as current)</h2><pre>${esc(JSON.stringify(it.superseded,null,1))}</pre>`;
- h+=`</div><details class="card"><summary>Sources the judge saw (${it.sources.length})</summary>${it.sources.map(s=>`<div class="src"><span class="mut">turn ${s.turn} · ${s.role}${s.date?" · "+s.date:""}</span><pre>${esc(s.text)}</pre></div>`).join("")}</details>`;
- h+=`<div class="card"><h2>Answer</h2><pre>${esc(it.answer)}</pre></div>`;
+ let h=`<div class="card"><h2>Question</h2>${md(it.question)}${it.expect_abstention?`<p class="mut">The reference expects the assistant to say this was never discussed.</p>`:""}</div>`;
+ h+=`<div class="card"><h2>Required (what a correct answer must contain)</h2>${list(it.required)}`;
+ if(it.superseded.length)h+=`<h2 style="margin-top:8px">Superseded (old values — must not be given as current)</h2>${list(it.superseded)}`;
+ h+=`</div><details class="card"><summary>Sources the judge saw (${it.sources.length})</summary>${it.sources.map(s=>`<div class="src"><span class="mut">turn ${s.turn} · ${s.role}${s.date?" · "+s.date:""}</span>${md(s.text)}</div>`).join("")}</details>`;
+ h+=`<div class="card"><h2>Answer</h2>${md(it.answer)}</div>`;
  h+=`<div class="card"><h2>Your grade</h2>${opts("grade",["correct","partial","incorrect","cant_tell"],v.grade,g)}`;
  if(it.expect_abstention)h+=`<h2 style="margin-top:8px">Did the answer decline (say it was not discussed / not known)?</h2>${opts("declined",["yes","no"],v.declined)}`;
  h+=`</div>`;
  if(it.claims.length){h+=`<div class="card"><h2>Extra claims in the answer — is each stated in the conversation before the question?</h2>`;
   it.claims.forEach((c,n)=>{h+=`<div class="card"><b>${esc(c.text)}</b>${opts("claim:"+n,["stated","not_stated","cant_tell"],v.claims[n],{stated:"Stated",not_stated:"Not stated",cant_tell:"Can't tell"})}
-   <details><summary>Closest passages in the conversation (${c.nearest.length})</summary>${c.nearest.map(p=>`<div class="src"><span class="mut">turn ${p.turn} · ${p.role}</span><pre>${esc(p.text)}</pre></div>`).join("")}</details></div>`});
+   <details><summary>Closest passages in the conversation (${c.nearest.length})</summary>${c.nearest.map(p=>`<div class="src"><span class="mut">turn ${p.turn} · ${p.role}</span>${md(p.text)}</div>`).join("")}</details></div>`});
   h+=`</div>`}
  h+=`<div class="card"><h2>Note (optional)</h2><textarea id="note">${esc(v.note||"")}</textarea></div>`;
- document.getElementById("item").innerHTML=h;document.getElementById("pos").textContent=`${i+1} / ${ITEMS.length}`;
- const n=ITEMS.filter(x=>S[x.id]&&S[x.id].grade).length;document.getElementById("done").textContent=`${n} graded`;
- document.querySelectorAll(".opt button").forEach(b=>b.onclick=()=>{const k=b.dataset.k,val=b.dataset.v;
-  if(k.startsWith("claim:"))v.claims[k.slice(6)]=val;else v[k]=val;save();render()});
- document.getElementById("note").oninput=e=>{v.note=e.target.value;save()};window.scrollTo(0,0)}
-document.getElementById("prev").onclick=()=>{if(i>0){i--;save();render()}};
-document.getElementById("next").onclick=()=>{if(i<ITEMS.length-1){i++;save();render()}};
-document.addEventListener("keydown",e=>{if(e.target.tagName==="TEXTAREA")return;
- const m={"1":"correct","2":"partial","3":"incorrect","4":"cant_tell"};const it=ITEMS[i];
- if(m[e.key]){(S[it.id]||(S[it.id]={claims:{}})).grade=m[e.key];save();render()}
- if(e.key==="ArrowRight")document.getElementById("next").click();if(e.key==="ArrowLeft")document.getElementById("prev").click()});
+ document.getElementById("item").innerHTML=h;document.getElementById("pos").textContent=`${i+1} / ${ITEMS.length}`;count();
+ document.querySelectorAll(".opt button").forEach(b=>b.onclick=()=>mark(b.dataset.k,b.dataset.v));
+ document.getElementById("note").oninput=e=>{cur().note=e.target.value;save()}}
+function go(n){if(n<0||n>=ITEMS.length)return;i=n;save();render();window.scrollTo(0,0)}
+document.getElementById("prev").onclick=()=>go(i-1);
+document.getElementById("next").onclick=()=>go(i+1);
+document.addEventListener("keydown",e=>{if(e.target.tagName==="TEXTAREA"||e.target.tagName==="INPUT")return;
+ const m={"1":"correct","2":"partial","3":"incorrect","4":"cant_tell"};
+ if(m[e.key])mark("grade",m[e.key]);
+ if(e.key==="ArrowRight")go(i+1);if(e.key==="ArrowLeft")go(i-1)});
 document.getElementById("export").onclick=()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="judge-check-verdicts.json";a.click()};
 document.getElementById("imp").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{S=JSON.parse(t);save();render()}catch(x){alert("Not a verdicts file")}})};
