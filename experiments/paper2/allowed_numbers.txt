@@ -1,0 +1,1 @@
+# Numbers allowed in body.tex outside \R{} — one per line, each with a reason after #

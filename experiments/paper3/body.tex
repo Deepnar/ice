@@ -1,0 +1,31 @@
+% Paper 3 body — sections follow docs/PUBLISHING.md WRITING PLAN (paper 3). Prose comes next; numbers via \R{}.
+\begin{abstract}
+% TODO
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+% opening figure: the same systems on LoCoMo vs LSREP
+
+\section{Related work}\label{sec:related}
+
+\section{LSREP}\label{sec:lsrep}
+% protocol recap from paper 1; what is new: synthetic suite S1--S9 with plans, per-component questions,
+% controls, evolving key, SCA
+
+\section{What it sees that static benchmarks miss}\label{sec:sees}
+\begin{table}[t]\centering\small
+\input{generated/tables/locomo.tex}
+\caption{LoCoMo (Mem0's protocol, categories 1--4): LLM-judge J and prompt tokens.}\label{tab:locomo}
+\end{table}
+
+\section{Examining the instrument}\label{sec:instrument}
+% run-to-run; cross-judge; second answerer; the human check; grading faults found (empty SOURCES,
+% claim-check recall) as findings about LLM-judged evaluation; the SCA band
+
+\section{Recommendations for memory evaluation}\label{sec:recs}
+
+\section{Limitations}\label{sec:limits}
+
+\section{Release}\label{sec:release}
+
+\bibliography{\PaperBib}
