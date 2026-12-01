@@ -155,9 +155,9 @@ class LocalAnswerer:
     explicit num_ctx and keep_alive (ICE manages model memory itself, not the host
     default), released by `close()`."""
 
-    def __init__(self, model=LOCAL_MODEL, num_ctx=LOCAL_NUM_CTX, host=None, post=None):
+    def __init__(self, model=LOCAL_MODEL, num_ctx=LOCAL_NUM_CTX, host=None, post=None, think=True):
         from src.api.config import settings
-        self.model, self.num_ctx = model, num_ctx
+        self.model, self.num_ctx, self.think = model, num_ctx, think
         self.host = (host or settings.ollama_base_url).rstrip("/")
         self._post, self._tok = post or self._http_post, None
 
@@ -185,7 +185,7 @@ class LocalAnswerer:
         if cap < LOCAL_MIN_OUTPUT:
             raise TooLong(f"~{estimate} prompt tokens leave {cap} < {LOCAL_MIN_OUTPUT} output in num_ctx {self.num_ctx}")
         out = self._post("/api/chat", dict(
-            model=self.model, messages=messages, stream=False, think=True, keep_alive=LOCAL_KEEP_ALIVE,
+            model=self.model, messages=messages, stream=False, think=self.think, keep_alive=LOCAL_KEEP_ALIVE,
             options=dict(num_ctx=self.num_ctx, temperature=temperature, seed=LOCAL_SEED,
                          num_predict=cap)))
         message = out.get("message") or {}
@@ -200,7 +200,7 @@ class LocalAnswerer:
         return SimpleNamespace(text=(message.get("content") or "").strip(), usage=usage)
 
     def metadata(self):
-        return dict(provider="ollama", model=self.model, digest=self.digest(), think=True,
+        return dict(provider="ollama", model=self.model, digest=self.digest(), think=self.think,
                     num_ctx=self.num_ctx, seed=LOCAL_SEED, keep_alive=LOCAL_KEEP_ALIVE)
 
     def digest(self):
@@ -406,14 +406,15 @@ def main() -> int:
     parser.add_argument("--reuse", action="append", type=Path, default=[],
                         help="an earlier answers folder: identical prompts, same answerer, reused (repeatable)")
     parser.add_argument("--answerer", default="muse12",
-                        help="muse12 (D6d, default) | local | local:<ollama model> | luna | cloud:<role> "
+                        help="muse12 (D6d, default) | local | local:<ollama model> | local-nothink:<ollama model> "
+                             "| luna | cloud:<role> "
                              "(FINAL's cloud-answerer subset)")
     args = parser.parse_args()
     if not args.out.resolve().is_relative_to((ROOT / "logs").resolve()):
         raise ValueError("answers are private: keep them under logs/")
     from experiments.z2.ledger_merge import one_writer
     writer = one_writer(args.out)  # noqa: F841 — held until exit
-    if not (args.answerer == "local" or args.answerer.startswith("local:")):
+    if not (args.answerer == "local" or args.answerer.startswith(("local:", "local-nothink:"))):
         from experiments.z2.profiles import metadata
         role = args.answerer.split(":", 1)[1] if args.answerer.startswith("cloud:") else args.answerer
         answerer = Answerer(role)
@@ -425,7 +426,10 @@ def main() -> int:
     else:
         # local:<model> — another Ollama model through the same path (2026-12-01: ICE answered fully locally);
         # --conditions applies here too (it used to be dropped on the local path: every condition was answered)
-        answerer = LocalAnswerer(model=args.answerer.split(":", 1)[1]) if ":" in args.answerer else LocalAnswerer()
+        # local-nothink:<model> — thinking off (2026-12-01: Nemotron at temperature 0 looped in its thinking
+        # until the window filled on 2 of 8 answers)
+        kind, _, model = args.answerer.partition(":")
+        answerer = LocalAnswerer(model=model, think=kind != "local-nothink") if model else LocalAnswerer()
         try:
             status = run(args.units, args.out, generate=answerer.generate,
                          meta=dict(answerer.metadata(), output_tokens=OUTPUT_TOKENS["local"]),

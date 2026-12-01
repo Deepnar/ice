@@ -415,13 +415,14 @@ class ClaimRecheck(Z.Stage):
         return Z.run_with_retries(ctx, self.key, attempt, lambda: self.done(ctx), lambda: self.complete(ctx))
 
 
-LOCAL_ANSWERER = "local:hf.co/ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF:Q4_0"
+LOCAL_ANSWERER = "local-nothink:hf.co/ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF:Q4_0"   # thinking off (maintainer)
 LOCAL_RUN = tuple(PRIVATE) + ("S1", "S2", "S3", "S4", "S5", "S6", "S7", "S9")
 
 
 def local_answer_stages():
     """ICE answered fully locally (maintainer 2026-12-01; post-FINAL, exploratory): ICE's own saved prompts
-    (full_default only — the same reads, nothing re-retrieved) answered by Nemotron 3.5 Lightning on this
+    (full_default only — the same reads, nothing re-retrieved) answered by Nemotron 3.5 Lightning, thinking
+    off, temperature 0 (FINAL's cloud answerer reasoned on every answer — reported beside the result), on this
     machine's Ollama, then graded by the judge of record (Muse 1.3; grades only — ACC, no claim check), so
     ICE with a local answerer sits beside ICE with the cloud answerer on the same questions. Not a system
     comparison: only ICE is answered."""
