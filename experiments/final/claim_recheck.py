@@ -294,13 +294,17 @@ class Job:
         self.units, self.pointed, self.viewed = units_dir(grade_dir, history), 0, 0
         self.errors, self.lock = G.Errors(grade_dir / "claims-recheck-errors.json"), threading.Lock()
         self.ask = ask or judge(history, grade_dir)
-        self.verdicts, self.pending = {}, 0
+        self.verdicts, self.pending, self.given_up = {}, 0, 0
 
     def one(self, item):
         cp, claims, answers = item
         key = G._sha(POLICY, cp, *claims)
         if self.errors.given_up(key):
-            return None
+            # failed MAX_ERRORS times (a reply cut at the 16k output cap, ~3% of the first check's calls):
+            # its claims keep their "invented" flag — the strict direction — and the run goes on
+            with self.lock:
+                self.given_up += 1
+            return {}
         try:
             viewed = [a for a in answers if a.split("|", 1)[0] not in SEARCHED]
             seen = None
@@ -338,10 +342,10 @@ def run_jobs(jobs, say=print):
                 job.verdicts.update(result)
             left[id(job)] -= 1
             if not left[id(job)]:
-                write(job.dir / "claims-recheck.json", job.verdicts, job.pending, len(job.work))
+                write(job.dir / "claims-recheck.json", job.verdicts, job.pending, len(job.work), job.given_up)
     for j in jobs:
         if not j.work:
-            write(j.dir / "claims-recheck.json", {}, 0, 0)
+            write(j.dir / "claims-recheck.json", {}, 0, 0, 0)
     return sum(j.pending for j in jobs)
 
 
@@ -356,14 +360,17 @@ def recheck(history, grade_dir, keys=None, ask=None, say=print):
                 job.pending += 1
             else:
                 job.verdicts.update(result)
-    return job.verdicts, job.pending, len(job.work)
+    return job.verdicts, job.pending, len(job.work), job.given_up
 
 
-def write(path, verdicts, pending, calls):
+def write(path, verdicts, pending, calls, given_up=0):
+    """*pending*: calls that failed and are retried on the next attempt (not finished); *given_up*: calls
+    that failed MAX_ERRORS times — their claims stay flagged, and the folder still finishes."""
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(dict(policy=POLICY, passages_per_claim=PER_CLAIM_PASSAGES,
                                    entries_per_claim=PER_CLAIM_ENTRIES, claims_per_call=CLAIMS_PER_CALL,
-                                   calls=calls, pending=pending, finished=not pending, verdicts=verdicts), indent=1) + "\n")
+                                   calls=calls, pending=pending, given_up=given_up, finished=not pending,
+                                   verdicts=verdicts), indent=1) + "\n")
     tmp.replace(path)
 
 
@@ -464,15 +471,16 @@ def cmd_all(_):
 
 def cmd_sample(_):
     from experiments.z2 import ledger_merge as M
-    out, pending, calls = {}, 0, 0
+    out, pending, calls, given_up = {}, 0, 0, 0
     for h, keys in sorted(sample_keys().items()):
         d = FINAL / f"grade-{h}"
         lock = M.one_writer(d)
-        v, p, n = recheck(h, d, keys=keys)       # calls saved in the dir's own raw file: the full run reuses them
+        v, p, n, g = recheck(h, d, keys=keys)    # calls saved in the dir's own raw file: the full run reuses them
         lock.close()
-        out[h], pending, calls = v, pending + p, calls + n
-    write(HUMAN / "claims-recheck.json", {f"{h}|{s}": v for h, vs in out.items() for s, v in vs.items()}, pending, calls)
-    print(json.dumps(dict(calls=calls, pending=pending)))
+        out[h], pending, calls, given_up = v, pending + p, calls + n, given_up + g
+    write(HUMAN / "claims-recheck.json", {f"{h}|{s}": v for h, vs in out.items() for s, v in vs.items()},
+          pending, calls, given_up)
+    print(json.dumps(dict(calls=calls, pending=pending, given_up=given_up)))
     return 3 if pending else 0
 
 
