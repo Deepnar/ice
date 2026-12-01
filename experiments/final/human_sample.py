@@ -10,6 +10,8 @@ question's checkpoint). Human grades never enter an aggregate; they measure agre
 
     uv run --no-sync python experiments/final/human_sample.py build      # sample + local page (private: logs/)
     uv run --no-sync python experiments/final/human_sample.py agree FILE # agreement from the exported verdicts
+    uv run --no-sync python experiments/final/human_sample.py build-second         # 50 synthetic items, a 2nd grader
+    uv run --no-sync python experiments/final/human_sample.py agree-second FILE    # 2nd grader vs maintainer / judge
 
 Output: logs/final-run-main/human-sample/{grade.html, key.json, agreement.json}. Everything stays local.
 """
@@ -137,9 +139,9 @@ def build():
     print(f"{len(items)} items → {OUT / 'grade.html'}  (key kept apart in key.json)")
 
 
-def page(items, rubric):
+def page(items, rubric, store="judge-check-v1", download="judge-check-verdicts.json"):
     data = json.dumps(items, ensure_ascii=False).replace("</", "<\\/")
-    return """<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    return ("""<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Judge check</title><style>
 :root{--bg:#fafaf8;--fg:#1d1d1b;--mut:#6b6b66;--card:#fff;--line:#e2e1dc;--acc:#2f5d8a;--sel:#dce8f5}
 @media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#e8e7e3;--mut:#9a9993;--card:#1f1f1d;--line:#34332f;--acc:#7fb0e0;--sel:#24384d}}
@@ -167,7 +169,7 @@ pre{white-space:pre-wrap;word-wrap:break-word;margin:0;font:13px/1.45 ui-monospa
 Export writes your verdicts to a file. Nothing leaves this computer.</p>
 </main><script>
 const ITEMS=""" + data + """;
-const KEY="judge-check-v1"; let S={}; try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){S={}}
+const KEY="__STORE__"; let S={}; try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){S={}}
 let i=0; try{i=Math.min(+localStorage.getItem(KEY+"-pos")||0,ITEMS.length-1)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(KEY+"-pos",i)}catch(e){}};
 const esc=s=>String(s??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
@@ -205,10 +207,10 @@ document.addEventListener("keydown",e=>{if(e.target.tagName==="TEXTAREA"||e.targ
  if(m[e.key])mark("grade",m[e.key]);
  if(e.key==="ArrowRight")go(i+1);if(e.key==="ArrowLeft")go(i-1)});
 document.getElementById("export").onclick=()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:"application/json"});
- const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="judge-check-verdicts.json";a.click()};
+ const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="__DOWNLOAD__";a.click()};
 document.getElementById("imp").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{S=JSON.parse(t);save();render()}catch(x){alert("Not a verdicts file")}})};
 render();
-</script></body></html>"""
+</script></body></html>""").replace("__STORE__", store).replace("__DOWNLOAD__", download)
 
 
 def kappa(a, b):
@@ -276,12 +278,68 @@ def agree(path):
     print(json.dumps(out, indent=1))
 
 
+# A second human grader (2026-12-01): 50 of the sampled answers, synthetic histories only (another person never
+# sees the private conversations), stratified like the sample, same page and rubric, its own store and export.
+SECOND = OUT / "second"
+SECOND_PER_STRATUM = {"never_said": 18, "invented": 16, "none": 16}
+SYNTHETIC_SET = set(SYNTHETIC)
+
+
+def page_items():
+    t = (OUT / "grade.html").read_text()
+    m = re.search(r"const ITEMS=(.*?);\nconst KEY=", t, re.S)
+    return json.loads(m.group(1).replace("<\\/", "</"))
+
+
+def build_second():
+    from experiments.z2 import grade as G
+    key = json.loads((OUT / "key.json").read_text())
+    rng = random.Random(SEED + 1)
+    chosen = []
+    for s, n in SECOND_PER_STRATUM.items():
+        pool = sorted(i for i, k in key.items() if k["stratum"] == s and k["history"] in SYNTHETIC_SET)
+        chosen += rng.sample(pool, n)
+    rng.shuffle(chosen)
+    items = {it["id"]: it for it in page_items()}
+    SECOND.mkdir(parents=True, exist_ok=True)
+    (SECOND / "items.json").write_text(json.dumps(chosen, indent=1) + "\n")
+    (SECOND / "grade-second.html").write_text(page([items[i] for i in chosen], G.GRADE_SYSTEM,
+                                                   store="judge-check-second-v1", download="judge-check-second-verdicts.json"))
+    print(f"{len(chosen)} items (synthetic only) → {SECOND / 'grade-second.html'}")
+
+
+def agree_second(path):
+    """The second grader against the maintainer, the judge of record and (if run) Haiku, on the same answers."""
+    key = json.loads((OUT / "key.json").read_text())
+    first = json.loads((OUT / "verdicts.json").read_text())
+    second = json.loads(Path(path).read_text())
+    chosen = json.loads((SECOND / "items.json").read_text())
+    correct = lambda g: "correct" if g == "correct" else "not correct"
+    pairs = {p: [] for p in ("second_vs_maintainer", "second_vs_muse", "maintainer_vs_muse")}
+    claims = []
+    for i in chosen:
+        a, b = (second.get(i) or {}).get("grade"), (first.get(i) or {}).get("grade")
+        if a in GRADES and b in GRADES:
+            pairs["second_vs_maintainer"].append((correct(a), correct(b)))
+            pairs["maintainer_vs_muse"].append((correct(b), correct(key[i]["judge_grade"])))
+        if a in GRADES:
+            pairs["second_vs_muse"].append((correct(a), correct(key[i]["judge_grade"])))
+        for n in range(len(key[i]["claim_verdicts"])):
+            x, y = ((second.get(i) or {}).get("claims") or {}).get(str(n)), ((first.get(i) or {}).get("claims") or {}).get(str(n))
+            if x in ("stated", "not_stated") and y in ("stated", "not_stated"):
+                claims.append((x, y))
+    out = dict(items=len(chosen), **{p: summarise(v) for p, v in pairs.items()}, claims_second_vs_maintainer=summarise(claims))
+    (SECOND / "agreement.json").write_text(json.dumps(out, indent=1) + "\n")
+    print(json.dumps({k: (v.get("n"), v.get("agreement"), v.get("kappa")) if isinstance(v, dict) else v for k, v in out.items()}, indent=1))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    p.add_argument("action", choices=("build", "agree"))
+    p.add_argument("action", choices=("build", "agree", "build-second", "agree-second"))
     p.add_argument("file", nargs="?")
     a = p.parse_args()
-    build() if a.action == "build" else agree(a.file)
+    {"build": lambda: build(), "agree": lambda: agree(a.file), "build-second": build_second,
+     "agree-second": lambda: agree_second(a.file)}[a.action]()
 
 
 if __name__ == "__main__":

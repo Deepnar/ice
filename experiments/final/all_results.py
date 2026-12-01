@@ -724,6 +724,16 @@ def part_d():
                "the never-said answers), and the two judges agree with each other on "
                f"{pct(cv['all']['haiku_muse']['agreement'])}% — the choice of judge moves few verdicts.", ""]
 
+    second_human = load(HUMAN / "second" / "agreement.json")
+    res["second_human"] = second_human
+    if second_human:
+        md += ["**A second human grader** (`human_sample.py build-second`): "
+               f"{second_human['items']} of the sampled answers, synthetic histories only, same page and rubric. "
+               "Correct vs not correct:", ""]
+        md += table(["pair", "answers", "agreement", "κ"],
+                    [[p, second_human[p].get("n"), pct(second_human[p].get("agreement")), second_human[p].get("kappa")]
+                     for p in ("second_vs_maintainer", "second_vs_muse", "maintainer_vs_muse")]) + [""]
+
     labels = claim_labels(key, items, verdicts)
     tally = collections.Counter((v == "confirmed_invented", lab) for _, v, lab, _ in labels)
     inv = [(lab, w) for _, v, lab, w in labels if v == "confirmed_invented" and lab in ("stated", "not_stated")]
