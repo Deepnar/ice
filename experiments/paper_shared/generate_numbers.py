@@ -156,6 +156,47 @@ def build(j):
             x = rep["beam"][tier].get(cond)
             if x and x.get("mean_score") is not None:      # recent only has tokens, no BEAM score
                 n.score(f"beam{tier.lower()}-{k}", x["mean_score"], f"part_a.final-report.beam.{tier}.{cond}.mean_score")
+    # LSREP's own views for paper 3 §4: ACC by evidence distance (B1), by question type (B4), no-memory
+    # controls pooled per suite (B8; S9 has none, S8 is S1's twin and is left out as everywhere)
+    sd = b["sca_by_distance"]
+    for s, suite in (("syn", "LSREP synthetic — carries the claims (releasable)"),
+                     ("priv", REPORT_SUITE["priv"])):
+        for k, cond in SYS.items():
+            for bin_, x in ((sd.get(suite) or {}).get(cond) or {}).items():
+                tag = {"<32K": "lt32k", "32K-128K": "32to128k", "128K-512K": "128to512k", ">512K": "gt512k",
+                       "no cited turn": "nocite"}[bin_]
+                if x.get("graded"):
+                    src = f"part_b.sca_by_distance['{suite}'].{cond}['{bin_}']"
+                    n.pct(f"accd-{s}-{k}-{tag}", x["m1"], src + ".m1")
+                    n.int(f"accd-{s}-{k}-{tag}-n", x["graded"], src + ".graded")
+    bt = b["by_type"]
+    for s, suite in SUITE.items():
+        for k, cond in SYS.items():
+            for typ in ("update", "temporal"):
+                x = ((bt.get(suite) or {}).get(cond) or {}).get(typ)
+                if x and x.get("graded"):
+                    src = f"part_b.by_type['{suite}'].{cond}.{typ}"
+                    n.pct(f"acctype-{s}-{k}-{typ}", x["m1"], src + ".m1")
+                    n.int(f"acctype-{s}-{k}-{typ}-n", x["graded"], src + ".graded")
+    members = {"syn": ("S1", "S2", "S3", "S4", "S5", "S6", "S7", "S9"), "priv": ("A", "SW", "LAP", "ICE2", "B")}
+    for s, hs in members.items():
+        for k, cond in (("ice", "full_default"), ("vector", "bare_vector"), ("long", "long_context")):
+            worse = better = total = 0
+            fetched = []
+            for h in hs:
+                x = (b["controls"].get(h) or {}).get(cond)
+                if not x:
+                    continue
+                v = x["verdicts"]
+                t = sum(v.values())
+                worse, better, total = worse + v.get("B", 0), better + v.get("A", 0), total + t
+                fetched += [x["retrieved_share"]] * t
+            if total:
+                src = f"part_b.controls[{','.join(hs)}].{cond} (pooled, derived)"
+                n.pct(f"ctrl-{s}-{k}-worse", worse / total, src)
+                n.pct(f"ctrl-{s}-{k}-better", better / total, src)
+                n.pct(f"ctrl-{s}-{k}-fetched", sum(fetched) / len(fetched), src)
+                n.int(f"ctrl-{s}-n", total, src) if k == "ice" else None
     for tier in ("100K", "500K"):
         for k, cond in {**SYS, "fullhistory": "full_history"}.items():
             x = (rep["beam"][tier].get(cond) or {}).get("prompt_tokens")

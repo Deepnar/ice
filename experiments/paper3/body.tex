@@ -128,9 +128,9 @@ Every condition answers the same questions with the same answering model, from t
 \item \textbf{The parts test} (S9 only): the system with each part switched off one at a time, and parts
   added one at a time from plain vector search.
 \end{itemize}
-Public benchmarks are run the way their own field runs them and scored in their own scoring, never mixed
-with LSREP's: BEAM~\citep{tavakoli2026beam} by its nugget score, LongMemEval~\citep{wu2025longmemeval} by
-its own judge, LoCoMo~\citep{maharana2024locomo} by Mem0's protocol (J, F1, BLEU-1, categories 1--4).
+LoCoMo~\citep{maharana2024locomo} is run beside LSREP as a bridge to the field, the way the field runs
+it---Mem0's protocol, scored by J, F1 and BLEU-1 on categories 1--4---and never mixed with LSREP's
+numbers. The companion paper~\citep{sonar2026ice} reports the other public benchmarks.
 
 \subsection{Answering and grading}\label{sec:grading}
 One answering model answers every condition at temperature 0. An answer cut off by its output limit is
@@ -204,12 +204,15 @@ affects were read, except the last, which is marked as made after the results we
 (\cref{tab:revisions}, \cref{app:revisions}).
 
 \section{What it sees that static benchmarks miss}\label{sec:sees}
-% Sources: ALL_RESULTS A1 (LoCoMo, BEAM, full history), A2 (suites), B2b (retrieval at k), C1 (repeated
-% asks), C2 (style); the LoCoMo audit (dial481). Every number via \R{}.
-As run here, LoCoMo and LongMemEval ask each question once, after the whole conversation has been read,
-against a fixed answer key. LSREP differs in three ways: its histories run past the answering model's
-context window, the right answer to a question can change between checkpoints, and questions come back.
-Each subsection below reports a number LSREP produced that a single-ask benchmark could not.
+% Plan (docs/PUBLISHING.md WRITING PLAN, paper 3 §4): rank/scale changes; past the window; updates;
+% never-said; the memory decision. LSREP's own measures only; every system is a test case, reported in
+% neutral words (Z4 §1). BEAM, LongMemEval and ICE's cost story belong to paper 2.
+% Sources: ALL_RESULTS A2, B1 (ACC by evidence distance), B2b, B4 (by type), B8 (controls), C1, C2.
+As run here, LoCoMo asks each question once, after the whole conversation has been read, against a fixed
+answer key, and every conversation fits the answering model's context window. LSREP differs in four ways:
+its histories run past the window, the right answer can change between checkpoints, questions come back,
+and some prompts need no memory at all. Each subsection reports what one of these showed on the systems
+run. The systems are test cases; no subsection ranks them.
 
 \subsection{The same systems on two benchmarks}\label{sec:sees-rank}
 \begin{table}[t]\centering\small
@@ -234,22 +237,34 @@ across every memory-system replay, one Graphiti step in one history (B) was skip
 and every other step completed. \citet{spencer2026groundtruth} reports the same kind of reordering
 between three- and nine-week synthetic histories.
 
-\subsection{Past the context window}\label{sec:sees-window}
-A conversation that fits the window cannot show what happens when it does not. BEAM's two tiers
-can~\citep{tavakoli2026beam}. At 100K tokens, long context scores \R{beam100k-long} on BEAM's own scale,
-beside ICE at \R{beam100k-ice} and plain vector search at \R{beam100k-vector}. At 500K tokens long context
-falls to \R{beam500k-long}, while ICE scores \R{beam500k-ice} and plain vector search \R{beam500k-vector}.
-The fall comes from the window, not the length: the same answering model given the whole 500K history
-scores \R{beam500k-fullhistory}. The prompts differ in size by an order of magnitude: on average
-\R{beamtok500k-ice} tokens per answer for ICE, \R{beamtok500k-vector} for plain vector search,
-\R{beamtok500k-long} for long context and \R{beamtok500k-fullhistory} for the whole history. Long context minus the whole history is \R{beam500k-long-full-diff}
-(95\% interval \R{beam500k-long-full-ci}, \R{beam500k-long-full-n} questions); ICE minus the whole history
-is \R{beam500k-ice-full-diff} (\R{beam500k-ice-full-ci}), an interval that includes zero.
+\subsection{How far back the evidence is}\label{sec:sees-window}
+Every LSREP reference cites its turns, so each question has a distance: the tokens between its farthest
+current evidence and the moment it is asked. LSREP reports accuracy by that distance (SCA@$d$ and its ACC
+counterpart, \cref{tab:measures}). On the private suite the long-context window shows as a cliff. With
+evidence 128K to 512K tokens back, long context answers \R{accd-priv-long-128to512k}\% correctly
+(\R{accd-priv-long-128to512k-n} questions); beyond 512K, \R{accd-priv-long-gt512k}\%
+(\R{accd-priv-long-gt512k-n} questions). Over the same two ranges plain vector search answers
+\R{accd-priv-vector-128to512k}\% and \R{accd-priv-vector-gt512k}\%, and ICE \R{accd-priv-ice-128to512k}\% and
+\R{accd-priv-ice-gt512k}\%. No synthetic history reaches 512K; between 128K and 512K, long context answers
+\R{accd-syn-long-128to512k}\% (\R{accd-syn-long-128to512k-n} questions). This view was computed for the
+conditions read from the replayed system, not for the other memory systems.
 
-LSREP's own histories put few questions past the window. Its pre-registered beyond-window test needs 100
-paired questions; the synthetic suite has \R{pt-syn-p1-long-n} and the private suite
-\R{pt-priv-p1-long-n}, so that test was not run. The measure exists (SCA-BW, \cref{tab:measures}); too few of these
-histories' questions have their evidence more than 256K tokens back to feed it.
+The pre-registered beyond-window test needed 100 paired questions whose evidence lies outside the 256K
+window; the synthetic suite has \R{pt-syn-p1-long-n} and the private suite \R{pt-priv-p1-long-n}, so it was
+not run. The distance view above is descriptive, not that test.
+
+\subsection{When the answer changes}\label{sec:sees-update}
+LSREP's answer key records which values a question's answer replaced, so questions asked after a change
+form their own set. Among the six systems, accuracy on these update questions runs, on the synthetic
+suite, from
+\R{acctype-syn-graphiti-update}\% (Graphiti) to \R{acctype-syn-long-update}\% (long context), over
+\R{acctype-syn-ice-update-n} questions; on the private suite, from \R{acctype-priv-graphiti-update}\% (Graphiti) to
+\R{acctype-priv-long-update}\% (long context), over \R{acctype-priv-ice-update-n}. An answer that gives an old value as current
+is counted separately, not only marked wrong. Such answers are rare in every condition: on the synthetic
+suite, from \R{outdated-syn-ice}\% of ICE's answers to \R{outdated-syn-mem0}\% of Mem0's. Questions about time
+itself---gaps, order, relative dates---separate the six systems far more: on the synthetic suite, from
+\R{acctype-syn-graphiti-temporal}\% (Graphiti) to \R{acctype-syn-ice-temporal}\% (ICE) over \R{acctype-syn-ice-temporal-n}
+questions.
 
 \subsection{Asked again later}\label{sec:sees-repeat}
 LSREP asks every fact-like question again at least 150 turns after its first ask, and some a third time
@@ -278,25 +293,32 @@ plain vector search and \R{flipfloor-long}\% for long context. Only ICE's interv
 benchmark written in one style cannot measure this.
 
 \subsection{Retrieval scored against the conversation's own citations}\label{sec:sees-retrieval}
-Every LSREP reference cites the turns that support it, so retrieval can be scored directly: recall at $k$
-is the share of cited turns found among the source turns of the top $k$ pieces a system returns. On
-LongMemEval, ICE and plain vector search are close at $k=5$ (\R{rk5-lme-ice}\% and
-\R{rk5-lme-vector}\%); ICE's figure there is a lower bound, because its fact notes carry no turn links on
-that benchmark. On LoCoMo they are \R{rk5-locomo-ice}\% and \R{rk5-locomo-vector}\%. On LSREP's private
-histories the gap is widest: \R{rk5-priv-ice}\% and \R{rk5-priv-vector}\%.
+Because every reference cites its turns, retrieval can be scored directly: recall at $k$ is the share of
+cited turns found among the source turns of the top $k$ pieces a system returns. On the private suite,
+recall at 5 runs from \R{rk5-priv-amem}\% (A-Mem) to \R{rk5-priv-ice}\% (ICE), with plain vector search at
+\R{rk5-priv-vector}\%.
 
-Retrieval and answer accuracy do not rank systems the same way. On the private suite Mem0's recall at 5
-(\R{rk5-priv-mem0}\%) is above plain vector search's (\R{rk5-priv-vector}\%), yet its ACC is far below
-(\R{acc-priv-mem0} against \R{acc-priv-vector}); its prompts are also much smaller (\R{tok-priv-mem0}
-against \R{tok-priv-vector} tokens on average). A retrieval score alone would have ranked it above plain
-vector search.
+Retrieval and answer accuracy do not rank systems the same way. Mem0's recall at 5 (\R{rk5-priv-mem0}\%) is
+above plain vector search's, yet its ACC is far below (\R{acc-priv-mem0} against \R{acc-priv-vector}); the
+evidence it returns fills much smaller prompts (\R{tok-priv-mem0} against \R{tok-priv-vector} tokens on
+average). A retrieval score alone would have ranked it above plain vector search.
 
-\subsection{Outdated values and things never said}\label{sec:sees-other}
-Because LSREP's answer key records which values were superseded, an answer that gives an old value as
-current is counted, not only marked wrong. Such answers are rare in every condition: on the synthetic
-suite, from \R{outdated-syn-ice}\% of ICE's answers to \R{outdated-syn-mem0}\% of Mem0's. LSREP also asks about
-things that were never said, where the right answer is a decline; how far those questions can be trusted
-is examined in \cref{sec:instrument}.
+\subsection{Prompts that need no memory}\label{sec:sees-controls}
+Every checkpoint also carries prompts that need no memory: general knowledge, self-contained tasks, small
+talk, follow-ups on the last few turns (\cref{sec:questions}). A judge compares each condition's reply
+with the reply given with no memory at all, blind and in both orders. On the synthetic suite's
+\R{ctrl-syn-n} such prompts, the reply with memory is judged worse on \R{ctrl-syn-long-worse}\% for long
+context, \R{ctrl-syn-vector-worse}\% for plain vector search and \R{ctrl-syn-ice-worse}\% for ICE; on the
+private suite's \R{ctrl-priv-n}, on \R{ctrl-priv-long-worse}\%, \R{ctrl-priv-vector-worse}\% and
+\R{ctrl-priv-ice-worse}\%. A system that decides whether to fetch memory can also be scored on that
+decision: ICE, the only gated system run, fetched memory for \R{ctrl-syn-ice-fetched}\% of the synthetic
+controls. A benchmark made only of memory questions cannot see this cost.
+
+\subsection{Things never said}\label{sec:sees-never}
+Each history also asks about things never said, where the right answer is a decline. Every system declines
+nearly all of those that ask for a fact (ICE \R{declines-recall-ice}\%). Many of the synthetic ones turned
+out to ask for advice instead, which an assistant should simply give; \cref{sec:inst-questions} reports
+that fault and its effect.
 
 \section{Examining the instrument}\label{sec:instrument}
 % Sources: ALL_RESULTS A1 (run-to-run, cross-family judge, second answerer), D1-D5b; FINAL_PREREGISTRATION
@@ -413,10 +435,6 @@ style is a model's imitation of a person's. The private histories are one person
 person's domains and writing; they are not public (\cref{sec:release}). Few questions in either suite
 have their evidence beyond the long-context window, so the beyond-window test was not run
 (\cref{sec:sees-window}).
-
-\paragraph{Public benchmarks, partly run.} BEAM was run on its 100K tier and five 500K conversations; its
-larger tiers were not run. The other memory systems were run on LSREP and LoCoMo, not on BEAM or
-LongMemEval.
 
 \paragraph{Analyses with a known confound.} Later repeated asks sit later in the history, so the
 repeated-ask analysis cannot separate repetition from position (\cref{sec:sees-repeat}). The SCA

@@ -24,8 +24,28 @@ accuracy, flagged claims judged mechanically and calibrated to the human check (
 \label{tab:lsrep-main}
 \end{table}
 \subsection{Beyond the window}
+% DRAFT, moved from paper 3 §4 on 2026-12-02 (it is ICE's result on a public benchmark, paper 2's plan);
+% revise when paper 2 is written. Add: private beyond-window ACC (accd-priv-*-gt512k).
+A conversation that fits the window cannot show what happens when it does not. BEAM's two tiers
+can~\citep{tavakoli2026beam}. At 100K tokens, long context scores \R{beam100k-long} on BEAM's own scale,
+beside ICE at \R{beam100k-ice} and plain vector search at \R{beam100k-vector}. At 500K tokens long context
+falls to \R{beam500k-long}, while ICE scores \R{beam500k-ice} and plain vector search \R{beam500k-vector}.
+The fall comes from the window, not the length: the same answering model given the whole 500K history
+scores \R{beam500k-fullhistory}. Long context minus the whole history is \R{beam500k-long-full-diff}
+(95\% interval \R{beam500k-long-full-ci}, \R{beam500k-long-full-n} questions); ICE minus the whole history
+is \R{beam500k-ice-full-diff} (\R{beam500k-ice-full-ci}), an interval that includes zero. The prompts differ
+in size by an order of magnitude: on average \R{beamtok500k-ice} tokens per answer for ICE,
+\R{beamtok500k-vector} for plain vector search, \R{beamtok500k-long} for long context and
+\R{beamtok500k-fullhistory} for the whole history.
 \subsection{Cost}
 \subsection{Public benchmarks in their own scoring}
+% DRAFT, moved from paper 3 §4.5 on 2026-12-02; revise when paper 2 is written. Every row carries its
+% prompt tokens (BEAM beamtok*, LongMemEval lmetok-*, LoCoMo locomo-tok-*).
+Retrieval at 5 against each benchmark's own evidence turns: on LongMemEval, ICE and plain vector search are
+close (\R{rk5-lme-ice}\% and \R{rk5-lme-vector}\%); ICE's figure there is a lower bound, because its fact
+notes carry no turn links on that benchmark. On LoCoMo they are \R{rk5-locomo-ice}\% and
+\R{rk5-locomo-vector}\%. LongMemEval mean prompt tokens: ICE \R{lmetok-ice}, plain vector search
+\R{lmetok-vector}, full context \R{lmetok-fullctx}.
 \subsection{Other memory systems}
 \subsection{Which parts earn their place}
 \subsection{The memory decision}
@@ -35,6 +55,9 @@ accuracy, flagged claims judged mechanically and calibrated to the human check (
 % failure taxonomy with counts, with examples
 
 \section{Limitations}\label{sec:limits}
+% DRAFT item moved from paper 3 §7 on 2026-12-02: BEAM was run on its 100K tier and five 500K
+% conversations; its larger tiers were not run (reason to be confirmed with the maintainer). The other
+% memory systems were run on LSREP and LoCoMo, not on BEAM or LongMemEval.
 
 \section{Conclusion}\label{sec:conclusion}
 

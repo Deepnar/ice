@@ -1,6 +1,6 @@
 # Papers 2 and 3 — every number (generated; do not edit)
 
-From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-01, commit `25d09a8`, v3). In the papers: `\R{key}`.
+From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit `6aa4a68`, v3). In the papers: `\R{key}`.
 
 | key | value | source |
 |---|---|---|
@@ -332,7 +332,177 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-01, commit 
 | `beam500k-ice` | 0.726 | part_a.final-report.beam.500K.full_default.mean_score |
 | `beam500k-vector` | 0.744 | part_a.final-report.beam.500K.bare_vector.mean_score |
 | `beam500k-long` | 0.480 | part_a.final-report.beam.500K.long_context.mean_score |
+| `accd-syn-ice-lt32k` | 93.1 | part_b.sca_by_distance['LSREP synthetic — carries the claims (releasable)'].full_default['<32K'].m1 |
+| `accd-syn-ice-lt32k-n` | 533 | part_b.sca_by_distance['LSREP synthetic — carries the claims (releasable)'].full_default['<32K'].graded |
+| `accd-syn-ice-32to128k` | 93.5 | part_b.sca_by_distance['LSREP synthetic — carries the claims (releasable)'].full_default['32K-128K'].m1 |
+| `accd-syn-ice-32to128k-n` | 325 | part_b.sca_by_distance['LSREP synthetic — carries the claims (releasable)'].full_default['32K-128K'].graded |
+| `accd-syn-ice-128to512k` | 84.7 | part_b.sca_by_distance['LSREP synthetic — carries the claims (releasable)'].full_default['128K-512K'].m1 |
+| `accd-syn-ice-128to512k-n` | 72 | part_b.sca_by_distance['LSREP synthetic — carries the claims (releasable)'].full_default['128K-512K'].graded |
+| `accd-syn-ice-nocite` | 58.6 | part_b.sca_by_distance['LSREP synthetic — carries the claims (releasable)'].full_default['no cited turn'].m1 |
+| `accd-syn-ice-nocite-n` | 111 | part_b.sca_by_distance['LSREP synthetic — carries the claims (releasable)'].full_default['no cited turn'].graded |
+| `accd-syn-vector-lt32k` | 89.2 | part_b.sca_by_distance['LSREP synthetic — carries the claims (releasable)'].bare_vector['<32K'].m1 |
+| `accd-syn-vector-lt32k-n` | 535 | part_b.sca_by_distance['LSREP synthetic — carries the claims (releasable)'].bare_vector['<32K'].graded |
+| `accd-syn-vector-32to128k` | 94.1 | part_b.sca_by_distance['LSREP synthetic — carries the claims (releasable)'].bare_vector['32K-128K'].m1 |
+| `accd-syn-vector-32to128k-n` | 324 | part_b.sca_by_distance['LSREP synthetic — carries the claims (releasable)'].bare_vector['32K-128K'].graded |
+| `accd-syn-vector-128to512k` | 91.7 | part_b.sca_by_distance['LSREP synthetic — carries the claims (releasable)'].bare_vector['128K-512K'].m1 |
+| `accd-syn-vector-128to512k-n` | 72 | part_b.sca_by_distance['LSREP synthetic — carries the claims (releasable)'].bare_vector['128K-512K'].graded |
+| `accd-syn-vector-nocite` | 58.2 | part_b.sca_by_distance['LSREP synthetic — carries the claims (releasable)'].bare_vector['no cited turn'].m1 |
+| `accd-syn-vector-nocite-n` | 110 | part_b.sca_by_distance['LSREP synthetic — carries the claims (releasable)'].bare_vector['no cited turn'].graded |
+| `accd-syn-long-lt32k` | 89.1 | part_b.sca_by_distance['LSREP synthetic — carries the claims (releasable)'].long_context['<32K'].m1 |
+| `accd-syn-long-lt32k-n` | 532 | part_b.sca_by_distance['LSREP synthetic — carries the claims (releasable)'].long_context['<32K'].graded |
+| `accd-syn-long-32to128k` | 93.8 | part_b.sca_by_distance['LSREP synthetic — carries the claims (releasable)'].long_context['32K-128K'].m1 |
+| `accd-syn-long-32to128k-n` | 322 | part_b.sca_by_distance['LSREP synthetic — carries the claims (releasable)'].long_context['32K-128K'].graded |
+| `accd-syn-long-128to512k` | 70.0 | part_b.sca_by_distance['LSREP synthetic — carries the claims (releasable)'].long_context['128K-512K'].m1 |
+| `accd-syn-long-128to512k-n` | 70 | part_b.sca_by_distance['LSREP synthetic — carries the claims (releasable)'].long_context['128K-512K'].graded |
+| `accd-syn-long-nocite` | 51.3 | part_b.sca_by_distance['LSREP synthetic — carries the claims (releasable)'].long_context['no cited turn'].m1 |
+| `accd-syn-long-nocite-n` | 111 | part_b.sca_by_distance['LSREP synthetic — carries the claims (releasable)'].long_context['no cited turn'].graded |
+| `accd-syn-recent-lt32k` | 28.8 | part_b.sca_by_distance['LSREP synthetic — carries the claims (releasable)'].recent_only['<32K'].m1 |
+| `accd-syn-recent-lt32k-n` | 535 | part_b.sca_by_distance['LSREP synthetic — carries the claims (releasable)'].recent_only['<32K'].graded |
+| `accd-syn-recent-32to128k` | 13.2 | part_b.sca_by_distance['LSREP synthetic — carries the claims (releasable)'].recent_only['32K-128K'].m1 |
+| `accd-syn-recent-32to128k-n` | 325 | part_b.sca_by_distance['LSREP synthetic — carries the claims (releasable)'].recent_only['32K-128K'].graded |
+| `accd-syn-recent-128to512k` | 1.4 | part_b.sca_by_distance['LSREP synthetic — carries the claims (releasable)'].recent_only['128K-512K'].m1 |
+| `accd-syn-recent-128to512k-n` | 72 | part_b.sca_by_distance['LSREP synthetic — carries the claims (releasable)'].recent_only['128K-512K'].graded |
+| `accd-syn-recent-nocite` | 64.0 | part_b.sca_by_distance['LSREP synthetic — carries the claims (releasable)'].recent_only['no cited turn'].m1 |
+| `accd-syn-recent-nocite-n` | 111 | part_b.sca_by_distance['LSREP synthetic — carries the claims (releasable)'].recent_only['no cited turn'].graded |
+| `accd-priv-ice-lt32k` | 83.3 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].full_default['<32K'].m1 |
+| `accd-priv-ice-lt32k-n` | 12 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].full_default['<32K'].graded |
+| `accd-priv-ice-32to128k` | 67.3 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].full_default['32K-128K'].m1 |
+| `accd-priv-ice-32to128k-n` | 147 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].full_default['32K-128K'].graded |
+| `accd-priv-ice-128to512k` | 66.1 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].full_default['128K-512K'].m1 |
+| `accd-priv-ice-128to512k-n` | 121 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].full_default['128K-512K'].graded |
+| `accd-priv-ice-gt512k` | 51.3 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].full_default['>512K'].m1 |
+| `accd-priv-ice-gt512k-n` | 39 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].full_default['>512K'].graded |
+| `accd-priv-ice-nocite` | 29.2 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].full_default['no cited turn'].m1 |
+| `accd-priv-ice-nocite-n` | 24 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].full_default['no cited turn'].graded |
+| `accd-priv-vector-lt32k` | 100.0 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].bare_vector['<32K'].m1 |
+| `accd-priv-vector-lt32k-n` | 12 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].bare_vector['<32K'].graded |
+| `accd-priv-vector-32to128k` | 60.4 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].bare_vector['32K-128K'].m1 |
+| `accd-priv-vector-32to128k-n` | 149 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].bare_vector['32K-128K'].graded |
+| `accd-priv-vector-128to512k` | 43.3 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].bare_vector['128K-512K'].m1 |
+| `accd-priv-vector-128to512k-n` | 120 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].bare_vector['128K-512K'].graded |
+| `accd-priv-vector-gt512k` | 35.0 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].bare_vector['>512K'].m1 |
+| `accd-priv-vector-gt512k-n` | 40 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].bare_vector['>512K'].graded |
+| `accd-priv-vector-nocite` | 45.8 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].bare_vector['no cited turn'].m1 |
+| `accd-priv-vector-nocite-n` | 24 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].bare_vector['no cited turn'].graded |
+| `accd-priv-long-lt32k` | 91.7 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].long_context['<32K'].m1 |
+| `accd-priv-long-lt32k-n` | 12 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].long_context['<32K'].graded |
+| `accd-priv-long-32to128k` | 68.9 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].long_context['32K-128K'].m1 |
+| `accd-priv-long-32to128k-n` | 148 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].long_context['32K-128K'].graded |
+| `accd-priv-long-128to512k` | 60.3 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].long_context['128K-512K'].m1 |
+| `accd-priv-long-128to512k-n` | 121 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].long_context['128K-512K'].graded |
+| `accd-priv-long-gt512k` | 7.5 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].long_context['>512K'].m1 |
+| `accd-priv-long-gt512k-n` | 40 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].long_context['>512K'].graded |
+| `accd-priv-long-nocite` | 33.3 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].long_context['no cited turn'].m1 |
+| `accd-priv-long-nocite-n` | 24 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].long_context['no cited turn'].graded |
+| `accd-priv-recent-lt32k` | 0.0 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].recent_only['<32K'].m1 |
+| `accd-priv-recent-lt32k-n` | 12 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].recent_only['<32K'].graded |
+| `accd-priv-recent-32to128k` | 4.7 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].recent_only['32K-128K'].m1 |
+| `accd-priv-recent-32to128k-n` | 149 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].recent_only['32K-128K'].graded |
+| `accd-priv-recent-128to512k` | 3.3 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].recent_only['128K-512K'].m1 |
+| `accd-priv-recent-128to512k-n` | 121 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].recent_only['128K-512K'].graded |
+| `accd-priv-recent-gt512k` | 2.5 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].recent_only['>512K'].m1 |
+| `accd-priv-recent-gt512k-n` | 40 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].recent_only['>512K'].graded |
+| `accd-priv-recent-nocite` | 58.3 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].recent_only['no cited turn'].m1 |
+| `accd-priv-recent-nocite-n` | 24 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].recent_only['no cited turn'].graded |
+| `acctype-syn-ice-update` | 92.0 | part_b.by_type['synthetic (S1–S7, S9)'].full_default.update.m1 |
+| `acctype-syn-ice-update-n` | 288 | part_b.by_type['synthetic (S1–S7, S9)'].full_default.update.graded |
+| `acctype-syn-ice-temporal` | 79.4 | part_b.by_type['synthetic (S1–S7, S9)'].full_default.temporal.m1 |
+| `acctype-syn-ice-temporal-n` | 63 | part_b.by_type['synthetic (S1–S7, S9)'].full_default.temporal.graded |
+| `acctype-syn-vector-update` | 93.5 | part_b.by_type['synthetic (S1–S7, S9)'].bare_vector.update.m1 |
+| `acctype-syn-vector-update-n` | 290 | part_b.by_type['synthetic (S1–S7, S9)'].bare_vector.update.graded |
+| `acctype-syn-vector-temporal` | 39.7 | part_b.by_type['synthetic (S1–S7, S9)'].bare_vector.temporal.m1 |
+| `acctype-syn-vector-temporal-n` | 63 | part_b.by_type['synthetic (S1–S7, S9)'].bare_vector.temporal.graded |
+| `acctype-syn-long-update` | 94.1 | part_b.by_type['synthetic (S1–S7, S9)'].long_context.update.m1 |
+| `acctype-syn-long-update-n` | 287 | part_b.by_type['synthetic (S1–S7, S9)'].long_context.update.graded |
+| `acctype-syn-long-temporal` | 37.1 | part_b.by_type['synthetic (S1–S7, S9)'].long_context.temporal.m1 |
+| `acctype-syn-long-temporal-n` | 62 | part_b.by_type['synthetic (S1–S7, S9)'].long_context.temporal.graded |
+| `acctype-syn-recent-update` | 32.1 | part_b.by_type['synthetic (S1–S7, S9)'].recent_only.update.m1 |
+| `acctype-syn-recent-update-n` | 290 | part_b.by_type['synthetic (S1–S7, S9)'].recent_only.update.graded |
+| `acctype-syn-recent-temporal` | 0.0 | part_b.by_type['synthetic (S1–S7, S9)'].recent_only.temporal.m1 |
+| `acctype-syn-recent-temporal-n` | 63 | part_b.by_type['synthetic (S1–S7, S9)'].recent_only.temporal.graded |
+| `acctype-syn-mem0-update` | 83.1 | part_b.by_type['synthetic (S1–S7, S9)'].mem0.update.m1 |
+| `acctype-syn-mem0-update-n` | 290 | part_b.by_type['synthetic (S1–S7, S9)'].mem0.update.graded |
+| `acctype-syn-mem0-temporal` | 58.7 | part_b.by_type['synthetic (S1–S7, S9)'].mem0.temporal.m1 |
+| `acctype-syn-mem0-temporal-n` | 63 | part_b.by_type['synthetic (S1–S7, S9)'].mem0.temporal.graded |
+| `acctype-syn-amem-update` | 85.2 | part_b.by_type['synthetic (S1–S7, S9)'].amem.update.m1 |
+| `acctype-syn-amem-update-n` | 290 | part_b.by_type['synthetic (S1–S7, S9)'].amem.update.graded |
+| `acctype-syn-amem-temporal` | 68.2 | part_b.by_type['synthetic (S1–S7, S9)'].amem.temporal.m1 |
+| `acctype-syn-amem-temporal-n` | 63 | part_b.by_type['synthetic (S1–S7, S9)'].amem.temporal.graded |
+| `acctype-syn-graphiti-update` | 72.4 | part_b.by_type['synthetic (S1–S7, S9)'].graphiti.update.m1 |
+| `acctype-syn-graphiti-update-n` | 290 | part_b.by_type['synthetic (S1–S7, S9)'].graphiti.update.graded |
+| `acctype-syn-graphiti-temporal` | 31.8 | part_b.by_type['synthetic (S1–S7, S9)'].graphiti.temporal.m1 |
+| `acctype-syn-graphiti-temporal-n` | 63 | part_b.by_type['synthetic (S1–S7, S9)'].graphiti.temporal.graded |
+| `acctype-priv-ice-update` | 51.2 | part_b.by_type['private (A, SW, LAP, ICE2, B)'].full_default.update.m1 |
+| `acctype-priv-ice-update-n` | 41 | part_b.by_type['private (A, SW, LAP, ICE2, B)'].full_default.update.graded |
+| `acctype-priv-ice-temporal` | 55.7 | part_b.by_type['private (A, SW, LAP, ICE2, B)'].full_default.temporal.m1 |
+| `acctype-priv-ice-temporal-n` | 61 | part_b.by_type['private (A, SW, LAP, ICE2, B)'].full_default.temporal.graded |
+| `acctype-priv-vector-update` | 58.5 | part_b.by_type['private (A, SW, LAP, ICE2, B)'].bare_vector.update.m1 |
+| `acctype-priv-vector-update-n` | 41 | part_b.by_type['private (A, SW, LAP, ICE2, B)'].bare_vector.update.graded |
+| `acctype-priv-vector-temporal` | 53.3 | part_b.by_type['private (A, SW, LAP, ICE2, B)'].bare_vector.temporal.m1 |
+| `acctype-priv-vector-temporal-n` | 60 | part_b.by_type['private (A, SW, LAP, ICE2, B)'].bare_vector.temporal.graded |
+| `acctype-priv-long-update` | 61.0 | part_b.by_type['private (A, SW, LAP, ICE2, B)'].long_context.update.m1 |
+| `acctype-priv-long-update-n` | 41 | part_b.by_type['private (A, SW, LAP, ICE2, B)'].long_context.update.graded |
+| `acctype-priv-long-temporal` | 52.5 | part_b.by_type['private (A, SW, LAP, ICE2, B)'].long_context.temporal.m1 |
+| `acctype-priv-long-temporal-n` | 61 | part_b.by_type['private (A, SW, LAP, ICE2, B)'].long_context.temporal.graded |
+| `acctype-priv-recent-update` | 2.4 | part_b.by_type['private (A, SW, LAP, ICE2, B)'].recent_only.update.m1 |
+| `acctype-priv-recent-update-n` | 41 | part_b.by_type['private (A, SW, LAP, ICE2, B)'].recent_only.update.graded |
+| `acctype-priv-recent-temporal` | 3.3 | part_b.by_type['private (A, SW, LAP, ICE2, B)'].recent_only.temporal.m1 |
+| `acctype-priv-recent-temporal-n` | 61 | part_b.by_type['private (A, SW, LAP, ICE2, B)'].recent_only.temporal.graded |
+| `acctype-priv-mem0-update` | 19.5 | part_b.by_type['private (A, SW, LAP, ICE2, B)'].mem0.update.m1 |
+| `acctype-priv-mem0-update-n` | 41 | part_b.by_type['private (A, SW, LAP, ICE2, B)'].mem0.update.graded |
+| `acctype-priv-mem0-temporal` | 14.8 | part_b.by_type['private (A, SW, LAP, ICE2, B)'].mem0.temporal.m1 |
+| `acctype-priv-mem0-temporal-n` | 61 | part_b.by_type['private (A, SW, LAP, ICE2, B)'].mem0.temporal.graded |
+| `acctype-priv-amem-update` | 51.2 | part_b.by_type['private (A, SW, LAP, ICE2, B)'].amem.update.m1 |
+| `acctype-priv-amem-update-n` | 41 | part_b.by_type['private (A, SW, LAP, ICE2, B)'].amem.update.graded |
+| `acctype-priv-amem-temporal` | 39.3 | part_b.by_type['private (A, SW, LAP, ICE2, B)'].amem.temporal.m1 |
+| `acctype-priv-amem-temporal-n` | 61 | part_b.by_type['private (A, SW, LAP, ICE2, B)'].amem.temporal.graded |
+| `acctype-priv-graphiti-update` | 9.8 | part_b.by_type['private (A, SW, LAP, ICE2, B)'].graphiti.update.m1 |
+| `acctype-priv-graphiti-update-n` | 41 | part_b.by_type['private (A, SW, LAP, ICE2, B)'].graphiti.update.graded |
+| `acctype-priv-graphiti-temporal` | 13.1 | part_b.by_type['private (A, SW, LAP, ICE2, B)'].graphiti.temporal.m1 |
+| `acctype-priv-graphiti-temporal-n` | 61 | part_b.by_type['private (A, SW, LAP, ICE2, B)'].graphiti.temporal.graded |
+| `ctrl-syn-ice-worse` | 53.4 | part_b.controls[S1,S2,S3,S4,S5,S6,S7,S9].full_default (pooled, derived) |
+| `ctrl-syn-ice-better` | 19.4 | part_b.controls[S1,S2,S3,S4,S5,S6,S7,S9].full_default (pooled, derived) |
+| `ctrl-syn-ice-fetched` | 86.4 | part_b.controls[S1,S2,S3,S4,S5,S6,S7,S9].full_default (pooled, derived) |
+| `ctrl-syn-n` | 103 | part_b.controls[S1,S2,S3,S4,S5,S6,S7,S9].full_default (pooled, derived) |
+| `ctrl-syn-vector-worse` | 39.8 | part_b.controls[S1,S2,S3,S4,S5,S6,S7,S9].bare_vector (pooled, derived) |
+| `ctrl-syn-vector-better` | 37.9 | part_b.controls[S1,S2,S3,S4,S5,S6,S7,S9].bare_vector (pooled, derived) |
+| `ctrl-syn-vector-fetched` | 95.1 | part_b.controls[S1,S2,S3,S4,S5,S6,S7,S9].bare_vector (pooled, derived) |
+| `ctrl-syn-long-worse` | 29.1 | part_b.controls[S1,S2,S3,S4,S5,S6,S7,S9].long_context (pooled, derived) |
+| `ctrl-syn-long-better` | 47.6 | part_b.controls[S1,S2,S3,S4,S5,S6,S7,S9].long_context (pooled, derived) |
+| `ctrl-syn-long-fetched` | 95.1 | part_b.controls[S1,S2,S3,S4,S5,S6,S7,S9].long_context (pooled, derived) |
+| `ctrl-priv-ice-worse` | 54.8 | part_b.controls[A,SW,LAP,ICE2,B].full_default (pooled, derived) |
+| `ctrl-priv-ice-better` | 27.4 | part_b.controls[A,SW,LAP,ICE2,B].full_default (pooled, derived) |
+| `ctrl-priv-ice-fetched` | 93.6 | part_b.controls[A,SW,LAP,ICE2,B].full_default (pooled, derived) |
+| `ctrl-priv-n` | 62 | part_b.controls[A,SW,LAP,ICE2,B].full_default (pooled, derived) |
+| `ctrl-priv-vector-worse` | 48.4 | part_b.controls[A,SW,LAP,ICE2,B].bare_vector (pooled, derived) |
+| `ctrl-priv-vector-better` | 25.8 | part_b.controls[A,SW,LAP,ICE2,B].bare_vector (pooled, derived) |
+| `ctrl-priv-vector-fetched` | 100.0 | part_b.controls[A,SW,LAP,ICE2,B].bare_vector (pooled, derived) |
+| `ctrl-priv-long-worse` | 25.8 | part_b.controls[A,SW,LAP,ICE2,B].long_context (pooled, derived) |
+| `ctrl-priv-long-better` | 43.5 | part_b.controls[A,SW,LAP,ICE2,B].long_context (pooled, derived) |
+| `ctrl-priv-long-fetched` | 100.0 | part_b.controls[A,SW,LAP,ICE2,B].long_context (pooled, derived) |
+| `beamtok100k-ice` | 24,275 | part_a.final-report.beam.100K.full_default.prompt_tokens.mean |
+| `beamtok100k-vector` | 25,873 | part_a.final-report.beam.100K.bare_vector.prompt_tokens.mean |
+| `beamtok100k-long` | 131,971 | part_a.final-report.beam.100K.long_context.prompt_tokens.mean |
+| `beamtok100k-recent` | 5,025 | part_a.final-report.beam.100K.recent_only.prompt_tokens.mean |
+| `beamtok500k-ice` | 34,280 | part_a.final-report.beam.500K.full_default.prompt_tokens.mean |
+| `beamtok500k-vector` | 36,223 | part_a.final-report.beam.500K.bare_vector.prompt_tokens.mean |
+| `beamtok500k-long` | 255,008 | part_a.final-report.beam.500K.long_context.prompt_tokens.mean |
+| `beamtok500k-recent` | 3,219 | part_a.final-report.beam.500K.recent_only.prompt_tokens.mean |
+| `beamtok500k-fullhistory` | 496,106 | part_a.final-report.beam.500K.full_history.prompt_tokens.mean |
+| `lmetok-ice` | 6,704 | part_a.final-report.longmemeval_s_prompt_tokens.full.mean |
+| `lmetok-vector` | 8,332 | part_a.final-report.longmemeval_s_prompt_tokens.bare_vector.mean |
+| `lmetok-fullctx` | 111,973 | part_a.final-report.longmemeval_s_prompt_tokens.full_context.mean |
+| `lmetok-oracle` | 6,469 | part_a.final-report.longmemeval_s_prompt_tokens.all_evidence.mean |
 | `beam500k-fullhistory` | 0.725 | part_a.final-report.full_history_upper_bound |
+| `beam500k-ice-full-diff` | +0.008 | part_a.final-report.full_history_upper_bound['full_default minus full_history'].diff |
+| `beam500k-ice-full-ci` | [-0.050, +0.068] | part_a.final-report.full_history_upper_bound['full_default minus full_history'].ci95 |
+| `beam500k-ice-full-n` | 97 | part_a.final-report.full_history_upper_bound['full_default minus full_history'].questions |
+| `beam500k-long-full-diff` | -0.249 | part_a.final-report.full_history_upper_bound['long_context minus full_history'].diff |
+| `beam500k-long-full-ci` | [-0.347, -0.151] | part_a.final-report.full_history_upper_bound['long_context minus full_history'].ci95 |
+| `beam500k-long-full-n` | 96 | part_a.final-report.full_history_upper_bound['long_context minus full_history'].questions |
+| `beam500k-ice-long-diff` | +0.250 | part_a.final-report.full_history_upper_bound['full_default minus long_context'].diff |
+| `beam500k-ice-long-ci` | [+0.151, +0.350] | part_a.final-report.full_history_upper_bound['full_default minus long_context'].ci95 |
+| `beam500k-ice-long-n` | 99 | part_a.final-report.full_history_upper_bound['full_default minus long_context'].questions |
 | `lme-ice` | 88.0 | part_a.final-report.longmemeval_s.full.all |
 | `lme-vector` | 79.0 | part_a.final-report.longmemeval_s.bare_vector.all |
 | `lme-fullctx` | 94.0 | part_a.final-report.longmemeval_s.full_context.all |
@@ -357,7 +527,77 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-01, commit 
 | `flags-stated` | 94 | part_d.claims.invented_flags_human_stated |
 | `flags-stated-share` | 89.5 | part_d.claims (derived) |
 | `recheck-cleared` | 18 | part_d.claim_recheck_validation.stated_cleared |
+| `human-agree-never_said` | 95.0 | part_d.judge_vs_human.grade_correct_vs_not.never_said.agreement |
+| `human-n-never_said` | 60 | part_d.judge_vs_human.grade_correct_vs_not.never_said.n |
+| `human-agree-invented` | 77.1 | part_d.judge_vs_human.grade_correct_vs_not.invented.agreement |
+| `human-n-invented` | 48 | part_d.judge_vs_human.grade_correct_vs_not.invented.n |
+| `human-agree-none` | 90.0 | part_d.judge_vs_human.grade_correct_vs_not.none.agreement |
+| `human-n-none` | 50 | part_d.judge_vs_human.grade_correct_vs_not.none.n |
+| `human-agree-ci` | [82.9, 93.0] | part_d.judge_vs_human.grade_correct_vs_not.all.agreement_ci95 |
+| `accepted-stated` | 250 | part_d.claims.checker_by_human['accepted|stated'] |
+| `accepted-decided` | 251 | part_d.claims.checker_by_human (derived) |
+| `flags-real` | 11 | part_d.claims.checker_by_human['invented|not_stated'] |
+| `recheck-real-cleared` | 0 | part_d.claim_recheck_validation.real_cleared |
+| `recheck-bar` | 63 | part_d.claim_recheck_validation.bar.stated_share_min × stated |
+| `safe-stated-cleared` | 34 | part_d.sca_mechanical.validation.safe |
+| `safe-real-cleared` | 1 | part_d.sca_mechanical.validation.safe |
+| `p-real-cleared` | 0.042 | part_d.sca_mechanical.p_real.cleared |
+| `p-real-kept` | 0.148 | part_d.sca_mechanical.p_real.kept |
+| `nli-high` | 0.9 | part_d.sca_mechanical.nli_high |
+| `advice-q` | 47 | part_d.never_said_advice.advice_questions |
+| `negatives-syn` | 88 | part_d.never_said_advice.negatives |
+| `advice-acc-ice` | 21.3 | part_d.never_said_advice.rates.full_default.acc_on_advice |
+| `acc-noadvice-ice` | 92.2 | part_d.never_said_advice.rates.full_default.acc_without_advice |
+| `declines-recall-ice` | 100.0 | part_d.never_said_advice.rates.full_default.declines_recall_negatives |
+| `advice-acc-vector` | 21.3 | part_d.never_said_advice.rates.bare_vector.acc_on_advice |
+| `acc-noadvice-vector` | 90.7 | part_d.never_said_advice.rates.bare_vector.acc_without_advice |
+| `declines-recall-vector` | 100.0 | part_d.never_said_advice.rates.bare_vector.declines_recall_negatives |
+| `advice-acc-long` | 12.8 | part_d.never_said_advice.rates.long_context.acc_on_advice |
+| `acc-noadvice-long` | 88.7 | part_d.never_said_advice.rates.long_context.acc_without_advice |
+| `declines-recall-long` | 92.7 | part_d.never_said_advice.rates.long_context.declines_recall_negatives |
+| `advice-acc-recent` | 23.4 | part_d.never_said_advice.rates.recent_only.acc_on_advice |
+| `acc-noadvice-recent` | 25.9 | part_d.never_said_advice.rates.recent_only.acc_without_advice |
+| `declines-recall-recent` | 97.6 | part_d.never_said_advice.rates.recent_only.declines_recall_negatives |
+| `advice-acc-mem0` | 21.3 | part_d.never_said_advice.rates.mem0.acc_on_advice |
+| `acc-noadvice-mem0` | 78.7 | part_d.never_said_advice.rates.mem0.acc_without_advice |
+| `declines-recall-mem0` | 100.0 | part_d.never_said_advice.rates.mem0.declines_recall_negatives |
+| `advice-acc-amem` | 25.5 | part_d.never_said_advice.rates.amem.acc_on_advice |
+| `acc-noadvice-amem` | 83.5 | part_d.never_said_advice.rates.amem.acc_without_advice |
+| `declines-recall-amem` | 100.0 | part_d.never_said_advice.rates.amem.declines_recall_negatives |
+| `advice-acc-graphiti` | 19.1 | part_d.never_said_advice.rates.graphiti.acc_on_advice |
+| `acc-noadvice-graphiti` | 66.1 | part_d.never_said_advice.rates.graphiti.acc_without_advice |
+| `declines-recall-graphiti` | 100.0 | part_d.never_said_advice.rates.graphiti.declines_recall_negatives |
+| `advice2-agree` | 78 | part_d.never_said_advice.second_sort.agreement × questions |
+| `advice2-kappa` | 0.77 | part_d.never_said_advice.second_sort.kappa |
+| `advice2-advice` | 55 | part_d.never_said_advice.second_sort.second_advice |
+| `nsrecheck-q` | 48 | part_d.never_said_recheck.questions |
+| `nsrecheck-answered` | 9 | part_d.never_said_recheck.answered |
+| `acc-priv-nsdrop-ice` | 63.7 | part_d.never_said_recheck.rates.full_default.without |
+| `acc-priv-nsdrop-vector` | 52.5 | part_d.never_said_recheck.rates.bare_vector.without |
+| `acc-priv-nsdrop-long` | 57.8 | part_d.never_said_recheck.rates.long_context.without |
+| `acc-priv-nsdrop-recent` | 7.3 | part_d.never_said_recheck.rates.recent_only.without |
+| `acc-priv-nsdrop-mem0` | 19.9 | part_d.never_said_recheck.rates.mem0.without |
+| `acc-priv-nsdrop-amem` | 41.8 | part_d.never_said_recheck.rates.amem.without |
+| `acc-priv-nsdrop-graphiti` | 12.6 | part_d.never_said_recheck.rates.graphiti.without |
+| `refs-nsanswered` | 5 | part_d.reference_errors.found[never-said] |
+| `refs-drift` | 3 | part_d.reference_errors.found[phrasing drift] |
+| `refs-stale` | 1 | part_d.reference_errors.found[REQUIRED stale] |
+| `third-graded` | 40 | part_d.model_third_grader.graded |
+| `third-agree` | 40 | part_d.model_third_grader.agree_with_maintainer |
+| `third-items` | 50 | part_d.model_third_grader.items |
+| `rev21-changed` | 613 | docs/specs/FINAL_PREREGISTRATION.md revision 21 ('613 of 13,323 verdicts (4.6%) changed label') |
+| `rev21-verdicts` | 13,323 | docs/specs/FINAL_PREREGISTRATION.md revision 21 |
+| `rev21-share` | 4.6 | docs/specs/FINAL_PREREGISTRATION.md revision 21 (derived) |
 | `crossjudge-agree` | 97.9 | part_a.final-report.cross_family_judge.on_muse_answers |
+| `crossjudge-agree-other` | 92.1 | part_a.final-report.cross_family_judge.on_other_family_answers.agreement |
+| `crossjudge-n` | 189 | part_a.final-report.cross_family_judge.on_muse_answers.answers |
+| `crossjudge-effect` | +0.5 | part_a.final-report.cross_family_judge.family_effect |
+| `crossjudge-effect-ci` | [-3.8, +4.8] | part_a.final-report.cross_family_judge.ci95 |
+| `runtorun-vector-acc` | +1.5 | part_a.final-report.run_to_run_variance_S1.bare_vector.m1 |
+| `runtorun-vector-scajudged` | +8.5 | part_a.final-report.run_to_run_variance_S1.bare_vector.m2 |
+| `runtorun-long-acc` | -0.8 | part_a.final-report.run_to_run_variance_S1.long_context.m1 |
+| `runtorun-long-scajudged` | -4.7 | part_a.final-report.run_to_run_variance_S1.long_context.m2 |
+| `runtorun-ice-scajudged` | -0.8 | part_a.final-report.run_to_run_variance_S1.full_default.m2 |
 | `runtorun-ice-acc` | +0.0 | part_a.final-report.run_to_run_variance_S1.full_default.m1 |
 | `loo-rerank-acc-diff` | -8.6 | part_c.s9_parts.vs_full.loo_rerank.m1 |
 | `loo-rerank-acc-ci` | [-13.1, -4.2] | part_c.s9_parts.vs_full.loo_rerank.m1 |
@@ -407,24 +647,84 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-01, commit 
 | `loo-full-default-acc-ci` | [-2.8, +4.2] | part_c.s9_parts.vs_full.full_default.m1 |
 | `loo-full-default-acc-p` | 0.804 | part_c.s9_parts.vs_full.full_default.m1 |
 | `loo-full-default-acc-n` | 270 | part_c.s9_parts.vs_full.full_default.m1 |
-| `lost-syn-ice` | 6.0 | part_c.repeated_asks['synthetic (S1–S7, S9)'].full_default.right_answers_lost |
-| `lost-syn-vector` | 4.1 | part_c.repeated_asks['synthetic (S1–S7, S9)'].bare_vector.right_answers_lost |
-| `lost-syn-long` | 7.7 | part_c.repeated_asks['synthetic (S1–S7, S9)'].long_context.right_answers_lost |
-| `lost-syn-mem0` | 13.5 | part_c.repeated_asks['synthetic (S1–S7, S9)'].mem0.right_answers_lost |
-| `lost-syn-amem` | 12.7 | part_c.repeated_asks['synthetic (S1–S7, S9)'].amem.right_answers_lost |
-| `lost-syn-graphiti` | 20.9 | part_c.repeated_asks['synthetic (S1–S7, S9)'].graphiti.right_answers_lost |
-| `lost-priv-ice` | 14.3 | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].full_default.right_answers_lost |
-| `lost-priv-vector` | 25.8 | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].bare_vector.right_answers_lost |
-| `lost-priv-long` | 34.7 | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].long_context.right_answers_lost |
-| `lost-priv-mem0` | 25.0 | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].mem0.right_answers_lost |
-| `lost-priv-amem` | 22.2 | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].amem.right_answers_lost |
-| `lost-priv-graphiti` | 60.0 | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].graphiti.right_answers_lost |
+| `lost-syn-ice` | 6.0 | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.full_default.right_answers_lost |
+| `lost-ci-syn-ice` | [3.7, 8.6] | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.full_default.lost_ci95 |
+| `askacc-syn-ice-1` | 93.5 | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.full_default.acc_by_ask['ask 1'].acc |
+| `askacc-syn-ice-2` | 94.8 | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.full_default.acc_by_ask['ask 2'].acc |
+| `askacc-syn-ice-3` | 92.7 | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.full_default.acc_by_ask['ask 3'].acc |
+| `askacc-syn-ice-4plus` | 79.2 | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.full_default.acc_by_ask['ask 4+'].acc |
+| `lost-syn-vector` | 4.1 | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.bare_vector.right_answers_lost |
+| `lost-ci-syn-vector` | [2.2, 6.1] | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.bare_vector.lost_ci95 |
+| `askacc-syn-vector-1` | 92.2 | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.bare_vector.acc_by_ask['ask 1'].acc |
+| `askacc-syn-vector-2` | 96.0 | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.bare_vector.acc_by_ask['ask 2'].acc |
+| `askacc-syn-vector-3` | 95.5 | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.bare_vector.acc_by_ask['ask 3'].acc |
+| `askacc-syn-vector-4plus` | 87.5 | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.bare_vector.acc_by_ask['ask 4+'].acc |
+| `lost-syn-long` | 7.7 | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.long_context.right_answers_lost |
+| `lost-ci-syn-long` | [5.0, 10.6] | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.long_context.lost_ci95 |
+| `askacc-syn-long-1` | 93.1 | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.long_context.acc_by_ask['ask 1'].acc |
+| `askacc-syn-long-2` | 96.3 | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.long_context.acc_by_ask['ask 2'].acc |
+| `askacc-syn-long-3` | 91.9 | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.long_context.acc_by_ask['ask 3'].acc |
+| `askacc-syn-long-4plus` | 69.0 | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.long_context.acc_by_ask['ask 4+'].acc |
+| `lost-syn-mem0` | 13.5 | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.mem0.right_answers_lost |
+| `lost-ci-syn-mem0` | [10.0, 17.2] | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.mem0.lost_ci95 |
+| `askacc-syn-mem0-1` | 83.7 | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.mem0.acc_by_ask['ask 1'].acc |
+| `askacc-syn-mem0-2` | 81.5 | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.mem0.acc_by_ask['ask 2'].acc |
+| `askacc-syn-mem0-3` | 79.3 | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.mem0.acc_by_ask['ask 3'].acc |
+| `askacc-syn-mem0-4plus` | 69.4 | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.mem0.acc_by_ask['ask 4+'].acc |
+| `lost-syn-amem` | 12.7 | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.amem.right_answers_lost |
+| `lost-ci-syn-amem` | [9.2, 16.2] | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.amem.lost_ci95 |
+| `askacc-syn-amem-1` | 84.5 | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.amem.acc_by_ask['ask 1'].acc |
+| `askacc-syn-amem-2` | 86.7 | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.amem.acc_by_ask['ask 2'].acc |
+| `askacc-syn-amem-3` | 81.1 | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.amem.acc_by_ask['ask 3'].acc |
+| `askacc-syn-amem-4plus` | 73.6 | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.amem.acc_by_ask['ask 4+'].acc |
+| `lost-syn-graphiti` | 20.9 | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.graphiti.right_answers_lost |
+| `lost-ci-syn-graphiti` | [16.6, 25.6] | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.graphiti.lost_ci95 |
+| `askacc-syn-graphiti-1` | 74.7 | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.graphiti.acc_by_ask['ask 1'].acc |
+| `askacc-syn-graphiti-2` | 68.5 | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.graphiti.acc_by_ask['ask 2'].acc |
+| `askacc-syn-graphiti-3` | 64.0 | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.graphiti.acc_by_ask['ask 3'].acc |
+| `askacc-syn-graphiti-4plus` | 55.6 | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.graphiti.acc_by_ask['ask 4+'].acc |
+| `repfam-syn` | 278 | part_c.repeated_asks['synthetic (S1–S7, S9)'].families_asked_more_than_once |
+| `lost-priv-ice` | 14.3 | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].conditions.full_default.right_answers_lost |
+| `lost-ci-priv-ice` | [7.0, 23.2] | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].conditions.full_default.lost_ci95 |
+| `askacc-priv-ice-1` | 72.2 | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].conditions.full_default.acc_by_ask['ask 1'].acc |
+| `askacc-priv-ice-2` | 65.9 | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].conditions.full_default.acc_by_ask['ask 2'].acc |
+| `askacc-priv-ice-3` | 72.7 | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].conditions.full_default.acc_by_ask['ask 3'].acc |
+| `lost-priv-vector` | 25.8 | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].conditions.bare_vector.right_answers_lost |
+| `lost-ci-priv-vector` | [15.5, 36.7] | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].conditions.bare_vector.lost_ci95 |
+| `askacc-priv-vector-1` | 54.9 | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].conditions.bare_vector.acc_by_ask['ask 1'].acc |
+| `askacc-priv-vector-2` | 52.8 | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].conditions.bare_vector.acc_by_ask['ask 2'].acc |
+| `askacc-priv-vector-3` | 42.9 | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].conditions.bare_vector.acc_by_ask['ask 3'].acc |
+| `lost-priv-long` | 34.7 | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].conditions.long_context.right_answers_lost |
+| `lost-ci-priv-long` | [23.8, 45.7] | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].conditions.long_context.lost_ci95 |
+| `askacc-priv-long-1` | 64.8 | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].conditions.long_context.acc_by_ask['ask 1'].acc |
+| `askacc-priv-long-2` | 56.0 | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].conditions.long_context.acc_by_ask['ask 2'].acc |
+| `askacc-priv-long-3` | 27.3 | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].conditions.long_context.acc_by_ask['ask 3'].acc |
+| `lost-priv-mem0` | 25.0 | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].conditions.mem0.right_answers_lost |
+| `lost-ci-priv-mem0` | [5.9, 52.9] | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].conditions.mem0.lost_ci95 |
+| `askacc-priv-mem0-1` | 14.3 | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].conditions.mem0.acc_by_ask['ask 1'].acc |
+| `askacc-priv-mem0-2` | 16.5 | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].conditions.mem0.acc_by_ask['ask 2'].acc |
+| `askacc-priv-mem0-3` | 13.6 | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].conditions.mem0.acc_by_ask['ask 3'].acc |
+| `lost-priv-amem` | 22.2 | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].conditions.amem.right_answers_lost |
+| `lost-ci-priv-amem` | [11.6, 34.2] | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].conditions.amem.lost_ci95 |
+| `askacc-priv-amem-1` | 41.8 | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].conditions.amem.acc_by_ask['ask 1'].acc |
+| `askacc-priv-amem-2` | 44.0 | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].conditions.amem.acc_by_ask['ask 2'].acc |
+| `askacc-priv-amem-3` | 22.7 | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].conditions.amem.acc_by_ask['ask 3'].acc |
+| `lost-priv-graphiti` | 60.0 | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].conditions.graphiti.right_answers_lost |
+| `lost-ci-priv-graphiti` | [25.0, 90.0] | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].conditions.graphiti.lost_ci95 |
+| `askacc-priv-graphiti-1` | 11.1 | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].conditions.graphiti.acc_by_ask['ask 1'].acc |
+| `askacc-priv-graphiti-2` | 7.7 | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].conditions.graphiti.acc_by_ask['ask 2'].acc |
+| `askacc-priv-graphiti-3` | 4.5 | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].conditions.graphiti.acc_by_ask['ask 3'].acc |
+| `repfam-priv` | 91 | part_c.repeated_asks['private (A, SW, LAP, ICE2, B)'].families_asked_more_than_once |
 | `flip-ice` | 10.0 | part_c.style_invariance.full_default.m1.flip |
+| `flip-ci-ice` | [4.3, 17.1] | part_c.style_invariance.full_default.m1.flip_ci95 |
 | `flipfloor-ice` | 3.1 | part_c.style_invariance.full_default.m1.noise_floor_flip |
 | `flip-vector` | 4.7 | part_c.style_invariance.bare_vector.m1.flip |
+| `flip-ci-vector` | [1.5, 8.3] | part_c.style_invariance.bare_vector.m1.flip_ci95 |
 | `flipfloor-vector` | 3.1 | part_c.style_invariance.bare_vector.m1.noise_floor_flip |
 | `flip-long` | 4.7 | part_c.style_invariance.long_context.m1.flip |
+| `flip-ci-long` | [1.5, 8.7] | part_c.style_invariance.long_context.m1.flip_ci95 |
 | `flipfloor-long` | 2.3 | part_c.style_invariance.long_context.m1.noise_floor_flip |
+| `flip-pairs` | 130 | part_c.style_invariance.full_default.m1.pairs |
 | `ds-s1-turns` | 400 | datasets.S1.turns |
 | `ds-s1-tokens` | 88K | datasets.S1.tokens_est |
 | `ds-s1-q` | 130 | datasets.S1.questions |
