@@ -661,13 +661,27 @@ def part_d():
                  for f, name_ in ((True, "invented"), (False, "accepted (found)"))]) + [""]
     md += [f"Of {c['invented_flags_decided']} 'invented' flags the maintainer could decide, **{c['invented_flags_human_stated']} "
            f"({pct(c['invented_flags_human_stated'] / c['invented_flags_decided'])}%) are stated in the conversation**; "
-           "accepted claims were stated every time they were decided. The checker errs one way: it calls stated claims "
+           f"accepted claims were stated {tally[(False, 'stated')]} times of {tally[(False, 'stated')] + tally[(False, 'not_stated')]} decided. The checker errs one way: it calls stated claims "
            "invented, so the invented-claim rate (ICR) is overstated and SCA understated, for every system.", "",
            f"The mechanical recheck (sca_recheck.py: names, numbers and quoted values found in the text) withdrew "
            f"{c['recheck_withdrew_stated']} of the stated ones and {c['recheck_withdrew_real']} real one — safe, but it "
            f"recovers about a quarter. Of the {c['kept_flags']} flags it keeps, {c['kept_flags_real']} are real "
-           f"(P = {p_real:.3f}). Word-sequence matching (exploratory, tuned on these same labels): 2-word sequences "
-           "≥60% present withdraw 42 stated and 2 real — claims are the judge's paraphrases, so matching tops out.", ""]
+           f"(P = {p_real:.3f}).", ""]
+    match = load(HUMAN / "claim-match.json")
+    res["claims"]["mechanical_rules"] = match
+    if match:
+        md += [f"**Other mechanical checks** (`claim_match.py`, exploratory — rules and thresholds chosen after "
+               f"seeing these labels; only {match['invented']} real inventions, so no threshold is validated). "
+               f"Wanted: clear the {match['stated']} stated flags; harm: clear the {match['invented']} real ones.", ""]
+        md += table(["rule", "stated flags cleared", "real inventions cleared"],
+                    [[r["rule"], f"{r['stated_cleared']} / {match['stated']}", f"{r['invented_cleared']} / {match['invented']}"]
+                     for r in match["rules"]]) + [""]
+        md += ["Word pairs and entity matching (GLiNER) clear more flags but also clear real inventions; adding "
+               "the entity check to word pairs removes good clearances without removing the bad ones. NLI "
+               "entailment at 0.9 is as safe as the current recheck and clears no more. None comes near the 94 — "
+               "the judge's claims are paraphrases of the conversation, which word and entity overlap cannot "
+               "match. Most of the real inventions are general facts inside advice answers (D4), not false "
+               "memories. → SCA is not corrected mechanically beyond the current recheck.", ""]
 
     rng = random.Random(SEED)
     draws = [(lambda s: s.count("not_stated") / len(s))(rng.choices(kept, k=len(kept))) for _ in range(RESAMPLES)]
@@ -719,10 +733,24 @@ def part_d():
            "understates the system that recalls more, and the never-said rate (NSR) overstates it. Too few to correct "
            "item by item; they are found by sample only.", ""]
 
+    res["claim_rerun_estimate"] = est = claim_rerun_estimate()
     md += ["# Part E — still open", "",
-           "- **Claim checker fix and re-run** — the claim check shows its judge at most CLAIM_PASSAGES passages per "
-           "answer; let it search the whole conversation, re-run the claim check only (answers and grades unchanged), "
-           "and validate it on D2's human labels. Until then SCA is reported as the D3 range. Needs judge calls.",
+           "- **Claim checker fix and re-run** (ROADMAP `sca-rerun`; maintainer: not now, possibly within 30 days of "
+           "2026-12-01) — the claim check shows its judge at most CLAIM_PASSAGES passages per answer, shared by all "
+           "its claims; give each flagged claim its own nearest passages from the whole conversation, re-run the "
+           "claim check only (answers and grades unchanged), validate it on D2's human labels first, then rerun "
+           "SCA. Until then SCA is reported as the D3 range. Cost, from the calls already made:", ""]
+    md += table(["", "calls", "list cost (OpenCode Go)", "wall time at 32 calls in flight"],
+                [[r["what"], f"{r['calls']:,}", r["cost"], r["hours"]] for r in est["rows"]]) + [""]
+    md += [f"Measured on the {est['measured_calls']:,} LSREP claim-check calls already made (FINAL + Z4, retries "
+           f"included): ${est['measured_cost']:.2f}, {est['in_tokens']:,.0f} input and {est['out_tokens']:,.0f} output "
+           f"tokens a call on average, {est['median_seconds']:.0f} s median; fitted list price ${est['price_in']:.2f} / "
+           f"${est['price_out']:.2f} per million input / output tokens. A targeted re-run checks only the "
+           f"{est['flagged_answers']:,} answers with an invented flag ({est['flagged_claims']:,} claims) — the human "
+           f"labels found accepted claims stated {tally[(False, 'stated')]} times of "
+           f"{tally[(False, 'stated')] + tally[(False, 'not_stated')]}, so the others need no second look. Its range: each "
+           "claim shown 12 passages and today's output per claim (low) to 24 passages and today's whole output per "
+           "call (high). OpenCode Go allowance: ~$30 a week, ~$60 a month.", "",
            "- **Private never-said check** — the same top-8 limit wrote never-said questions the conversation answers "
            "(D5); re-check them with whole-conversation search.",
            "- **S9 codex and SCA** — removing the codex raises SCA against `full` (C3), not against `full_default`, "
@@ -731,6 +759,67 @@ def part_d():
 
 
 GRADES_3 = ("correct", "partial", "incorrect")
+LSREP = set(SYNTHETIC + PRIVATE)
+PASSAGE_TOKENS = 375          # a 1,500-character passage
+
+
+def claim_rerun_estimate():
+    """Calls, cost and time of re-running the claim check, from the LSREP claim calls already made."""
+    calls = cost = tin = tout = 0
+    secs, fit = [], []
+    for raw in sorted(FINAL.glob("grade-*/grade-raw.jsonl")) + sorted(Z4.glob("grade-z4-*/grade-raw.jsonl")):
+        if raw.parent.name.split("-")[-1] not in LSREP:
+            continue
+        for line in raw.read_text().splitlines():
+            r = json.loads(line)
+            try:
+                body = json.loads(r.get("text") or "")
+            except ValueError:
+                continue
+            if not (isinstance(body, dict) and "claims" in body):
+                continue
+            u = r.get("usage") or {}
+            c = ((u.get("opencode") or {}).get("list_cost")) or 0
+            calls, cost = calls + 1, cost + c
+            tin, tout = tin + (u.get("input_tokens") or 0), tout + (u.get("output_tokens") or 0)
+            secs.append(r.get("seconds") or 0)
+            if c:
+                fit.append((u.get("input_tokens") or 0, u.get("output_tokens") or 0, c))
+    import numpy as np
+    a = np.array([[i, o] for i, o, _ in fit], float)
+    (p_in, p_out), *_ = np.linalg.lstsq(a, np.array([c for *_, c in fit]), rcond=None)
+    answers = flagged = flagged_claims = claims = 0
+    for d in sorted(FINAL.glob("grade-*")) + sorted(Z4.glob("grade-z4-*")):
+        if not d.is_dir() or d.name.split("-")[-1] not in LSREP:
+            continue
+        for v in ((load(d / "grades.json") or {}).get("graded") or {}).values():
+            cl = v.get("claims") or {}
+            if cl:
+                answers, claims = answers + 1, claims + len(cl)
+                n = sum(x == "confirmed_invented" for x in cl.values())
+                flagged, flagged_claims = flagged + bool(n), flagged_claims + n
+    in_call, out_call, sec = tin / calls, tout / calls, statistics.median(secs)
+    out_claim, per = out_call / (claims / answers), flagged_claims / flagged
+    price = lambda i, o: i * p_in + o * p_out
+    low = price(1000 + per * 12 * PASSAGE_TOKENS, per * out_claim)
+    high = price(1000 + per * 24 * PASSAGE_TOKENS, out_call)
+    full = price(1000 + claims / answers * 12 * PASSAGE_TOKENS, out_call)
+    hours = lambda n: (lambda h: f"{h:.1f} h" if h >= 1 else f"{h * 60:.0f} min")(n * sec / 32 / 3600)
+    key, graded = (human_check() or ({},))[0], {}
+    for k in key.values():
+        if k["history"] not in graded:
+            graded[k["history"]] = (load(FINAL / f"grade-{k['history']}" / "grades.json") or {}).get("graded") or {}
+    sample = sum(1 for k in key.values()
+                 if "confirmed_invented" in (graded[k["history"]].get(k["key"], {}).get("claims") or {}).values())
+    rows = [dict(what="validate first: the 162-answer human sample's flagged answers", calls=sample,
+                 cost=f"${sample * high:.2f}", hours=hours(sample)),
+            dict(what="targeted: answers with an invented flag", calls=flagged,
+                 cost=f"${flagged * low:.0f}–{flagged * high:.0f}", hours=hours(flagged)),
+            dict(what="full: every answer with claims, 12 passages a claim", calls=answers,
+                 cost=f"${answers * full:.0f}", hours=hours(answers))]
+    return dict(measured_calls=calls, measured_cost=round(cost, 2), in_tokens=in_call, out_tokens=out_call,
+                median_seconds=sec, price_in=p_in * 1e6, price_out=p_out * 1e6, flagged_answers=flagged,
+                flagged_claims=flagged_claims, answers_with_claims=answers, rows=rows)
 
 
 def refresh():

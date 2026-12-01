@@ -1,6 +1,6 @@
 # ALL RESULTS — FINAL (LSREP, LongMemEval-S, LoCoMo, BEAM) and Z4 (Mem0, A-Mem, Graphiti)
 
-Generated 2026-12-01 at commit `2368e56` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
+Generated 2026-12-01 at commit `0f7db72` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
 
 Grades: judge Muse 1.3, rubric grade-2 (correct / partial / incorrect / uncertain; ACC counts only 'correct'); synthetic grades re-graded with SOURCES filled (pre-registration revision 21). Second-model checks: GPT-6 Luna answers, Claude Haiku 5.5 judges (revision 20).
 
@@ -1491,9 +1491,30 @@ Most of the three-grade gap is the never-said advice questions (D4): the judge s
 | invented | 94 | 11 | 54 |
 | accepted (found) | 250 | 1 | 35 |
 
-Of 105 'invented' flags the maintainer could decide, **94 (89.5%) are stated in the conversation**; accepted claims were stated every time they were decided. The checker errs one way: it calls stated claims invented, so the invented-claim rate (ICR) is overstated and SCA understated, for every system.
+Of 105 'invented' flags the maintainer could decide, **94 (89.5%) are stated in the conversation**; accepted claims were stated 250 times of 251 decided. The checker errs one way: it calls stated claims invented, so the invented-claim rate (ICR) is overstated and SCA understated, for every system.
 
-The mechanical recheck (sca_recheck.py: names, numbers and quoted values found in the text) withdrew 22 of the stated ones and 1 real one — safe, but it recovers about a quarter. Of the 82 flags it keeps, 10 are real (P = 0.122). Word-sequence matching (exploratory, tuned on these same labels): 2-word sequences ≥60% present withdraw 42 stated and 2 real — claims are the judge's paraphrases, so matching tops out.
+The mechanical recheck (sca_recheck.py: names, numbers and quoted values found in the text) withdrew 22 of the stated ones and 1 real one — safe, but it recovers about a quarter. Of the 82 flags it keeps, 10 are real (P = 0.122).
+
+**Other mechanical checks** (`claim_match.py`, exploratory — rules and thresholds chosen after seeing these labels; only 11 real inventions, so no threshold is validated). Wanted: clear the 94 stated flags; harm: clear the 11 real ones.
+
+| rule | stated flags cleared | real inventions cleared |
+|---|---|---|
+| current recheck (names, numbers, quoted values present) | 22 / 94 | 1 / 11 |
+| GLiNER entities all present | 47 / 94 | 3 / 11 |
+| word pairs ≥ 50% | 57 / 94 | 3 / 11 |
+| word pairs ≥ 50% and no entity missing | 41 / 94 | 2 / 11 |
+| word pairs ≥ 60% | 42 / 94 | 2 / 11 |
+| word pairs ≥ 60% and no entity missing | 35 / 94 | 2 / 11 |
+| word pairs ≥ 70% | 30 / 94 | 2 / 11 |
+| word pairs ≥ 70% and no entity missing | 27 / 94 | 2 / 11 |
+| NLI entailment ≥ 0.5 | 34 / 94 | 1 / 11 |
+| NLI entailment ≥ 0.5 and no entity missing | 23 / 94 | 1 / 11 |
+| NLI entailment ≥ 0.7 | 28 / 94 | 1 / 11 |
+| NLI entailment ≥ 0.7 and no entity missing | 19 / 94 | 1 / 11 |
+| NLI entailment ≥ 0.9 | 22 / 94 | 0 / 11 |
+| NLI entailment ≥ 0.9 and no entity missing | 16 / 94 | 0 / 11 |
+
+Word pairs and entity matching (GLiNER) clear more flags but also clear real inventions; adding the entity check to word pairs removes good clearances without removing the bad ones. NLI entailment at 0.9 is as safe as the current recheck and clears no more. None comes near the 94 — the judge's claims are paraphrases of the conversation, which word and entity overlap cannot match. Most of the real inventions are general facts inside advice answers (D4), not false memories. → SCA is not corrected mechanically beyond the current recheck.
 
 ## D3. SCA calibrated to the maintainer (post-hoc estimate)
 
@@ -1558,7 +1579,16 @@ Plus 1 maintainer slip (item-125: graded correct, the answer omits a REQUIRED na
 
 # Part E — still open
 
-- **Claim checker fix and re-run** — the claim check shows its judge at most CLAIM_PASSAGES passages per answer; let it search the whole conversation, re-run the claim check only (answers and grades unchanged), and validate it on D2's human labels. Until then SCA is reported as the D3 range. Needs judge calls.
+- **Claim checker fix and re-run** (ROADMAP `sca-rerun`; maintainer: not now, possibly within 30 days of 2026-12-01) — the claim check shows its judge at most CLAIM_PASSAGES passages per answer, shared by all its claims; give each flagged claim its own nearest passages from the whole conversation, re-run the claim check only (answers and grades unchanged), validate it on D2's human labels first, then rerun SCA. Until then SCA is reported as the D3 range. Cost, from the calls already made:
+
+|  | calls | list cost (OpenCode Go) | wall time at 32 calls in flight |
+|---|---|---|---|
+| validate first: the 162-answer human sample's flagged answers | 99 | $0.33 | 2 min |
+| targeted: answers with an invented flag | 9,944 | $14–33 | 3.6 h |
+| full: every answer with claims, 12 passages a claim | 14,539 | $73 | 5.3 h |
+
+Measured on the 25,392 LSREP claim-check calls already made (FINAL + Z4, retries included): $53.22, 8,248 input and 6,432 output tokens a call on average, 42 s median; fitted list price $0.10 / $0.20 per million input / output tokens. A targeted re-run checks only the 9,944 answers with an invented flag (21,841 claims) — the human labels found accepted claims stated 250 times of 251, so the others need no second look. Its range: each claim shown 12 passages and today's output per claim (low) to 24 passages and today's whole output per call (high). OpenCode Go allowance: ~$30 a week, ~$60 a month.
+
 - **Private never-said check** — the same top-8 limit wrote never-said questions the conversation answers (D5); re-check them with whole-conversation search.
 - **S9 codex and SCA** — removing the codex raises SCA against `full` (C3), not against `full_default`, and adding it in the build-up ladder leaves SCA unchanged: unconfirmed until the claim checker is fixed.
 

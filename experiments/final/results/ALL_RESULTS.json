@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-01",
- "commit": "2368e56",
+ "commit": "0f7db72",
  "version": "v3",
  "part_a": {
   "final-report": {
@@ -28073,7 +28073,88 @@
    "recheck_withdrew_real": 1,
    "kept_flags": 82,
    "kept_flags_real": 10,
-   "p_real_kept_flag": 0.122
+   "p_real_kept_flag": 0.122,
+   "mechanical_rules": {
+    "flags": 105,
+    "stated": 94,
+    "invented": 11,
+    "models": {
+     "ner": "urchade/gliner_large-v2.1",
+     "nli": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli"
+    },
+    "rules": [
+     {
+      "rule": "current recheck (names, numbers, quoted values present)",
+      "stated_cleared": 22,
+      "invented_cleared": 1
+     },
+     {
+      "rule": "GLiNER entities all present",
+      "stated_cleared": 47,
+      "invented_cleared": 3
+     },
+     {
+      "rule": "word pairs ≥ 50%",
+      "stated_cleared": 57,
+      "invented_cleared": 3
+     },
+     {
+      "rule": "word pairs ≥ 50% and no entity missing",
+      "stated_cleared": 41,
+      "invented_cleared": 2
+     },
+     {
+      "rule": "word pairs ≥ 60%",
+      "stated_cleared": 42,
+      "invented_cleared": 2
+     },
+     {
+      "rule": "word pairs ≥ 60% and no entity missing",
+      "stated_cleared": 35,
+      "invented_cleared": 2
+     },
+     {
+      "rule": "word pairs ≥ 70%",
+      "stated_cleared": 30,
+      "invented_cleared": 2
+     },
+     {
+      "rule": "word pairs ≥ 70% and no entity missing",
+      "stated_cleared": 27,
+      "invented_cleared": 2
+     },
+     {
+      "rule": "NLI entailment ≥ 0.5",
+      "stated_cleared": 34,
+      "invented_cleared": 1
+     },
+     {
+      "rule": "NLI entailment ≥ 0.5 and no entity missing",
+      "stated_cleared": 23,
+      "invented_cleared": 1
+     },
+     {
+      "rule": "NLI entailment ≥ 0.7",
+      "stated_cleared": 28,
+      "invented_cleared": 1
+     },
+     {
+      "rule": "NLI entailment ≥ 0.7 and no entity missing",
+      "stated_cleared": 19,
+      "invented_cleared": 1
+     },
+     {
+      "rule": "NLI entailment ≥ 0.9",
+      "stated_cleared": 22,
+      "invented_cleared": 0
+     },
+     {
+      "rule": "NLI entailment ≥ 0.9 and no entity missing",
+      "stated_cleared": 16,
+      "invented_cleared": 0
+     }
+    ]
+   }
   },
   "sca_calibrated": {
    "synthetic (S1–S7, S9)": {
@@ -28423,6 +28504,38 @@
     "bare_vector": 2,
     "long_context": 1
    }
+  },
+  "claim_rerun_estimate": {
+   "measured_calls": 25392,
+   "measured_cost": 53.22,
+   "in_tokens": 8248.39075299307,
+   "out_tokens": 6431.51031821046,
+   "median_seconds": 41.7,
+   "price_in": 0.09932104469687296,
+   "price_out": 0.19837437329812088,
+   "flagged_answers": 9944,
+   "flagged_claims": 21841,
+   "answers_with_claims": 14539,
+   "rows": [
+    {
+     "what": "validate first: the 162-answer human sample's flagged answers",
+     "calls": 99,
+     "cost": "$0.33",
+     "hours": "2 min"
+    },
+    {
+     "what": "targeted: answers with an invented flag",
+     "calls": 9944,
+     "cost": "$14–33",
+     "hours": "3.6 h"
+    },
+    {
+     "what": "full: every answer with claims, 12 passages a claim",
+     "calls": 14539,
+     "cost": "$73",
+     "hours": "5.3 h"
+    }
+   ]
   }
  }
 }
