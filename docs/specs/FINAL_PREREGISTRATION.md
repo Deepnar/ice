@@ -353,8 +353,12 @@ found by §4's human check; the flagged claims are checked again.** Post-hoc, an
   94 of 105 decidable "confirmed invented" flags stated in the conversation; accepted claims were stated
   250 times of 251 (ALL_RESULTS D2). Every condition and system was checked the same way.
 - **The fix, one variable:** the same judge (Muse 1.3) and the same claim prompt, word for word, asked again
-  about the flagged claims only, each claim shown its own 12 nearest passages and 8 ledger entries, at
-  most 4 claims a call (`experiments/final/claim_recheck.py`). Minute-dated claims (decided by code, not
+  about the flagged claims only, each claim shown its own evidence — first up to 4 passages of the turns
+  behind the answerer's own context pieces that share the most words with the claim (each piece's
+  source turns: the original conversation, never the piece, so a claim copied from a wrong codex fact or
+  a system's rewritten memory is still checked against what was said), then its 12 nearest passages —
+  and 8 ledger entries, at most 4 claims a call (`experiments/final/claim_recheck.py`; whole
+  conversations were ruled out: ICE2 and B run to ~1M tokens, ~1.8B tokens over the 8,457 calls). Minute-dated claims (decided by code, not
   the passage cap) and accepted claims are left as they are; answers and grades are unchanged.
 - **Validated first, against a bar fixed before any re-check call:** on the human sample it must clear
   at least two thirds of the flags the maintainer marked stated and at most 3 of the 11 marked not stated;

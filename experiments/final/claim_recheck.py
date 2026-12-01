@@ -4,9 +4,11 @@ grade.check_claims shows its judge one pool of at most CLAIM_PASSAGES (36) passa
 all of that answer's claims (~8), so the passage stating a claim is often never shown: the blind human
 check found 94 of 105 decidable "confirmed invented" flags stated in the conversation (ALL_RESULTS D2).
 This asks the same judge, with the same CLAIMS_SYSTEM prompt word for word, about the flagged claims
-only, each claim given its own PER_CLAIM_PASSAGES nearest passages (by shared words and by meaning, up to
-the question's checkpoint, as grade.py searches) and its own PER_CLAIM_ENTRIES ledger entries, at most
-CLAIMS_PER_CALL claims a call. Only the evidence shown changes.
+only, each claim given its own evidence: first up to POINTER_PASSAGES passages of the turns behind the
+answerer's own context pieces that share the most words with the claim (the pieces' source_turns — the
+original conversation, never the piece), then its PER_CLAIM_PASSAGES nearest passages (by shared words
+and by meaning, up to the question's checkpoint, as grade.py searches) and its own PER_CLAIM_ENTRIES
+ledger entries, at most CLAIMS_PER_CALL claims a call. Only the evidence shown changes.
 
 Left as they are: claims the check accepted (the human labels found them stated 250 times of 251), and
 minute-dated claims, which grade.py decides by code (a turn at that minute or not) — not a passage-cap
@@ -39,6 +41,11 @@ from experiments.z2 import grade as G  # noqa: E402
 
 POLICY = "ice-final-claim-recheck-1"
 PER_CLAIM_PASSAGES, PER_CLAIM_ENTRIES, CLAIMS_PER_CALL = 12, 8, 4
+# The answerer's own context as a pointer (maintainer, 2026-12-01): the pieces it was shown that share
+# the most words with a claim lead to the turns they came from (each piece's source_turns), and those
+# turns' passages are shown first — the original conversation, never the piece itself, so a claim copied
+# from a wrong codex fact or a system's rewritten memory is still checked against what was said.
+POINTER_PIECES, POINTER_PASSAGES, POINTER_MIN_WORDS = 3, 4, 2
 BAR_STATED_SHARE, BAR_REAL_CLEARED = 2 / 3, 3          # fixed 2026-12-01, before the first re-check call
 FINAL, Z4 = ROOT / "logs/final-run-main", ROOT / "logs/z4-run-main"
 HUMAN = FINAL / "human-sample"
@@ -62,21 +69,52 @@ def checkpoint(ask):
 
 
 def flagged(graded, keys=None):
-    """{(checkpoint, claims)}: each answer's undated claims the check called invented (identical answers
-    once, as grade.py groups them)."""
-    groups = set()
+    """[(checkpoint, claims, answer keys)]: each answer's undated claims the check called invented —
+    identical answers once, as grade.py groups them, with every answer that gave them."""
+    groups = {}
     for k, r in graded.items():
         if r.get("status") != "graded" or (keys is not None and k not in keys):
             continue
         claims = tuple(sorted(c for c, v in (r.get("claims") or {}).items()
                               if v == "confirmed_invented" and not G.MINUTE.search(c)))
         if claims:
-            groups.add((checkpoint(k.split("|", 1)[1]), claims))
-    return sorted(groups)
+            groups.setdefault((checkpoint(k.split("|", 1)[1]), claims), []).append(k)
+    return [(cp, claims, tuple(sorted(ks))) for (cp, claims), ks in sorted(groups.items())]
 
 
 def calls_of(groups):
-    return [(cp, claims[i:i + CLAIMS_PER_CALL]) for cp, claims in groups for i in range(0, len(claims), CLAIMS_PER_CALL)]
+    return [(cp, claims[i:i + CLAIMS_PER_CALL], keys) for cp, claims, keys in groups
+            for i in range(0, len(claims), CLAIMS_PER_CALL)]
+
+
+def units_dir(grade_dir, history):
+    """The read folder holding the contexts the answers were given (FINAL local-read-<h>; Z4's wrap)."""
+    name = grade_dir.name
+    if name.startswith("grade-z4-"):
+        system = name.removeprefix("grade-z4-").rsplit("-", 1)[0]
+        return Z4 / f"local-z4-wrap-{system}-{history}"
+    return FINAL / f"local-read-{history}"
+
+
+def context_pieces(units, answer_key):
+    """[(text, source turns)] the answerer was shown for one answer ("condition|ask id")."""
+    import hashlib
+    cond, ask = answer_key.split("|", 1)
+    for path in (units / "units" / cond / (hashlib.sha256(ask.encode()).hexdigest()[:24] + ".json"),
+                 units / "units" / cond / f"{ask}.json"):
+        if path.exists():
+            unit = json.loads(path.read_text())
+            return [(p.get("text") or "", tuple(p.get("source_turns") or ()))
+                    for p in (unit.get("stage") or {}).get("selected") or []]
+    return []
+
+
+def pointed_turns(claim, pieces, cp):
+    """The source turns (by the checkpoint) of the POINTER_PIECES pieces sharing the most words with the claim."""
+    mine = G._words(claim)
+    scored = sorted(((len(mine & G._words(text)), turns) for text, turns in pieces), key=lambda x: -x[0])
+    turns = [t for n, ts in scored[:POINTER_PIECES] if n >= POINTER_MIN_WORDS for t in ts if t <= cp]
+    return tuple(dict.fromkeys(turns))
 
 
 def ledger_of(history):
@@ -140,12 +178,15 @@ class Evidence:
         np.savez(path, digest=digest, vectors=vectors)
         return vectors
 
-    def passages(self, claim, cp):
-        """The claim's own nearest passages: a day it names (two nearest that day), then grade.py's
+    def passages(self, claim, cp, pointed=()):
+        """The claim's own nearest passages: those of the turns its answerer's context points to (up to
+        POINTER_PASSAGES, nearest the claim), then a day it names (two nearest that day), then grade.py's
         word search and meaning search taken in turn."""
         q = self.vec[claim]
         within = [i for i, (turn, _, _) in enumerate(self.rows) if turn <= cp]
         score = lambda i: -float(self.vectors[i] @ q)
+        wanted = set(pointed)
+        first = sorted((i for i in within if self.rows[i][0] in wanted), key=score)[:POINTER_PASSAGES]
         allowed, dated = set(within), []
         for day in DAY.findall(claim):
             dated += sorted((i for i in self.day_rows.get(day, ()) if i in allowed), key=score)[:2]
@@ -153,17 +194,19 @@ class Evidence:
         mine = G._words(claim)
         by_word = sorted((i for i in within if mine & self.words[i]),
                          key=lambda i: (-len(mine & self.words[i]), i))[:PER_CLAIM_PASSAGES] if mine else []
-        return G.in_turn([list(dict.fromkeys(dated)), by_word, by_vec], PER_CLAIM_PASSAGES)
+        rest = [i for i in G.in_turn([list(dict.fromkeys(dated)), by_word, by_vec], PER_CLAIM_PASSAGES + len(first))
+                if i not in first]
+        return first + rest[:PER_CLAIM_PASSAGES]
 
     def entries(self, claim, cp):
         live = [e for e in self.ledger if e["valid_from_turn"] <= cp]
         return sorted(live, key=lambda e: -G._overlap(claim, e["value"]))[:PER_CLAIM_ENTRIES]
 
-    def prompt(self, cp, claims):
+    def prompt(self, cp, claims, pointers=None):
         """CLAIMS_SYSTEM's input, as grade.py builds it, with each claim's own evidence."""
         shown, entries = [], []
         for c in claims:
-            shown += [i for i in self.passages(c, cp) if i not in shown]
+            shown += [i for i in self.passages(c, cp, (pointers or {}).get(c, ())) if i not in shown]
             entries += [e for e in self.entries(c, cp) if all(e is not x for x in entries)]
         alias = {f"E{n}": e for n, e in enumerate(entries, 1)}
         ids = {f"C{n}": c for n, c in enumerate(claims, 1)}
@@ -209,18 +252,23 @@ class Job:
     def __init__(self, history, grade_dir, keys=None, ask=None):
         graded = json.loads((grade_dir / "grades.json").read_text())["graded"]
         self.dir, self.work = grade_dir, calls_of(flagged(graded, keys))
-        self.ev = Evidence(history, grade_dir, [c for _, cs in self.work for c in cs])
+        self.ev = Evidence(history, grade_dir, [c for _, cs, _ in self.work for c in cs])
+        self.units, self.pointed = units_dir(grade_dir, history), 0
         self.errors, self.lock = G.Errors(grade_dir / "claims-recheck-errors.json"), threading.Lock()
         self.ask = ask or judge(history, grade_dir)
         self.verdicts, self.pending = {}, 0
 
     def one(self, item):
-        cp, claims = item
+        cp, claims, answers = item
         key = G._sha(POLICY, cp, *claims)
         if self.errors.given_up(key):
             return None
         try:
-            ids, alias, body = self.ev.prompt(cp, claims)
+            pieces = [p for a in answers for p in context_pieces(self.units, a)]
+            pointers = {c: pointed_turns(c, pieces, cp) for c in claims}
+            with self.lock:
+                self.pointed += sum(bool(t) for t in pointers.values())
+            ids, alias, body = self.ev.prompt(cp, claims, pointers)
             return {G._sha(c, cp): v for c, v in verdicts_from(self.ask(G.CLAIMS_SYSTEM, body), ids, alias).items()}
         except Exception as exc:                                   # noqa: BLE001 — retried next attempt
             with self.lock:
