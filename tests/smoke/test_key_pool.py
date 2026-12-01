@@ -154,3 +154,39 @@ def test_identity_never_holds_a_key(env, monkeypatch):
     monkeypatch.setenv("PROBE_API_BASE_URL", "https://example.invalid/v1")
     for role in ("muse", "muse12", "luna", "deepseek"):
         assert "key-a" not in repr(profiles.metadata(role))
+
+
+def test_a_key_refused_again_waits_twice_as_long_each_time(env):
+    clock = Clock()
+    pool, said = pool_for(env, clock=clock)
+    pool.close("PROBE_API_KEY", "key-a", "hit a usage limit")
+    clock.t += profiles.QUOTA_WAIT
+    assert pool.acquire()[0] == "PROBE_API_KEY"              # reopened: one probe call
+    pool.release("PROBE_API_KEY")
+    pool.close("PROBE_API_KEY", "key-a", "hit a usage limit")   # the probe bounced too
+    clock.t += profiles.QUOTA_WAIT
+    assert pool.acquire()[0] == "PROBE_API_KEY_2"            # still closed: 2x the wait this time
+    clock.t += profiles.QUOTA_WAIT
+    assert pool.acquire()[0] == "PROBE_API_KEY"
+    assert any("closed for 1200 s" in m for m in said)
+
+
+def test_a_reopened_key_gets_one_call_until_one_succeeds(env):
+    clock = Clock()
+    pool, _ = pool_for(env, per_key=3, clock=clock)
+    pool.close("PROBE_API_KEY", "key-a", "hit a usage limit")
+    clock.t += profiles.QUOTA_WAIT
+    lines = [pool.acquire()[0] for _ in range(4)]
+    assert lines.count("PROBE_API_KEY") == 1                 # one probe, the rest on the other key
+    pool.ok("PROBE_API_KEY")
+    pool.release("PROBE_API_KEY")
+    assert [pool.acquire()[0] for _ in range(3)].count("PROBE_API_KEY") == 3   # full slots after a success
+
+
+def test_calls_in_flight_bouncing_count_as_one_refusal(env):
+    clock = Clock()
+    pool, _ = pool_for(env, clock=clock)
+    for _ in range(5):                                       # every in-flight call of the key comes back 429
+        pool.close("PROBE_API_KEY", "key-a", "hit a usage limit")
+    clock.t += profiles.QUOTA_WAIT
+    assert pool.acquire()[0] == "PROBE_API_KEY"              # one strike: reopens after the first wait

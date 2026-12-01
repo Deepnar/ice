@@ -131,6 +131,7 @@ def transient(exc) -> bool:
 
 
 QUOTA_WAIT = 600
+QUOTA_WAIT_MAX = 6 * 3600     # a key refused again and again waits twice as long each time, up to this
 
 
 def retrying(generate, role, *, waits=RETRY_WAITS, sleep=None):
@@ -215,6 +216,11 @@ class KeyPool:
         self.cond = threading.Condition()
         self.keys, self.stamp = {}, None
         self.busy, self.closed = {}, {}       # line -> calls in flight; line -> (reopens at, key it closed)
+        # line -> refusals since its last success. A key out of its weekly or monthly allowance answers
+        # every call 429 — and the error does not say which limit — so each refusal in a row doubles its
+        # wait (QUOTA_WAIT … QUOTA_WAIT_MAX), and a reopened key gets ONE call until one succeeds, never a
+        # burst of per_key calls that all bounce (maintainer, 2026-12-01: stop trying a finished key).
+        self.strikes, self.probing = {}, set()
 
     def _reload(self):
         try:
@@ -228,6 +234,8 @@ class KeyPool:
         for line, key in keys.items():
             if self.keys.get(line) not in (None, key):
                 self.say(f"cloud key {line} changed in .env; its calls now use the new key")
+                self.strikes.pop(line, None)
+                self.probing.discard(line)
         self.keys = keys                     # a replaced key opens at once (acquire drops its closure)
         self.cond.notify_all()
 
@@ -241,8 +249,11 @@ class KeyPool:
                 for line, (until, key) in list(self.closed.items()):
                     if now >= until or self.keys.get(line) != key:
                         del self.closed[line]
+                        if self.keys.get(line) == key:
+                            self.probing.add(line)       # reopened on time: one call first
                 open_lines = [line for line in self.keys if line not in self.closed]
-                free = [line for line in open_lines if self.busy.get(line, 0) < self.per_key]
+                free = [line for line in open_lines
+                        if self.busy.get(line, 0) < (1 if line in self.probing else self.per_key)]
                 if free:
                     line = min(free, key=lambda n: self.busy.get(n, 0))
                     self.busy[line] = self.busy.get(line, 0) + 1
@@ -260,9 +271,21 @@ class KeyPool:
             self.busy[line] = max(0, self.busy.get(line, 0) - 1)
             self.cond.notify_all()
 
-    def close(self, line, key, reason, seconds=None):
-        seconds = QUOTA_WAIT if seconds is None else seconds
+    def ok(self, line):
+        """A call on *line* succeeded: its refusals are forgotten and it takes its full slots again."""
         with self.cond:
+            if self.strikes.pop(line, None) is not None or line in self.probing:
+                self.probing.discard(line)
+                self.cond.notify_all()
+
+    def close(self, line, key, reason, seconds=None):
+        with self.cond:
+            if line in self.closed and self.closed[line][1] == key:
+                return                               # calls already in flight bouncing: one strike, not 32
+            self.strikes[line] = self.strikes.get(line, 0) + 1
+            if seconds is None:
+                seconds = min(QUOTA_WAIT * 2 ** (self.strikes[line] - 1), QUOTA_WAIT_MAX)
+            self.probing.discard(line)
             self.closed[line] = (self.clock() + seconds, key)
             others = [n for n in self.keys if n not in self.closed]
             self.say(f"WARNING: cloud key {line} {reason}; its calls are closed for {seconds} s"
@@ -302,7 +325,9 @@ class _Pooled:
         while True:
             line, key = self.pool.acquire()
             try:
-                return self._for(key).generate(*args, **kwargs)
+                out = self._for(key).generate(*args, **kwargs)
+                self.pool.ok(line)
+                return out
             except ProviderAccessError as exc:
                 if transient(exc):
                     raise                       # the provider's load, retried by `retrying`
