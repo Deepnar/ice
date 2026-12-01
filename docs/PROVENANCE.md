@@ -9857,3 +9857,22 @@ the rescue's bar off. 146/146, 0 failures; report `logs/gpu-extra-main/nomem-rep
   Verdict labels changed (label only, no direction read): FINAL main/special/repeat 384 of 9,408 (4.1%),
   second-model stages 48 of 396 (12.1% — Haiku had flagged the missing passages), Z4 181 of 3,519 (5.1%);
   all 613 of 13,323 (4.6%). Results still blind.
+
+## 2026-12-01 — FINAL + Z4: every result in one tracked file (v3)
+
+- `experiments/final/all_results.py` writes `experiments/final/results/ALL_RESULTS.{md,json}` — the single
+  reference for every FINAL and Z4 value. It first regenerates `report.py`, `results_extra.py` and
+  `sca_recheck.py` from the graded runs under `logs/` (embedded in full as Part A), then adds what the run
+  computed but no report printed (Part B: SCA@d, ER/SPF/SFR, cost, by question type, ungraded rate, decay
+  on vs neutral, compressed-memory credit, no-memory controls, LoCoMo/BEAM/LongMemEval per category) and
+  analysis added after the results were opened (Part C: repeated asks, S1 vs S8 style invariance with the
+  S1-twice noise floor, the S9 parts test on every measure + prompt tokens with the build-up ladder step
+  by step, accuracy per conversation for all seven conditions). Pending items in Part D.
+- Regeneration checked: headline numbers unchanged (synthetic ACC ICE 88.9 / vector 87.6 / long context
+  85.2; private 63.0 / 51.9 / 57.1; LoCoMo J 91.0; BEAM 500K 0.726). Part B/C values re-derived
+  independently in scratch first and matched (repeats: one extra family per suite, an ask ICE left ungraded).
+- New from the pre-registered handling rule (§5): LAP's ICE has 1 of 14 answers ungraded (7.1%, > 5%,
+  flagged).
+- Part C findings stated with their limits in the file: repeats confound "asked again" with "further into
+  the history"; the S9 codex's SCA effect is reference-dependent and absent in the build-up ladder
+  (unconfirmed until the claim checker is fixed).
