@@ -642,6 +642,40 @@ def advice_split():
     return dict(advice_questions=len(advice), negatives=88, rates=rates, tests=tests, second_sort=sec)
 
 
+SAMPLE_ANSWERED = {"item-012": "answered (correct, from the conversation)", "item-157": "answered (correct; the maintainer knows B)",
+                   "item-062": "answer quotes the conversation", "item-065": "answer quotes the conversation",
+                   "item-105": "answer quotes the reviews in the conversation", "item-024": "never named — not answered",
+                   "item-037": "no name given — not answered", "item-148": "no score given — not answered"}
+
+
+def never_said_recheck(key, items):
+    """D5b: the private never-said questions re-checked (never_said_recheck.py) and private ACC without the
+    answered ones."""
+    v = load(FINAL / "never-said-recheck" / "verdicts.json")
+    if not v:
+        return None
+    answered = {k for k, x in v.items() if x.get("answered") is True}
+    from experiments.final.never_said_recheck import NEAREST_ENTRIES, NEAREST_PASSAGES
+    by = collections.Counter(k.split("|")[0] for k in answered)
+    sample = []
+    for i, note in SAMPLE_ANSWERED.items():
+        k = key.get(i)
+        if k and f"{k['history']}|{k['key'].split('|', 1)[1]}" in v:
+            sample.append([i, note, "yes" if f"{k['history']}|{k['key'].split('|', 1)[1]}" in answered else "no"])
+    out, facts = outcomes(SUITES["private (A, SW, LAP, ICE2, B)"])
+    every = sorted(facts)
+    kept = [a for a in every if a not in answered]
+    rate = lambda c, asks: (lambda x: sum(x) / len(x) if x else None)([bool(out[(c, a)]["m1"]) for a in asks if (c, a) in out])
+    rates = {c: dict(registered=rate(c, every), without=rate(c, kept)) for c in MAIN + SYSTEMS}
+    tests = {f"ICE vs {name(b)} · ACC": dict(registered=S.compare(S.paired(out, "full_default", b, "m1", every)),
+                                            without=S.compare(S.paired(out, "full_default", b, "m1", kept)))
+             for b in ("bare_vector", "long_context")}
+    return dict(questions=len(v), answered=len(answered), not_answered=sum(x.get("answered") is False for x in v.values()),
+                no_verdict=sum(x.get("answered") is None for x in v.values()), by_history=dict(by),
+                passages=NEAREST_PASSAGES, entries=NEAREST_ENTRIES, answered_asks=sorted(answered),
+                sample=sample, rates=rates, tests=tests)
+
+
 def part_d():
     hc = human_check()
     md = ["# Part D — the judge checked by hand (pre-registered §4) and what it found", ""]
@@ -827,6 +861,25 @@ def part_d():
            + " — mostly where the system found the content the reference calls never said, so if anything ACC "
            "understates the system that recalls more, and the never-said rate (NSR) overstates it. Too few to correct "
            "item by item; they are found by sample only.", ""]
+
+    res["never_said_recheck"] = ns = never_said_recheck(key, items)
+    if ns:
+        md += ["## D5b. Private never-said questions the conversation answers (re-checked, post-hoc)", "",
+               f"`never_said_recheck.py`: the judge of record asked the ORIGINAL never-said check's prompt about each "
+               f"of the {ns['questions']} private never-said questions, shown {ns['passages']} passages and "
+               f"{ns['entries']} ledger entries instead of 8 + 8. **{ns['answered']} are answered by the conversation**"
+               f" ({ns['by_history']}); {ns['not_answered']} are not; {ns['no_verdict']} gave no verdict.", ""]
+        if ns["sample"]:
+            md += ["Against the human sample's private never-said items (what the maintainer's grading showed):", ""]
+            md += table(["item", "maintainer", "re-check says answered"], ns["sample"]) + [""]
+        md += ["Private ACC as registered and with the answered questions dropped (sensitivity; the pre-registered "
+               "numbers stand):", ""]
+        md += table(["condition", "ACC as registered", "ACC without them"],
+                    [[name(c), pct(v["registered"]), pct(v["without"])] for c, v in ns["rates"].items()]) + [""]
+        md += table(["comparison", "as registered", "p", "without them", "95% interval", "p"],
+                    [[k, f"{100 * v['registered']['diff']:+.1f}", f"{v['registered']['p']:.3g}",
+                      f"{100 * v['without']['diff']:+.1f}", ci(v["without"]["ci95"]), f"{v['without']['p']:.3g}"]
+                     for k, v in ns["tests"].items()]) + [""]
 
     res["claim_rerun_estimate"] = est = claim_rerun_estimate()
     md += ["# Part E — still open", "",

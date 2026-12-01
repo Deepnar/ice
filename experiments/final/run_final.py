@@ -415,6 +415,29 @@ class ClaimRecheck(Z.Stage):
         return Z.run_with_retries(ctx, self.key, attempt, lambda: self.done(ctx), lambda: self.complete(ctx))
 
 
+LOCAL_ANSWERER = "local:hf.co/ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF:Q4_0"
+LOCAL_RUN = tuple(PRIVATE) + ("S1", "S2", "S3", "S4", "S5", "S6", "S7", "S9")
+
+
+def local_answer_stages():
+    """ICE answered fully locally (maintainer 2026-12-01; post-FINAL, exploratory): ICE's own saved prompts
+    (full_default only — the same reads, nothing re-retrieved) answered by Nemotron 3.5 Lightning on this
+    machine's Ollama, then graded by the judge of record (Muse 1.3; grades only — ACC, no claim check), so
+    ICE with a local answerer sits beside ICE with the cloud answerer on the same questions. Not a system
+    comparison: only ICE is answered."""
+    import glob
+    count = lambda h: len(glob.glob(str(ROOT / f"logs/final-run-main/local-read-{h}/units/full_default/*.json")))
+    answers = [Z.Answers(h, key=f"local-ice-answers-{h}", title=f"ICE answered locally {h} (Nemotron)",
+                         units_key=f"local-read-{h}", needs=(f"local-read-{h}",), planned=count(h),
+                         answerer=LOCAL_ANSWERER, conditions=("full_default",)) for h in LOCAL_RUN]
+    grades = [grade_stage(h, judge="muse", answers_dir=f"local-ice-answers-{h}", key=f"grade-local-ice-{h}",
+                          verdicts_only=True, replay=False, needs=(f"local-ice-answers-{h}",)) for h in LOCAL_RUN]
+    return [Group("local-ice-answers", "ICE answered locally — Nemotron 3.5 Lightning, every LSREP history (GPU)",
+                  answers, "answers"),
+            Group("grade-local-ice", "grade ICE's local answers — Muse 1.3, grades only (cloud)", grades, "calls",
+                  needs=("local-ice-answers",))]
+
+
 def recheck_stages():
     """`recheck-claims-sample` (the human sample, then its validation), then `recheck-claims` — every
     LSREP grade folder of FINAL and Z4, one member each, gated on the validation."""
@@ -1238,6 +1261,8 @@ def final_stages(limit=None):
                                       "(local:<model> or a cloud role; pre-registration revision 20)"]))
     # ── post-FINAL: the claim re-check (ROADMAP sca-rerun; pre-registration revision 22)
     cloud += recheck_stages()
+    # ── post-FINAL exploratory: ICE answered fully locally (Nemotron), graded by Muse
+    cloud += local_answer_stages()
     return out + local + cloud
 
 
