@@ -406,13 +406,14 @@ def main() -> int:
     parser.add_argument("--reuse", action="append", type=Path, default=[],
                         help="an earlier answers folder: identical prompts, same answerer, reused (repeatable)")
     parser.add_argument("--answerer", default="muse12",
-                        help="muse12 (D6d, default) | local | luna | cloud:<role> (FINAL's cloud-answerer subset)")
+                        help="muse12 (D6d, default) | local | local:<ollama model> | luna | cloud:<role> "
+                             "(FINAL's cloud-answerer subset)")
     args = parser.parse_args()
     if not args.out.resolve().is_relative_to((ROOT / "logs").resolve()):
         raise ValueError("answers are private: keep them under logs/")
     from experiments.z2.ledger_merge import one_writer
     writer = one_writer(args.out)  # noqa: F841 — held until exit
-    if args.answerer != "local":
+    if not (args.answerer == "local" or args.answerer.startswith("local:")):
         from experiments.z2.profiles import metadata
         role = args.answerer.split(":", 1)[1] if args.answerer.startswith("cloud:") else args.answerer
         answerer = Answerer(role)
@@ -422,11 +423,15 @@ def main() -> int:
                      conditions=args.conditions.split(",") if args.conditions else None,
                      checkpoints=set(args.checkpoints.split(",")) if args.checkpoints else None, reuse=args.reuse)
     else:
-        answerer = LocalAnswerer()
+        # local:<model> — another Ollama model through the same path (2026-12-01: ICE answered fully locally);
+        # --conditions applies here too (it used to be dropped on the local path: every condition was answered)
+        answerer = LocalAnswerer(model=args.answerer.split(":", 1)[1]) if ":" in args.answerer else LocalAnswerer()
         try:
             status = run(args.units, args.out, generate=answerer.generate,
                          meta=dict(answerer.metadata(), output_tokens=OUTPUT_TOKENS["local"]),
-                         workers=WORKERS["local"], output_tokens=OUTPUT_TOKENS["local"])
+                         workers=WORKERS["local"], output_tokens=OUTPUT_TOKENS["local"],
+                         conditions=args.conditions.split(",") if args.conditions else None,
+                         checkpoints=set(args.checkpoints.split(",")) if args.checkpoints else None)
         finally:
             answerer.close()
     print(json.dumps(status))
