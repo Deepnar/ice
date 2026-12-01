@@ -57,6 +57,19 @@ class Numbers:
         a, b = (f"{100 * v:+.1f}" for v in ci)
         self.put(key, f"[{a.replace('-', '$-$')}, {b.replace('-', '$-$')}]", source, plain=f"[{a}, {b}]")
 
+    def rate_interval(self, key, ci, source):      # an interval on a rate (unsigned), e.g. [3.7, 8.6]
+        if not ci:
+            return self.put(key, "--", source)
+        self.put(key, f"[{100 * ci[0]:.1f}, {100 * ci[1]:.1f}]", source)
+
+    def score_diff(self, key, x, source, digits=3):  # a signed difference of 0–1 scores (BEAM)
+        v = f"{x:+.{digits}f}"
+        self.put(key, v.replace("-", "$-$"), source, plain=v)
+
+    def score_interval(self, key, ci, source, digits=3):
+        a, b = (f"{v:+.{digits}f}" for v in ci)
+        self.put(key, f"[{a.replace('-', '$-$')}, {b.replace('-', '$-$')}]", source, plain=f"[{a}, {b}]")
+
     def p(self, key, p, source):
         if p is None:
             return self.put(key, "--", source)
@@ -141,10 +154,25 @@ def build(j):
     for tier in ("100K", "500K"):
         for k, cond in SYS.items():
             x = rep["beam"][tier].get(cond)
-            if x:
+            if x and x.get("mean_score") is not None:      # recent only has tokens, no BEAM score
                 n.score(f"beam{tier.lower()}-{k}", x["mean_score"], f"part_a.final-report.beam.{tier}.{cond}.mean_score")
+    for tier in ("100K", "500K"):
+        for k, cond in {**SYS, "fullhistory": "full_history"}.items():
+            x = (rep["beam"][tier].get(cond) or {}).get("prompt_tokens")
+            if x:
+                n.int(f"beamtok{tier.lower()}-{k}", x["mean"], f"part_a.final-report.beam.{tier}.{cond}.prompt_tokens.mean")
+    for cond, k in (("full", "ice"), ("bare_vector", "vector"), ("full_context", "fullctx"), ("all_evidence", "oracle")):
+        x = (rep.get("longmemeval_s_prompt_tokens") or {}).get(cond)
+        if x:
+            n.int(f"lmetok-{k}", x["mean"], f"part_a.final-report.longmemeval_s_prompt_tokens.{cond}.mean")
     ub = rep["full_history_upper_bound"]
     n.score("beam500k-fullhistory", ub["mean_score"]["full_history"], "part_a.final-report.full_history_upper_bound")
+    for pair, key in (("full_default minus full_history", "ice-full"), ("long_context minus full_history", "long-full"),
+                      ("full_default minus long_context", "ice-long")):
+        src = f"part_a.final-report.full_history_upper_bound['{pair}']"
+        n.score_diff(f"beam500k-{key}-diff", ub[pair]["diff"], src + ".diff")
+        n.score_interval(f"beam500k-{key}-ci", ub[pair]["ci95"], src + ".ci95")
+        n.int(f"beam500k-{key}-n", ub[pair]["questions"], src + ".questions")
     for cond, k in (("full", "ice"), ("bare_vector", "vector"), ("full_context", "fullctx"), ("all_evidence", "oracle")):
         n.pct(f"lme-{k}", rep["longmemeval_s"][cond]["all"]["accuracy"], f"part_a.final-report.longmemeval_s.{cond}.all")
     for name, label in (("LoCoMo (10 conversations)", "locomo"), ("LongMemEval-S (100 questions)", "lme")):
@@ -169,8 +197,73 @@ def build(j):
     val = d.get("claim_recheck_validation") or {}
     if val:
         n.int("recheck-cleared", val["stated_cleared"], "part_d.claim_recheck_validation.stated_cleared")
+    for stratum, x in d["judge_vs_human"]["grade_correct_vs_not"].items():
+        if stratum == "all":
+            continue
+        src = f"part_d.judge_vs_human.grade_correct_vs_not.{stratum}"
+        n.pct(f"human-agree-{stratum}", x["agreement"], src + ".agreement")
+        n.int(f"human-n-{stratum}", x["n"], src + ".n")
+    n.rate_interval("human-agree-ci", jh["agreement_ci95"], "part_d.judge_vs_human.grade_correct_vs_not.all.agreement_ci95")
+    acc = cl["checker_by_human"]
+    n.int("accepted-stated", acc["accepted|stated"], "part_d.claims.checker_by_human['accepted|stated']")
+    n.int("accepted-decided", acc["accepted|stated"] + acc["accepted|not_stated"], "part_d.claims.checker_by_human (derived)")
+    n.int("flags-real", acc["invented|not_stated"], "part_d.claims.checker_by_human['invented|not_stated']")
+    if val:
+        n.int("recheck-real-cleared", val["real_cleared"], "part_d.claim_recheck_validation.real_cleared")
+        n.int("recheck-bar", math.ceil(val["bar"]["stated_share_min"] * val["stated"]),
+              "part_d.claim_recheck_validation.bar.stated_share_min × stated")
+    mv = d["sca_mechanical"]
+    n.int("safe-stated-cleared", mv["validation"]["safe"]["stated_cleared"], "part_d.sca_mechanical.validation.safe")
+    n.int("safe-real-cleared", mv["validation"]["safe"]["real_cleared"], "part_d.sca_mechanical.validation.safe")
+    n.score("p-real-cleared", mv["p_real"]["cleared"], "part_d.sca_mechanical.p_real.cleared")
+    n.score("p-real-kept", mv["p_real"]["kept"], "part_d.sca_mechanical.p_real.kept")
+    n.score("nli-high", mv["nli_high"], "part_d.sca_mechanical.nli_high", 1)
+    adv = d["never_said_advice"]
+    n.int("advice-q", adv["advice_questions"], "part_d.never_said_advice.advice_questions")
+    n.int("negatives-syn", adv["negatives"], "part_d.never_said_advice.negatives")
+    for k, cond in SYS.items():
+        x = adv["rates"].get(cond)
+        if x:
+            src = f"part_d.never_said_advice.rates.{cond}"
+            n.pct(f"advice-acc-{k}", x["acc_on_advice"], src + ".acc_on_advice")
+            n.pct(f"acc-noadvice-{k}", x["acc_without_advice"], src + ".acc_without_advice")
+            n.pct(f"declines-recall-{k}", x["declines_recall_negatives"], src + ".declines_recall_negatives")
+    ss = adv["second_sort"]
+    n.int("advice2-agree", round(ss["agreement"] * ss["questions"]), "part_d.never_said_advice.second_sort.agreement × questions")
+    n.score("advice2-kappa", ss["kappa"], "part_d.never_said_advice.second_sort.kappa", 2)
+    n.int("advice2-advice", ss["second_advice"], "part_d.never_said_advice.second_sort.second_advice")
+    nsr = d["never_said_recheck"]
+    n.int("nsrecheck-q", nsr["questions"], "part_d.never_said_recheck.questions")
+    n.int("nsrecheck-answered", nsr["answered"], "part_d.never_said_recheck.answered")
+    for k, cond in SYS.items():
+        x = nsr["rates"].get(cond)
+        if x:
+            n.pct(f"acc-priv-nsdrop-{k}", x["without"], f"part_d.never_said_recheck.rates.{cond}.without")
+    re_ = d["reference_errors"]["found"]
+    for kind, key in (("never-said", "refs-nsanswered"), ("phrasing drift", "refs-drift"), ("REQUIRED stale", "refs-stale")):
+        hit = [v for name, v in re_.items() if kind in name]
+        n.int(key, len(hit[0]), f"part_d.reference_errors.found[{kind}]")
+    tg = d["model_third_grader"]
+    n.int("third-graded", tg["graded"], "part_d.model_third_grader.graded")
+    n.int("third-agree", tg["agree_with_maintainer"], "part_d.model_third_grader.agree_with_maintainer")
+    n.int("third-items", tg["items"], "part_d.model_third_grader.items")
+    # revision 21 (empty SOURCES): recorded in the pre-registration, not in ALL_RESULTS
+    n.int("rev21-changed", 613, "docs/specs/FINAL_PREREGISTRATION.md revision 21 ('613 of 13,323 verdicts (4.6%) changed label')")
+    n.int("rev21-verdicts", 13323, "docs/specs/FINAL_PREREGISTRATION.md revision 21")
+    n.pct("rev21-share", 613 / 13323, "docs/specs/FINAL_PREREGISTRATION.md revision 21 (derived)")
     cj = rep["cross_family_judge"]
     n.pct("crossjudge-agree", cj["on_muse_answers"]["agreement"], "part_a.final-report.cross_family_judge.on_muse_answers")
+    n.pct("crossjudge-agree-other", cj["on_other_family_answers"]["agreement"],
+          "part_a.final-report.cross_family_judge.on_other_family_answers.agreement")
+    n.int("crossjudge-n", cj["on_muse_answers"]["answers"], "part_a.final-report.cross_family_judge.on_muse_answers.answers")
+    n.diff("crossjudge-effect", cj["family_effect"], "part_a.final-report.cross_family_judge.family_effect")
+    n.interval("crossjudge-effect-ci", cj["ci95"], "part_a.final-report.cross_family_judge.ci95")
+    for k, cond in (("vector", "bare_vector"), ("long", "long_context")):
+        x = rep["run_to_run_variance_S1"][cond]
+        n.diff(f"runtorun-{k}-acc", x["m1"], f"part_a.final-report.run_to_run_variance_S1.{cond}.m1")
+        n.diff(f"runtorun-{k}-scajudged", x["m2"], f"part_a.final-report.run_to_run_variance_S1.{cond}.m2")
+    n.diff("runtorun-ice-scajudged", rep["run_to_run_variance_S1"]["full_default"]["m2"],
+           "part_a.final-report.run_to_run_variance_S1.full_default.m2")
     r2r = rep["run_to_run_variance_S1"]["full_default"]["m1"]
     n.diff("runtorun-ice-acc", r2r, "part_a.final-report.run_to_run_variance_S1.full_default.m1")
     # S9 parts and decay, repeated asks, style
@@ -181,13 +274,24 @@ def build(j):
         for k, cond in SYS.items():
             x = (ra.get(suite) or {}).get("conditions", {}).get(cond)
             if x and x.get("right_answers_lost") is not None:
-                n.pct(f"lost-{s}-{k}", x["right_answers_lost"], f"part_c.repeated_asks['{suite}'].{cond}.right_answers_lost")
+                src = f"part_c.repeated_asks['{suite}'].conditions.{cond}"
+                n.pct(f"lost-{s}-{k}", x["right_answers_lost"], f"{src}.right_answers_lost")
+                n.rate_interval(f"lost-ci-{s}-{k}", x["lost_ci95"], f"{src}.lost_ci95")
+                for ask, a in x["acc_by_ask"].items():
+                    tag = ask.removeprefix("ask ").replace("+", "plus")
+                    n.pct(f"askacc-{s}-{k}-{tag}", a["acc"], f"{src}.acc_by_ask['{ask}'].acc")
+        if ra.get(suite):
+            n.int(f"repfam-{s}", ra[suite]["families_asked_more_than_once"],
+                  f"part_c.repeated_asks['{suite}'].families_asked_more_than_once")
     st = c["style_invariance"]
     for k, cond in (("ice", "full_default"), ("vector", "bare_vector"), ("long", "long_context")):
         if cond in st:
             n.pct(f"flip-{k}", st[cond]["m1"]["flip"], f"part_c.style_invariance.{cond}.m1.flip")
+            n.rate_interval(f"flip-ci-{k}", st[cond]["m1"]["flip_ci95"], f"part_c.style_invariance.{cond}.m1.flip_ci95")
             if st[cond]["m1"].get("noise_floor_flip") is not None:
                 n.pct(f"flipfloor-{k}", st[cond]["m1"]["noise_floor_flip"], f"part_c.style_invariance.{cond}.m1.noise_floor_flip")
+    if "full_default" in st:
+        n.int("flip-pairs", st["full_default"]["m1"]["pairs"], "part_c.style_invariance.full_default.m1.pairs")
     for h, x in (j.get("datasets") or {}).items():
         n.int(f"ds-{h.lower()}-turns", x["turns"], f"datasets.{h}.turns")
         n.put(f"ds-{h.lower()}-tokens", f"{round(x['tokens_est'] / 1000):,}K".replace(",", "{,}"), f"datasets.{h}.tokens_est",
@@ -236,6 +340,15 @@ def tables(n):
             r"\begin{tabular}{lrrrrrr}", r"\toprule",
             r"System & Misses & Never-said (advice) & Never-said (recall) & Outdated & Memory missed & Misread \\",
             r"\midrule", *frows, r"\bottomrule", r"\end{tabular}"])
+    srows = [f"{SHOWN[k]} & {R(f'locomo-j-{k}')} & {R(f'acc-syn-{k}')} & {R(f'acc-priv-{k}')} & "
+             f"{R(f'lost-syn-{k}')} {R(f'lost-ci-syn-{k}')} & {R(f'lost-priv-{k}')} {R(f'lost-ci-priv-{k}')} \\\\"
+             for k in SYS if k != "recent"]
+    out["two_benchmarks"] = "\n".join([
+        r"\begin{tabular}{lrrrll}", r"\toprule",
+        r" & LoCoMo & \multicolumn{2}{c}{LSREP ACC} & \multicolumn{2}{c}{LSREP: right answers lost on a later ask} \\",
+        r"\cmidrule(lr){3-4}\cmidrule(lr){5-6}",
+        r"System & J & Synthetic & Private & Synthetic & Private \\", r"\midrule",
+        *srows, r"\bottomrule", r"\end{tabular}"])
     out["locomo"] = "\n".join([r"\begin{tabular}{lrr}", r"\toprule", r"System & J & Prompt tokens \\", r"\midrule",
                                *rows, r"\bottomrule", r"\end{tabular}"])
     return out
