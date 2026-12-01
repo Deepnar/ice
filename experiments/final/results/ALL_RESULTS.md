@@ -1,6 +1,6 @@
 # ALL RESULTS — FINAL (LSREP, LongMemEval-S, LoCoMo, BEAM) and Z4 (Mem0, A-Mem, Graphiti)
 
-Generated 2026-12-01 at commit `3072877` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
+Generated 2026-12-01 at commit `c7508aa` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
 
 Grades: judge Muse 1.3, rubric grade-2 (correct / partial / incorrect / uncertain; ACC counts only 'correct'); synthetic grades re-graded with SOURCES filled (pre-registration revision 21). Second-model checks: GPT-6 Luna answers, Claude Haiku 5.5 judges (revision 20).
 
@@ -1750,9 +1750,43 @@ Every system answers most advice requests helpfully and declines nearly every re
 
 Plus 1 maintainer slip (item-125: graded correct, the answer omits a REQUIRED name — the judge is right). A wrong reference costs a system only when the judge then marks a right answer down: in this sample that happened to ICE 4, plain vector 2, long context 1 — mostly where the system found the content the reference calls never said, so if anything ACC understates the system that recalls more, and the never-said rate (NSR) overstates it. Too few to correct item by item; they are found by sample only.
 
+## D5b. Private never-said questions the conversation answers (re-checked, post-hoc)
+
+`never_said_recheck.py`: the judge of record asked the ORIGINAL never-said check's prompt about each of the 48 private never-said questions, shown 40 passages and 16 ledger entries instead of 8 + 8. **9 are answered by the conversation** (A 1, B 4, ICE2 2, LAP 1, SW 1); 39 are not; 0 gave no verdict.
+
+Against the human sample's private never-said items (what the maintainer's grading showed):
+
+| item | maintainer | re-check says answered |
+|---|---|---|
+| item-012 | answered (correct, from the conversation) | no |
+| item-157 | answered (correct; the maintainer knows B) | yes |
+| item-062 | answer quotes the conversation | no |
+| item-065 | answer quotes the conversation | no |
+| item-105 | answer quotes the reviews in the conversation | yes |
+| item-024 | never named — not answered | no |
+| item-037 | no name given — not answered | no |
+| item-148 | no score given — not answered | no |
+
+Private ACC as registered and with the answered questions dropped (sensitivity; the pre-registered numbers stand):
+
+| condition | ACC as registered | ACC without them |
+|---|---|---|
+| ICE | 63.0 | 63.7 |
+| plain vector | 51.9 | 52.5 |
+| long context | 57.1 | 57.8 |
+| recent only | 7.5 | 7.3 |
+| A-Mem | 41.3 | 41.8 |
+| Mem0 | 19.7 | 19.9 |
+| Graphiti | 12.8 | 12.6 |
+
+| comparison | as registered | p | without them | 95% interval | p |
+|---|---|---|---|---|---|
+| ICE vs plain vector · ACC | +8.4 | 0.000132 | +8.6 | +2.6 … +14.4 | 0.000132 |
+| ICE vs long context · ACC | +2.7 | 0.0399 | +2.7 | -3.1 … +8.6 | 0.0399 |
+
 # Part E — still open
 
-- **Claim checker re-check** (ROADMAP `sca-rerun`, pre-registration revision 22; BUILT 2026-12-01, the maintainer starts it Mon 7 Dec) — Muse 1.3 asked again about the flagged claims only, shown what the answerer saw as the original conversation (option 3; `claim_recheck.py plan --tokens`: 8,457 calls, 70.6M input tokens, ~$12–16), validated on D2's human labels first. Until then SCA is reported as the D3 range. The first sizing, from the calls already made (before option 3):
+- **Claim checker re-check — RUN AND CLOSED 2026-12-01** (ROADMAP `sca-rerun`, pre-registration revision 22): Muse 1.3 asked again about the flagged claims only, shown what the answerer saw as the original conversation (option 3; `claim_recheck.py plan --tokens`: 8,457 calls, 70.6M input tokens, ~$12–16), validated on D2's human labels first. Until then SCA is reported as the D3 range. The first sizing, from the calls already made (before option 3):
 
   **Validation, run 2026-12-01: FAILED** — cleared 18 of the 94 flags the maintainer marked stated (bar ≥ 63) and 0 of the 11 marked not stated (bar ≤ 3); the full re-check did not run — SCA stays the D3 range. The judge's 'found' verdicts were all right; it missed proof the evidence lacked (long context, searched rather than shown its view) and rejected paraphrases under 'every detail must match'.
 

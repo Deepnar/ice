@@ -868,7 +868,7 @@ def part_d():
                f"`never_said_recheck.py`: the judge of record asked the ORIGINAL never-said check's prompt about each "
                f"of the {ns['questions']} private never-said questions, shown {ns['passages']} passages and "
                f"{ns['entries']} ledger entries instead of 8 + 8. **{ns['answered']} are answered by the conversation**"
-               f" ({ns['by_history']}); {ns['not_answered']} are not; {ns['no_verdict']} gave no verdict.", ""]
+               f" ({', '.join(f'{h} {n}' for h, n in sorted(ns['by_history'].items()))}); {ns['not_answered']} are not; {ns['no_verdict']} gave no verdict.", ""]
         if ns["sample"]:
             md += ["Against the human sample's private never-said items (what the maintainer's grading showed):", ""]
             md += table(["item", "maintainer", "re-check says answered"], ns["sample"]) + [""]
@@ -883,8 +883,8 @@ def part_d():
 
     res["claim_rerun_estimate"] = est = claim_rerun_estimate()
     md += ["# Part E — still open", "",
-           "- **Claim checker re-check** (ROADMAP `sca-rerun`, pre-registration revision 22; BUILT 2026-12-01, the "
-           "maintainer starts it Mon 7 Dec) — Muse 1.3 asked again about the flagged claims only, shown what the "
+           "- **Claim checker re-check — RUN AND CLOSED 2026-12-01** (ROADMAP `sca-rerun`, pre-registration revision "
+           "22): Muse 1.3 asked again about the flagged claims only, shown what the "
            "answerer saw as the original conversation (option 3; `claim_recheck.py plan --tokens`: 8,457 calls, "
            "70.6M input tokens, ~$12–16), validated on D2's human labels first. Until then SCA is reported as the "
            "D3 range. The first sizing, from the calls already made (before option 3):", ""]

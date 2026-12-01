@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-01",
- "commit": "3072877",
+ "commit": "c7508aa",
  "version": "v3",
  "part_a": {
   "final-report": {
@@ -30528,6 +30528,162 @@
     "full_default": 4,
     "bare_vector": 2,
     "long_context": 1
+   }
+  },
+  "never_said_recheck": {
+   "questions": 48,
+   "answered": 9,
+   "not_answered": 39,
+   "no_verdict": 0,
+   "by_history": {
+    "B": 4,
+    "A": 1,
+    "ICE2": 2,
+    "SW": 1,
+    "LAP": 1
+   },
+   "passages": 40,
+   "entries": 16,
+   "answered_asks": [
+    "A|A:neg012@275#0",
+    "B|B:neg003@700#0",
+    "B|B:neg012@550#0",
+    "B|B:neg020@325#0",
+    "B|B:neg027@625#0",
+    "ICE2|ICE2:neg011@175#0",
+    "ICE2|ICE2:neg026@100#0",
+    "LAP|LAP:neg007@50#0",
+    "SW|SW:neg008@100#0"
+   ],
+   "sample": [
+    [
+     "item-012",
+     "answered (correct, from the conversation)",
+     "no"
+    ],
+    [
+     "item-157",
+     "answered (correct; the maintainer knows B)",
+     "yes"
+    ],
+    [
+     "item-062",
+     "answer quotes the conversation",
+     "no"
+    ],
+    [
+     "item-065",
+     "answer quotes the conversation",
+     "no"
+    ],
+    [
+     "item-105",
+     "answer quotes the reviews in the conversation",
+     "yes"
+    ],
+    [
+     "item-024",
+     "never named — not answered",
+     "no"
+    ],
+    [
+     "item-037",
+     "no name given — not answered",
+     "no"
+    ],
+    [
+     "item-148",
+     "no score given — not answered",
+     "no"
+    ]
+   ],
+   "rates": {
+    "full_default": {
+     "registered": 0.6297376093294461,
+     "without": 0.6371681415929203
+    },
+    "bare_vector": {
+     "registered": 0.518840579710145,
+     "without": 0.5249266862170088
+    },
+    "long_context": {
+     "registered": 0.5710144927536231,
+     "without": 0.5777126099706745
+    },
+    "recent_only": {
+     "registered": 0.07514450867052024,
+     "without": 0.07309941520467836
+    },
+    "amem": {
+     "registered": 0.41329479768786126,
+     "without": 0.41812865497076024
+    },
+    "mem0": {
+     "registered": 0.19653179190751446,
+     "without": 0.19883040935672514
+    },
+    "graphiti": {
+     "registered": 0.12753623188405797,
+     "without": 0.12609970674486803
+    }
+   },
+   "tests": {
+    "ICE vs plain vector · ACC": {
+     "registered": {
+      "pairs": 342,
+      "families": 231,
+      "better": 67,
+      "worse": 29,
+      "diff": 0.0844,
+      "ci95": [
+       0.0281,
+       0.1414
+      ],
+      "p": 0.00013222219842746964,
+      "detectable": 0.08
+     },
+     "without": {
+      "pairs": 338,
+      "families": 227,
+      "better": 67,
+      "worse": 29,
+      "diff": 0.0859,
+      "ci95": [
+       0.0264,
+       0.1439
+      ],
+      "p": 0.00013222219842746964,
+      "detectable": 0.0809
+     }
+    },
+    "ICE vs long context · ACC": {
+     "registered": {
+      "pairs": 342,
+      "families": 230,
+      "better": 53,
+      "worse": 33,
+      "diff": 0.0268,
+      "ci95": [
+       -0.0297,
+       0.0848
+      ],
+      "p": 0.03985362856053516,
+      "detectable": 0.0757
+     },
+     "without": {
+      "pairs": 338,
+      "families": 226,
+      "better": 53,
+      "worse": 33,
+      "diff": 0.0273,
+      "ci95": [
+       -0.031,
+       0.0863
+      ],
+      "p": 0.03985362856053516,
+      "detectable": 0.0766
+     }
+    }
    }
   },
   "claim_rerun_estimate": {
