@@ -434,8 +434,10 @@ def recheck_stages():
     sample_counts = [planned(R.FINAL / f"grade-{h}", keys) for h, keys in sample.items()]
     validate = Once("recheck-claims-validate", "claim re-check: validate on the human labels (local)",
                     [ClaimRecheck.VALIDATION],
-                    lambda: subprocess.run([sys.executable, script, "validate"], cwd=ROOT, check=False),
-                    inputs=[R.HUMAN / "claims-recheck.json"])
+                    # no `inputs`: the sample member just before it writes claims-recheck.json, and a Group
+                    # reports its members' missing inputs before any member runs (2026-12-01: it did, and the
+                    # stage never started)
+                    lambda: subprocess.run([sys.executable, script, "validate"], cwd=ROOT, check=False))
     out = [Group("recheck-claims-sample", "claim re-check: the human sample (cloud), then its validation",
                  [ClaimRecheck("recheck-claims-sample-calls", "claim re-check: human sample answers",
                                [script, "sample"], R.HUMAN / "claims-recheck.json",
