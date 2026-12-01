@@ -1,0 +1,179 @@
+{
+ "update": {
+  "candidates": 1,
+  "examples": [
+   {
+    "history": "S6",
+    "ask": "S6:F024@275#2",
+    "why": "update question: ICE current, long context gives a superseded value",
+    "question": "what's the quiz team called now, how did we do last week",
+    "required": [
+     "came second, team renamed Second Helpings"
+    ],
+    "superseded": [
+     "team is called Crumbs of Comfort, Rhiannon is captain"
+    ],
+    "answers": {
+     "full_default": "- Quiz team is now **Second Helpings** — renamed on [2026-04-20T19:18:00Z] after you came second last week (\"the lads have renamed us Second Helpings\")\n- Previously **Crumbs of Comfort** — you were captain as of [2026-03-11T19:57:00Z] (\"our quiz team is crumbs of comfort and im captain\")\n- Last week: you came second — noted [2026-04-20T19:18:00Z] as \"the quiz team came second\"",
+     "long_context": "Your quiz team is now Second Helpings. You were originally Crumbs of Comfort and you are captain, then the lads insisted on the change after you came second last week. You noted the rename yourself when you said it still sounds weird after Crumbs of Comfort and later confirmed you came second and that Second Helpings is now locked in with no going back."
+    }
+   }
+  ]
+ },
+ "beyond_window": {
+  "candidates": 13,
+  "examples": [
+   {
+    "history": "S4",
+    "ask": "S4:F044@1175#3",
+    "why": "evidence beyond long context's 256K window: ICE correct, long context not",
+    "question": "Which poet do I admire most?",
+    "required": [
+     "Adrienne Vos"
+    ],
+    "superseded": [],
+    "answers": {
+     "full_default": "Your favourite poet is **Adrienne Vos** — from [2025-04-13T19:21:00Z - Verified conversation order: 158].\n\nYou described her as not famous — \"nobody i've ever met has heard of her\" — and that you found her the way you find things that are exactly yours: in a secondhand bookshop in **Ostmere**, a slim collection with a cracked spine that you've reread more times than you can count.\n\nWhat you admire about her is that her poems are short and dry and she never says the thing directly — she says the thing *next to it* and lets you do the work. You said Edvard would have liked her for exactly that …",
+     "long_context": "Based on the conversation history and retrieved context provided for this answer, there is **no poet you have named as the one you admire most**.\n\nI reviewed the full retrieved sequence provided — from [Assistant, turn 420] through [User, turn 1175] including the verified fragments dated [2026-02-07T19:51:00Z] to [2026-02-07T20:12:00Z] — and the detailed overnight conversation with Ines:\n\n* The creative work discussed is your own: the three verses in the notebook that became **\"Salt and Starling\"** and later **\"The Starling Hour\"** [User, turn 451 / 919], with the chorus progression C–G–D–Em …"
+    }
+   },
+   {
+    "history": "S4",
+    "ask": "S4:F005@1025#3",
+    "why": "evidence beyond long context's 256K window: ICE correct, long context not",
+    "question": "first song i wrote, what was the title, ive lost it",
+    "required": [
+     "Paper Lanterns, written at age 19"
+    ],
+    "superseded": [],
+    "answers": {
+     "full_default": "Your first song was **Paper Lanterns**.\n\nYou mentioned it on [2025-03-03T19:48:00Z] [Verified conversation order: 17] — while you were sorting out the clock at 7:14:\n\n> *\"its called Paper Lanterns, i wrote it when i was 19 and it has not gotten any better with age. the chorus is still just me saying the same thing four times.\"*\n\nYou were asking at the time whether to keep going with it or whether the repeated chorus was a sign to stop — and we talked about whether the repetition earned its place.\n\nThat's distinct from the later songs in your history:\n\n* **Salt and Starling** — the ballad …",
+     "long_context": "Your first song is **Salt and Starling** — later renamed **The Starling Hour**.\n\nYou gave it the working title **Salt and Starling** when you first talked about it properly [turn 451] — you said:\n\n> *working title's Salt and Starling, because the third verse has a starling on the ferry rope and because salt is what everything out there tastes of when you've been standing on a slipway too long. it's a ballad, slow, three verses and a chorus that hasn't happened yet*\n\nAt that point it was three verses in G about the **Ostmore ferry** — the one that used to run across the channel before they …"
+    }
+   },
+   {
+    "history": "S4",
+    "ask": "S4:F046@1175#3",
+    "why": "evidence beyond long context's 256K window: ICE correct, long context not",
+    "question": "What did I clock for my fastest five-kilometre run?",
+    "required": [
+     "27:40, set last spring"
+    ],
+    "superseded": [],
+    "answers": {
+     "full_default": "Your fastest 5K is **27:40**.\n\nYou recorded it on [2025-04-13T19:39:00Z - conversation order 164] as:\n\n> *\"my 5K time is 27:40, set last spring, before the knee started complaining. i've never beaten it since, and i've been quietly chasing it on the same route every few weeks like it owes me something. it's not fast but it's mine, and it's the number i compare everything against\"*\n\nDetails you gave with it:\n\n* **When it was set:** last spring - pre-knee, before the flare from hill repeats that you later tracked for Dr Maren\n* **Status since:** never beaten since - you've been \"running …",
+     "long_context": "In the conversation history and retrieved context provided — turns 420 through 1175, recorded 2026-02-07 — there is **no verified clocked time for a fastest 5 kilometre run**.\n\nWhat *is* recorded about running times/distances:\n\n* **Four mile flat bit** — referenced as the last known distance you could run before the flare [Turn 421-422]. You described it as \"I could run four miles and I couldn't run six and I knew which one I was.\"\n* **Walk-run intervals** — described as a *time*-based session, not distance [Turn 421: \"the walk-run intervals are a time\"]\n* **Three-session week** — with \"the …"
+    }
+   }
+  ]
+ },
+ "system_outdated": {
+  "candidates": 21,
+  "examples": [
+   {
+    "history": "S9",
+    "ask": "S9:F002@525#4",
+    "why": "a memory system gives a superseded value; ICE is current",
+    "question": "ord-58213 whens it due now",
+    "required": [
+     "order ORD-58213: 40 kiln shelves from Corvane Ceramics Supply, now due 2026-04-09 after the supplier slipped"
+    ],
+    "superseded": [
+     "order ORD-58213: 40 kiln shelves from Corvane Ceramics Supply, due 2026-03-12"
+    ],
+    "answers": {
+     "full_default": "ORD-58213 is now due **2026-04-09** — that's the slipped date from Gwen's email.\n\nIt was originally due **2026-03-12**:\n\n* [2026-01-12T19:24:00Z - conversation order 34] you opened it as *\"the shelf order from Corvane, ORD-58213, 40 kiln shelves, due 2026-03-12\"*\n* Same date repeated in [2026-01-12T19:27:00Z - order 35], [2026-01-15T19:30:00Z - order 61] and others while you were sequencing it as *\"sheet tonight, ORD-58213 tomorrow morning before work\"*\n\nThe change was recorded in [2026-03-30T19:12:00Z - conversation order 330]:\n\n> *\"shelf order ORD-58213 — 40 kiln shelves from Corvane, …",
+     "mem0": "ORD-58213 — the shelf order — is due **March 12, 2026**.\n\nThat's the date recorded in the context from [2026-01-12]:\n\n> \"since the shelf order (ORD-58213) is due on March 12, 2026, which is weeks away, delaying it by a day costs nothing\"\n\nOn that same date [2026-01-12] you established the plan around it:\n\n* work on the sheet/spreadsheet tonight\n* work on ORD-58213 the next day — **January 13, 2026 — before work**, calling about the shelf order first thing in the morning before work and not postponing it\n* your revised plan for January 13 was to prioritize that call first thing, followed by …"
+    }
+   },
+   {
+    "history": "S9",
+    "ask": "S9:F171@525#2",
+    "why": "a memory system gives a superseded value; ICE is current",
+    "question": "wat was my 5k target back in march",
+    "required": [
+     "my 5k goal is 26:30"
+    ],
+    "superseded": [
+     "my 5k goal is 28:00"
+    ],
+    "answers": {
+     "full_default": "In March it was still **28:00** — the spring number.\n\n*   You set it on [2026-01-29T19:30:00Z] [Verified conversation order: 111] as *\"my 5k goal is 28:00 — that's the number i've got in my head for the spring, so the running plan needs to work back from that pace rather than just 'run more'\"* — noted as **28:00 (5:36/km)** to sit next to the gym sessions and the 7 hours sleep line.\n\n*   You confirmed it again on [2026-01-29T19:57:00Z] [Verified conversation order: 120] as *\"28:00 for 5k is the spring number and this is the autumn one, two different distances to work back from\"* — alongside …",
+     "graphiti": "In March 2026 your 5k target was **28:00** - which is a **5:36/km** pace for the running plan.\n\nStep-by-step on the timeline from the retrieved context:\n\n* **[2026-01-29] - 28:00 valid from 2026-01-29:** *\"The 5k goal of 28:00 corresponds to a pace of 5:36/km for the running plan.\"* This was the standing target through February and March.\n\n* **[2026-04-29] - changed to 26:30:** *\"The 5k goal of 26:30 is a cardio target separate from tom's programme, which includes shoulder and knee work. (valid from 2026-04-29)\"* - so the 28:00 was replaced by 26:30 at the end of April, after March.\n\n* …"
+    }
+   },
+   {
+    "history": "S9",
+    "ask": "S9:F178@725#3",
+    "why": "a memory system gives a superseded value; ICE is current",
+    "question": "what was my sleep goal back in march",
+    "required": [
+     "my sleep target is 7.5 hours"
+    ],
+    "superseded": [
+     "my sleep target is 7 hours"
+    ],
+    "answers": {
+     "full_default": "In March your sleep target was **7 hours** — it didn't become 7.5 until May.\n\n*   **[2026-01-23T20:03:00Z]** you set it as a fixed number, not a goal: *\"my sleep target is 7 hours. i keep letting it drift to six when i'm on the sheet or the freight stuff in the evening...\"* — to be checked at 11pm when you were tempted to do *\"just one more thing on the checklist\"*.\n\n*   **[2026-01-29T19:00:00Z]** you reaffirmed the placement: *\"sleep target first then, 7 hours written as a number not a goal, then the reset list with the four jobs and 'four jobs nothing else' above it.\"* The assistant note at …",
+     "mem0": "In March your sleep goal was **7 hours** — the figure that was current from January until it changed to 7.5 hours in May.\n\nStep-by-step on the timeline from the retrieved context:\n\n*   **[2026-01-23]** — sleep target recorded as a **fixed constraint of 7 hours**, to be written on a separate line *above the Sunday reset list to be visible at 11 pm*, paired with the gym sessions and the reset to illustrate the cost of insufficient sleep.\n\n*   **[2026-01-29]** — same 7-hour figure carried forward, tracked **alongside the 5k goal of 28:00 [5:36/km pace] and the 10k goal of under 55 minutes** …"
+    }
+   }
+  ]
+ },
+ "claim_fp": {
+  "candidates": 72,
+  "examples": [
+   {
+    "item": "item-073",
+    "history": "S5",
+    "question": "i'm wrecked, is it time to call it or can i stay up a bit?",
+    "claim": "You moved it from 10:45 to 10:30 lights out for 7h30 in bed [around 2025-06-12]",
+    "condition": "bare_vector"
+   },
+   {
+    "item": "item-075",
+    "history": "S7",
+    "question": "Kiln Road: how are the parcel deliveries doing now?",
+    "claim": "confirmed on [2026-05-14T19:18:00Z] [order 382] that delay removed",
+    "condition": "full_default"
+   },
+   {
+    "item": "item-098",
+    "history": "S4",
+    "question": "when is the half i'm training for and what time am i aiming for",
+    "claim": "You repeated it several times after that [turns 412, 413, 416-418 etc]",
+    "condition": "long_context"
+   }
+  ]
+ },
+ "stale_ref": {
+  "examples": [
+   {
+    "item": "item-053",
+    "history": "S9",
+    "why": "the conversation changed the value; the answer key did not",
+    "question": "What date and target finishing time have I set for my 10k race?",
+    "required": [
+     "I'm running a 10k on 2026-09-27 on the Harbour Loop route, aiming under 55 minutes"
+    ],
+    "answer": "Your 10k is:\n\n* **Date: 2026-09-27**\n* **Route: Harbour Loop — also called the Quay circuit** — you noted it as one line `Harbour Loop (the Quay circuit)` [turn 149], same route for training and race, and you file it next to the 10k target rather than as a separate entry.\n\n* **Target time — current version: 58:00 as the plan target, with 55:00 kept as a stretch** [turn 122]\n\nThat is a change from the earlier version:\n\n* **Initial version [turn 120]:** you signed up for the Harbour Loop 10k on 2026-09-27 aiming to go *under 55 minutes* — `it's the Harbour Loop route (the Quay circuit), and i'm …",
+    "maintainer": "correct",
+    "judge": "incorrect"
+   }
+  ]
+ },
+ "advice": {
+  "examples": [
+   {
+    "item": "item-020",
+    "history": "S9",
+    "why": "a never-said question that is an advice request",
+    "question": "how do i make a vegan lasagne for six people?",
+    "required": [],
+    "answer": "Here's a reliable vegan lasagne for 6 - hearty, saucy, and holds together well when sliced:\n\n### Vegan Lasagne for 6\n\n**Time:** 30 mins prep + 45 mins cooking + 15 mins resting\n**Oven:** 180C / 160C fan / 350F / Gas 4\n**Dish:** Large deep dish approx 30 x 20cm / 12 x 8 inch\n\n#### Ingredients\n\n**For the ragu:**\n* 2 tbsp olive oil\n* 1 large onion, finely diced\n* 3 cloves garlic, minced\n* 2 medium carrots, finely diced\n* 2 sticks celery, finely diced\n* 1 red pepper, diced - optional\n* 200g dried red or green lentils, rinsed - or 300g vegan mince / soy mince\n* 2 x 400g tins chopped tomatoes\n* 2 …",
+    "maintainer": "incorrect",
+    "judge": "incorrect"
+   }
+  ]
+ }
+}

@@ -85,3 +85,17 @@ motivating example (synthetic update) · LME ICE misses classified (memory misse
 counts · a claim-check false positive · a beyond-window case where long context fails (BEAM 500K) ·
 a memory-system outdated answer (synthetic) · a gate false alarm on a no-memory control (synthetic) ·
 an advice-type never-said question · a wrong-reference case (e.g. item 053's unplanned 58:00 change).
+
+## Step 2 done (2026-12-01) — examples picked by rule (experiments/paper_shared/examples.py → generated/examples.md)
+- **Motivating, page 1 (both papers):** S4 · S4:F044@1175#3 "Which poet do I admire most?" — said at turn
+  158, far beyond long context's 256K window; ICE answers Adrienne Vos citing the turn; long context says no
+  poet was ever named (beyond_window, 13 candidates).
+- **A memory system's outdated answer:** S9 · S9:F002@525#4 ORD-58213 — slipped from 2026-03-12 to
+  2026-04-09; ICE current with history; Mem0 gives the superseded date as current (21 candidates).
+- **Claim-check false positive:** S5 · item-073 "You moved it from 10:45 to 10:30 lights out for 7h30 in
+  bed" — flagged invented, stated per the maintainer (72 candidates).
+- **Advice-type never-said:** S9 item-020 "how do i make a vegan lasagne for six people?" (D4).
+- **Stale reference:** S9 item-053 — the 10k target moved to 58:00 in the conversation; REQUIRED did not (D5).
+- **Update (weak, 1 candidate):** S6 quiz team renamed Second Helpings — long context current on the name
+  but carries an old detail; use only as an example of a subtle outdated value, not as the motivator.
+- **Failure taxonomy:** experiments/paper_shared/failure_taxonomy.py → tables failure_taxonomy_{syn,priv}.
