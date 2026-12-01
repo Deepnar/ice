@@ -60,18 +60,24 @@ def pairs(text):
     return {" ".join(w[i:i + 2]) for i in range(len(w) - 1) if not (w[i] in STOP and w[i + 1] in STOP)}
 
 
-def sources(h):
-    return [(FINAL / f"grade-{h}", MAIN)] + [(Z4 / f"grade-z4-{s}-{h}", (s,)) for s in SYSTEMS]
+PARTS = "S9"     # S9's parts test: every condition graded in grade-S9 (leave-one-out, build-up ladder, add-backs)
+LADDER = ("warm_vector", "add_1_bm25", "add_2_rerank", "add_3_codex", "add_7_gate", "add_9_temporal", "full")
+
+
+def sources(h, every=False):
+    """Grade folders and the conditions SCA reads in them; *every*: all conditions of FINAL's folder."""
+    return [(FINAL / f"grade-{h}", None if every else MAIN)] + [(Z4 / f"grade-z4-{s}-{h}", (s,)) for s in SYSTEMS]
 
 
 def flags(h):
-    """{(grade dir, claim, checkpoint)} — every flag on an answer SCA is computed from."""
+    """{(grade dir, claim, checkpoint)} — every flag on an answer SCA is computed from (S9: every condition,
+    for the parts test)."""
     asks = set(json.loads((FINAL / f"grade-{h}" / "report.json").read_text())["scoring"]["per_question"])
     out = set()
-    for d, conds in sources(h):
+    for d, conds in sources(h, every=h == PARTS):
         for k, g in json.loads((d / "grades.json").read_text())["graded"].items():
             cond, ask = k.split("|", 1)
-            if cond in conds and ask in asks and g.get("status") == "graded":
+            if (conds is None or cond in conds) and ask in asks and g.get("status") == "graded":
                 cp = int(CHECKPOINT.search(ask).group(1))
                 out |= {(d, c, cp) for c, v in (g.get("claims") or {}).items() if v == "confirmed_invented"}
     return out
@@ -215,6 +221,43 @@ def answers(feats):
     return res
 
 
+def parts(feats, p, draws):
+    """S9's parts test on SCA: per condition the rules and the estimate; paired tests (safe, pairs, core) for
+    each part removed against `full` (the pre-registered reference) and each build-up step against the one
+    before."""
+    by = {f["id"]: f for f in feats.values()}
+    asks = set(json.loads((FINAL / f"grade-{PARTS}" / "report.json").read_text())["scoring"]["per_question"])
+    d = FINAL / f"grade-{PARTS}"
+    rows, outs = collections.defaultdict(list), {}
+    for k, g in json.loads((d / "grades.json").read_text())["graded"].items():
+        cond, ask = k.split("|", 1)
+        o = S.outcome(g) if ask in asks else None
+        if o is None:
+            continue
+        cp = int(CHECKPOINT.search(ask).group(1))
+        fl = [by[sha(d.name, c, cp)] for c, v in (g.get("claims") or {}).items() if v == "confirmed_invented"]
+        core = bool(o["m1"] and not o["outdated"])
+        rows[cond].append((core, fl, f"{PARTS}|{ask}"))
+        outs[(cond, f"{PARTS}|{ask}")] = {r: core and all(cleared(f, r) for f in fl) for r in RULES}
+    est = _estimator(rows)
+    table = {}
+    for cond, rs in sorted(rows.items()):
+        vals = sorted(est(rs, q) for q in draws)
+        table[cond] = dict(answers=len(rs), **{r: round(sum(core and all(cleared(f, r) for f in fl)
+                                                            for core, fl, _ in rs) / len(rs), 4) for r in RULES},
+                           estimate=round(est(rs, p), 4),
+                           estimate_ci95=[round(vals[int(0.025 * len(vals))], 4), round(vals[int(0.975 * len(vals)) - 1], 4)])
+    keys = sorted({a for _, a in outs})
+    tests = {}
+    for c in sorted(rows):
+        if c.startswith("loo_") or c in ("addback_summaries", "instr_relevance", "full_default"):
+            tests[f"{c} vs full"] = {r: S.compare(S.paired(outs, c, "full", r, keys)) for r in ("safe", "pairs", "core")}
+    for a, b in zip(LADDER, LADDER[1:]):
+        if a in rows and b in rows:
+            tests[f"{b} vs {a}"] = {r: S.compare(S.paired(outs, b, a, r, keys)) for r in ("safe", "pairs", "core")}
+    return dict(conditions=table, tests=tests)
+
+
 def summarise(feats):
     labels = labelled(feats)
     validation = {r: dict(stated_cleared=sum(cleared(f, r) for f, lab in labels if lab == "stated"),
@@ -226,8 +269,8 @@ def summarise(feats):
     draws = [p_real([labels[rng.randrange(len(labels))] for _ in labels]) for _ in range(RESAMPLES)]
     res = dict(rules=list(RULES), pair_share=PAIR_SHARE, nli_high=NLI_HIGH, validation=validation,
                p_real={"cleared": round(p[True], 4), "kept": round(p[False], 4)}, labelled=len(labels), suites={})
-    est = lambda rows, q: sum(core * _prod([1 - q[cleared(f, "safe")] for f in fl]) for core, fl, _ in rows) / len(rows)
     for suite, conds in answers(feats).items():
+        est = _estimator(conds)
         res["suites"][suite] = {}
         outs = {}
         for cond, rows in conds.items():
@@ -244,7 +287,22 @@ def summarise(feats):
         res["suites"][suite]["ice_vs"] = {
             f"{b} · {r}": S.compare(S.paired(outs, "full_default", b, r, asks))
             for b in ("bare_vector", "long_context") for r in ("judged", "safe", "pairs", "core")}
+    res["s9_parts"] = parts(feats, p, draws)
     return res
+
+
+def _estimator(rows_by_cond):
+    """est(rows, p) — Π(1 − P) per answer, from each answer's count of flags `safe` clears and keeps
+    (precomputed once per row list, so the 2,000 resamples are cheap)."""
+    counts = {}
+    for rs in rows_by_cond.values():
+        counts[id(rs)] = [(core, sum(cleared(f, "safe") for f in fl), sum(not cleared(f, "safe") for f in fl))
+                          for core, fl, _ in rs]
+
+    def est(rs, q):
+        c = counts[id(rs)]
+        return sum(core * (1 - q[True]) ** nc * (1 - q[False]) ** nk for core, nc, nk in c) / len(c)
+    return est
 
 
 def _prod(xs):
@@ -282,6 +340,22 @@ def markdown(res):
                 ci = t.get("ci95")
                 lines.append(f"| {k} | {t['pairs']} | {t['diff'] * 100:+.1f} | "
                              f"{'—' if not ci else f'{ci[0] * 100:+.1f} … {ci[1] * 100:+.1f}'} | {t['p']:.3g} |")
+        lines.append("")
+    sp = res.get("s9_parts")
+    if sp:
+        lines += [f"## S9 parts test on SCA ({PARTS}, every condition)", "",
+                  "| condition | answers | " + " | ".join(f"SCA {r}" for r in RULES) + " | SCA estimate | 95% interval |",
+                  "|" + "---|" * (len(RULES) + 4)]
+        for c, x in sp["conditions"].items():
+            lines.append(f"| {c} | {x['answers']} | " + " | ".join(pct(x[r]) for r in RULES)
+                         + f" | **{pct(x['estimate'])}** | {pct(x['estimate_ci95'][0])} … {pct(x['estimate_ci95'][1])} |")
+        lines += ["", "| comparison | rule | pairs | difference | 95% interval | McNemar p |", "|---|---|---|---|---|---|"]
+        for k, rs in sp["tests"].items():
+            for r, t in rs.items():
+                if t.get("pairs"):
+                    ci = t.get("ci95")
+                    lines.append(f"| {k} | {r} | {t['pairs']} | {t['diff'] * 100:+.1f} | "
+                                 f"{'—' if not ci else f'{ci[0] * 100:+.1f} … {ci[1] * 100:+.1f}'} | {t['p']:.3g} |")
         lines.append("")
     return "\n".join(lines) + "\n"
 
