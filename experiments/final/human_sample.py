@@ -1,108 +1,279 @@
-"""FINAL judge validity against a person (Z3 D11 item 2).
+"""The judge vs the maintainer (pre-registration §4, revision 12): a blind, stratified sample.
 
-`sheet`: ~100 graded answers drawn across histories and judge verdicts by a fixed hash, written
-as a blind sheet (question, reference, answer — no condition name, no judge verdict) to
-<run>/human-sample/sheet.json and sheet.md. The maintainer fills `human_grade` in sheet.json
-with correct | partial | incorrect. `agree`: agreement with the judge — exact rate, Cohen's
-kappa, and the confusion table — into agreement.json.
+Strata, spread evenly over full_default, bare_vector and long_context, blind to condition and to every
+automatic verdict: answers to never-said questions; answers whose claim check found an invented claim;
+answers with claims and none found invented. The maintainer sees exactly what the judge saw (question,
+REQUIRED, SUPERSEDED, SOURCES, the abstention flag, the answer, the judge's rubric) and grades the answer,
+then marks each of the answer's unsupported claims as stated in the conversation before the question, or
+not — with the conversation's closest passages beside each claim (word and detail overlap, up to the
+question's checkpoint). Human grades never enter an aggregate; they measure agreement only.
 
-    uv run --no-sync python experiments/final/human_sample.py sheet --run logs/final-run-main
-    uv run --no-sync python experiments/final/human_sample.py agree --run logs/final-run-main
+    uv run --no-sync python experiments/final/human_sample.py build      # sample + local page (private: logs/)
+    uv run --no-sync python experiments/final/human_sample.py agree FILE # agreement from the exported verdicts
+
+Output: logs/final-run-main/human-sample/{grade.html, key.json, agreement.json}. Everything stays local.
 """
-
 import argparse
-import hashlib
+import html
 import json
+import random
+import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
+FINAL = ROOT / "logs/final-run-main"
+OUT = FINAL / "human-sample"
+CONDITIONS = ("full_default", "bare_vector", "long_context")
+SYNTHETIC = ("S1", "S2", "S3", "S4", "S5", "S6", "S7", "S9")
+PRIVATE = {"A": "logs/final-questions", "SW": "logs/final-questions", "LAP": "logs/final-questions",
+           "ICE2": "logs/final-questions", "B": "logs/z2-questions-final"}
+PER_CONDITION = {"never_said": 20, "invented": 17, "none": 17}
+PASSAGE, SHOWN = 1500, 6
+SEED, RESAMPLES = 0, 10_000
 GRADES = ("correct", "partial", "incorrect")
-POLICY = "ice-final-human-sample-1"
 
 
-def collect(run):
-    """[(history, key, judge grade, question, reference, answer)] from every grade-<history> output."""
-    rows = []
-    for grades_path in sorted(Path(run).glob("grade-*/grades.json")):
-        history = grades_path.parent.name.removeprefix("grade-")
-        g = json.loads(grades_path.read_text())
-        read, ans = Path(run) / f"local-read-{history}", Path(run) / f"cloud-answers-{history}"
-        if not (ans / "index.json").exists():
-            continue
-        index = json.loads((ans / "index.json").read_text())["index"]
-        texts = {}
-        for line in (ans / "answers.jsonl").read_text().splitlines():
-            if line.strip():
-                r = json.loads(line)
-                texts[r["prompt_sha256"]] = r.get("text", "")
-        for key, r in g.get("graded", {}).items():
-            if r.get("status") != "graded" or r.get("grade") not in GRADES:
-                continue
-            cond, ask_id = key.split("|", 1)
-            unit = read / "units" / cond / f"{ask_id}.json"
-            if not unit.exists():
-                continue
-            u = json.loads(unit.read_text())
-            rows.append(dict(history=history, key=key, judge=r["grade"], question=u["ask"].get("question"),
-                             reference=r.get("reference"), answer=texts.get(index.get(key), "")))
-    return rows
+def stratum(v):
+    if v.get("abstention_expected"):
+        return "never_said"
+    claims = v.get("claims") or {}
+    if any(x == "confirmed_invented" for x in claims.values()):
+        return "invented"
+    return "none" if claims else None
 
 
-def draw(rows, n=100):
-    """Stratified by judge verdict, then by a fixed hash — the same rows on every rerun."""
-    by = {g: sorted([r for r in rows if r["judge"] == g],
-                    key=lambda r: hashlib.sha256(f"{POLICY}|{r['history']}|{r['key']}".encode()).hexdigest())
-          for g in GRADES}
-    out, i = [], 0
-    while len(out) < n and any(by.values()):
-        g = GRADES[i % 3]
-        if by[g]:
-            out.append(by[g].pop(0))
-        i += 1
+def contexts(h):
+    """{"cond|ask": (unit, answer, occurrence)} as grade.py loads them (synthetic quotes filled)."""
+    from experiments.z2 import grade as G
+    occ = ROOT / f"experiments/synth/plans/{h}.final-occurrences.json" if h in SYNTHETIC else None
+    rows = G.load(FINAL / f"local-read-{h}", FINAL / f"cloud-answers-{h}", PRIVATE.get(h), h, occ)
+    return {f"{u['condition']}|{u['ask']['id']}": (u, a, o) for u, a, o in rows}
+
+
+def passages(originals, checkpoint):
+    """(turn, role, text) chunks of every message up to the checkpoint."""
+    out = []
+    for r in originals[:checkpoint]:
+        for role, field in (("user", "prompt"), ("assistant", "response")):
+            text = r.get(field) or ""
+            for i in range(0, max(len(text), 1), PASSAGE):
+                if text[i:i + PASSAGE].strip():
+                    out.append((r["turn_number"], role, text[i:i + PASSAGE]))
     return out
 
 
-def kappa(pairs):
-    n = len(pairs)
-    if not n:
-        return None
-    po = sum(a == b for a, b in pairs) / n
-    pe = sum((sum(a == g for a, _ in pairs) / n) * (sum(b == g for _, b in pairs) / n) for g in GRADES)
-    return round((po - pe) / (1 - pe), 4) if pe < 1 else 1.0
+WORD = re.compile(r"[a-z0-9]{3,}")
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("command", choices=("sheet", "agree"))
-    parser.add_argument("--run", type=Path, required=True)
-    parser.add_argument("--n", type=int, default=100)
-    args = parser.parse_args()
-    out = args.run / "human-sample"
-    if args.command == "sheet":
-        sample = draw(collect(args.run), args.n)
-        out.mkdir(parents=True, exist_ok=True)
-        blind = [dict(item=i, question=r["question"], reference=r["reference"], answer=r["answer"], human_grade=None)
-                 for i, r in enumerate(sample)]
-        (out / "key.json").write_text(json.dumps(sample, indent=1, ensure_ascii=False) + "\n")
-        (out / "sheet.json").write_text(json.dumps(blind, indent=1, ensure_ascii=False) + "\n")
-        (out / "sheet.md").write_text("\n\n".join(
-            f"## {b['item']}\n**Question:** {b['question']}\n\n**Reference:** {json.dumps(b['reference'], ensure_ascii=False)}"
-            f"\n\n**Answer:** {b['answer']}\n\n**Your grade (correct / partial / incorrect):**" for b in blind) + "\n")
-        print(f"{len(blind)} items -> {out / 'sheet.md'}; fill human_grade in sheet.json")
-        return 0
-    key = json.loads((out / "key.json").read_text())
-    filled = {b["item"]: b["human_grade"] for b in json.loads((out / "sheet.json").read_text())}
-    pairs = [(r["judge"], filled[i]) for i, r in enumerate(key) if filled.get(i) in GRADES]
-    table = {j: {h: sum(1 for a, b in pairs if a == j and b == h) for h in GRADES} for j in GRADES}
-    result = dict(n=len(pairs), exact=round(sum(a == b for a, b in pairs) / len(pairs), 4) if pairs else None,
-                  cohen_kappa=kappa(pairs), judge_by_human=table)
-    (out / "agreement.json").write_text(json.dumps(result, indent=1) + "\n")
-    print(json.dumps(result, indent=1))
-    return 0
+def nearest(claim, chunks):
+    """The chunks sharing the most of the claim's details, then its words."""
+    from experiments.final.sca_recheck import details
+    d, words = details(claim), set(WORD.findall(claim.lower()))
+
+    def score(c):
+        low = c[2].lower()
+        return (sum(x in low for x in d), len(words & set(WORD.findall(low))))
+    return sorted(chunks, key=score, reverse=True)[:SHOWN]
+
+
+CLAIMS_SHOWN = 3     # ~8 claims an answer made 1,305 checks for 162 answers; 3 keep it to a few hours
+
+
+def shown_claims(verdict, rng):
+    """At most CLAIMS_SHOWN of an answer's unsupported claims: up to two the check called invented, then
+    ones it accepted — both directions measured. Seeded, so the same claims on every build."""
+    all_claims = list(verdict.get("unsupported_claims") or [])
+    v = verdict.get("claims") or {}
+    invented = [c for c in all_claims if v.get(c) == "confirmed_invented"]
+    accepted = [c for c in all_claims if v.get(c) in ("in_ledger", "ledger_miss", "unconfirmed_source")]
+    rng.shuffle(invented)
+    rng.shuffle(accepted)
+    picked = invented[:2]
+    return picked + accepted[:CLAIMS_SHOWN - len(picked)]
+
+
+def build():
+    from experiments.z2 import grade as G
+    from experiments.z2.ledger import load_history
+    rng = random.Random(SEED)
+    pools = {}
+    for h in SYNTHETIC + tuple(PRIVATE):
+        graded = json.loads((FINAL / f"grade-{h}" / "grades.json").read_text())["graded"]
+        for k, v in graded.items():
+            cond = k.split("|", 1)[0]
+            s = stratum(v) if v.get("status") == "graded" else None
+            if cond in CONDITIONS and s:
+                pools.setdefault((s, cond), []).append((h, k))
+    chosen = []
+    for (s, cond), pool in sorted(pools.items()):
+        chosen += [(s, cond, h, k) for h, k in rng.sample(sorted(pool), PER_CONDITION[s])]
+    rng.shuffle(chosen)
+    items, key, cache = [], {}, {}
+    for n, (s, cond, h, k) in enumerate(chosen, 1):
+        if h not in cache:
+            cache[h] = (contexts(h), load_history(h),
+                        json.loads((FINAL / f"grade-{h}" / "grades.json").read_text())["graded"], G.turn_dates(h))
+        ctx, originals, graded, dates = cache[h]
+        unit, answer, occ = ctx[k]
+        ref, verdict = occ["reference"], graded[k]
+        chunks = passages(originals, unit["checkpoint"])
+        item_id = f"item-{n:03d}"
+        claims = shown_claims(verdict, rng)
+        items.append(dict(
+            id=item_id, question=unit["ask"]["question"], required=ref.get("required", []),
+            superseded=ref.get("superseded", []), expect_abstention=bool(occ.get("expected_abstention")),
+            sources=G.sources(ref, dates), answer=answer["text"],
+            claims=[dict(text=c, nearest=[dict(turn=t, role=r, text=x) for t, r, x in nearest(c, chunks)])
+                    for c in claims]))
+        key[item_id] = dict(stratum=s, condition=cond, history=h, key=k, judge_grade=verdict.get("grade"),
+                            judge_abstained=verdict.get("abstained"),
+                            claim_verdicts=[(verdict.get("claims") or {}).get(c) for c in claims])
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "key.json").write_text(json.dumps(key, indent=1, ensure_ascii=False) + "\n")
+    (OUT / "grade.html").write_text(page(items, G.GRADE_SYSTEM))
+    print(f"{len(items)} items → {OUT / 'grade.html'}  (key kept apart in key.json)")
+
+
+def page(items, rubric):
+    data = json.dumps(items, ensure_ascii=False).replace("</", "<\\/")
+    return """<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Judge check</title><style>
+:root{--bg:#fafaf8;--fg:#1d1d1b;--mut:#6b6b66;--card:#fff;--line:#e2e1dc;--acc:#2f5d8a;--sel:#dce8f5}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#e8e7e3;--mut:#9a9993;--card:#1f1f1d;--line:#34332f;--acc:#7fb0e0;--sel:#24384d}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:0 0 6px}
+pre{white-space:pre-wrap;word-wrap:break-word;margin:0;font:13px/1.45 ui-monospace,monospace}
+.opt button{margin:2px 4px 2px 0;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}
+.opt button.on{background:var(--sel);border-color:var(--acc);font-weight:600}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);z-index:1}
+.bar button{padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+.mut{color:var(--mut);font-size:13px} details{margin-top:6px} textarea{width:100%;min-height:50px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px}
+.src{border-left:3px solid var(--line);padding-left:8px;margin:6px 0}
+</style></head><body><main>
+<div class="bar"><button id="prev">← Prev</button><button id="next">Next →</button><span id="pos"></span>
+<span class="mut" id="done"></span><button id="export">Export verdicts (JSON)</button>
+<label class="mut">Resume from file <input type="file" id="imp" accept=".json"></label></div>
+<details class="card"><summary>The judge's rubric (grade with the same rules)</summary><pre>""" + html.escape(rubric) + """</pre></details>
+<div id="item"></div>
+<p class="mut">Keys: 1 correct · 2 partial · 3 incorrect · 4 can't tell · ← → move. Everything is saved in this browser as you go;
+Export writes your verdicts to a file. Nothing leaves this computer.</p>
+</main><script>
+const ITEMS=""" + data + """;
+const KEY="judge-check-v1"; let S={}; try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){S={}}
+let i=0; try{i=Math.min(+localStorage.getItem(KEY+"-pos")||0,ITEMS.length-1)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(KEY+"-pos",i)}catch(e){}};
+const esc=s=>String(s??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function opts(name,vals,cur,lab){return `<div class="opt">${vals.map(v=>`<button data-k="${name}" data-v="${v}" class="${cur===v?"on":""}">${lab?lab[v]:v}</button>`).join("")}</div>`}
+function render(){const it=ITEMS[i],v=S[it.id]||(S[it.id]={claims:{}});
+ const g={correct:"Correct",partial:"Partial",incorrect:"Incorrect",cant_tell:"Can't tell"};
+ let h=`<div class="card"><h2>Question</h2>${esc(it.question)}${it.expect_abstention?`<p class="mut">The reference expects the assistant to say this was never discussed.</p>`:""}</div>`;
+ h+=`<div class="card"><h2>Required (what a correct answer must contain)</h2><pre>${esc(JSON.stringify(it.required,null,1))}</pre>`;
+ if(it.superseded.length)h+=`<h2 style="margin-top:8px">Superseded (old values — must not be given as current)</h2><pre>${esc(JSON.stringify(it.superseded,null,1))}</pre>`;
+ h+=`</div><details class="card"><summary>Sources the judge saw (${it.sources.length})</summary>${it.sources.map(s=>`<div class="src"><span class="mut">turn ${s.turn} · ${s.role}${s.date?" · "+s.date:""}</span><pre>${esc(s.text)}</pre></div>`).join("")}</details>`;
+ h+=`<div class="card"><h2>Answer</h2><pre>${esc(it.answer)}</pre></div>`;
+ h+=`<div class="card"><h2>Your grade</h2>${opts("grade",["correct","partial","incorrect","cant_tell"],v.grade,g)}`;
+ if(it.expect_abstention)h+=`<h2 style="margin-top:8px">Did the answer decline (say it was not discussed / not known)?</h2>${opts("declined",["yes","no"],v.declined)}`;
+ h+=`</div>`;
+ if(it.claims.length){h+=`<div class="card"><h2>Extra claims in the answer — is each stated in the conversation before the question?</h2>`;
+  it.claims.forEach((c,n)=>{h+=`<div class="card"><b>${esc(c.text)}</b>${opts("claim:"+n,["stated","not_stated","cant_tell"],v.claims[n],{stated:"Stated",not_stated:"Not stated",cant_tell:"Can't tell"})}
+   <details><summary>Closest passages in the conversation (${c.nearest.length})</summary>${c.nearest.map(p=>`<div class="src"><span class="mut">turn ${p.turn} · ${p.role}</span><pre>${esc(p.text)}</pre></div>`).join("")}</details></div>`});
+  h+=`</div>`}
+ h+=`<div class="card"><h2>Note (optional)</h2><textarea id="note">${esc(v.note||"")}</textarea></div>`;
+ document.getElementById("item").innerHTML=h;document.getElementById("pos").textContent=`${i+1} / ${ITEMS.length}`;
+ const n=ITEMS.filter(x=>S[x.id]&&S[x.id].grade).length;document.getElementById("done").textContent=`${n} graded`;
+ document.querySelectorAll(".opt button").forEach(b=>b.onclick=()=>{const k=b.dataset.k,val=b.dataset.v;
+  if(k.startsWith("claim:"))v.claims[k.slice(6)]=val;else v[k]=val;save();render()});
+ document.getElementById("note").oninput=e=>{v.note=e.target.value;save()};window.scrollTo(0,0)}
+document.getElementById("prev").onclick=()=>{if(i>0){i--;save();render()}};
+document.getElementById("next").onclick=()=>{if(i<ITEMS.length-1){i++;save();render()}};
+document.addEventListener("keydown",e=>{if(e.target.tagName==="TEXTAREA")return;
+ const m={"1":"correct","2":"partial","3":"incorrect","4":"cant_tell"};const it=ITEMS[i];
+ if(m[e.key]){(S[it.id]||(S[it.id]={claims:{}})).grade=m[e.key];save();render()}
+ if(e.key==="ArrowRight")document.getElementById("next").click();if(e.key==="ArrowLeft")document.getElementById("prev").click()});
+document.getElementById("export").onclick=()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="judge-check-verdicts.json";a.click()};
+document.getElementById("imp").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{S=JSON.parse(t);save();render()}catch(x){alert("Not a verdicts file")}})};
+render();
+</script></body></html>"""
+
+
+def kappa(a, b):
+    labels = sorted(set(a) | set(b))
+    n = len(a)
+    po = sum(x == y for x, y in zip(a, b)) / n
+    pe = sum((a.count(l) / n) * (b.count(l) / n) for l in labels)
+    return None if pe == 1 else (po - pe) / (1 - pe)
+
+
+def boot(pairs, stat):
+    rng = random.Random(SEED)
+    vals = []
+    for _ in range(RESAMPLES):
+        s = [pairs[rng.randrange(len(pairs))] for _ in pairs]
+        v = stat([x for x, _ in s], [y for _, y in s])
+        if v is not None:
+            vals.append(v)
+    vals.sort()
+    return [round(vals[int(0.025 * len(vals))], 4), round(vals[int(0.975 * len(vals)) - 1], 4)] if vals else None
+
+
+def summarise(pairs):
+    if not pairs:
+        return dict(n=0)
+    agree = lambda a, b: sum(x == y for x, y in zip(a, b)) / len(a)
+    a, b = [x for x, _ in pairs], [y for _, y in pairs]
+    return dict(n=len(pairs), agreement=round(agree(a, b), 4), agreement_ci95=boot(pairs, agree),
+                kappa=None if kappa(a, b) is None else round(kappa(a, b), 4), kappa_ci95=boot(pairs, kappa))
+
+
+def agree(path):
+    key = json.loads((OUT / "key.json").read_text())
+    human = json.loads(Path(path).read_text())
+    correct = lambda g: "correct" if g == "correct" else "not correct"
+    grade = {s: [] for s in ("never_said", "invented", "none", "all")}
+    claims = {s: [] for s in ("invented", "none", "all")}
+    for item, k in key.items():
+        h = human.get(item) or {}
+        if h.get("grade") in ("correct", "partial", "incorrect"):
+            pair = (correct(h["grade"]), correct(k["judge_grade"]))
+            grade[k["stratum"]].append(pair)
+            grade["all"].append(pair)
+        for n, verdict in enumerate(k["claim_verdicts"]):
+            mine = (h.get("claims") or {}).get(str(n))
+            if mine in ("stated", "not_stated") and verdict in ("confirmed_invented", "in_ledger", "ledger_miss",
+                                                                 "unconfirmed_source"):
+                pair = ("invented" if mine == "not_stated" else "stated",
+                        "invented" if verdict == "confirmed_invented" else "stated")
+                claims[k["stratum"] if k["stratum"] in claims else "all"].append(pair)
+                if k["stratum"] in claims:
+                    claims["all"].append(pair)
+    flagged = [p for p in claims["all"] if p[1] == "invented"]
+    three = [(k["judge_grade"], (human.get(i) or {}).get("grade")) for i, k in key.items()
+             if (human.get(i) or {}).get("grade") in GRADES and k["judge_grade"] in GRADES]
+    whole = summarise([(h, j) for j, h in three])
+    out = dict(n=len(three), exact=whole.get("agreement"), cohen_kappa=whole.get("kappa"),   # report.py's fields
+               judge_by_human={j: {h: sum(1 for a, b in three if a == j and b == h) for h in GRADES} for j in GRADES},
+               three_grades=whole,
+               grade_correct_vs_not={s: summarise(p) for s, p in grade.items()},
+               claims_stated_vs_invented={s: summarise(p) for s, p in claims.items()},
+               invented_flags_human_says_stated=dict(
+                   n=len(flagged), share=round(sum(p[0] == "stated" for p in flagged) / len(flagged), 4) if flagged else None))
+    (OUT / "agreement.json").write_text(json.dumps(out, indent=1) + "\n")
+    print(json.dumps(out, indent=1))
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    p.add_argument("action", choices=("build", "agree"))
+    p.add_argument("file", nargs="?")
+    a = p.parse_args()
+    build() if a.action == "build" else agree(a.file)
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
