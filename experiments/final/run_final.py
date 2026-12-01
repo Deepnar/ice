@@ -363,6 +363,95 @@ class Once(Z.Stage):
         return "done" if self.complete(ctx) else "stuck"
 
 
+class ClaimRecheck(Z.Stage):
+    """The claim check again for the claims it called invented, each shown its own evidence
+    (experiments/final/claim_recheck.py; ROADMAP sca-rerun; post-FINAL). `sample` runs the human
+    sample's answers and validates them against the maintainer's labels; a grade folder's stage waits
+    until that validation has passed the bar the script fixes."""
+
+    VALIDATION = ROOT / "logs/final-run-main/human-sample/claims-validation.json"
+
+    def __init__(self, key, title, cmd, out, raw, planned, gated=True):
+        super().__init__(key=key, title=title, unit="calls", estimate=3.0)
+        self.cmd, self.raw, self.planned, self.gated = cmd, [Path(r) for r in raw], planned, gated
+        self.out = Path(out) if out else None
+
+    def total(self, ctx):
+        return max(1, self.planned())
+
+    def done(self, ctx):
+        if self.complete(ctx):
+            return self.total(ctx)
+        return min(self.total(ctx), sum(sum(1 for line in r.open() if line.strip()) for r in self.raw if r.exists()))
+
+    def complete(self, ctx):
+        def finished(path):
+            try:
+                return json.loads(path.read_text()).get("finished") is True
+            except (OSError, ValueError):
+                return False
+        return all(finished(o) for o in getattr(self, "outputs", None) or [self.out])
+
+    def missing(self, ctx):
+        if not self.gated:
+            return []
+        try:
+            passed = json.loads(self.VALIDATION.read_text()).get("passed") is True
+        except (OSError, ValueError):
+            passed = False
+        return [] if passed else [f"{Z._rel(self.VALIDATION)} passed (run --only recheck-claims-sample first)"]
+
+    def rate(self, ctx):
+        secs = []
+        for r in self.raw:
+            if r.exists():
+                secs += [json.loads(line).get("seconds") for line in r.read_text().splitlines()[-64:] if line.strip()]
+        secs = sorted(s for s in secs if s)
+        return secs[len(secs) // 2] / judge_workers() if len(secs) >= 8 else None
+
+    def run(self, ctx):
+        log = ctx.dir / f"{self.key}.log"
+        attempt = lambda: (ctx.run_child([sys.executable, *self.cmd], log), Z._tail(log))
+        return Z.run_with_retries(ctx, self.key, attempt, lambda: self.done(ctx), lambda: self.complete(ctx))
+
+
+def recheck_stages():
+    """`recheck-claims-sample` (the human sample, then its validation), then `recheck-claims` — every
+    LSREP grade folder of FINAL and Z4, one member each, gated on the validation."""
+    from experiments.final import claim_recheck as R
+    script = "experiments/final/claim_recheck.py"
+
+    def planned(d, keys=None):
+        cache = {}
+
+        def count():
+            if "n" not in cache:
+                cache["n"] = len(R.calls_of(R.flagged(json.loads((d / "grades.json").read_text())["graded"], keys)))
+            return cache["n"]
+        return count
+
+    sample = R.sample_keys() if (R.HUMAN / "key.json").exists() else {}
+    sample_counts = [planned(R.FINAL / f"grade-{h}", keys) for h, keys in sample.items()]
+    validate = Once("recheck-claims-validate", "claim re-check: validate on the human labels (local)",
+                    [ClaimRecheck.VALIDATION],
+                    lambda: subprocess.run([sys.executable, script, "validate"], cwd=ROOT, check=False),
+                    inputs=[R.HUMAN / "claims-recheck.json"])
+    out = [Group("recheck-claims-sample", "claim re-check: the human sample (cloud), then its validation",
+                 [ClaimRecheck("recheck-claims-sample-calls", "claim re-check: human sample answers",
+                               [script, "sample"], R.HUMAN / "claims-recheck.json",
+                               [R.FINAL / f"grade-{h}" / "claims-recheck-raw.jsonl" for h in sample],
+                               lambda: sum(c() for c in sample_counts), gated=False), validate], "calls")]
+    dirs = R.grade_dirs()
+    counts = [planned(d) for _, d in dirs]
+    whole = ClaimRecheck("recheck-claims", f"claim re-check: all {len(dirs)} LSREP grade folders, FINAL + Z4 (cloud, one pool)",
+                         [script, "all"], None, [d / "claims-recheck-raw.jsonl" for _, d in dirs],
+                         lambda: sum(c() for c in counts))
+    whole.outputs = [d / "claims-recheck.json" for _, d in dirs]
+    whole.needs = ("recheck-claims-sample",)
+    out.append(whole)
+    return out
+
+
 class RelevanceUnits(Z.Stage):
     """LongMemEval-S's `full` prompts with the memory-use sentence appended (oracle.relevance_units):
     CPU only, seconds — no read, no GPU."""
@@ -1145,6 +1234,8 @@ def final_stages(limit=None):
                                      needs=("subset",), waits=lambda: [] if CROSS_JUDGE else
                                      ["CROSS_JUDGE in experiments/final/run_final.py — the fresh non-Meta judge "
                                       "(local:<model> or a cloud role; pre-registration revision 20)"]))
+    # ── post-FINAL: the claim re-check (ROADMAP sca-rerun; pre-registration revision 22)
+    cloud += recheck_stages()
     return out + local + cloud
 
 

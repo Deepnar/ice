@@ -345,6 +345,26 @@ is redone with the evidence passages.** Results are still blind; no score was re
   613 of 13,323 verdicts (4.6%) changed label — FINAL 4.1%, Z4 5.1%, second-model checks 12.1%
   (PROVENANCE 2026-11-30).
 
+**Revision 22 — DECIDED by the maintainer 2026-12-01, AFTER the results were opened: a claim-check fault
+found by §4's human check; the flagged claims are checked again.** Post-hoc, and said so wherever it is used.
+- **The fault:** the claim check (behind SCA's "nothing invented" and ICR) shows its judge one pool of at
+  most 36 passages per answer, shared by all of that answer's claims (~8), so the passage stating a claim
+  is often never shown and "not found" is recorded as invented. In §4's blind sample the maintainer found
+  94 of 105 decidable "confirmed invented" flags stated in the conversation; accepted claims were stated
+  250 times of 251 (ALL_RESULTS D2). Every condition and system was checked the same way.
+- **The fix, one variable:** the same judge (Muse 1.3) and the same claim prompt, word for word, asked again
+  about the flagged claims only, each claim shown its own 12 nearest passages and 8 ledger entries, at
+  most 4 claims a call (`experiments/final/claim_recheck.py`). Minute-dated claims (decided by code, not
+  the passage cap) and accepted claims are left as they are; answers and grades are unchanged.
+- **Validated first, against a bar fixed before any re-check call:** on the human sample it must clear
+  at least two thirds of the flags the maintainer marked stated and at most 3 of the 11 marked not stated;
+  the full re-check (8,457 calls, FINAL + Z4 LSREP) runs only after a pass (runner stages
+  `recheck-claims-sample`, then `recheck-claims`).
+- **Both reported:** the first claim verdicts stay in every grades.json; the re-checked ones sit beside them
+  (`claims-recheck.json`). Papers give SCA and ICR re-checked, with the judged values, this revision and
+  the validation result beside them. If it does not pass, SCA is reported as the human-calibrated range
+  (ALL_RESULTS D3) instead.
+
 ## 1. The system and the data are frozen
 - ICE at the commit recorded at freeze (after Z2's fix pass and the D9 simplification pass).
 - Datasets (how they are reported: §3, revised 2026-10-28): LSREP private — A, SW, LAP, ICE2 (held out; ICE2 added in revision 4)

@@ -14,6 +14,8 @@ Three SCA variants per suite and condition, all on the same graded answers:
   sca_judged    the pipeline's SCA (correct, not outdated, nothing invented)
   sca_rechecked the same, with the withdrawn verdicts no longer counted as invented
   sca_core      correct and not outdated (the invented-claim part left out entirely)
+  sca_claim_recheck  the pipeline's SCA with the judge's own re-check of the flagged claims in place
+                (claim_recheck.py, pre-registration revision 22) — "—" until that grade folder's re-check exists
 
     uv run --no-sync python experiments/final/sca_recheck.py
 writes logs/final-run-main/final-sca-recheck.{json,md}
@@ -26,6 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
+from experiments.final.claim_recheck import overlay  # noqa: E402
 from experiments.z2 import scoring as S  # noqa: E402
 
 FINAL, Z4 = ROOT / "logs/final-run-main", ROOT / "logs/z4-run-main"
@@ -87,6 +90,8 @@ def outcomes_for(histories):
             (Z4 / f"grade-z4-{s}-{h}" / "grades.json", (s,)) for s in SYSTEMS]
         for path, conds in sources:
             graded = json.loads(path.read_text())["graded"]
+            done = path.parent / "claims-recheck.json"
+            again = overlay(graded, done) if done.exists() and json.loads(done.read_text()).get("finished") else None
             for key, g in graded.items():
                 cond, ask = key.split("|", 1)
                 if cond not in conds or ask not in question_set:
@@ -98,7 +103,8 @@ def outcomes_for(histories):
                 k = f"{h}|{ask}"
                 asks.add(k)
                 out[(cond, k)] = dict(m1=o["m1"], sca_judged=o["m2"], sca_rechecked=r["m2"],
-                                      sca_core=o["m1"] and not o["outdated"])
+                                      sca_core=o["m1"] and not o["outdated"],
+                                      sca_claim_recheck=S.outcome(again[key])["m2"] if again else None)
     return out, tally, sorted(asks)
 
 
@@ -110,11 +116,15 @@ def suite(histories):
         rows = [out[(c, a)] for a in asks if (c, a) in out]
         rates[c] = dict(graded=len(rows), **{m: round(sum(r[m] for r in rows) / len(rows), 4)
                                              for m in ("m1", "sca_judged", "sca_rechecked", "sca_core")},
+                        sca_claim_recheck=(round(sum(r["sca_claim_recheck"] for r in rows) / len(rows), 4)
+                                           if all(r["sca_claim_recheck"] is not None for r in rows) else None),
                         invented_verdicts=tally.get(c, {}).get("invented"),
                         withdrawn=tally.get(c, {}).get("withdrawn"))
     tests = {}
     for base in [c for c in conds if c != "full_default"]:
-        for m in ("sca_judged", "sca_rechecked", "sca_core"):
+        for m in ("sca_judged", "sca_rechecked", "sca_core", "sca_claim_recheck"):
+            if m == "sca_claim_recheck" and any(rates[c][m] is None for c in ("full_default", base)):
+                continue
             tests[f"ICE vs {base} · {m}"] = S.compare(S.paired(out, "full_default", base, m, asks))
     return dict(histories=list(histories), questions=len(asks), rates=rates, ice_vs=tests)
 
@@ -129,11 +139,11 @@ def markdown(res):
              "sca_core = correct and not outdated", ""]
     for name, r in res.items():
         lines += [f"## {name} — {r['questions']} questions", "",
-                  "| condition | graded | ACC | SCA judged | SCA rechecked | SCA core | invented verdicts | withdrawn |",
-                  "|---|---|---|---|---|---|---|---|"]
+                  "| condition | graded | ACC | SCA judged | SCA rechecked | SCA claim re-checked | SCA core | invented verdicts | withdrawn |",
+                  "|---|---|---|---|---|---|---|---|---|"]
         for c, v in r["rates"].items():
             lines.append(f"| {c} | {v['graded']} | {pct(v['m1'])} | {pct(v['sca_judged'])} | {pct(v['sca_rechecked'])} | "
-                         f"{pct(v['sca_core'])} | {v['invented_verdicts']} | {v['withdrawn']} |")
+                         f"{pct(v['sca_claim_recheck'])} | {pct(v['sca_core'])} | {v['invented_verdicts']} | {v['withdrawn']} |")
         lines += ["", "| ICE vs | measure | pairs | difference | 95% interval | McNemar p |", "|---|---|---|---|---|---|"]
         for k, t in r["ice_vs"].items():
             if t.get("pairs"):

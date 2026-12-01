@@ -1,6 +1,6 @@
 # ALL RESULTS — FINAL (LSREP, LongMemEval-S, LoCoMo, BEAM) and Z4 (Mem0, A-Mem, Graphiti)
 
-Generated 2026-12-01 at commit `0f7db72` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
+Generated 2026-12-01 at commit `85b3958` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
 
 Grades: judge Muse 1.3, rubric grade-2 (correct / partial / incorrect / uncertain; ACC counts only 'correct'); synthetic grades re-graded with SOURCES filled (pre-registration revision 21). Second-model checks: GPT-6 Luna answers, Claude Haiku 5.5 judges (revision 20).
 
@@ -677,15 +677,15 @@ sca_judged = the pipeline's · sca_rechecked = invented verdicts the text dispro
 
 #### synthetic (S1–S7, S9) — 1044 questions
 
-| condition | graded | ACC | SCA judged | SCA rechecked | SCA core | invented verdicts | withdrawn |
-|---|---|---|---|---|---|---|---|
-| full_default | 1041 | 88.9 | 35.0 | 42.6 | 88.9 | 1229 | 260 |
-| bare_vector | 1041 | 87.6 | 39.3 | 45.6 | 87.6 | 1220 | 265 |
-| long_context | 1035 | 85.2 | 33.4 | 40.2 | 85.2 | 1458 | 320 |
-| recent_only | 1043 | 25.8 | 7.2 | 8.1 | 25.8 | 2489 | 274 |
-| mem0 | 1043 | 76.1 | 31.8 | 37.9 | 76.1 | 1180 | 198 |
-| amem | 1043 | 80.9 | 35.0 | 38.8 | 80.9 | 1167 | 154 |
-| graphiti | 1043 | 63.9 | 20.7 | 23.6 | 63.9 | 1695 | 228 |
+| condition | graded | ACC | SCA judged | SCA rechecked | SCA claim re-checked | SCA core | invented verdicts | withdrawn |
+|---|---|---|---|---|---|---|---|---|
+| full_default | 1041 | 88.9 | 35.0 | 42.6 | — | 88.9 | 1229 | 260 |
+| bare_vector | 1041 | 87.6 | 39.3 | 45.6 | — | 87.6 | 1220 | 265 |
+| long_context | 1035 | 85.2 | 33.4 | 40.2 | — | 85.2 | 1458 | 320 |
+| recent_only | 1043 | 25.8 | 7.2 | 8.1 | — | 25.8 | 2489 | 274 |
+| mem0 | 1043 | 76.1 | 31.8 | 37.9 | — | 76.1 | 1180 | 198 |
+| amem | 1043 | 80.9 | 35.0 | 38.8 | — | 80.9 | 1167 | 154 |
+| graphiti | 1043 | 63.9 | 20.7 | 23.6 | — | 63.9 | 1695 | 228 |
 
 | ICE vs | measure | pairs | difference | 95% interval | McNemar p |
 |---|---|---|---|---|---|
@@ -710,15 +710,15 @@ sca_judged = the pipeline's · sca_rechecked = invented verdicts the text dispro
 
 #### private (A, SW, LAP, ICE2, B) — 346 questions
 
-| condition | graded | ACC | SCA judged | SCA rechecked | SCA core | invented verdicts | withdrawn |
-|---|---|---|---|---|---|---|---|
-| full_default | 343 | 63.0 | 22.7 | 30.6 | 63.0 | 495 | 204 |
-| bare_vector | 345 | 51.9 | 14.5 | 24.1 | 51.9 | 709 | 275 |
-| long_context | 345 | 57.1 | 13.0 | 20.3 | 57.1 | 875 | 351 |
-| recent_only | 346 | 7.5 | 0.6 | 1.2 | 7.5 | 1258 | 307 |
-| mem0 | 346 | 19.7 | 3.8 | 5.8 | 19.7 | 502 | 99 |
-| amem | 346 | 41.3 | 11.6 | 14.7 | 41.3 | 708 | 179 |
-| graphiti | 345 | 12.8 | 3.8 | 4.3 | 12.8 | 713 | 116 |
+| condition | graded | ACC | SCA judged | SCA rechecked | SCA claim re-checked | SCA core | invented verdicts | withdrawn |
+|---|---|---|---|---|---|---|---|---|
+| full_default | 343 | 63.0 | 22.7 | 30.6 | — | 63.0 | 495 | 204 |
+| bare_vector | 345 | 51.9 | 14.5 | 24.1 | — | 51.9 | 709 | 275 |
+| long_context | 345 | 57.1 | 13.0 | 20.3 | — | 57.1 | 875 | 351 |
+| recent_only | 346 | 7.5 | 0.6 | 1.2 | — | 7.5 | 1258 | 307 |
+| mem0 | 346 | 19.7 | 3.8 | 5.8 | — | 19.7 | 502 | 99 |
+| amem | 346 | 41.3 | 11.6 | 14.7 | — | 41.3 | 708 | 179 |
+| graphiti | 345 | 12.8 | 3.8 | 4.3 | — | 12.8 | 713 | 116 |
 
 | ICE vs | measure | pairs | difference | 95% interval | McNemar p |
 |---|---|---|---|---|---|

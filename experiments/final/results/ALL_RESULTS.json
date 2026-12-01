@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-01",
- "commit": "0f7db72",
+ "commit": "85b3958",
  "version": "v3",
  "part_a": {
   "final-report": {
@@ -17244,6 +17244,7 @@
       "sca_judged": 0.3497,
       "sca_rechecked": 0.4265,
       "sca_core": 0.8895,
+      "sca_claim_recheck": null,
       "invented_verdicts": 1229,
       "withdrawn": 260
      },
@@ -17253,6 +17254,7 @@
       "sca_judged": 0.3929,
       "sca_rechecked": 0.4563,
       "sca_core": 0.8761,
+      "sca_claim_recheck": null,
       "invented_verdicts": 1220,
       "withdrawn": 265
      },
@@ -17262,6 +17264,7 @@
       "sca_judged": 0.3343,
       "sca_rechecked": 0.4019,
       "sca_core": 0.8522,
+      "sca_claim_recheck": null,
       "invented_verdicts": 1458,
       "withdrawn": 320
      },
@@ -17271,6 +17274,7 @@
       "sca_judged": 0.0719,
       "sca_rechecked": 0.0805,
       "sca_core": 0.2579,
+      "sca_claim_recheck": null,
       "invented_verdicts": 2489,
       "withdrawn": 274
      },
@@ -17280,6 +17284,7 @@
       "sca_judged": 0.3183,
       "sca_rechecked": 0.3787,
       "sca_core": 0.7613,
+      "sca_claim_recheck": null,
       "invented_verdicts": 1180,
       "withdrawn": 198
      },
@@ -17289,6 +17294,7 @@
       "sca_judged": 0.35,
       "sca_rechecked": 0.3883,
       "sca_core": 0.8092,
+      "sca_claim_recheck": null,
       "invented_verdicts": 1167,
       "withdrawn": 154
      },
@@ -17298,6 +17304,7 @@
       "sca_judged": 0.2071,
       "sca_rechecked": 0.2359,
       "sca_core": 0.6395,
+      "sca_claim_recheck": null,
       "invented_verdicts": 1695,
       "withdrawn": 228
      }
@@ -17555,6 +17562,7 @@
       "sca_judged": 0.2274,
       "sca_rechecked": 0.3061,
       "sca_core": 0.6297,
+      "sca_claim_recheck": null,
       "invented_verdicts": 495,
       "withdrawn": 204
      },
@@ -17564,6 +17572,7 @@
       "sca_judged": 0.1449,
       "sca_rechecked": 0.2406,
       "sca_core": 0.5188,
+      "sca_claim_recheck": null,
       "invented_verdicts": 709,
       "withdrawn": 275
      },
@@ -17573,6 +17582,7 @@
       "sca_judged": 0.1304,
       "sca_rechecked": 0.2029,
       "sca_core": 0.571,
+      "sca_claim_recheck": null,
       "invented_verdicts": 875,
       "withdrawn": 351
      },
@@ -17582,6 +17592,7 @@
       "sca_judged": 0.0058,
       "sca_rechecked": 0.0116,
       "sca_core": 0.0751,
+      "sca_claim_recheck": null,
       "invented_verdicts": 1258,
       "withdrawn": 307
      },
@@ -17591,6 +17602,7 @@
       "sca_judged": 0.0376,
       "sca_rechecked": 0.0578,
       "sca_core": 0.1965,
+      "sca_claim_recheck": null,
       "invented_verdicts": 502,
       "withdrawn": 99
      },
@@ -17600,6 +17612,7 @@
       "sca_judged": 0.1156,
       "sca_rechecked": 0.1474,
       "sca_core": 0.4133,
+      "sca_claim_recheck": null,
       "invented_verdicts": 708,
       "withdrawn": 179
      },
@@ -17609,6 +17622,7 @@
       "sca_judged": 0.0377,
       "sca_rechecked": 0.0435,
       "sca_core": 0.1275,
+      "sca_claim_recheck": null,
       "invented_verdicts": 713,
       "withdrawn": 116
      }
