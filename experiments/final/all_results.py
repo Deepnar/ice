@@ -162,6 +162,25 @@ def part_b():
     md += table(["history", "condition", "ER questions", "ER %", "contexts", "fragments", "SPF %", "SFR %",
                  "fragments carrying %", "fragments stale %"], rows) + [""]
 
+    rk = load(FINAL / "retrieval-at-k.json")
+    res["retrieval_at_k"] = rk
+    md += ["## B2b. Retrieval at k — recall, precision and NDCG of the ranked pieces (added 2026-12-01)", "",
+           "From the saved contexts (`retrieval_at_k.py`): a piece is relevant when one of its source turns is cited "
+           "by the question's answer key; ranking = each system's own order (ICE reranker score, plain vector "
+           "similarity, the memory systems' search order — they return ~10). Never-said questions, long context "
+           "and recent only (not rankings) left out. Precision@k is low for every system because a question cites "
+           "1–3 turns; recall and NDCG carry the comparison.", ""]
+    if rk:
+        for suite, conds in rk.items():
+            md += [f"**{suite}**", ""] + table(
+                ["system", "questions", "pieces (median)", *[f"R@{k}" for k in (5, 10, 20, 50)],
+                 *[f"P@{k}" for k in (5, 10)], *[f"NDCG@{k}" for k in (5, 10, 20)]],
+                [[name(c), x["questions"], x["pieces_median"], *[pct(x["at"][str(k)]["recall"]) for k in (5, 10, 20, 50)],
+                  *[pct(x["at"][str(k)]["precision"]) for k in (5, 10)], *[pct(x["at"][str(k)]["ndcg"]) for k in (5, 10, 20)]]
+                 for c, x in conds.items()]) + [""]
+    else:
+        md += ["- Not computed yet: `uv run --no-sync python experiments/final/retrieval_at_k.py`.", ""]
+
     md += ["## B3. Cost — write time per turn, prompt tokens and answer time", ""]
     rows, res["costs"] = [], {}
     for h in SYNTHETIC + PRIVATE:
@@ -598,6 +617,8 @@ def calibrated_sca(p_real_draws, p_real):
 def advice_split():
     """Synthetic ACC and SCA with the ADVICE never-said questions in (as registered) and out."""
     advice = {f"{h}:NEG{i:02d}" for h, idx in ADVICE_NEGATIVES.items() for i in idx}
+    second = load(FINAL / "advice-second-sort.json")
+    either = advice | {f"{r['history']}:NEG{r['index']:02d}" for r in (second or {}).get("rows", []) if r["second"] == "ADVICE"}
     out, facts = outcomes(SUITES["synthetic (S1–S7, S9)"])
     fam = lambda a: ID.match(a.split("|", 1)[1]).group(1)
     every = sorted(facts)
@@ -605,13 +626,20 @@ def advice_split():
     adv = [a for a in every if fam(a) in advice]
     recall_neg = [a for a in kept if ":NEG" in a]
     rate = lambda c, asks, m: (lambda v: sum(v) / len(v) if v else None)([bool(out[(c, a)][m]) for a in asks if (c, a) in out])
+    kept_either = [a for a in every if fam(a) not in either]
     rates = {c: dict(acc_registered=rate(c, every, "m1"), acc_without_advice=rate(c, kept, "m1"),
+                     acc_without_either_sort=rate(c, kept_either, "m1"),
                      acc_on_advice=rate(c, adv, "m1"), declines_recall_negatives=rate(c, recall_neg, "m1"))
              for c in MAIN + SYSTEMS}
     tests = {f"ICE vs {name(b)} · {'ACC' if m == 'm1' else 'SCA judged'}": dict(registered=S.compare(S.paired(out, "full_default", b, m, every)),
                                             without_advice=S.compare(S.paired(out, "full_default", b, m, kept)))
              for b in ("bare_vector", "long_context") for m in ("m1", "m2")}
-    return dict(advice_questions=len(advice), negatives=88, rates=rates, tests=tests)
+    for b in ("bare_vector", "long_context"):
+        tests[f"ICE vs {name(b)} · ACC"]["without_either_sort"] = S.compare(S.paired(out, "full_default", b, "m1", kept_either))
+    sec = None if not second else {k: second[k] for k in ("model", "questions", "agreement", "kappa", "first_advice",
+                                                           "second_advice")} | dict(either=len(either), disagreements=[
+        dict(question=r["question"], first=r["first"], second=r["second"]) for r in second["disagreements"]])
+    return dict(advice_questions=len(advice), negatives=88, rates=rates, tests=tests, second_sort=sec)
 
 
 def part_d():
@@ -642,6 +670,20 @@ def part_d():
            "maintainer partial — both 'not correct'. The judge is otherwise the stricter grader: 'partial' where "
            "the maintainer says 'correct', mostly on private questions whose REQUIRED lists several items, spread "
            "across the three systems.", ""]
+    second = load(HUMAN / "second-judge.json")
+    res["second_judge"] = second
+    if second:
+        cv = second["correct_vs_not"]
+        md += ["**The second judge checked against the maintainer** (`human_sample_second_judge.py`, 2026-12-01): "
+               f"{second['judge']} (Claude Haiku 5.5, FINAL's cross-family judge) grades the same {second['graded']} "
+               "answers with grade.py's prompt and inputs. Correct vs not correct:", ""]
+        md += table(["stratum", "Muse vs maintainer", "Haiku vs maintainer", "Haiku vs Muse"],
+                    [[s, *[f"{pct(x['agreement'])}% (κ {x.get('kappa')}, n {x['n']})" for x in
+                           (ps["muse_human"], ps["haiku_human"], ps["haiku_muse"])]] for s, ps in cv.items()]) + [""]
+        md += ["Muse, the judge of record, agrees with the maintainer more than Haiku does (all answers "
+               f"{pct(cv['all']['muse_human']['agreement'])}% vs {pct(cv['all']['haiku_human']['agreement'])}%; the gap is "
+               "the never-said answers), and the two judges agree with each other on "
+               f"{pct(cv['all']['haiku_muse']['agreement'])}% — the choice of judge moves few verdicts.", ""]
 
     labels = claim_labels(key, items, verdicts)
     tally = collections.Counter((v == "confirmed_invented", lab) for _, v, lab, _ in labels)
@@ -726,6 +768,19 @@ def part_d():
             md += table(["ICE vs · rule", "pairs", "difference", "95% interval", "McNemar p"],
                         [[k, t["pairs"], f"{100 * t['diff']:+.1f}", ci(t.get("ci95")), f"{t['p']:.3g}"]
                          for k, t in conds["ice_vs"].items() if t.get("pairs")]) + [""]
+        sp = mech.get("s9_parts")
+        if sp:
+            md += ["**S9 parts test on SCA, flags judged mechanically** (C3 on SCA; every S9 condition):", ""]
+            md += table(["condition", "answers", "SCA judged", "SCA safe", "SCA core", "**SCA estimate**", "95% interval"],
+                        [[c, x["answers"], pct(x["judged"]), pct(x["safe"]), pct(x["core"]), f"**{pct(x['estimate'])}**",
+                          f"{pct(x['estimate_ci95'][0])} … {pct(x['estimate_ci95'][1])}"] for c, x in sp["conditions"].items()]) + [""]
+            md += table(["comparison", "rule", "difference", "95% interval", "McNemar p"],
+                        [[k, r, f"{100 * t['diff']:+.1f}", ci(t.get("ci95")), f"{t['p']:.3g}"]
+                         for k, rs in sp["tests"].items() for r, t in rs.items() if t.get("pairs") and r in ("safe", "core")]) + [""]
+            md += ["Reading: removing the codex raises SCA against `full` under every rule (as judged and rechecked "
+                   "did), but ICE as it runs (`full_default`) scores the same with or without it, adding it in the "
+                   "build-up ladder changes nothing, and the estimate's gap is ~2 points with overlapping intervals — "
+                   "no detectable codex effect on SCA; the earlier gap belongs to the `full` reference.", ""]
 
     res["never_said_advice"] = a = advice_split()
     md += ["## D4. Never-said questions that are advice requests (post-hoc)", "",
@@ -741,6 +796,18 @@ def part_d():
                 [[k, f"{100 * v['registered']['diff']:+.1f}", ci(v["registered"]["ci95"]), f"{v['registered']['p']:.3g}",
                   f"{100 * v['without_advice']['diff']:+.1f}", ci(v["without_advice"]["ci95"]),
                   f"{v['without_advice']['p']:.3g}"] for k, v in a["tests"].items()]) + [""]
+    if a.get("second_sort"):
+        ss = a["second_sort"]
+        md += [f"**A second, blind sort** by a local model (`advice_second_sort.py`, {ss['model'].split('/')[-1]}) agrees on "
+               f"{round(ss['agreement'] * ss['questions'])} of {ss['questions']} (κ {ss['kappa']}); it calls {ss['second_advice']} "
+               f"advice, the first sort {ss['first_advice']}. Most disagreements are personal-recall questions it calls "
+               f"advice (e.g. \"{ss['disagreements'][0]['question'] if ss['disagreements'] else ''}\"). Dropping the "
+               f"{ss['either']} questions EITHER sort calls advice:", ""]
+        md += table(["condition", "ACC without either sort's advice questions"],
+                    [[name(cn), pct(v.get("acc_without_either_sort"))] for cn, v in a["rates"].items()]) + [""]
+        md += table(["comparison", "difference", "95% interval", "p"],
+                    [[k, f"{100 * v['without_either_sort']['diff']:+.1f}", ci(v["without_either_sort"]["ci95"]),
+                      f"{v['without_either_sort']['p']:.3g}"] for k, v in a["tests"].items() if "without_either_sort" in v]) + [""]
     md += ["Every system answers most advice requests helpfully and declines nearly every recall never-said "
            "question; dropping the advice questions lifts every system's ACC by a similar amount and changes no "
            "comparison.", ""]

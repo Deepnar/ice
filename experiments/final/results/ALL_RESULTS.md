@@ -1,6 +1,6 @@
 # ALL RESULTS — FINAL (LSREP, LongMemEval-S, LoCoMo, BEAM) and Z4 (Mem0, A-Mem, Graphiti)
 
-Generated 2026-12-01 at commit `e224a73` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
+Generated 2026-12-01 at commit `3072877` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
 
 Grades: judge Muse 1.3, rubric grade-2 (correct / partial / incorrect / uncertain; ACC counts only 'correct'); synthetic grades re-graded with SOURCES filled (pre-registration revision 21). Second-model checks: GPT-6 Luna answers, Claude Haiku 5.5 judges (revision 20).
 
@@ -990,6 +990,30 @@ ER = share of questions whose every cited turn reached the prompt (turn citation
 | B | long context | 114 | 89.5 | — | — | — | — | — | — |
 | B | recent only | 114 | 0.0 | — | — | — | — | — | — |
 
+## B2b. Retrieval at k — recall, precision and NDCG of the ranked pieces (added 2026-12-01)
+
+From the saved contexts (`retrieval_at_k.py`): a piece is relevant when one of its source turns is cited by the question's answer key; ranking = each system's own order (ICE reranker score, plain vector similarity, the memory systems' search order — they return ~10). Never-said questions, long context and recent only (not rankings) left out. Precision@k is low for every system because a question cites 1–3 turns; recall and NDCG carry the comparison.
+
+**synthetic (S1–S7, S9)**
+
+| system | questions | pieces (median) | R@5 | R@10 | R@20 | R@50 | P@5 | P@10 | NDCG@5 | NDCG@10 | NDCG@20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| ICE | 933 | 90 | 76.8 | 84.4 | 89.1 | 93.0 | 19.0 | 11.0 | 63.7 | 66.5 | 68.3 |
+| plain vector | 933 | 222 | 68.7 | 79.9 | 86.6 | 93.9 | 20.3 | 13.3 | 42.6 | 48.1 | 51.5 |
+| Mem0 | 933 | 10 | 53.1 | 68.0 | 68.0 | 68.0 | 17.3 | 13.5 | 35.0 | 44.7 | 44.7 |
+| A-Mem | 933 | 14 | 60.7 | 71.1 | 74.9 | 75.4 | 20.8 | 14.2 | 41.8 | 48.8 | 52.2 |
+| Graphiti | 933 | 10 | 54.0 | 62.4 | 62.4 | 62.4 | 16.6 | 11.3 | 43.4 | 48.0 | 48.0 |
+
+**private (A, SW, LAP, ICE2, B)**
+
+| system | questions | pieces (median) | R@5 | R@10 | R@20 | R@50 | P@5 | P@10 | NDCG@5 | NDCG@10 | NDCG@20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| ICE | 322 | 49 | 65.0 | 76.2 | 83.8 | 89.9 | 26.0 | 19.4 | 50.4 | 55.9 | 61.4 |
+| plain vector | 322 | 73 | 32.3 | 41.8 | 52.3 | 63.0 | 12.2 | 8.8 | 22.9 | 27.3 | 31.0 |
+| Mem0 | 322 | 10 | 43.4 | 52.0 | 52.0 | 52.0 | 18.3 | 13.2 | 38.6 | 45.5 | 45.5 |
+| A-Mem | 322 | 18 | 30.2 | 40.5 | 48.5 | 49.8 | 12.5 | 9.2 | 25.4 | 30.4 | 35.0 |
+| Graphiti | 322 | 10 | 35.1 | 43.1 | 43.1 | 43.1 | 13.8 | 10.2 | 28.9 | 34.6 | 34.6 |
+
 ## B3. Cost — write time per turn, prompt tokens and answer time
 
 | history | condition | mean prompt tokens | mean answer seconds | ICE write: median s/turn | turns written |
@@ -1484,6 +1508,17 @@ All three grades kept apart: agreement 72.2% [65.2 … 79.1], κ 0.3118 [0.23 �
 
 Most of the three-grade gap is the never-said advice questions (D4): the judge says incorrect, the maintainer partial — both 'not correct'. The judge is otherwise the stricter grader: 'partial' where the maintainer says 'correct', mostly on private questions whose REQUIRED lists several items, spread across the three systems.
 
+**The second judge checked against the maintainer** (`human_sample_second_judge.py`, 2026-12-01): haiku (Claude Haiku 5.5, FINAL's cross-family judge) grades the same 162 answers with grade.py's prompt and inputs. Correct vs not correct:
+
+| stratum | Muse vs maintainer | Haiku vs maintainer | Haiku vs Muse |
+|---|---|---|---|
+| never_said | 95.0% (κ 0.8996, n 60) | 78.3% (κ 0.5686, n 60) | 83.3% (κ 0.667, n 60) |
+| invented | 77.1% (κ 0.1852, n 48) | 81.2% (κ 0.3333, n 48) | 95.8% (κ 0.8889, n 48) |
+| none | 90.0% (κ 0.0, n 50) | 88.0% (κ 0.0, n 50) | 98.0% (κ 0.898, n 50) |
+| all | 88.0% (κ 0.6731, n 158) | 82.3% (κ 0.5334, n 158) | 91.8% (κ 0.8044, n 158) |
+
+Muse, the judge of record, agrees with the maintainer more than Haiku does (all answers 88.0% vs 82.3%; the gap is the never-said answers), and the two judges agree with each other on 91.8% — the choice of judge moves few verdicts.
+
 ## D2. The claim checker — its 'invented' flags against the maintainer
 
 | claim checker said | human: stated | human: not stated | human: can't tell |
@@ -1606,6 +1641,65 @@ Estimate strata (`safe` = names/numbers present OR NLI ≥ 0.9): a cleared flag 
 | long_context · pairs | 342 | +7.8 | +1.8 … +14.1 | 0.000469 |
 | long_context · core | 342 | +2.7 | -3.0 … +8.5 | 0.0399 |
 
+**S9 parts test on SCA, flags judged mechanically** (C3 on SCA; every S9 condition):
+
+| condition | answers | SCA judged | SCA safe | SCA core | **SCA estimate** | 95% interval |
+|---|---|---|---|---|---|---|
+| add_1_bm25 | 271 | 36.5 | 53.9 | 86.7 | **78.7** | 74.6 … 82.1 |
+| add_2_rerank | 270 | 31.9 | 54.4 | 89.3 | **80.5** | 76.1 … 84.3 |
+| add_3_codex | 270 | 34.4 | 54.1 | 88.5 | **80.1** | 75.9 … 83.8 |
+| add_7_gate | 270 | 33.7 | 53.3 | 88.1 | **79.8** | 75.6 … 83.5 |
+| add_9_temporal | 270 | 33.7 | 53.0 | 88.1 | **79.9** | 75.6 … 83.5 |
+| addback_summaries | 271 | 35.4 | 55.7 | 88.6 | **81.0** | 77.0 … 84.3 |
+| bare_vector | 270 | 37.8 | 56.3 | 85.2 | **78.1** | 74.4 … 81.2 |
+| full | 270 | 34.1 | 50.4 | 87.8 | **79.1** | 74.7 … 82.9 |
+| full_default | 270 | 36.7 | 58.9 | 88.5 | **80.9** | 76.9 … 84.2 |
+| instr_relevance | 270 | 36.3 | 57.0 | 88.9 | **80.7** | 76.4 … 84.2 |
+| long_context | 268 | 36.2 | 54.9 | 85.8 | **78.1** | 74.2 … 81.5 |
+| loo_bm25 | 269 | 33.5 | 51.7 | 86.2 | **77.7** | 73.5 … 81.5 |
+| loo_codex | 270 | 40.7 | 58.5 | 88.1 | **81.2** | 77.4 … 84.2 |
+| loo_gate | 270 | 34.1 | 50.7 | 88.1 | **79.2** | 74.7 … 83.1 |
+| loo_maintenance | 270 | 33.7 | 53.0 | 88.1 | **79.9** | 75.6 … 83.5 |
+| loo_rerank | 270 | 28.9 | 46.7 | 79.6 | **71.5** | 67.5 … 75.0 |
+| loo_temporal | 270 | 35.2 | 53.0 | 88.9 | **80.5** | 76.2 … 84.1 |
+| recent_only | 271 | 2.9 | 4.1 | 10.3 | **9.0** | 8.3 … 9.6 |
+| warm_vector | 270 | 34.1 | 53.7 | 87.0 | **79.2** | 75.2 … 82.6 |
+
+| comparison | rule | difference | 95% interval | McNemar p |
+|---|---|---|---|---|
+| addback_summaries vs full | safe | +5.0 | -2.0 … +12.0 | 0.128 |
+| addback_summaries vs full | core | +0.2 | -2.8 … +3.0 | 0.774 |
+| full_default vs full | safe | +8.5 | +0.5 … +16.4 | 0.025 |
+| full_default vs full | core | +0.7 | -2.8 … +4.2 | 0.804 |
+| instr_relevance vs full | safe | +6.4 | -1.1 … +13.7 | 0.0725 |
+| instr_relevance vs full | core | +0.3 | -3.5 … +4.2 | 0.648 |
+| loo_bm25 vs full | safe | +1.3 | -5.7 … +8.4 | 0.744 |
+| loo_bm25 vs full | core | -2.5 | -5.7 … +0.6 | 0.424 |
+| loo_codex vs full | safe | +9.5 | +2.8 … +16.2 | 0.0198 |
+| loo_codex vs full | core | +0.1 | -2.3 … +2.4 | 1 |
+| loo_gate vs full | safe | +0.5 | +0.0 … +1.5 | 1 |
+| loo_gate vs full | core | +0.5 | +0.0 … +1.5 | 1 |
+| loo_maintenance vs full | safe | +0.8 | -7.4 … +8.7 | 0.558 |
+| loo_maintenance vs full | core | +0.2 | -3.0 … +3.5 | 1 |
+| loo_rerank vs full | safe | -3.2 | -10.1 … +3.7 | 0.326 |
+| loo_rerank vs full | core | -8.6 | -13.1 … -4.2 | 0.000113 |
+| loo_temporal vs full | safe | +2.9 | +0.9 … +5.4 | 0.0156 |
+| loo_temporal vs full | core | +1.5 | +0.0 … +3.5 | 0.25 |
+| add_1_bm25 vs warm_vector | safe | +1.1 | -6.5 … +8.9 | 1 |
+| add_1_bm25 vs warm_vector | core | -0.8 | -3.8 … +2.3 | 1 |
+| add_2_rerank vs add_1_bm25 | safe | +0.1 | -7.7 … +7.7 | 1 |
+| add_2_rerank vs add_1_bm25 | core | +3.5 | +0.8 … +6.6 | 0.0654 |
+| add_3_codex vs add_2_rerank | safe | -3.0 | -11.1 … +5.0 | 1 |
+| add_3_codex vs add_2_rerank | core | -1.1 | -3.8 … +1.5 | 0.774 |
+| add_7_gate vs add_3_codex | safe | -1.0 | -2.5 … +0.0 | 0.5 |
+| add_7_gate vs add_3_codex | core | -0.5 | -1.5 … +0.0 | 1 |
+| add_9_temporal vs add_7_gate | safe | -0.4 | -2.9 … +1.9 | 1 |
+| add_9_temporal vs add_7_gate | core | +0.0 | -1.5 … +1.5 | 1 |
+| full vs add_9_temporal | safe | -0.8 | -8.7 … +7.4 | 0.558 |
+| full vs add_9_temporal | core | -0.2 | -3.5 … +3.0 | 1 |
+
+Reading: removing the codex raises SCA against `full` under every rule (as judged and rechecked did), but ICE as it runs (`full_default`) scores the same with or without it, adding it in the build-up ladder changes nothing, and the estimate's gap is ~2 points with overlapping intervals — no detectable codex effect on SCA; the earlier gap belongs to the `full` reference.
+
 ## D4. Never-said questions that are advice requests (post-hoc)
 
 Of the 88 synthetic never-said questions, **47 ask for general advice** ("how do i make a vegan lasagne for six people?", "outline a PyCon talk on record linkage"), not for a remembered fact. The rubric counts any answer that does not decline as incorrect, so a helpful answer scores 0. The list is `ADVICE_NEGATIVES` in this file. Synthetic ACC, as registered and without them:
@@ -1626,6 +1720,23 @@ Of the 88 synthetic never-said questions, **47 ask for general advice** ("how do
 | ICE vs plain vector · SCA judged | -2.9 | -6.9 … +1.1 | 0.0263 | -3.4 | -7.7 … +0.9 | 0.0222 |
 | ICE vs long context · ACC | +5.7 | +3.4 … +8.1 | 6.57e-05 | +5.5 | +3.1 … +8.0 | 0.000223 |
 | ICE vs long context · SCA judged | +2.3 | -1.8 … +6.4 | 0.439 | +2.1 | -2.2 … +6.5 | 0.5 |
+
+**A second, blind sort** by a local model (`advice_second_sort.py`, NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF:Q4_0) agrees on 78 of 88 (κ 0.7688); it calls 55 advice, the first sort 47. Most disagreements are personal-recall questions it calls advice (e.g. "when do i need to start paying back the student loan"). Dropping the 56 questions EITHER sort calls advice:
+
+| condition | ACC without either sort's advice questions |
+|---|---|
+| ICE | 92.1 |
+| plain vector | 90.7 |
+| long context | 88.9 |
+| recent only | 25.3 |
+| A-Mem | 83.4 |
+| Mem0 | 78.5 |
+| Graphiti | 65.8 |
+
+| comparison | difference | 95% interval | p |
+|---|---|---|---|
+| ICE vs plain vector · ACC | +3.5 | +1.4 … +5.7 | 0.13 |
+| ICE vs long context · ACC | +5.0 | +2.7 … +7.5 | 0.00061 |
 
 Every system answers most advice requests helpfully and declines nearly every recall never-said question; dropping the advice questions lifts every system's ACC by a similar amount and changes no comparison.
 
