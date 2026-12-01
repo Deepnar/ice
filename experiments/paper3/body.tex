@@ -115,13 +115,13 @@ whether that memory harms an answer.
 \subsection{Conditions}\label{sec:conditions}
 Every condition answers the same questions with the same answering model, from the same frozen state:
 \begin{itemize}[nosep]
-\item \textbf{The system under test as it runs} (ICE: \texttt{full\_default}, every part on).
-\item \textbf{Plain vector search} (\texttt{bare\_vector}): embedding search over the turns, at the system's
+\item \textbf{The system under test as it runs} (for ICE: every part on, as shipped).
+\item \textbf{Plain vector search}: embedding search over the turns, at the system's
   own token budget---the retrieval baseline the budget makes fair.
-\item \textbf{Long context} (\texttt{long\_context}): the newest 256K tokens of the history, in time order,
+\item \textbf{Long context}: the newest 256K tokens of the history, in time order,
   older turns first; every question at a checkpoint starts at the same turn, so the provider serves that
   start from its cache.
-\item \textbf{Recent only} (\texttt{recent\_only}): the recent turns alone---the no-memory floor, and the
+\item \textbf{Recent only}: the recent turns alone---the no-memory floor, and the
   prompt frame every other condition is built in.
 \item \textbf{Other memory systems} (Mem0~\citep{chhikara2025mem0}, A-Mem~\citep{xu2025amem},
   Graphiti/Zep~\citep{rasmussen2025zep}), each in its own way (\cref{sec:replay}).
@@ -249,4 +249,19 @@ Rev. & When & What changed, and why\\\midrule
 \end{tabular}
 \caption{Every change to the pre-registered protocol after it was frozen, in order (revisions 1--2 preceded the freeze).}
 \label{tab:revisions}
+\end{table}
+
+\section{Condition names in the released code}\label{app:names}
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}ll@{}}\toprule
+In this paper & In the released harness and results\\\midrule
+ICE as it runs & \texttt{full\_default}\\
+ICE with ageing neutral (the parts-test reference) & \texttt{full}\\
+Plain vector search & \texttt{bare\_vector}\\
+Long context & \texttt{long\_context}\\
+Recent only & \texttt{recent\_only}\\
+ICE's own vector search alone (parts test) & \texttt{warm\_vector}\\
+A part switched off / added (parts test) & \texttt{loo\_*} / \texttt{add\_*}\\\bottomrule
+\end{tabular}
+\caption{The names used in the code and in \texttt{ALL\_RESULTS}, for readers reproducing a number.}
 \end{table}
