@@ -1,6 +1,6 @@
 # Papers 2 and 3 — every number (generated; do not edit)
 
-From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-01, commit `846c777`, v3). In the papers: `\R{key}`.
+From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-01, commit `25d09a8`, v3). In the papers: `\R{key}`.
 
 | key | value | source |
 |---|---|---|
@@ -425,6 +425,48 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-01, commit 
 | `flipfloor-vector` | 3.1 | part_c.style_invariance.bare_vector.m1.noise_floor_flip |
 | `flip-long` | 4.7 | part_c.style_invariance.long_context.m1.flip |
 | `flipfloor-long` | 2.3 | part_c.style_invariance.long_context.m1.noise_floor_flip |
+| `ds-s1-turns` | 400 | datasets.S1.turns |
+| `ds-s1-tokens` | 88K | datasets.S1.tokens_est |
+| `ds-s1-q` | 130 | datasets.S1.questions |
+| `ds-s2-turns` | 300 | datasets.S2.turns |
+| `ds-s2-tokens` | 209K | datasets.S2.tokens_est |
+| `ds-s2-q` | 102 | datasets.S2.questions |
+| `ds-s3-turns` | 200 | datasets.S3.turns |
+| `ds-s3-tokens` | 104K | datasets.S3.tokens_est |
+| `ds-s3-q` | 66 | datasets.S3.questions |
+| `ds-s4-turns` | 1,200 | datasets.S4.turns |
+| `ds-s4-tokens` | 411K | datasets.S4.tokens_est |
+| `ds-s4-q` | 160 | datasets.S4.questions |
+| `ds-s5-turns` | 500 | datasets.S5.turns |
+| `ds-s5-tokens` | 86K | datasets.S5.tokens_est |
+| `ds-s5-q` | 112 | datasets.S5.questions |
+| `ds-s6-turns` | 300 | datasets.S6.turns |
+| `ds-s6-tokens` | 39K | datasets.S6.tokens_est |
+| `ds-s6-q` | 73 | datasets.S6.questions |
+| `ds-s7-turns` | 600 | datasets.S7.turns |
+| `ds-s7-tokens` | 186K | datasets.S7.tokens_est |
+| `ds-s7-q` | 130 | datasets.S7.questions |
+| `ds-s8-turns` | 400 | datasets.S8.turns |
+| `ds-s8-tokens` | 220K | datasets.S8.tokens_est |
+| `ds-s8-q` | 130 | datasets.S8.questions |
+| `ds-s9-turns` | 1,000 | datasets.S9.turns |
+| `ds-s9-tokens` | 318K | datasets.S9.tokens_est |
+| `ds-s9-q` | 271 | datasets.S9.questions |
+| `ds-a-turns` | 290 | datasets.A.turns |
+| `ds-a-tokens` | 267K | datasets.A.tokens_est |
+| `ds-a-q` | 89 | datasets.A.questions |
+| `ds-sw-turns` | 128 | datasets.SW.turns |
+| `ds-sw-tokens` | 96K | datasets.SW.tokens_est |
+| `ds-sw-q` | 20 | datasets.SW.questions |
+| `ds-lap-turns` | 101 | datasets.LAP.turns |
+| `ds-lap-tokens` | 105K | datasets.LAP.tokens_est |
+| `ds-lap-q` | 14 | datasets.LAP.questions |
+| `ds-ice2-turns` | 331 | datasets.ICE2.turns |
+| `ds-ice2-tokens` | 1,088K | datasets.ICE2.tokens_est |
+| `ds-ice2-q` | 103 | datasets.ICE2.questions |
+| `ds-b-turns` | 1,119 | datasets.B.turns |
+| `ds-b-tokens` | 911K | datasets.B.tokens_est |
+| `ds-b-q` | 120 | datasets.B.questions |
 | `miss-syn-ice` | 115 | failure_taxonomy['synthetic (S1–S7, S9)'].full_default.misses |
 | `miss-advice-syn-ice` | 37 | failure_taxonomy['synthetic (S1–S7, S9)'].full_default['never-said, advice'] |
 | `miss-nsrecall-syn-ice` | 9 | failure_taxonomy['synthetic (S1–S7, S9)'].full_default['never-said, recall'] |

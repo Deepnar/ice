@@ -188,6 +188,11 @@ def build(j):
             n.pct(f"flip-{k}", st[cond]["m1"]["flip"], f"part_c.style_invariance.{cond}.m1.flip")
             if st[cond]["m1"].get("noise_floor_flip") is not None:
                 n.pct(f"flipfloor-{k}", st[cond]["m1"]["noise_floor_flip"], f"part_c.style_invariance.{cond}.m1.noise_floor_flip")
+    for h, x in (j.get("datasets") or {}).items():
+        n.int(f"ds-{h.lower()}-turns", x["turns"], f"datasets.{h}.turns")
+        n.put(f"ds-{h.lower()}-tokens", f"{round(x['tokens_est'] / 1000):,}K".replace(",", "{,}"), f"datasets.{h}.tokens_est",
+              plain=f"{round(x['tokens_est'] / 1000):,}K")
+        n.int(f"ds-{h.lower()}-q", x["questions"], f"datasets.{h}.questions")
     tax = ROOT / "experiments/paper_shared/generated/failure_taxonomy.json"
     if tax.exists():
         cause_key = {"never-said, advice": "advice", "never-said, recall": "nsrecall", "outdated": "outdated",
@@ -224,13 +229,13 @@ def tables(n):
         name = "ICE, 2K budget" if k == "ice2k" else SHOWN[k]
         rows.append(f"{name} & {R(f'locomo-j-{k}')} & {R(f'locomo-tok-{k}')} \\\\")
     for s, title in (("syn", "Synthetic"), ("priv", "Private")):
-        rows = [f"{SHOWN[k]} & {R(f'miss-{s}-{k}')} & {R(f'miss-advice-{s}-{k}')} & {R(f'miss-nsrecall-{s}-{k}')} & "
+        frows = [f"{SHOWN[k]} & {R(f'miss-{s}-{k}')} & {R(f'miss-advice-{s}-{k}')} & {R(f'miss-nsrecall-{s}-{k}')} & "
                 f"{R(f'miss-outdated-{s}-{k}')} & {R(f'miss-missed-{s}-{k}')} & {R(f'miss-misread-{s}-{k}')} \\\\"
                 for k in SYS]
         out[f"failure_taxonomy_{s}"] = "\n".join([
             r"\begin{tabular}{lrrrrrr}", r"\toprule",
             r"System & Misses & Never-said (advice) & Never-said (recall) & Outdated & Memory missed & Misread \\",
-            r"\midrule", *rows, r"\bottomrule", r"\end{tabular}"])
+            r"\midrule", *frows, r"\bottomrule", r"\end{tabular}"])
     out["locomo"] = "\n".join([r"\begin{tabular}{lrr}", r"\toprule", r"System & J & Prompt tokens \\", r"\midrule",
                                *rows, r"\bottomrule", r"\end{tabular}"])
     return out

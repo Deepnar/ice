@@ -1018,6 +1018,19 @@ def claim_rerun_estimate():
                 flagged_claims=flagged_claims, answers_with_claims=answers, rows=rows)
 
 
+def datasets():
+    """Each LSREP history's size: turns, estimated tokens (characters / 4, the harness's estimate) and the
+    scored questions — the papers' dataset table (no conversation text)."""
+    from experiments.z2.ledger import load_history
+    out = {}
+    for h in SYNTHETIC + PRIVATE:
+        rows = load_history(h)
+        out[h] = dict(turns=len(rows), tokens_est=round(sum(len((r.get("prompt") or "") + (r.get("response") or ""))
+                                                             for r in rows) / 4),
+                      questions=len(per_question(FINAL / f"grade-{h}")))
+    return out
+
+
 def refresh():
     for args in (["experiments/final/report.py", "--run", str(FINAL)], ["experiments/final/results_extra.py"],
                  ["experiments/final/sca_recheck.py"]):
@@ -1076,7 +1089,7 @@ def main():
     (OUT / "ALL_RESULTS.md").write_text("\n".join(body) + "\n")
     (OUT / "ALL_RESULTS.json").write_text(json.dumps(dict(
         generated=date.today().isoformat(), commit=commit, version="v3",
-        part_a={n: j for n, (_, j) in reports.items()}, part_b=b, part_c=c, part_d=d), indent=1, ensure_ascii=False) + "\n")
+        part_a={n: j for n, (_, j) in reports.items()}, part_b=b, part_c=c, part_d=d, datasets=datasets()), indent=1, ensure_ascii=False) + "\n")
     print(OUT / "ALL_RESULTS.md")
 
 

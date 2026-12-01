@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-01",
- "commit": "846c777",
+ "commit": "25d09a8",
  "version": "v3",
  "part_a": {
   "final-report": {
@@ -30709,10 +30709,10 @@
    "not_answered": 39,
    "no_verdict": 0,
    "by_history": {
-    "SW": 1,
     "B": 4,
     "LAP": 1,
     "ICE2": 2,
+    "SW": 1,
     "A": 1
    },
    "passages": 40,
@@ -30902,6 +30902,78 @@
    "real_cleared": 0,
    "dated_stated_left": 7,
    "passed": false
+  }
+ },
+ "datasets": {
+  "S1": {
+   "turns": 400,
+   "tokens_est": 87878,
+   "questions": 130
+  },
+  "S2": {
+   "turns": 300,
+   "tokens_est": 208944,
+   "questions": 102
+  },
+  "S3": {
+   "turns": 200,
+   "tokens_est": 104386,
+   "questions": 66
+  },
+  "S4": {
+   "turns": 1200,
+   "tokens_est": 411020,
+   "questions": 160
+  },
+  "S5": {
+   "turns": 500,
+   "tokens_est": 85967,
+   "questions": 112
+  },
+  "S6": {
+   "turns": 300,
+   "tokens_est": 38701,
+   "questions": 73
+  },
+  "S7": {
+   "turns": 600,
+   "tokens_est": 186218,
+   "questions": 130
+  },
+  "S8": {
+   "turns": 400,
+   "tokens_est": 219557,
+   "questions": 130
+  },
+  "S9": {
+   "turns": 1000,
+   "tokens_est": 317678,
+   "questions": 271
+  },
+  "A": {
+   "turns": 290,
+   "tokens_est": 266713,
+   "questions": 89
+  },
+  "SW": {
+   "turns": 128,
+   "tokens_est": 96355,
+   "questions": 20
+  },
+  "LAP": {
+   "turns": 101,
+   "tokens_est": 104836,
+   "questions": 14
+  },
+  "ICE2": {
+   "turns": 331,
+   "tokens_est": 1088043,
+   "questions": 103
+  },
+  "B": {
+   "turns": 1119,
+   "tokens_est": 910984,
+   "questions": 120
   }
  }
 }

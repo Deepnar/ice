@@ -8,9 +8,200 @@
 
 \section{Related work}\label{sec:related}
 
-\section{LSREP}\label{sec:lsrep}
-% protocol recap from paper 1; what is new: synthetic suite S1--S9 with plans, per-component questions,
-% controls, evolving key, SCA
+\section{LSREP, as run}\label{sec:lsrep}
+% Sources: FINAL_PREREGISTRATION §1-§5 + revisions; Z2_EVALUATION D2-D11; Z4 §3-§6; experiments/synth; paper 1 §LSREP.
+This section is the complete reference for the protocol and its measures; the companion system
+paper~\citep{sonar2026ice} cites it rather than restating it. Terms follow \citet{sonar2026lsrep}: a
+\emph{history} is one person's conversation with an assistant, a \emph{turn} one user message and its
+reply, a \emph{checkpoint} a point at which the replay stops to ask questions, an \emph{occurrence} one
+question asked at one checkpoint, and a \emph{family} the set of occurrences that ask about the same
+thing at different checkpoints.
+
+\subsection{The replay}\label{sec:replay}
+LSREP rebuilds a memory system's state by replaying a recorded history through it, turn by turn, in
+order, with the system's own write path and maintenance running as they would in use; the recorded
+assistant reply is supplied after the system's read step, so every turn passes through the full
+pipeline without the replay depending on a fresh answer~\citep{sonar2026lsrep}. At each checkpoint the
+replay stops, freezes the store, and reads every condition from that same frozen state. Questions never
+write to memory: the state a later checkpoint sees is the state the history alone produced. A question
+never sees a turn after its checkpoint, and its reference never uses one. Each saved read keeps the exact
+prompt the answering model received, every piece it was shown with the turns that piece came from, the
+gate's decision and the prompt's size, so every answer can be traced back to its evidence.
+
+\paragraph{Other memory systems} are run through the same checkpoints by a harness that ingests up to a
+checkpoint, searches that checkpoint's questions, and continues: each system ingests through its own write
+path, is searched with the raw question, and its top results take exactly the position plain vector
+search's results take in the prompt; each returned piece carries its own source turns. A system that
+fails on a history is a result about that system, reported in its own numbers, never fixed for it.
+
+\subsection{The histories}\label{sec:histories}
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}llrrr@{}}\toprule
+History & Built to test & Turns & Tokens (est.) & Questions\\\midrule
+S1 & changing decisions: values updated, corrected and reversed & \R{ds-s1-turns} & \R{ds-s1-tokens} & \R{ds-s1-q}\\
+S2 & who said what: suggestions vs decisions, rejected options & \R{ds-s2-turns} & \R{ds-s2-tokens} & \R{ds-s2-q}\\
+S3 & pasted material: long documents, logs and code & \R{ds-s3-turns} & \R{ds-s3-tokens} & \R{ds-s3-q}\\
+S4 & long retention: facts planted once, asked hundreds of turns later & \R{ds-s4-turns} & \R{ds-s4-tokens} & \R{ds-s4-q}\\
+S5 & time: calendar gaps, relative dates, durations, order & \R{ds-s5-turns} & \R{ds-s5-tokens} & \R{ds-s5-q}\\
+S6 & standing preferences and instructions, some changed & \R{ds-s6-turns} & \R{ds-s6-tokens} & \R{ds-s6-q}\\
+S7 & topic hopping: four interleaved projects, same-shaped facts & \R{ds-s7-turns} & \R{ds-s7-tokens} & \R{ds-s7-q}\\
+S8 & S1's style twin: the same plan, written formally & \R{ds-s8-turns} & \R{ds-s8-tokens} & \R{ds-s8-q}\\
+S9 & the parts test: every component group has facts that need it & \R{ds-s9-turns} & \R{ds-s9-tokens} & \R{ds-s9-q}\\\midrule
+A & creative writing: narrative continuity, character evolution & \R{ds-a-turns} & \R{ds-a-tokens} & \R{ds-a-q}\\
+SW & a software project & \R{ds-sw-turns} & \R{ds-sw-tokens} & \R{ds-sw-q}\\
+LAP & a purchase decision & \R{ds-lap-turns} & \R{ds-lap-tokens} & \R{ds-lap-q}\\
+ICE2 & technical planning: long pasted specifications and code & \R{ds-ice2-turns} & \R{ds-ice2-tokens} & \R{ds-ice2-q}\\
+B & long-form world-building: entity evolution over a long horizon & \R{ds-b-turns} & \R{ds-b-tokens} & \R{ds-b-q}\\\bottomrule
+\end{tabular}
+\caption{LSREP's histories. S1--S9 are synthetic and released; A, SW, LAP, ICE2 and B are one person's real
+conversations, kept private (\cref{sec:release}). Tokens are the harness's estimate (characters/4). Questions
+are the scored occurrences; S8 answers S1's questions in another style and is reported beside S1, outside the
+synthetic suite's totals.}\label{tab:histories}
+\end{table}
+
+\paragraph{The synthetic suite (S1--S9).} Each synthetic history starts as a written \emph{plan}: a persona,
+its sessions (date, size, writing style, beats) and every planted fact with the turns at which it is
+introduced, changed, corrected or merely mentioned again. Plans are validated for internal consistency
+before any text exists, because the answer key is computed from the plan. Text is then generated turn by
+turn: a simulated user writes each message from the persona, the session's style and the facts due at
+that turn, and a simulated assistant from a different model family replies. Every turn is checked
+mechanically---each planted value due must appear in its side's text---and regenerated until it does; a
+turn that never passes is recorded, never kept silently. S8 is derived from S1 by code: the same plan,
+written formally, so the two differ in style alone. Derived files are pinned by hash, so the questions
+answered are exactly the ones reviewed. Each history targets one difficulty (\cref{tab:histories}); S9
+plants facts that need each part of a system, so switching a part off can be measured on the questions
+built for it.
+
+\paragraph{The private histories (A, SW, LAP, ICE2, B)} are one person's real conversations with
+assistants during sustained work: organic, not planted, with genuine revisions and reversals. A and B are
+the histories of \citet{sonar2026lsrep}; B was used during development to find faults, which shaped fixes
+but tuned no parameter, and its evaluation questions were sealed (hash-recorded, never read) until the
+final run. No private turn or question text appears in this paper.
+
+\subsection{Questions and the moving answer key}\label{sec:questions}
+\paragraph{Synthetic questions} are computed from the plan. A family is first asked once its supporting turn
+has left the recent window; a fact that changes is asked both before and after the change, so the right
+answer differs between the two; every fact-like family is asked again at least 150 turns later, and some a
+third time after the longest gap; S4 asks at roughly 100, 300, 600 and 1,000 turns after planting. A few
+occurrences fall before a fact is first said, where the right answer is that it has not been mentioned.
+Each history also gets eight to twelve \emph{never-said} questions about things the plan never mentions,
+asked at the last checkpoint. A fast model phrases every question in that history's own writing style
+(lowercase, typos, filler words where the persona writes that way) without revealing the answer.
+
+\paragraph{Private questions} come from a \emph{fact ledger}. Two model families independently extract,
+window by window, every durable fact, preference, decision, plan and piece of advice, and every change to
+one (correction, reversal, update), each with exact citations. A checker shown only an entry's subject and
+sentence reports what the turns show---who says it, how (asserted, suggested, hypothetical, not stated)
+and any contradicted detail---and code compares the two; disagreements go to a third model family, then to
+human review. Nothing is deleted: entries that fail are kept as \emph{unconfirmed} with their reason, so an
+answer repeating one is flagged as unconfirmed, never as invented. Only confirmed entries build questions.
+Changes are captured as they are extracted, and an independent forward walk between checkpoints asks
+whether anything new changes each family's answer; a disagreement between the two goes to review.
+Question types are drawn to fixed shares: fact recall, updates, temporal, cumulative threads spanning
+hundreds of turns, aggregation, procedure and advice recall, never-said, preference, multi-hop, and
+messy-phrasing variants of existing families.
+
+\paragraph{The answer key moves.} A question's reference at checkpoint $t$ is computed from the facts valid
+at $t$: a set of REQUIRED items (meaning, not wording), the SUPERSEDED values that were true earlier and
+must not be given as current, and citations to the turns that hold them. The same question can therefore
+have different correct answers at different checkpoints, and an answer that was right at one checkpoint
+can be outdated at the next. Never-said questions expect the assistant to say it was not discussed.
+
+\paragraph{No-memory controls.} Besides memory questions, each checkpoint carries prompts that need no
+memory---general knowledge, self-contained tasks, small talk, and follow-ups answerable from the recent
+turns. They test the other side of a memory system: whether it fetches memory it does not need, and
+whether that memory harms an answer.
+
+\subsection{Conditions}\label{sec:conditions}
+Every condition answers the same questions with the same answering model, from the same frozen state:
+\begin{itemize}[nosep]
+\item \textbf{The system under test as it runs} (ICE: \texttt{full\_default}, every part on).
+\item \textbf{Plain vector search} (\texttt{bare\_vector}): embedding search over the turns, at the system's
+  own token budget---the retrieval baseline the budget makes fair.
+\item \textbf{Long context} (\texttt{long\_context}): the newest 256K tokens of the history, in time order,
+  older turns first; every question at a checkpoint starts at the same turn, so the provider serves that
+  start from its cache.
+\item \textbf{Recent only} (\texttt{recent\_only}): the recent turns alone---the no-memory floor, and the
+  prompt frame every other condition is built in.
+\item \textbf{Other memory systems} (Mem0~\citep{chhikara2025mem0}, A-Mem~\citep{xu2025amem},
+  Graphiti/Zep~\citep{rasmussen2025zep}), each in its own way (\cref{sec:replay}).
+\item \textbf{The parts test} (S9 only): the system with each part switched off one at a time, and parts
+  added one at a time from plain vector search.
+\end{itemize}
+Public benchmarks are run the way their own field runs them and scored in their own scoring, never mixed
+with LSREP's: BEAM~\citep{tavakoli2026beam} by its nugget score, LongMemEval~\citep{wu2025longmemeval} by
+its own judge, LoCoMo~\citep{maharana2024locomo} by Mem0's protocol (J, F1, BLEU-1, categories 1--4).
+
+\subsection{Answering and grading}\label{sec:grading}
+One answering model answers every condition at temperature 0. An answer cut off by its output limit is
+\emph{ungraded}, never wrong; the ungraded rate is reported per condition and flagged above 5\%.
+
+\paragraph{The verdict.} A judge model from a fixed, published prompt grades each answer against REQUIRED
+alone: \emph{correct} when every required item is present with the values the cited passages give and no
+superseded value is presented as current (for a never-said question: when the answer says it was never
+stated); \emph{partial} when some items are present; \emph{incorrect} when none is, a value contradicts
+the passages, or a superseded value is given as current; \emph{uncertain} when it cannot tell. The judge
+is shown the cited passages with their dates. Details in an answer beyond REQUIRED never lower its grade;
+the judge lists them as unsupported claims, which the claim check verifies.
+
+\paragraph{The claim check.} Each unsupported claim is looked up first in the fact ledger (any status),
+then in the conversation's own text up to the checkpoint, searched by meaning and by shared words. A claim
+stated by a confirmed entry is \emph{in ledger}; one stated only by an unconfirmed entry is from an
+\emph{unconfirmed source}; one found only in the conversation is a \emph{ledger miss} (counted against the
+ledger, not the system); one found in neither is \emph{confirmed invented}. A claim naming a turn's exact
+minute is decided by the clock: if no turn exists at that minute it is invented, otherwise the judge reads
+only that turn. \Cref{sec:instrument} measures how far this check can be trusted.
+
+\paragraph{Controls} are judged blind against the recent-only answer to the same prompt, in both orders.
+
+\subsection{The measures}\label{sec:measures}
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}L{2.6cm}L{9.6cm}@{}}\toprule
+Measure & What it counts\\\midrule
+ACC & accuracy: share of answers the judge calls fully correct (partial counts as wrong; uncertain is never credited)\\
+SCA & supported current accuracy: correct, no outdated value, no invented claim, and a decline when the thing was never said\\
+SCA-BW & SCA on questions whose evidence lies beyond the long-context window\\
+SCA@d & SCA by evidence distance: tokens between the farthest current evidence and the question, in bins below 32K, 32K--128K, 128K--512K and above 512K\\
+UA & update accuracy: SCA on questions whose answer changed, asked after the change\\
+TUR & token utility: correct answers per 1,000 prompt tokens\\
+ER & evidence recall: share of questions whose every cited turn reached the prompt\\
+SPF / SFR & supporting / stale fragment precision: share of prompt tokens in pieces that carry a needed fact / a wrong or outdated one\\
+MDM / MDF & memory-decision misses / false alarms: questions needing memory whose prompt got none; no-memory controls where memory was fetched\\
+NMH & no-memory harm: controls whose answer the judge finds worse than the recent-only answer\\
+POS & position contrast: prompt tokens against each baseline in the first vs last quarter of a history\\
+ICR / NSR / OVR / AER & the hallucination profile: invented claims, confident answers to never-said questions, outdated values, attribution errors (who said what)\\
+MFA & mechanism fidelity audit: per part, did it run, is its output faithful, does it reach a prompt, does switching it off lower SCA\\
+R@$k$ / NDCG@$k$ & retrieval at $k$: share of cited turns among the top $k$ pieces' source turns, and their rank-discounted gain\\\bottomrule
+\end{tabular}
+\caption{LSREP's named measures. ACC compares with the field; SCA is LSREP's headline; the rest diagnose
+why a number moved. Implementations: \texttt{experiments/z2/scoring.py}, \texttt{experiments/final/}.}
+\label{tab:measures}
+\end{table}
+ACC is the field's measure and comparable with published numbers. SCA adds what ACC cannot see: an answer
+that is correct but also carries an invented detail, gives an old value beside the new one, or answers a
+question about something never said. Because SCA depends on the claim check, \cref{sec:instrument} reports
+it as a band with a calibrated estimate. Every measure is reported per suite and per history; none is a
+ratio of a 1--5 score, which LSREP keeps only as a descriptive column.
+
+\subsection{Statistics}\label{sec:stats}
+Verdicts are made per suite, never per conversation: the synthetic suite carries the claims (its plans,
+questions, keys and conversations are released, so anyone can inspect them) and the private suite is the
+real-world check. Questions are pooled within a suite, with families resampled within their history. Each
+question is a paired yes/no outcome across two conditions: McNemar's exact test~\citep{mcnemar1947} and a
+bootstrap interval over question families, with Holm--Bonferroni correction~\citep{holm1979} across a
+suite's primary tests. A win is an interval that excludes zero in the system's favour after correction; a
+loss is reported as plainly. Before running, each suite states the smallest difference its question count
+can detect; a smaller difference is reported as \emph{no detectable difference}, never as a tie. The
+hallucination rates are tested for non-inferiority: not worse than plain vector search's by more than two
+points. Each conversation is then examined under the aspect it was built to test, without a verdict of
+its own.
+
+\subsection{Pre-registration}\label{sec:prereg}
+Every choice above---data, conditions, measures, tests, detectable differences and handling rules---was
+written down before the first answer of the final run and frozen with the system's code. The protocol
+changed twenty times after that, each change dated and recorded with its reason before the results it
+affects were read, except the last, which is marked as made after the results were opened
+(\cref{tab:revisions}, \cref{app:revisions}).
 
 \section{What it sees that static benchmarks miss}\label{sec:sees}
 \begin{table}[t]\centering\small
@@ -29,3 +220,33 @@
 \section{Release}\label{sec:release}
 
 \bibliography{\PaperBib}
+
+\appendix
+\section{The pre-registration's revisions}\label{app:revisions}
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}rL{1.9cm}L{10.2cm}@{}}\toprule
+Rev. & When & What changed, and why\\\midrule
+3 & before any answer & the judge's rubric decides a grade by REQUIRED alone; extra details go to the claim check\\
+4 & before any answer & ICE2, the continuation of an earlier technical history, joins the private suite\\
+5 & before any answer & the memory decision is measured (MDM, MDF, NMH, POS); LoCoMo is never dropped\\
+6 & before any answer & the claim check sees dates; a minute-dated claim is decided by the clock, then on that turn only\\
+7 & before any answer & BEAM is judged by BEAM's own protocol, verbatim\\
+8 & before any answer & the claim check, the never-said check and the forward walk read every message whole, as overlapping passages\\
+9 & before any answer & the local phase starts during the external feedback window; the briefing gates the cloud phase\\
+10 & before any answer & S9 also reads the full system with a memory-use sentence in its system prompt (exploratory)\\
+11 & before any answer & blind integrity checks during the local phase\\
+12 & before any answer & from external feedback: SCA's parts reported beside SCA; a blind, stratified human check of the judge\\
+13 & before any grade & cloud answering may start before the feedback window closes; grading waits for it\\
+14 & before any LongMemEval answer & a question asked on its history's last day is asked just after the replayed history\\
+15 & before any grade & the cloud work runs in a fixed order of importance; nothing is dropped\\
+16 & recorded as run & a deviation kept: one memory system's library ran at its default temperature, not 0\\
+17 & before any grade & the feedback window closes when no answer is left to run; answering before grading\\
+18 & after a setup fault & one memory system's baseline is re-run with optional pieces its library uses when present\\
+19 & before the re-run & how revision 18's re-run is kept identical to the first run except the fix\\
+20 & before any call & the two second-model checks: a second answering model and a cross-family judge\\
+21 & before results read & a grading fault: synthetic answer keys reached the judge without their passages; every synthetic grade redone\\
+22 & \textbf{after results opened} & a claim-check fault found by the human check; an LLM re-check failed its validation and was closed; SCA reported as a band\\\bottomrule
+\end{tabular}
+\caption{Every change to the pre-registered protocol after it was frozen, in order (revisions 1--2 preceded the freeze).}
+\label{tab:revisions}
+\end{table}
