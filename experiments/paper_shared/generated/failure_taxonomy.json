@@ -1,0 +1,132 @@
+{
+ "synthetic (S1–S7, S9)": {
+  "full_default": {
+   "never-said, advice": 37,
+   "never-said, recall": 9,
+   "outdated": 12,
+   "memory missed": 15,
+   "misread": 42,
+   "no citation": 0,
+   "misses": 115
+  },
+  "bare_vector": {
+   "never-said, advice": 37,
+   "never-said, recall": 9,
+   "outdated": 13,
+   "memory missed": 7,
+   "misread": 63,
+   "no citation": 0,
+   "misses": 129
+  },
+  "long_context": {
+   "never-said, advice": 41,
+   "never-said, recall": 13,
+   "outdated": 12,
+   "memory missed": 19,
+   "misread": 68,
+   "no citation": 0,
+   "misses": 153
+  },
+  "recent_only": {
+   "never-said, advice": 36,
+   "never-said, recall": 4,
+   "outdated": 2,
+   "memory missed": 732,
+   "misread": 0,
+   "no citation": 0,
+   "misses": 774
+  },
+  "mem0": {
+   "never-said, advice": 37,
+   "never-said, recall": 10,
+   "outdated": 28,
+   "memory missed": 106,
+   "misread": 68,
+   "no citation": 0,
+   "misses": 249
+  },
+  "amem": {
+   "never-said, advice": 35,
+   "never-said, recall": 10,
+   "outdated": 25,
+   "memory missed": 103,
+   "misread": 26,
+   "no citation": 0,
+   "misses": 199
+  },
+  "graphiti": {
+   "never-said, advice": 38,
+   "never-said, recall": 9,
+   "outdated": 18,
+   "memory missed": 204,
+   "misread": 107,
+   "no citation": 0,
+   "misses": 376
+  }
+ },
+ "private (A, SW, LAP, ICE2, B)": {
+  "full_default": {
+   "never-said, advice": 0,
+   "never-said, recall": 17,
+   "outdated": 6,
+   "memory missed": 46,
+   "misread": 58,
+   "no citation": 0,
+   "misses": 127
+  },
+  "bare_vector": {
+   "never-said, advice": 0,
+   "never-said, recall": 13,
+   "outdated": 3,
+   "memory missed": 81,
+   "misread": 69,
+   "no citation": 0,
+   "misses": 166
+  },
+  "long_context": {
+   "never-said, advice": 0,
+   "never-said, recall": 16,
+   "outdated": 2,
+   "memory missed": 54,
+   "misread": 76,
+   "no citation": 0,
+   "misses": 148
+  },
+  "recent_only": {
+   "never-said, advice": 0,
+   "never-said, recall": 10,
+   "outdated": 4,
+   "memory missed": 306,
+   "misread": 0,
+   "no citation": 0,
+   "misses": 320
+  },
+  "mem0": {
+   "never-said, advice": 0,
+   "never-said, recall": 13,
+   "outdated": 8,
+   "memory missed": 170,
+   "misread": 87,
+   "no citation": 0,
+   "misses": 278
+  },
+  "amem": {
+   "never-said, advice": 0,
+   "never-said, recall": 12,
+   "outdated": 3,
+   "memory missed": 163,
+   "misread": 25,
+   "no citation": 0,
+   "misses": 203
+  },
+  "graphiti": {
+   "never-said, advice": 0,
+   "never-said, recall": 9,
+   "outdated": 7,
+   "memory missed": 191,
+   "misread": 94,
+   "no citation": 0,
+   "misses": 301
+  }
+ }
+}

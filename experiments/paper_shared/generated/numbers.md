@@ -425,3 +425,101 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-01, commit 
 | `flipfloor-vector` | 3.1 | part_c.style_invariance.bare_vector.m1.noise_floor_flip |
 | `flip-long` | 4.7 | part_c.style_invariance.long_context.m1.flip |
 | `flipfloor-long` | 2.3 | part_c.style_invariance.long_context.m1.noise_floor_flip |
+| `miss-syn-ice` | 115 | failure_taxonomy['synthetic (S1–S7, S9)'].full_default.misses |
+| `miss-advice-syn-ice` | 37 | failure_taxonomy['synthetic (S1–S7, S9)'].full_default['never-said, advice'] |
+| `miss-nsrecall-syn-ice` | 9 | failure_taxonomy['synthetic (S1–S7, S9)'].full_default['never-said, recall'] |
+| `miss-outdated-syn-ice` | 12 | failure_taxonomy['synthetic (S1–S7, S9)'].full_default['outdated'] |
+| `miss-missed-syn-ice` | 15 | failure_taxonomy['synthetic (S1–S7, S9)'].full_default['memory missed'] |
+| `miss-misread-syn-ice` | 42 | failure_taxonomy['synthetic (S1–S7, S9)'].full_default['misread'] |
+| `miss-nocite-syn-ice` | 0 | failure_taxonomy['synthetic (S1–S7, S9)'].full_default['no citation'] |
+| `miss-syn-vector` | 129 | failure_taxonomy['synthetic (S1–S7, S9)'].bare_vector.misses |
+| `miss-advice-syn-vector` | 37 | failure_taxonomy['synthetic (S1–S7, S9)'].bare_vector['never-said, advice'] |
+| `miss-nsrecall-syn-vector` | 9 | failure_taxonomy['synthetic (S1–S7, S9)'].bare_vector['never-said, recall'] |
+| `miss-outdated-syn-vector` | 13 | failure_taxonomy['synthetic (S1–S7, S9)'].bare_vector['outdated'] |
+| `miss-missed-syn-vector` | 7 | failure_taxonomy['synthetic (S1–S7, S9)'].bare_vector['memory missed'] |
+| `miss-misread-syn-vector` | 63 | failure_taxonomy['synthetic (S1–S7, S9)'].bare_vector['misread'] |
+| `miss-nocite-syn-vector` | 0 | failure_taxonomy['synthetic (S1–S7, S9)'].bare_vector['no citation'] |
+| `miss-syn-long` | 153 | failure_taxonomy['synthetic (S1–S7, S9)'].long_context.misses |
+| `miss-advice-syn-long` | 41 | failure_taxonomy['synthetic (S1–S7, S9)'].long_context['never-said, advice'] |
+| `miss-nsrecall-syn-long` | 13 | failure_taxonomy['synthetic (S1–S7, S9)'].long_context['never-said, recall'] |
+| `miss-outdated-syn-long` | 12 | failure_taxonomy['synthetic (S1–S7, S9)'].long_context['outdated'] |
+| `miss-missed-syn-long` | 19 | failure_taxonomy['synthetic (S1–S7, S9)'].long_context['memory missed'] |
+| `miss-misread-syn-long` | 68 | failure_taxonomy['synthetic (S1–S7, S9)'].long_context['misread'] |
+| `miss-nocite-syn-long` | 0 | failure_taxonomy['synthetic (S1–S7, S9)'].long_context['no citation'] |
+| `miss-syn-recent` | 774 | failure_taxonomy['synthetic (S1–S7, S9)'].recent_only.misses |
+| `miss-advice-syn-recent` | 36 | failure_taxonomy['synthetic (S1–S7, S9)'].recent_only['never-said, advice'] |
+| `miss-nsrecall-syn-recent` | 4 | failure_taxonomy['synthetic (S1–S7, S9)'].recent_only['never-said, recall'] |
+| `miss-outdated-syn-recent` | 2 | failure_taxonomy['synthetic (S1–S7, S9)'].recent_only['outdated'] |
+| `miss-missed-syn-recent` | 732 | failure_taxonomy['synthetic (S1–S7, S9)'].recent_only['memory missed'] |
+| `miss-misread-syn-recent` | 0 | failure_taxonomy['synthetic (S1–S7, S9)'].recent_only['misread'] |
+| `miss-nocite-syn-recent` | 0 | failure_taxonomy['synthetic (S1–S7, S9)'].recent_only['no citation'] |
+| `miss-syn-mem0` | 249 | failure_taxonomy['synthetic (S1–S7, S9)'].mem0.misses |
+| `miss-advice-syn-mem0` | 37 | failure_taxonomy['synthetic (S1–S7, S9)'].mem0['never-said, advice'] |
+| `miss-nsrecall-syn-mem0` | 10 | failure_taxonomy['synthetic (S1–S7, S9)'].mem0['never-said, recall'] |
+| `miss-outdated-syn-mem0` | 28 | failure_taxonomy['synthetic (S1–S7, S9)'].mem0['outdated'] |
+| `miss-missed-syn-mem0` | 106 | failure_taxonomy['synthetic (S1–S7, S9)'].mem0['memory missed'] |
+| `miss-misread-syn-mem0` | 68 | failure_taxonomy['synthetic (S1–S7, S9)'].mem0['misread'] |
+| `miss-nocite-syn-mem0` | 0 | failure_taxonomy['synthetic (S1–S7, S9)'].mem0['no citation'] |
+| `miss-syn-amem` | 199 | failure_taxonomy['synthetic (S1–S7, S9)'].amem.misses |
+| `miss-advice-syn-amem` | 35 | failure_taxonomy['synthetic (S1–S7, S9)'].amem['never-said, advice'] |
+| `miss-nsrecall-syn-amem` | 10 | failure_taxonomy['synthetic (S1–S7, S9)'].amem['never-said, recall'] |
+| `miss-outdated-syn-amem` | 25 | failure_taxonomy['synthetic (S1–S7, S9)'].amem['outdated'] |
+| `miss-missed-syn-amem` | 103 | failure_taxonomy['synthetic (S1–S7, S9)'].amem['memory missed'] |
+| `miss-misread-syn-amem` | 26 | failure_taxonomy['synthetic (S1–S7, S9)'].amem['misread'] |
+| `miss-nocite-syn-amem` | 0 | failure_taxonomy['synthetic (S1–S7, S9)'].amem['no citation'] |
+| `miss-syn-graphiti` | 376 | failure_taxonomy['synthetic (S1–S7, S9)'].graphiti.misses |
+| `miss-advice-syn-graphiti` | 38 | failure_taxonomy['synthetic (S1–S7, S9)'].graphiti['never-said, advice'] |
+| `miss-nsrecall-syn-graphiti` | 9 | failure_taxonomy['synthetic (S1–S7, S9)'].graphiti['never-said, recall'] |
+| `miss-outdated-syn-graphiti` | 18 | failure_taxonomy['synthetic (S1–S7, S9)'].graphiti['outdated'] |
+| `miss-missed-syn-graphiti` | 204 | failure_taxonomy['synthetic (S1–S7, S9)'].graphiti['memory missed'] |
+| `miss-misread-syn-graphiti` | 107 | failure_taxonomy['synthetic (S1–S7, S9)'].graphiti['misread'] |
+| `miss-nocite-syn-graphiti` | 0 | failure_taxonomy['synthetic (S1–S7, S9)'].graphiti['no citation'] |
+| `miss-priv-ice` | 127 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].full_default.misses |
+| `miss-advice-priv-ice` | 0 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].full_default['never-said, advice'] |
+| `miss-nsrecall-priv-ice` | 17 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].full_default['never-said, recall'] |
+| `miss-outdated-priv-ice` | 6 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].full_default['outdated'] |
+| `miss-missed-priv-ice` | 46 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].full_default['memory missed'] |
+| `miss-misread-priv-ice` | 58 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].full_default['misread'] |
+| `miss-nocite-priv-ice` | 0 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].full_default['no citation'] |
+| `miss-priv-vector` | 166 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].bare_vector.misses |
+| `miss-advice-priv-vector` | 0 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].bare_vector['never-said, advice'] |
+| `miss-nsrecall-priv-vector` | 13 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].bare_vector['never-said, recall'] |
+| `miss-outdated-priv-vector` | 3 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].bare_vector['outdated'] |
+| `miss-missed-priv-vector` | 81 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].bare_vector['memory missed'] |
+| `miss-misread-priv-vector` | 69 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].bare_vector['misread'] |
+| `miss-nocite-priv-vector` | 0 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].bare_vector['no citation'] |
+| `miss-priv-long` | 148 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].long_context.misses |
+| `miss-advice-priv-long` | 0 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].long_context['never-said, advice'] |
+| `miss-nsrecall-priv-long` | 16 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].long_context['never-said, recall'] |
+| `miss-outdated-priv-long` | 2 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].long_context['outdated'] |
+| `miss-missed-priv-long` | 54 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].long_context['memory missed'] |
+| `miss-misread-priv-long` | 76 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].long_context['misread'] |
+| `miss-nocite-priv-long` | 0 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].long_context['no citation'] |
+| `miss-priv-recent` | 320 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].recent_only.misses |
+| `miss-advice-priv-recent` | 0 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].recent_only['never-said, advice'] |
+| `miss-nsrecall-priv-recent` | 10 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].recent_only['never-said, recall'] |
+| `miss-outdated-priv-recent` | 4 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].recent_only['outdated'] |
+| `miss-missed-priv-recent` | 306 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].recent_only['memory missed'] |
+| `miss-misread-priv-recent` | 0 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].recent_only['misread'] |
+| `miss-nocite-priv-recent` | 0 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].recent_only['no citation'] |
+| `miss-priv-mem0` | 278 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].mem0.misses |
+| `miss-advice-priv-mem0` | 0 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].mem0['never-said, advice'] |
+| `miss-nsrecall-priv-mem0` | 13 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].mem0['never-said, recall'] |
+| `miss-outdated-priv-mem0` | 8 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].mem0['outdated'] |
+| `miss-missed-priv-mem0` | 170 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].mem0['memory missed'] |
+| `miss-misread-priv-mem0` | 87 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].mem0['misread'] |
+| `miss-nocite-priv-mem0` | 0 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].mem0['no citation'] |
+| `miss-priv-amem` | 203 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].amem.misses |
+| `miss-advice-priv-amem` | 0 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].amem['never-said, advice'] |
+| `miss-nsrecall-priv-amem` | 12 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].amem['never-said, recall'] |
+| `miss-outdated-priv-amem` | 3 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].amem['outdated'] |
+| `miss-missed-priv-amem` | 163 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].amem['memory missed'] |
+| `miss-misread-priv-amem` | 25 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].amem['misread'] |
+| `miss-nocite-priv-amem` | 0 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].amem['no citation'] |
+| `miss-priv-graphiti` | 301 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].graphiti.misses |
+| `miss-advice-priv-graphiti` | 0 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].graphiti['never-said, advice'] |
+| `miss-nsrecall-priv-graphiti` | 9 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].graphiti['never-said, recall'] |
+| `miss-outdated-priv-graphiti` | 7 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].graphiti['outdated'] |
+| `miss-missed-priv-graphiti` | 191 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].graphiti['memory missed'] |
+| `miss-misread-priv-graphiti` | 94 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].graphiti['misread'] |
+| `miss-nocite-priv-graphiti` | 0 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].graphiti['no citation'] |

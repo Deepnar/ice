@@ -188,6 +188,19 @@ def build(j):
             n.pct(f"flip-{k}", st[cond]["m1"]["flip"], f"part_c.style_invariance.{cond}.m1.flip")
             if st[cond]["m1"].get("noise_floor_flip") is not None:
                 n.pct(f"flipfloor-{k}", st[cond]["m1"]["noise_floor_flip"], f"part_c.style_invariance.{cond}.m1.noise_floor_flip")
+    tax = ROOT / "experiments/paper_shared/generated/failure_taxonomy.json"
+    if tax.exists():
+        cause_key = {"never-said, advice": "advice", "never-said, recall": "nsrecall", "outdated": "outdated",
+                     "memory missed": "missed", "misread": "misread", "no citation": "nocite"}
+        for suite, conds in json.loads(tax.read_text()).items():
+            s = "syn" if suite.startswith("synthetic") else "priv"
+            for k, cond in SYS.items():
+                x = conds.get(cond)
+                if not x:
+                    continue
+                n.int(f"miss-{s}-{k}", x["misses"], f"failure_taxonomy['{suite}'].{cond}.misses")
+                for c, short in cause_key.items():
+                    n.int(f"miss-{short}-{s}-{k}", x[c], f"failure_taxonomy['{suite}'].{cond}['{c}']")
     return n
 
 
@@ -210,6 +223,14 @@ def tables(n):
     for k in ("ice", "ice2k", "vector", "long", "mem0", "amem", "graphiti"):
         name = "ICE, 2K budget" if k == "ice2k" else SHOWN[k]
         rows.append(f"{name} & {R(f'locomo-j-{k}')} & {R(f'locomo-tok-{k}')} \\\\")
+    for s, title in (("syn", "Synthetic"), ("priv", "Private")):
+        rows = [f"{SHOWN[k]} & {R(f'miss-{s}-{k}')} & {R(f'miss-advice-{s}-{k}')} & {R(f'miss-nsrecall-{s}-{k}')} & "
+                f"{R(f'miss-outdated-{s}-{k}')} & {R(f'miss-missed-{s}-{k}')} & {R(f'miss-misread-{s}-{k}')} \\\\"
+                for k in SYS]
+        out[f"failure_taxonomy_{s}"] = "\n".join([
+            r"\begin{tabular}{lrrrrrr}", r"\toprule",
+            r"System & Misses & Never-said (advice) & Never-said (recall) & Outdated & Memory missed & Misread \\",
+            r"\midrule", *rows, r"\bottomrule", r"\end{tabular}"])
     out["locomo"] = "\n".join([r"\begin{tabular}{lrr}", r"\toprule", r"System & J & Prompt tokens \\", r"\midrule",
                                *rows, r"\bottomrule", r"\end{tabular}"])
     return out
