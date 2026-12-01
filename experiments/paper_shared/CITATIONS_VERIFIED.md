@@ -17,6 +17,11 @@ Entries inherited from paper 1's bibliography are verified the first time papers
 | rasmussen2025zep | title, 5 authors, arXiv 2025 | https://arxiv.org/abs/2501.13956 | 2026-12-01 |
 | maharana2024locomo | title, 6 authors; ACL 2024 Long, pp. 13851–13870, DOI 10.18653/v1/2024.acl-long.747 | https://arxiv.org/abs/2402.17753 + Crossref | 2026-12-01 |
 | wu2025longmemeval | title, 6 authors; ICLR 2025 (arXiv comments field) | https://arxiv.org/abs/2410.10813 | 2026-12-01 |
-| sonar2026ice / sonar2026answerkey | companion papers — titles are WORKING, not final | this project | — |
+| sonar2026ice / sonar2026answerkey | companion papers — titles DECIDED by the maintainer 2026-12-01 | this project | 2026-12-01 |
+| dial4812026locomoaudit | 99 of 1,540 LoCoMo answers wrong (6.4%); ceiling 93.57%; judge accepts 62.81% of deliberately wrong answers; CC BY-NC 4.0; builds on snap-research/locomo#27 | https://github.com/dial481/locomo-audit README (gh api) | 2026-12-01 |
+| spencer2026groundtruth | title, 1 author, arXiv 2607.21962 (2026-07-24); abstract: plan-first synthetic corpus with validity intervals, as-of-date questions, ~380 questions, rankings invert with history length | arXiv API record | 2026-12-01 |
+| he2023debertav3 | title, 3 authors, ICLR 2023 (arXiv comments field) | https://arxiv.org/abs/2111.09543 (arXiv API) | 2026-12-01 |
+| laurer2022debertanli | model id, author, created 2022-06-06, MIT license; the model sca_mechanical.py loads (claim_match.NLI) | https://huggingface.co/api/models/MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli | 2026-12-01 |
+| uddin2026memora | title, 5 authors, arXiv 2604.20006 (2026-04-21); abstract: Memora benchmark, FAMA metric penalising obsolete memory | arXiv API record | 2026-12-01 |
 
 Not yet verified (inherited from paper 1; verify before citing): every other paper-1 entry.

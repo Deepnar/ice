@@ -204,18 +204,224 @@ affects were read, except the last, which is marked as made after the results we
 (\cref{tab:revisions}, \cref{app:revisions}).
 
 \section{What it sees that static benchmarks miss}\label{sec:sees}
+% Sources: ALL_RESULTS A1 (LoCoMo, BEAM, full history), A2 (suites), B2b (retrieval at k), C1 (repeated
+% asks), C2 (style); the LoCoMo audit (dial481). Every number via \R{}.
+As run here, LoCoMo and LongMemEval ask each question once, after the whole conversation has been read,
+against a fixed answer key. LSREP differs in three ways: its histories run past the answering model's
+context window, the right answer to a question can change between checkpoints, and questions come back.
+Each subsection below reports a number LSREP produced that a single-ask benchmark could not.
+
+\subsection{The same systems on two benchmarks}\label{sec:sees-rank}
 \begin{table}[t]\centering\small
-\input{generated/tables/locomo.tex}
-\caption{LoCoMo (Mem0's protocol, categories 1--4): LLM-judge J and prompt tokens.}\label{tab:locomo}
+\input{generated/tables/two_benchmarks.tex}
+\caption{The same systems, the same answering model. LoCoMo: J under Mem0's protocol, categories 1--4.
+LSREP: ACC per suite, and the share of right answers that turn wrong when the same question is asked
+again later, with a 95\% interval over question families (\cref{sec:sees-repeat}). J and ACC are different
+measures; their levels do not compare, their orderings do.}\label{tab:two}
 \end{table}
+\Cref{tab:two} puts the six systems side by side. On LoCoMo they span \R{locomo-j-graphiti} to
+\R{locomo-j-ice} J. Every LoCoMo conversation fits inside the long-context window: long context's prompt
+averages \R{locomo-tok-long} tokens. An independent audit of LoCoMo found 99 of its 1{,}540 reference
+answers wrong (6.4\%), which caps the reachable score at 93.57\%, and found that the judge accepts
+62.81\% of deliberately wrong but on-topic answers~\citep{dial4812026locomoaudit}. The best score here
+(\R{locomo-j-ice}) sits just under that cap.
+
+On LSREP's private histories the same systems span \R{acc-priv-graphiti} to \R{acc-priv-ice} ACC, and
+their order changes: A-Mem is above Mem0 on both LSREP suites (\R{acc-syn-amem} against
+\R{acc-syn-mem0} synthetic, \R{acc-priv-amem} against \R{acc-priv-mem0} private) and below it on LoCoMo
+(\R{locomo-j-amem} against \R{locomo-j-mem0}). None of these numbers comes from a system failing to run:
+across every memory-system replay, one Graphiti step in one history (B) was skipped after hanging twice,
+and every other step completed. \citet{spencer2026groundtruth} reports the same kind of reordering
+between three- and nine-week synthetic histories.
+
+\subsection{Past the context window}\label{sec:sees-window}
+A conversation that fits the window cannot show what happens when it does not. BEAM's two tiers
+can~\citep{tavakoli2026beam}. At 100K tokens, long context scores \R{beam100k-long} on BEAM's own scale,
+beside ICE at \R{beam100k-ice} and plain vector search at \R{beam100k-vector}. At 500K tokens long context
+falls to \R{beam500k-long}, while ICE scores \R{beam500k-ice} and plain vector search \R{beam500k-vector}.
+The fall comes from the window, not the length: the same answering model given the whole 500K history
+scores \R{beam500k-fullhistory}. The prompts differ in size by an order of magnitude: on average
+\R{beamtok500k-ice} tokens per answer for ICE, \R{beamtok500k-vector} for plain vector search,
+\R{beamtok500k-long} for long context and \R{beamtok500k-fullhistory} for the whole history. Long context minus the whole history is \R{beam500k-long-full-diff}
+(95\% interval \R{beam500k-long-full-ci}, \R{beam500k-long-full-n} questions); ICE minus the whole history
+is \R{beam500k-ice-full-diff} (\R{beam500k-ice-full-ci}), an interval that includes zero.
+
+LSREP's own histories put few questions past the window. Its pre-registered beyond-window test needs 100
+paired questions; the synthetic suite has \R{pt-syn-p1-long-n} and the private suite
+\R{pt-priv-p1-long-n}, so that test was not run. The measure exists (SCA-BW, \cref{tab:measures}); too few of these
+histories' questions have their evidence more than 256K tokens back to feed it.
+
+\subsection{Asked again later}\label{sec:sees-repeat}
+LSREP asks every fact-like question again at least 150 turns after its first ask, and some a third time
+(\cref{sec:questions}): \R{repfam-syn} synthetic and \R{repfam-priv} private families are asked more than
+once. A system that answers a question correctly once can still answer it wrongly later, after its store
+has grown, been summarised or been rewritten. The last two columns of \cref{tab:two} count how often that
+happens. On the synthetic suite, plain vector search loses \R{lost-syn-vector}\% of its right answers on the
+next ask and the three memory systems \R{lost-syn-amem}\% to \R{lost-syn-graphiti}\%. On the private suite the
+rates are higher for every system, from \R{lost-priv-ice}\% for ICE to \R{lost-priv-long}\% for long context;
+Graphiti's interval (\R{lost-ci-priv-graphiti}) is wide because it answered few private questions right in
+the first place. A benchmark that asks once scores only the first ask.
+
+Accuracy also falls with later asks: long context answers \R{askacc-syn-long-1}\% of synthetic first asks
+correctly and \R{askacc-syn-long-4plus}\% of fourth and later asks. Later asks sit later in the history,
+where more of it lies outside the window, so this analysis cannot separate repetition from position; it
+is reported as exploratory.
+
+\subsection{The same facts, written another way}\label{sec:sees-style}
+S8 replays S1's plan written formally, so the two histories differ in style alone (\cref{sec:histories}).
+A system whose answers depend on how the user writes will answer some S1 questions right and their S8
+twins wrong, or the reverse. Over \R{flip-pairs} paired questions, ICE's answer flips between right and
+wrong on \R{flip-ice}\% of them (\R{flip-ci-ice}), plain vector search's on \R{flip-vector}\%
+(\R{flip-ci-vector}) and long context's on \R{flip-long}\% (\R{flip-ci-long}). Replaying the identical S1
+twice gives the floor that randomness alone produces: \R{flipfloor-ice}\% for ICE, \R{flipfloor-vector}\% for
+plain vector search and \R{flipfloor-long}\% for long context. Only ICE's interval lies above its floor. A
+benchmark written in one style cannot measure this.
+
+\subsection{Retrieval scored against the conversation's own citations}\label{sec:sees-retrieval}
+Every LSREP reference cites the turns that support it, so retrieval can be scored directly: recall at $k$
+is the share of cited turns found among the source turns of the top $k$ pieces a system returns. On
+LongMemEval, ICE and plain vector search are close at $k=5$ (\R{rk5-lme-ice}\% and
+\R{rk5-lme-vector}\%); ICE's figure there is a lower bound, because its fact notes carry no turn links on
+that benchmark. On LoCoMo they are \R{rk5-locomo-ice}\% and \R{rk5-locomo-vector}\%. On LSREP's private
+histories the gap is widest: \R{rk5-priv-ice}\% and \R{rk5-priv-vector}\%.
+
+Retrieval and answer accuracy do not rank systems the same way. On the private suite Mem0's recall at 5
+(\R{rk5-priv-mem0}\%) is above plain vector search's (\R{rk5-priv-vector}\%), yet its ACC is far below
+(\R{acc-priv-mem0} against \R{acc-priv-vector}); its prompts are also much smaller (\R{tok-priv-mem0}
+against \R{tok-priv-vector} tokens on average). A retrieval score alone would have ranked it above plain
+vector search.
+
+\subsection{Outdated values and things never said}\label{sec:sees-other}
+Because LSREP's answer key records which values were superseded, an answer that gives an old value as
+current is counted, not only marked wrong. Such answers are rare in every condition: on the synthetic
+suite, from \R{outdated-syn-ice}\% of ICE's answers to \R{outdated-syn-mem0}\% of Mem0's. LSREP also asks about
+things that were never said, where the right answer is a decline; how far those questions can be trusted
+is examined in \cref{sec:instrument}.
 
 \section{Examining the instrument}\label{sec:instrument}
-% run-to-run; cross-judge; second answerer; the human check; grading faults found (empty SOURCES,
-% claim-check recall) as findings about LLM-judged evaluation; the SCA band
+% Sources: ALL_RESULTS A1 (run-to-run, cross-family judge, second answerer), D1-D5b; FINAL_PREREGISTRATION
+% revisions 12, 20-22. Every number via \R{}.
+Every LSREP number passes through an answering model, a judge model and a claim check. This section
+reports how far each was checked, and the faults the checks found. The answering model of record is Muse
+Spark 1.2 and the judge Muse Spark 1.3, both at temperature 0.
+
+\subsection{Repeating the run}\label{sec:inst-repeat}
+S1 was replayed and answered twice from scratch. ACC moved by \R{runtorun-ice-acc} points for ICE,
+\R{runtorun-vector-acc} for plain vector search and \R{runtorun-long-acc} for long context. SCA as judged
+moved more: \R{runtorun-vector-scajudged} points for plain vector search and \R{runtorun-long-scajudged} for
+long context. The part that moves is the claim check (\cref{sec:inst-claims}).
+
+\subsection{A judge from another family, and a second answering model}\label{sec:inst-judges}
+A judge from the same family as the answering model might favour its answers. A cross-family judge (Claude
+Haiku 5.5) re-graded \R{crossjudge-n} answers by the answering model and as many by a model of another
+family. It agreed with the judge of record on \R{crossjudge-agree}\% of the first set and
+\R{crossjudge-agree-other}\% of the second. The family effect---how much more the judge of record credits
+its own family's answers than the cross-family judge does, beyond the same gap on the other family's
+answers---is \R{crossjudge-effect} points (\R{crossjudge-effect-ci}), so no family leniency is detectable. A second
+answering model (GPT-6 Luna) answered a subset of three histories, 19 to 25 paired questions each; that is
+too few to detect a difference, and none was.
+
+\subsection{A blind human check of the judge}\label{sec:inst-human}
+The author graded a blind, stratified sample of 162 answers: 54 from each of ICE, plain vector search and
+long context, drawn so that 60 are never-said questions, 51 carry a claim the check flagged as invented and
+51 carry claims with no flag. The grading page showed exactly what the judge saw, without the condition or
+the judge's grade. On whether an answer is correct, the judge and the author agree on \R{human-agree}\%
+(\R{human-agree-ci}, Cohen's $\kappa$~\citep{cohen1960kappa} \R{human-kappa}) of the \R{human-n} answers both
+could grade: \R{human-agree-never_said}\% on never-said questions, \R{human-agree-none}\% on answers without a
+flag and \R{human-agree-invented}\% on answers with one. The cross-family judge agrees with the author on
+\R{haiku-human-agree}\% ($\kappa$ \R{haiku-human-kappa}) and with the judge of record on
+\R{haiku-muse-agree}\%: the choice of judge moves few verdicts. A third grader---a model, ChatGPT's free
+tier, not a person---graded \R{third-graded} of \R{third-items} synthetic answers from the same page and
+agreed with the author on all \R{third-agree}. One human grader is a limitation (\cref{sec:limits}).
+
+\subsection{The claim check over-flags}\label{sec:inst-claims}
+For each sampled answer, the author also labelled up to three of its claims as stated in the
+conversation, not stated, or undecidable. Of \R{flags-decided} claims the check called
+invented that the author could decide, \R{flags-stated} (\R{flags-stated-share}\%) are stated in the
+conversation and \R{flags-real} are real inventions; of claims the check accepted, \R{accepted-stated} of
+\R{accepted-decided} are stated. The check errs one way: it calls stated claims invented. The
+invented-claim rate is therefore overstated, and SCA as judged is understated.
+
+A re-check by the judge model, shown what the answering model saw with each memory note replaced by the
+turns it came from, was validated on the same labels before use (revision 22). It cleared
+\R{recheck-cleared} of the \R{flags-stated} stated claims and \R{recheck-real-cleared} real ones, short of
+the \R{recheck-bar} it had to clear, and was closed. SCA is therefore reported as a band
+(\cref{tab:main}). At one end, \emph{judged}, every flag counts as real; at the other, \emph{core}, none
+does, which is ACC. Between them, a mechanical rule clears a flag when the claim's names and numbers appear
+in the passages, or when an entailment model~\citep{he2023debertav3,laurer2022debertanli} finds it entailed
+by one of the six nearest passages with probability at least \R{nli-high}. On the author's labels this
+rule clears \R{safe-stated-cleared} of the \R{flags-stated} stated claims and \R{safe-real-cleared} of the
+\R{flags-real} real ones. The labels also give how often a flag is real: \R{p-real-cleared} when the rule
+clears it, \R{p-real-kept} when it keeps it. The \emph{estimate} counts an answer that is correct and
+current as supported with the probability that none of its flags is real, with a 95\% interval from
+resampling the labelled flags. The probabilities come from a sample of ICE, plain vector search and long
+context answers; applying them to the memory systems assumes their flags behave alike, which was not
+checked.
+
+\begin{table}[t]\centering\small
+\input{generated/tables/lsrep_main.tex}
+\caption{LSREP's headline numbers. ACC as the judge grades it; SCA as estimated from the claim check and
+the author's labels (\cref{sec:inst-claims}); mean prompt tokens per answer.}\label{tab:main}
+\end{table}
+
+\subsection{Faults in the questions}\label{sec:inst-questions}
+The human check also found faults in the questions themselves, each then measured on the whole suite.
+
+\paragraph{Never-said questions that ask for advice.} Of the \R{negatives-syn} synthetic never-said questions,
+\R{advice-q} ask for general advice rather than a remembered fact---for example \emph{``how do i make a vegan
+lasagne for six people?''}. The rubric counts any answer that does not decline as wrong, so a helpful answer
+scores zero. Every system answers most of them helpfully (ACC on them, which credits only a decline, runs from
+\R{advice-acc-graphiti}\% for Graphiti to \R{advice-acc-amem}\% for A-Mem) and declines nearly every never-said question that asks for a
+fact (ICE \R{declines-recall-ice}\%). Leaving the advice questions out raises every system's ACC by a similar
+amount---ICE's from \R{acc-syn-ice} to \R{acc-noadvice-ice}---and changes no comparison. A second sort by a
+local model agrees with the first on \R{advice2-agree} of the \R{negatives-syn} questions ($\kappa$
+\R{advice2-kappa}).
+
+\paragraph{Wrong references.} In the 162 sampled answers the author found \R{refs-nsanswered} private
+never-said questions that the conversation does answer, \R{refs-drift} synthetic questions asking a detail
+the plan never planted, and \R{refs-stale} where the generated text changed a value the plan did not know.
+The private never-said questions were then re-checked with five times the passages their writer had seen:
+\R{nsrecheck-answered} of \R{nsrecheck-q} are answered by the conversation. Leaving them out moves ICE's
+private ACC from \R{acc-priv-ice} to \R{acc-priv-nsdrop-ice} and changes no comparison.
+
+\paragraph{A grading fault.} Before any result was read, synthetic answer keys were found to have reached
+the judge without their cited passages. Every synthetic grade was redone with the passages
+(revision 21); \R{rev21-changed} of \R{rev21-verdicts} verdicts (\R{rev21-share}\%) changed label, and
+every number in this paper is from the regraded set.
 
 \section{Recommendations for memory evaluation}\label{sec:recs}
 
 \section{Limitations}\label{sec:limits}
+% Each limit stated as a design fact: what was done, what it rules out. Sources: FINAL_PREREGISTRATION §1,
+% §4, revisions 12, 20; ALL_RESULTS A1, C1, D1; Z4 §1; MODELS.md (23.5 GB VRAM ceiling).
+The study ran on one laptop GPU (24~GB) and a fixed cloud budget, over a fixed period. Several limits
+below are matters of scale chosen within those bounds; each is reported where it applies.
+
+\paragraph{One human grader.} The judge was checked against one person, the author, on 162 answers.
+A page for a second grader is built; until one uses it, the human agreement in
+\cref{sec:inst-human} is one person's.
+
+\paragraph{One answering model and one judge family of record.} Every condition is answered by the same
+model. A second answering model ran on a subset too small to test, and a cross-family judge re-graded a
+sample (\cref{sec:inst-judges}); neither replaces a full second run.
+
+\paragraph{Single runs.} Each condition was run once, except S1, which was replayed twice to measure
+run-to-run variation (\cref{sec:inst-repeat}); that variation is assumed similar elsewhere.
+
+\paragraph{The histories.} The synthetic histories are written by language models from plans, so their
+style is a model's imitation of a person's. The private histories are one person's, so they cover that
+person's domains and writing; they are not public (\cref{sec:release}). Few questions in either suite
+have their evidence beyond the long-context window, so the beyond-window test was not run
+(\cref{sec:sees-window}).
+
+\paragraph{Public benchmarks, partly run.} BEAM was run on its 100K tier and five 500K conversations; its
+larger tiers were not run. The other memory systems were run on LSREP and LoCoMo, not on BEAM or
+LongMemEval.
+
+\paragraph{Analyses with a known confound.} Later repeated asks sit later in the history, so the
+repeated-ask analysis cannot separate repetition from position (\cref{sec:sees-repeat}). The SCA
+estimate applies flag probabilities measured on three conditions to all seven
+(\cref{sec:inst-claims}).
 
 \section{Release}\label{sec:release}
 
@@ -249,6 +455,13 @@ Rev. & When & What changed, and why\\\midrule
 \end{tabular}
 \caption{Every change to the pre-registered protocol after it was frozen, in order (revisions 1--2 preceded the freeze).}
 \label{tab:revisions}
+\end{table}
+
+\section{Public benchmarks in their own scoring}\label{app:public}
+\begin{table}[h]\centering\small
+\input{generated/tables/locomo.tex}
+\caption{LoCoMo (Mem0's protocol, categories 1--4): judge score J and mean prompt tokens. J is judged by
+this study's judge model, so it is not an official score.}\label{tab:locomo}
 \end{table}
 
 \section{Condition names in the released code}\label{app:names}

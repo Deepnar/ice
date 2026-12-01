@@ -1,3 +1,12 @@
 # Numbers allowed in body.tex outside \R{} — one per line, each with a reason after #
 1,000   # design constants: S4's ask schedule (turns after planting) and TUR's unit (per 1,000 prompt tokens)
 5%      # pre-registered handling rule: a condition with more than 5% ungraded answers is flagged
+1,540   # external, cited (dial481 locomo-audit): LoCoMo's question count in that audit
+6.4      # external, cited (dial481 locomo-audit): share of LoCoMo reference answers found wrong
+93.57    # external, cited (dial481 locomo-audit): the score ceiling those errors imply
+62.81    # external, cited (dial481 locomo-audit): deliberately wrong answers the LoCoMo judge accepts
+95%     # interval level, a design constant (every interval in the paper is 95%)
+256K    # the long-context window size, a design constant
+1.2     # a model's name (Muse Spark 1.2, the answering model of record)
+1.3     # a model's name (Muse Spark 1.3, the judge of record)
+5.5     # a model's name (Claude Haiku 5.5, the cross-family judge)
