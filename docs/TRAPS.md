@@ -3177,3 +3177,5 @@ models) is per model, and a new model is not on it until the maintainer says so.
 **Rule.** Before the first call to any model or endpoint not already cleared for private text, filter the
 inputs to the synthetic histories (S1–S9) or ask — and name the provider's retention terms when asking.
 Evaluate a new model on synthetic data first; private text follows only on an explicit yes.
+(The maintainer cleared OpenCode Go's decision models for private text afterwards, 2026-12-01 — the same
+terms already accepted for Muse; the rule is about asking first, not about this provider.)
