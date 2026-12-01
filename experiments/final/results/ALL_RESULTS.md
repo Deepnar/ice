@@ -1,6 +1,6 @@
 # ALL RESULTS — FINAL (LSREP, LongMemEval-S, LoCoMo, BEAM) and Z4 (Mem0, A-Mem, Graphiti)
 
-Generated 2026-12-01 at commit `25d09a8` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
+Generated 2026-12-02 at commit `6aa4a68` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
 
 Grades: judge Muse 1.3, rubric grade-2 (correct / partial / incorrect / uncertain; ACC counts only 'correct'); synthetic grades re-graded with SOURCES filled (pre-registration revision 21). Second-model checks: GPT-6 Luna answers, Claude Haiku 5.5 judges (revision 20).
 
@@ -424,15 +424,18 @@ A, B, ICE2, LAP, SW — 346 questions, 60 out of window
 
 #### BEAM 100K (BEAM's own protocol, non-official judge)
 
-- bare_vector: 0.776 over 399
-- full_default: 0.7444 over 399
-- long_context: 0.7697 over 400
+- bare_vector: 0.776 over 399; prompt tokens mean 25873, median 26342 (400 reads)
+- full_default: 0.7444 over 399; prompt tokens mean 24275, median 24002 (400 reads)
+- long_context: 0.7697 over 400; prompt tokens mean 131971, median 121826 (400 reads)
+- recent_only: not scored in this table; prompt tokens mean 5025, median 5727 (400 reads)
 
 #### BEAM 500K (BEAM's own protocol, non-official judge)
 
-- bare_vector: 0.7437 over 99
-- full_default: 0.7263 over 100
-- long_context: 0.4805 over 99
+- bare_vector: 0.7437 over 99; prompt tokens mean 36223, median 36670 (100 reads)
+- full_default: 0.7263 over 100; prompt tokens mean 34280, median 35200 (100 reads)
+- long_context: 0.4805 over 99; prompt tokens mean 255008, median 255296 (100 reads)
+- recent_only: not scored in this table; prompt tokens mean 3219, median 2146 (100 reads)
+- full_history: not scored in this table; prompt tokens mean 496106, median 443472 (100 reads)
 
 #### Run-to-run variance (S1 replayed twice; second minus first, points)
 
@@ -470,12 +473,12 @@ A, B, ICE2, LAP, SW — 346 questions, 60 out of window
 
 #### LongMemEval-S — its own judge (prompts verbatim; judged by FINAL's model, non-official)
 
-| condition | answered | accuracy |
-|---|---|---|
-| oracle setting (answer sessions only) | 100 | 96.0 |
-| plain vector search | 100 | 79.0 |
-| ICE | 100 | 88.0 |
-| full context | 100 | 94.0 |
+| condition | answered | accuracy | mean prompt tokens |
+|---|---|---|---|
+| oracle setting (answer sessions only) | 100 | 96.0 | 6469 |
+| plain vector search | 100 | 79.0 | 8332 |
+| ICE | 100 | 88.0 | 6704 |
+| full context | 100 | 94.0 | 111973 |
 
 #### Full history vs long context vs ICE (BEAM 500K tier, all answered by Muse 1.2)
 
@@ -563,6 +566,10 @@ A, B, ICE2, LAP, SW — 346 questions, 60 out of window
 - S9 Q4: 71 questions, SCA 28.6, MDM 7.0, MDF —; vs plain vector search -4723 [-6551, -3142] (ICE cheaper 100.0); vs long context (256K) -221530 [-223767, -219494] (ICE cheaper 100.0)
 - SW Q1: 0 questions, SCA —, MDM —, MDF 100.0; 
 - SW Q4: 12 questions, SCA 25.0, MDM 0.0, MDF 100.0; vs plain vector search -1125 [-1321, -942] (ICE cheaper 100.0); vs long context (256K) -59779 [-63163, -56396] (ICE cheaper 100.0)
+
+#### Judge vs the maintainer
+
+- n 158, exact 0.7215, Cohen's kappa 0.3118
 
 
 ## A2. final-results-extra (results_extra.py)

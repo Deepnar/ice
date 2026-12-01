@@ -78,7 +78,16 @@ def beam(run):
                         acc[0] += c["mean_score"] * c["graded"]
                         acc[1] += c["graded"]
         out[tier] = {c: dict(graded=n, mean_score=round(s / n, 4) if n else None) for c, (s, n) in cells.items()}
+        for cond, toks in beam_prompt_tokens(run, tier).items():      # added 2026-12-01: cost beside the score
+            out[tier].setdefault(cond, dict(graded=None, mean_score=None))["prompt_tokens"] = toks
     return out
+
+
+def beam_prompt_tokens(run, tier):
+    """Mean prompt tokens per condition on one BEAM tier: local-read-BEAM-<tier>-* for every condition,
+    upper-read-BEAM-<tier>-* for the full history (added 2026-12-01)."""
+    return prompt_tokens_of(*sorted(Path(run).glob(f"local-read-BEAM-{tier}-*")),
+                            *sorted(Path(run).glob(f"upper-read-BEAM-{tier}-*")))
 
 
 # Headline suites (pre-registration r2 §3, revised 2026-10-28): pooled first; each conversation is
@@ -229,6 +238,19 @@ def locomo(run, exports=ROOT / "logs/final-locomo"):
     return out or None
 
 
+def prompt_tokens_of(*dirs):
+    """Mean / median prompt tokens per condition over saved reads (the same source as LoCoMo's column)."""
+    from experiments.z2.report import unit_index
+    toks = {}
+    for d in dirs:
+        if Path(d).is_dir():
+            for key, u in unit_index(Path(d)).items():
+                if u.get("prompt_tokens"):
+                    toks.setdefault(key.split("|", 1)[0], []).append(u["prompt_tokens"])
+    return {c: dict(mean=round(statistics.fmean(v)), median=round(statistics.median(v)), reads=len(v))
+            for c, v in toks.items()}
+
+
 def longmemeval_s(run):
     """LongMemEval-S as the field reports it: its own judge's accuracy per condition, overall and
     by question type (oracle.py --upstream-only)."""
@@ -309,6 +331,7 @@ def build(run):
     return dict(label="FINAL — suites pooled first, public benchmarks in their own scoring, then each conversation",
                 suites=suites, histories=tables, beam=beam(run),
                 longmemeval_s=longmemeval_s(run),
+                longmemeval_s_prompt_tokens=prompt_tokens_of(Path(run) / "local-lmes"),
                 run_to_run_variance_S1=variance, cloud_answerer_subset=subset or None,
                 cross_family_judge=cross_judge(run), locomo=locomo(run), full_history_upper_bound=upper_bound(run),
                 memory_decision_benchmarks=memory_decision_benchmarks(run),
@@ -383,7 +406,11 @@ def markdown(report):
     for tier, conds in report["beam"].items():
         if conds:
             lines += [f"## BEAM {tier} (BEAM's own protocol, non-official judge)", ""] + \
-                     [f"- {c}: {v['mean_score']} over {v['graded']}" for c, v in conds.items()] + [""]
+                     [f"- {c}: " + (f"{v['mean_score']} over {v['graded']}" if v.get("mean_score") is not None
+                                    else "not scored in this table")
+                      + (f"; prompt tokens mean {v['prompt_tokens']['mean']}, median {v['prompt_tokens']['median']}"
+                         f" ({v['prompt_tokens']['reads']} reads)" if v.get("prompt_tokens") else "")
+                      for c, v in conds.items()] + [""]
     if report["run_to_run_variance_S1"]:
         lines += ["## Run-to-run variance (S1 replayed twice; second minus first, points)", ""] + \
                  [f"- {c}: M1 {_pct(d.get('m1'))}, M2 {_pct(d.get('m2'))}" for c, d in report["run_to_run_variance_S1"].items()] + [""]
@@ -405,9 +432,11 @@ def markdown(report):
         lines.append("")
     if report.get("longmemeval_s"):
         lines += ["## LongMemEval-S — its own judge (prompts verbatim; judged by FINAL's model, non-official)", "",
-                  "| condition | answered | accuracy |", "|---|---|---|"]
+                  "| condition | answered | accuracy | mean prompt tokens |", "|---|---|---|---|"]
+        lt = report.get("longmemeval_s_prompt_tokens") or {}
         for c, bs in report["longmemeval_s"].items():
-            lines.append(f"| {'ICE' if c == 'full' else LABELS.get(c, c)} | {bs['all']['n']} | {_pct(bs['all']['accuracy'])} |")
+            lines.append(f"| {'ICE' if c == 'full' else LABELS.get(c, c)} | {bs['all']['n']} | {_pct(bs['all']['accuracy'])} | "
+                         f"{lt.get(c, {}).get('mean', '—')} |")
         lines.append("")
     if report.get("full_history_upper_bound"):
         u = report["full_history_upper_bound"]
