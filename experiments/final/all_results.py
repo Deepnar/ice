@@ -740,6 +740,16 @@ def part_d():
            "answerer saw as the original conversation (option 3; `claim_recheck.py plan --tokens`: 8,457 calls, "
            "70.6M input tokens, ~$12–16), validated on D2's human labels first. Until then SCA is reported as the "
            "D3 range. The first sizing, from the calls already made (before option 3):", ""]
+    val = load(HUMAN / "claims-validation.json")
+    res["claim_recheck_validation"] = {k: v for k, v in (val or {}).items() if k != "rows"} or None
+    if val:
+        md += [f"  **Validation, run 2026-12-01: {'PASSED' if val['passed'] else 'FAILED'}** — cleared "
+               f"{val['stated_cleared']} of the {val['stated']} flags the maintainer marked stated (bar ≥ "
+               f"{val['bar']['stated_share_min'] * val['stated']:.0f}) and {val['real_cleared']} of the {val['real']} "
+               f"marked not stated (bar ≤ {val['bar']['real_cleared_max']})"
+               + ("; the full re-check did not run — SCA stays the D3 range. The judge's 'found' verdicts were all "
+                  "right; it missed proof the evidence lacked (long context, searched rather than shown its "
+                  "view) and rejected paraphrases under 'every detail must match'." if not val["passed"] else "."), ""]
     md += table(["", "calls", "list cost (OpenCode Go)", "wall time at 32 calls in flight"],
                 [[r["what"], f"{r['calls']:,}", r["cost"], r["hours"]] for r in est["rows"]]) + [""]
     md += [f"Measured on the {est['measured_calls']:,} LSREP claim-check calls already made (FINAL + Z4, retries "

@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-01",
- "commit": "21febf7",
+ "commit": "a9e4e3b",
  "version": "v3",
  "part_a": {
   "final-report": {
@@ -28550,6 +28550,18 @@
      "hours": "5.3 h"
     }
    ]
+  },
+  "claim_recheck_validation": {
+   "bar": {
+    "stated_share_min": 0.6667,
+    "real_cleared_max": 3
+   },
+   "stated": 94,
+   "stated_cleared": 18,
+   "real": 11,
+   "real_cleared": 0,
+   "dated_stated_left": 7,
+   "passed": false
   }
  }
 }

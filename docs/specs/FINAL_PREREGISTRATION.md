@@ -370,6 +370,14 @@ found by §4's human check; the flagged claims are checked again.** Post-hoc, an
   at least two thirds of the flags the maintainer marked stated and at most 3 of the 11 marked not stated;
   the full re-check (8,457 calls, FINAL + Z4 LSREP) runs only after a pass (runner stages
   `recheck-claims-sample`, then `recheck-claims`).
+- **Result, 2026-12-01 — the validation FAILED; the full re-check did not run.** On the human sample
+  (107 calls, all finished, none given up) it cleared **18 of the 94** flags the maintainer marked stated
+  (bar: ≥63) and **0 of the 11** marked not stated. Rebuilt prompts show two causes: the evidence often
+  lacked the proof (33 of the 77 still-flagged stated claims were long context, searched rather than shown
+  its 143k-token view; only 9 had ≥70% of their word pairs in what the judge saw, against 27 in the whole
+  conversation), and where it was shown the judge still often rejected a paraphrase under "every detail
+  must match". Its "found" verdicts were all right (0 real inventions cleared). Per this revision, SCA is
+  reported as the human-calibrated range (ALL_RESULTS D3); the failed validation is reported with it.
 - **Both reported:** the first claim verdicts stay in every grades.json; the re-checked ones sit beside them
   (`claims-recheck.json`). Papers give SCA and ICR re-checked, with the judged values, this revision and
   the validation result beside them. If it does not pass, SCA is reported as the human-calibrated range
