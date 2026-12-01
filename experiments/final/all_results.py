@@ -169,7 +169,12 @@ def part_b():
            "by the question's answer key; ranking = each system's own order (ICE reranker score, plain vector "
            "similarity, the memory systems' search order — they return ~10). Never-said questions, long context "
            "and recent only (not rankings) left out. Precision@k is low for every system because a question cites "
-           "1–3 turns; recall and NDCG carry the comparison.", ""]
+           "1–3 turns; recall and NDCG carry the comparison. **LoCoMo:** evidence = LoCoMo's own evidence ids "
+           "mapped to turns; Mem0 / A-Mem / Graphiti ran LoCoMo through the earlier harness, which kept their "
+           "memories as text without source turns — not computable. **LongMemEval-S:** evidence = LongMemEval's "
+           "has_answer turns; ICE's stored turns are matched by text (95% map), but its codex facts — 62% of its "
+           "pieces there — carry no turn link in that run and count as not relevant, so ICE's LongMemEval recall "
+           "is a lower bound.", ""]
     if rk:
         for suite, conds in rk.items():
             md += [f"**{suite}**", ""] + table(

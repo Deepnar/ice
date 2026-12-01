@@ -1,6 +1,6 @@
 # ALL RESULTS — FINAL (LSREP, LongMemEval-S, LoCoMo, BEAM) and Z4 (Mem0, A-Mem, Graphiti)
 
-Generated 2026-12-01 at commit `c7508aa` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
+Generated 2026-12-01 at commit `d41723a` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
 
 Grades: judge Muse 1.3, rubric grade-2 (correct / partial / incorrect / uncertain; ACC counts only 'correct'); synthetic grades re-graded with SOURCES filled (pre-registration revision 21). Second-model checks: GPT-6 Luna answers, Claude Haiku 5.5 judges (revision 20).
 
@@ -992,7 +992,7 @@ ER = share of questions whose every cited turn reached the prompt (turn citation
 
 ## B2b. Retrieval at k — recall, precision and NDCG of the ranked pieces (added 2026-12-01)
 
-From the saved contexts (`retrieval_at_k.py`): a piece is relevant when one of its source turns is cited by the question's answer key; ranking = each system's own order (ICE reranker score, plain vector similarity, the memory systems' search order — they return ~10). Never-said questions, long context and recent only (not rankings) left out. Precision@k is low for every system because a question cites 1–3 turns; recall and NDCG carry the comparison.
+From the saved contexts (`retrieval_at_k.py`): a piece is relevant when one of its source turns is cited by the question's answer key; ranking = each system's own order (ICE reranker score, plain vector similarity, the memory systems' search order — they return ~10). Never-said questions, long context and recent only (not rankings) left out. Precision@k is low for every system because a question cites 1–3 turns; recall and NDCG carry the comparison. **LoCoMo:** evidence = LoCoMo's own evidence ids mapped to turns; Mem0 / A-Mem / Graphiti ran LoCoMo through the earlier harness, which kept their memories as text without source turns — not computable. **LongMemEval-S:** evidence = LongMemEval's has_answer turns; ICE's stored turns are matched by text (95% map), but its codex facts — 62% of its pieces there — carry no turn link in that run and count as not relevant, so ICE's LongMemEval recall is a lower bound.
 
 **synthetic (S1–S7, S9)**
 
@@ -1013,6 +1013,21 @@ From the saved contexts (`retrieval_at_k.py`): a piece is relevant when one of i
 | Mem0 | 322 | 10 | 43.4 | 52.0 | 52.0 | 52.0 | 18.3 | 13.2 | 38.6 | 45.5 | 45.5 |
 | A-Mem | 322 | 18 | 30.2 | 40.5 | 48.5 | 49.8 | 12.5 | 9.2 | 25.4 | 30.4 | 35.0 |
 | Graphiti | 322 | 10 | 35.1 | 43.1 | 43.1 | 43.1 | 13.8 | 10.2 | 28.9 | 34.6 | 34.6 |
+
+**LoCoMo (10 conversations)**
+
+| system | questions | pieces (median) | R@5 | R@10 | R@20 | R@50 | P@5 | P@10 | NDCG@5 | NDCG@10 | NDCG@20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| ICE | 1532 | 156 | 78.4 | 83.5 | 87.6 | 90.5 | 20.2 | 11.2 | 70.5 | 72.5 | 73.9 |
+| ICE, 2K budget | 1532 | 16 | 77.9 | 83.6 | 86.3 | 86.4 | 20.1 | 11.3 | 71.0 | 73.5 | 74.5 |
+| plain vector | 1532 | 597 | 57.6 | 67.4 | 76.0 | 85.2 | 16.2 | 10.4 | 33.2 | 36.2 | 38.7 |
+
+**LongMemEval-S (100 questions)**
+
+| system | questions | pieces (median) | R@5 | R@10 | R@20 | R@50 | P@5 | P@10 | NDCG@5 | NDCG@10 | NDCG@20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| ICE | 95 | 36 | 78.2 | 85.5 | 90.5 | 90.9 | 26.5 | 14.9 | 71.8 | 75.1 | 76.8 |
+| plain vector | 95 | 112 | 76.9 | 88.4 | 94.2 | 97.0 | 31.6 | 21.1 | 53.9 | 61.1 | 64.9 |
 
 ## B3. Cost — write time per turn, prompt tokens and answer time
 
