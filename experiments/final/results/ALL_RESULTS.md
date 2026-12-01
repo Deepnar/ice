@@ -1,6 +1,6 @@
 # ALL RESULTS — FINAL (LSREP, LongMemEval-S, LoCoMo, BEAM) and Z4 (Mem0, A-Mem, Graphiti)
 
-Generated 2026-12-01 at commit `85b3958` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
+Generated 2026-12-01 at commit `21febf7` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
 
 Grades: judge Muse 1.3, rubric grade-2 (correct / partial / incorrect / uncertain; ACC counts only 'correct'); synthetic grades re-graded with SOURCES filled (pre-registration revision 21). Second-model checks: GPT-6 Luna answers, Claude Haiku 5.5 judges (revision 20).
 
@@ -1579,7 +1579,7 @@ Plus 1 maintainer slip (item-125: graded correct, the answer omits a REQUIRED na
 
 # Part E — still open
 
-- **Claim checker fix and re-run** (ROADMAP `sca-rerun`; maintainer: not now, possibly within 30 days of 2026-12-01) — the claim check shows its judge at most CLAIM_PASSAGES passages per answer, shared by all its claims; give each flagged claim its own nearest passages from the whole conversation, re-run the claim check only (answers and grades unchanged), validate it on D2's human labels first, then rerun SCA. Until then SCA is reported as the D3 range. Cost, from the calls already made:
+- **Claim checker re-check** (ROADMAP `sca-rerun`, pre-registration revision 22; BUILT 2026-12-01, the maintainer starts it Mon 7 Dec) — Muse 1.3 asked again about the flagged claims only, shown what the answerer saw as the original conversation (option 3; `claim_recheck.py plan --tokens`: 8,457 calls, 70.6M input tokens, ~$12–16), validated on D2's human labels first. Until then SCA is reported as the D3 range. The first sizing, from the calls already made (before option 3):
 
 |  | calls | list cost (OpenCode Go) | wall time at 32 calls in flight |
 |---|---|---|---|

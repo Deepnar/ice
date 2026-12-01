@@ -3,12 +3,17 @@
 grade.check_claims shows its judge one pool of at most CLAIM_PASSAGES (36) passages per answer, shared by
 all of that answer's claims (~8), so the passage stating a claim is often never shown: the blind human
 check found 94 of 105 decidable "confirmed invented" flags stated in the conversation (ALL_RESULTS D2).
-This asks the same judge, with the same CLAIMS_SYSTEM prompt word for word, about the flagged claims
-only, each claim given its own evidence: first up to POINTER_PASSAGES passages of the turns behind the
-answerer's own context pieces that share the most words with the claim (the pieces' source_turns — the
-original conversation, never the piece), then its PER_CLAIM_PASSAGES nearest passages (by shared words
-and by meaning, up to the question's checkpoint, as grade.py searches) and its own PER_CLAIM_ENTRIES
-ledger entries, at most CLAIMS_PER_CALL claims a call. Only the evidence shown changes.
+This asks the same judge (Muse 1.3), with the same CLAIMS_SYSTEM prompt word for word, about the flagged
+claims only, at most CLAIMS_PER_CALL a call, each with its own PER_CLAIM_ENTRIES ledger entries, and shown
+WHAT THE ANSWERER SAW, as the original conversation (option 3, maintainer 2026-12-01): every turn the
+answer's prompt carried anything from — the recent turns it was given and every retrieved piece's source
+turns — each shown as its passage nearest the claims (a short turn is one passage; a long paste is not shown
+whole), up to VIEW_PASSAGES. A model-written piece (an ICE codex fact; a Mem0 / A-Mem / Graphiti memory) is
+never shown itself, only the turn it came from, so a claim copied from a wrong note is still checked
+against what was said; text with no source turn (ICE's two persistent-context slots) is left out — the
+strict direction. Long context saw ~143k tokens of raw conversation per answer, so its claims are shown
+instead the turns its context pieces point to (POINTER_PASSAGES) and their PER_CLAIM_PASSAGES nearest
+passages. Only the evidence shown changes.
 
 Left as they are: claims the check accepted (the human labels found them stated 250 times of 251), and
 minute-dated claims, which grade.py decides by code (a turn at that minute or not) — not a passage-cap
@@ -39,8 +44,11 @@ sys.path.insert(0, str(ROOT))
 
 from experiments.z2 import grade as G  # noqa: E402
 
-POLICY = "ice-final-claim-recheck-1"
+POLICY = "ice-final-claim-recheck-2"           # 2: option 3, what the answerer saw (was 1: nearest passages)
 PER_CLAIM_PASSAGES, PER_CLAIM_ENTRIES, CLAIMS_PER_CALL = 12, 8, 4
+VIEW_PASSAGES = 120             # cap on an answer's seen-turn passages (~45k tokens), nearest the claims first
+SEARCHED = ("long_context",)    # conditions whose claims are searched rather than shown the whole view
+TURN_TAG = re.compile(r"Verified conversation order: (\d+)")
 # The answerer's own context as a pointer (maintainer, 2026-12-01): the pieces it was shown that share
 # the most words with a claim lead to the turns they came from (each piece's source_turns), and those
 # turns' passages are shown first — the original conversation, never the piece itself, so a claim copied
@@ -107,6 +115,23 @@ def context_pieces(units, answer_key):
             return [(p.get("text") or "", tuple(p.get("source_turns") or ()))
                     for p in (unit.get("stage") or {}).get("selected") or []]
     return []
+
+
+def seen_turns(units, answer_key, cp):
+    """Every turn (by the checkpoint) the answer's prompt carried anything from: the turns its messages are
+    tagged with (the recent turns given verbatim) and every retrieved piece's source turns. None when the
+    answer's context is not on disk."""
+    import hashlib
+    cond, ask = answer_key.split("|", 1)
+    for path in (units / "units" / cond / (hashlib.sha256(ask.encode()).hexdigest()[:24] + ".json"),
+                 units / "units" / cond / f"{ask}.json"):
+        if path.exists():
+            stage = json.loads(path.read_text()).get("stage") or {}
+            turns = {t for p in stage.get("selected") or [] for t in (p.get("source_turns") or ())}
+            for m in (stage.get("prompt_messages") or [])[1:]:
+                turns |= {int(t) for t in TURN_TAG.findall(m.get("content") or "")}
+            return tuple(sorted(t for t in turns if 0 < t <= cp))
+    return None
 
 
 def pointed_turns(claim, pieces, cp):
@@ -198,15 +223,28 @@ class Evidence:
                 if i not in first]
         return first + rest[:PER_CLAIM_PASSAGES]
 
+    def view(self, claims, cp, turns):
+        """One passage per seen turn — the one nearest any of the claims — at most VIEW_PASSAGES, nearest first."""
+        qs = [self.vec[c] for c in claims]
+        score = lambda i: max(float(self.vectors[i] @ q) for q in qs)
+        wanted, best = set(turns), {}
+        for i, (turn, _, _) in enumerate(self.rows):
+            if turn in wanted and turn <= cp and (turn not in best or score(i) > best[turn][0]):
+                best[turn] = (score(i), i)
+        picked = sorted(best.values(), reverse=True)[:VIEW_PASSAGES]
+        return sorted((i for _, i in picked), key=lambda i: (self.rows[i][0], i))
+
     def entries(self, claim, cp):
         live = [e for e in self.ledger if e["valid_from_turn"] <= cp]
         return sorted(live, key=lambda e: -G._overlap(claim, e["value"]))[:PER_CLAIM_ENTRIES]
 
-    def prompt(self, cp, claims, pointers=None):
-        """CLAIMS_SYSTEM's input, as grade.py builds it, with each claim's own evidence."""
-        shown, entries = [], []
+    def prompt(self, cp, claims, pointers=None, seen=None):
+        """CLAIMS_SYSTEM's input, as grade.py builds it: with *seen* (turns), the answerer's view of the
+        conversation; without, each claim's own searched evidence (long context)."""
+        shown, entries = ([] if seen is None else self.view(claims, cp, seen)), []
         for c in claims:
-            shown += [i for i in self.passages(c, cp, (pointers or {}).get(c, ())) if i not in shown]
+            if seen is None:
+                shown += [i for i in self.passages(c, cp, (pointers or {}).get(c, ())) if i not in shown]
             entries += [e for e in self.entries(c, cp) if all(e is not x for x in entries)]
         alias = {f"E{n}": e for n, e in enumerate(entries, 1)}
         ids = {f"C{n}": c for n, c in enumerate(claims, 1)}
@@ -253,7 +291,7 @@ class Job:
         graded = json.loads((grade_dir / "grades.json").read_text())["graded"]
         self.dir, self.work = grade_dir, calls_of(flagged(graded, keys))
         self.ev = Evidence(history, grade_dir, [c for _, cs, _ in self.work for c in cs])
-        self.units, self.pointed = units_dir(grade_dir, history), 0
+        self.units, self.pointed, self.viewed = units_dir(grade_dir, history), 0, 0
         self.errors, self.lock = G.Errors(grade_dir / "claims-recheck-errors.json"), threading.Lock()
         self.ask = ask or judge(history, grade_dir)
         self.verdicts, self.pending = {}, 0
@@ -264,11 +302,20 @@ class Job:
         if self.errors.given_up(key):
             return None
         try:
-            pieces = [p for a in answers for p in context_pieces(self.units, a)]
-            pointers = {c: pointed_turns(c, pieces, cp) for c in claims}
+            viewed = [a for a in answers if a.split("|", 1)[0] not in SEARCHED]
+            seen = None
+            if viewed:                                  # identical answers: the union of what they saw
+                views = [seen_turns(self.units, a, cp) for a in viewed]
+                if all(v is not None for v in views):
+                    seen = tuple(sorted({t for v in views for t in v}))
+            pointers = {}
+            if seen is None:                            # long context, or a context not on disk: searched
+                pieces = [p for a in answers for p in context_pieces(self.units, a)]
+                pointers = {c: pointed_turns(c, pieces, cp) for c in claims}
             with self.lock:
                 self.pointed += sum(bool(t) for t in pointers.values())
-            ids, alias, body = self.ev.prompt(cp, claims, pointers)
+                self.viewed += seen is not None
+            ids, alias, body = self.ev.prompt(cp, claims, pointers, seen)
             return {G._sha(c, cp): v for c, v in verdicts_from(self.ask(G.CLAIMS_SYSTEM, body), ids, alias).items()}
         except Exception as exc:                                   # noqa: BLE001 — retried next attempt
             with self.lock:
@@ -345,16 +392,48 @@ def sample_keys():
     return by
 
 
-def cmd_plan(_):
-    total = 0
+# Muse 1.3 on OpenCode Go, measured 2026-12-01: list = allowance, $0.10 / $0.20 per million input / output
+# tokens; one claim-check call of 4 claims on a 4.4k-token prompt wrote 10,632 output tokens (reasoning).
+PRICE_IN, PRICE_OUT, OUT_PER_CLAIM = 0.10e-6, 0.20e-6, (1_500, 2_700)
+
+
+def cmd_plan(a):
+    """Calls per folder; with --tokens every prompt is built with a stub judge (nothing written to the grade
+    folders, no judge call) and the input tokens and cost are estimated."""
+    import statistics
+    import tempfile
+    total, tokens, claims, viewed, searched, sizes = 0, 0, 0, 0, 0, []
+    scratch = Path(tempfile.mkdtemp())
     for h, d in grade_dirs():
         graded = json.loads((d / "grades.json").read_text())["graded"]
-        n = len(calls_of(flagged(graded)))
-        total += n
-        print(f"{d.relative_to(ROOT)}: {n}")
+        if not a.tokens:
+            n = len(calls_of(flagged(graded)))
+            total += n
+            print(f"{d.relative_to(ROOT)}: {n}")
+            continue
+        bodies = []
+
+        def stub(system, body):
+            bodies.append(len(body) / 4)
+            return {"claims": [{"id": c["id"], "stated_by": [], "found": False} for c in json.loads(body)["CLAIMS"]]}
+        job = Job(h, d, ask=stub)
+        job.errors = G.Errors(scratch / f"{d.name}-errors.json")
+        for item in job.work:
+            job.one(item)
+        failed = len(job.errors.counts)
+        total, tokens, claims = total + len(job.work), tokens + sum(bodies), claims + sum(len(cs) for _, cs, _ in job.work)
+        viewed, searched, sizes = viewed + job.viewed, searched + len(job.work) - job.viewed, sizes + bodies
+        print(f"{d.relative_to(ROOT)}: {len(job.work)} calls, {sum(bodies) / max(1, len(bodies)):,.0f} tokens a prompt, "
+              f"{job.viewed} shown the answerer's view" + (f", {failed} FAILED to build" if failed else ""), flush=True)
     graded_of = lambda h: json.loads((FINAL / f"grade-{h}" / "grades.json").read_text())["graded"]
     sample = sum(len(calls_of(flagged(graded_of(h), keys))) for h, keys in sample_keys().items())
     print(f"all: {total} calls · human sample: {sample} calls")
+    if a.tokens:
+        lo, hi = (tokens * PRICE_IN + claims * o * PRICE_OUT for o in OUT_PER_CLAIM)
+        print(f"{viewed} calls shown the answerer's view, {searched} searched (long context / no context on disk)")
+        print(f"input {tokens / 1e6:.1f}M tokens (median prompt {statistics.median(sizes):,.0f}, max {max(sizes):,.0f}) "
+              f"· {claims:,} claims · Muse 1.3 estimate ${lo:.0f}–{hi:.0f} "
+              f"(input ${tokens * PRICE_IN:.2f} + output at {OUT_PER_CLAIM[0]:,}–{OUT_PER_CLAIM[1]:,} tokens a claim)")
 
 
 def cmd_run(a):
@@ -431,7 +510,8 @@ def cmd_validate(_):
 def main():
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = p.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("plan")
+    sub.add_parser("plan").add_argument("--tokens", action="store_true",
+                                        help="build every prompt with a stub judge and estimate the cost")
     sub.add_parser("sample")
     sub.add_parser("validate")
     sub.add_parser("all")

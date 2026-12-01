@@ -352,14 +352,20 @@ found by §4's human check; the flagged claims are checked again.** Post-hoc, an
   is often never shown and "not found" is recorded as invented. In §4's blind sample the maintainer found
   94 of 105 decidable "confirmed invented" flags stated in the conversation; accepted claims were stated
   250 times of 251 (ALL_RESULTS D2). Every condition and system was checked the same way.
-- **The fix, one variable:** the same judge (Muse 1.3) and the same claim prompt, word for word, asked again
-  about the flagged claims only, each claim shown its own evidence — first up to 4 passages of the turns
-  behind the answerer's own context pieces that share the most words with the claim (each piece's
-  source turns: the original conversation, never the piece, so a claim copied from a wrong codex fact or
-  a system's rewritten memory is still checked against what was said), then its 12 nearest passages —
-  and 8 ledger entries, at most 4 claims a call (`experiments/final/claim_recheck.py`; whole
-  conversations were ruled out: ICE2 and B run to ~1M tokens, ~1.8B tokens over the 8,457 calls). Minute-dated claims (decided by code, not
-  the passage cap) and accepted claims are left as they are; answers and grades are unchanged.
+- **The fix, one variable — the evidence shown (option 3, decided 2026-12-01 before any re-check call):**
+  the same judge (Muse 1.3, both cloud keys) and the same claim prompt, word for word, asked again about
+  the flagged claims only, at most 4 a call, each with its 8 nearest ledger entries, and shown **what the
+  answerer saw, as the original conversation**: every turn the answer's prompt carried anything from —
+  the recent turns it was given and every retrieved piece's source turns — each as its passage nearest
+  the claims (a long paste is not shown whole), up to 120 passages. A model-written piece (an ICE codex
+  fact; a Mem0, A-Mem or Graphiti memory) is never shown itself, only the turn it came from, so a claim
+  copied from a wrong note is still checked against what was said; text with no source turn (ICE's two
+  persistent-context slots) is left out — the strict direction. **Long context** saw ~143k tokens of raw
+  conversation per answer, so its claims are shown instead the turns its context pieces point to (up to
+  4 passages) and their 12 nearest passages. Whole conversations were ruled out (ICE2 and B run to ~1M
+  tokens); so was a cheaper decision model (Jev 1.14), dropped by the maintainer. Minute-dated claims
+  (decided by code, not the passage cap) and accepted claims are left as they are; answers and grades are
+  unchanged (`experiments/final/claim_recheck.py`, policy `ice-final-claim-recheck-2`).
 - **Validated first, against a bar fixed before any re-check call:** on the human sample it must clear
   at least two thirds of the flags the maintainer marked stated and at most 3 of the 11 marked not stated;
   the full re-check (8,457 calls, FINAL + Z4 LSREP) runs only after a pass (runner stages

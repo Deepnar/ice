@@ -735,11 +735,11 @@ def part_d():
 
     res["claim_rerun_estimate"] = est = claim_rerun_estimate()
     md += ["# Part E — still open", "",
-           "- **Claim checker fix and re-run** (ROADMAP `sca-rerun`; maintainer: not now, possibly within 30 days of "
-           "2026-12-01) — the claim check shows its judge at most CLAIM_PASSAGES passages per answer, shared by all "
-           "its claims; give each flagged claim its own nearest passages from the whole conversation, re-run the "
-           "claim check only (answers and grades unchanged), validate it on D2's human labels first, then rerun "
-           "SCA. Until then SCA is reported as the D3 range. Cost, from the calls already made:", ""]
+           "- **Claim checker re-check** (ROADMAP `sca-rerun`, pre-registration revision 22; BUILT 2026-12-01, the "
+           "maintainer starts it Mon 7 Dec) — Muse 1.3 asked again about the flagged claims only, shown what the "
+           "answerer saw as the original conversation (option 3; `claim_recheck.py plan --tokens`: 8,457 calls, "
+           "70.6M input tokens, ~$12–16), validated on D2's human labels first. Until then SCA is reported as the "
+           "D3 range. The first sizing, from the calls already made (before option 3):", ""]
     md += table(["", "calls", "list cost (OpenCode Go)", "wall time at 32 calls in flight"],
                 [[r["what"], f"{r['calls']:,}", r["cost"], r["hours"]] for r in est["rows"]]) + [""]
     md += [f"Measured on the {est['measured_calls']:,} LSREP claim-check calls already made (FINAL + Z4, retries "
