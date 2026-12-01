@@ -108,3 +108,19 @@ experiments/paper/arxiv/*.pdf
 experiments/paper/**/*.fls
 experiments/paper/**/*.blg
 experiments/paper/arxiv_upload.zip
+
+# papers 2 and 3 build outputs (canonical sources tracked; PDFs built by experiments/paper_shared/build.sh)
+experiments/paper2/*.log
+experiments/paper2/*.out
+experiments/paper2/*.fls
+experiments/paper2/*.fdb_latexmk
+experiments/paper2/*.blg
+experiments/paper2/*.bbl
+experiments/paper2/*.pdf
+experiments/paper3/*.log
+experiments/paper3/*.out
+experiments/paper3/*.fls
+experiments/paper3/*.fdb_latexmk
+experiments/paper3/*.blg
+experiments/paper3/*.bbl
+experiments/paper3/*.pdf
