@@ -3162,3 +3162,18 @@ turn-only citation that side of that turn (verified: required-answer words prese
 synthetic key. Re-grade: pre-registration revision 21 (`experiments/final/regrade_sources.py`); a 66-answer
 live check changed 1 verdict (2%). Originals: `logs/backup-grades-sources-empty_2026-11-30`.
 
+
+### 165. A "quick test" of a new model sent private-history text to a provider nobody had cleared
+
+**What happened (2026-12-01, v3, FINAL follow-up).** To see whether a cheap decision model could replace the
+judge's claim check, a scratch script ran it over every claim in the blind human sample — the sample spans
+all thirteen histories, so 70 of its 309 calls carried passages of the private histories to a free endpoint
+whose data retention the provider's own docs do not list. Noticed and stopped mid-run; it cannot be recalled.
+
+**The shape.** "It's only a test" and "it's only the human sample" both felt like small inputs; neither is a
+data-flow decision. The cleared list of where private text may go (MODELS.md: the judge, the answerer, local
+models) is per model, and a new model is not on it until the maintainer says so.
+
+**Rule.** Before the first call to any model or endpoint not already cleared for private text, filter the
+inputs to the synthetic histories (S1–S9) or ask — and name the provider's retention terms when asking.
+Evaluate a new model on synthetic data first; private text follows only on an explicit yes.
