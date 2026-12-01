@@ -734,6 +734,29 @@ def part_d():
                     [[p, second_human[p].get("n"), pct(second_human[p].get("agreement")), second_human[p].get("kappa")]
                      for p in ("second_vs_maintainer", "second_vs_muse", "maintainer_vs_muse")]) + [""]
 
+    mg = HUMAN / "second" / "model-grades.csv"
+    if mg.exists():
+        import csv
+        rows = list(csv.DictReader(mg.open()))
+        known = {i for v in REFERENCE_ERRORS.values() for i in v}
+        advice = {i for i, k in key.items() if k["stratum"] == "never_said" and
+                  re.search(r"NEG(\d+)", k["key"]) and int(re.search(r"NEG(\d+)", k["key"]).group(1)) in
+                  ADVICE_NEGATIVES.get(k["history"], ())}
+        unsure = [r["item_id"] for r in rows if r["grade"] == "uncertain"]
+        graded = [r for r in rows if r["grade"] in ("correct", "partial", "incorrect")]
+        same = sum(1 for r in graded if (r["grade"] == "correct") == ((verdicts.get(r["item_id"]) or {}).get("grade") == "correct"))
+        res["model_third_grader"] = dict(model="ChatGPT free tier (model not identified)", items=len(rows),
+                                         graded=len(graded), agree_with_maintainer=same, uncertain=unsure)
+        md += ["**A third grader — a model, not a person** (ChatGPT's free tier, model not identified; given the second "
+               f"grader's page, {len(rows)} synthetic answers). It graded {len(graded)}, all 'correct', agreeing with the "
+               f"maintainer on {same} of them (and with Muse) — no disagreement case, so no κ. It called {len(unsure)} "
+               "'uncertain', and they are exactly the flawed questions this check found: "
+               f"{sum(i in advice for i in unsure)} advice-type never-said questions (D4), "
+               f"{sum(i in known for i in unsure)} wrong references (D5), and "
+               f"{len(unsure) - sum(i in advice or i in known for i in unsure)} whose answer key contradicts its own "
+               "source (item-036). Its claim labels are not usable: it never answered 'not stated'. Reported as an "
+               "outside model's corroboration of D4/D5, never as a second human.", ""]
+
     labels = claim_labels(key, items, verdicts)
     tally = collections.Counter((v == "confirmed_invented", lab) for _, v, lab, _ in labels)
     inv = [(lab, w) for _, v, lab, w in labels if v == "confirmed_invented" and lab in ("stated", "not_stated")]

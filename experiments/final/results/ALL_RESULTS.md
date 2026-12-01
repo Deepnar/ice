@@ -1,6 +1,6 @@
 # ALL RESULTS — FINAL (LSREP, LongMemEval-S, LoCoMo, BEAM) and Z4 (Mem0, A-Mem, Graphiti)
 
-Generated 2026-12-01 at commit `110efbd` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
+Generated 2026-12-01 at commit `846c777` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
 
 Grades: judge Muse 1.3, rubric grade-2 (correct / partial / incorrect / uncertain; ACC counts only 'correct'); synthetic grades re-graded with SOURCES filled (pre-registration revision 21). Second-model checks: GPT-6 Luna answers, Claude Haiku 5.5 judges (revision 20).
 
@@ -1533,6 +1533,8 @@ Most of the three-grade gap is the never-said advice questions (D4): the judge s
 | all | 88.0% (κ 0.6731, n 158) | 82.3% (κ 0.5334, n 158) | 91.8% (κ 0.8044, n 158) |
 
 Muse, the judge of record, agrees with the maintainer more than Haiku does (all answers 88.0% vs 82.3%; the gap is the never-said answers), and the two judges agree with each other on 91.8% — the choice of judge moves few verdicts.
+
+**A third grader — a model, not a person** (ChatGPT's free tier, model not identified; given the second grader's page, 50 synthetic answers). It graded 40, all 'correct', agreeing with the maintainer on 40 of them (and with Muse) — no disagreement case, so no κ. It called 10 'uncertain', and they are exactly the flawed questions this check found: 6 advice-type never-said questions (D4), 3 wrong references (D5), and 1 whose answer key contradicts its own source (item-036). Its claim labels are not usable: it never answered 'not stated'. Reported as an outside model's corroboration of D4/D5, never as a second human.
 
 ## D2. The claim checker — its 'invented' flags against the maintainer
 

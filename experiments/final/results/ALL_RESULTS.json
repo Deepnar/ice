@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-01",
- "commit": "110efbd",
+ "commit": "846c777",
  "version": "v3",
  "part_a": {
   "final-report": {
@@ -28734,6 +28734,24 @@
    }
   },
   "second_human": null,
+  "model_third_grader": {
+   "model": "ChatGPT free tier (model not identified)",
+   "items": 50,
+   "graded": 40,
+   "agree_with_maintainer": 40,
+   "uncertain": [
+    "item-059",
+    "item-031",
+    "item-069",
+    "item-137",
+    "item-102",
+    "item-150",
+    "item-036",
+    "item-015",
+    "item-083",
+    "item-053"
+   ]
+  },
   "claims": {
    "checker_by_human": {
     "accepted|cant_tell": 35,
@@ -30691,11 +30709,11 @@
    "not_answered": 39,
    "no_verdict": 0,
    "by_history": {
+    "SW": 1,
     "B": 4,
     "LAP": 1,
-    "A": 1,
     "ICE2": 2,
-    "SW": 1
+    "A": 1
    },
    "passages": 40,
    "entries": 16,
