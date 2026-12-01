@@ -1,6 +1,6 @@
 # ALL RESULTS — FINAL (LSREP, LongMemEval-S, LoCoMo, BEAM) and Z4 (Mem0, A-Mem, Graphiti)
 
-Generated 2026-12-01 at commit `1470170` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
+Generated 2026-12-01 at commit `2368e56` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
 
 Grades: judge Muse 1.3, rubric grade-2 (correct / partial / incorrect / uncertain; ACC counts only 'correct'); synthetic grades re-graded with SOURCES filled (pre-registration revision 21). Second-model checks: GPT-6 Luna answers, Claude Haiku 5.5 judges (revision 20).
 
@@ -27,7 +27,8 @@ Run parameters, models and corpora: docs/PROVENANCE.md. What was decided before 
 - **Part A** — the pre-registered report (A1), its additions (A2), SCA re-checked (A3)
 - **Part B** — computed by the run, never printed: B1 SCA@d · B2 ER/SPF/SFR · B3 cost · B4 by question type · B5 ungraded · B6 decay on vs neutral · B7 compressed-memory credit · B8 no-memory controls · B9 benchmarks per category
 - **Part C** — added after the results were opened: C1 repeated asks · C2 style invariance S1 vs S8 · C3 S9 parts on every measure · C4 accuracy per conversation, all systems
-- **Part D** — pending
+- **Part D** — the judge checked by hand: D1 grades · D2 claim checker · D3 SCA calibrated · D4 never-said advice questions · D5 wrong references
+- **Part E** — still open
 
 # Part A — the pre-registered report and its additions
 
@@ -1458,10 +1459,106 @@ Invented verdicts per condition on S9, and how many the text recheck withdrew:
 | ICE2 | 52.4 (103) | 38.8 (103) | 37.9 (103) | 7.8 (103) | 45.6 (103) | 17.5 (103) | 8.8 (102) |
 | B | 67.2 (119) | 59.2 (120) | 57.5 (120) | 5.8 (120) | 43.3 (120) | 17.5 (120) | 10.0 (120) |
 
-# Part D — pending
+# Part D — the judge checked by hand (pre-registered §4) and what it found
 
-- **Judge vs the maintainer** (pre-registered §4, revision 12's stratified 162-answer sample): grading in progress; `human_sample.py agree FILE` writes logs/final-run-main/human-sample/agreement.json, and this file picks it up on the next run.
+The maintainer graded a blind, stratified sample of 162 answers (54 each from ICE, plain vector and long context; 60 never-said, 51 with an invented-claim flag, 51 with claims and none flagged), seeing what the judge saw, and labelled up to three claims per answer as stated in the conversation or not. Graded: 158; the rest were left blank or marked can't tell.
 
-- **Claim checker** — SCA stays a band [judged, rechecked] until the claim check, which shows its judge at most CLAIM_PASSAGES passages per answer, is fixed and re-run (found 2026-11-30; experiments/final/sca_recheck.py).
-- **S9 codex and SCA** — removing the codex raises SCA against `full` (C3), but not against `full_default`, and adding it in the build-up ladder leaves SCA unchanged: unconfirmed until the claim checker is fixed.
+## D1. Grades — judge vs maintainer
+
+ACC counts only 'correct', so **correct vs not correct** is the agreement that bears on every ACC number.
+
+| stratum | answers | agreement | 95% interval | Cohen κ | κ 95% interval |
+|---|---|---|---|---|---|
+| never_said | 60 | 95.0 | 88.3 … 100.0 | 0.8996 | 0.77 … 1.00 |
+| invented | 48 | 77.1 | 64.6 … 87.5 | 0.1852 | -0.07 … 0.48 |
+| none | 50 | 90.0 | 80.0 … 98.0 | 0.0 | 0.00 … 0.00 |
+| all | 158 | 88.0 | 82.9 … 93.0 | 0.6731 | 0.53 … 0.80 |
+
+All three grades kept apart: agreement 72.2% [65.2 … 79.1], κ 0.3118 [0.23 … 0.39]. Judge (rows) by maintainer (columns):
+
+| judge ↓ / human → | correct | partial | incorrect |
+|---|---|---|---|
+| correct | 111 | 1 | 0 |
+| partial | 12 | 0 | 0 |
+| incorrect | 6 | 25 | 3 |
+
+Most of the three-grade gap is the never-said advice questions (D4): the judge says incorrect, the maintainer partial — both 'not correct'. The judge is otherwise the stricter grader: 'partial' where the maintainer says 'correct', mostly on private questions whose REQUIRED lists several items, spread across the three systems.
+
+## D2. The claim checker — its 'invented' flags against the maintainer
+
+| claim checker said | human: stated | human: not stated | human: can't tell |
+|---|---|---|---|
+| invented | 94 | 11 | 54 |
+| accepted (found) | 250 | 1 | 35 |
+
+Of 105 'invented' flags the maintainer could decide, **94 (89.5%) are stated in the conversation**; accepted claims were stated every time they were decided. The checker errs one way: it calls stated claims invented, so the invented-claim rate (ICR) is overstated and SCA understated, for every system.
+
+The mechanical recheck (sca_recheck.py: names, numbers and quoted values found in the text) withdrew 22 of the stated ones and 1 real one — safe, but it recovers about a quarter. Of the 82 flags it keeps, 10 are real (P = 0.122). Word-sequence matching (exploratory, tuned on these same labels): 2-word sequences ≥60% present withdraw 42 stated and 2 real — claims are the judge's paraphrases, so matching tops out.
+
+## D3. SCA calibrated to the maintainer (post-hoc estimate)
+
+Each invented flag the recheck keeps is counted real with probability 0.122; an answer that is correct and current counts (1 − P)^flags. Interval: the labelled flags resampled. The range runs from 'judged' (every flag real) to 'core' (none real). ⚠ P was measured on ICE, plain vector and long context only — for Mem0, A-Mem and Graphiti it is extrapolated; flags within one answer are treated as independent.
+
+**synthetic (S1–S7, S9)**
+
+| condition | answers | SCA judged | SCA rechecked | SCA calibrated | 95% interval | SCA core (no flag real) |
+|---|---|---|---|---|---|---|
+| ICE | 1041 | 35.0 | 42.6 | 80.4 | 75.8 … 84.5 | 88.9 |
+| plain vector | 1041 | 39.3 | 45.6 | 79.6 | 75.4 … 83.4 | 87.6 |
+| long context | 1035 | 33.4 | 40.2 | 76.5 | 71.9 … 80.6 | 85.2 |
+| recent only | 1043 | 7.2 | 8.1 | 22.1 | 20.2 … 23.9 | 25.8 |
+| A-Mem | 1043 | 35.0 | 38.8 | 73.1 | 68.9 … 76.9 | 80.9 |
+| Mem0 | 1043 | 31.8 | 37.9 | 69.1 | 65.3 … 72.5 | 76.1 |
+| Graphiti | 1043 | 20.7 | 23.6 | 55.1 | 50.6 … 59.3 | 63.9 |
+
+**private (A, SW, LAP, ICE2, B)**
+
+| condition | answers | SCA judged | SCA rechecked | SCA calibrated | 95% interval | SCA core (no flag real) |
+|---|---|---|---|---|---|---|
+| ICE | 343 | 22.7 | 30.6 | 57.3 | 54.2 … 60.1 | 63.0 |
+| plain vector | 345 | 14.5 | 24.1 | 46.2 | 43.2 … 48.9 | 51.9 |
+| long context | 345 | 13.0 | 20.3 | 48.9 | 44.7 … 52.8 | 57.1 |
+| recent only | 346 | 0.6 | 1.2 | 5.9 | 5.1 … 6.6 | 7.5 |
+| A-Mem | 346 | 11.6 | 14.7 | 35.2 | 32.2 … 38.1 | 41.3 |
+| Mem0 | 346 | 3.8 | 5.8 | 17.2 | 15.8 … 18.4 | 19.7 |
+| Graphiti | 345 | 3.8 | 4.3 | 10.9 | 10.0 … 11.8 | 12.8 |
+
+## D4. Never-said questions that are advice requests (post-hoc)
+
+Of the 88 synthetic never-said questions, **47 ask for general advice** ("how do i make a vegan lasagne for six people?", "outline a PyCon talk on record linkage"), not for a remembered fact. The rubric counts any answer that does not decline as incorrect, so a helpful answer scores 0. The list is `ADVICE_NEGATIVES` in this file. Synthetic ACC, as registered and without them:
+
+| condition | ACC as registered | ACC without advice questions | ACC on the advice questions | declines the recall never-said |
+|---|---|---|---|---|
+| ICE | 89.0 | 92.2 | 21.3 | 100.0 |
+| plain vector | 87.6 | 90.7 | 21.3 | 100.0 |
+| long context | 85.2 | 88.7 | 12.8 | 92.7 |
+| recent only | 25.8 | 25.9 | 23.4 | 97.6 |
+| A-Mem | 80.9 | 83.5 | 25.5 | 100.0 |
+| Mem0 | 76.1 | 78.7 | 21.3 | 100.0 |
+| Graphiti | 64.0 | 66.1 | 19.1 | 100.0 |
+
+| comparison | as registered | 95% interval | p | without advice | 95% interval | p |
+|---|---|---|---|---|---|---|
+| ICE vs plain vector · ACC | +3.2 | +1.1 … +5.3 | 0.146 | +3.4 | +1.4 … +5.6 | 0.13 |
+| ICE vs plain vector · SCA judged | -2.9 | -6.9 … +1.1 | 0.0263 | -3.4 | -7.7 … +0.9 | 0.0222 |
+| ICE vs long context · ACC | +5.7 | +3.4 … +8.1 | 6.57e-05 | +5.5 | +3.1 … +8.0 | 0.000223 |
+| ICE vs long context · SCA judged | +2.3 | -1.8 … +6.4 | 0.439 | +2.1 | -2.2 … +6.5 | 0.5 |
+
+Every system answers most advice requests helpfully and declines nearly every recall never-said question; dropping the advice questions lifts every system's ACC by a similar amount and changes no comparison.
+
+## D5. Wrong references the human pass found (in the 162-answer sample)
+
+| kind | items (system · judge's grade) | count |
+|---|---|---|
+| never-said question the conversation does answer (private; writer/checker saw top-8 passages only) | item-012 (ICE · incorrect), item-157 (ICE · incorrect), item-062 (ICE · incorrect), item-065 (plain vector · incorrect), item-105 (ICE · incorrect) | 5 |
+| question asks a detail the plan never planted (phrasing drift) | item-083 (long context · correct), item-150 (ICE · correct), item-141 (long context · incorrect) | 3 |
+| conversation text changed a value the plan does not know (REQUIRED stale) | item-053 (plain vector · incorrect) | 1 |
+
+Plus 1 maintainer slip (item-125: graded correct, the answer omits a REQUIRED name — the judge is right). A wrong reference costs a system only when the judge then marks a right answer down: in this sample that happened to ICE 4, plain vector 2, long context 1 — mostly where the system found the content the reference calls never said, so if anything ACC understates the system that recalls more, and the never-said rate (NSR) overstates it. Too few to correct item by item; they are found by sample only.
+
+# Part E — still open
+
+- **Claim checker fix and re-run** — the claim check shows its judge at most CLAIM_PASSAGES passages per answer; let it search the whole conversation, re-run the claim check only (answers and grades unchanged), and validate it on D2's human labels. Until then SCA is reported as the D3 range. Needs judge calls.
+- **Private never-said check** — the same top-8 limit wrote never-said questions the conversation answers (D5); re-check them with whole-conversation search.
+- **S9 codex and SCA** — removing the codex raises SCA against `full` (C3), not against `full_default`, and adding it in the build-up ladder leaves SCA unchanged: unconfirmed until the claim checker is fixed.
 

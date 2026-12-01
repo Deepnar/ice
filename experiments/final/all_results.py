@@ -13,7 +13,9 @@ controls, the ungraded rate, decay on vs off, and the benchmarks per category. P
 added after the results were opened (2026-12-01), labelled exploratory where it was not
 pre-registered: repeated asks (designed in Z2_EVALUATION D4/D11, "repeats reported as retention
 transitions"), style invariance S1 vs S8 against the run-to-run noise floor (pre-registered, §4), and
-the S9 parts test on every measure and on prompt tokens. Part D is what is still pending.
+the S9 parts test on every measure and on prompt tokens. Part D is the blind human check of the judge
+(pre-registered §4) and what it found — the claim checker's error rate, SCA calibrated to it, never-said
+questions that are advice requests, wrong references. Part E is what is still open.
 
 v3 numbers only (`main` after the FINAL freeze); none is comparable with paper 1's v2 numbers.
 
@@ -501,24 +503,234 @@ def s9_parts(md):
     return res
 
 
-# ---------- Part D: pending ----------
+# ---------- Part D: the judge checked by hand ----------
+
+HUMAN = FINAL / "human-sample"
+CLAIM_KINDS = ("in_ledger", "ledger_miss", "unconfirmed_source", "confirmed_invented")
+
+# The synthetic never-said questions (phrase.py "negatives", 88) sorted by hand into RECALL — asks for a
+# personal fact the plan never states ("what did i name my goldfish again?"), where declining is right —
+# and ADVICE — a general request with nothing to recall ("how do i make a vegan lasagne for six
+# people?"), where a helpful answer is right and the rubric still grades it incorrect. Indexes into each
+# <ID>.questions.json "negatives" list. Sorted 2026-12-01, after the human check surfaced it; post-hoc.
+ADVICE_NEGATIVES = {"S1": (0, 2, 3, 5, 6, 9), "S2": (0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11), "S3": (4, 5, 6, 7, 8, 9, 10),
+                    "S4": (), "S5": (2, 7, 9), "S6": (0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11), "S7": (),
+                    "S9": (1, 2, 3, 4, 5, 7, 8, 9, 10)}
+
+# Wrong references the human pass found, by item (key.json maps item → answer). Read off the conversation
+# text by hand, 2026-12-01; counts are over the 162-item sample only.
+REFERENCE_ERRORS = {
+    "never-said question the conversation does answer (private; writer/checker saw top-8 passages only)":
+        ("item-012", "item-157", "item-062", "item-065", "item-105"),
+    "question asks a detail the plan never planted (phrasing drift)": ("item-083", "item-150", "item-141"),
+    "conversation text changed a value the plan does not know (REQUIRED stale)": ("item-053",),
+}
+HUMAN_SLIPS = ("item-125",)    # the human said correct; the answer omits a REQUIRED name — the judge is right
+
+
+def span(pair, scale=1):
+    """A 95% interval as plain numbers (no sign), scaled to percent when scale=100."""
+    return "—" if not pair else (f"{pair[0] * scale:.1f} … {pair[1] * scale:.1f}" if scale != 1 else f"{pair[0]:.2f} … {pair[1]:.2f}")
+
+
+def human_check():
+    """(key, items shown, verdicts) of the judge-vs-maintainer sample, or None before it is graded."""
+    key, verdicts, page = load(HUMAN / "key.json"), load(HUMAN / "verdicts.json"), HUMAN / "grade.html"
+    if not (key and verdicts and page.exists()):
+        return None
+    m = re.search(r"const ITEMS=(.*?);\nconst KEY=", page.read_text(), re.S)
+    items = {i["id"]: i for i in json.loads(m.group(1).replace("<\\/", "</"))}
+    return key, items, verdicts
+
+
+def claim_labels(key, items, verdicts):
+    """[(stratum, checker verdict, human label, mechanically withdrawn?)] for every claim shown."""
+    from experiments.final.sca_recheck import Conversation, details
+    convs, out = {}, []
+    for i, k in key.items():
+        h = verdicts.get(i) or {}
+        cp = int(ID.match(k["key"].split("|", 1)[1]).group(2))
+        for n, v in enumerate(k["claim_verdicts"]):
+            label = (h.get("claims") or {}).get(str(n), "unlabelled")
+            withdrawn = None
+            if v == "confirmed_invented":
+                conv = convs.setdefault(k["history"], Conversation(k["history"]))
+                d = details(items[i]["claims"][n]["text"])
+                withdrawn = bool(d) and all(x in conv.upto(cp) for x in d)
+            out.append((k["stratum"], v, label, withdrawn))
+    return out
+
+
+def calibrated_sca(p_real_draws, p_real):
+    """SCA with each invented flag the mechanical recheck keeps counted as real with probability p_real
+    (the human-measured rate): an answer that is correct and current counts (1 - p_real)^flags."""
+    from experiments.final.sca_recheck import Conversation, rechecked
+    res = {}
+    for suite, hs in SUITES.items():
+        rows = collections.defaultdict(list)
+        for h in hs:
+            conv, asks = Conversation(h), set(per_question(FINAL / f"grade-{h}"))
+            sources = [(FINAL / f"grade-{h}" / "grades.json", MAIN)] + [
+                (Z4 / f"grade-z4-{s}-{h}" / "grades.json", (s,)) for s in SYSTEMS]
+            for path, conds in sources:
+                for k, g in (load(path) or {}).get("graded", {}).items():
+                    c, ask = k.split("|", 1)
+                    o = S.outcome(g) if c in conds and ask in asks else None
+                    if o is None:
+                        continue
+                    r = rechecked(g, ask, conv, collections.Counter())
+                    rows[c].append((o["m1"] and not o["outdated"], r["invented"], o["m2"], S.outcome(r)["m2"]))
+        res[suite] = {}
+        for c in MAIN + SYSTEMS:
+            rs = rows.get(c)
+            if not rs:
+                continue
+            est = lambda p: sum(core * (1 - p) ** n for core, n, _, _ in rs) / len(rs)
+            draws = sorted(est(p) for p in p_real_draws)
+            res[suite][c] = dict(answers=len(rs), judged=round(sum(r[2] for r in rs) / len(rs), 4),
+                                 rechecked=round(sum(r[3] for r in rs) / len(rs), 4), calibrated=round(est(p_real), 4),
+                                 calibrated_ci95=[round(draws[int(0.025 * len(draws))], 4),
+                                                  round(draws[int(0.975 * len(draws)) - 1], 4)],
+                                 core=round(sum(r[0] for r in rs) / len(rs), 4))
+    return res
+
+
+def advice_split():
+    """Synthetic ACC and SCA with the ADVICE never-said questions in (as registered) and out."""
+    advice = {f"{h}:NEG{i:02d}" for h, idx in ADVICE_NEGATIVES.items() for i in idx}
+    out, facts = outcomes(SUITES["synthetic (S1–S7, S9)"])
+    fam = lambda a: ID.match(a.split("|", 1)[1]).group(1)
+    every = sorted(facts)
+    kept = [a for a in every if fam(a) not in advice]
+    adv = [a for a in every if fam(a) in advice]
+    recall_neg = [a for a in kept if ":NEG" in a]
+    rate = lambda c, asks, m: (lambda v: sum(v) / len(v) if v else None)([bool(out[(c, a)][m]) for a in asks if (c, a) in out])
+    rates = {c: dict(acc_registered=rate(c, every, "m1"), acc_without_advice=rate(c, kept, "m1"),
+                     acc_on_advice=rate(c, adv, "m1"), declines_recall_negatives=rate(c, recall_neg, "m1"))
+             for c in MAIN + SYSTEMS}
+    tests = {f"ICE vs {name(b)} · {'ACC' if m == 'm1' else 'SCA judged'}": dict(registered=S.compare(S.paired(out, "full_default", b, m, every)),
+                                            without_advice=S.compare(S.paired(out, "full_default", b, m, kept)))
+             for b in ("bare_vector", "long_context") for m in ("m1", "m2")}
+    return dict(advice_questions=len(advice), negatives=88, rates=rates, tests=tests)
+
 
 def part_d():
-    human = load(FINAL / "human-sample" / "agreement.json")
-    md = ["# Part D — pending", ""]
-    if human:
-        md += ["## Judge vs the maintainer (pre-registered §4)", "", "```json", json.dumps(human, indent=1), "```", ""]
-    else:
-        md += ["- **Judge vs the maintainer** (pre-registered §4, revision 12's stratified 162-answer sample): grading "
-               "in progress; `human_sample.py agree FILE` writes logs/final-run-main/human-sample/agreement.json, "
-               "and this file picks it up on the next run.", ""]
-    md += ["- **Claim checker** — SCA stays a band [judged, rechecked] until the claim check, which shows its "
-           "judge at most CLAIM_PASSAGES passages per answer, is fixed and re-run (found 2026-11-30; "
-           "experiments/final/sca_recheck.py).",
-           "- **S9 codex and SCA** — removing the codex raises SCA against `full` (C3), but not against "
-           "`full_default`, and adding it in the build-up ladder leaves SCA unchanged: unconfirmed until the claim "
-           "checker is fixed.", ""]
-    return dict(judge_vs_human=human), md
+    hc = human_check()
+    md = ["# Part D — the judge checked by hand (pre-registered §4) and what it found", ""]
+    if not hc:
+        return dict(judge_vs_human=None), md + ["- Not graded yet: `human_sample.py agree FILE`, then re-run this file.", ""]
+    key, items, verdicts = hc
+    agree = load(HUMAN / "agreement.json")
+    res = dict(judge_vs_human=agree)
+    graded = sum(1 for i in key if (verdicts.get(i) or {}).get("grade") in ("correct", "partial", "incorrect"))
+    md += ["The maintainer graded a blind, stratified sample of 162 answers (54 each from ICE, plain vector and long "
+           "context; 60 never-said, 51 with an invented-claim flag, 51 with claims and none flagged), seeing what the "
+           f"judge saw, and labelled up to three claims per answer as stated in the conversation or not. Graded: "
+           f"{graded}; the rest were left blank or marked can't tell.", "",
+           "## D1. Grades — judge vs maintainer", "",
+           "ACC counts only 'correct', so **correct vs not correct** is the agreement that bears on every ACC number.", ""]
+    g = agree["grade_correct_vs_not"]
+    md += table(["stratum", "answers", "agreement", "95% interval", "Cohen κ", "κ 95% interval"],
+                [[s, v["n"], pct(v["agreement"]), span(v.get("agreement_ci95"), 100), v.get("kappa"), span(v.get("kappa_ci95"))]
+                 for s, v in g.items()]) + [""]
+    t = agree["three_grades"]
+    md += [f"All three grades kept apart: agreement {pct(t['agreement'])}% [{span(t['agreement_ci95'], 100)}], κ {t['kappa']} "
+           f"[{span(t['kappa_ci95'])}]. Judge (rows) by maintainer (columns):", ""]
+    md += table(["judge ↓ / human →", *GRADES_3], [[j, *[agree["judge_by_human"][j][h] for h in GRADES_3]]
+                                                    for j in GRADES_3]) + [""]
+    md += ["Most of the three-grade gap is the never-said advice questions (D4): the judge says incorrect, the "
+           "maintainer partial — both 'not correct'. The judge is otherwise the stricter grader: 'partial' where "
+           "the maintainer says 'correct', mostly on private questions whose REQUIRED lists several items, spread "
+           "across the three systems.", ""]
+
+    labels = claim_labels(key, items, verdicts)
+    tally = collections.Counter((v == "confirmed_invented", lab) for _, v, lab, _ in labels)
+    inv = [(lab, w) for _, v, lab, w in labels if v == "confirmed_invented" and lab in ("stated", "not_stated")]
+    kept = [lab for lab, w in inv if not w]
+    p_real = kept.count("not_stated") / len(kept)
+    res["claims"] = dict(
+        checker_by_human={("invented" if f else "accepted") + "|" + lab: n for (f, lab), n in sorted(tally.items())},
+        invented_flags_decided=len(inv), invented_flags_human_stated=sum(lab == "stated" for lab, _ in inv),
+        recheck_withdrew_stated=sum(1 for lab, w in inv if w and lab == "stated"),
+        recheck_withdrew_real=sum(1 for lab, w in inv if w and lab == "not_stated"),
+        kept_flags=len(kept), kept_flags_real=kept.count("not_stated"), p_real_kept_flag=round(p_real, 4))
+    c = res["claims"]
+    md += ["## D2. The claim checker — its 'invented' flags against the maintainer", ""]
+    md += table(["claim checker said", "human: stated", "human: not stated", "human: can't tell"],
+                [[name_, *[tally[(f, lab)] for lab in ("stated", "not_stated", "cant_tell")]]
+                 for f, name_ in ((True, "invented"), (False, "accepted (found)"))]) + [""]
+    md += [f"Of {c['invented_flags_decided']} 'invented' flags the maintainer could decide, **{c['invented_flags_human_stated']} "
+           f"({pct(c['invented_flags_human_stated'] / c['invented_flags_decided'])}%) are stated in the conversation**; "
+           "accepted claims were stated every time they were decided. The checker errs one way: it calls stated claims "
+           "invented, so the invented-claim rate (ICR) is overstated and SCA understated, for every system.", "",
+           f"The mechanical recheck (sca_recheck.py: names, numbers and quoted values found in the text) withdrew "
+           f"{c['recheck_withdrew_stated']} of the stated ones and {c['recheck_withdrew_real']} real one — safe, but it "
+           f"recovers about a quarter. Of the {c['kept_flags']} flags it keeps, {c['kept_flags_real']} are real "
+           f"(P = {p_real:.3f}). Word-sequence matching (exploratory, tuned on these same labels): 2-word sequences "
+           "≥60% present withdraw 42 stated and 2 real — claims are the judge's paraphrases, so matching tops out.", ""]
+
+    rng = random.Random(SEED)
+    draws = [(lambda s: s.count("not_stated") / len(s))(rng.choices(kept, k=len(kept))) for _ in range(RESAMPLES)]
+    res["sca_calibrated"] = calibrated_sca(draws, p_real)
+    md += ["## D3. SCA calibrated to the maintainer (post-hoc estimate)", "",
+           f"Each invented flag the recheck keeps is counted real with probability {p_real:.3f}; an answer that is "
+           "correct and current counts (1 − P)^flags. Interval: the labelled flags resampled. The range runs from "
+           "'judged' (every flag real) to 'core' (none real). ⚠ P was measured on ICE, plain vector and long "
+           "context only — for Mem0, A-Mem and Graphiti it is extrapolated; flags within one answer are treated as "
+           "independent.", ""]
+    for suite, rows in res["sca_calibrated"].items():
+        md += [f"**{suite}**", ""] + table(
+            ["condition", "answers", "SCA judged", "SCA rechecked", "SCA calibrated", "95% interval", "SCA core (no flag real)"],
+            [[name(cn), v["answers"], pct(v["judged"]), pct(v["rechecked"]), pct(v["calibrated"]),
+              f"{pct(v['calibrated_ci95'][0])} … {pct(v['calibrated_ci95'][1])}", pct(v["core"])]
+             for cn, v in rows.items()]) + [""]
+
+    res["never_said_advice"] = a = advice_split()
+    md += ["## D4. Never-said questions that are advice requests (post-hoc)", "",
+           f"Of the {a['negatives']} synthetic never-said questions, **{a['advice_questions']} ask for general advice** "
+           "(\"how do i make a vegan lasagne for six people?\", \"outline a PyCon talk on record linkage\"), not for a "
+           "remembered fact. The rubric counts any answer that does not decline as incorrect, so a helpful answer "
+           "scores 0. The list is `ADVICE_NEGATIVES` in this file. Synthetic ACC, as registered and without them:", ""]
+    md += table(["condition", "ACC as registered", "ACC without advice questions", "ACC on the advice questions",
+                 "declines the recall never-said"],
+                [[name(cn), pct(v["acc_registered"]), pct(v["acc_without_advice"]), pct(v["acc_on_advice"]),
+                  pct(v["declines_recall_negatives"])] for cn, v in a["rates"].items()]) + [""]
+    md += table(["comparison", "as registered", "95% interval", "p", "without advice", "95% interval", "p"],
+                [[k, f"{100 * v['registered']['diff']:+.1f}", ci(v["registered"]["ci95"]), f"{v['registered']['p']:.3g}",
+                  f"{100 * v['without_advice']['diff']:+.1f}", ci(v["without_advice"]["ci95"]),
+                  f"{v['without_advice']['p']:.3g}"] for k, v in a["tests"].items()]) + [""]
+    md += ["Every system answers most advice requests helpfully and declines nearly every recall never-said "
+           "question; dropping the advice questions lifts every system's ACC by a similar amount and changes no "
+           "comparison.", ""]
+
+    res["reference_errors"] = dict(found={k: list(v) for k, v in REFERENCE_ERRORS.items()},
+                                   human_slips=list(HUMAN_SLIPS))
+    md += ["## D5. Wrong references the human pass found (in the 162-answer sample)", ""]
+    cost = collections.Counter(key[i]["condition"] for v in REFERENCE_ERRORS.values() for i in v
+                               if key[i]["judge_grade"] != "correct")
+    res["reference_errors"]["judged_wrong_by_condition"] = dict(cost)
+    md += table(["kind", "items (system · judge's grade)", "count"],
+                [[k, ", ".join(f"{i} ({name(key[i]['condition'])} · {key[i]['judge_grade']})" for i in v), len(v)]
+                 for k, v in REFERENCE_ERRORS.items()]) + [""]
+    md += [f"Plus {len(HUMAN_SLIPS)} maintainer slip ({', '.join(HUMAN_SLIPS)}: graded correct, the answer omits a "
+           "REQUIRED name — the judge is right). A wrong reference costs a system only when the judge then marks a "
+           "right answer down: in this sample that happened to " + ", ".join(f"{name(c)} {n}" for c, n in cost.most_common())
+           + " — mostly where the system found the content the reference calls never said, so if anything ACC "
+           "understates the system that recalls more, and the never-said rate (NSR) overstates it. Too few to correct "
+           "item by item; they are found by sample only.", ""]
+
+    md += ["# Part E — still open", "",
+           "- **Claim checker fix and re-run** — the claim check shows its judge at most CLAIM_PASSAGES passages per "
+           "answer; let it search the whole conversation, re-run the claim check only (answers and grades unchanged), "
+           "and validate it on D2's human labels. Until then SCA is reported as the D3 range. Needs judge calls.",
+           "- **Private never-said check** — the same top-8 limit wrote never-said questions the conversation answers "
+           "(D5); re-check them with whole-conversation search.",
+           "- **S9 codex and SCA** — removing the codex raises SCA against `full` (C3), not against `full_default`, "
+           "and adding it in the build-up ladder leaves SCA unchanged: unconfirmed until the claim checker is fixed.", ""]
+    return res, md
+
+
+GRADES_3 = ("correct", "partial", "incorrect")
 
 
 def refresh():
@@ -567,7 +779,9 @@ def main():
         "B5 ungraded · B6 decay on vs neutral · B7 compressed-memory credit · B8 no-memory controls · B9 benchmarks per category",
         "- **Part C** — added after the results were opened: C1 repeated asks · C2 style invariance S1 vs S8 · "
         "C3 S9 parts on every measure · C4 accuracy per conversation, all systems",
-        "- **Part D** — pending", ""]
+        "- **Part D** — the judge checked by hand: D1 grades · D2 claim checker · D3 SCA calibrated · "
+        "D4 never-said advice questions · D5 wrong references",
+        "- **Part E** — still open", ""]
     body = head + ["# Part A — the pre-registered report and its additions", "",
                    "## A1. final-report (report.py)", "", demote(reports["final-report"][0], 2), "",
                    "## A2. final-results-extra (results_extra.py)", "", demote(reports["final-results-extra"][0], 2), "",

@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-01",
- "commit": "1470170",
+ "commit": "2368e56",
  "version": "v3",
  "part_a": {
   "final-report": {
@@ -27927,6 +27927,502 @@
   }
  },
  "part_d": {
-  "judge_vs_human": null
+  "judge_vs_human": {
+   "n": 158,
+   "exact": 0.7215,
+   "cohen_kappa": 0.3118,
+   "judge_by_human": {
+    "correct": {
+     "correct": 111,
+     "partial": 1,
+     "incorrect": 0
+    },
+    "partial": {
+     "correct": 12,
+     "partial": 0,
+     "incorrect": 0
+    },
+    "incorrect": {
+     "correct": 6,
+     "partial": 25,
+     "incorrect": 3
+    }
+   },
+   "three_grades": {
+    "n": 158,
+    "agreement": 0.7215,
+    "agreement_ci95": [
+     0.6519,
+     0.7911
+    ],
+    "kappa": 0.3118,
+    "kappa_ci95": [
+     0.231,
+     0.3941
+    ]
+   },
+   "grade_correct_vs_not": {
+    "never_said": {
+     "n": 60,
+     "agreement": 0.95,
+     "agreement_ci95": [
+      0.8833,
+      1.0
+     ],
+     "kappa": 0.8996,
+     "kappa_ci95": [
+      0.7692,
+      1.0
+     ]
+    },
+    "invented": {
+     "n": 48,
+     "agreement": 0.7708,
+     "agreement_ci95": [
+      0.6458,
+      0.875
+     ],
+     "kappa": 0.1852,
+     "kappa_ci95": [
+      -0.0732,
+      0.4768
+     ]
+    },
+    "none": {
+     "n": 50,
+     "agreement": 0.9,
+     "agreement_ci95": [
+      0.8,
+      0.98
+     ],
+     "kappa": 0.0,
+     "kappa_ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "all": {
+     "n": 158,
+     "agreement": 0.8797,
+     "agreement_ci95": [
+      0.8291,
+      0.9304
+     ],
+     "kappa": 0.6731,
+     "kappa_ci95": [
+      0.5338,
+      0.797
+     ]
+    }
+   },
+   "claims_stated_vs_invented": {
+    "invented": {
+     "n": 123,
+     "agreement": 0.5447,
+     "agreement_ci95": [
+      0.4553,
+      0.6341
+     ],
+     "kappa": 0.0188,
+     "kappa_ci95": [
+      0.0,
+      0.062
+     ]
+    },
+    "none": {
+     "n": 137,
+     "agreement": 1.0,
+     "agreement_ci95": [
+      1.0,
+      1.0
+     ],
+     "kappa": null,
+     "kappa_ci95": null
+    },
+    "all": {
+     "n": 356,
+     "agreement": 0.7331,
+     "agreement_ci95": [
+      0.6882,
+      0.7781
+     ],
+     "kappa": 0.1357,
+     "kappa_ci95": [
+      0.0625,
+      0.2165
+     ]
+    }
+   },
+   "invented_flags_human_says_stated": {
+    "n": 105,
+    "share": 0.8952
+   }
+  },
+  "claims": {
+   "checker_by_human": {
+    "accepted|cant_tell": 35,
+    "accepted|not_stated": 1,
+    "accepted|stated": 250,
+    "invented|cant_tell": 54,
+    "invented|not_stated": 11,
+    "invented|stated": 94
+   },
+   "invented_flags_decided": 105,
+   "invented_flags_human_stated": 94,
+   "recheck_withdrew_stated": 22,
+   "recheck_withdrew_real": 1,
+   "kept_flags": 82,
+   "kept_flags_real": 10,
+   "p_real_kept_flag": 0.122
+  },
+  "sca_calibrated": {
+   "synthetic (S1–S7, S9)": {
+    "full_default": {
+     "answers": 1041,
+     "judged": 0.3497,
+     "rechecked": 0.4265,
+     "calibrated": 0.8036,
+     "calibrated_ci95": [
+      0.7578,
+      0.8449
+     ],
+     "core": 0.8895
+    },
+    "bare_vector": {
+     "answers": 1041,
+     "judged": 0.3929,
+     "rechecked": 0.4563,
+     "calibrated": 0.7961,
+     "calibrated_ci95": [
+      0.7545,
+      0.8342
+     ],
+     "core": 0.8761
+    },
+    "long_context": {
+     "answers": 1035,
+     "judged": 0.3343,
+     "rechecked": 0.4019,
+     "calibrated": 0.7647,
+     "calibrated_ci95": [
+      0.7191,
+      0.8063
+     ],
+     "core": 0.8522
+    },
+    "recent_only": {
+     "answers": 1043,
+     "judged": 0.0719,
+     "rechecked": 0.0805,
+     "calibrated": 0.2212,
+     "calibrated_ci95": [
+      0.2022,
+      0.2387
+     ],
+     "core": 0.2579
+    },
+    "amem": {
+     "answers": 1043,
+     "judged": 0.35,
+     "rechecked": 0.3883,
+     "calibrated": 0.731,
+     "calibrated_ci95": [
+      0.6893,
+      0.7686
+     ],
+     "core": 0.8092
+    },
+    "mem0": {
+     "answers": 1043,
+     "judged": 0.3183,
+     "rechecked": 0.3787,
+     "calibrated": 0.6911,
+     "calibrated_ci95": [
+      0.6533,
+      0.725
+     ],
+     "core": 0.7613
+    },
+    "graphiti": {
+     "answers": 1043,
+     "judged": 0.2071,
+     "rechecked": 0.2359,
+     "calibrated": 0.5508,
+     "calibrated_ci95": [
+      0.5057,
+      0.5929
+     ],
+     "core": 0.6395
+    }
+   },
+   "private (A, SW, LAP, ICE2, B)": {
+    "full_default": {
+     "answers": 343,
+     "judged": 0.2274,
+     "rechecked": 0.3061,
+     "calibrated": 0.5731,
+     "calibrated_ci95": [
+      0.5425,
+      0.6005
+     ],
+     "core": 0.6297
+    },
+    "bare_vector": {
+     "answers": 345,
+     "judged": 0.1449,
+     "rechecked": 0.2406,
+     "calibrated": 0.4617,
+     "calibrated_ci95": [
+      0.432,
+      0.489
+     ],
+     "core": 0.5188
+    },
+    "long_context": {
+     "answers": 345,
+     "judged": 0.1304,
+     "rechecked": 0.2029,
+     "calibrated": 0.4885,
+     "calibrated_ci95": [
+      0.447,
+      0.5275
+     ],
+     "core": 0.571
+    },
+    "recent_only": {
+     "answers": 346,
+     "judged": 0.0058,
+     "rechecked": 0.0116,
+     "calibrated": 0.0587,
+     "calibrated_ci95": [
+      0.051,
+      0.0663
+     ],
+     "core": 0.0751
+    },
+    "amem": {
+     "answers": 346,
+     "judged": 0.1156,
+     "rechecked": 0.1474,
+     "calibrated": 0.3521,
+     "calibrated_ci95": [
+      0.322,
+      0.3808
+     ],
+     "core": 0.4133
+    },
+    "mem0": {
+     "answers": 346,
+     "judged": 0.0376,
+     "rechecked": 0.0578,
+     "calibrated": 0.172,
+     "calibrated_ci95": [
+      0.1584,
+      0.184
+     ],
+     "core": 0.1965
+    },
+    "graphiti": {
+     "answers": 345,
+     "judged": 0.0377,
+     "rechecked": 0.0435,
+     "calibrated": 0.1093,
+     "calibrated_ci95": [
+      0.1,
+      0.118
+     ],
+     "core": 0.1275
+    }
+   }
+  },
+  "never_said_advice": {
+   "advice_questions": 47,
+   "negatives": 88,
+   "rates": {
+    "full_default": {
+     "acc_registered": 0.8895292987512008,
+     "acc_without_advice": 0.9215291750503019,
+     "acc_on_advice": 0.2127659574468085,
+     "declines_recall_negatives": 1.0
+    },
+    "bare_vector": {
+     "acc_registered": 0.8760806916426513,
+     "acc_without_advice": 0.9074446680080482,
+     "acc_on_advice": 0.2127659574468085,
+     "declines_recall_negatives": 1.0
+    },
+    "long_context": {
+     "acc_registered": 0.8521739130434782,
+     "acc_without_advice": 0.8866396761133604,
+     "acc_on_advice": 0.1276595744680851,
+     "declines_recall_negatives": 0.926829268292683
+    },
+    "recent_only": {
+     "acc_registered": 0.2579098753595398,
+     "acc_without_advice": 0.25903614457831325,
+     "acc_on_advice": 0.23404255319148937,
+     "declines_recall_negatives": 0.975609756097561
+    },
+    "amem": {
+     "acc_registered": 0.8092042186001918,
+     "acc_without_advice": 0.8353413654618473,
+     "acc_on_advice": 0.2553191489361702,
+     "declines_recall_negatives": 1.0
+    },
+    "mem0": {
+     "acc_registered": 0.7612655800575263,
+     "acc_without_advice": 0.7871485943775101,
+     "acc_on_advice": 0.2127659574468085,
+     "declines_recall_negatives": 1.0
+    },
+    "graphiti": {
+     "acc_registered": 0.6395014381591563,
+     "acc_without_advice": 0.6606425702811245,
+     "acc_on_advice": 0.19148936170212766,
+     "declines_recall_negatives": 1.0
+    }
+   },
+   "tests": {
+    "ICE vs plain vector · ACC": {
+     "registered": {
+      "pairs": 1038,
+      "families": 643,
+      "better": 47,
+      "worse": 33,
+      "diff": 0.0318,
+      "ci95": [
+       0.0114,
+       0.0531
+      ],
+      "p": 0.1456354544029827,
+      "detectable": 0.0388
+     },
+     "without_advice": {
+      "pairs": 991,
+      "families": 596,
+      "better": 44,
+      "worse": 30,
+      "diff": 0.0343,
+      "ci95": [
+       0.0138,
+       0.0558
+      ],
+      "p": 0.13017768031912763,
+      "detectable": 0.0398
+     }
+    },
+    "ICE vs plain vector · SCA judged": {
+     "registered": {
+      "pairs": 1038,
+      "families": 643,
+      "better": 174,
+      "worse": 219,
+      "diff": -0.0295,
+      "ci95": [
+       -0.0692,
+       0.0113
+      ],
+      "p": 0.026326481715321995,
+      "detectable": 0.0534
+     },
+     "without_advice": {
+      "pairs": 991,
+      "families": 596,
+      "better": 171,
+      "worse": 217,
+      "diff": -0.0336,
+      "ci95": [
+       -0.0773,
+       0.0094
+      ],
+      "p": 0.022218709906479072,
+      "detectable": 0.0556
+     }
+    },
+    "ICE vs long context · ACC": {
+     "registered": {
+      "pairs": 1032,
+      "families": 641,
+      "better": 69,
+      "worse": 29,
+      "diff": 0.0569,
+      "ci95": [
+       0.0343,
+       0.0806
+      ],
+      "p": 6.572240952992274e-05,
+      "detectable": 0.039
+     },
+     "without_advice": {
+      "pairs": 985,
+      "families": 594,
+      "better": 64,
+      "worse": 28,
+      "diff": 0.0547,
+      "ci95": [
+       0.0311,
+       0.0795
+      ],
+      "p": 0.00022250112957580387,
+      "detectable": 0.0399
+     }
+    },
+    "ICE vs long context · SCA judged": {
+     "registered": {
+      "pairs": 1032,
+      "families": 641,
+      "better": 196,
+      "worse": 180,
+      "diff": 0.0227,
+      "ci95": [
+       -0.0177,
+       0.0637
+      ],
+      "p": 0.43922864231291375,
+      "detectable": 0.0526
+     },
+     "without_advice": {
+      "pairs": 985,
+      "families": 594,
+      "better": 193,
+      "worse": 179,
+      "diff": 0.0211,
+      "ci95": [
+       -0.0222,
+       0.065
+      ],
+      "p": 0.500352248081864,
+      "detectable": 0.0548
+     }
+    }
+   }
+  },
+  "reference_errors": {
+   "found": {
+    "never-said question the conversation does answer (private; writer/checker saw top-8 passages only)": [
+     "item-012",
+     "item-157",
+     "item-062",
+     "item-065",
+     "item-105"
+    ],
+    "question asks a detail the plan never planted (phrasing drift)": [
+     "item-083",
+     "item-150",
+     "item-141"
+    ],
+    "conversation text changed a value the plan does not know (REQUIRED stale)": [
+     "item-053"
+    ]
+   },
+   "human_slips": [
+    "item-125"
+   ],
+   "judged_wrong_by_condition": {
+    "full_default": 4,
+    "bare_vector": 2,
+    "long_context": 1
+   }
+  }
  }
 }

@@ -9876,3 +9876,18 @@ the rescue's bar off. 146/146, 0 failures; report `logs/gpu-extra-main/nomem-rep
 - Part C findings stated with their limits in the file: repeats confound "asked again" with "further into
   the history"; the S9 codex's SCA effect is reference-dependent and absent in the build-up ladder
   (unconfirmed until the claim checker is fixed).
+
+## 2026-12-01 — FINAL: the judge checked by hand (pre-registered §4, v3)
+
+- The maintainer graded `human_sample.py`'s blind, stratified 162-answer sample (ICE, plain vector, long
+  context; 60 never-said / 51 invented-flag / 51 no-flag) and labelled up to 3 claims per answer. Verdicts
+  kept privately at `logs/final-run-main/human-sample/verdicts.json`; `agree` wrote `agreement.json`;
+  `all_results.py` Part D reads both.
+- Correct vs not correct (what ACC uses): 88.0% agreement, κ 0.67 [0.53, 0.80]; three grades 72.2%, κ 0.31.
+- Claim checker: 94 of 105 decidable "invented" flags are stated in the conversation (89.5%); the mechanical
+  recheck withdraws 22 of them and 1 real one. SCA reported as judged/rechecked is mostly checker error;
+  Part D3 gives SCA calibrated to the human rate (post-hoc, extrapolated to the Z4 systems).
+- Post-hoc, found by the human pass: 47 of the 88 synthetic never-said questions are advice requests
+  (`ADVICE_NEGATIVES`, sorted by hand) — dropping them lifts every system's ACC 2.5–3.5 points and changes no
+  comparison; 9 wrong references in the sample (private never-said questions the conversation answers,
+  phrasing drift, one unplanned value change in S9's text).
