@@ -231,6 +231,16 @@ def build(j):
         n.int(f"localans-{s_}-worse", x["local_worse"], src + ".local_worse")
         n.int(f"localans-{s_}-better", x["local_better"], src + ".local_better")
         n.int(f"localans-{s_}-outdated", x["local_outdated"], src + ".local_outdated")
+    for variant, block in (("rag", j.get("locomo_short") or {}), ("zep", j.get("locomo_short_zep") or {})):
+        for cond, x in block.items():                   # revision 23: ICE's LoCoMo F1 under Mem0's short answers
+            k = "ice" if cond == "full_default" else "ice2k"
+            src = f"locomo_short{'' if variant == 'rag' else '_zep'}.{cond}"
+            n.pct(f"lsf1-{variant}-{k}", x["all"]["f1"], src + ".all.f1")
+            n.pct(f"lsbleu-{variant}-{k}", x["all"]["bleu1"], src + ".all.bleu1")
+            n.int(f"lsf1-{variant}-{k}-n", x["all"]["n"], src + ".all.n")
+            n.put(f"lswords-{variant}-{k}", f"{x['median_words']:g}", src + ".median_words")
+            for cat, v in x["by_category"].items():
+                n.pct(f"lsf1-{variant}-{k}-{cat.replace('_', '')}", v["f1"], f"{src}.by_category.{cat}.f1")
     la = j.get("locomo_answer_length") or {}
     if la.get("answer_median_words") is not None:
         n.int("locomo-answer-words", round(la["answer_median_words"]), "locomo_answer_length.answer_median_words")
@@ -470,6 +480,30 @@ COND_NAME = {"full_default": "ICE", "bare_vector": "Plain vector", "long_context
              "all_evidence": "Oracle (evidence only)"}
 
 
+# Mem0's paper, Table 1 (arXiv 2504.19413v1, HTML), F1 per category as printed — answered by GPT-4o-mini.
+# Read 2026-12-02 (experiments/paper_shared/CITATIONS_VERIFIED.md). Its column labels; the paper does not
+# say which LoCoMo category number each label is. No overall F1 is published.
+MEM0_TABLE1_F1 = {"Mem0": (38.72, 28.64, 47.65, 48.93), "Mem0 (graph)": (38.09, 24.32, 49.27, 51.55),
+                  "Zep": (35.74, 19.37, 49.56, 42.00), "LangMem": (35.51, 26.04, 40.91, 30.75),
+                  "OpenAI memory": (34.30, 20.09, 39.31, 14.04), "A-Mem (re-run)": (20.76, 9.22, 33.34, 35.40)}
+
+
+def locomo_published_table(n):
+    """ICE's short-answer F1 (Mem0's memory prompt, revision 23) beside Mem0's published Table 1 — a
+    reference point, not a matched comparison (different answering model)."""
+    have = {k for k, *_ in n.rows}
+    R = lambda k: f"\\R{{{k}}}" if k in have else "--"
+    rows = [f"ICE (this study) & {R('lsf1-zep-ice-singlehop')} & {R('lsf1-zep-ice-multihop')} & "
+            f"{R('lsf1-zep-ice-opendomain')} & {R('lsf1-zep-ice-temporal')} & Muse Spark 1.2 \\\\",
+            f"ICE, 2K budget (this study) & {R('lsf1-zep-ice2k-singlehop')} & {R('lsf1-zep-ice2k-multihop')} & "
+            f"{R('lsf1-zep-ice2k-opendomain')} & {R('lsf1-zep-ice2k-temporal')} & Muse Spark 1.2 \\\\", r"\midrule"]
+    rows += [f"{name} (published) & " + " & ".join(f"{v:.2f}" for v in vals) + r" & GPT-4o-mini \\"
+             for name, vals in MEM0_TABLE1_F1.items()]
+    return "\n".join([r"\begin{tabular}{lrrrrl}", r"\toprule",
+                      r"System & Single-hop & Multi-hop & Open-domain & Temporal & Answering model \\", r"\midrule",
+                      *rows, r"\bottomrule", r"\end{tabular}"])
+
+
 def appendix_tables(j):
     """Paper 2's appendix: every results table, built straight from ALL_RESULTS.json (the one source),
     never typed. Percentages to one decimal, BEAM's 0-1 scores to three; n in parentheses."""
@@ -579,7 +613,7 @@ def main():
     md += [f"| `{k}` | {p} | {s} |" for k, _, p, s in n.rows]
     SHARED.mkdir(parents=True, exist_ok=True)
     (SHARED / "numbers.md").write_text("\n".join(md) + "\n")
-    tabs = {**tables(n), **appendix_tables(j)}
+    tabs = {**tables(n), **appendix_tables(j), "locomo_published": locomo_published_table(n)}
     for dest in PAPERS:
         if dest.exists():
             shutil.rmtree(dest)

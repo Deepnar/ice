@@ -258,9 +258,31 @@ Mem0's protocol, ICE scores \R{locomo-j-ice} J with \R{locomo-tok-ice} prompt to
 with a 2K-token memory budget (\R{locomo-tok-ice2k} tokens), against \R{locomo-j-long} for long context and
 \R{locomo-j-vector} for plain vector search. LoCoMo's judge is lenient and part of its key is
 wrong~\citep{dial4812026locomoaudit}, so these scores bound little. LoCoMo's word-overlap scores, F1 and BLEU-1, are near zero for every
-system here (ICE's F1 \R{locomo-f1-ice}): our answers, given the same prompt as every LSREP condition, run a
+system in that run (ICE's F1 \R{locomo-f1-ice}): our answers, given the same prompt as every LSREP condition, run a
 median of \R{locomo-answer-words} words against the key's \R{locomo-gold-words}, while Mem0's evaluation asks for
-under 5--6 words~\citep{mem02025evaluation}. Retrieval at 5 against each benchmark's own
+under 5--6 words~\citep{mem02025evaluation}.
+
+\paragraph{An external reference point.} To set ICE beside published LoCoMo numbers, its saved retrievals
+were answered again---ICE only, after the results were opened---with Mem0's own short-answer prompt and
+scored by Mem0's F1 code, no judge. The first attempt used Mem0's plain-retrieval prompt (F1
+\R{lsf1-rag-ice}); its temporal answers were right but relative (``yesterday'' rather than the date), and that
+prompt is not the one Mem0's published table gave its memory systems. With that one---its memory-system
+prompt, which converts relative dates~\citep{mem02025evaluation}---ICE's F1 is \R{lsf1-zep-ice} over
+\R{lsf1-zep-ice-n} questions (median \R{lswords-zep-ice} words), and \R{lsf1-zep-ice2k} at a 2K memory budget.
+\Cref{tab:locomo-published} sets it beside the published table~\citep{chhikara2025mem0}. It is comparable in
+data, prompt and scoring, not in answering model: the published systems were answered by GPT-4o-mini, ours
+by Muse Spark 1.2, and the published table does not state which LoCoMo category number each label is. It is
+a reference point, not a ranking. ICE's lowest category is open-domain, the 96 questions that need
+inference beyond what was said.
+
+\begin{table}[t]\centering\small
+\resizebox{\linewidth}{!}{\input{generated/tables/locomo_published.tex}}
+\caption{LoCoMo F1 by category: ICE under Mem0's memory-system short-answer prompt and scoring (this study)
+beside the F1 published in Mem0's Table 1~\citep{chhikara2025mem0}. Different answering models; a reference
+point, not a matched comparison.}\label{tab:locomo-published}
+\end{table}
+
+Retrieval at 5 against each benchmark's own
 evidence: on LongMemEval ICE \R{rk5-lme-ice}\% and plain vector search \R{rk5-lme-vector}\% (ICE's figure is a
 lower bound, its fact notes carrying no turn links there); on LoCoMo \R{rk5-locomo-ice}\% and
 \R{rk5-locomo-vector}\%.

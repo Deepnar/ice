@@ -1,6 +1,6 @@
 # ALL RESULTS — FINAL (LSREP, LongMemEval-S, LoCoMo, BEAM) and Z4 (Mem0, A-Mem, Graphiti)
 
-Generated 2026-12-02 at commit `bc9a17f` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
+Generated 2026-12-02 at commit `91cd62d` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
 
 Grades: judge Muse 1.3, rubric grade-2 (correct / partial / incorrect / uncertain; ACC counts only 'correct'); synthetic grades re-graded with SOURCES filled (pre-registration revision 21). Second-model checks: GPT-6 Luna answers, Claude Haiku 5.5 judges (revision 20).
 
@@ -1879,4 +1879,21 @@ FINAL's saved ICE retrievals re-answered by Muse 1.2 with Mem0's plain-retrieval
 | ICE, 2K budget | open_domain | 96 | 17.1 | 14.4 |
 | ICE, 2K budget | single_hop | 841 | 59.1 | 51.1 |
 | ICE, 2K budget | temporal | 321 | 20.0 | 14.8 |
+
+## F6. ICE on LoCoMo with Mem0's short-answer protocol — its memory-system prompt for one memory block (revision 23; external reference point)
+
+FINAL's saved ICE retrievals re-answered by Muse 1.2 with Mem0's memory-system prompt for one memory block (prompts.py ANSWER_PROMPT_ZEP, the prompt its Table 1 gave Zep; converts relative dates), verbatim (mem0ai/mem0 evaluation @ aae5989); F1 / BLEU-1 by Mem0's code, no judge; categories 1–4. Comparable with published LoCoMo F1 in scoring and data, not in answering model.
+
+| condition | category | n | F1 | BLEU-1 |
+|---|---|---|---|---|
+| ICE | all (median 3.0 words; ungraded 2) | 1538 | 59.6 | 50.3 |
+| ICE | multi_hop | 282 | 47.7 | 36.1 |
+| ICE | open_domain | 96 | 29.5 | 23.8 |
+| ICE | single_hop | 839 | 65.4 | 56.5 |
+| ICE | temporal | 321 | 64.1 | 54.5 |
+| ICE, 2K budget | all (median 3.0 words; ungraded 0) | 1540 | 57.5 | 48.5 |
+| ICE, 2K budget | multi_hop | 282 | 46.2 | 34.7 |
+| ICE, 2K budget | open_domain | 96 | 28.9 | 22.9 |
+| ICE, 2K budget | single_hop | 841 | 63.2 | 54.7 |
+| ICE, 2K budget | temporal | 321 | 61.1 | 52.2 |
 

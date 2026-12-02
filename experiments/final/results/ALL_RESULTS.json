@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-02",
- "commit": "bc9a17f",
+ "commit": "91cd62d",
  "version": "v3",
  "part_a": {
   "final-report": {
@@ -30923,11 +30923,11 @@
    "not_answered": 39,
    "no_verdict": 0,
    "by_history": {
-    "LAP": 1,
-    "A": 1,
     "B": 4,
+    "SW": 1,
+    "LAP": 1,
     "ICE2": 2,
-    "SW": 1
+    "A": 1
    },
    "passages": 40,
    "entries": 16,
@@ -31511,5 +31511,68 @@
    }
   }
  },
- "locomo_short_zep": {}
+ "locomo_short_zep": {
+  "full_default": {
+   "all": {
+    "n": 1538,
+    "f1": 0.5962,
+    "bleu1": 0.503
+   },
+   "ungraded": 2,
+   "median_words": 3.0,
+   "by_category": {
+    "multi_hop": {
+     "n": 282,
+     "f1": 0.4769,
+     "bleu1": 0.3609
+    },
+    "open_domain": {
+     "n": 96,
+     "f1": 0.295,
+     "bleu1": 0.2379
+    },
+    "single_hop": {
+     "n": 839,
+     "f1": 0.6536,
+     "bleu1": 0.565
+    },
+    "temporal": {
+     "n": 321,
+     "f1": 0.6409,
+     "bleu1": 0.5449
+    }
+   }
+  },
+  "full_b2000": {
+   "all": {
+    "n": 1540,
+    "f1": 0.5752,
+    "bleu1": 0.4853
+   },
+   "ungraded": 0,
+   "median_words": 3.0,
+   "by_category": {
+    "multi_hop": {
+     "n": 282,
+     "f1": 0.462,
+     "bleu1": 0.3474
+    },
+    "open_domain": {
+     "n": 96,
+     "f1": 0.2888,
+     "bleu1": 0.2289
+    },
+    "single_hop": {
+     "n": 841,
+     "f1": 0.6322,
+     "bleu1": 0.5466
+    },
+    "temporal": {
+     "n": 321,
+     "f1": 0.6109,
+     "bleu1": 0.5224
+    }
+   }
+  }
+ }
 }

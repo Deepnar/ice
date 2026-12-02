@@ -410,6 +410,14 @@ wherever it is used.
   every system answered the same way). This run gives ICE a number comparable *in scoring and data* with
   published LoCoMo F1, not in answering model (published runs used their own), so it is reported as a
   reference point beside published numbers, never as a ranking.
+- **Second run (decided 2026-12-02 AFTER the first run's results, said so wherever used):** the first
+  run used rag.py's prompt; its temporal answers were correct but relative ("yesterday (2023-07-05)" for
+  "5 July 2023"; J on the same questions 91.0), and rag.py's prompt is not the one Mem0's published
+  Table 1 gave its memory systems (`evaluation/src/zep/search.py`: ANSWER_PROMPT_ZEP; memzero and langmem:
+  ANSWER_PROMPT — both convert relative dates). Re-answered with ANSWER_PROMPT_ZEP (one memory block,
+  as ICE hands over), verbatim and pinned, one system message, temperature 0; stages `prep-locomo-zep`,
+  `cloud-answers-LOCOMO-zep`, `score-locomo-zep`. Both runs are reported (ALL_RESULTS F5, F6); the
+  second is the one set beside the published table, because its prompt is the published systems'.
 
 **Revision 24 — recorded 2026-12-02 for the maintainer's decision of 2026-12-01, AFTER FINAL's results were
 opened and BEFORE this run's: ICE answered locally, exploratory.** ICE's saved FINAL prompts

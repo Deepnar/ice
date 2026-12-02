@@ -1,6 +1,6 @@
 # Papers 2 and 3 — every number (generated; do not edit)
 
-From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit `7f53daf`, v3). In the papers: `\R{key}`.
+From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit `91cd62d`, v3). In the papers: `\R{key}`.
 
 | key | value | source |
 |---|---|---|
@@ -606,6 +606,38 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit 
 | `localans-priv-worse` | 119 | local_answerer['private (A, SW, LAP, ICE2, B)'].local_worse |
 | `localans-priv-better` | 9 | local_answerer['private (A, SW, LAP, ICE2, B)'].local_better |
 | `localans-priv-outdated` | 5 | local_answerer['private (A, SW, LAP, ICE2, B)'].local_outdated |
+| `lsf1-rag-ice` | 43.9 | locomo_short.full_default.all.f1 |
+| `lsbleu-rag-ice` | 36.5 | locomo_short.full_default.all.bleu1 |
+| `lsf1-rag-ice-n` | 1,538 | locomo_short.full_default.all.n |
+| `lswords-rag-ice` | 6 | locomo_short.full_default.median_words |
+| `lsf1-rag-ice-multihop` | 38.8 | locomo_short.full_default.by_category.multi_hop.f1 |
+| `lsf1-rag-ice-opendomain` | 17.5 | locomo_short.full_default.by_category.open_domain.f1 |
+| `lsf1-rag-ice-singlehop` | 58.5 | locomo_short.full_default.by_category.single_hop.f1 |
+| `lsf1-rag-ice-temporal` | 18.2 | locomo_short.full_default.by_category.temporal.f1 |
+| `lsf1-rag-ice2k` | 44.4 | locomo_short.full_b2000.all.f1 |
+| `lsbleu-rag-ice2k` | 37.4 | locomo_short.full_b2000.all.bleu1 |
+| `lsf1-rag-ice2k-n` | 1,540 | locomo_short.full_b2000.all.n |
+| `lswords-rag-ice2k` | 6 | locomo_short.full_b2000.median_words |
+| `lsf1-rag-ice2k-multihop` | 37.8 | locomo_short.full_b2000.by_category.multi_hop.f1 |
+| `lsf1-rag-ice2k-opendomain` | 17.1 | locomo_short.full_b2000.by_category.open_domain.f1 |
+| `lsf1-rag-ice2k-singlehop` | 59.1 | locomo_short.full_b2000.by_category.single_hop.f1 |
+| `lsf1-rag-ice2k-temporal` | 20.0 | locomo_short.full_b2000.by_category.temporal.f1 |
+| `lsf1-zep-ice` | 59.6 | locomo_short_zep.full_default.all.f1 |
+| `lsbleu-zep-ice` | 50.3 | locomo_short_zep.full_default.all.bleu1 |
+| `lsf1-zep-ice-n` | 1,538 | locomo_short_zep.full_default.all.n |
+| `lswords-zep-ice` | 3 | locomo_short_zep.full_default.median_words |
+| `lsf1-zep-ice-multihop` | 47.7 | locomo_short_zep.full_default.by_category.multi_hop.f1 |
+| `lsf1-zep-ice-opendomain` | 29.5 | locomo_short_zep.full_default.by_category.open_domain.f1 |
+| `lsf1-zep-ice-singlehop` | 65.4 | locomo_short_zep.full_default.by_category.single_hop.f1 |
+| `lsf1-zep-ice-temporal` | 64.1 | locomo_short_zep.full_default.by_category.temporal.f1 |
+| `lsf1-zep-ice2k` | 57.5 | locomo_short_zep.full_b2000.all.f1 |
+| `lsbleu-zep-ice2k` | 48.5 | locomo_short_zep.full_b2000.all.bleu1 |
+| `lsf1-zep-ice2k-n` | 1,540 | locomo_short_zep.full_b2000.all.n |
+| `lswords-zep-ice2k` | 3 | locomo_short_zep.full_b2000.median_words |
+| `lsf1-zep-ice2k-multihop` | 46.2 | locomo_short_zep.full_b2000.by_category.multi_hop.f1 |
+| `lsf1-zep-ice2k-opendomain` | 28.9 | locomo_short_zep.full_b2000.by_category.open_domain.f1 |
+| `lsf1-zep-ice2k-singlehop` | 63.2 | locomo_short_zep.full_b2000.by_category.single_hop.f1 |
+| `lsf1-zep-ice2k-temporal` | 61.1 | locomo_short_zep.full_b2000.by_category.temporal.f1 |
 | `locomo-answer-words` | 286 | locomo_answer_length.answer_median_words |
 | `locomo-gold-words` | 3 | locomo_answer_length.gold_median_words |
 | `gen-turns` | 4,900 | synthetic_generation (summed over S1-S9).turns |

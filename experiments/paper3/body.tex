@@ -290,7 +290,9 @@ numbers. Answers use LSREP's answer prompt, the same for every condition, so the
 \R{locomo-answer-words} words against the key's \R{locomo-gold-words}. Mem0's evaluation asks the answering
 model for under 5--6 words~\citep{mem02025evaluation}, which its word-overlap scores, F1 and BLEU-1, assume.
 Here they come out near zero for every system (F1 \R{locomo-f1-amem} to \R{locomo-f1-ice}) and are not
-comparable with published ones; J, which judges meaning, is the score used. The companion paper~\citep{sonar2026ice} reports the other public benchmarks.
+comparable with published ones; J, which judges meaning, is the score used. Answered again with Mem0's own short-answer
+prompt, the companion system's F1 rises to \R{lsf1-zep-ice}~\citep{sonar2026ice}: the scoring was not
+wrong, the answers were simply long. The companion paper~\citep{sonar2026ice} reports the other public benchmarks.
 
 \subsection{Answering and grading}\label{sec:grading}
 One answering model answers every condition at temperature 0. An answer cut off by its output limit is
