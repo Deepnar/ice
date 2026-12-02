@@ -161,6 +161,8 @@ def build(j):
         x = rep["locomo"].get(cond)
         if x:
             n.pct(f"locomo-j-{k}", x["j"], f"part_a.final-report.locomo.{cond}.j")
+            n.pct(f"locomo-f1-{k}", x["f1"], f"part_a.final-report.locomo.{cond}.f1")
+            n.pct(f"locomo-bleu-{k}", x["bleu1"], f"part_a.final-report.locomo.{cond}.bleu1")
             n.int(f"locomo-tok-{k}", x["prompt_tokens"], f"part_a.final-report.locomo.{cond}.prompt_tokens")
     for tier in ("100K", "500K"):
         for k, cond in SYS.items():
@@ -218,6 +220,10 @@ def build(j):
         for m, short in (("m1", "acc"), ("m2", "scajudged")):
             if x.get(m):
                 n.test(f"decay-{h.lower()}-{short}", x[m], f"part_b.decay.{h}.{m}")
+    la = j.get("locomo_answer_length") or {}
+    if la.get("answer_median_words") is not None:
+        n.int("locomo-answer-words", round(la["answer_median_words"]), "locomo_answer_length.answer_median_words")
+        n.int("locomo-gold-words", round(la["gold_median_words"]), "locomo_answer_length.gold_median_words")
     gen = j.get("synthetic_generation") or {}
     if gen:                                               # how the synthetic suite was generated and checked
         src = "synthetic_generation (summed over S1-S9)"
@@ -423,7 +429,7 @@ def tables(n):
     rows = []
     for k in ("ice", "ice2k", "vector", "long", "mem0", "amem", "graphiti"):
         name = "ICE, 2K budget" if k == "ice2k" else SHOWN[k]
-        rows.append(f"{name} & {R(f'locomo-j-{k}')} & {R(f'locomo-tok-{k}')} \\\\")
+        rows.append(f"{name} & {R(f'locomo-j-{k}')} & {R(f'locomo-f1-{k}')} & {R(f'locomo-bleu-{k}')} & {R(f'locomo-tok-{k}')} \\\\")
     for s, title in (("syn", "Synthetic"), ("priv", "Private")):
         frows = [f"{SHOWN[k]} & {R(f'miss-{s}-{k}')} & {R(f'miss-advice-{s}-{k}')} & {R(f'miss-nsrecall-{s}-{k}')} & "
                 f"{R(f'miss-outdated-{s}-{k}')} & {R(f'miss-missed-{s}-{k}')} & {R(f'miss-misread-{s}-{k}')} \\\\"
@@ -441,7 +447,7 @@ def tables(n):
         r"\cmidrule(lr){3-4}\cmidrule(lr){5-6}",
         r"System & J & Synthetic & Private & Synthetic & Private \\", r"\midrule",
         *srows, r"\bottomrule", r"\end{tabular}"])
-    out["locomo"] = "\n".join([r"\begin{tabular}{lrr}", r"\toprule", r"System & J & Prompt tokens \\", r"\midrule",
+    out["locomo"] = "\n".join([r"\begin{tabular}{lrrrr}", r"\toprule", r"System & J & F1 & BLEU-1 & Prompt tokens \\", r"\midrule",
                                *rows, r"\bottomrule", r"\end{tabular}"])
     return out
 

@@ -1,6 +1,6 @@
 # Papers 2 and 3 — every number (generated; do not edit)
 
-From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit `f2310cb`, v3). In the papers: `\R{key}`.
+From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit `bc8e903`, v3). In the papers: `\R{key}`.
 
 | key | value | source |
 |---|---|---|
@@ -370,18 +370,32 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit 
 | `rk5-priv-graphiti` | 35.1 | part_b.retrieval_at_k['private (A, SW, LAP, ICE2, B)'].graphiti.at.5.recall |
 | `ndcg5-priv-graphiti` | 28.9 | part_b.retrieval_at_k['private (A, SW, LAP, ICE2, B)'].graphiti.at.5.ndcg |
 | `locomo-j-ice` | 91.0 | part_a.final-report.locomo.full_default.j |
+| `locomo-f1-ice` | 4.9 | part_a.final-report.locomo.full_default.f1 |
+| `locomo-bleu-ice` | 1.3 | part_a.final-report.locomo.full_default.bleu1 |
 | `locomo-tok-ice` | 18,479 | part_a.final-report.locomo.full_default.prompt_tokens |
 | `locomo-j-vector` | 80.2 | part_a.final-report.locomo.bare_vector.j |
+| `locomo-f1-vector` | 4.5 | part_a.final-report.locomo.bare_vector.f1 |
+| `locomo-bleu-vector` | 1.2 | part_a.final-report.locomo.bare_vector.bleu1 |
 | `locomo-tok-vector` | 25,592 | part_a.final-report.locomo.bare_vector.prompt_tokens |
 | `locomo-j-long` | 81.3 | part_a.final-report.locomo.long_context.j |
+| `locomo-f1-long` | 4.5 | part_a.final-report.locomo.long_context.f1 |
+| `locomo-bleu-long` | 1.2 | part_a.final-report.locomo.long_context.bleu1 |
 | `locomo-tok-long` | 26,177 | part_a.final-report.locomo.long_context.prompt_tokens |
 | `locomo-j-mem0` | 73.8 | part_a.final-report.locomo.mem0.j |
+| `locomo-f1-mem0` | 4.8 | part_a.final-report.locomo.mem0.f1 |
+| `locomo-bleu-mem0` | 1.4 | part_a.final-report.locomo.mem0.bleu1 |
 | `locomo-tok-mem0` | 2,365 | part_a.final-report.locomo.mem0.prompt_tokens |
 | `locomo-j-amem` | 69.2 | part_a.final-report.locomo.amem.j |
+| `locomo-f1-amem` | 3.7 | part_a.final-report.locomo.amem.f1 |
+| `locomo-bleu-amem` | 1.0 | part_a.final-report.locomo.amem.bleu1 |
 | `locomo-tok-amem` | 6,255 | part_a.final-report.locomo.amem.prompt_tokens |
 | `locomo-j-graphiti` | 55.7 | part_a.final-report.locomo.graphiti.j |
+| `locomo-f1-graphiti` | 4.0 | part_a.final-report.locomo.graphiti.f1 |
+| `locomo-bleu-graphiti` | 1.3 | part_a.final-report.locomo.graphiti.bleu1 |
 | `locomo-tok-graphiti` | 1,802 | part_a.final-report.locomo.graphiti.prompt_tokens |
 | `locomo-j-ice2k` | 88.4 | part_a.final-report.locomo.full_b2000.j |
+| `locomo-f1-ice2k` | 4.8 | part_a.final-report.locomo.full_b2000.f1 |
+| `locomo-bleu-ice2k` | 1.3 | part_a.final-report.locomo.full_b2000.bleu1 |
 | `locomo-tok-ice2k` | 3,274 | part_a.final-report.locomo.full_b2000.prompt_tokens |
 | `beam100k-ice` | 0.744 | part_a.final-report.beam.100K.full_default.mean_score |
 | `beam100k-vector` | 0.776 | part_a.final-report.beam.100K.bare_vector.mean_score |
@@ -576,6 +590,8 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit 
 | `decay-s9-scajudged-p` | 0.51 | part_b.decay.S9.m2 |
 | `decay-s9-scajudged-n` | 270 | part_b.decay.S9.m2 |
 | `decay-s9-scajudged-detect` | 9.4 | part_b.decay.S9.m2.detectable |
+| `locomo-answer-words` | 286 | locomo_answer_length.answer_median_words |
+| `locomo-gold-words` | 3 | locomo_answer_length.gold_median_words |
 | `gen-turns` | 4,900 | synthetic_generation (summed over S1-S9).turns |
 | `gen-unverified` | 0 | synthetic_generation (summed over S1-S9).unverified |
 | `gen-retried` | 1,195 | synthetic_generation (summed over S1-S9).retried |

@@ -37,4 +37,6 @@ Entries inherited from paper 1's bibliography are verified the first time papers
 
 | (descriptions) xu2022msc, jang2023chronicles, maharana2024locomo, wu2025longmemeval, hu2025memoryagentbench | the one-line characterisation in paper 3 §2 checked against each abstract (MSC corrected: human-human, not "crowd-written") | arXiv abstract pages 2107.07567, 2310.13420, 2402.17753, 2410.10813, 2507.05257 | 2026-12-02 |
 
+| mem02025evaluation | evaluation/prompts.py at commit aae5989: answer prompt rule "The answer should be less than 5-6 words"; metrics folder present | gh api repos/mem0ai/mem0/contents/evaluation/prompts.py?ref=aae5989 | 2026-12-02 |
+
 Not yet verified (inherited from paper 1; verify before citing): every other paper-1 entry.

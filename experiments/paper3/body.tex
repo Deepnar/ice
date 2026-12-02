@@ -286,7 +286,11 @@ Every condition answers the same questions with the same answering model, from t
 \end{itemize}
 LoCoMo~\citep{maharana2024locomo} is run beside LSREP as a bridge to the field, the way the field runs
 it---Mem0's protocol, scored by J, F1 and BLEU-1 on categories 1--4---and never mixed with LSREP's
-numbers. The companion paper~\citep{sonar2026ice} reports the other public benchmarks.
+numbers. Answers use LSREP's answer prompt, the same for every condition, so they are long: a median of
+\R{locomo-answer-words} words against the key's \R{locomo-gold-words}. Mem0's evaluation asks the answering
+model for under 5--6 words~\citep{mem02025evaluation}, which its word-overlap scores, F1 and BLEU-1, assume.
+Here they come out near zero for every system (F1 \R{locomo-f1-amem} to \R{locomo-f1-ice}) and are not
+comparable with published ones; J, which judges meaning, is the score used. The companion paper~\citep{sonar2026ice} reports the other public benchmarks.
 
 \subsection{Answering and grading}\label{sec:grading}
 One answering model answers every condition at temperature 0. An answer cut off by its output limit is
@@ -670,8 +674,9 @@ Rev. & When & What changed, and why\\\midrule
 \section{Public benchmarks in their own scoring}\label{app:public}
 \begin{table}[h]\centering\small
 \input{generated/tables/locomo.tex}
-\caption{LoCoMo (Mem0's protocol, categories 1--4): judge score J and mean prompt tokens. J is judged by
-this study's judge model, so it is not an official score.}\label{tab:locomo}
+\caption{LoCoMo (Mem0's protocol, categories 1--4): judge score J, word-overlap F1 and BLEU-1, and mean
+prompt tokens. J is judged by this study's judge model, so it is not an official score; F1 and BLEU-1 are
+near zero because the answers are long (\cref{sec:conditions}).}\label{tab:locomo}
 \end{table}
 
 \input{appendix_setup.tex}

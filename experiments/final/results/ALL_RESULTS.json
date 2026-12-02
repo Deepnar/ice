@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-02",
- "commit": "f2310cb",
+ "commit": "bc8e903",
  "version": "v3",
  "part_a": {
   "final-report": {
@@ -30925,8 +30925,8 @@
    "by_history": {
     "ICE2": 2,
     "B": 4,
-    "A": 1,
     "SW": 1,
+    "A": 1,
     "LAP": 1
    },
    "passages": 40,
@@ -31408,5 +31408,11 @@
    "model_calls": 0,
    "fallbacks": 0
   }
+ },
+ "locomo_answer_length": {
+  "answers": 6478,
+  "answer_median_words": 286.0,
+  "gold": 1540,
+  "gold_median_words": 3.0
  }
 }

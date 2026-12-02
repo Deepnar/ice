@@ -257,7 +257,10 @@ oracle setting with only the evidence sessions \R{lme-oracle}\%. On LoCoMo~\cite
 Mem0's protocol, ICE scores \R{locomo-j-ice} J with \R{locomo-tok-ice} prompt tokens and \R{locomo-j-ice2k}
 with a 2K-token memory budget (\R{locomo-tok-ice2k} tokens), against \R{locomo-j-long} for long context and
 \R{locomo-j-vector} for plain vector search. LoCoMo's judge is lenient and part of its key is
-wrong~\citep{dial4812026locomoaudit}, so these scores bound little. Retrieval at 5 against each benchmark's own
+wrong~\citep{dial4812026locomoaudit}, so these scores bound little. LoCoMo's word-overlap scores, F1 and BLEU-1, are near zero for every
+system here (ICE's F1 \R{locomo-f1-ice}): our answers, given the same prompt as every LSREP condition, run a
+median of \R{locomo-answer-words} words against the key's \R{locomo-gold-words}, while Mem0's evaluation asks for
+under 5--6 words~\citep{mem02025evaluation}. Retrieval at 5 against each benchmark's own
 evidence: on LongMemEval ICE \R{rk5-lme-ice}\% and plain vector search \R{rk5-lme-vector}\% (ICE's figure is a
 lower bound, its fact notes carrying no turn links there); on LoCoMo \R{rk5-locomo-ice}\% and
 \R{rk5-locomo-vector}\%.

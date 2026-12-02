@@ -1083,6 +1083,25 @@ def memory_system_runs():
     return {k: dict(v) for k, v in out.items()}
 
 
+def locomo_answer_length():
+    """Why LoCoMo's F1 / BLEU-1 come out near zero here: answers are LSREP's (one answer prompt for every
+    condition), long, while LoCoMo's gold answers are a few words and Mem0's own evaluation asks the
+    answerer for under 5-6 words (mem0ai/mem0 evaluation/prompts.py @ aae5989). Median words, complete
+    answers of every LoCoMo condition, and the gold answers of categories 1-4."""
+    import statistics
+    words = [len(json.loads(x)["text"].split())
+             for f in sorted((ROOT / "logs" / "final-run-main").glob("cloud-answers-LOCOMO-*/answers.jsonl"))
+             for x in f.read_text().splitlines()
+             if x.strip() and json.loads(x).get("finish") == "complete" and json.loads(x).get("text")]
+    gold = []
+    for f in sorted((ROOT / "logs" / "final-locomo").glob("conv-*/occurrences.json")):
+        o = json.loads(f.read_text())
+        gold += [len(str(q["reference"]["answer"]).split()) for q in (o if isinstance(o, list) else o.get("occurrences", []))
+                 if q.get("category") in (1, 2, 3, 4)]
+    return dict(answers=len(words), answer_median_words=statistics.median(words) if words else None,
+                gold=len(gold), gold_median_words=statistics.median(gold) if gold else None)
+
+
 def refresh():
     for args in (["experiments/final/report.py", "--run", str(FINAL)], ["experiments/final/results_extra.py"],
                  ["experiments/final/sca_recheck.py"]):
@@ -1141,7 +1160,7 @@ def main():
     (OUT / "ALL_RESULTS.md").write_text("\n".join(body) + "\n")
     (OUT / "ALL_RESULTS.json").write_text(json.dumps(dict(
         generated=date.today().isoformat(), commit=commit, version="v3",
-        part_a={n: j for n, (_, j) in reports.items()}, part_b=b, part_c=c, part_d=d, datasets=datasets(), synthetic_generation=synthetic_generation(), memory_system_runs=memory_system_runs()), indent=1, ensure_ascii=False) + "\n")
+        part_a={n: j for n, (_, j) in reports.items()}, part_b=b, part_c=c, part_d=d, datasets=datasets(), synthetic_generation=synthetic_generation(), memory_system_runs=memory_system_runs(), locomo_answer_length=locomo_answer_length()), indent=1, ensure_ascii=False) + "\n")
     print(OUT / "ALL_RESULTS.md")
 
 
