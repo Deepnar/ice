@@ -1171,6 +1171,50 @@ def local_answerer():
     return out
 
 
+def local_2k():
+    """Revision 25 (post-FINAL, exploratory): ICE at a 2,000-token memory budget answered locally (Nemotron, as
+    F4), beside ICE at its full budget answered locally (F4) and in the cloud (FINAL, Muse 1.2) — on the questions
+    all three graded. Paired difference 2K − full (both local) with a family-bootstrap 95% interval and McNemar p;
+    mean prompt tokens from the saved reads (the whole prompt: system, recent turns, memory, question)."""
+    from collections import defaultdict
+    from experiments.z2.scoring import family_interval, mcnemar
+    suites = {"synthetic (S1–S7, S9)": ("S1", "S2", "S3", "S4", "S5", "S6", "S7", "S9"),
+              "private (A, SW, LAP, ICE2, B)": ("A", "SW", "LAP", "ICE2", "B")}
+
+    def tokens(folder, cond):
+        vals = [json.loads(f.read_text())["stage"].get("prompt_tokens") for f in (FINAL / folder / "units" / cond).glob("*.json")]
+        vals = [v for v in vals if v]
+        return round(sum(vals) / len(vals)) if vals else None
+    out = {}
+    for name, hs in suites.items():
+        fam, n, ok2, okf, okc, better, worse, tok2, tokf = defaultdict(list), 0, 0, 0, 0, 0, 0, [], []
+        for h in hs:
+            paths = (FINAL / f"grade-local-2k-{h}" / "grades.json", FINAL / f"grade-local-ice-{h}" / "grades.json",
+                     FINAL / f"grade-{h}" / "grades.json")
+            if not all(x.exists() for x in paths):
+                continue
+            two, full, cloud = (json.loads(x.read_text())["graded"] for x in paths)
+            for key, v in two.items():
+                ask = key.split("|", 1)[1]
+                f, c = full.get("full_default|" + ask), cloud.get("full_default|" + ask)
+                if not (v.get("status") == f.get("status") == c.get("status") == "graded" if f and c else False):
+                    continue
+                a, b, cc = v["grade"] == "correct", f["grade"] == "correct", c["grade"] == "correct"
+                n, ok2, okf, okc = n + 1, ok2 + a, okf + b, okc + cc
+                better, worse = better + (a and not b), worse + (b and not a)
+                fam[f"{h}:" + ask.split("@")[0]].append(a - b)
+            tok2.append(tokens(f"local-read-2k-{h}", "full_b2000"))
+            tokf.append(tokens(f"local-read-{h}", "full_default"))
+        if n:
+            mean = lambda xs: round(sum(x for x in xs if x) / max(1, len([x for x in xs if x])))
+            out[name] = dict(questions=n, acc_local_2k=round(ok2 / n, 4), acc_local_full=round(okf / n, 4),
+                             acc_cloud_full=round(okc / n, 4), diff_2k_minus_full=round((ok2 - okf) / n, 4),
+                             ci95=family_interval({k: sum(v) / len(v) for k, v in fam.items()}),
+                             p=mcnemar(better, worse), two_k_better=better, two_k_worse=worse,
+                             prompt_tokens_2k=mean(tok2), prompt_tokens_full=mean(tokf))
+    return out
+
+
 def _answer_usage(answers_dir, conditions=None):
     """Mean prompt tokens per answer and the served models, per condition (answers.py's index + usage)."""
     from collections import defaultdict
@@ -1281,6 +1325,24 @@ def part_f(gen, runs, la, loc, ls=None, lz=None, lo=None):
 LOCOMO_CATEGORY = {"1": "multi-hop", "2": "temporal", "3": "open-domain", "4": "single-hop"}   # by size: 282/321/96/841
 
 
+def part_f_local_2k(l2):
+    if not l2:
+        return []
+    md = ["## F4b. ICE at a 2K memory budget, answered locally (revision 25; exploratory)", "",
+          "Every LSREP history read again with ICE's memory budget fixed at 2,000 tokens, answered by the same local "
+          "model as F4 (Nemotron 3.5 Lightning, thinking off), graded by Muse 1.3 (verdicts only). Beside ICE at its "
+          "full budget answered locally (F4) and in the cloud (FINAL, Muse 1.2), on the questions all three graded.", "",
+          "| suite | questions | local, 2K | local, full | cloud, full | 2K − full (local) | 95% interval | McNemar p | "
+          "2K better / worse | mean prompt tokens 2K / full |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for name, x in l2.items():
+        ci = x["ci95"] or [None, None]
+        md.append(f"| {name} | {x['questions']} | {100 * x['acc_local_2k']:.1f} | {100 * x['acc_local_full']:.1f} | "
+                  f"{100 * x['acc_cloud_full']:.1f} | {100 * x['diff_2k_minus_full']:+.1f} | "
+                  f"{100 * ci[0]:+.1f} … {100 * ci[1]:+.1f} | {x['p']:.3g} | {x['two_k_better']} / {x['two_k_worse']} | "
+                  f"{x['prompt_tokens_2k']} / {x['prompt_tokens_full']} |")
+    return md + [""]
+
+
 def part_f_official(oc):
     md = []
     if "lme" in oc:
@@ -1382,7 +1444,7 @@ def main():
         "D4 never-said advice questions · D5 wrong references",
         "- **Part E** — still open",
         "- **Part F** — added 2026-12-02: F1 how the synthetic suite was generated · F2 memory-system run record · "
-        "F3 LoCoMo answer length · F4 ICE answered locally · F5 LoCoMo short answers (plain-retrieval prompt) · F6 (memory-system prompt) · "
+        "F3 LoCoMo answer length · F4 ICE answered locally · F4b at a 2K budget, locally · F5 LoCoMo short answers (plain-retrieval prompt) · F6 (memory-system prompt) · "
         "F7 (GPT-4o-mini answering) · F8 LongMemEval-S official protocol · F9 LoCoMo J under Mem0's judge", ""]
     body = head + ["# Part A — the pre-registered report and its additions", "",
                    "## A1. final-report (report.py)", "", demote(reports["final-report"][0], 2), "",
@@ -1390,13 +1452,13 @@ def main():
                    "## A3. final-sca-recheck (sca_recheck.py)", "", demote(reports["final-sca-recheck"][0], 2), ""]
     gen, runs, la, loc, ls, lz, lo = (synthetic_generation(), memory_system_runs(), locomo_answer_length(),
                                       local_answerer(), locomo_short(), locomo_short("zep"), locomo_short("zep4omini"))
-    oc = official_checks()
-    body += md_b + md_c + md_d + part_f(gen, runs, la, loc, ls, lz, lo) + part_f_official(oc)
+    oc, l2 = official_checks(), local_2k()
+    body += md_b + md_c + md_d + part_f(gen, runs, la, loc, ls, lz, lo) + part_f_local_2k(l2) + part_f_official(oc)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "ALL_RESULTS.md").write_text("\n".join(body) + "\n")
     (OUT / "ALL_RESULTS.json").write_text(json.dumps(dict(
         generated=date.today().isoformat(), commit=commit, version="v3",
-        part_a={n: j for n, (_, j) in reports.items()}, part_b=b, part_c=c, part_d=d, datasets=datasets(), synthetic_generation=gen, memory_system_runs=runs, locomo_answer_length=la, local_answerer=loc, locomo_short=ls, locomo_short_zep=lz, locomo_short_zep4omini=lo, official_checks=oc), indent=1, ensure_ascii=False) + "\n")
+        part_a={n: j for n, (_, j) in reports.items()}, part_b=b, part_c=c, part_d=d, datasets=datasets(), synthetic_generation=gen, memory_system_runs=runs, locomo_answer_length=la, local_answerer=loc, locomo_short=ls, locomo_short_zep=lz, locomo_short_zep4omini=lo, official_checks=oc, local_2k=l2), indent=1, ensure_ascii=False) + "\n")
     print(OUT / "ALL_RESULTS.md")
 
 

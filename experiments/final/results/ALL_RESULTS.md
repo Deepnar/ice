@@ -1,6 +1,6 @@
 # ALL RESULTS — FINAL (LSREP, LongMemEval-S, LoCoMo, BEAM) and Z4 (Mem0, A-Mem, Graphiti)
 
-Generated 2026-12-02 at commit `883777e` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
+Generated 2026-12-02 at commit `14738e0` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
 
 Grades: judge Muse 1.3, rubric grade-2 (correct / partial / incorrect / uncertain; ACC counts only 'correct'); synthetic grades re-graded with SOURCES filled (pre-registration revision 21). Second-model checks: GPT-6 Luna answers, Claude Haiku 5.5 judges (revision 20).
 
@@ -29,7 +29,7 @@ Run parameters, models and corpora: docs/PROVENANCE.md. What was decided before 
 - **Part C** — added after the results were opened: C1 repeated asks · C2 style invariance S1 vs S8 · C3 S9 parts on every measure · C4 accuracy per conversation, all systems
 - **Part D** — the judge checked by hand: D1 grades · D2 claim checker · D3 SCA calibrated · D4 never-said advice questions · D5 wrong references
 - **Part E** — still open
-- **Part F** — added 2026-12-02: F1 how the synthetic suite was generated · F2 memory-system run record · F3 LoCoMo answer length · F4 ICE answered locally · F5 LoCoMo short answers (plain-retrieval prompt) · F6 (memory-system prompt) · F7 (GPT-4o-mini answering) · F8 LongMemEval-S official protocol · F9 LoCoMo J under Mem0's judge
+- **Part F** — added 2026-12-02: F1 how the synthetic suite was generated · F2 memory-system run record · F3 LoCoMo answer length · F4 ICE answered locally · F4b at a 2K budget, locally · F5 LoCoMo short answers (plain-retrieval prompt) · F6 (memory-system prompt) · F7 (GPT-4o-mini answering) · F8 LongMemEval-S official protocol · F9 LoCoMo J under Mem0's judge
 
 # Part A — the pre-registered report and its additions
 
@@ -1913,6 +1913,15 @@ FINAL's saved ICE retrievals re-answered by GPT-4o-mini with Mem0's memory-syste
 | ICE, 2K budget | open_domain | 96 | 21.8 | 17.4 |
 | ICE, 2K budget | single_hop | 841 | 58.7 | 47.0 |
 | ICE, 2K budget | temporal | 321 | 55.0 | 44.0 |
+
+## F4b. ICE at a 2K memory budget, answered locally (revision 25; exploratory)
+
+Every LSREP history read again with ICE's memory budget fixed at 2,000 tokens, answered by the same local model as F4 (Nemotron 3.5 Lightning, thinking off), graded by Muse 1.3 (verdicts only). Beside ICE at its full budget answered locally (F4) and in the cloud (FINAL, Muse 1.2), on the questions all three graded.
+
+| suite | questions | local, 2K | local, full | cloud, full | 2K − full (local) | 95% interval | McNemar p | 2K better / worse | mean prompt tokens 2K / full |
+|---|---|---|---|---|---|---|---|---|---|
+| synthetic (S1–S7, S9) | 1039 | 69.0 | 70.5 | 88.9 | -1.4 | -4.5 … +1.1 | 0.287 | 79 / 94 | 6348 / 25151 |
+| private (A, SW, LAP, ICE2, B) | 327 | 27.5 | 29.7 | 62.7 | -2.1 | -7.8 … +1.9 | 0.464 | 30 / 37 | 6031 / 24684 |
 
 ## F8. LongMemEval-S, official protocol (revision 26; external reference point)
 

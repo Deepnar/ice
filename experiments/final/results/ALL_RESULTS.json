@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-02",
- "commit": "883777e",
+ "commit": "14738e0",
  "version": "v3",
  "part_a": {
   "final-report": {
@@ -30923,11 +30923,11 @@
    "not_answered": 39,
    "no_verdict": 0,
    "by_history": {
-    "SW": 1,
-    "ICE2": 2,
     "B": 4,
-    "A": 1,
-    "LAP": 1
+    "ICE2": 2,
+    "LAP": 1,
+    "SW": 1,
+    "A": 1
    },
    "passages": 40,
    "entries": 16,
@@ -31973,6 +31973,40 @@
      ]
     }
    }
+  }
+ },
+ "local_2k": {
+  "synthetic (S1–S7, S9)": {
+   "questions": 1039,
+   "acc_local_2k": 0.6901,
+   "acc_local_full": 0.7045,
+   "acc_cloud_full": 0.8893,
+   "diff_2k_minus_full": -0.0144,
+   "ci95": [
+    -0.0452,
+    0.0115
+   ],
+   "p": 0.2871181950978105,
+   "two_k_better": 79,
+   "two_k_worse": 94,
+   "prompt_tokens_2k": 6348,
+   "prompt_tokens_full": 25151
+  },
+  "private (A, SW, LAP, ICE2, B)": {
+   "questions": 327,
+   "acc_local_2k": 0.2752,
+   "acc_local_full": 0.2966,
+   "acc_cloud_full": 0.6269,
+   "diff_2k_minus_full": -0.0214,
+   "ci95": [
+    -0.0781,
+    0.0186
+   ],
+   "p": 0.4638176178968696,
+   "two_k_better": 30,
+   "two_k_worse": 37,
+   "prompt_tokens_2k": 6031,
+   "prompt_tokens_full": 24684
   }
  }
 }
