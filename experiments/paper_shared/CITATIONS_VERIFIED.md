@@ -24,4 +24,17 @@ Entries inherited from paper 1's bibliography are verified the first time papers
 | laurer2022debertanli | model id, author, created 2022-06-06, MIT license; the model sca_mechanical.py loads (claim_match.NLI) | https://huggingface.co/api/models/MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli | 2026-12-01 |
 | uddin2026memora | title, 5 authors, arXiv 2604.20006 (2026-04-21); abstract: Memora benchmark, FAMA metric penalising obsolete memory | arXiv API record | 2026-12-01 |
 
+| xu2022msc | title, 3 authors; ACL 2022 long, pp. 5180–5197, DOI 10.18653/v1/2022.acl-long.356 | arXiv 2107.07567 page + Crossref | 2026-12-02 |
+| zheng2023judging | title, 13 authors; NeurIPS 2023 Datasets and Benchmarks (arXiv comments) | arXiv 2306.05685 page | 2026-12-02 |
+| jang2023chronicles | title, 3 authors; EMNLP 2023 main, pp. 13584–13606, DOI 10.18653/v1/2023.emnlp-main.838 | arXiv 2310.13420 + Crossref | 2026-12-02 |
+| packer2023memgpt | title, 7 authors; arXiv preprint (no venue shown) | arXiv 2310.08560 page | 2026-12-02 |
+| zhong2024memorybank | title, 5 authors; AAAI 38(17) pp. 19724–19731, DOI 10.1609/aaai.v38i17.29946 | arXiv 2305.10250 + Crossref | 2026-12-02 |
+| liu2024lost | title, 7 authors; TACL 12, pp. 157–173 (2024), DOI 10.1162/tacl_a_00638 | arXiv 2307.03172 + Crossref | 2026-12-02 |
+| hsieh2024ruler | title, 8 authors; COLM 2024 (arXiv comments) — bib corrected from "arXiv preprint" | arXiv 2404.06654 page | 2026-12-02 |
+| liu2023geval | title, 6 authors; EMNLP 2023 main, pp. 2511–2522, DOI 10.18653/v1/2023.emnlp-main.153 | arXiv 2303.16634 + Crossref | 2026-12-02 |
+| wang2024unfair | title, 10 authors; ACL 2024 long, pp. 9440–9450, DOI 10.18653/v1/2024.acl-long.511 | arXiv 2305.17926 + Crossref | 2026-12-02 |
+| wojewodzka2026hcis | title, author, Zenodo preprint v2.0, 2026-10-12, DOI 10.5281/zenodo.23322029; abstract: correction persistence in long human–LLM dyads | Zenodo API record 23322029 | 2026-12-02 |
+
+| (descriptions) xu2022msc, jang2023chronicles, maharana2024locomo, wu2025longmemeval, hu2025memoryagentbench | the one-line characterisation in paper 3 §2 checked against each abstract (MSC corrected: human-human, not "crowd-written") | arXiv abstract pages 2107.07567, 2310.13420, 2402.17753, 2410.10813, 2507.05257 | 2026-12-02 |
+
 Not yet verified (inherited from paper 1; verify before citing): every other paper-1 entry.

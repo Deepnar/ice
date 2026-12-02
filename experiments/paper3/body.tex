@@ -1,12 +1,110 @@
 % Paper 3 body — sections follow docs/PUBLISHING.md WRITING PLAN (paper 3). Prose comes next; numbers via \R{}.
 \begin{abstract}
-% TODO
+Memory for language-model assistants is usually evaluated by questions asked once, at the end of a
+conversation that fits the model's context window, against a fixed answer key. In real use the right
+answer changes as the conversation revises it, the history outgrows the window, and the same question
+comes back. We run LSREP, a longitudinal state-replay protocol, at scale: a released suite of eight
+synthetic histories plus a style twin, five private real histories, seven conditions including three
+published memory systems, and \R{q-syn} synthetic and \R{q-priv} private scored questions whose reference
+answers move between checkpoints. The same systems order differently on LSREP than on LoCoMo; on the
+private histories, long context answers \R{accd-priv-long-gt512k}\% of questions whose evidence lies more
+than 512K tokens back; when a question is asked again later, systems lose from \R{lost-syn-vector}\% to
+\R{lost-syn-graphiti}\% of their right answers on the synthetic suite. We then examine the instrument: a
+blind human check agrees with the judge on \R{human-agree}\% of answers, but the claim check behind the
+stricter measure calls stated claims invented on \R{flags-stated-share}\% of the flags a human could
+decide, so that measure is reported as a band. The suite, harness and every result are released.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
-% opening figure: the same systems on LoCoMo vs LSREP
+% Plan: opening contrast (same systems, LoCoMo vs LSREP); page-1 example (synthetic, moving answer);
+% scope as a design fact; contributions. Systems are test cases (Z4 §1).
+Assistants and agents increasingly keep memory of their users across sessions, and a line of research
+systems adds such memory to language models: paging context in and out~\citep{packer2023memgpt}, stores
+that strengthen and fade~\citep{zhong2024memorybank}, extracted facts~\citep{chhikara2025mem0}, temporal
+knowledge graphs~\citep{rasmussen2025zep} and linked notes~\citep{xu2025amem}. They are mostly evaluated the
+same way: a long conversation is read, questions are asked at its end, and answers are compared with a
+fixed key~\citep{maharana2024locomo,wu2025longmemeval,tavakoli2026beam}.
+
+Three things that happen in real use fall outside that design. The right answer changes: a plan is
+revised, a date slips, a preference is reversed, and an answer that was right last week is wrong now. The
+history outgrows the model's context window, so whether a system can reach old evidence becomes the
+question. And the same question comes back later, after the store has grown and been rewritten.
+\Cref{fig:example} shows the first: an order's due date that slipped. Asked afterwards, one system answers
+with the current date and the history of the change; another gives the old date as current.
+
+\begin{figure}[t]\centering\small
+\fbox{\parbox{0.94\linewidth}{%
+\textbf{Earlier:} order ORD-58213, 40 kiln shelves, due 2026-03-12. \quad \textbf{Later:} the supplier
+slipped; now due 2026-04-09.\\[2pt]
+\textbf{Asked after the change:} \emph{``ord-58213 whens it due now''}\\[2pt]
+\textbf{Reference:} REQUIRED --- due 2026-04-09 after the slip; SUPERSEDED --- due 2026-03-12.\\[2pt]
+\textbf{One system:} ``now due 2026-04-09 \ldots{} it was originally due 2026-03-12'', citing both turns.
+\quad\textbf{Another:} ``due March 12, 2026.''}}
+\caption{A moving answer (synthetic history S9). The reference changes between checkpoints; the second answer
+was right before the slip and is outdated after it. A key fixed at the end of the history could only ask
+the question once.}\label{fig:example}
+\end{figure}
+
+LSREP, a longitudinal state-replay evaluation protocol~\citep{sonar2026lsrep}, was built for these cases. It
+replays a history turn by turn through a memory system, stops at checkpoints, asks the same questions
+again at each, and scores them against references that change when the conversation revises a fact.
+\citet{sonar2026lsrep} introduced it on one person's private histories. This paper runs it at scale and
+examines it. Its scope is a design fact: a released synthetic suite and five private histories of one
+person, seven conditions---a memory layer (ICE v3, tested in its own right in the companion
+paper~\citep{sonar2026ice}), plain vector search, a 256K long-context reader, a no-memory floor, and three
+published memory systems (Mem0, A-Mem, Graphiti)---and one answering model of record. The systems are test
+cases; the subject is what the protocol shows about them and how far it can be trusted.
+
+\paragraph{Contributions.}
+\begin{itemize}[nosep]
+\item \textbf{LSREP as run, complete} (\cref{sec:lsrep}): the replay, a released synthetic suite built from
+  plans so its answer keys are computed rather than extracted, private histories with a verified fact
+  ledger, moving references, no-memory controls, a claim check, and every measure defined in plain words.
+\item \textbf{What it sees} (\cref{sec:sees}): systems that order one way on a single-ask benchmark and
+  another on LSREP; accuracy by how far back the evidence is; right answers lost when a question returns;
+  answers that change with writing style alone; the cost of memory on prompts that need none.
+\item \textbf{The instrument examined} (\cref{sec:instrument}): repeat runs, a cross-family judge, a second
+  answering model, a blind human check, and the faults those checks found in the claim check, the
+  questions and the grading---each measured, and each turned into a recommendation (\cref{sec:recs}).
+\end{itemize}
 
 \section{Related work}\label{sec:related}
+% One argument (WRITING_RULES R2): how is long-term conversational memory evaluated, and what does each
+% approach leave out? Argue from provenance (how the data and keys were made), never from absence.
+\paragraph{Long conversations as data.} Work on multi-session dialogue built the first long-horizon
+conversations: human-human multi-session chats in which partners recall earlier sessions~\citep{xu2022msc}, generated
+chronicles with explicit time gaps and relations between speakers~\citep{jang2023chronicles}, and LoCoMo's
+very long agent-generated conversations, checked by annotators, with question answering, event
+summarisation and multimodal dialogue generation tasks~\citep{maharana2024locomo}. These datasets made long-term memory measurable. Their questions are
+asked after the whole conversation, against one key.
+
+\paragraph{Memory benchmarks.} LongMemEval~\citep{wu2025longmemeval} embeds the evidence in long chat
+histories and types its questions by ability, knowledge updates among them; BEAM~\citep{tavakoli2026beam}
+generates coherent conversations of up to 10M tokens with probing questions; MemoryAgentBench evaluates
+memory agents through incremental multi-turn interactions on four competencies, selective forgetting
+among them~\citep{hu2025memoryagentbench}. They scale
+length and ability coverage. The closest to LSREP's concern are two recent benchmarks built around
+change. Memora~\citep{uddin2026memora} spans weeks-to-months-long user conversations and introduces a
+metric that penalises reliance on obsolete or invalidated memory. Ground Truth First~\citep{spencer2026groundtruth}
+generates facts with validity intervals from a life script before any text exists, instantiates
+questions mechanically, asks them as of a date, and finds that rankings of memory architectures invert
+with history length. LSREP's synthetic suite shares that plan-first construction. It differs in three
+ways: it also replays real private histories, whose references come from a verified ledger rather than a
+script; it asks the same question at several checkpoints and scores each ask against the reference valid
+then; and it adds prompts that need no memory. Correction persistence in long human--LLM conversations has
+also been studied directly from transcripts~\citep{wojewodzka2026hcis}.
+
+\paragraph{Long context instead of memory.} Models do not use long inputs uniformly: accuracy depends on
+where the evidence sits~\citep{liu2024lost}, and the usable context is often shorter than the advertised
+window~\citep{hsieh2024ruler}. A memory evaluation therefore needs a long-context reader as a condition,
+and histories long enough to pass its window.
+
+\paragraph{The answer key and the judge.} Benchmarks are only as good as their keys: an independent audit
+of LoCoMo found a share of its reference answers wrong and its judge lenient~\citep{dial4812026locomoaudit}.
+Language-model judges agree well with people on many tasks~\citep{zheng2023judging,liu2023geval} but can
+be biased, for example by the order of the answers they compare~\citep{wang2024unfair}. LSREP's judge is
+therefore checked against a person, a judge from another model family and repeat runs
+(\cref{sec:instrument}), and its controls are judged in both orders.
 
 \section{LSREP, as run}\label{sec:lsrep}
 % Sources: FINAL_PREREGISTRATION §1-§5 + revisions; Z2_EVALUATION D2-D11; Z4 §3-§6; experiments/synth; paper 1 §LSREP.
@@ -412,6 +510,31 @@ the judge without their cited passages. Every synthetic grade was redone with th
 every number in this paper is from the regraded set.
 
 \section{Recommendations for memory evaluation}\label{sec:recs}
+% Each recommendation is traced to the finding that motivates it.
+Each recommendation follows from a finding above.
+\begin{enumerate}[nosep]
+\item \textbf{Ask the same question again, later.} Right answers turn wrong on a later ask for every system
+  run (\cref{sec:sees-repeat}); a single ask cannot see it.
+\item \textbf{Record what a fact replaced.} With superseded values in the key, an outdated answer is
+  counted as such, and questions asked after a change form their own set (\cref{sec:sees-update}).
+\item \textbf{Size the histories to the window before running.} Compute how many questions will have their
+  evidence beyond the long-context window; this study's suites fell short of its own test's minimum
+  (\cref{sec:sees-window}).
+\item \textbf{Include prompts that need no memory.} Memory makes some of those answers worse, a cost that
+  memory-only benchmarks cannot see (\cref{sec:sees-controls}).
+\item \textbf{Cite the evidence turns in every reference.} Retrieval can then be scored directly---but not
+  used alone, since it can rank systems differently from their answers (\cref{sec:sees-retrieval}).
+\item \textbf{Hold the facts fixed and vary the writing.} A style twin, measured against a replay of the
+  same history, separates style dependence from noise (\cref{sec:sees-style}).
+\item \textbf{Validate every model-made judgement against people before using its number.} The judge held
+  up; the claim check did not, and a re-check built to fix it failed its own validation
+  (\cref{sec:inst-claims}). Where a check fails, report a band, not a point.
+\item \textbf{Check generated questions against the conversation.} Sort never-said questions into recall
+  and advice, and re-check them against more of the history than their writer saw
+  (\cref{sec:inst-questions}).
+\item \textbf{Write the protocol down first and date every change} (\cref{tab:revisions}), and report the
+  cost of each condition beside its score.
+\end{enumerate}
 
 \section{Limitations}\label{sec:limits}
 % Each limit stated as a design fact: what was done, what it rules out. Sources: FINAL_PREREGISTRATION §1,
@@ -442,6 +565,17 @@ estimate applies flag probabilities measured on three conditions to all seven
 (\cref{sec:inst-claims}).
 
 \section{Release}\label{sec:release}
+% ⚑ Before release: confirm the dataset card (Croissant/RAI) and the one-command runner exist (PUBLISHING
+% "Additions agreed 2026-11-15"); private-data wording as decided 2026-11-21.
+Released with this paper: the synthetic suite (every plan, conversation, question and reference answer,
+pinned by hash), the replay and grading harness with its prompts, every saved read and grade behind the
+reported numbers, and the generated results file from which every number in this paper is typeset.
+
+The private histories are not public. They are available to reviewers, editors or other review authorities
+on request, confidentially and for verification only. An anonymised release of the private histories
+will follow this paper, with the companion system re-run on it and its numbers published beside the
+originals. History B is excluded from that release: it is the author's original creative work. Its results
+remain checkable through the confidential access above.
 
 \bibliography{\PaperBib}
 
