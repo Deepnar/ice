@@ -1103,6 +1103,29 @@ def locomo_answer_length():
                 gold=len(gold), gold_median_words=statistics.median(gold) if gold else None)
 
 
+def locomo_short():
+    """Revision 23: ICE on LoCoMo with Mem0's short-answer protocol — F1 / BLEU-1 by Mem0's code over all 10
+    conversations (short-grade-LOCOMO-*/short-grades.jsonl), pooled and by LoCoMo category, per condition."""
+    import statistics
+    from collections import defaultdict
+    rows = [json.loads(x) for f in sorted(FINAL.glob("short-grade-LOCOMO-*/short-grades.jsonl"))
+            for x in f.read_text().splitlines() if x.strip()]
+    out = {}
+    for cond in ("full_default", "full_b2000"):
+        g = [r for r in rows if r["condition"] == cond and r["status"] == "graded"]
+        if not g:
+            continue
+        by = defaultdict(list)
+        for r in g:
+            by[r["category"]].append(r)
+        cell = lambda rs: dict(n=len(rs), f1=round(statistics.fmean(r["f1"] for r in rs), 4),
+                               bleu1=round(statistics.fmean(r["bleu1"] for r in rs), 4))
+        out[cond] = dict(all=cell(g), ungraded=sum(1 for r in rows if r["condition"] == cond and r["status"] != "graded"),
+                         median_words=statistics.median(r["words"] for r in g),
+                         by_category={c: cell(rs) for c, rs in sorted(by.items())})
+    return out
+
+
 def local_answerer():
     """ICE answered fully locally (post-FINAL, exploratory; maintainer 2026-12-01): ICE's own saved FINAL
     prompts (full_default) answered by NVIDIA Nemotron 3.5 Lightning 30B-A3B (Q4_0, Ollama, thinking off,
@@ -1145,7 +1168,7 @@ def local_answerer():
     return out
 
 
-def part_f(gen, runs, la, loc):
+def part_f(gen, runs, la, loc, ls=None):
     """Part F (2026-12-02): the generation record of the synthetic suite, the memory systems' run record,
     why LoCoMo's F1 is near zero, and ICE answered locally — the papers cite these."""
     md = ["# Part F — added 2026-12-02 (records behind the papers)", "",
@@ -1175,6 +1198,17 @@ def part_f(gen, runs, la, loc):
         md.append(f"| {name} | {x['pairs']} | {100 * x['cloud_acc']:.1f} | {100 * x['local_acc']:.1f} | {100 * x['diff']:+.1f} | "
                   f"{100 * ci[0]:+.1f} … {100 * ci[1]:+.1f} | {x['p']:.3g} | {x['local_better']} / {x['local_worse']} | "
                   f"{x['local_outdated']} | {x['local_ungraded']} |")
+    if ls:
+        md += ["", "## F5. ICE on LoCoMo with Mem0's short-answer protocol (revision 23; external reference point)", "",
+               "FINAL's saved ICE retrievals re-answered by Muse 1.2 with Mem0's plain-retrieval prompt verbatim "
+               "(mem0ai/mem0 evaluation/src/rag.py @ aae5989); F1 / BLEU-1 by Mem0's code, no judge; categories 1–4. "
+               "Comparable with published LoCoMo F1 in scoring and data, not in answering model.", "",
+               "| condition | category | n | F1 | BLEU-1 |", "|---|---|---|---|---|"]
+        for cond, x in ls.items():
+            name = "ICE" if cond == "full_default" else "ICE, 2K budget"
+            md.append(f"| {name} | all (median {x['median_words']} words; ungraded {x['ungraded']}) | {x['all']['n']} | "
+                      f"{100 * x['all']['f1']:.1f} | {100 * x['all']['bleu1']:.1f} |")
+            md += [f"| {name} | {c} | {v['n']} | {100 * v['f1']:.1f} | {100 * v['bleu1']:.1f} |" for c, v in x["by_category"].items()]
     return md + [""]
 
 
@@ -1228,18 +1262,19 @@ def main():
         "D4 never-said advice questions · D5 wrong references",
         "- **Part E** — still open",
         "- **Part F** — added 2026-12-02: F1 how the synthetic suite was generated · F2 memory-system run record · "
-        "F3 LoCoMo answer length · F4 ICE answered locally", ""]
+        "F3 LoCoMo answer length · F4 ICE answered locally · F5 LoCoMo short answers", ""]
     body = head + ["# Part A — the pre-registered report and its additions", "",
                    "## A1. final-report (report.py)", "", demote(reports["final-report"][0], 2), "",
                    "## A2. final-results-extra (results_extra.py)", "", demote(reports["final-results-extra"][0], 2), "",
                    "## A3. final-sca-recheck (sca_recheck.py)", "", demote(reports["final-sca-recheck"][0], 2), ""]
-    gen, runs, la, loc = synthetic_generation(), memory_system_runs(), locomo_answer_length(), local_answerer()
-    body += md_b + md_c + md_d + part_f(gen, runs, la, loc)
+    gen, runs, la, loc, ls = (synthetic_generation(), memory_system_runs(), locomo_answer_length(), local_answerer(),
+                              locomo_short())
+    body += md_b + md_c + md_d + part_f(gen, runs, la, loc, ls)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "ALL_RESULTS.md").write_text("\n".join(body) + "\n")
     (OUT / "ALL_RESULTS.json").write_text(json.dumps(dict(
         generated=date.today().isoformat(), commit=commit, version="v3",
-        part_a={n: j for n, (_, j) in reports.items()}, part_b=b, part_c=c, part_d=d, datasets=datasets(), synthetic_generation=gen, memory_system_runs=runs, locomo_answer_length=la, local_answerer=loc), indent=1, ensure_ascii=False) + "\n")
+        part_a={n: j for n, (_, j) in reports.items()}, part_b=b, part_c=c, part_d=d, datasets=datasets(), synthetic_generation=gen, memory_system_runs=runs, locomo_answer_length=la, local_answerer=loc, locomo_short=ls), indent=1, ensure_ascii=False) + "\n")
     print(OUT / "ALL_RESULTS.md")
 
 
