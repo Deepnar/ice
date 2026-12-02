@@ -473,6 +473,17 @@ LoCoMo J fits the same day; the dry run billed $0.00; then to 98% once the provi
 — 1,284,767 tokens on both, 2026-12-02). A dry run (3 LongMemEval answers and judgements, 5 J calls) comes
 first, its cost checked on the provider's dashboard before the full run.
 
+**Revision 27 — DECIDED by the maintainer 2026-12-02, BEFORE any of its results: ICE on LoCoMo answered
+and judged by GPT-4.1-mini, ICE only, an external reference point.** Why: the 2026 LoCoMo rows near or
+above 90 J answer with GPT-4.1-mini (EverMemOS, MemMachine; also Mem++ and Nemori's second blocks),
+while revision 26 measured ICE with GPT-4o-mini (J 77.2 / 77.7). What runs (runner groups
+`dry-locomo-41mini`, `locomo-41mini`): revision 23's zep prompts at the 2K memory budget, byte for byte
+(1,540 questions, categories 1–4), answered by gpt-4.1-mini-2025-04-14 (temperature 0, one system
+message, as for GPT-4o-mini), then Mem0's J (its prompt verbatim, JSON mode, temperature 0) judged by
+the same gpt-4.1-mini snapshot. The full budget is not run (~24M tokens). The judge differs from
+revision 26's (GPT-4o-mini), so the score moves with both the answering model and the judge; it is
+reported as such. Free allowance only (the guard pauses at each UTC day's cap): it spans the reset.
+
 ## 1. The system and the data are frozen
 - ICE at the commit recorded at freeze (after Z2's fix pass and the D9 simplification pass).
 - Datasets (how they are reported: §3, revised 2026-10-28): LSREP private — A, SW, LAP, ICE2 (held out; ICE2 added in revision 4)
