@@ -1,0 +1,130 @@
+% ICE v3 in detail. Every value is the frozen system's (git tag v3-z3-freeze, src/api/config.py and the code named);
+% tests/smoke/test_paper_ice_appendix.py checks each setting below against the tag. Design constants, not results.
+\section{ICE v3 in detail}\label{app:ice}
+This appendix describes the evaluated system at its frozen tag, part by part, with the values it ran. \Cref{tab:ice-settings}
+lists the settings under their names in the code. \Cref{tab:ice-off} lists what exists in the code and was switched off.
+
+\subsection{Stores}
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}L{2.5cm}L{10.6cm}@{}}\toprule
+Store & One record holds\\\midrule
+Episodic turns & the user message and its reply verbatim, when they were said and stored, a 1024-dimension embedding of the turn, a decay score, how often it was shown\\
+Excerpts & overlapping windows of a long turn, each with its own embedding, so part of a long turn can be found and shown\\
+Facts & one self-contained sentence; its speaker and the act it reports (asserted, shared, suggested, hypothetical, asked); subject, relation and object in the source's own words; the exact quote and turn of every source; its validity, and the fact that replaced it\\
+Entities & names that facts are about, with their spellings, linked to facts as subject or object\\
+Standing slots & short notes of at most 300 tokens shown in every prompt; in a conversation, its current focus and its open items\\
+Archive & turns whose decay score fell low, with everything needed to search and restore them\\\bottomrule
+\end{tabular}
+\caption{What ICE stores. All of it is in one PostgreSQL database with vector search, on the user's machine.}\label{tab:ice-stores}
+\end{table}
+
+\subsection{Writing a turn}
+The reply is never delayed: writing starts after it has streamed.
+\begin{enumerate}[nosep]
+\item The turn is stored verbatim with its embedding; a long turn is also cut into excerpts.
+\item \textbf{Claim pass.} The background model (gemma4:e4b) reads the turn and returns claims, each with the sentence, the exact
+  quote it rests on, the speaker, the act, and subject, relation and object.
+\item \textbf{Checks.} The quote must be in the turn; an entailment model must find the sentence entailed by the cited text
+  with probability at least 0.95; rules drop a claim whose subject and object are the same and relabel what only a user can do
+  (the assistant cannot ``share'' pasted material).
+\item \textbf{Candidates.} A new fact is compared with the \emph{current} facts of the \emph{same speaker} that share a named
+  entity with it (at most 20), or are among its 8 nearest by embedding with cosine at least 0.80.
+\item \textbf{Reconciliation.} For each candidate the background model sees both sentences with their quotes and dates and answers
+  two questions: is this the same information, and does the newer contradict the older? \emph{Same} adds a source to the older
+  fact. A \emph{contradiction} ends the older fact's validity, and the older fact is kept and linked to the newer. Anything else leaves
+  both current. A suggestion, a hypothetical or a question never replaces a fact and is never replaced; an older statement never
+  replaces a newer one; a failed call leaves both current.
+\end{enumerate}
+
+\subsection{Deciding whether to fetch memory}
+The classifier is a small trained head on the frozen embedding model with 27 independent outputs: 11 topics, 12 intents and 4
+context signals, one of which is the probability $p$ that the message needs memory. Let $H$ be the tokens of history beyond the
+recent turns. ICE fetches memory when $P>0.5$, where
+\begin{equation}
+\operatorname{logit} P=\operatorname{logit} p+0.4+0.8\cdot\min\!\Bigl(3,\tfrac{\max(0,\,H-2000)}{4000}\Bigr)
++0.7\,c+0.5\,r+0.8\,u+3.0\,t ,
+\end{equation}
+and $c,r,u,t\in\{0,1\}$ mark a creative topic, a word referring to something earlier, an uncertain classification (no
+output above 0.75), and a question about a time. The length term was unbounded before the cap of 3, and then every prompt of a long
+conversation fetched memory. When the rule says no, ICE searches anyway and admits what it finds if the reranker scores its best
+piece at even odds or better (score at least 0): a \emph{rescue}.
+
+\subsection{Searching}
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}L{2.4cm}L{10.7cm}@{}}\toprule
+Leg & What it searches and how it ranks\\\midrule
+Facts & three lists over current facts---keyword, meaning, and facts about entities named in the message---merged by reciprocal rank; up to 64. A fact that replaced another shows the earlier value inline. Entities it finds add their other names to the keyword search\\
+Keyword & full-text search of turns, up to 100\\
+Vector & similarity of the message to turns and excerpts, times the decay score, times a recency factor $1+0.25\,e^{-\text{days}/30}$ (dropped for creative topics; moved to the asked time when the message names one); up to 100 turns and 30 excerpts\\
+Archive & archived turns by up to six keywords and by meaning; a time the message names restricts all legs to it\\\bottomrule
+\end{tabular}
+\caption{The retrieval legs that were on. If no topic and no intent is above 0.75, one wider vector search over 30\% of the memory budget replaces them.}
+\label{tab:ice-legs}
+\end{table}
+\textbf{Fusion.} A piece found at rank $i$ in a leg of weight $w$ scores $w/(60+i)$, summed over legs. The weights depend on the
+message's intents (a factual question weighs vector 1.2, keyword 0.8, facts 0.1; generation weighs facts 1.2, vector and keyword
+0.6), blended over the active intents. The score is then scaled: up for a keyword match, for length and for recent turns, down for
+very short pieces. This order decides which 256 candidates are reranked. Pieces already among the recent turns are removed.
+
+\textbf{Reranking.} A 0.6B cross-encoder scores every candidate against the message; its order replaces the fused order. A fact
+gains up to 0.30 for being supported by several turns and shown often.
+
+\textbf{Packing.} Pieces enter in reranked order until the memory budget is full; one that does not fit is passed over, and an
+excerpt is dropped when its whole turn is already in.
+
+\subsection{The budget}
+The prompt may use three quarters of the window the model server allocated, kept between 4,000 and 40,000 tokens, less the reply's
+reserve. The recent turns get a share that shrinks with the conversation (30\% at first, 15\% past 200 turns) and moves by a few points
+with the turns' length and the message's topic and intent. Memory gets the rest, capped by the conversation's length: 8,000 tokens in a
+new one plus 150 per turn up to turn 30, then 12,500 plus 100 per turn up to 100, then 19,500 plus 30 per turn up to 500, then no
+cap. What is not used stays unused. Tokens are counted with one tokenizer and a margin of 1.2. The \emph{2K budget} of this
+paper replaces the memory cap with 2,000 and changes nothing else.
+
+\subsection{Ageing and maintenance}
+A turn's decay score starts at 1 and falls by 5\% a day, by 2\% if it has been shown before and by 1\% if it is creative (never below
+0.3); each showing adds 0.15, up to 1. Below 0.1 the turn is archived and below 0.05 it moves to the archive store. On their own schedule
+run the decay (every 90 minutes), topic clustering (30 minutes) and its merging (3 hours), reflection, which writes the standing slots
+(2 hours), and the maintenance agent, which lets the background model settle open conflicts and duplicate entities from a fixed
+list of answers and does nothing when it is unsure (12 hours); most also run when a sitting ends.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}L{5.2cm}L{7.9cm}@{}}\toprule
+Switched off in the evaluated system & Why\\\midrule
+Turn summaries in place of turns & reading them lowered accuracy in development; they are still written\\
+Learned procedures & about a quarter unfaithful to their source in development, no measurable gain\\
+Conversation notes & about a third out of date in development, no consistent gain\\
+Batch summaries & never ran in the development test after a fault; left out rather than tested late\\
+Automatic scoping to topic clusters & cut 19 of 108 turns that held the answer\\
+Coverage-based early stopping & not used once the reranker orders the pieces\\
+A cap on pieces per earlier conversation & no limit was kept\\\bottomrule
+\end{tabular}
+\caption{Parts that exist in the code and reached no evaluated prompt.}\label{tab:ice-off}
+\end{table}
+
+\begin{table}[h]\centering\footnotesize
+\begin{tabular}{@{}ll@{\hspace{2em}}ll@{}}\toprule
+Setting & Value & Setting & Value\\\midrule
+\texttt{ltm\_decision\_threshold} & 0.5 & \texttt{retrieval\_rrf\_k} & 60\\
+\texttt{ltm\_prior\_bias} & 0.4 & \texttt{retrieval\_rerank\_candidates} & 256\\
+\texttt{ltm\_length\_weight} & 0.8 & \texttt{retrieval\_bm25\_candidate\_limit} & 100\\
+\texttt{ltm\_length\_logit\_cap} & 3.0 & \texttt{retrieval\_vector\_candidate\_limit} & 100\\
+\texttt{ltm\_pressure\_midpoint\_tokens} & 2000 & \texttt{retrieval\_chunk\_candidate\_limit} & 30\\
+\texttt{ltm\_pressure\_scale\_tokens} & 4000 & \texttt{codex\_fact\_candidate\_limit} & 64\\
+\texttt{ltm\_bump\_creative} & 0.7 & \texttt{codex\_fact\_candidate\_k} & 8\\
+\texttt{ltm\_bump\_referential} & 0.5 & \texttt{codex\_fact\_candidate\_cosine} & 0.80\\
+\texttt{ltm\_bump\_low\_confidence} & 0.8 & \texttt{codex\_fact\_strength\_bonus} & 0.30\\
+\texttt{ltm\_bump\_timescope} & 3.0 & \texttt{source\_support\_threshold} & 0.95\\
+\texttt{confidence\_fallback\_threshold} & 0.75 & \texttt{decay\_daily\_unaccessed} & 0.95\\
+\texttt{memory\_source\_rescue\_min\_score} & 0.0 & \texttt{decay\_daily\_accessed} & 0.98\\
+\texttt{context\_input\_fraction} & 0.75 & \texttt{decay\_daily\_creative} & 0.99\\
+\texttt{context\_budget\_min} & 4000 & \texttt{decay\_creative\_floor} & 0.3\\
+\texttt{context\_budget\_max} & 40000 & \texttt{decay\_strengthen\_amount} & 0.15\\
+\texttt{context\_generation\_reserve} & 2048 & \texttt{decay\_archive\_threshold} & 0.1\\
+\texttt{token\_count\_safety\_margin} & 1.20 & \texttt{decay\_cold\_threshold} & 0.05\\
+\texttt{retrieval\_episodic\_recency\_boost} & 0.25 & \texttt{slot\_token\_cap} & 300\\
+\texttt{retrieval\_episodic\_recency\_tau\_days} & 30.0 & \texttt{background\_model\_name} & gemma4:e4b\\\bottomrule
+\end{tabular}
+\caption{Settings of the evaluated system, under their names in the code. The embedding model is Qwen3-Embedding-0.6B, the reranker
+Qwen3-Reranker-0.6B, and the entailment model DeBERTa-v3-large fine-tuned on natural-language inference~\citep{laurer2022debertanli}.}
+\label{tab:ice-settings}
+\end{table}

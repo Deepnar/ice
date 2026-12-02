@@ -118,31 +118,7 @@ question asked at one checkpoint, and a \emph{family} the set of occurrences tha
 thing at different checkpoints.
 
 \citet{sonar2026lsrep} also documented eight pitfalls an ordinary evaluation of a memory system falls into,
-each shown on that system. \Cref{tab:pitfalls} gives how the protocol as run here answers each.
-
-\begin{table}[t]\centering\small
-\begin{tabular}{@{}L{4.6cm}L{8.6cm}@{}}\toprule
-Pitfall~\citep{sonar2026lsrep} & How LSREP as run answers it\\\midrule
-Crediting a mechanism that never ran & each part switched off on questions built to need it (S9), and the
-mechanism audit (MFA) per part\\
-Scoring only at the end of the history & questions re-asked at successive checkpoints against references valid
-at each (\cref{sec:questions})\\
-The evaluation's own side effects & questions never write to memory; each checkpoint is read from a frozen
-store (\cref{sec:replay})\\
-An unstated missing-answer rule & an answer cut at its output limit is ungraded, never wrong, and the rate is
-reported (\cref{sec:grading})\\
-Crediting a component for a configuration's win & plain vector search at the system's own token budget, and
-the parts test\\
-One aggregate hiding opposite behaviours & results per suite, per history, per question type and per
-evidence distance\\
-Ranking against published numbers & every system under the same answering model, judge and prompt frame
-(\cref{app:systems})\\
-Treating the judge as neutral & a blind human check, a cross-family judge and repeat runs
-(\cref{sec:instrument})\\\bottomrule
-\end{tabular}
-\caption{The eight pitfalls documented with the protocol's introduction, and how this run addresses
-each.}\label{tab:pitfalls}
-\end{table}
+each shown on that system; \cref{tab:pitfalls}, in the appendix, gives how the protocol as run here answers each.
 
 \subsection{The replay}\label{sec:replay}
 LSREP rebuilds a memory system's state by replaying a recorded history through it, turn by turn, in
@@ -155,6 +131,12 @@ never sees a turn after its checkpoint, and its reference never uses one. Each s
 prompt the answering model received, every piece of memory it was shown with the turns that piece came from,
 the system's decision whether to fetch memory, and the prompt's size, so every answer can be traced back to its evidence.
 
+\begin{figure}[t]\centering
+\resizebox{\linewidth}{!}{\input{figure_replay.tex}}
+\caption{\textbf{One question across a replay} (the order of \cref{fig:example}). The replay stops at checkpoints, freezes the store and asks;
+the reference is the one valid at that moment.}\label{fig:replay}
+\end{figure}
+
 \paragraph{Other memory systems} (exact set-up in \cref{app:systems}; every model in \cref{tab:models}) are run through the same checkpoints by a harness that ingests up to a
 checkpoint, searches that checkpoint's questions, and continues: each system ingests through its own write
 path, is searched with the raw question, and its top results take exactly the position plain vector
@@ -165,7 +147,7 @@ needed \R{msr-graphiti-repairs} repairs, Mem0 skipped \R{msr-mem0-skipped}, and 
 empty result on \R{msr-amem-fallbacks} of its \R{msr-amem-modelcalls} model calls (\R{msr-amem-fallbackrate}\%).
 
 \subsection{The histories}\label{sec:histories}
-\begin{table}[t]\centering\small
+\begin{table}[t]\centering\footnotesize
 \begin{tabular}{@{}llrrr@{}}\toprule
 History & Built to test & Turns & Tokens (est.) & Questions\\\midrule
 S1 & changing decisions: values updated, corrected and reversed & \R{ds-s1-turns} & \R{ds-s1-tokens} & \R{ds-s1-q}\\
@@ -202,31 +184,11 @@ difficulty (\cref{tab:histories}); S9 plants facts that need each part of a memo
 part off can be measured on the questions built for it. S8 takes S1's plan and changes only the writing
 style, so the two differ in style alone.
 
-\paragraph{How the text was generated.} Text is generated turn by turn by two models from different
-families: MiMo-V2.6-Flash writes the user, from the persona, the session's style and the facts due at that
-turn, and DeepSeek V4.1 Flash writes the assistant's reply. Both see about the last 30K tokens of the
-conversation. A planned value is hidden from the user side until its turn, so it cannot be said early.
-Every turn is then checked twice. Mechanically, each planted value due must appear in its side's text, and
-a message that repeats an earlier one or says a changing fact's later value too soon is rejected. A
-checker model reads every user message and every reply against what is already established and rejects
-invented values, silent contradictions, forgetting, role reversal and contrived wording. A rejected turn is
-regenerated, up to eight times; a turn that still fails stops its history, which is rewound and resumed,
-never kept. Over the \R{gen-turns} turns of S1--S9, \R{gen-retried} needed more than one attempt,
-\R{gen-rejected} drafts were rejected---\R{gen-contradiction} for a silent contradiction, \R{gen-invented} for
-an invented value or memory, \R{gen-mechanical} by the mechanical checks---and the generation was rewound
-\R{gen-rollbacks} times; \R{gen-unverified} kept turns are unverified. Every rejected draft is logged with
-its reasons.
-
-\paragraph{How it was reviewed.} The generator was revised over six rounds, each after the author read a
-sample of its output: the reviews found repetitive turns, facts announced rather than said, the assistant
-mentioning what had not been said yet, and models inventing memories when they saw too little of the
-conversation, and each round fixed what the last one found. The full run then went in stages, with a
-review between them. By design, nothing checks whether the simulated assistant's advice is good: the key is
-the plan, and the assistant's words count only where the plan has it suggest something. The derived files
-the replay and questions use are regenerated from the committed plans and pinned by hash, so the questions
-answered are exactly the ones reviewed. The blind human check later found residual faults---a question
-asking a detail the plan never planted, a value the generated text changed that the plan did not
-know---which \cref{sec:inst-questions} reports with their effect.
+\paragraph{How it was written and reviewed} is in \cref{app:synthbuild}. Two models from different families write the user and the
+assistant turn by turn; every turn is checked mechanically against the plan and by a checker model against what is already
+established, and is regenerated or rewound when it fails (\R{gen-rejected} drafts rejected over \R{gen-turns} turns); the author
+reviewed samples over six rounds, and the questions answered are exactly the ones reviewed, pinned by hash. The blind human
+check later found residual faults, which \cref{sec:inst-questions} reports with their effect.
 
 \paragraph{The private histories (A, SW, LAP, ICE2, B)} are one person's real conversations with
 assistants during sustained work: organic, not planted, with genuine revisions and reversals. A and B are
@@ -370,8 +332,8 @@ arrow points down); bold marks the highest number, not a tested difference.
 Every choice above---data, conditions, measures, tests, detectable differences and handling rules---was
 written down before the first answer of the final run and frozen with the system's code. The protocol
 changed twenty times after that, each change dated and recorded with its reason before the results it
-affects were read, except the last, which is marked as made after the results were opened; two later
-additions, both exploratory, are marked the same way (\cref{tab:revisions}, \cref{app:revisions}).
+affects were read, except the last, which is marked as made after the results were opened; eight later
+additions, all exploratory, are marked the same way (\cref{tab:revisions}, \cref{app:revisions}).
 
 \section{What it sees that static benchmarks miss}\label{sec:sees}
 % Plan (docs/PUBLISHING.md WRITING PLAN, paper 3 §4): rank/scale changes; past the window; updates;
@@ -380,14 +342,15 @@ additions, both exploratory, are marked the same way (\cref{tab:revisions}, \cre
 % Sources: ALL_RESULTS A2, B1 (ACC by evidence distance), B2b, B4 (by type), B8 (controls), C1, C2.
 As run here, LoCoMo asks each question once, after the whole conversation has been read, against a fixed
 answer key, and every conversation fits the answering model's context window. LSREP differs in four ways:
-its histories run past the window, the right answer can change between checkpoints, questions come back,
-and some prompts need no memory at all. Each subsection reports what one of these showed on the systems
+\textbf{its histories run past the window, the right answer can change between checkpoints, questions come back,
+and some prompts need no memory at all.} Each subsection reports what one of these showed on the systems
 run. The systems are test cases; no subsection ranks them.
 
 \subsection{The same systems on two benchmarks}\label{sec:sees-rank}
 \begin{table}[t]\centering\small
 \input{generated/tables/two_benchmarks.tex}
-\caption{The same systems, the same answering model. LoCoMo: J under Mem0's protocol, categories 1--4.
+\caption{The same systems, the same answering model. \textbf{Source:} every system run in this study, Muse Spark 1.2 answering.
+LoCoMo: J under Mem0's judge prompt run by Muse Spark 1.3, categories 1--4 (set-up \Setup{L1}).
 LSREP: ACC per suite, and the share of right answers that turn wrong when the same question is asked
 again later, with a 95\% interval over question families (\cref{sec:sees-repeat}). J and ACC are different
 measures; their levels do not compare, their orderings do.}\label{tab:two}
@@ -400,16 +363,21 @@ answers wrong (6.4\%), which caps the reachable score at 93.57\%, and found that
 (\R{locomo-j-ice}) sits just under that cap.
 
 On LSREP's private histories the same systems span \R{acc-priv-graphiti} to \R{acc-priv-ice} ACC, and
-their order changes: A-Mem is above Mem0 on both LSREP suites (\R{acc-syn-amem} against
+\textbf{their order changes}: A-Mem is above Mem0 on both LSREP suites (\R{acc-syn-amem} against
 \R{acc-syn-mem0} synthetic, \R{acc-priv-amem} against \R{acc-priv-mem0} private) and below it on LoCoMo
 (\R{locomo-j-amem} against \R{locomo-j-mem0}). None of these numbers comes from a system failing to run: across every memory-system replay, one
 Graphiti step in one history (B) was skipped after hanging twice (\cref{sec:replay}). \citet{spencer2026groundtruth} reports the same kind of reordering
 between three- and nine-week synthetic histories.
 
 \subsection{How far back the evidence is}\label{sec:sees-window}
+\begin{figure}[t]\centering
+\input{generated/tables/fig_distance.tex}
+\caption{\textbf{Accuracy by how far back the evidence is}, private suite, with ICE's question counts. The long-context window holds the
+newest 256K tokens. The smallest bin has few questions.}\label{fig:distance}
+\end{figure}
 Every LSREP reference cites its turns, so each question has a distance: the tokens between its farthest
 current evidence and the moment it is asked. LSREP reports accuracy by that distance (SCA@$d$ and its ACC
-counterpart, \cref{tab:measures}). On the private suite the long-context window shows as a cliff. With
+counterpart, \cref{tab:measures}). On the private suite the long-context window shows as a \textbf{cliff} (\cref{fig:distance}). With
 evidence 128K to 512K tokens back, long context answers \R{accd-priv-long-128to512k}\% correctly
 (\R{accd-priv-long-128to512k-n} questions); beyond 512K, \R{accd-priv-long-gt512k}\%
 (\R{accd-priv-long-gt512k-n} questions). Over the same two ranges plain vector search answers
@@ -438,13 +406,13 @@ questions.
 \subsection{Asked again later}\label{sec:sees-repeat}
 LSREP asks every fact-like question again at least 150 turns after its first ask, and some a third time
 (\cref{sec:questions}): \R{repfam-syn} synthetic and \R{repfam-priv} private families are asked more than
-once. A system that answers a question correctly once can still answer it wrongly later, after its store
+once. \textbf{A system that answers a question correctly once can still answer it wrongly later,} after its store
 has grown, been summarised or been rewritten. The last two columns of \cref{tab:two} count how often that
 happens. On the synthetic suite, plain vector search loses \R{lost-syn-vector}\% of its right answers on the
 next ask and the three memory systems \R{lost-syn-amem}\% to \R{lost-syn-graphiti}\%. On the private suite the
-rates are higher for every system, from \R{lost-priv-ice}\% for ICE to \R{lost-priv-long}\% for long context;
-Graphiti's interval (\R{lost-ci-priv-graphiti}) is wide because it answered few private questions right in
-the first place. A benchmark that asks once scores only the first ask.
+rates are higher for every system, from \R{lost-priv-ice}\% for ICE to \R{lost-priv-long}\% for long context and
+\R{lost-priv-graphiti}\% for Graphiti, whose interval (\R{lost-ci-priv-graphiti}) is wide because it answered few private
+questions right in the first place. A benchmark that asks once scores only the first ask.
 
 Accuracy also falls with later asks: long context answers \R{askacc-syn-long-1}\% of synthetic first asks
 correctly and \R{askacc-syn-long-4plus}\% of fourth and later asks. Later asks sit later in the history,
@@ -458,7 +426,7 @@ twins wrong, or the reverse. Over \R{flip-pairs} paired questions, ICE's answer 
 wrong on \R{flip-ice}\% of them (\R{flip-ci-ice}), plain vector search's on \R{flip-vector}\%
 (\R{flip-ci-vector}) and long context's on \R{flip-long}\% (\R{flip-ci-long}). Replaying the identical S1
 twice gives the floor that randomness alone produces: \R{flipfloor-ice}\% for ICE, \R{flipfloor-vector}\% for
-plain vector search and \R{flipfloor-long}\% for long context. Only ICE's interval lies above its floor. A
+plain vector search and \R{flipfloor-long}\% for long context. \textbf{Only ICE's interval lies above its floor.} A
 benchmark written in one style cannot measure this.
 
 \subsection{Retrieval scored against the conversation's own citations}\label{sec:sees-retrieval}
@@ -467,7 +435,7 @@ cited turns found among the source turns of the top $k$ pieces a system returns.
 recall at 5 runs from \R{rk5-priv-amem}\% (A-Mem) to \R{rk5-priv-ice}\% (ICE), with plain vector search at
 \R{rk5-priv-vector}\%.
 
-Retrieval and answer accuracy do not rank systems the same way. Mem0's recall at 5 (\R{rk5-priv-mem0}\%) is
+\textbf{Retrieval and answer accuracy do not rank systems the same way.} Mem0's recall at 5 (\R{rk5-priv-mem0}\%) is
 above plain vector search's, yet its ACC is far below (\R{acc-priv-mem0} against \R{acc-priv-vector}); the
 evidence it returns fills much smaller prompts (\R{tok-priv-mem0} against \R{tok-priv-vector} tokens on
 average). A retrieval score alone would have ranked it above plain vector search.
@@ -532,9 +500,9 @@ agreed with the author on all \R{third-agree}. One human grader is a limitation 
 \subsection{The claim check over-flags}\label{sec:inst-claims}
 For each sampled answer, the author also labelled up to three of its claims as stated in the
 conversation, not stated, or undecidable. Of \R{flags-decided} claims the check called
-invented that the author could decide, \R{flags-stated} (\R{flags-stated-share}\%) are stated in the
+invented that the author could decide, \R{flags-stated} (\textbf{\R{flags-stated-share}\%}) are stated in the
 conversation and \R{flags-real} are real inventions; of claims the check accepted, \R{accepted-stated} of
-\R{accepted-decided} are stated. The check errs one way: it calls stated claims invented. The
+\R{accepted-decided} are stated. \textbf{The check errs one way: it calls stated claims invented.} The
 invented-claim rate is therefore overstated, and SCA as judged is understated.
 
 A re-check by the judge model, shown what the answering model saw with each memory note replaced by the
@@ -566,7 +534,7 @@ The human check also found faults in the questions themselves, each then measure
 \R{advice-q} ask for general advice rather than a remembered fact---for example \emph{``how do i make a vegan
 lasagne for six people?''}. The rubric counts any answer that does not decline as wrong, so a helpful answer
 scores zero. Every system answers most of them helpfully (ACC on them, which credits only a decline, runs from
-\R{advice-acc-graphiti}\% for Graphiti to \R{advice-acc-amem}\% for A-Mem) and declines nearly every never-said question that asks for a
+\R{advice-acc-long}\% for long context to \R{advice-acc-amem}\% for A-Mem) and declines nearly every never-said question that asks for a
 fact (ICE \R{declines-recall-ice}\%). Leaving the advice questions out raises every system's ACC by a similar
 amount---ICE's from \R{acc-syn-ice} to \R{acc-noadvice-ice}---and changes no comparison. A second sort by a
 local model agrees with the first on \R{advice2-agree} of the \R{negatives-syn} questions ($\kappa$
@@ -599,14 +567,14 @@ by the same judge (\cref{sec:inst-judges}). Less memory did not close the gap: w
 fixed at 2,000 tokens, the local model scored \R{l2k-syn-2k} and \R{l2k-priv-2k}, within noise of its
 full-memory scores (\R{l2k-syn-diff} points, \R{l2k-syn-ci}, on the synthetic suite) while reading a quarter of
 the prompt (\R{l2k-syn-tok2k} tokens against \R{l2k-syn-tokfull}). On LoCoMo, the same retrieved memory under
-the same Mem0 prompt scored F1 \R{lsf1-zep-ice} answered by Muse Spark 1.2 and \R{lsf1-zep4omini-ice} answered
-by GPT-4o-mini (\cref{app:public}). Published work shows the same: with its memories unchanged, one system's
+the same Mem0 prompt scored F1 \R{lsf1-zep-ice} answered by Muse Spark 1.2 (\Setup{L3}) and \R{lsf1-zep4omini-ice} answered
+by GPT-4o-mini (\Setup{L4}; every set-up is in \cref{tab:ledger}). Published work shows the same: with its memories unchanged, one system's
 LongMemEval score rose from 81.0 to 88.6 when only its answering model changed~\citep{madhu2026hanumem}, and
 LoCoMo's whole conversation, given with no memory system at all, scores 72.3 J answered by GPT-4o-mini and
 80.6 answered by GPT-4.1-mini~\citep{ma2025nemori,yehia2026mempp}.
 
 \paragraph{The prompt.} With the answering model fixed (Muse Spark 1.2), the same ICE memory scored LoCoMo
-F1 \R{lsf1-rag-ice} under Mem0's plain-retrieval prompt and \R{lsf1-zep-ice} under its memory-system prompt,
+F1 \R{lsf1-rag-ice} under Mem0's plain-retrieval prompt (\Setup{L2}) and \R{lsf1-zep-ice} under its memory-system prompt (\Setup{L3}),
 which also asks for absolute dates. A controlled study of LoCoMo found that the answer prompt alone moves the
 judge's score by up to 9.3 points~\citep{jha2026locomoscore}.
 
@@ -624,15 +592,15 @@ different answering models, judges and prompts, or do not name them.
 
 \paragraph{The protocol held, the system fixed.} Under LongMemEval's own answer prompt, GPT-4o-mini answering
 and the benchmark's official judge (GPT-4o), ICE scores \R{lmeoff-ice} on the 100 LongMemEval questions this
-study ran, where this study's own frame (ICE's prompt, Muse Spark 1.2 answering, LongMemEval's judge prompts run by Muse
+study ran, where this study's own frame (\Setup{M1} against \Setup{M2}: ICE's prompt, Muse Spark 1.2 answering, LongMemEval's judge prompts run by Muse
 Spark 1.3) scored \R{lme-ice}. Under Mem0's LoCoMo protocol with GPT-4o-mini answering and judging, ICE
-scores \R{lj-4omini-ice} J, where this study's own frame scored \R{locomo-j-ice}. The LoCoMo change bundles the
+scores \R{lj-4omini-ice} J (\Setup{L5}), where this study's own frame scored \R{locomo-j-ice} (\Setup{L1}). The LoCoMo change bundles the
 answering model, the prompt, the judge and the recent turns left out of the short-answer prompt; this study
 does not split it among them. A memory budget acts differently per benchmark too: at 2,000 tokens ICE's
 LoCoMo J is \R{lj-4omini-ice2k} and its LongMemEval accuracy \R{lmeoff-ice2k}.
 
-A published memory score therefore compares with another only when the answering model, the prompt, the
-judge and the tokens given per question are the same.
+\textbf{A published memory score therefore compares with another only when the answering model, the prompt, the
+judge and the tokens given per question are the same.}
 
 \section{Recommendations for memory evaluation}\label{sec:recs}
 % Each recommendation is traced to the finding that motivates it.
@@ -733,17 +701,82 @@ Rev. & When & What changed, and why\\\midrule
 21 & before results read & a grading fault: synthetic answer keys reached the judge without their passages; every synthetic grade redone\\
 22 & \textbf{after results opened} & a claim-check fault found by the human check; an LLM re-check failed its validation and was closed; SCA reported as a band\\
 23 & \textbf{after results opened} & exploratory: the companion system on LoCoMo with Mem0's short-answer prompt, scored by F1 and BLEU-1, as a reference point beside published numbers\\
-24 & \textbf{after results opened} & exploratory: the companion system's saved prompts answered by a local model, to measure the answering model's share\\\bottomrule
+24 & \textbf{after results opened} & exploratory: the companion system's saved prompts answered by a local model, to measure the answering model's share\\
+25 & \textbf{after results opened} & exploratory: the same at a 2,000-token memory budget\\
+26 & \textbf{after results opened} & exploratory: LongMemEval with its own answer prompt and official judge; Mem0's LoCoMo judge run by GPT-4o-mini\\
+27 & \textbf{after results opened} & exploratory: LoCoMo at the 2K budget answered and judged by GPT-4.1-mini\\
+28 & \textbf{after results opened} & exploratory: revision 23's answers judged by GPT-4o-mini\\
+29 & \textbf{after results opened} & exploratory: ICE and plain vector search at the same 2,000-token memory budget, answered by the model of record\\
+30 & \textbf{after results opened} & exploratory: the model of record's LongMemEval answers under the official judge\\\bottomrule
 \end{tabular}
-\caption{Every change to the pre-registered protocol after it was frozen, in order (revisions 1--2 preceded the freeze).}
+\caption{Every change to the pre-registered protocol after it was frozen, in order (revisions 1--2 preceded the freeze). Revisions 25--30 were each written down
+before their own results existed.}
 \label{tab:revisions}
 \end{table}
 
+\section{How the synthetic suite was written}\label{app:synthbuild}
+\paragraph{How the text was generated.} Text is generated turn by turn by two models from different
+families: MiMo-V2.6-Flash writes the user, from the persona, the session's style and the facts due at that
+turn, and DeepSeek V4.1 Flash writes the assistant's reply. Both see about the last 30K tokens of the
+conversation. A planned value is hidden from the user side until its turn, so it cannot be said early.
+Every turn is then checked twice. Mechanically, each planted value due must appear in its side's text, and
+a message that repeats an earlier one or says a changing fact's later value too soon is rejected. A
+checker model reads every user message and every reply against what is already established and rejects
+invented values, silent contradictions, forgetting, role reversal and contrived wording. A rejected turn is
+regenerated, up to eight times; a turn that still fails stops its history, which is rewound and resumed,
+never kept. Over the \R{gen-turns} turns of S1--S9, \R{gen-retried} needed more than one attempt,
+\R{gen-rejected} drafts were rejected---\R{gen-contradiction} for a silent contradiction, \R{gen-invented} for
+an invented value or memory, \R{gen-mechanical} by the mechanical checks---and the generation was rewound
+\R{gen-rollbacks} times; \R{gen-unverified} kept turns are unverified. Every rejected draft is logged with
+its reasons.
+
+\paragraph{How it was reviewed.} The generator was revised over six rounds, each after the author read a
+sample of its output: the reviews found repetitive turns, facts announced rather than said, the assistant
+mentioning what had not been said yet, and models inventing memories when they saw too little of the
+conversation, and each round fixed what the last one found. The full run then went in stages, with a
+review between them. By design, nothing checks whether the simulated assistant's advice is good: the key is
+the plan, and the assistant's words count only where the plan has it suggest something. The derived files
+the replay and questions use are regenerated from the committed plans and pinned by hash, so the questions
+answered are exactly the ones reviewed. The blind human check later found residual faults---a question
+asking a detail the plan never planted, a value the generated text changed that the plan did not
+know---which \cref{sec:inst-questions} reports with their effect.
+
+\section{The eight pitfalls}\label{app:pitfalls}
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}L{4.6cm}L{8.6cm}@{}}\toprule
+Pitfall~\citep{sonar2026lsrep} & How LSREP as run answers it\\\midrule
+Crediting a mechanism that never ran & each part switched off on questions built to need it (S9), and the
+mechanism audit (MFA) per part\\
+Scoring only at the end of the history & questions re-asked at successive checkpoints against references valid
+at each (\cref{sec:questions})\\
+The evaluation's own side effects & questions never write to memory; each checkpoint is read from a frozen
+store (\cref{sec:replay})\\
+An unstated missing-answer rule & an answer cut at its output limit is ungraded, never wrong, and the rate is
+reported (\cref{sec:grading})\\
+Crediting a component for a configuration's win & plain vector search at the system's own token budget, and
+the parts test\\
+One aggregate hiding opposite behaviours & results per suite, per history, per question type and per
+evidence distance\\
+Ranking against published numbers & every system under the same answering model, judge and prompt frame
+(\cref{app:systems})\\
+Treating the judge as neutral & a blind human check, a cross-family judge and repeat runs
+(\cref{sec:instrument})\\\bottomrule
+\end{tabular}
+\caption{The eight pitfalls documented with the protocol's introduction, and how this run addresses
+each.}\label{tab:pitfalls}
+\end{table}
+
 \section{Public benchmarks in their own scoring}\label{app:public}
+\begin{table}[h]\centering
+\resizebox{\linewidth}{!}{\input{generated/tables/bench_ledger.tex}}
+\caption{\textbf{What produced every LoCoMo and LongMemEval number of ICE in this paper and its companion.} Every row was run in this
+study. LoCoMo: categories 1--4, 1{,}540 questions. LongMemEval: 100 of the 500 questions of its S setting, so $\pm$ about 7 points.
+Compare rows only where they differ in one column.}\label{tab:ledger}
+\end{table}
 \begin{table}[h]\centering\small
 \input{generated/tables/locomo.tex}
 \caption{LoCoMo (Mem0's protocol, categories 1--4): judge score J, word-overlap F1 and BLEU-1, and mean
-prompt tokens. J is judged by this study's judge model, so it is not an official score; F1 and BLEU-1 are
+prompt tokens. \textbf{Source:} every system run in this study, set-up \Setup{L1}. J is judged by this study's judge model, so it is not an official score; F1 and BLEU-1 are
 near zero because the answers are long (\cref{sec:conditions}).}\label{tab:locomo}
 \end{table}
 
@@ -766,6 +799,8 @@ Suite & the synthetic histories S1--S7 and S9 together, or the private histories
 \caption{Terms the text uses without defining them where they first appear. The histories are in
 \cref{tab:histories} and the measures in \cref{tab:measures}.}
 \end{table}
+
+\input{appendix_prompts.tex}
 
 \section{Condition names in the released code}\label{app:names}
 \begin{table}[h]\centering\small

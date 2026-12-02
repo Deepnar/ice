@@ -7,3 +7,5 @@
 3.5     # a model name (NVIDIA Nemotron 3.5 Lightning, the local answering model)
 1.2     # a model name (Muse Spark 1.2, the answering model of record)
 2,000   # the 2K memory-budget preset, a design constant
+1,540   # external, cited: LoCoMo's question count in categories 1-4 (a design constant)
+1.3     # a model name (Muse Spark 1.3, the judge of record)

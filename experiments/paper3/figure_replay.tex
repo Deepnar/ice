@@ -1,0 +1,11 @@
+% One family across a replay: the same question asked at three checkpoints, its reference moving (synthetic S9, ORD-58213).
+\begin{tikzpicture}[font=\scriptsize, x=1cm, y=1cm]
+\draw[-{Stealth[length=2mm]}, thick, gray!70] (0,0) -- (13.2,0) node[right, gray!50!black] {turns};
+\foreach \x/\t in {1.6/{due 12 March}, 6.2/{slips: now 9 April}} {\draw[thick, orange!70!black] (\x,-0.12)--(\x,0.12); \node[below, orange!60!black, align=center, font=\tiny] at (\x,-0.14) {\textbf{said:}\\\t};}
+\foreach \x/\n in {4/1, 8.6/2, 12/3} {
+  \draw[thick, blue!50!black, dashed] (\x,-0.1) -- (\x,1.15); \node[icestore, above, minimum height=5mm, minimum width=13mm, inner sep=1.5pt, font=\tiny] at (\x,1.15) {store frozen};
+  \node[blue!50!black, font=\tiny] at (\x,-0.3) {checkpoint \n};}
+\node[align=center, font=\tiny, above] at (4,1.75) {\textit{``when is it due now?''}\\\textbf{REQUIRED} 12 March};
+\node[align=center, font=\tiny, above] at (8.3,1.75) {\textit{the same question}\\\textbf{REQUIRED} 9 April\\\textbf{SUPERSEDED} 12 March};
+\node[align=center, font=\tiny, above] at (12,1.75) {\textit{asked again, later}\\\textbf{REQUIRED} 9 April\\\textbf{SUPERSEDED} 12 March};
+\end{tikzpicture}

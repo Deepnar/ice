@@ -12,7 +12,8 @@ answering model and one judge. On the synthetic suite ICE answers \R{acc-syn-ice
 correctly against long context's \R{acc-syn-long}\% (a pre-registered win) at about a quarter of its prompt
 tokens, with no detectable difference from plain vector search; on the private suite it answers
 \R{acc-priv-ice}\% against \R{acc-priv-vector}\% for plain vector search (a win) and \R{acc-priv-long}\% for long
-context. On BEAM's 500K tier ICE scores \R{beam500k-ice} where long context falls to \R{beam500k-long}. Its
+context. On BEAM's 500K tier ICE scores \R{beam500k-ice} and plain vector search \R{beam500k-vector}, where long context falls to
+\R{beam500k-long}. Its
 losses are reported as plainly: it changes answers with the user's writing style more than chance, and on
 prompts that need no memory, the memory it fetches makes a reply worse more often than the baselines' does.
 \end{abstract}
@@ -59,7 +60,7 @@ judge of record. Terms the text uses without defining are listed in \cref{app:te
 \item \textbf{What it costs} (\cref{sec:cost}): prompt tokens on every benchmark run, and where in a history
   the saving appears.
 \end{itemize}
-ICE v2, the system paper 1 evaluated, motivates this version: its execution audit found mechanisms that
+ICE v2, the system evaluated in the paper that introduced LSREP, motivates this version: its execution audit found mechanisms that
 never triggered and procedure retrieval that was broken~\citep{sonar2026lsrep}. ICE v3 is the system rebuilt after that audit
 and frozen before this test.
 
@@ -87,32 +88,22 @@ adds; here we use that protocol, and report the public benchmarks in their own s
 \section{ICE v3}\label{sec:ice}
 % One plain pass, ~2 pp + one figure (WRITING PLAN). The complete reference is the companion architecture
 % site at the frozen tag v3-z3-freeze; docs/ICE_Architecture.md §1.1, §2.4, §3, §4, §6, §7, §8.
-% TODO(figure): replace the boxed flow with the architecture diagram from the companion site.
 ICE sits between an OpenAI-compatible chat client and a model server. Every request passes through it twice:
 before the model answers, ICE decides whether memory is needed and builds the prompt; after the reply has
 streamed, it writes the turn into memory in the background. All memory work runs on the user's machine: a
 0.6B embedding model, a 0.6B reranker and a small local background model (gemma4:e4b) write and maintain the
 store; any answering model can sit behind it.
 
-\begin{figure}[t]\centering\small
-\fbox{\parbox{0.94\linewidth}{%
-\textbf{Read path (before the answer).} message $\rightarrow$ classifier (27 sigmoid outputs over a frozen
-embedder) $\rightarrow$ memory decision (one log-odds rule) $\rightarrow$ retrieval legs (keyword, vector with
-decay, verified facts, archived turns for time-scoped questions)
-$\rightarrow$ weighted rank fusion $\rightarrow$ reranker $\rightarrow$ token budget $\rightarrow$ prompt
-(standing slots, recent turns, retrieved pieces, the message).\\[3pt]
-\textbf{Write path (after the answer, in the background).} turn stored with its embedding $\rightarrow$
-claim pass: verified fact sentences with speaker, quote, date and validity $\rightarrow$ duplicate or
-replacement check against current facts.\\[3pt]
-\textbf{Maintenance (on its own schedule).} decay, topic clustering, reflection (writes the standing slots), a
-maintenance agent (settles open fact conflicts and duplicate entities).}}
-\caption{ICE v3 in one pass. Every retrieved piece carries the turns it came from.}\label{fig:ice}
-\end{figure}
+\begin{figure*}[t]\centering
+\resizebox{\linewidth}{!}{\input{figure_ice.tex}}
+\caption{\textbf{ICE v3 as evaluated.} Solid arrows are the path of one message; dashed arrows are background or conditional. When the
+decision says no memory, ICE still searches and keeps the result only if the reranker rates its best piece at even odds or better.
+Every retrieved piece carries the turns it came from.}\label{fig:ice}
+\end{figure*}
 
 \paragraph{Data model.} Each turn is stored as an episodic record with its text, time, embedding and a decay
 score. The score falls with time and rises each time the turn is shown to the model; vector search multiplies
-similarity by it, and a turn whose score falls low enough is archived and later moved to cold storage, where
-questions about a past time can still find it. A second store, the \emph{codex}, holds facts: one
+similarity by it, and a turn whose score falls low enough is moved to an archive, which is searched too. A second store, the \emph{codex}, holds facts: one
 self-contained sentence per fact, written by the background model, resting on an exact quote from the turns
 it came from, with a speaker, a date and a validity, for example \emph{``[Fact; user, asserted; 2025-01-15;
 current] The user said they moved to Lisbon in March.''} Subjects and objects stay in the source's own words;
@@ -124,24 +115,24 @@ fact sentences. (It also writes summaries of turns that are not dense; the evalu
 original turns, since reading summaries instead lowered accuracy in development.) Each claim must
 quote its source window, name a speaker present in it, and be entailed by it under a natural-language
 inference check. A new fact is compared with the current facts of the same speaker that share an entity or
-sit nearest in meaning; the background model answers two questions---same information? can both be true
-now?---and a fact that cannot coexist with an older one replaces it. The old fact is given an end of
+sit nearest in meaning; the background model answers two questions---same information? does the newer
+contradict the older?---and a fact that contradicts an older one replaces it. The old fact is given an end of
 validity and kept, never deleted, so it can still be shown as the earlier value.
 
 \paragraph{Read path and the memory decision.} A classifier over a frozen embedding model scores the message
 on topic, intent and four independent context signals. One rule then decides whether to retrieve, in
 log-odds: the classifier's need-for-memory probability, plus a bounded term for how much history lies beyond
 the recent turns, plus small bumps for creative, referential, temporal and low-confidence messages, against a
-threshold. When the rule says no, ICE still searches and admits the result if the reranker's best score
+threshold (\cref{app:ice} gives the formula). When the rule says no, ICE still searches and admits the result if the reranker's best score
 reaches even odds, so the decision rests on what memory holds rather than on how the question is worded.
 Standing slots and recent turns are included on every turn regardless.
 
 \paragraph{Retrieval and the budget.} The retrieval legs (a \emph{leg} is one way of searching a store:
-keyword search~\citep{robertson2009bm25}, vector search, facts, archived turns) run in parallel, are fused by
-weighted reciprocal rank fusion~\citep{cormack2009rrf}, adjusted for keyword overlap, recency and session diversity, deduplicated, and reranked. The
-prompt is then filled to a token budget derived from the model's actual window (three quarters of it,
-between 4{,}000 and 40{,}000 tokens), counted with one tokenizer across every block, and stopped early once
-the question's evidence is covered. Blocks are ordered so the stable prefix of the prompt stays the same
+keyword search~\citep{robertson2009bm25}, vector search, facts, archived turns) are fused by
+weighted reciprocal rank fusion~\citep{cormack2009rrf}, adjusted for keyword match, length and recency, and
+reranked. The prompt is then filled to a token budget derived from the model's actual window (three quarters of it,
+between 4{,}000 and 40{,}000 tokens), shared between recent turns and memory, with memory's share capped by the
+conversation's length, and counted with one tokenizer across every block. Blocks are ordered so the stable prefix of the prompt stays the same
 across turns.
 
 \paragraph{What v3 rebuilt after v2's audit.} The execution audit of ICE v2 found procedure retrieval
@@ -169,8 +160,8 @@ replacements in 94. Before one tokenizer counted everything, the old estimate ov
 shipped defaults. Parts that did not earn a place in development are switched off in those defaults and
 reached no evaluated prompt: learned procedures, turn summaries in place of the turns, batch and conversation
 summaries, and automatic scoping to topic clusters. What did reach the prompts is recent turns, standing
-slots, and pieces from keyword search, vector search, the fact store and archived turns. The full design, with every setting and its default, is in the companion
-architecture reference.
+slots, and pieces from keyword search, vector search, the fact store and archived turns. \Cref{app:ice} gives every part, formula and setting of the frozen system, and what was
+switched off.
 
 \section{The pre-registered evaluation}\label{sec:eval}
 % One paragraph + pointers: the protocol, histories, questions, measures, grading and statistics are paper
@@ -207,14 +198,15 @@ reached the judge without their passages (21), and SCA reported as a band after 
 \input{generated/tables/lsrep_main.tex}
 \caption{LSREP, every system on the same questions. ACC: answers the judge calls fully correct (\%). SCA
 (est.): supported current accuracy, estimated from the claim check and the human labels; mean prompt tokens
-per answer.}\label{tab:lsrep-main}
+per answer. \textbf{Source:} every system run in this study, Muse Spark 1.2 answering, Muse Spark 1.3 judging against the references
+valid at each checkpoint.}\label{tab:lsrep-main}
 \end{table}
 \Cref{tab:lsrep-main} gives every system's headline numbers. On the synthetic suite ICE's ACC is
 \R{pt-syn-acc-long-diff} points above long context's (\R{pt-syn-acc-long-ci}, Holm $p$ \R{pt-syn-acc-long-p},
-\R{pt-syn-acc-long-n} pairs): a pre-registered win. Against plain vector search the difference is
+\R{pt-syn-acc-long-n} pairs): \textbf{a pre-registered win}. Against plain vector search the difference is
 \R{pt-syn-acc-vector-diff} points (\R{pt-syn-acc-vector-ci}), below the \R{pt-syn-acc-vector-detect} points the
-suite can detect: no detectable difference. On the private suite the order of the two baselines reverses:
-ICE is \R{pt-priv-acc-vector-diff} points above plain vector search (\R{pt-priv-acc-vector-ci}, a win) and
+suite can detect: \textbf{no detectable difference}. On the private suite the order of the two baselines reverses:
+ICE is \R{pt-priv-acc-vector-diff} points above plain vector search (\R{pt-priv-acc-vector-ci}, \textbf{a win}) and
 \R{pt-priv-acc-long-diff} above long context (\R{pt-priv-acc-long-ci}), below the \R{pt-priv-acc-long-detect}
 points detectable. These differences are means over question families, each family counted once however often
 it is asked, while \cref{tab:lsrep-main} and the exact test count every question; they therefore need not equal
@@ -241,30 +233,51 @@ private suite it is \R{ni-priv-invented} for invented claims (\R{ni-priv-invente
 The pre-registered beyond-window test was not run: it needed 100 paired questions with evidence outside the
 256K window, and the suites have \R{pt-syn-p1-long-n} and \R{pt-priv-p1-long-n}. Two other views reach past
 the window. On the private histories, by how far back the evidence is: beyond 512K tokens, ICE answers
-\R{accd-priv-ice-gt512k}\% of \R{accd-priv-ice-gt512k-n} questions correctly, plain vector search
+\textbf{\R{accd-priv-ice-gt512k}\%} of \R{accd-priv-ice-gt512k-n} questions correctly, plain vector search
 \R{accd-priv-vector-gt512k}\% and long context \R{accd-priv-long-gt512k}\%.
 
 On BEAM~\citep{tavakoli2026beam}, at 100K tokens long context scores \R{beam100k-long} on BEAM's own scale,
 beside ICE at \R{beam100k-ice} and plain vector search at \R{beam100k-vector}. At 500K tokens long context
-falls to \R{beam500k-long}, while ICE scores \R{beam500k-ice} and plain vector search \R{beam500k-vector}. The
+falls to \textbf{\R{beam500k-long}}, while ICE scores \textbf{\R{beam500k-ice}} and plain vector search \textbf{\R{beam500k-vector}}. The
 same answering model given the whole 500K history scores \R{beam500k-fullhistory}: long context minus the
 whole history is \R{beam500k-long-full-diff} (\R{beam500k-long-full-ci}, \R{beam500k-long-full-n}
 questions), and ICE minus the whole history is \R{beam500k-ice-full-diff} (\R{beam500k-ice-full-ci}), an
 interval that includes zero.
 
 \subsection{What it costs}\label{sec:cost}
-ICE's prompts average \R{tok-syn-ice} tokens on the synthetic suite and \R{tok-priv-ice} on the private
-suite, against \R{tok-syn-long} and \R{tok-priv-long} for long context and \R{tok-syn-vector} and
+ICE's prompts average \textbf{\R{tok-syn-ice}} tokens on the synthetic suite and \textbf{\R{tok-priv-ice}} on the private
+suite: a full-budget ICE prompt is not a short one, and what a 2,000-token memory budget changes is measured separately
+(\cref{sec:local}). They compare with \R{tok-syn-long} and \R{tok-priv-long} for long context and \R{tok-syn-vector} and
 \R{tok-priv-vector} for plain vector search at the same budget. On BEAM's 500K tier the averages are
 \R{beamtok500k-ice} tokens for ICE, \R{beamtok500k-vector} for plain vector search, \R{beamtok500k-long} for
 long context and \R{beamtok500k-fullhistory} for the whole history; on LongMemEval, \R{lmetok-ice},
 \R{lmetok-vector} and \R{lmetok-fullctx} for its full-context setting.
 
 \subsection{Public benchmarks in their own scoring}\label{sec:public}
-On LongMemEval~\citep{wu2025longmemeval}, judged by its own prompt, ICE answers \R{lme-ice}\% of the 100
-questions run, plain vector search \R{lme-vector}\%, the full history \R{lme-fullctx}\%, and the benchmark's
-oracle setting with only the evidence sessions \R{lme-oracle}\%. On LoCoMo~\citep{maharana2024locomo}, under
-Mem0's protocol, ICE scores \R{locomo-j-ice} J (the share of answers the judge calls correct) with \R{locomo-tok-ice} prompt tokens and \R{locomo-j-ice2k}
+The same benchmark gives different numbers under different set-ups: another answering model, answer prompt, judge, or
+amount of memory shown. \Cref{tab:ledger} lists every set-up this paper uses; each number below carries its label.
+
+\begin{table*}[t]\centering
+\resizebox{\linewidth}{!}{\input{generated/tables/bench_ledger.tex}}
+\caption{\textbf{What produced every LoCoMo and LongMemEval number of ICE.} Every row was run in this study; no value is
+another paper's. \emph{LoCoMo}: 10 conversations, categories 1--4, 1{,}540 questions. \emph{LongMemEval}: 100 of the 500
+questions of its S setting, drawn in proportion to its question types before any result, so $\pm$ about 7 points.
+\emph{2K}: at most 2,000 tokens of retrieved memory. Compare rows only where they differ in one column.}\label{tab:ledger}
+\end{table*}
+
+\paragraph{LongMemEval.} On LongMemEval~\citep{wu2025longmemeval} in this study's own frame (\Setup{M1}), ICE answers
+\R{lme-ice}\% of the 100 questions run, plain vector search \R{lme-vector}\%, the full history \R{lme-fullctx}\%, and the
+benchmark's oracle setting with only the evidence sessions \R{lme-oracle}\%. ICE's last check had withheld memory on 8 of
+the 100: it was retrieved and fitted, then held back because the reranker scored its best piece below even odds. Under the
+benchmark's own answer prompt and official judge, with GPT-4o-mini answering, ICE answers \textbf{\R{lmeoff-ice}\%} with those
+questions' memory shown (\Setup{M2}) and \R{lmeoff-ice-decided}\% with it withheld as ICE decided (\Setup{M3}); showing it
+turned two of the eight right and none wrong. One rule covers all eight, the three never-said ones included, since which
+question is a never-said one is known only from the answer key. At a 2K memory budget it answers \R{lmeoff-ice2k}\%
+(\R{lmeoff-ice2k-tok} prompt tokens against \R{lmeoff-ice-tok}).
+
+\paragraph{LoCoMo, in this study's own frame.} On LoCoMo~\citep{maharana2024locomo}, under
+Mem0's protocol with every system answered by Muse Spark 1.2 under one prompt and judged by Mem0's prompt run by Muse
+Spark 1.3 (\Setup{L1}), ICE scores \textbf{\R{locomo-j-ice}} J (the share of answers the judge calls correct) with \R{locomo-tok-ice} prompt tokens and \R{locomo-j-ice2k}
 with a 2K-token memory budget (\R{locomo-tok-ice2k} tokens), against \R{locomo-j-long} for long context and
 \R{locomo-j-vector} for plain vector search. LoCoMo's judge is lenient and part of its key is
 wrong~\citep{dial4812026locomoaudit}, so these scores bound little. LoCoMo's word-overlap scores, F1 and BLEU-1, are near zero for every
@@ -277,10 +290,10 @@ were answered again---ICE only, after the results were opened---with Mem0's own 
 scored by Mem0's F1 code, no judge. As in Mem0's protocol, where each system's answerer sees only that
 system's memories, the answering model was given ICE's retrieved memory alone: the recent turns ICE shows on
 every turn, and its own system prompt, were left out, so this is not the prompt ICE itself builds, and the
-difference could move the score either way. The first attempt used Mem0's plain-retrieval prompt (F1
+difference could move the score either way. The first attempt used Mem0's plain-retrieval prompt (\Setup{L2}, F1
 \R{lsf1-rag-ice}); its temporal answers were right but relative (``yesterday'' rather than the date), and that
 prompt is not the one Mem0's published table gave its memory systems. With that one---its memory-system
-prompt, which converts relative dates~\citep{mem02025evaluation}---ICE's F1 is \R{lsf1-zep-ice} over
+prompt, which converts relative dates~\citep{mem02025evaluation} (\Setup{L3})---ICE's F1 is \textbf{\R{lsf1-zep-ice}} over
 \R{lsf1-zep-ice-n} questions (median \R{lswords-zep-ice} words), and \R{lsf1-zep-ice2k} at a 2K memory budget.
 \Cref{tab:locomo-published} sets it beside the published table~\citep{chhikara2025mem0}. It is comparable in
 data, prompt and scoring, not in answering model: ours is Muse Spark 1.2, while the paper names GPT-4o-mini
@@ -291,26 +304,35 @@ a reference point, not a ranking. ICE's lowest category is open-domain, the 96 q
 inference beyond what was said.
 
 Because the answering model alone moves such scores, the same prompts were also answered by GPT-4o-mini
-(snapshot gpt-4o-mini-2024-07-18), the answering model the 2025--26 LoCoMo literature reports with. ICE's F1
-is then \R{lsf1-zep4omini-ice}, and \R{lsf1-zep4omini-ice2k} at a 2K memory budget: above Mem0's own
+(snapshot gpt-4o-mini-2024-07-18; \Setup{L4}), the answering model the 2025--26 LoCoMo literature reports with. ICE's F1
+is then \textbf{\R{lsf1-zep4omini-ice}}, and \R{lsf1-zep4omini-ice2k} at a 2K memory budget: above Mem0's own
 published F1 on three of its four categories and below it on open-domain (\cref{tab:locomo-published}),
 and below the strongest current systems that report GPT-4o-mini F1 (\cref{tab:locomo-4omini}). Those papers do not print their answer prompts, and answer prompts and judges
 alone move LoCoMo scores by several points~\citep{jha2026locomoscore}, so this places ICE in a range; it
 does not rank it. The same memory answered by Muse Spark 1.2 scored \R{lsf1-zep-ice}: the answering model
-accounts for a gap of that size. How far the answering model, the prompt and the judge each move such scores is
+accounts for a gap of that size.
+
+\paragraph{LoCoMo J with the field's judge.} Those GPT-4o-mini answers were then judged by Mem0's judge prompt run by
+GPT-4o-mini, the judge most papers use (\Setup{L5}): ICE scores \textbf{\R{lj-4omini-ice}} J with
+\R{lj-4omini-ice-tok} prompt tokens and \R{lj-4omini-ice2k} with \R{lj-4omini-ice2k-tok}. This is the number to set beside
+published GPT-4o-mini results; it is \emph{not} the \R{locomo-j-ice} of \Setup{L1}, which has a stronger answering model, ICE's
+own prompt with its recent turns, and another judge. On LoCoMo the 2K budget costs nothing; on LongMemEval it costs several points.
+% Revision 27 (L6) and 28 (L7) add a sentence each here when they finish.
+How far the answering model, the prompt and the judge each move such scores is
 measured in the companion paper~\citep{sonar2026answerkey}.
 
 \begin{table}[t]\centering\small
 \resizebox{\linewidth}{!}{\input{generated/tables/locomo_4omini.tex}}
-\caption{LoCoMo F1 with GPT-4o-mini answering: ICE under Mem0's memory-system prompt and scoring (this
+\caption{LoCoMo F1 with GPT-4o-mini answering. \textbf{Source:} ICE's rows run in this study (set-up \Setup{L4}:
+Mem0's memory-system prompt and F1 code, retrieved memory only); the other rows as printed in each paper. ICE (this
 study) beside the F1 each paper publishes for its system with the same answering model. Answer prompts
 differ or are unstated; a range, not a ranking.}\label{tab:locomo-4omini}
 \end{table}
 
 \begin{table}[t]\centering\small
 \resizebox{\linewidth}{!}{\input{generated/tables/locomo_published.tex}}
-\caption{LoCoMo F1 by category: ICE under Mem0's memory-system short-answer prompt and scoring (this study)
-beside the F1 published in Mem0's Table 1~\citep{chhikara2025mem0}, with the model that paper names for each
+\caption{LoCoMo F1 by category. \textbf{Source:} ICE's rows run in this study (Muse Spark 1.2: set-up \Setup{L3};
+GPT-4o-mini: \Setup{L4}; Mem0's memory-system prompt and F1 code, retrieved memory only), beside the F1 published in Mem0's Table 1~\citep{chhikara2025mem0}, with the model that paper names for each
 row and what it names it for. A reference point, not a matched comparison.}\label{tab:locomo-published}
 \end{table}
 
@@ -325,8 +347,9 @@ and searching its own way---ICE has the highest ACC of the systems run on both s
 it is \R{pt-syn-acc-amem-diff} points above A-Mem, \R{pt-syn-acc-mem0-diff} above Mem0 and
 \R{pt-syn-acc-graphiti-diff} above Graphiti; on the private suite, \R{pt-priv-acc-amem-diff},
 \R{pt-priv-acc-mem0-diff} and \R{pt-priv-acc-graphiti-diff}. On SCA as judged on the synthetic suite, ICE and
-A-Mem show no detectable difference (\R{pt-syn-scajudged-amem-diff}, \R{pt-syn-scajudged-amem-ci}). The memory systems
-use far smaller prompts (\cref{tab:lsrep-main}). On LoCoMo they score \R{locomo-j-mem0} (Mem0),
+A-Mem show no detectable difference (\R{pt-syn-scajudged-amem-diff}, \R{pt-syn-scajudged-amem-ci}). Mem0 and
+Graphiti use far smaller prompts than ICE; A-Mem's are smaller on the synthetic suite and larger on the private one
+(\R{tok-priv-amem} tokens; \cref{tab:lsrep-main}). On LoCoMo they score \R{locomo-j-mem0} (Mem0),
 \R{locomo-j-amem} (A-Mem) and \R{locomo-j-graphiti} (Graphiti) J.
 
 \subsection{Which parts earn their place}\label{sec:parts}
@@ -375,7 +398,7 @@ agreed with the judge on \R{human-agree}\% (Cohen's $\kappa$~\citep{cohen1960kap
 Leaving out the never-said questions that ask for advice raises every system's ACC by a similar amount and
 changes no comparison.
 
-\subsection{With a local answering model}\label{sec:local}
+\subsection{With a local answering model, and with a small memory budget}\label{sec:local}
 Every part of ICE runs on the user's machine; in the evaluation, the answering model did not. To see the
 whole stack local, ICE's own saved prompts were answered again by a quantised local model (NVIDIA
 Nemotron 3.5 Lightning 30B-A3B, 4-bit, thinking off, temperature 0) on the same laptop GPU, and graded by
@@ -389,6 +412,13 @@ prompt---\R{localans-syn-worse} synthetic questions the cloud model got right an
 answers). A fully local stack works end to end on one laptop, at a measured cost that comes from the
 answering model, not from memory.
 
+\paragraph{At a 2K memory budget.} The same questions were answered by the local model with ICE's memory budget fixed at 2,000 tokens, a
+quarter of the prompt (\R{l2k-syn-tok2k} tokens against \R{l2k-syn-tokfull} on the synthetic suite). It scored \textbf{\R{l2k-syn-2k}\%} against
+\R{l2k-syn-full}\% at the full budget (\R{l2k-syn-diff} points, \R{l2k-syn-ci}, \R{l2k-syn-n} questions) and, on the private suite,
+\textbf{\R{l2k-priv-2k}\%} against \R{l2k-priv-full}\% (\R{l2k-priv-diff}, \R{l2k-priv-ci}): no detectable difference on either. Less memory does not close
+the gap to the cloud model, and costs little. This too is exploratory.
+% Revision 29 (ICE and vector at 2K, cloud answers): table cloud_2k and a paragraph here when the run is final.
+
 \section{Where ICE fails}\label{sec:fails}
 % Failure taxonomy with counts (experiments/paper_shared/failure_taxonomy.py), with examples.
 \begin{table}[t]\centering\small
@@ -399,14 +429,14 @@ answering model, not from memory.
 \resizebox{\linewidth}{!}{\input{generated/tables/failure_taxonomy_priv.tex}}
 \caption{The same for the private suite.}\label{tab:fail-priv}
 \end{table}
-Of ICE's \R{miss-syn-ice} synthetic misses (\cref{tab:fail-syn}), \R{miss-advice-syn-ice} are never-said
+Of ICE's \textbf{\R{miss-syn-ice}} synthetic misses (\cref{tab:fail-syn}), \R{miss-advice-syn-ice} are never-said
 questions that ask for advice, which ICE answered helpfully; \R{miss-misread-syn-ice} had the evidence in the
 prompt and were answered wrongly; \R{miss-missed-syn-ice} lacked the evidence; \R{miss-outdated-syn-ice} gave an
 outdated value; \R{miss-nsrecall-syn-ice} answered a never-said question that asked for a fact. On the private
 suite (\cref{tab:fail-priv}), of \R{miss-priv-ice} misses, \R{miss-misread-priv-ice} were misread,
 \R{miss-missed-priv-ice} lacked the evidence, \R{miss-nsrecall-priv-ice} answered a never-said question and
-\R{miss-outdated-priv-ice} gave an outdated value. On both suites more of ICE's misses had the evidence in
-the prompt and answered wrongly than lacked it.
+\R{miss-outdated-priv-ice} gave an outdated value. On both suites \textbf{more of ICE's misses had the evidence in
+the prompt and answered wrongly than lacked it}.
 
 Two weaknesses are ICE's own. Written formally instead of casually, the same S1 questions flip between right
 and wrong for ICE on \R{flip-ice}\% of pairs (\R{flip-ci-ice}), above its replay floor of
@@ -429,9 +459,11 @@ model, so that comparison remains a reference point; the matched comparison is t
 \section{Conclusion}\label{sec:conclusion}
 ICE v3 answered more questions correctly than a 256K long-context reader on the synthetic suite and than
 budget-matched vector search on the private suite, with no detectable difference in the other two
-comparisons, at a fraction of long context's tokens; past the window, where long context cannot reach, it
-held up. The reranker is the part that earns its place most clearly on accuracy; the verified-fact store kept
-accuracy at fewer tokens but added detail the claim check penalises . Its weaknesses---sensitivity to writing
+comparisons, at a fraction of long context's tokens. With the evidence more than 512K tokens back it still answered
+\R{accd-priv-ice-gt512k}\% of the questions, against \R{accd-priv-vector-gt512k}\% for plain vector search and
+\R{accd-priv-long-gt512k}\% for long context; on BEAM's 500K tier it and plain vector search stay level with reading the whole
+history, and plain vector search is slightly ahead. The reranker is the part that earns its place most clearly on accuracy; the
+verified-fact store kept accuracy at fewer tokens but added detail the claim check penalises. Its weaknesses---sensitivity to writing
 style and the cost of memory on prompts that need none---are where the next version starts.
 
 \bibliography{\PaperBib}
@@ -446,7 +478,7 @@ BEAM score & BEAM's own score: its judge checks each point a right answer should
 Decay neutral & ICE read with every turn's decay score held at full, so age lowers nothing\\
 Family & the occurrences of one question asked at different checkpoints; intervals resample families\\
 Flip & a question answered right in one of two matched histories and wrong in the other\\
-History names & S1--S9 synthetic (S8 is S1 written formally; S9 is built to need each part of ICE), A, SW, LAP, ICE2 and B private; what each tests is in the companion paper's Table~2\\
+History names & S1--S9 synthetic (S8 is S1 written formally; S9 is built to need each part of ICE), A, SW, LAP, ICE2 and B private; what each tests is in the companion paper's table of histories\\
 Memory budget, 2K & the number of tokens of retrieved memory a prompt may hold; \emph{2K} fixes it at 2,000. Recent turns, system prompt and question come on top\\
 Never-said question & a question about something the conversation never mentions; the right answer says so\\
 No-memory control & a prompt that needs no memory, such as general knowledge or small talk\\
@@ -458,6 +490,8 @@ Topic clustering & a background grouping of turns by topic; not used to choose m
 \caption{Terms the text uses without defining them where they first appear. LSREP's own terms and measures are
 defined in the companion paper~\citep{sonar2026answerkey}.}
 \end{table}
+
+\input{appendix_ice.tex}
 
 \section{Every results table}\label{app:tables}
 % Generated by experiments/paper_shared/generate_numbers.py from ALL_RESULTS.json; nothing typed by hand.
@@ -485,11 +519,16 @@ no-memory reply (\%).}\end{table}
 \begin{table}[h]\centering\scriptsize\input{generated/tables/app_decay.tex}
 \caption{Decay on (ICE as it runs) minus decay neutral, paired, on the histories built to test it.}\end{table}
 \begin{table}[h]\centering\scriptsize\input{generated/tables/app_lme_type.tex}
-\caption{LongMemEval-S by question type: accuracy (\%) under its own judge prompt, questions in parentheses.}\end{table}
+\caption{LongMemEval-S by question type: accuracy (\%), questions in parentheses. \textbf{Source:} run in this study, set-up
+\Setup{M1}: every setting in this study's frame, Muse Spark 1.2 answering, LongMemEval's judge prompts run by Muse Spark 1.3.
+The oracle is given only the sessions that hold the answer.}\end{table}
 \begin{table}[h]\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/tables/app_locomo_cat.tex}}
-\caption{LoCoMo J (\%) by category, Mem0's protocol.}\end{table}
+\caption{LoCoMo J (\%) by category. \textbf{Source:} every system run in this study, set-up \Setup{L1}: one answer prompt for
+all, Muse Spark 1.2 answering, Mem0's judge prompt run by Muse Spark 1.3. Not comparable with J values judged or answered by other
+models (\cref{tab:ledger}).}\end{table}
 \begin{table}[h]\centering\scriptsize\input{generated/tables/app_beam_100k.tex}
-\caption{BEAM 100K by ability, BEAM's nugget score (0--1).}\end{table}
+\caption{BEAM 100K by ability, BEAM's nugget score (0--1). \textbf{Source:} run in this study, Muse Spark 1.2 answering,
+BEAM's own judge prompts run by Muse Spark 1.3.}\end{table}
 \begin{table}[h]\centering\scriptsize\input{generated/tables/app_beam_500k.tex}
-\caption{BEAM 500K by ability.}\end{table}
+\caption{BEAM 500K by ability. \textbf{Source:} as the table above.}\end{table}
 

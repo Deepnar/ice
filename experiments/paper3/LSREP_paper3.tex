@@ -35,6 +35,9 @@
 \input{shared_preamble}
 % Table marks (generate_numbers.py MARKS): the best value bold; no system is shaded — each is a test case here.
 \newcommand{\Best}[1]{\textbf{#1}}
+% Set-up labels (bench_ledger): \Setup{L1} links to the row \SetupRow{L1} of the set-up table.
+\DeclareRobustCommand{\SetupRow}[1]{\hypertarget{setup-#1}{\textbf{#1}}}
+\DeclareRobustCommand{\Setup}[1]{\hyperlink{setup-#1}{\textbf{#1}}}
 \newcommand{\OursRow}{}
 \newcommand{\OursCell}{}
 

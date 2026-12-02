@@ -1,0 +1,44 @@
+% ICE v3 as evaluated (frozen tag v3-z3-freeze): the read path, the stores, the write path, maintenance.
+\begin{tikzpicture}[node distance=3.2mm and 3.4mm, font=\scriptsize]
+% read path
+\node[icebox] (msg) {message};
+\node[icebox, right=of msg] (cls) {classifier\\27 outputs};
+\node[icecore, right=of cls] (dec) {memory\\decision};
+\node[iceleg, right=9mm of dec, yshift=9.5mm] (l1) {facts};
+\node[iceleg, below=1.2mm of l1] (l2) {keyword};
+\node[iceleg, below=1.2mm of l2] (l3) {vector $\times$ decay};
+\node[iceleg, below=1.2mm of l3] (l4) {archive};
+\node[icebox, right=9mm of l2, yshift=-4.2mm] (rrf) {rank\\fusion};
+\node[icebox, right=of rrf] (rer) {reranker\\0.6B};
+\node[icebox, right=of rer] (bud) {token\\budget};
+\node[icebox, right=of bud] (pro) {prompt:\\slots, recent turns,\\memory, message};
+\node[icebox, right=of pro] (ans) {answering\\model};
+\draw[iceflow] (msg)--(cls); \draw[iceflow] (cls)--(dec);
+\foreach \l in {l1,l2,l3,l4} {\draw[iceflow] (dec.east) -- (\l.west); \draw[iceflow] (\l.east) -- (rrf.west);}
+\draw[iceflow] (rrf)--(rer); \draw[iceflow] (rer)--(bud); \draw[iceflow] (bud)--(pro); \draw[iceflow] (pro)--(ans);
+\draw[iceflowd] (rer.north) to[out=110,in=70] node[above, font=\tiny] {``no memory'': kept only if the best piece scores at least even odds} (dec.north);
+% stores
+\node[icestore, below=11mm of l4, xshift=-38mm] (s1) {turns\\(verbatim) +\\excerpts};
+\node[icestore, right=6mm of s1] (s2) {facts\\(sentence, quote,\\validity)};
+\node[icestore, right=6mm of s2] (s3) {entities};
+\node[icestore, right=6mm of s3] (s4) {standing\\slots};
+\node[icestore, right=6mm of s4] (s5) {archive};
+\begin{scope}[on background layer]
+\node[draw=teal!50!black, dashed, rounded corners=3pt, inner sep=4pt, fit=(s1)(s5), ] (db) {};
+\node[font=\tiny, teal!50!black, anchor=south west, inner sep=1pt] at (db.north west) {one PostgreSQL database on the user's machine};
+\end{scope}
+\draw[iceflowd] (db.north -| l3) -- (l4.south) node[midway, right, font=\tiny] {search};
+% write path
+\node[icebox, below=12mm of s1, xshift=-2mm] (w1) {store turn};
+\node[icebox, right=5mm of w1] (w2) {claim pass\\(background model)};
+\node[icebox, right=5mm of w2] (w3) {quote and\\entailment check};
+\node[icecore, right=5mm of w3] (w4) {reconcile: same /\\replaces / both};
+\node[icebox, right=6mm of w4] (m) {maintenance: decay,\\clustering, reflection, agent};
+\draw[iceflow] (w1)--(w2); \draw[iceflow] (w2)--(w3); \draw[iceflow] (w3)--(w4);
+\draw[iceflow] (w1.north) -- (w1.north |- db.south); \draw[iceflow] (w4.north) -- (w4.north |- db.south);
+\draw[iceflowd] (m.north) |- (db.east);
+\draw[iceflowd] (ans.east) -- ++(3mm,0) |- ([yshift=-5mm]w2.south) -| node[pos=0.25, above, font=\tiny] {the turn, after the reply has streamed} (w1.south);
+% lanes
+\node[font=\scriptsize\bfseries, gray!70!black, above=12mm of msg.north west, anchor=west] {Read path: before the answer};
+\node[font=\scriptsize\bfseries, gray!70!black, anchor=west] at ([yshift=3.5mm, xshift=14mm]w1.north west) {Write path: after the answer, in the background};
+\end{tikzpicture}

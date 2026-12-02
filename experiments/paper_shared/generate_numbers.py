@@ -267,6 +267,23 @@ def build(j):
             n.int(f"lmeoff-{k}-decided-right", sum(v["withheld_as_decided"].values()), src + ".withheld_as_decided")
             n.int(f"lmeoff-{k}-tok", oc["lme"]["answers"][lane]["mean_prompt_tokens"],
                   f"official_checks.lme.answers.{lane}.mean_prompt_tokens")
+    if oc.get("lme_muse"):                                # revision 30: Muse's answers, official judge
+        r = oc["lme_muse"]["report"]
+        n.pct("lmemuse-shown", r["forced"]["accuracy"], "official_checks.lme_muse.report.forced.accuracy")
+        n.pct("lmemuse-decided", r["as_ice_decided"]["accuracy"], "official_checks.lme_muse.report.as_ice_decided.accuracy")
+    for suite, x in (j.get("cloud_2k") or {}).items():     # revision 29: ICE and vector at 2K, cloud answers
+        s_ = "syn" if suite.startswith("synthetic") else "priv"
+        src = f"cloud_2k['{suite}']"
+        for k, v in x["acc"].items():
+            n.pct(f"c2k-{s_}-{k.replace('_', '')}", v, f"{src}.acc.{k}")
+        n.int(f"c2k-{s_}-n", x["questions"], src + ".questions")
+        for k, v in x["prompt_tokens"].items():
+            n.int(f"c2k-{s_}-tok-{k.replace('_', '')}", v, f"{src}.prompt_tokens.{k}")
+        for t, v in x["tests"].items():
+            t_ = {"main": "main", "ice_drop": "icedrop", "vec_drop": "vecdrop"}[t]
+            n.diff(f"c2k-{s_}-{t_}-diff", v["diff"], f"{src}.tests.{t}.diff")
+            n.interval(f"c2k-{s_}-{t_}-ci", v["ci95"], f"{src}.tests.{t}.ci95")
+            n.p(f"c2k-{s_}-{t_}-p", v["p"], f"{src}.tests.{t}.p")
     for setup, x in (oc.get("locomo_j") or {}).items():    # revisions 26-28: Mem0's J over short answers
         for cond, v in x["report"]["by_condition"].items():
             k = "ice" if cond == "full_default" else "ice2k"
@@ -667,6 +684,91 @@ def appendix_tables(j):
     return out
 
 
+def bench_ledger_table(n):
+    """Every LoCoMo and LongMemEval number ICE has, and what produced it — one row per set-up, so two values for one
+    benchmark are never mistaken for an inconsistency. A row appears once its run has finished."""
+    have = {k for k, *_ in n.rows}
+    R = lambda k: f"\\R{{{k}}}" if k in have else "--"
+    own = "this study's frame"
+    mem = "retrieved memory only"
+    rows = [  # (id, needs key, metric, answer prompt, memory shown, answered by, scored by, who ran it, ICE, ICE 2K)
+        ("L1", "locomo-j-ice", "LoCoMo J", own + ", the same for every system", "retrieved memory and recent turns", "Muse Spark 1.2",
+         "Mem0's judge prompt, run by Muse Spark 1.3", "all seven systems, here", "locomo-j-ice", "locomo-j-ice2k"),
+        ("L2", "lsf1-rag-ice", "LoCoMo F1", "Mem0's plain-retrieval prompt", mem, "Muse Spark 1.2", "Mem0's F1 code",
+         "ICE, here", "lsf1-rag-ice", "lsf1-rag-ice2k"),
+        ("L3", "lsf1-zep-ice", "LoCoMo F1", "Mem0's memory-system prompt", mem, "Muse Spark 1.2", "Mem0's F1 code",
+         "ICE, here", "lsf1-zep-ice", "lsf1-zep-ice2k"),
+        ("L4", "lsf1-zep4omini-ice", "LoCoMo F1", "as L3", mem, "GPT-4o-mini", "Mem0's F1 code", "ICE, here",
+         "lsf1-zep4omini-ice", "lsf1-zep4omini-ice2k"),
+        ("L5", "lj-4omini-ice", "LoCoMo J", "L4's answers", mem, "GPT-4o-mini", "Mem0's judge prompt, run by GPT-4o-mini",
+         "ICE, here", "lj-4omini-ice", "lj-4omini-ice2k"),
+        ("L6", "lj-41mini-ice2k", "LoCoMo J", "as L3", mem, "GPT-4.1-mini", "Mem0's judge prompt, run by GPT-4.1-mini",
+         "ICE, here", "lj-41mini-ice", "lj-41mini-ice2k"),
+        ("L7", "lj-muse-ice", "LoCoMo J", "L3's answers", mem, "Muse Spark 1.2", "Mem0's judge prompt, run by GPT-4o-mini",
+         "ICE, here", "lj-muse-ice", "lj-muse-ice2k"),
+        ("M1", "lme-ice", "LongMemEval", own, "as ICE decided (none on 8 questions)", "Muse Spark 1.2",
+         "its judge prompts, run by Muse Spark 1.3", "four settings, here", "lme-ice", None),
+        ("M2", "lmeoff-ice", "LongMemEval", "LongMemEval's own", "memory only; shown on all 100", "GPT-4o-mini",
+         "its official judge, GPT-4o", "ICE, here", "lmeoff-ice", "lmeoff-ice2k"),
+        ("M3", "lmeoff-ice-decided", "LongMemEval", "LongMemEval's own", "memory only; as ICE decided", "GPT-4o-mini",
+         "its official judge, GPT-4o", "ICE, here", "lmeoff-ice-decided", "lmeoff-ice2k-decided"),
+        ("M4", "lmemuse-shown", "LongMemEval", own, "shown on all 100", "Muse Spark 1.2", "its official judge, GPT-4o",
+         "ICE, here", "lmemuse-shown", None),
+        ("M5", "lmemuse-decided", "LongMemEval", "M1's answers", "as ICE decided", "Muse Spark 1.2", "its official judge, GPT-4o",
+         "ICE, here", "lmemuse-decided", None)]
+    body, last = [], None
+    for rid, need, metric, *mid, ice, ice2k in rows:
+        if need not in have:
+            continue
+        if last and rid[0] != last:
+            body.append(r"\midrule")
+        last = rid[0]
+        body.append(" & ".join([rf"\SetupRow{{{rid}}}", metric, *mid, R(ice) if ice in have else "--", (R(ice2k) if ice2k else "--")]) + r" \\")
+    return "\n".join([r"\renewcommand{\arraystretch}{1.18}\begin{tabular}{@{}llL{3.3cm}L{3.0cm}lL{3.4cm}L{2.0cm}rr@{}}", r"\toprule",
+                      r" & Metric & Answer prompt & Memory shown & Answered by & Scored by & Run & ICE & ICE, 2K \\", r"\midrule",
+                      *body, r"\bottomrule", r"\end{tabular}"])
+
+
+def distance_figure(j):
+    """Accuracy by how far back the evidence is, private suite (pgfplots; every point from ALL_RESULTS)."""
+    d = next(v for k, v in j["part_b"]["sca_by_distance"].items() if "private" in k)
+    bins = ("<32K", "32K-128K", "128K-512K", ">512K")
+    series = (("full_default", "ICE", "mark=*, blue!60!black"), ("bare_vector", "Plain vector", "mark=square*, orange!80!black"),
+              ("long_context", "Long context (256K)", "mark=triangle*, red!70!black, dashed"))
+    n_of = [d["full_default"][b]["graded"] for b in bins]
+    ticks = ",".join("{" + b.replace("<", r"$<$").replace(">", r"$>$").replace("-", "--") + rf"\\(n={k})" + "}" for b, k in zip(bins, n_of))
+    out = [r"\begin{tikzpicture}", r"\begin{axis}[width=0.78\linewidth, height=5.2cm, ymin=0, ymax=105, ylabel={ACC (\%)}, xtick={0,1,2,3},"
+           rf" xticklabels={{{ticks}}}, xticklabel style={{align=center, font=\scriptsize}}, ylabel style={{font=\scriptsize}},"
+           r" yticklabel style={font=\scriptsize}, legend style={font=\scriptsize, at={(0.02,0.03)}, anchor=south west}, grid=major, grid style={gray!15}]"]
+    for key, name, style in series:
+        pts = " ".join(f"({i},{100 * d[key][b]['m1']:.1f})" for i, b in enumerate(bins))
+        out += [rf"\addplot[thick, {style}] coordinates {{{pts}}};", rf"\addlegendentry{{{name}}}"]
+    return "\n".join(out + [r"\end{axis}", r"\end{tikzpicture}"])
+
+
+def cloud_2k_table(n):
+    """ICE and plain vector search at the same 2,000-token memory budget (revision 29), above both at their full budget."""
+    have = {k for k, *_ in n.rows}
+    if "c2k-syn-ice2k" not in have:
+        return None
+    plain = {k: p for k, _, p, _ in n.rows}
+    best = lambda s: max(("ice2k", "vec2k"), key=lambda k: float(plain[f"c2k-{s}-{k}"]))
+    acc = lambda s, k: rf"\Best{{\R{{c2k-{s}-{k}}}}}" if best(s) == k else rf"\R{{c2k-{s}-{k}}}"
+    R = lambda k: f"\\R{{{k}}}" if k in have else "--"
+    return "\n".join([
+        r"\begin{tabular}{lrrrr}", r"\toprule",
+        r" & \multicolumn{2}{c}{Synthetic} & \multicolumn{2}{c}{Private} \\", r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}",
+        r"System & ACC & Prompt tokens & ACC & Prompt tokens \\", r"\midrule",
+        rf"Recent turns only & {R('c2k-syn-recent')} & {R('tok-syn-recent')} & {R('c2k-priv-recent')} & {R('tok-priv-recent')} \\",
+        r"\midrule",
+        rf"\OursRow ICE, 2K memory & {acc('syn', 'ice2k')} & {R('c2k-syn-tok-ice2k')} & {acc('priv', 'ice2k')} & {R('c2k-priv-tok-ice2k')} \\",
+        rf"Plain vector, 2K memory & {acc('syn', 'vec2k')} & {R('c2k-syn-tok-vec2k')} & {acc('priv', 'vec2k')} & {R('c2k-priv-tok-vec2k')} \\",
+        r"\midrule",
+        rf"\OursRow ICE, full budget & {R('c2k-syn-icefull')} & {R('tok-syn-ice')} & {R('c2k-priv-icefull')} & {R('tok-priv-ice')} \\",
+        rf"Plain vector, full budget & {R('c2k-syn-vecfull')} & {R('tok-syn-vector')} & {R('c2k-priv-vecfull')} & {R('tok-priv-vector')} \\",
+        r"\bottomrule", r"\end{tabular}"])
+
+
 # ── table marks (maintainer 2026-12-02) ───────────────────────────────────────────────────────────────────
 # \Best{..}: the best value of a column (of a row, where systems are the columns), whoever holds it, ties
 # together, compared at the precision printed. \OursRow / \OursCell: ICE's row or column — each paper's main
@@ -764,9 +866,11 @@ def main():
     SHARED.mkdir(parents=True, exist_ok=True)
     (SHARED / "numbers.md").write_text("\n".join(md) + "\n")
     tabs = {**tables(n), **appendix_tables(j), "locomo_published": locomo_published_table(n),
-            "locomo_4omini": locomo_4omini_table(n)}
+            "locomo_4omini": locomo_4omini_table(n), "bench_ledger": bench_ledger_table(n), "fig_distance": distance_figure(j)}
+    if cloud_2k_table(n):
+        tabs["cloud_2k"] = cloud_2k_table(n)
     plain = {k: pl for k, _, pl, _ in n.rows}
-    unknown = set(tabs) - set(MARKS) - {"app_decision", "app_decay"}        # one system only: nothing to compare
+    unknown = set(tabs) - set(MARKS) - {"app_decision", "app_decay", "bench_ledger", "cloud_2k", "fig_distance"}   # ICE only, or marked where built
     if unknown:
         raise ValueError(f"tables without a marking rule: {sorted(unknown)}")
     tabs = {k: mark_table(k, b, plain) if k in MARKS else b for k, b in tabs.items()}
