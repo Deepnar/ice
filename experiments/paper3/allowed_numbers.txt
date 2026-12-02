@@ -12,3 +12,18 @@
 5.5     # a model's name (Claude Haiku 5.5, the cross-family judge)
 2.6     # a model's name (MiMo-V2.6-Flash, the simulated user)
 4.1     # a model's name (DeepSeek V4.1 Flash, the simulated assistant)
+2,000    # the 2K memory-budget preset (ICE's fixed memory budget in the 2K condition), a design constant
+81.0     # external, cited (madhu2026hanumem §4.2): LongMemEval-S, memories unchanged, the weaker answering model
+88.6     # external, cited (madhu2026hanumem §4.2): the same memories, the stronger answering model
+88.5     # external, cited (madhu2026hanumem §4.1): LoCoMo, one set of answers under one judge
+94.0     # external, cited (madhu2026hanumem §4.1): the same answers under the other judge
+72.3     # external, cited (yehia2026mempp Table 2, from ma2025nemori): LoCoMo full conversation, GPT-4o-mini answering
+80.6     # external, cited (ma2025nemori / yehia2026mempp Table 2): LoCoMo full conversation, GPT-4.1-mini answering
+9.3      # external, cited (jha2026locomoscore): most a LoCoMo score moves with only the answer prompt changed
+7.2      # external, cited (jha2026locomoscore): most a LoCoMo score moves with only the judge changed
+42.29    # external, cited (patel2025engram Table 1): Zep's LoCoMo J
+59.22    # external, cited (guo2026tmem Table 2): Zep's LoCoMo J
+65.99    # external, cited (chhikara2025mem0 Table 2): Zep's LoCoMo J
+75.14    # external, cited (wang2026memmachine Table 11): Zep's LoCoMo J
+81.06    # external, cited (hu2026evermemos Table 1, GPT-4o-mini answering): Zep's LoCoMo J
+85.22    # external, cited (hu2026evermemos Table 1, GPT-4.1-mini answering): Zep's LoCoMo J

@@ -577,6 +577,56 @@ the judge without their cited passages. Every synthetic grade was redone with th
 (revision 21); \R{rev21-changed} of \R{rev21-verdicts} verdicts (\R{rev21-share}\%) changed label, and
 every number in this paper is from the regraded set.
 
+\subsection{What moves a score besides memory}\label{sec:inst-moves}
+% Sources: ALL_RESULTS F4, F4b, F5-F9 and A1 (FINAL's LongMemEval and LoCoMo); pre-registration revisions
+% 23-28; published values verified in CITATIONS_VERIFIED.md (LoCoMo J table). Revisions 27-28 (GPT-4.1-mini
+% answering and judging; Muse's answers judged by GPT-4o-mini) add a sentence each when they finish.
+A memory benchmark's score is made by four things at once: the memory, the answering model, the prompt
+that model is given, and the judge. Published scores for memory systems differ in all four at once. Where
+this study could, it changed one at a time and held the memory fixed.
+
+\paragraph{The answering model.} ICE's saved prompts, answered by a quantised local model instead of the
+answering model of record, scored \R{localans-syn-local} instead of \R{localans-syn-cloud} ACC on the
+synthetic suite and \R{localans-priv-local} instead of \R{localans-priv-cloud} on the private suite, graded
+by the same judge (\cref{sec:inst-judges}). Less memory did not close the gap: with ICE's memory budget
+fixed at 2,000 tokens, the local model scored \R{l2k-syn-2k} and \R{l2k-priv-2k}, within noise of its
+full-memory scores (\R{l2k-syn-diff} points, \R{l2k-syn-ci}, on the synthetic suite) while reading a quarter of
+the prompt (\R{l2k-syn-tok2k} tokens against \R{l2k-syn-tokfull}). On LoCoMo, the same retrieved memory under
+the same Mem0 prompt scored F1 \R{lsf1-zep-ice} answered by Muse Spark 1.2 and \R{lsf1-zep4omini-ice} answered
+by GPT-4o-mini (\cref{app:public}). Published work shows the same: with its memories unchanged, one system's
+LongMemEval score rose from 81.0 to 88.6 when only its answering model changed~\citep{madhu2026hanumem}, and
+LoCoMo's whole conversation, given with no memory system at all, scores 72.3 J answered by GPT-4o-mini and
+80.6 answered by GPT-4.1-mini~\citep{ma2025nemori,yehia2026mempp}.
+
+\paragraph{The prompt.} With the answering model fixed (Muse Spark 1.2), the same ICE memory scored LoCoMo
+F1 \R{lsf1-rag-ice} under Mem0's plain-retrieval prompt and \R{lsf1-zep-ice} under its memory-system prompt,
+which also asks for absolute dates. A controlled study of LoCoMo found that the answer prompt alone moves the
+judge's score by up to 9.3 points~\citep{jha2026locomoscore}.
+
+\paragraph{The judge.} LoCoMo's judge prompt tells the judge to be ``generous'' with its grading
+(\cref{sec:sees-rank} gives what an audit found it accepts). Changing only the judge moves a LoCoMo score by
+up to 7.2 points~\citep{jha2026locomoscore}; one system's LoCoMo answers scored 88.5 under one judge and
+94.0 under another, and on LongMemEval the stricter of the two judges was the other
+one~\citep{madhu2026hanumem}. LSREP's judge grades against references and a rubric; a judge from another
+family agreed with it on \R{crossjudge-agree}\% of the answers it re-graded (\cref{sec:inst-judges}).
+
+\paragraph{One system, five papers.} Zep's LoCoMo J is reported as 42.29~\citep{patel2025engram},
+59.22~\citep{guo2026tmem}, 65.99~\citep{chhikara2025mem0}, 75.14~\citep{wang2026memmachine} and
+81.06~\citep{hu2026evermemos}, and as 85.22 in the last when GPT-4.1-mini answers. The papers name
+different answering models, judges and prompts, or do not name them.
+
+\paragraph{The protocol held, the system fixed.} Under LongMemEval's own answer prompt, GPT-4o-mini answering
+and the benchmark's official judge (GPT-4o), ICE scores \R{lmeoff-ice} on FINAL's 100 LongMemEval questions,
+where FINAL's frame (ICE's own prompt, Muse Spark 1.2 answering, LongMemEval's judge prompts run by Muse
+Spark 1.3) scored \R{lme-ice}. Under Mem0's LoCoMo protocol with GPT-4o-mini answering and judging, ICE
+scores \R{lj-4omini-ice} J, where FINAL's frame scored \R{locomo-j-ice}. The LoCoMo change bundles the
+answering model, the prompt, the judge and the recent turns left out of the short-answer prompt; this study
+does not split it among them. A memory budget acts differently per benchmark too: at 2,000 tokens ICE's
+LoCoMo J is \R{lj-4omini-ice2k} and its LongMemEval accuracy \R{lmeoff-ice2k}.
+
+A published memory score therefore compares with another only when the answering model, the prompt, the
+judge and the tokens given per question are the same.
+
 \section{Recommendations for memory evaluation}\label{sec:recs}
 % Each recommendation is traced to the finding that motivates it.
 Each recommendation follows from a finding above.
@@ -600,6 +650,9 @@ Each recommendation follows from a finding above.
 \item \textbf{Check generated questions against the conversation.} Sort never-said questions into recall
   and advice, and re-check them against more of the history than their writer saw
   (\cref{sec:inst-questions}).
+\item \textbf{Name the answering model, the prompt and the judge with every score, and change one at a
+  time.} Each alone moves a score by several points; together they span tens of points for one system
+  (\cref{sec:inst-moves}).
 \item \textbf{Write the protocol down first and date every change} (\cref{tab:revisions}), and report the
   cost of each condition beside its score.
 \end{enumerate}

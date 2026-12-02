@@ -47,6 +47,13 @@ Entries inherited from paper 1's bibliography are verified the first time papers
 | yehia2026mempp | title, 7 authors, v1 2026-10-01; Table 2 gpt-4o-mini F1: avg 53.1, SH 59.7, MH 39.0, T 56.9, OD 24.2; Mem0 baseline quoted from Nemori; judge gpt-4o-mini | arXiv abs + HTML v1 Table 2 | 2026-12-02 |
 | jha2026locomoscore | title, 2 authors, v1 2026-11-14; answer prompt moves LLM-judge scores by up to 9.3 points, the judge by up to 7.2; Nemori's prompt; gpt-4o-mini-2024-07-18 snapshot | arXiv abs + HTML v1 (full) | 2026-12-02 |
 
+| patel2025engram | title, 2 authors, v1 2025-11-17 (arXiv 2511.12960) | arXiv abs | 2026-12-02 |
+| guo2026tmem | title, 5 authors, v1 2026-06-13 (arXiv 2606.15405) | arXiv abs | 2026-12-02 |
+| hu2026evermemos | title, 11 authors, v1 2026-01-05 (arXiv 2601.02163) | arXiv abs | 2026-12-02 |
+| wang2026memmachine | title, 7 authors, v1 2026-04-06 (arXiv 2604.04853) | arXiv abs | 2026-12-02 |
+| ma2025nemori | title "What Deserves Memory", 4 authors, v1 2025-08-05 (arXiv 2508.03341; Nemori) | arXiv abs | 2026-12-02 |
+| madhu2026hanumem | title, author "Madhu", v1 5 Oct 2026; §4.1 judge swap 88.5 vs 94.0 (LoCoMo), order reversed on LongMemEval; §4.2 reader swap 81.0 vs 88.6 (LongMemEval, memories unchanged); vendor figures not reproduced; no held-out set | https://interactive.carebun.com/papers/hanumem/ | 2026-12-02 |
+
 ### LoCoMo J (LLM judge) — published values with their answering and judge models (read 2026-12-02)
 All categories 1-4 / 1,540 questions unless noted. "answerer" = the model that wrote the answers.
 

@@ -242,6 +242,39 @@ def build(j):
             n.put(f"lswords-{variant}-{k}", f"{x['median_words']:g}", src + ".median_words")
             for cat, v in x["by_category"].items():
                 n.pct(f"lsf1-{variant}-{k}-{cat.replace('_', '')}", v["f1"], f"{src}.by_category.{cat}.f1")
+    for suite, x in (j.get("local_2k") or {}).items():   # revision 25: ICE at 2K answered locally
+        s_ = "syn" if suite.startswith("synthetic") else "priv"
+        src = f"local_2k['{suite}']"
+        n.pct(f"l2k-{s_}-2k", x["acc_local_2k"], src + ".acc_local_2k")
+        n.pct(f"l2k-{s_}-full", x["acc_local_full"], src + ".acc_local_full")
+        n.pct(f"l2k-{s_}-cloud", x["acc_cloud_full"], src + ".acc_cloud_full")
+        n.diff(f"l2k-{s_}-diff", x["diff_2k_minus_full"], src + ".diff_2k_minus_full")
+        n.interval(f"l2k-{s_}-ci", x["ci95"], src + ".ci95")
+        n.int(f"l2k-{s_}-n", x["questions"], src + ".questions")
+        n.int(f"l2k-{s_}-tok2k", x["prompt_tokens_2k"], src + ".prompt_tokens_2k")
+        n.int(f"l2k-{s_}-tokfull", x["prompt_tokens_full"], src + ".prompt_tokens_full")
+    oc = j.get("official_checks") or {}
+    if oc.get("lme"):                                     # revision 26: LongMemEval-S, official reader + judge
+        for lane, k in (("full", "ice"), ("full_b2000", "ice2k")):
+            v = oc["lme"]["report"]["lanes"].get(lane)
+            if not v:
+                continue
+            src = f"official_checks.lme.report.lanes.{lane}"
+            n.pct(f"lmeoff-{k}", v["official"]["accuracy"], src + ".official.accuracy")
+            n.pct(f"lmeoff-{k}-decided", v["as_ice_decided"]["accuracy"], src + ".as_ice_decided.accuracy")
+            n.int(f"lmeoff-{k}-forced-right", sum(v["withheld_official"].values()), src + ".withheld_official")
+            n.int(f"lmeoff-{k}-decided-right", sum(v["withheld_as_decided"].values()), src + ".withheld_as_decided")
+            n.int(f"lmeoff-{k}-tok", oc["lme"]["answers"][lane]["mean_prompt_tokens"],
+                  f"official_checks.lme.answers.{lane}.mean_prompt_tokens")
+    for setup, x in (oc.get("locomo_j") or {}).items():    # revisions 26-28: Mem0's J over short answers
+        for cond, v in x["report"]["by_condition"].items():
+            k = "ice" if cond == "full_default" else "ice2k"
+            src = f"official_checks.locomo_j.{setup}.report.by_condition.{cond}"
+            n.pct(f"lj-{setup}-{k}", v["j"], src + ".j")
+            n.int(f"lj-{setup}-{k}-n", v["judged"], src + ".judged")
+            if cond in x["answers"]:
+                n.int(f"lj-{setup}-{k}-tok", x["answers"][cond]["mean_prompt_tokens"],
+                      f"official_checks.locomo_j.{setup}.answers.{cond}.mean_prompt_tokens")
     la = j.get("locomo_answer_length") or {}
     if la.get("answer_median_words") is not None:
         n.int("locomo-answer-words", round(la["answer_median_words"]), "locomo_answer_length.answer_median_words")

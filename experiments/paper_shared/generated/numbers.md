@@ -654,6 +654,38 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit 
 | `lsf1-zep4omini-ice2k-opendomain` | 21.8 | locomo_short_zep4omini.full_b2000.by_category.open_domain.f1 |
 | `lsf1-zep4omini-ice2k-singlehop` | 58.7 | locomo_short_zep4omini.full_b2000.by_category.single_hop.f1 |
 | `lsf1-zep4omini-ice2k-temporal` | 55.0 | locomo_short_zep4omini.full_b2000.by_category.temporal.f1 |
+| `l2k-syn-2k` | 69.0 | local_2k['synthetic (S1–S7, S9)'].acc_local_2k |
+| `l2k-syn-full` | 70.5 | local_2k['synthetic (S1–S7, S9)'].acc_local_full |
+| `l2k-syn-cloud` | 88.9 | local_2k['synthetic (S1–S7, S9)'].acc_cloud_full |
+| `l2k-syn-diff` | -1.4 | local_2k['synthetic (S1–S7, S9)'].diff_2k_minus_full |
+| `l2k-syn-ci` | [-4.5, +1.1] | local_2k['synthetic (S1–S7, S9)'].ci95 |
+| `l2k-syn-n` | 1,039 | local_2k['synthetic (S1–S7, S9)'].questions |
+| `l2k-syn-tok2k` | 6,348 | local_2k['synthetic (S1–S7, S9)'].prompt_tokens_2k |
+| `l2k-syn-tokfull` | 25,151 | local_2k['synthetic (S1–S7, S9)'].prompt_tokens_full |
+| `l2k-priv-2k` | 27.5 | local_2k['private (A, SW, LAP, ICE2, B)'].acc_local_2k |
+| `l2k-priv-full` | 29.7 | local_2k['private (A, SW, LAP, ICE2, B)'].acc_local_full |
+| `l2k-priv-cloud` | 62.7 | local_2k['private (A, SW, LAP, ICE2, B)'].acc_cloud_full |
+| `l2k-priv-diff` | -2.1 | local_2k['private (A, SW, LAP, ICE2, B)'].diff_2k_minus_full |
+| `l2k-priv-ci` | [-7.8, +1.9] | local_2k['private (A, SW, LAP, ICE2, B)'].ci95 |
+| `l2k-priv-n` | 327 | local_2k['private (A, SW, LAP, ICE2, B)'].questions |
+| `l2k-priv-tok2k` | 6,031 | local_2k['private (A, SW, LAP, ICE2, B)'].prompt_tokens_2k |
+| `l2k-priv-tokfull` | 24,684 | local_2k['private (A, SW, LAP, ICE2, B)'].prompt_tokens_full |
+| `lmeoff-ice` | 86.0 | official_checks.lme.report.lanes.full.official.accuracy |
+| `lmeoff-ice-decided` | 84.0 | official_checks.lme.report.lanes.full.as_ice_decided.accuracy |
+| `lmeoff-ice-forced-right` | 5 | official_checks.lme.report.lanes.full.withheld_official |
+| `lmeoff-ice-decided-right` | 3 | official_checks.lme.report.lanes.full.withheld_as_decided |
+| `lmeoff-ice-tok` | 6,690 | official_checks.lme.answers.full.mean_prompt_tokens |
+| `lmeoff-ice2k` | 78.0 | official_checks.lme.report.lanes.full_b2000.official.accuracy |
+| `lmeoff-ice2k-decided` | 77.0 | official_checks.lme.report.lanes.full_b2000.as_ice_decided.accuracy |
+| `lmeoff-ice2k-forced-right` | 4 | official_checks.lme.report.lanes.full_b2000.withheld_official |
+| `lmeoff-ice2k-decided-right` | 3 | official_checks.lme.report.lanes.full_b2000.withheld_as_decided |
+| `lmeoff-ice2k-tok` | 1,752 | official_checks.lme.answers.full_b2000.mean_prompt_tokens |
+| `lj-4omini-ice` | 77.2 | official_checks.locomo_j.4omini.report.by_condition.full_default.j |
+| `lj-4omini-ice-n` | 1,540 | official_checks.locomo_j.4omini.report.by_condition.full_default.judged |
+| `lj-4omini-ice-tok` | 15,786 | official_checks.locomo_j.4omini.answers.full_default.mean_prompt_tokens |
+| `lj-4omini-ice2k` | 77.7 | official_checks.locomo_j.4omini.report.by_condition.full_b2000.j |
+| `lj-4omini-ice2k-n` | 1,540 | official_checks.locomo_j.4omini.report.by_condition.full_b2000.judged |
+| `lj-4omini-ice2k-tok` | 2,043 | official_checks.locomo_j.4omini.answers.full_b2000.mean_prompt_tokens |
 | `locomo-answer-words` | 286 | locomo_answer_length.answer_median_words |
 | `locomo-gold-words` | 3 | locomo_answer_length.gold_median_words |
 | `gen-turns` | 4,900 | synthetic_generation (summed over S1-S9).turns |
