@@ -3196,3 +3196,20 @@ not declare breaks ICE — silently for a runner that retries with back-off.
 `load_selected_env` (2026-12-02) — never in `.env`. Before telling anyone to add a line to `.env`,
 check `Settings` declares it. After any `.env` edit with runs going, check the next stage start in
 `runner.log`. A crash that prints a secret: redact the log line, and say so to the maintainer.
+
+### 167. A folder exclude list let a new run's answers into FINAL's number — twice
+
+**What happened (2026-12-02).** `all_results.locomo_answer_length` measured FINAL's LoCoMo answer length
+over `cloud-answers-LOCOMO-*`, excluding names containing `-short-` or `-zep-`. Revision 23's first
+re-answer folders had already slipped in once and the exclude list was extended. The third re-answer
+(`cloud-answers-LOCOMO-zep4omini-*`, 3,033 five-word answers) matched neither string, so paper 2 and
+ALL_RESULTS reported FINAL's median answer as **199 words; it is 286**. Nothing failed; the number just
+moved, in the direction that looked plausible.
+
+**Shape.** An exclude list over a growing folder namespace goes stale the moment someone adds a run;
+every new variant name is a fresh chance. A summary statistic over a pooled glob has no way to notice.
+
+**Rule.** Select the folders a number is about by an INCLUDE pattern that names them
+(`cloud-answers-LOCOMO-conv-*`), never by excluding the others. When a new run writes folders next to a
+reported run, re-generate ALL_RESULTS and diff it before and after — a reported number that changes
+without its run changing is this trap.

@@ -1090,8 +1090,9 @@ def locomo_answer_length():
     answers of every LoCoMo condition, and the gold answers of categories 1-4."""
     import statistics
     words = [len(json.loads(x)["text"].split())
-             for f in sorted((ROOT / "logs" / "final-run-main").glob("cloud-answers-LOCOMO-*/answers.jsonl"))
-             if "-short-" not in f.parent.name and "-zep-" not in f.parent.name   # FINAL's answers only, not revision 23's
+             # FINAL's answers only, named in: an exclude list let revision 23's zep4omini folders in (199 words
+             # reported for 286; TRAPS #167) — every later re-answer gets a new folder name
+             for f in sorted((ROOT / "logs" / "final-run-main").glob("cloud-answers-LOCOMO-conv-*/answers.jsonl"))
              for x in f.read_text().splitlines()
              if x.strip() and json.loads(x).get("finish") == "complete" and json.loads(x).get("text")]
     gold = []
