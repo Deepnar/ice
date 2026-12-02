@@ -3253,3 +3253,13 @@ number; eight AI readers summarised them as "honest, but". Every caveat was true
 
 **Rule.** State the result, then its cause. Each caveat once, where a reader meets it first or in Limitations; exploratory
 sections are listed once. Never drop a caveat to achieve this.
+
+### 172. The system's pieces carried dates and the baselines' did not
+
+**What happened (found 2026-12-03, after the paper called it a win).** ICE's retrieved pieces open with "[source recorded: <date>]"; FINAL's
+plain vector and long-context pieces open with "[User, turn N]". On 63 synthetic time questions that is a 40-point gap; on the other 981,
+ICE minus long context is +1.4 [−0.3, +3.2] and minus vector −1.1 [−2.6, +0.3]. LoCoMo's 91 vs 80 is the same: 91.0 vs 91.3 without
+the temporal category. It was registered that way, noticed at 2K (paper 2 §5.4), and not carried back to the headline tests.
+
+**Rule.** A baseline gets every field of metadata the system's pieces show. When one question type explains one comparison, recompute EVERY
+comparison without that type before writing any of them up.
