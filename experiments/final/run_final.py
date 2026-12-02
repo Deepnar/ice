@@ -526,6 +526,49 @@ def locomo_short_stages(variant="rag", answerer=None):
                   "files", needs=(f"cloud-answers-LOCOMO-{tag}",))]
 
 
+def official_stages():
+    """Official-protocol checks on public benchmarks (maintainer 2026-12-02; post-FINAL, ICE only; pre-registration
+    revision 26; experiments/final/official_judges.py): LongMemEval-S's 100-question slice answered with
+    LongMemEval's own reader prompt by GPT-4o-mini and judged by its official GPT-4o judge — FINAL's reads, the
+    questions ICE's last check withheld read again from FINAL's kept store with that bar off (and also answered
+    as ICE decided), plus a 2K-budget lane; and Mem0's LoCoMo J (GPT-4o-mini) over revision 23's GPT-4o-mini
+    answers. The dry group first (3 answers, 3 judgements, 5 J calls). OpenAI calls: the free-allowance guard."""
+    script = "experiments/final/official_judges.py"
+    run = ROOT / "logs/final-run-main"
+    call = lambda *a: (lambda: subprocess.run([sys.executable, script, *a], cwd=ROOT, check=True))
+    planned = lambda d, default: (sum(json.loads((d / "build.json").read_text())["units"].values())
+                                  if (d / "build.json").exists() else default)
+    rescue = Once("lme-reread-rescue", "LongMemEval: ICE's withheld questions read again, bar off (GPU)",
+                  [run / "lme-reread" / "report.json"], call("lme-reread", "--mode", "rescue"))
+    two = Once("lme-reread-2k", "LongMemEval: every question read again at a 2K memory budget (GPU)",
+               [run / "lme-reread-2k" / "report.json"], call("lme-reread", "--mode", "b2000"))
+    dry = [Once("prep-lme-official-dry", "LongMemEval official dry run: 3 prompts", [run / "lme-official-dry3" / "build.json"],
+                call("lme-build", "--dry", "3"), inputs=[run / "lme-reread" / "report.json"]),
+           Z.Answers("lme-official-dry", key="cloud-answers-lme-official-dry3", title="answers LongMemEval official dry run",
+                     units_key="lme-official-dry3", needs=("prep-lme-official-dry",), planned=3, answerer="gpt4omini-lme",
+                     conditions=("full",)),
+           Once("lme-official-judge-dry", "LongMemEval official judge dry run (GPT-4o)",
+                [run / "lme-official-judge-dry3" / "report.json"], call("lme-judge", "--dry", "3")),
+           Once("locomo-j-dry", "LoCoMo J dry run: 5 calls (GPT-4o-mini)", [run / "locomo-j-official-dry5" / "report.json"],
+                call("locomo-j", "--dry", "5"))]
+    lme = [Once("prep-lme-official", "LongMemEval official prompts (local)", [run / "lme-official" / "build.json"],
+                call("lme-build"), inputs=[run / "lme-reread" / "report.json"]),
+           Z.Answers("lme-official", key="cloud-answers-lme-official", title="answers LongMemEval official (GPT-4o-mini)",
+                     units_key="lme-official", needs=("prep-lme-official",), planned=planned(run / "lme-official", 216),
+                     answerer="gpt4omini-lme",
+                     conditions=("full", "full_as_decided", "full_b2000", "full_b2000_as_decided")),
+           Once("lme-official-judge", "LongMemEval official judge (GPT-4o)", [run / "lme-official-judge" / "report.json"],
+                call("lme-judge"))]
+    return [Group("lme-reread", "LongMemEval re-reads from FINAL's kept stores (GPU)", [rescue, two], "files"),
+            Group("dry-official", "official judges dry run: LongMemEval reader + judge, LoCoMo J (OpenAI)", dry, "steps",
+                  needs=("lme-reread",)),
+            Group("lme-official", "LongMemEval official: GPT-4o-mini reader, GPT-4o judge (OpenAI)", lme, "steps",
+                  needs=("dry-official",)),
+            Group("locomo-j", "LoCoMo J, Mem0's judge (GPT-4o-mini) over the GPT-4o-mini answers (OpenAI)",
+                  [Once("locomo-j-official", "LoCoMo J (GPT-4o-mini)", [run / "locomo-j-official" / "report.json"],
+                        call("locomo-j"))], "files", needs=("dry-official",))]
+
+
 def recheck_stages():
     """`recheck-claims-sample` (the human sample, then its validation), then `recheck-claims` — every
     LSREP grade folder of FINAL and Z4, one member each, gated on the validation."""
@@ -1355,6 +1398,7 @@ def final_stages(limit=None):
     cloud += locomo_short_stages("zep")
     cloud += locomo_4omini_dry() + locomo_short_stages("zep4omini", answerer="gpt4omini")
     cloud += local_2k_stages(replays, asks_of)
+    cloud += official_stages()
     return out + local + cloud
 
 
