@@ -556,6 +556,26 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit 
 | `msr-mem0-repairs` | 0 | memory_system_runs.mem0.repairs |
 | `msr-mem0-modelcalls` | 0 | memory_system_runs.mem0.model_calls |
 | `msr-mem0-fallbacks` | 0 | memory_system_runs.mem0.fallbacks |
+| `decay-s4-acc-diff` | -4.7 | part_b.decay.S4.m1 |
+| `decay-s4-acc-ci` | [-9.0, -1.0] | part_b.decay.S4.m1 |
+| `decay-s4-acc-p` | 0.077 | part_b.decay.S4.m1 |
+| `decay-s4-acc-n` | 159 | part_b.decay.S4.m1 |
+| `decay-s4-acc-detect` | 9.9 | part_b.decay.S4.m1.detectable |
+| `decay-s4-scajudged-diff` | -4.3 | part_b.decay.S4.m2 |
+| `decay-s4-scajudged-ci` | [-14.4, +5.6] | part_b.decay.S4.m2 |
+| `decay-s4-scajudged-p` | 0.341 | part_b.decay.S4.m2 |
+| `decay-s4-scajudged-n` | 159 | part_b.decay.S4.m2 |
+| `decay-s4-scajudged-detect` | 12.8 | part_b.decay.S4.m2.detectable |
+| `decay-s9-acc-diff` | +0.7 | part_b.decay.S9.m1 |
+| `decay-s9-acc-ci` | [-2.8, +4.2] | part_b.decay.S9.m1 |
+| `decay-s9-acc-p` | 0.804 | part_b.decay.S9.m1 |
+| `decay-s9-acc-n` | 270 | part_b.decay.S9.m1 |
+| `decay-s9-acc-detect` | 7.6 | part_b.decay.S9.m1.detectable |
+| `decay-s9-scajudged-diff` | +2.9 | part_b.decay.S9.m2 |
+| `decay-s9-scajudged-ci` | [-3.9, +9.9] | part_b.decay.S9.m2 |
+| `decay-s9-scajudged-p` | 0.51 | part_b.decay.S9.m2 |
+| `decay-s9-scajudged-n` | 270 | part_b.decay.S9.m2 |
+| `decay-s9-scajudged-detect` | 9.4 | part_b.decay.S9.m2.detectable |
 | `gen-turns` | 4,900 | synthetic_generation (summed over S1-S9).turns |
 | `gen-unverified` | 0 | synthetic_generation (summed over S1-S9).unverified |
 | `gen-retried` | 1,195 | synthetic_generation (summed over S1-S9).retried |
@@ -731,61 +751,193 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit 
 | `loo-rerank-acc-p` | 1.1e-4 | part_c.s9_parts.vs_full.loo_rerank.m1 |
 | `loo-rerank-acc-n` | 270 | part_c.s9_parts.vs_full.loo_rerank.m1 |
 | `loo-rerank-acc-detect` | 7.6 | part_c.s9_parts.vs_full.loo_rerank.m1.detectable |
+| `loo-rerank-sca-diff` | -4.5 | part_c.s9_parts.vs_full.loo_rerank.m2 |
+| `loo-rerank-sca-ci` | [-11.6, +2.5] | part_c.s9_parts.vs_full.loo_rerank.m2 |
+| `loo-rerank-sca-p` | 0.141 | part_c.s9_parts.vs_full.loo_rerank.m2 |
+| `loo-rerank-sca-n` | 270 | part_c.s9_parts.vs_full.loo_rerank.m2 |
+| `loo-rerank-sca-detect` | 9.1 | part_c.s9_parts.vs_full.loo_rerank.m2.detectable |
+| `loo-rerank-noinv-diff` | -4.2 | part_c.s9_parts.vs_full.loo_rerank.no_invented |
+| `loo-rerank-noinv-ci` | [-11.4, +3.0] | part_c.s9_parts.vs_full.loo_rerank.no_invented |
+| `loo-rerank-noinv-p` | 0.187 | part_c.s9_parts.vs_full.loo_rerank.no_invented |
+| `loo-rerank-noinv-n` | 270 | part_c.s9_parts.vs_full.loo_rerank.no_invented |
+| `loo-rerank-noinv-detect` | 9.4 | part_c.s9_parts.vs_full.loo_rerank.no_invented.detectable |
+| `loo-rerank-tok` | -1,973 | part_c.s9_parts.vs_full.loo_rerank.prompt_tokens.diff |
 | `loo-codex-acc-diff` | +0.1 | part_c.s9_parts.vs_full.loo_codex.m1 |
 | `loo-codex-acc-ci` | [-2.3, +2.4] | part_c.s9_parts.vs_full.loo_codex.m1 |
 | `loo-codex-acc-p` | 1 | part_c.s9_parts.vs_full.loo_codex.m1 |
 | `loo-codex-acc-n` | 270 | part_c.s9_parts.vs_full.loo_codex.m1 |
 | `loo-codex-acc-detect` | 7.6 | part_c.s9_parts.vs_full.loo_codex.m1.detectable |
+| `loo-codex-sca-diff` | +8.4 | part_c.s9_parts.vs_full.loo_codex.m2 |
+| `loo-codex-sca-ci` | [+0.8, +16.1] | part_c.s9_parts.vs_full.loo_codex.m2 |
+| `loo-codex-sca-p` | 0.082 | part_c.s9_parts.vs_full.loo_codex.m2 |
+| `loo-codex-sca-n` | 270 | part_c.s9_parts.vs_full.loo_codex.m2 |
+| `loo-codex-sca-detect` | 10.1 | part_c.s9_parts.vs_full.loo_codex.m2.detectable |
+| `loo-codex-noinv-diff` | +9.8 | part_c.s9_parts.vs_full.loo_codex.no_invented |
+| `loo-codex-noinv-ci` | [+1.9, +17.8] | part_c.s9_parts.vs_full.loo_codex.no_invented |
+| `loo-codex-noinv-p` | 0.033 | part_c.s9_parts.vs_full.loo_codex.no_invented |
+| `loo-codex-noinv-n` | 270 | part_c.s9_parts.vs_full.loo_codex.no_invented |
+| `loo-codex-noinv-detect` | 10.7 | part_c.s9_parts.vs_full.loo_codex.no_invented.detectable |
+| `loo-codex-tok` | +2,482 | part_c.s9_parts.vs_full.loo_codex.prompt_tokens.diff |
 | `loo-bm25-acc-diff` | -2.5 | part_c.s9_parts.vs_full.loo_bm25.m1 |
 | `loo-bm25-acc-ci` | [-5.7, +0.6] | part_c.s9_parts.vs_full.loo_bm25.m1 |
 | `loo-bm25-acc-p` | 0.424 | part_c.s9_parts.vs_full.loo_bm25.m1 |
 | `loo-bm25-acc-n` | 269 | part_c.s9_parts.vs_full.loo_bm25.m1 |
 | `loo-bm25-acc-detect` | 7.6 | part_c.s9_parts.vs_full.loo_bm25.m1.detectable |
+| `loo-bm25-sca-diff` | -0.9 | part_c.s9_parts.vs_full.loo_bm25.m2 |
+| `loo-bm25-sca-ci` | [-8.3, +6.5] | part_c.s9_parts.vs_full.loo_bm25.m2 |
+| `loo-bm25-sca-p` | 1 | part_c.s9_parts.vs_full.loo_bm25.m2 |
+| `loo-bm25-sca-n` | 269 | part_c.s9_parts.vs_full.loo_bm25.m2 |
+| `loo-bm25-sca-detect` | 10.3 | part_c.s9_parts.vs_full.loo_bm25.m2.detectable |
+| `loo-bm25-noinv-diff` | +0.6 | part_c.s9_parts.vs_full.loo_bm25.no_invented |
+| `loo-bm25-noinv-ci` | [-7.2, +8.5] | part_c.s9_parts.vs_full.loo_bm25.no_invented |
+| `loo-bm25-noinv-p` | 0.848 | part_c.s9_parts.vs_full.loo_bm25.no_invented |
+| `loo-bm25-noinv-n` | 269 | part_c.s9_parts.vs_full.loo_bm25.no_invented |
+| `loo-bm25-noinv-detect` | 10.8 | part_c.s9_parts.vs_full.loo_bm25.no_invented.detectable |
+| `loo-bm25-tok` | -283 | part_c.s9_parts.vs_full.loo_bm25.prompt_tokens.diff |
 | `loo-gate-acc-diff` | +0.5 | part_c.s9_parts.vs_full.loo_gate.m1 |
 | `loo-gate-acc-ci` | [+0.0, +1.5] | part_c.s9_parts.vs_full.loo_gate.m1 |
 | `loo-gate-acc-p` | 1 | part_c.s9_parts.vs_full.loo_gate.m1 |
 | `loo-gate-acc-n` | 270 | part_c.s9_parts.vs_full.loo_gate.m1 |
 | `loo-gate-acc-detect` | 7.6 | part_c.s9_parts.vs_full.loo_gate.m1.detectable |
+| `loo-gate-sca-diff` | +0.0 | part_c.s9_parts.vs_full.loo_gate.m2 |
+| `loo-gate-sca-ci` | [-1.5, +1.5] | part_c.s9_parts.vs_full.loo_gate.m2 |
+| `loo-gate-sca-p` | 1 | part_c.s9_parts.vs_full.loo_gate.m2 |
+| `loo-gate-sca-n` | 270 | part_c.s9_parts.vs_full.loo_gate.m2 |
+| `loo-gate-sca-detect` | 7.6 | part_c.s9_parts.vs_full.loo_gate.m2.detectable |
+| `loo-gate-noinv-diff` | -1.0 | part_c.s9_parts.vs_full.loo_gate.no_invented |
+| `loo-gate-noinv-ci` | [-3.0, +1.0] | part_c.s9_parts.vs_full.loo_gate.no_invented |
+| `loo-gate-noinv-p` | 0.625 | part_c.s9_parts.vs_full.loo_gate.no_invented |
+| `loo-gate-noinv-n` | 270 | part_c.s9_parts.vs_full.loo_gate.no_invented |
+| `loo-gate-noinv-detect` | 7.6 | part_c.s9_parts.vs_full.loo_gate.no_invented.detectable |
+| `loo-gate-tok` | +526 | part_c.s9_parts.vs_full.loo_gate.prompt_tokens.diff |
 | `loo-temporal-acc-diff` | +1.5 | part_c.s9_parts.vs_full.loo_temporal.m1 |
 | `loo-temporal-acc-ci` | [+0.0, +3.5] | part_c.s9_parts.vs_full.loo_temporal.m1 |
 | `loo-temporal-acc-p` | 0.25 | part_c.s9_parts.vs_full.loo_temporal.m1 |
 | `loo-temporal-acc-n` | 270 | part_c.s9_parts.vs_full.loo_temporal.m1 |
 | `loo-temporal-acc-detect` | 7.6 | part_c.s9_parts.vs_full.loo_temporal.m1.detectable |
+| `loo-temporal-sca-diff` | +1.5 | part_c.s9_parts.vs_full.loo_temporal.m2 |
+| `loo-temporal-sca-ci` | [+0.0, +3.5] | part_c.s9_parts.vs_full.loo_temporal.m2 |
+| `loo-temporal-sca-p` | 0.25 | part_c.s9_parts.vs_full.loo_temporal.m2 |
+| `loo-temporal-sca-n` | 270 | part_c.s9_parts.vs_full.loo_temporal.m2 |
+| `loo-temporal-sca-detect` | 7.6 | part_c.s9_parts.vs_full.loo_temporal.m2.detectable |
+| `loo-temporal-noinv-diff` | +0.0 | part_c.s9_parts.vs_full.loo_temporal.no_invented |
+| `loo-temporal-noinv-ci` | [-2.0, +2.0] | part_c.s9_parts.vs_full.loo_temporal.no_invented |
+| `loo-temporal-noinv-p` | 1 | part_c.s9_parts.vs_full.loo_temporal.no_invented |
+| `loo-temporal-noinv-n` | 270 | part_c.s9_parts.vs_full.loo_temporal.no_invented |
+| `loo-temporal-noinv-detect` | 7.6 | part_c.s9_parts.vs_full.loo_temporal.no_invented.detectable |
+| `loo-temporal-tok` | +0 | part_c.s9_parts.vs_full.loo_temporal.prompt_tokens.diff |
 | `loo-maintenance-acc-diff` | +0.2 | part_c.s9_parts.vs_full.loo_maintenance.m1 |
 | `loo-maintenance-acc-ci` | [-3.0, +3.5] | part_c.s9_parts.vs_full.loo_maintenance.m1 |
 | `loo-maintenance-acc-p` | 1 | part_c.s9_parts.vs_full.loo_maintenance.m1 |
 | `loo-maintenance-acc-n` | 270 | part_c.s9_parts.vs_full.loo_maintenance.m1 |
 | `loo-maintenance-acc-detect` | 7.6 | part_c.s9_parts.vs_full.loo_maintenance.m1.detectable |
+| `loo-maintenance-sca-diff` | -1.0 | part_c.s9_parts.vs_full.loo_maintenance.m2 |
+| `loo-maintenance-sca-ci` | [-8.8, +6.9] | part_c.s9_parts.vs_full.loo_maintenance.m2 |
+| `loo-maintenance-sca-p` | 1 | part_c.s9_parts.vs_full.loo_maintenance.m2 |
+| `loo-maintenance-sca-n` | 270 | part_c.s9_parts.vs_full.loo_maintenance.m2 |
+| `loo-maintenance-sca-detect` | 10.4 | part_c.s9_parts.vs_full.loo_maintenance.m2.detectable |
+| `loo-maintenance-noinv-diff` | -1.1 | part_c.s9_parts.vs_full.loo_maintenance.no_invented |
+| `loo-maintenance-noinv-ci` | [-9.2, +7.0] | part_c.s9_parts.vs_full.loo_maintenance.no_invented |
+| `loo-maintenance-noinv-p` | 1 | part_c.s9_parts.vs_full.loo_maintenance.no_invented |
+| `loo-maintenance-noinv-n` | 270 | part_c.s9_parts.vs_full.loo_maintenance.no_invented |
+| `loo-maintenance-noinv-detect` | 10.6 | part_c.s9_parts.vs_full.loo_maintenance.no_invented.detectable |
+| `loo-maintenance-tok` | -82 | part_c.s9_parts.vs_full.loo_maintenance.prompt_tokens.diff |
 | `loo-addback-summaries-acc-diff` | +0.2 | part_c.s9_parts.vs_full.addback_summaries.m1 |
 | `loo-addback-summaries-acc-ci` | [-2.8, +3.0] | part_c.s9_parts.vs_full.addback_summaries.m1 |
 | `loo-addback-summaries-acc-p` | 0.774 | part_c.s9_parts.vs_full.addback_summaries.m1 |
 | `loo-addback-summaries-acc-n` | 270 | part_c.s9_parts.vs_full.addback_summaries.m1 |
 | `loo-addback-summaries-acc-detect` | 7.6 | part_c.s9_parts.vs_full.addback_summaries.m1.detectable |
+| `loo-addback-summaries-sca-diff` | +2.6 | part_c.s9_parts.vs_full.addback_summaries.m2 |
+| `loo-addback-summaries-sca-ci` | [-4.6, +9.7] | part_c.s9_parts.vs_full.addback_summaries.m2 |
+| `loo-addback-summaries-sca-p` | 0.752 | part_c.s9_parts.vs_full.addback_summaries.m2 |
+| `loo-addback-summaries-sca-n` | 270 | part_c.s9_parts.vs_full.addback_summaries.m2 |
+| `loo-addback-summaries-sca-detect` | 9.8 | part_c.s9_parts.vs_full.addback_summaries.m2.detectable |
+| `loo-addback-summaries-noinv-diff` | +3.3 | part_c.s9_parts.vs_full.addback_summaries.no_invented |
+| `loo-addback-summaries-noinv-ci` | [-4.0, +10.6] | part_c.s9_parts.vs_full.addback_summaries.no_invented |
+| `loo-addback-summaries-noinv-p` | 0.61 | part_c.s9_parts.vs_full.addback_summaries.no_invented |
+| `loo-addback-summaries-noinv-n` | 270 | part_c.s9_parts.vs_full.addback_summaries.no_invented |
+| `loo-addback-summaries-noinv-detect` | 10.1 | part_c.s9_parts.vs_full.addback_summaries.no_invented.detectable |
+| `loo-addback-summaries-tok` | +135 | part_c.s9_parts.vs_full.addback_summaries.prompt_tokens.diff |
 | `loo-instr-relevance-acc-diff` | +0.3 | part_c.s9_parts.vs_full.instr_relevance.m1 |
 | `loo-instr-relevance-acc-ci` | [-3.5, +4.2] | part_c.s9_parts.vs_full.instr_relevance.m1 |
 | `loo-instr-relevance-acc-p` | 0.648 | part_c.s9_parts.vs_full.instr_relevance.m1 |
 | `loo-instr-relevance-acc-n` | 270 | part_c.s9_parts.vs_full.instr_relevance.m1 |
 | `loo-instr-relevance-acc-detect` | 7.6 | part_c.s9_parts.vs_full.instr_relevance.m1.detectable |
+| `loo-instr-relevance-sca-diff` | +3.3 | part_c.s9_parts.vs_full.instr_relevance.m2 |
+| `loo-instr-relevance-sca-ci` | [-4.4, +11.0] | part_c.s9_parts.vs_full.instr_relevance.m2 |
+| `loo-instr-relevance-sca-p` | 0.598 | part_c.s9_parts.vs_full.instr_relevance.m2 |
+| `loo-instr-relevance-sca-n` | 270 | part_c.s9_parts.vs_full.instr_relevance.m2 |
+| `loo-instr-relevance-sca-detect` | 9.8 | part_c.s9_parts.vs_full.instr_relevance.m2.detectable |
+| `loo-instr-relevance-noinv-diff` | +4.6 | part_c.s9_parts.vs_full.instr_relevance.no_invented |
+| `loo-instr-relevance-noinv-ci` | [-3.6, +12.8] | part_c.s9_parts.vs_full.instr_relevance.no_invented |
+| `loo-instr-relevance-noinv-p` | 0.422 | part_c.s9_parts.vs_full.instr_relevance.no_invented |
+| `loo-instr-relevance-noinv-n` | 270 | part_c.s9_parts.vs_full.instr_relevance.no_invented |
+| `loo-instr-relevance-noinv-detect` | 10.3 | part_c.s9_parts.vs_full.instr_relevance.no_invented.detectable |
+| `loo-instr-relevance-tok` | +61 | part_c.s9_parts.vs_full.instr_relevance.prompt_tokens.diff |
 | `loo-warm-vector-acc-diff` | -0.9 | part_c.s9_parts.vs_full.warm_vector.m1 |
 | `loo-warm-vector-acc-ci` | [-4.5, +2.6] | part_c.s9_parts.vs_full.warm_vector.m1 |
 | `loo-warm-vector-acc-p` | 0.824 | part_c.s9_parts.vs_full.warm_vector.m1 |
 | `loo-warm-vector-acc-n` | 269 | part_c.s9_parts.vs_full.warm_vector.m1 |
 | `loo-warm-vector-acc-detect` | 7.6 | part_c.s9_parts.vs_full.warm_vector.m1.detectable |
+| `loo-warm-vector-sca-diff` | +2.0 | part_c.s9_parts.vs_full.warm_vector.m2 |
+| `loo-warm-vector-sca-ci` | [-5.3, +9.3] | part_c.s9_parts.vs_full.warm_vector.m2 |
+| `loo-warm-vector-sca-p` | 1 | part_c.s9_parts.vs_full.warm_vector.m2 |
+| `loo-warm-vector-sca-n` | 269 | part_c.s9_parts.vs_full.warm_vector.m2 |
+| `loo-warm-vector-sca-detect` | 9.8 | part_c.s9_parts.vs_full.warm_vector.m2.detectable |
+| `loo-warm-vector-noinv-diff` | +2.0 | part_c.s9_parts.vs_full.warm_vector.no_invented |
+| `loo-warm-vector-noinv-ci` | [-5.8, +9.8] | part_c.s9_parts.vs_full.warm_vector.no_invented |
+| `loo-warm-vector-noinv-p` | 1 | part_c.s9_parts.vs_full.warm_vector.no_invented |
+| `loo-warm-vector-noinv-n` | 269 | part_c.s9_parts.vs_full.warm_vector.no_invented |
+| `loo-warm-vector-noinv-detect` | 10.3 | part_c.s9_parts.vs_full.warm_vector.no_invented.detectable |
+| `loo-warm-vector-tok` | +795 | part_c.s9_parts.vs_full.warm_vector.prompt_tokens.diff |
 | `loo-bare-vector-acc-diff` | -2.8 | part_c.s9_parts.vs_full.bare_vector.m1 |
 | `loo-bare-vector-acc-ci` | [-6.9, +1.0] | part_c.s9_parts.vs_full.bare_vector.m1 |
 | `loo-bare-vector-acc-p` | 0.189 | part_c.s9_parts.vs_full.bare_vector.m1 |
 | `loo-bare-vector-acc-n` | 269 | part_c.s9_parts.vs_full.bare_vector.m1 |
 | `loo-bare-vector-acc-detect` | 7.6 | part_c.s9_parts.vs_full.bare_vector.m1.detectable |
+| `loo-bare-vector-sca-diff` | +2.6 | part_c.s9_parts.vs_full.bare_vector.m2 |
+| `loo-bare-vector-sca-ci` | [-4.7, +10.1] | part_c.s9_parts.vs_full.bare_vector.m2 |
+| `loo-bare-vector-sca-p` | 0.363 | part_c.s9_parts.vs_full.bare_vector.m2 |
+| `loo-bare-vector-sca-n` | 269 | part_c.s9_parts.vs_full.bare_vector.m2 |
+| `loo-bare-vector-sca-detect` | 10.3 | part_c.s9_parts.vs_full.bare_vector.m2.detectable |
+| `loo-bare-vector-noinv-diff` | +1.9 | part_c.s9_parts.vs_full.bare_vector.no_invented |
+| `loo-bare-vector-noinv-ci` | [-5.8, +9.8] | part_c.s9_parts.vs_full.bare_vector.no_invented |
+| `loo-bare-vector-noinv-p` | 0.435 | part_c.s9_parts.vs_full.bare_vector.no_invented |
+| `loo-bare-vector-noinv-n` | 269 | part_c.s9_parts.vs_full.bare_vector.no_invented |
+| `loo-bare-vector-noinv-detect` | 10.6 | part_c.s9_parts.vs_full.bare_vector.no_invented.detectable |
+| `loo-bare-vector-tok` | +3,349 | part_c.s9_parts.vs_full.bare_vector.prompt_tokens.diff |
 | `loo-long-context-acc-diff` | -3.4 | part_c.s9_parts.vs_full.long_context.m1 |
 | `loo-long-context-acc-ci` | [-7.2, +0.3] | part_c.s9_parts.vs_full.long_context.m1 |
 | `loo-long-context-acc-p` | 0.167 | part_c.s9_parts.vs_full.long_context.m1 |
 | `loo-long-context-acc-n` | 267 | part_c.s9_parts.vs_full.long_context.m1 |
 | `loo-long-context-acc-detect` | 7.6 | part_c.s9_parts.vs_full.long_context.m1.detectable |
+| `loo-long-context-sca-diff` | +2.1 | part_c.s9_parts.vs_full.long_context.m2 |
+| `loo-long-context-sca-ci` | [-5.4, +9.5] | part_c.s9_parts.vs_full.long_context.m2 |
+| `loo-long-context-sca-p` | 0.668 | part_c.s9_parts.vs_full.long_context.m2 |
+| `loo-long-context-sca-n` | 267 | part_c.s9_parts.vs_full.long_context.m2 |
+| `loo-long-context-sca-detect` | 9.7 | part_c.s9_parts.vs_full.long_context.m2.detectable |
+| `loo-long-context-noinv-diff` | +3.4 | part_c.s9_parts.vs_full.long_context.no_invented |
+| `loo-long-context-noinv-ci` | [-4.5, +11.3] | part_c.s9_parts.vs_full.long_context.no_invented |
+| `loo-long-context-noinv-p` | 0.353 | part_c.s9_parts.vs_full.long_context.no_invented |
+| `loo-long-context-noinv-n` | 267 | part_c.s9_parts.vs_full.long_context.no_invented |
+| `loo-long-context-noinv-detect` | 10.1 | part_c.s9_parts.vs_full.long_context.no_invented.detectable |
+| `loo-long-context-tok` | +138,208 | part_c.s9_parts.vs_full.long_context.prompt_tokens.diff |
 | `loo-full-default-acc-diff` | +0.7 | part_c.s9_parts.vs_full.full_default.m1 |
 | `loo-full-default-acc-ci` | [-2.8, +4.2] | part_c.s9_parts.vs_full.full_default.m1 |
 | `loo-full-default-acc-p` | 0.804 | part_c.s9_parts.vs_full.full_default.m1 |
 | `loo-full-default-acc-n` | 270 | part_c.s9_parts.vs_full.full_default.m1 |
 | `loo-full-default-acc-detect` | 7.6 | part_c.s9_parts.vs_full.full_default.m1.detectable |
+| `loo-full-default-sca-diff` | +2.9 | part_c.s9_parts.vs_full.full_default.m2 |
+| `loo-full-default-sca-ci` | [-3.9, +9.9] | part_c.s9_parts.vs_full.full_default.m2 |
+| `loo-full-default-sca-p` | 0.51 | part_c.s9_parts.vs_full.full_default.m2 |
+| `loo-full-default-sca-n` | 270 | part_c.s9_parts.vs_full.full_default.m2 |
+| `loo-full-default-sca-detect` | 9.4 | part_c.s9_parts.vs_full.full_default.m2.detectable |
+| `loo-full-default-noinv-diff` | +3.0 | part_c.s9_parts.vs_full.full_default.no_invented |
+| `loo-full-default-noinv-ci` | [-3.9, +10.2] | part_c.s9_parts.vs_full.full_default.no_invented |
+| `loo-full-default-noinv-p` | 0.397 | part_c.s9_parts.vs_full.full_default.no_invented |
+| `loo-full-default-noinv-n` | 270 | part_c.s9_parts.vs_full.full_default.no_invented |
+| `loo-full-default-noinv-detect` | 9.8 | part_c.s9_parts.vs_full.full_default.no_invented.detectable |
+| `loo-full-default-tok` | +71 | part_c.s9_parts.vs_full.full_default.prompt_tokens.diff |
 | `lost-syn-ice` | 6.0 | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.full_default.right_answers_lost |
 | `lost-ci-syn-ice` | [3.7, 8.6] | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.full_default.lost_ci95 |
 | `askacc-syn-ice-1` | 93.5 | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.full_default.acc_by_ask['ask 1'].acc |

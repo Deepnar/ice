@@ -142,6 +142,27 @@ between 4{,}000 and 40{,}000 tokens), counted with one tokenizer across every bl
 the question's evidence is covered. Blocks are ordered so the stable prefix of the prompt stays the same
 across turns.
 
+\paragraph{What v3 rebuilt after v2's audit.} The execution audit of ICE v2 found procedure retrieval
+raising an error and returning nothing, the document and batch-summary stores empty, timeline retrieval
+never asked for, the knowledge graph's usefulness unestablished, and keyword search harmful until rank
+fusion was added~\citep{sonar2026lsrep}. v3 rebuilt each of these. Procedures are now retrieved on every
+turn under their own confidence and trigger gates. The entity--relation graph was replaced by the verified
+fact sentences above, and its timeline by showing a current fact's replaced predecessor inline. Every leg
+is fused into one ranked list and reranked. The memory decision, which in v2 forced retrieval from four
+separate places, is one rule. The budget is measured with one tokenizer against the window the model
+server actually allocates, and the window is set explicitly, after a prompt was measured being cut
+silently by the server. A retrieval leg that fails now warns on every occurrence instead of returning
+nothing quietly.
+
+\paragraph{Design choices, as measured during development.} These numbers come from development data,
+not from the evaluation, and are reported as the evidence each choice rested on. The memory decision's
+history term was capped after, uncapped, it retrieved on 518 of 519 development prompts and left the rule
+no decision to make. Fact sentences were judged right on 2 of 10 before speakers could be marked as
+sharing material rather than asserting it, and on 9 of 12 after; the same change makes personal chats yield
+fewer facts. Reconciling a new fact with an old one was right on 88 of 99 real pairs, with 2 false
+replacements in 94. Before one tokenizer counted everything, the old estimate overcounted plain prose by
+20\% and undercounted ICE's own date-stamped format by a factor of 1.68.
+
 \paragraph{Frozen for the test.} The evaluated system is the tagged freeze \texttt{v3-z3-freeze}, with every
 part on and its defaults unchanged. The full design, with every setting and its default, is in the companion
 architecture reference.
@@ -253,16 +274,31 @@ use far smaller prompts (\cref{tab:lsrep-main}). On LoCoMo they score \R{locomo-
 
 \subsection{Which parts earn their place}\label{sec:parts}
 S9 plants facts that need each part of ICE, so switching a part off can be measured on the questions built
-for it (the parts test, against ICE with decay neutral). Switching the reranker off costs
-\R{loo-rerank-acc-diff} ACC points (\R{loo-rerank-acc-ci}). No other single part changes ACC detectably:
-keyword search \R{loo-bm25-acc-diff} (\R{loo-bm25-acc-ci}), verified facts \R{loo-codex-acc-diff}
-(\R{loo-codex-acc-ci}), the memory decision \R{loo-gate-acc-diff}, the temporal handling
-\R{loo-temporal-acc-diff}, maintenance \R{loo-maintenance-acc-diff}. Adding the conversation summaries back
-changes \R{loo-addback-summaries-acc-diff}, and a system-prompt sentence asking the model to say when memory
-does not hold an answer changes \R{loo-instr-relevance-acc-diff}. On these \R{loo-rerank-acc-n} questions plain
-vector search is \R{loo-bare-vector-acc-diff} and long context \R{loo-long-context-acc-diff} against the same
-reference. The verified-fact store, central to v3's rebuild, neither helps nor hurts ACC on these
-questions.
+for it (the parts test, against ICE with decay neutral; every part on every measure is in
+\cref{app:tables}). The parts trade accuracy, supported accuracy and tokens against one another.
+\begin{itemize}[nosep]
+\item \textbf{The reranker} earns its place on accuracy: switched off, ACC falls \R{loo-rerank-acc-diff} points
+  (\R{loo-rerank-acc-ci}), while prompts shrink by \R{loo-rerank-tok} tokens.
+\item \textbf{The verified-fact store} does not change ACC (\R{loo-codex-acc-diff}, \R{loo-codex-acc-ci}), but it
+  does the same work in less space: switched off, prompts grow by \R{loo-codex-tok} tokens. It also costs
+  supported accuracy: switched off, SCA as judged rises \R{loo-codex-sca-diff} points
+  (\R{loo-codex-sca-ci}) and answers free of invented claims rise \R{loo-codex-noinv-diff}
+  (\R{loo-codex-noinv-ci}). The facts add dated detail to answers, and the claim check flags such detail
+  often; the companion paper found most of its flags to be stated in the
+  conversation~\citep[\S5]{sonar2026answerkey}, so part of this cost is the instrument's.
+\item \textbf{The memory decision} saves tokens: switched off, prompts grow by \R{loo-gate-tok}, with ACC
+  \R{loo-gate-acc-diff}.
+\item \textbf{Keyword search} \R{loo-bm25-acc-diff} (\R{loo-bm25-acc-ci}), \textbf{temporal handling}
+  \R{loo-temporal-acc-diff} and \textbf{maintenance} \R{loo-maintenance-acc-diff}: no detectable change in ACC.
+  Adding the conversation summaries back changes ACC by \R{loo-addback-summaries-acc-diff}, and a
+  system-prompt sentence asking the model to say when memory does not hold an answer by
+  \R{loo-instr-relevance-acc-diff}.
+\item \textbf{Decay} has a cost where it was built to be tested: on S4, the history whose facts are planted
+  once and asked hundreds of turns later, ICE with decay on answers \R{decay-s4-acc-diff} points below ICE
+  with decay neutral (\R{decay-s4-acc-ci}).
+\end{itemize}
+On these \R{loo-rerank-acc-n} questions plain vector search is \R{loo-bare-vector-acc-diff} and long context
+\R{loo-long-context-acc-diff} against the same reference.
 
 \subsection{The memory decision}\label{sec:decision}
 ICE's decision to fetch memory rarely misses a question that needs it: the miss rate is at most
@@ -284,11 +320,11 @@ changes no comparison.
 \section{Where ICE fails}\label{sec:fails}
 % Failure taxonomy with counts (experiments/paper_shared/failure_taxonomy.py), with examples.
 \begin{table}[t]\centering\small
-\input{generated/tables/failure_taxonomy_syn.tex}
+\resizebox{\linewidth}{!}{\input{generated/tables/failure_taxonomy_syn.tex}}
 \caption{Why each condition's synthetic answers were not correct, by cause.}\label{tab:fail-syn}
 \end{table}
 \begin{table}[t]\centering\small
-\input{generated/tables/failure_taxonomy_priv.tex}
+\resizebox{\linewidth}{!}{\input{generated/tables/failure_taxonomy_priv.tex}}
 \caption{The same for the private suite.}\label{tab:fail-priv}
 \end{table}
 Of ICE's \R{miss-syn-ice} synthetic misses (\cref{tab:fail-syn}), \R{miss-advice-syn-ice} are never-said
@@ -311,14 +347,53 @@ The limits of the instrument---one human grader, one answering model and judge o
 synthetic suite written by models, private histories of one person---are set out in the companion
 paper~\citep[\S7]{sonar2026answerkey} and apply here. Specific to this test: the beyond-window test was not
 run, so the claim's sharpest form rests on the distance view and on BEAM. BEAM was run on its 100K tier and
-five 500K conversations; its larger tiers were not run. The other memory systems were run on LSREP and
+five 500K conversations; its larger tiers were not run, within the study's fixed time, compute and cost
+and because the private suite already holds two histories near a million tokens (ICE2 \R{ds-ice2-tokens},
+B \R{ds-b-tokens} tokens). The other memory systems were run on LSREP and
 LoCoMo, not on BEAM or LongMemEval. The study ran on one laptop GPU and a fixed cloud budget.
 
 \section{Conclusion}\label{sec:conclusion}
 ICE v3 answered more questions correctly than a 256K long-context reader on the synthetic suite and than
 budget-matched vector search on the private suite, with no detectable difference in the other two
 comparisons, at a fraction of long context's tokens; past the window, where long context cannot reach, it
-held up. The reranker is the part that earns its place most clearly; the verified-fact store did not change accuracy on the questions built for it. Its weaknesses---sensitivity to writing
+held up. The reranker is the part that earns its place most clearly on accuracy; the verified-fact store kept
+accuracy at fewer tokens but added detail the claim check penalises . Its weaknesses---sensitivity to writing
 style and the cost of memory on prompts that need none---are where the next version starts.
 
 \bibliography{\PaperBib}
+
+\appendix
+\section{Every results table}\label{app:tables}
+% Generated by experiments/paper_shared/generate_numbers.py from ALL_RESULTS.json; nothing typed by hand.
+\begin{table}[h]\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/tables/app_acc_history.tex}}
+\caption{ACC (\%) per history, every system. S8 is S1's style twin.}\end{table}
+\begin{table}[h]\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/tables/app_sca_band_syn.tex}}
+\caption{SCA (\%) on the synthetic suite under each claim rule, from every flag counted as invented
+(judged) to none (core), with the estimate.}\end{table}
+\begin{table}[h]\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/tables/app_sca_band_priv.tex}}
+\caption{The same on the private suite.}\end{table}
+\begin{table}[h]\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/tables/app_by_type_syn.tex}}
+\caption{ACC (\%) by question type, synthetic suite.}\end{table}
+\begin{table}[h]\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/tables/app_by_type_priv.tex}}
+\caption{ACC (\%) by question type, private suite.}\end{table}
+\begin{table}[h]\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/tables/app_distance_syn.tex}}
+\caption{ACC (\%) by how far back the evidence is (tokens), synthetic suite; questions in parentheses.}\end{table}
+\begin{table}[h]\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/tables/app_distance_priv.tex}}
+\caption{The same on the private suite.}\end{table}
+\begin{table}[h]\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/tables/app_costs.tex}}
+\caption{Mean prompt tokens per answer by history, and ICE's median write time per turn (seconds) on one laptop GPU.}\end{table}
+\begin{table}[h]\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/tables/app_decision.tex}}
+\caption{ICE's memory decision per history: misses on questions that need memory (\%), and on no-memory
+controls the share where memory was fetched and where the reply was judged worse or better than the
+no-memory reply (\%).}\end{table}
+\begin{table}[h]\centering\scriptsize\input{generated/tables/app_decay.tex}
+\caption{Decay on (ICE as it runs) minus decay neutral, paired, on the histories built to test it.}\end{table}
+\begin{table}[h]\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/tables/app_lme_type.tex}}
+\caption{LongMemEval-S by question type: accuracy (\%) under its own judge prompt, questions in parentheses.}\end{table}
+\begin{table}[h]\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/tables/app_locomo_cat.tex}}
+\caption{LoCoMo J (\%) by category, Mem0's protocol.}\end{table}
+\begin{table}[h]\centering\scriptsize\input{generated/tables/app_beam_100k.tex}
+\caption{BEAM 100K by ability, BEAM's nugget score (0--1).}\end{table}
+\begin{table}[h]\centering\scriptsize\input{generated/tables/app_beam_500k.tex}
+\caption{BEAM 500K by ability.}\end{table}
+

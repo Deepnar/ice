@@ -214,6 +214,10 @@ def build(j):
             n.int(f"msr-{system}-{k.replace('_', '')}", x.get(k, 0), f"{src}.{k}")
         if x.get("model_calls"):
             n.pct(f"msr-{system}-fallbackrate", x["fallbacks"] / x["model_calls"], f"{src} (derived)")
+    for h, x in b["decay"].items():                       # decay on (as it runs) vs decay neutral, paired
+        for m, short in (("m1", "acc"), ("m2", "scajudged")):
+            if x.get(m):
+                n.test(f"decay-{h.lower()}-{short}", x[m], f"part_b.decay.{h}.{m}")
     gen = j.get("synthetic_generation") or {}
     if gen:                                               # how the synthetic suite was generated and checked
         src = "synthetic_generation (summed over S1-S9)"
@@ -347,7 +351,16 @@ def build(j):
     n.diff("runtorun-ice-acc", r2r, "part_a.final-report.run_to_run_variance_S1.full_default.m1")
     # S9 parts and decay, repeated asks, style
     for part, t in c["s9_parts"]["vs_full"].items():
-        n.test(f"loo-{part.removeprefix('loo_').replace('_', '-')}-acc", t["m1"], f"part_c.s9_parts.vs_full.{part}.m1")
+        tag = part.removeprefix('loo_').replace('_', '-')
+        n.test(f"loo-{tag}-acc", t["m1"], f"part_c.s9_parts.vs_full.{part}.m1")
+        for m, short in (("m2", "sca"), ("no_invented", "noinv")):
+            if t.get(m):
+                n.test(f"loo-{tag}-{short}", t[m], f"part_c.s9_parts.vs_full.{part}.{m}")
+        pt = t.get("prompt_tokens") or {}
+        if pt.get("diff") is not None:
+            v = round(pt["diff"])
+            n.put(f"loo-{tag}-tok", f"{v:+,}".replace(",", "{,}").replace("-", "$-$"),
+                  f"part_c.s9_parts.vs_full.{part}.prompt_tokens.diff", plain=f"{v:+,}")
     ra = c["repeated_asks"]
     for s, suite in SUITE.items():
         for k, cond in SYS.items():
@@ -433,6 +446,106 @@ def tables(n):
     return out
 
 
+COND_ORDER = ("full_default", "bare_vector", "long_context", "recent_only", "amem", "mem0", "graphiti")
+COND_NAME = {"full_default": "ICE", "bare_vector": "Plain vector", "long_context": "Long context",
+             "recent_only": "Recent only", "amem": "A-Mem", "mem0": "Mem0", "graphiti": "Graphiti",
+             "full": "ICE", "full_b2000": "ICE, 2K budget", "full_context": "Full context",
+             "all_evidence": "Oracle (evidence only)"}
+
+
+def appendix_tables(j):
+    """Paper 2's appendix: every results table, built straight from ALL_RESULTS.json (the one source),
+    never typed. Percentages to one decimal, BEAM's 0-1 scores to three; n in parentheses."""
+    pc = lambda x: "--" if x is None else f"{100 * x:.1f}"
+    num = lambda v: f"{v:,}".replace(",", "{,}")
+    label = lambda s: s.replace("_", " ").replace("-", " ")
+    b, c, d = j["part_b"], j["part_c"], j["part_d"]
+    out = {}
+
+    def grid(rows, cols, cell, first="", colnames=None):
+        head = " & ".join([first] + [colnames(x) if colnames else x for x in cols]) + r" \\"
+        body = [" & ".join([COND_NAME.get(r, r).replace("_", " ")] + [cell(r, x) for x in cols]) + r" \\"
+                for r in rows]
+        return "\n".join([r"\begin{tabular}{l" + "r" * len(cols) + "}", r"\toprule", head, r"\midrule",
+                          *body, r"\bottomrule", r"\end{tabular}"])
+
+    acc = c["acc_per_history"]
+    hs = list(acc)
+    out["app_acc_history"] = grid(hs, COND_ORDER,
+                                  lambda h, k: pc((acc[h].get(k) or {}).get("acc")),
+                                  "History", lambda k: COND_NAME[k])
+    mech = d["sca_mechanical"]["suites"]
+    rules = ("judged", "details", "pairs", "nli", "safe", "core", "estimate")
+    for s, suite in SUITE.items():
+        out[f"app_sca_band_{s}"] = grid(
+            [k for k in COND_ORDER if k in mech[suite]], rules,
+            lambda k, r: pc(mech[suite][k][r]), "System", lambda r: r)
+    bt = b["by_type"]
+    for s, suite in SUITE.items():
+        types = sorted({t for k in COND_ORDER for t in (bt[suite].get(k) or {})})
+        out[f"app_by_type_{s}"] = grid(
+            [k for k in COND_ORDER if k in bt[suite]], types,
+            lambda k, t: pc(((bt[suite][k] or {}).get(t) or {}).get("m1")), "System", label)
+    sd = b["sca_by_distance"]
+    bins = ("<32K", "32K-128K", "128K-512K", ">512K", "no cited turn")
+    for s, suite in (("syn", "LSREP synthetic — carries the claims (releasable)"), ("priv", REPORT_SUITE["priv"])):
+        conds = [k for k in COND_ORDER if k in sd[suite]]
+        out[f"app_distance_{s}"] = grid(
+            conds, bins, lambda k, x: (lambda v: "--" if not v or not v.get("graded")
+                                       else f"{pc(v['m1'])} ({v['graded']})")(sd[suite][k].get(x)),
+            "System", lambda x: x.replace("<", r"$<$").replace(">", r"$>$"))
+    lt = b["longmemeval_by_type"]
+    ltypes = sorted({t for v in lt.values() for t in v})
+    out["app_lme_type"] = grid([k for k in ("full", "bare_vector", "full_context", "all_evidence") if k in lt],
+                               ltypes, lambda k, t: (lambda v: "--" if not v else f"{pc(v['accuracy'])} ({v['n']})")(lt[k].get(t)),
+                               "", label)
+    out["app_lme_type"] = out["app_lme_type"].replace(" \\\\\n", " \\\\\n", 1)
+    lc = b["locomo_by_category"]
+    lcats = ("single_hop", "multi_hop", "temporal", "open_domain", "all")
+    out["app_locomo_cat"] = grid([k for k in ("full_default", "full_b2000", "bare_vector", "long_context", "mem0", "amem", "graphiti") if k in lc],
+                                 lcats, lambda k, t: (lambda v: "--" if not v else pc(v["j"]))(lc[k].get(t)), "System", label)
+    ba = b["beam_by_ability"]
+    for tier in ("100K", "500K"):
+        abil = sorted({a for v in ba[tier].values() for a in v})
+        out[f"app_beam_{tier.lower()}"] = grid(abil, [k for k in ("full_default", "bare_vector", "long_context") if k in ba[tier]],
+                                              lambda a, k: (lambda v: "--" if not v or v.get("mean") is None else f"{v['mean']:.3f}")(ba[tier][k].get(a)),
+                                              "Ability", lambda k: COND_NAME[k])
+        out[f"app_beam_{tier.lower()}"] = out[f"app_beam_{tier.lower()}"].replace("Ability & ", "Ability & ", 1)
+    co = b["costs"]
+    out["app_costs"] = grid(list(co), ("full_default", "bare_vector", "long_context", "recent_only", "write"),
+                            lambda h, k: (num(co[h]["write_cost"]["median_seconds_per_turn"]) if k == "write"
+                                          and (co[h].get("write_cost") or {}).get("median_seconds_per_turn") is not None
+                                          else "--" if k == "write"
+                                          else (lambda v: "--" if not v else num(v["prompt_tokens"]))(co[h]["costs"].get(k))),
+                            "History", lambda k: "ICE write s/turn" if k == "write" else COND_NAME[k])
+    rep = j["part_a"]["final-report"]["histories"]
+    ctl = b["controls"]
+    rows = []
+    for h in rep:
+        md = ((rep[h].get("memory_decision") or {}).get("decision") or {})
+        ci = (ctl.get(h) or {}).get("full_default") or {}
+        v = ci.get("verdicts") or {}
+        t = sum(v.values())
+        rows.append(f"{h} & {pc(md.get('mdm'))} ({md.get('questions', '--')}) & "
+                    + (f"{pc(ci.get('retrieved_share'))} & {pc(v.get('B', 0) / t)} & {pc(v.get('A', 0) / t)} ({t})" if t else "-- & -- & --")
+                    + r" \\")
+    out["app_decision"] = "\n".join([r"\begin{tabular}{lrrrr}", r"\toprule",
+                                     r"History & Misses (questions) & Controls fetched & Worse & Better (controls) \\",
+                                     r"\midrule", *rows, r"\bottomrule", r"\end{tabular}"])
+    dec = b["decay"]
+    rows = []
+    for h, x in dec.items():
+        for m, name in (("m1", "ACC"), ("m2", "SCA judged")):
+            if x.get(m):
+                t = x[m]
+                sg = lambda v: f"{100 * v:+.1f}".replace("-", "$-$")
+                rows.append(f"{h} & {name} & {sg(t['diff'])} & [{sg(t['ci95'][0])}, {sg(t['ci95'][1])}] & {t['pairs']} \\\\")
+    out["app_decay"] = "\n".join([r"\begin{tabular}{llrlr}", r"\toprule",
+                                  r"History & Measure & Decay on $-$ neutral & 95\% interval & Pairs \\", r"\midrule",
+                                  *rows, r"\bottomrule", r"\end{tabular}"])
+    return out
+
+
 def main():
     j = json.loads(SRC.read_text())
     n = build(j)
@@ -449,7 +562,7 @@ def main():
     md += [f"| `{k}` | {p} | {s} |" for k, _, p, s in n.rows]
     SHARED.mkdir(parents=True, exist_ok=True)
     (SHARED / "numbers.md").write_text("\n".join(md) + "\n")
-    tabs = tables(n)
+    tabs = {**tables(n), **appendix_tables(j)}
     for dest in PAPERS:
         if dest.exists():
             shutil.rmtree(dest)

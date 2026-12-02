@@ -2,3 +2,5 @@
 95%     # interval level, a design constant (every interval in the paper is 95%)
 4,000   # ICE setting default at the freeze: context_budget_min
 40,000  # ICE setting default at the freeze: context_budget_max
+20%     # development measurement (docs/ICE_Architecture.md §6.7): the old token estimate's overcount on prose
+1.68    # development measurement (docs/ICE_Architecture.md §6.7): the old estimate's undercount factor on ICE's stamped format

@@ -555,6 +555,26 @@
 \expandafter\def\csname res@msr-mem0-repairs\endcsname{0}
 \expandafter\def\csname res@msr-mem0-modelcalls\endcsname{0}
 \expandafter\def\csname res@msr-mem0-fallbacks\endcsname{0}
+\expandafter\def\csname res@decay-s4-acc-diff\endcsname{$-$4.7}
+\expandafter\def\csname res@decay-s4-acc-ci\endcsname{[$-$9.0, $-$1.0]}
+\expandafter\def\csname res@decay-s4-acc-p\endcsname{0.077}
+\expandafter\def\csname res@decay-s4-acc-n\endcsname{159}
+\expandafter\def\csname res@decay-s4-acc-detect\endcsname{9.9}
+\expandafter\def\csname res@decay-s4-scajudged-diff\endcsname{$-$4.3}
+\expandafter\def\csname res@decay-s4-scajudged-ci\endcsname{[$-$14.4, +5.6]}
+\expandafter\def\csname res@decay-s4-scajudged-p\endcsname{0.341}
+\expandafter\def\csname res@decay-s4-scajudged-n\endcsname{159}
+\expandafter\def\csname res@decay-s4-scajudged-detect\endcsname{12.8}
+\expandafter\def\csname res@decay-s9-acc-diff\endcsname{+0.7}
+\expandafter\def\csname res@decay-s9-acc-ci\endcsname{[$-$2.8, +4.2]}
+\expandafter\def\csname res@decay-s9-acc-p\endcsname{0.804}
+\expandafter\def\csname res@decay-s9-acc-n\endcsname{270}
+\expandafter\def\csname res@decay-s9-acc-detect\endcsname{7.6}
+\expandafter\def\csname res@decay-s9-scajudged-diff\endcsname{+2.9}
+\expandafter\def\csname res@decay-s9-scajudged-ci\endcsname{[$-$3.9, +9.9]}
+\expandafter\def\csname res@decay-s9-scajudged-p\endcsname{0.51}
+\expandafter\def\csname res@decay-s9-scajudged-n\endcsname{270}
+\expandafter\def\csname res@decay-s9-scajudged-detect\endcsname{9.4}
 \expandafter\def\csname res@gen-turns\endcsname{4{,}900}
 \expandafter\def\csname res@gen-unverified\endcsname{0}
 \expandafter\def\csname res@gen-retried\endcsname{1{,}195}
@@ -730,61 +750,193 @@
 \expandafter\def\csname res@loo-rerank-acc-p\endcsname{$1.1\times10^{-4}$}
 \expandafter\def\csname res@loo-rerank-acc-n\endcsname{270}
 \expandafter\def\csname res@loo-rerank-acc-detect\endcsname{7.6}
+\expandafter\def\csname res@loo-rerank-sca-diff\endcsname{$-$4.5}
+\expandafter\def\csname res@loo-rerank-sca-ci\endcsname{[$-$11.6, +2.5]}
+\expandafter\def\csname res@loo-rerank-sca-p\endcsname{0.141}
+\expandafter\def\csname res@loo-rerank-sca-n\endcsname{270}
+\expandafter\def\csname res@loo-rerank-sca-detect\endcsname{9.1}
+\expandafter\def\csname res@loo-rerank-noinv-diff\endcsname{$-$4.2}
+\expandafter\def\csname res@loo-rerank-noinv-ci\endcsname{[$-$11.4, +3.0]}
+\expandafter\def\csname res@loo-rerank-noinv-p\endcsname{0.187}
+\expandafter\def\csname res@loo-rerank-noinv-n\endcsname{270}
+\expandafter\def\csname res@loo-rerank-noinv-detect\endcsname{9.4}
+\expandafter\def\csname res@loo-rerank-tok\endcsname{$-$1{,}973}
 \expandafter\def\csname res@loo-codex-acc-diff\endcsname{+0.1}
 \expandafter\def\csname res@loo-codex-acc-ci\endcsname{[$-$2.3, +2.4]}
 \expandafter\def\csname res@loo-codex-acc-p\endcsname{1}
 \expandafter\def\csname res@loo-codex-acc-n\endcsname{270}
 \expandafter\def\csname res@loo-codex-acc-detect\endcsname{7.6}
+\expandafter\def\csname res@loo-codex-sca-diff\endcsname{+8.4}
+\expandafter\def\csname res@loo-codex-sca-ci\endcsname{[+0.8, +16.1]}
+\expandafter\def\csname res@loo-codex-sca-p\endcsname{0.082}
+\expandafter\def\csname res@loo-codex-sca-n\endcsname{270}
+\expandafter\def\csname res@loo-codex-sca-detect\endcsname{10.1}
+\expandafter\def\csname res@loo-codex-noinv-diff\endcsname{+9.8}
+\expandafter\def\csname res@loo-codex-noinv-ci\endcsname{[+1.9, +17.8]}
+\expandafter\def\csname res@loo-codex-noinv-p\endcsname{0.033}
+\expandafter\def\csname res@loo-codex-noinv-n\endcsname{270}
+\expandafter\def\csname res@loo-codex-noinv-detect\endcsname{10.7}
+\expandafter\def\csname res@loo-codex-tok\endcsname{+2{,}482}
 \expandafter\def\csname res@loo-bm25-acc-diff\endcsname{$-$2.5}
 \expandafter\def\csname res@loo-bm25-acc-ci\endcsname{[$-$5.7, +0.6]}
 \expandafter\def\csname res@loo-bm25-acc-p\endcsname{0.424}
 \expandafter\def\csname res@loo-bm25-acc-n\endcsname{269}
 \expandafter\def\csname res@loo-bm25-acc-detect\endcsname{7.6}
+\expandafter\def\csname res@loo-bm25-sca-diff\endcsname{$-$0.9}
+\expandafter\def\csname res@loo-bm25-sca-ci\endcsname{[$-$8.3, +6.5]}
+\expandafter\def\csname res@loo-bm25-sca-p\endcsname{1}
+\expandafter\def\csname res@loo-bm25-sca-n\endcsname{269}
+\expandafter\def\csname res@loo-bm25-sca-detect\endcsname{10.3}
+\expandafter\def\csname res@loo-bm25-noinv-diff\endcsname{+0.6}
+\expandafter\def\csname res@loo-bm25-noinv-ci\endcsname{[$-$7.2, +8.5]}
+\expandafter\def\csname res@loo-bm25-noinv-p\endcsname{0.848}
+\expandafter\def\csname res@loo-bm25-noinv-n\endcsname{269}
+\expandafter\def\csname res@loo-bm25-noinv-detect\endcsname{10.8}
+\expandafter\def\csname res@loo-bm25-tok\endcsname{$-$283}
 \expandafter\def\csname res@loo-gate-acc-diff\endcsname{+0.5}
 \expandafter\def\csname res@loo-gate-acc-ci\endcsname{[+0.0, +1.5]}
 \expandafter\def\csname res@loo-gate-acc-p\endcsname{1}
 \expandafter\def\csname res@loo-gate-acc-n\endcsname{270}
 \expandafter\def\csname res@loo-gate-acc-detect\endcsname{7.6}
+\expandafter\def\csname res@loo-gate-sca-diff\endcsname{+0.0}
+\expandafter\def\csname res@loo-gate-sca-ci\endcsname{[$-$1.5, +1.5]}
+\expandafter\def\csname res@loo-gate-sca-p\endcsname{1}
+\expandafter\def\csname res@loo-gate-sca-n\endcsname{270}
+\expandafter\def\csname res@loo-gate-sca-detect\endcsname{7.6}
+\expandafter\def\csname res@loo-gate-noinv-diff\endcsname{$-$1.0}
+\expandafter\def\csname res@loo-gate-noinv-ci\endcsname{[$-$3.0, +1.0]}
+\expandafter\def\csname res@loo-gate-noinv-p\endcsname{0.625}
+\expandafter\def\csname res@loo-gate-noinv-n\endcsname{270}
+\expandafter\def\csname res@loo-gate-noinv-detect\endcsname{7.6}
+\expandafter\def\csname res@loo-gate-tok\endcsname{+526}
 \expandafter\def\csname res@loo-temporal-acc-diff\endcsname{+1.5}
 \expandafter\def\csname res@loo-temporal-acc-ci\endcsname{[+0.0, +3.5]}
 \expandafter\def\csname res@loo-temporal-acc-p\endcsname{0.25}
 \expandafter\def\csname res@loo-temporal-acc-n\endcsname{270}
 \expandafter\def\csname res@loo-temporal-acc-detect\endcsname{7.6}
+\expandafter\def\csname res@loo-temporal-sca-diff\endcsname{+1.5}
+\expandafter\def\csname res@loo-temporal-sca-ci\endcsname{[+0.0, +3.5]}
+\expandafter\def\csname res@loo-temporal-sca-p\endcsname{0.25}
+\expandafter\def\csname res@loo-temporal-sca-n\endcsname{270}
+\expandafter\def\csname res@loo-temporal-sca-detect\endcsname{7.6}
+\expandafter\def\csname res@loo-temporal-noinv-diff\endcsname{+0.0}
+\expandafter\def\csname res@loo-temporal-noinv-ci\endcsname{[$-$2.0, +2.0]}
+\expandafter\def\csname res@loo-temporal-noinv-p\endcsname{1}
+\expandafter\def\csname res@loo-temporal-noinv-n\endcsname{270}
+\expandafter\def\csname res@loo-temporal-noinv-detect\endcsname{7.6}
+\expandafter\def\csname res@loo-temporal-tok\endcsname{+0}
 \expandafter\def\csname res@loo-maintenance-acc-diff\endcsname{+0.2}
 \expandafter\def\csname res@loo-maintenance-acc-ci\endcsname{[$-$3.0, +3.5]}
 \expandafter\def\csname res@loo-maintenance-acc-p\endcsname{1}
 \expandafter\def\csname res@loo-maintenance-acc-n\endcsname{270}
 \expandafter\def\csname res@loo-maintenance-acc-detect\endcsname{7.6}
+\expandafter\def\csname res@loo-maintenance-sca-diff\endcsname{$-$1.0}
+\expandafter\def\csname res@loo-maintenance-sca-ci\endcsname{[$-$8.8, +6.9]}
+\expandafter\def\csname res@loo-maintenance-sca-p\endcsname{1}
+\expandafter\def\csname res@loo-maintenance-sca-n\endcsname{270}
+\expandafter\def\csname res@loo-maintenance-sca-detect\endcsname{10.4}
+\expandafter\def\csname res@loo-maintenance-noinv-diff\endcsname{$-$1.1}
+\expandafter\def\csname res@loo-maintenance-noinv-ci\endcsname{[$-$9.2, +7.0]}
+\expandafter\def\csname res@loo-maintenance-noinv-p\endcsname{1}
+\expandafter\def\csname res@loo-maintenance-noinv-n\endcsname{270}
+\expandafter\def\csname res@loo-maintenance-noinv-detect\endcsname{10.6}
+\expandafter\def\csname res@loo-maintenance-tok\endcsname{$-$82}
 \expandafter\def\csname res@loo-addback-summaries-acc-diff\endcsname{+0.2}
 \expandafter\def\csname res@loo-addback-summaries-acc-ci\endcsname{[$-$2.8, +3.0]}
 \expandafter\def\csname res@loo-addback-summaries-acc-p\endcsname{0.774}
 \expandafter\def\csname res@loo-addback-summaries-acc-n\endcsname{270}
 \expandafter\def\csname res@loo-addback-summaries-acc-detect\endcsname{7.6}
+\expandafter\def\csname res@loo-addback-summaries-sca-diff\endcsname{+2.6}
+\expandafter\def\csname res@loo-addback-summaries-sca-ci\endcsname{[$-$4.6, +9.7]}
+\expandafter\def\csname res@loo-addback-summaries-sca-p\endcsname{0.752}
+\expandafter\def\csname res@loo-addback-summaries-sca-n\endcsname{270}
+\expandafter\def\csname res@loo-addback-summaries-sca-detect\endcsname{9.8}
+\expandafter\def\csname res@loo-addback-summaries-noinv-diff\endcsname{+3.3}
+\expandafter\def\csname res@loo-addback-summaries-noinv-ci\endcsname{[$-$4.0, +10.6]}
+\expandafter\def\csname res@loo-addback-summaries-noinv-p\endcsname{0.61}
+\expandafter\def\csname res@loo-addback-summaries-noinv-n\endcsname{270}
+\expandafter\def\csname res@loo-addback-summaries-noinv-detect\endcsname{10.1}
+\expandafter\def\csname res@loo-addback-summaries-tok\endcsname{+135}
 \expandafter\def\csname res@loo-instr-relevance-acc-diff\endcsname{+0.3}
 \expandafter\def\csname res@loo-instr-relevance-acc-ci\endcsname{[$-$3.5, +4.2]}
 \expandafter\def\csname res@loo-instr-relevance-acc-p\endcsname{0.648}
 \expandafter\def\csname res@loo-instr-relevance-acc-n\endcsname{270}
 \expandafter\def\csname res@loo-instr-relevance-acc-detect\endcsname{7.6}
+\expandafter\def\csname res@loo-instr-relevance-sca-diff\endcsname{+3.3}
+\expandafter\def\csname res@loo-instr-relevance-sca-ci\endcsname{[$-$4.4, +11.0]}
+\expandafter\def\csname res@loo-instr-relevance-sca-p\endcsname{0.598}
+\expandafter\def\csname res@loo-instr-relevance-sca-n\endcsname{270}
+\expandafter\def\csname res@loo-instr-relevance-sca-detect\endcsname{9.8}
+\expandafter\def\csname res@loo-instr-relevance-noinv-diff\endcsname{+4.6}
+\expandafter\def\csname res@loo-instr-relevance-noinv-ci\endcsname{[$-$3.6, +12.8]}
+\expandafter\def\csname res@loo-instr-relevance-noinv-p\endcsname{0.422}
+\expandafter\def\csname res@loo-instr-relevance-noinv-n\endcsname{270}
+\expandafter\def\csname res@loo-instr-relevance-noinv-detect\endcsname{10.3}
+\expandafter\def\csname res@loo-instr-relevance-tok\endcsname{+61}
 \expandafter\def\csname res@loo-warm-vector-acc-diff\endcsname{$-$0.9}
 \expandafter\def\csname res@loo-warm-vector-acc-ci\endcsname{[$-$4.5, +2.6]}
 \expandafter\def\csname res@loo-warm-vector-acc-p\endcsname{0.824}
 \expandafter\def\csname res@loo-warm-vector-acc-n\endcsname{269}
 \expandafter\def\csname res@loo-warm-vector-acc-detect\endcsname{7.6}
+\expandafter\def\csname res@loo-warm-vector-sca-diff\endcsname{+2.0}
+\expandafter\def\csname res@loo-warm-vector-sca-ci\endcsname{[$-$5.3, +9.3]}
+\expandafter\def\csname res@loo-warm-vector-sca-p\endcsname{1}
+\expandafter\def\csname res@loo-warm-vector-sca-n\endcsname{269}
+\expandafter\def\csname res@loo-warm-vector-sca-detect\endcsname{9.8}
+\expandafter\def\csname res@loo-warm-vector-noinv-diff\endcsname{+2.0}
+\expandafter\def\csname res@loo-warm-vector-noinv-ci\endcsname{[$-$5.8, +9.8]}
+\expandafter\def\csname res@loo-warm-vector-noinv-p\endcsname{1}
+\expandafter\def\csname res@loo-warm-vector-noinv-n\endcsname{269}
+\expandafter\def\csname res@loo-warm-vector-noinv-detect\endcsname{10.3}
+\expandafter\def\csname res@loo-warm-vector-tok\endcsname{+795}
 \expandafter\def\csname res@loo-bare-vector-acc-diff\endcsname{$-$2.8}
 \expandafter\def\csname res@loo-bare-vector-acc-ci\endcsname{[$-$6.9, +1.0]}
 \expandafter\def\csname res@loo-bare-vector-acc-p\endcsname{0.189}
 \expandafter\def\csname res@loo-bare-vector-acc-n\endcsname{269}
 \expandafter\def\csname res@loo-bare-vector-acc-detect\endcsname{7.6}
+\expandafter\def\csname res@loo-bare-vector-sca-diff\endcsname{+2.6}
+\expandafter\def\csname res@loo-bare-vector-sca-ci\endcsname{[$-$4.7, +10.1]}
+\expandafter\def\csname res@loo-bare-vector-sca-p\endcsname{0.363}
+\expandafter\def\csname res@loo-bare-vector-sca-n\endcsname{269}
+\expandafter\def\csname res@loo-bare-vector-sca-detect\endcsname{10.3}
+\expandafter\def\csname res@loo-bare-vector-noinv-diff\endcsname{+1.9}
+\expandafter\def\csname res@loo-bare-vector-noinv-ci\endcsname{[$-$5.8, +9.8]}
+\expandafter\def\csname res@loo-bare-vector-noinv-p\endcsname{0.435}
+\expandafter\def\csname res@loo-bare-vector-noinv-n\endcsname{269}
+\expandafter\def\csname res@loo-bare-vector-noinv-detect\endcsname{10.6}
+\expandafter\def\csname res@loo-bare-vector-tok\endcsname{+3{,}349}
 \expandafter\def\csname res@loo-long-context-acc-diff\endcsname{$-$3.4}
 \expandafter\def\csname res@loo-long-context-acc-ci\endcsname{[$-$7.2, +0.3]}
 \expandafter\def\csname res@loo-long-context-acc-p\endcsname{0.167}
 \expandafter\def\csname res@loo-long-context-acc-n\endcsname{267}
 \expandafter\def\csname res@loo-long-context-acc-detect\endcsname{7.6}
+\expandafter\def\csname res@loo-long-context-sca-diff\endcsname{+2.1}
+\expandafter\def\csname res@loo-long-context-sca-ci\endcsname{[$-$5.4, +9.5]}
+\expandafter\def\csname res@loo-long-context-sca-p\endcsname{0.668}
+\expandafter\def\csname res@loo-long-context-sca-n\endcsname{267}
+\expandafter\def\csname res@loo-long-context-sca-detect\endcsname{9.7}
+\expandafter\def\csname res@loo-long-context-noinv-diff\endcsname{+3.4}
+\expandafter\def\csname res@loo-long-context-noinv-ci\endcsname{[$-$4.5, +11.3]}
+\expandafter\def\csname res@loo-long-context-noinv-p\endcsname{0.353}
+\expandafter\def\csname res@loo-long-context-noinv-n\endcsname{267}
+\expandafter\def\csname res@loo-long-context-noinv-detect\endcsname{10.1}
+\expandafter\def\csname res@loo-long-context-tok\endcsname{+138{,}208}
 \expandafter\def\csname res@loo-full-default-acc-diff\endcsname{+0.7}
 \expandafter\def\csname res@loo-full-default-acc-ci\endcsname{[$-$2.8, +4.2]}
 \expandafter\def\csname res@loo-full-default-acc-p\endcsname{0.804}
 \expandafter\def\csname res@loo-full-default-acc-n\endcsname{270}
 \expandafter\def\csname res@loo-full-default-acc-detect\endcsname{7.6}
+\expandafter\def\csname res@loo-full-default-sca-diff\endcsname{+2.9}
+\expandafter\def\csname res@loo-full-default-sca-ci\endcsname{[$-$3.9, +9.9]}
+\expandafter\def\csname res@loo-full-default-sca-p\endcsname{0.51}
+\expandafter\def\csname res@loo-full-default-sca-n\endcsname{270}
+\expandafter\def\csname res@loo-full-default-sca-detect\endcsname{9.4}
+\expandafter\def\csname res@loo-full-default-noinv-diff\endcsname{+3.0}
+\expandafter\def\csname res@loo-full-default-noinv-ci\endcsname{[$-$3.9, +10.2]}
+\expandafter\def\csname res@loo-full-default-noinv-p\endcsname{0.397}
+\expandafter\def\csname res@loo-full-default-noinv-n\endcsname{270}
+\expandafter\def\csname res@loo-full-default-noinv-detect\endcsname{9.8}
+\expandafter\def\csname res@loo-full-default-tok\endcsname{+71}
 \expandafter\def\csname res@lost-syn-ice\endcsname{6.0}
 \expandafter\def\csname res@lost-ci-syn-ice\endcsname{[3.7, 8.6]}
 \expandafter\def\csname res@askacc-syn-ice-1\endcsname{93.5}

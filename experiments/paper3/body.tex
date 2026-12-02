@@ -115,6 +115,33 @@ reply, a \emph{checkpoint} a point at which the replay stops to ask questions, a
 question asked at one checkpoint, and a \emph{family} the set of occurrences that ask about the same
 thing at different checkpoints.
 
+\citet{sonar2026lsrep} also documented eight pitfalls an ordinary evaluation of a memory system falls into,
+each shown on that system. \Cref{tab:pitfalls} gives how the protocol as run here answers each.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}L{4.6cm}L{8.6cm}@{}}\toprule
+Pitfall~\citep{sonar2026lsrep} & How LSREP as run answers it\\\midrule
+Crediting a mechanism that never ran & each part switched off on questions built to need it (S9), and the
+mechanism audit (MFA) per part\\
+Scoring only at the end of the history & questions re-asked at successive checkpoints against references valid
+at each (\cref{sec:questions})\\
+The evaluation's own side effects & questions never write to memory; each checkpoint is read from a frozen
+store (\cref{sec:replay})\\
+An unstated missing-answer rule & an answer cut at its output limit is ungraded, never wrong, and the rate is
+reported (\cref{sec:grading})\\
+Crediting a component for a configuration's win & plain vector search at the system's own token budget, and
+the parts test\\
+One aggregate hiding opposite behaviours & results per suite, per history, per question type and per
+evidence distance\\
+Ranking against published numbers & every system under the same answering model, judge and prompt frame
+(\cref{app:systems})\\
+Treating the judge as neutral & a blind human check, a cross-family judge and repeat runs
+(\cref{sec:instrument})\\\bottomrule
+\end{tabular}
+\caption{The eight pitfalls documented with the protocol's introduction, and how this run addresses
+each.}\label{tab:pitfalls}
+\end{table}
+
 \subsection{The replay}\label{sec:replay}
 LSREP rebuilds a memory system's state by replaying a recorded history through it, turn by turn, in
 order, with the system's own write path and maintenance running as they would in use; the recorded
