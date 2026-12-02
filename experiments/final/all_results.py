@@ -1217,6 +1217,56 @@ def local_2k():
     return out
 
 
+def cloud_2k():
+    """Revision 29 (post-FINAL, exploratory): ICE and plain vector search at the same 2,000-token memory budget,
+    answered by Muse 1.2 and graded by the judge of record (verdicts only), beside FINAL's full-budget answers and
+    its recent-turns-only floor — on the questions all five graded. Main comparison: ICE - vector at 2K (paired,
+    family-bootstrap 95% interval, McNemar). Mean prompt tokens of the same questions."""
+    from collections import defaultdict
+    from experiments.z2.scoring import family_interval, mcnemar
+    suites = {"synthetic (S1–S7, S9)": ("S1", "S2", "S3", "S4", "S5", "S6", "S7", "S9"),
+              "private (A, SW, LAP, ICE2, B)": ("A", "SW", "LAP", "ICE2", "B")}
+    names = ("ice_2k", "vec_2k", "ice_full", "vec_full", "recent")
+    out = {}
+    for name, hs in suites.items():
+        right, fam, n, tok = defaultdict(int), {k: defaultdict(list) for k in ("main", "ice_drop", "vec_drop")}, 0, defaultdict(list)
+        pairs = {"main": [0, 0], "ice_drop": [0, 0], "vec_drop": [0, 0]}
+        for h in hs:
+            paths = dict(ice_2k=FINAL / f"grade-cloud-2k-{h}/grades.json", vec_2k=FINAL / f"grade-cloud-2kvec-{h}/grades.json",
+                         final=FINAL / f"grade-{h}/grades.json")
+            if not all(x.exists() for x in paths.values()):
+                continue
+            g = {k: json.loads(x.read_text())["graded"] for k, x in paths.items()}
+            asks = set()
+            for key in g["ice_2k"]:
+                ask = key.split("|", 1)[1]
+                v = {"ice_2k": g["ice_2k"].get("full_b2000|" + ask), "vec_2k": g["vec_2k"].get("bare_b2000|" + ask),
+                     "ice_full": g["final"].get("full_default|" + ask), "vec_full": g["final"].get("bare_vector|" + ask),
+                     "recent": g["final"].get("recent_only|" + ask)}
+                if not all(x and x.get("status") == "graded" for x in v.values()):
+                    continue
+                ok = {k: x["grade"] == "correct" for k, x in v.items()}
+                n += 1
+                asks.add(ask)
+                for k in names:
+                    right[k] += ok[k]
+                for test, a, b in (("main", "ice_2k", "vec_2k"), ("ice_drop", "ice_2k", "ice_full"), ("vec_drop", "vec_2k", "vec_full")):
+                    fam[test][f"{h}:" + ask.split("@")[0]].append(ok[a] - ok[b])
+                    pairs[test][0] += ok[a] and not ok[b]
+                    pairs[test][1] += ok[b] and not ok[a]
+            for k, folder, cond in (("ice_2k", f"local-read-2k-{h}", "full_b2000"), ("vec_2k", f"local-read-2kvec-{h}", "bare_b2000"),
+                                    ("ice_full", f"local-read-{h}", "full_default")):
+                tok[k] += [u["stage"]["prompt_tokens"] for u in (json.loads(f.read_text()) for f in
+                           (FINAL / folder / "units" / cond).glob("*.json")) if u["ask"]["id"] in asks and u["stage"].get("prompt_tokens")]
+        if n:
+            tests = {t: dict(diff=round(sum(sum(v) for v in fam[t].values()) / n, 4),
+                             ci95=family_interval({k: sum(v) / len(v) for k, v in fam[t].items()}),
+                             p=mcnemar(*pairs[t]), better=pairs[t][0], worse=pairs[t][1]) for t in fam}
+            out[name] = dict(questions=n, acc={k: round(right[k] / n, 4) for k in names}, tests=tests,
+                             prompt_tokens={k: round(sum(v) / len(v)) for k, v in tok.items() if v})
+    return out
+
+
 def _answer_usage(answers_dir, conditions=None):
     """Mean prompt tokens per answer and the served models, per condition (answers.py's index + usage)."""
     from collections import defaultdict
@@ -1260,6 +1310,12 @@ def official_checks():
         out["lme"] = dict(report=rep, answers=_answer_usage(FINAL / "cloud-answers-lme-official"),
                           judge=_judge_usage(FINAL / "lme-official-judge" / "judge.jsonl"),
                           reread=json.loads((FINAL / "lme-reread" / "report.json").read_text()).get("reproduces_final"))
+    muse = FINAL / "lme-official-judge-muse" / "report.json"     # revision 30
+    if muse.exists():
+        out["lme_muse"] = dict(report=json.loads(muse.read_text()), judge=_judge_usage(muse.parent / "judge.jsonl"))
+        g = FINAL / "grade-lme-muse-forced" / "oracle-grades.json"
+        if g.exists():
+            out["lme_muse"]["muse_judged_forced"] = {k.split("|", 1)[1]: bool(v.get("upstream")) for k, v in json.loads(g.read_text()).items()}
     out["locomo_j"] = {}
     for setup, folder, answers, answerer in (
             ("4omini", "locomo-j-official", "cloud-answers-LOCOMO-zep4omini-conv-*", "GPT-4o-mini"),
@@ -1345,6 +1401,26 @@ def part_f_local_2k(l2):
     return md + [""]
 
 
+def part_f_cloud_2k(c2):
+    if not c2:
+        return []
+    pc = lambda x: f"{100 * x:.1f}"
+    md = ["## F4c. ICE and plain vector search at the same 2K memory budget, cloud answers (revision 29; exploratory)", "",
+          "2,000 tokens of retrieved memory each (the recent turns, system prompt and question are the same beside it); "
+          "Muse 1.2 answering, Muse 1.3 verdicts only. Vector is FINAL's own saved ranking cut at 2,000 tokens. Beside FINAL's "
+          "full-budget answers and recent turns only, on the questions all five graded. Accuracy only: no claim check.", "",
+          "| suite | questions | ICE 2K | vector 2K | ICE full | vector full | recent only | ICE − vector at 2K | 95% interval | p | "
+          "ICE 2K − full | vector 2K − full | prompt tokens ICE 2K / vector 2K / ICE full |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for name, x in c2.items():
+        a, t, k = x["acc"], x["tests"], x["prompt_tokens"]
+        ci = t["main"]["ci95"] or [0, 0]
+        md.append(f"| {name} | {x['questions']} | {pc(a['ice_2k'])} | {pc(a['vec_2k'])} | {pc(a['ice_full'])} | {pc(a['vec_full'])} | "
+                  f"{pc(a['recent'])} | {100 * t['main']['diff']:+.1f} | {100 * ci[0]:+.1f} … {100 * ci[1]:+.1f} | {t['main']['p']:.3g} | "
+                  f"{100 * t['ice_drop']['diff']:+.1f} | {100 * t['vec_drop']['diff']:+.1f} | "
+                  f"{k.get('ice_2k')} / {k.get('vec_2k')} / {k.get('ice_full')} |")
+    return md + [""]
+
+
 def part_f_official(oc):
     md = []
     if "lme" in oc:
@@ -1375,6 +1451,17 @@ def part_f_official(oc):
                   f"{x['judge']['calls']} judgements; judge tokens {x['judge']['prompt_tokens']} in / "
                   f"{x['judge']['completion_tokens']} out")
         md.append("")
+    if "lme_muse" in oc:
+        x = oc["lme_muse"]["report"]
+        md += ["## F8b. LongMemEval-S: Muse 1.2's answers (ICE's own prompt) under the official judge (revision 30)", "",
+               "An unofficial reader under LongMemEval's official judge (" + ", ".join(oc["lme_muse"]["judge"]["served"]) + "). "
+               "'Memory shown' = FINAL's 100 ICE answers with the 8 questions ICE's last check withheld re-answered by Muse 1.2 with "
+               "that memory in FINAL's own prompt; 'as ICE decided' = FINAL's 100 as they are (judged by Muse 1.3 in FINAL: 88.0).", "",
+               "| | official judge |", "|---|---|", f"| memory shown | {100 * x['forced']['accuracy']:.1f} |",
+               f"| as ICE decided | {100 * x['as_ice_decided']['accuracy']:.1f} |", "",
+               f"- the 8 withheld questions: {sum(x['withheld_forced'].values())} right with memory shown, "
+               f"{sum(x['withheld_as_decided'].values())} as ICE decided (official judge); Muse 1.3 on the 8 re-answers: "
+               f"{sum((oc['lme_muse'].get('muse_judged_forced') or {}).values())} right", ""]
     if oc.get("locomo_j"):
         md += ["## F9. LoCoMo J, Mem0's judge (revisions 26-28; external reference points)", "",
                "Mem0's ACCURACY_PROMPT verbatim (JSON mode, temperature 0) over revision 23's short answers to Mem0's "
@@ -1446,7 +1533,7 @@ def main():
         "D4 never-said advice questions · D5 wrong references",
         "- **Part E** — still open",
         "- **Part F** — added 2026-12-02: F1 how the synthetic suite was generated · F2 memory-system run record · "
-        "F3 LoCoMo answer length · F4 ICE answered locally · F4b at a 2K budget, locally · F5 LoCoMo short answers (plain-retrieval prompt) · F6 (memory-system prompt) · "
+        "F3 LoCoMo answer length · F4 ICE answered locally · F4b at a 2K budget, locally · F4c ICE and vector at 2K, cloud · F5 LoCoMo short answers (plain-retrieval prompt) · F6 (memory-system prompt) · "
         "F7 (GPT-4o-mini answering) · F8 LongMemEval-S official protocol · F9 LoCoMo J under Mem0's judge", ""]
     body = head + ["# Part A — the pre-registered report and its additions", "",
                    "## A1. final-report (report.py)", "", demote(reports["final-report"][0], 2), "",
@@ -1454,13 +1541,14 @@ def main():
                    "## A3. final-sca-recheck (sca_recheck.py)", "", demote(reports["final-sca-recheck"][0], 2), ""]
     gen, runs, la, loc, ls, lz, lo = (synthetic_generation(), memory_system_runs(), locomo_answer_length(),
                                       local_answerer(), locomo_short(), locomo_short("zep"), locomo_short("zep4omini"))
-    oc, l2 = official_checks(), local_2k()
-    body += md_b + md_c + md_d + part_f(gen, runs, la, loc, ls, lz, lo) + part_f_local_2k(l2) + part_f_official(oc)
+    oc, l2, c2 = official_checks(), local_2k(), cloud_2k()
+    body += (md_b + md_c + md_d + part_f(gen, runs, la, loc, ls, lz, lo) + part_f_local_2k(l2) + part_f_cloud_2k(c2)
+             + part_f_official(oc))
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "ALL_RESULTS.md").write_text("\n".join(body) + "\n")
     (OUT / "ALL_RESULTS.json").write_text(json.dumps(dict(
         generated=date.today().isoformat(), commit=commit, version="v3",
-        part_a={n: j for n, (_, j) in reports.items()}, part_b=b, part_c=c, part_d=d, datasets=datasets(), synthetic_generation=gen, memory_system_runs=runs, locomo_answer_length=la, local_answerer=loc, locomo_short=ls, locomo_short_zep=lz, locomo_short_zep4omini=lo, official_checks=oc, local_2k=l2), indent=1, ensure_ascii=False) + "\n")
+        part_a={n: j for n, (_, j) in reports.items()}, part_b=b, part_c=c, part_d=d, datasets=datasets(), synthetic_generation=gen, memory_system_runs=runs, locomo_answer_length=la, local_answerer=loc, locomo_short=ls, locomo_short_zep=lz, locomo_short_zep4omini=lo, official_checks=oc, local_2k=l2, cloud_2k=c2), indent=1, ensure_ascii=False) + "\n")
     print(OUT / "ALL_RESULTS.md")
 
 

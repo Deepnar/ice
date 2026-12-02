@@ -492,6 +492,29 @@ judge with Muse instead of GPT-4o-mini answering — the answering model's share
 conditions, categories 1–4. Runner group `locomo-j-muse`, after revision 27. Revision 27 may spend up to
 $0.85 of the maintainer's prepaid credit past the free cap (ICE_OPENAI_PAID_USD), decided the same day.
 
+**Revision 29 — DECIDED by the maintainer 2026-12-02, AFTER FINAL's results were opened and BEFORE any of
+its own results: ICE and plain vector search at the same 2,000-token memory budget, cloud answers,
+exploratory.** Why: at FINAL's budgets the prompts hold ~27–28K tokens, and a strong answering model can find
+an answer in 25K tokens of anything; at 2,000 tokens the choice of memory carries it. Comparing ICE at 2K with
+vector at its full budget would be unfair, so vector gets the same cap. What runs: ICE — revision 25's saved
+`full_b2000` prompts (the ones the local model answered); vector — FINAL's own saved ranking cut at 2,000
+tokens by the same greedy rule, in FINAL's prompt (`experiments/final/vector_2k.py`; every question's FINAL
+prompt is first rebuilt byte for byte), S1–S7, S9, A, SW, LAP, ICE2, B, 1,390 questions each, answered by Muse
+1.2 and graded by Muse 1.3, verdicts only (accuracy; no claim check). Reported: ICE − vector at 2K (paired,
+family-bootstrap 95% interval, McNemar) per suite, each system's 2K − full, recent turns only as the floor,
+and mean prompt tokens, whatever they show; never a primary test. Known at the time: the 2,000-token cap was
+LoCoMo's condition from the start, not chosen on these questions; at 2K, ICE packs about 1,700–1,900 tokens
+and vector about 1,960–2,000, so vector reads slightly more; vector keeps FINAL's whole-message pieces.
+
+**Revision 30 — DECIDED by the maintainer 2026-12-02, BEFORE any of its results: LongMemEval-S with Muse 1.2
+answering in ICE's own prompt, judged officially.** Why: published systems mostly use their own reader under
+the benchmark's judge; FINAL's 88.0 was judged by Muse. What runs: the 8 questions ICE's last check withheld in
+FINAL answered again by Muse 1.2 in FINAL's own prompt with that memory shown (the bar-off re-read of revision
+26; the plain re-read is FINAL's prompt byte for byte), judged by Muse 1.3 as FINAL's were; then FINAL's 100
+answers and those 8 judged by the official judge (gpt-4o-2024-08-06, revision 26's settings). Two scores:
+memory shown (the 8 replaced) and as ICE decided (FINAL's 100 as they are). FINAL's 88.0 stands unchanged.
+Runner groups `lme-muse-forced`, `lme-muse-official`.
+
 ## 1. The system and the data are frozen
 - ICE at the commit recorded at freeze (after Z2's fix pass and the D9 simplification pass).
 - Datasets (how they are reported: §3, revised 2026-10-28): LSREP private — A, SW, LAP, ICE2 (held out; ICE2 added in revision 4)
