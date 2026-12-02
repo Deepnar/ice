@@ -1244,6 +1244,9 @@ def cloud_2k():
               "private (A, SW, LAP, ICE2, B)": ("A", "SW", "LAP", "ICE2", "B")}
     names = ("ice_2k", "vec_2k", "ice_full", "vec_full", "recent")
     out = {}
+    finished = lambda d: (FINAL / d / "status.json").exists() and json.loads((FINAL / d / "status.json").read_text()).get("finished")
+    if not all(finished(f"grade-cloud-{t}-{h}") for t in ("2k", "2kvec") for hs in suites.values() for h in hs):
+        return {}                                    # never a partial run: pooled over some histories it is another number
     for name, hs in suites.items():
         right, fam, n, tok = defaultdict(int), {k: defaultdict(list) for k in ("main", "ice_drop", "vec_drop")}, 0, defaultdict(list)
         pairs = {"main": [0, 0], "ice_drop": [0, 0], "vec_drop": [0, 0]}
