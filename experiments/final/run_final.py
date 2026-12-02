@@ -1484,9 +1484,9 @@ def final_stages(limit=None):
     cloud += locomo_4omini_dry() + locomo_short_stages("zep4omini", answerer="gpt4omini")
     cloud += local_2k_stages(replays, asks_of)
     cloud += official_stages()
-    cloud += locomo_41mini_stages()
+    mini = locomo_41mini_stages()                # order agreed 2026-12-02: GPT-4.1-mini, LongMemEval's official
+    cloud += lme_muse_stages()[:1] + mini[:2] + lme_muse_stages()[1:] + mini[2:]     # judge, then Muse's LoCoMo J
     cloud += cloud_2k_stages()
-    cloud += lme_muse_stages()
     return out + local + cloud
 
 

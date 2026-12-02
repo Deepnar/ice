@@ -385,7 +385,8 @@ def _text_generator(role, key=None):
 # normal rate. The guard counts tokens per UTC day in a ledger shared by all processes and keeps every call
 # inside FREE_SHARE of the quota; past it a call is PAID, allowed only while the run's total paid estimate
 # stays within ICE_OPENAI_PAID_USD (default 0: never pay) — otherwise it raises a usage-limit error, which
-# `retrying` waits out (QUOTA_WAIT) until the day resets. Paid spend is a running total, never reset.
+# `retrying` waits out (QUOTA_WAIT) until the day resets, or, with ICE_OPENAI_STOP_AT_CAP=1, ends the process:
+# saved calls stay, the run stops, and only a rerun continues it. Paid spend is a running total, never reset.
 FREE_QUOTA = {"large": 250_000, "mini": 2_500_000}
 FREE_SHARE = 0.98
 FREE_LEDGER = ROOT / "logs" / "openai-free-ledger.json"
@@ -438,9 +439,11 @@ def _free_guard(gen, role):
         used, spent = ledger()
         paid = used + prompt_est + out_max > FREE_QUOTA[group] * FREE_SHARE
         if paid and (price is None or spent + (prompt_est * price[0] + out_max * price[1]) / 1e6 > paid_budget()):
-            raise ProviderAccessError(prof.name, "usage", None,
-                                      f"free daily {group} allowance used and paid budget ${paid_budget():.2f} "
-                                      f"(${spent:.4f} spent) would be exceeded; pausing until 00:00 UTC")
+            why = (f"free daily {group} allowance used and paid budget ${paid_budget():.2f} "
+                   f"(${spent:.4f} spent) would be exceeded")
+            if os.environ.get("ICE_OPENAI_STOP_AT_CAP") == "1":     # the maintainer restarts it; nothing resumes alone
+                raise SystemExit(f"{why}; stopping (ICE_OPENAI_STOP_AT_CAP) — rerun the same command after 00:00 UTC")
+            raise ProviderAccessError(prof.name, "usage", None, f"{why}; pausing until 00:00 UTC")
         result = real(messages, **kwargs)
         usage = result.usage if isinstance(result.usage, dict) else {}
         n_in, n_out = usage.get("prompt_tokens") or 0, usage.get("completion_tokens") or 0

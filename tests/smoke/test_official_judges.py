@@ -126,3 +126,23 @@ def test_new_stages_are_registered_and_write_new_folders_only():
     for key in ("cloud-2k-answers", "cloud-2kvec-answers"):
         assert all(m.answerer == F.Z.ANSWERER for m in groups[key].members)       # the model of record
         assert len(groups[key].members) == len(F.LOCAL_RUN)
+
+
+def test_stop_at_cap_ends_the_process_instead_of_waiting(tmp_path, monkeypatch):
+    monkeypatch.setattr(P, "FREE_LEDGER", tmp_path / "ledger.json")
+    monkeypatch.setattr(P, "FREE_QUOTA", {"large": 100, "mini": 100})
+    monkeypatch.delenv("ICE_OPENAI_PAID_USD", raising=False)
+    monkeypatch.setenv("ICE_OPENAI_STOP_AT_CAP", "1")
+    gen, calls = _fake(1)
+    guarded = P.retrying(P._free_guard(gen, "gpt41mini").generate, "gpt41mini")      # through the waiting wrapper
+    with pytest.raises(SystemExit):
+        guarded([{"role": "user", "content": "x" * 600}], max_output_tokens=10)
+    assert calls == []                                                               # nothing sent, nothing paid
+
+
+def test_agreed_order_of_the_openai_stages():
+    from experiments.final import run_final as F
+    src = F.__file__ and open(F.__file__).read()
+    assert "lme_muse_stages()[:1] + mini[:2] + lme_muse_stages()[1:] + mini[2:]" in src
+    keys = [g.key for g in F.lme_muse_stages()[:1] + F.locomo_41mini_stages()[:2] + F.lme_muse_stages()[1:] + F.locomo_41mini_stages()[2:]]
+    assert keys == ["lme-muse-forced", "dry-locomo-41mini", "locomo-41mini", "lme-muse-official", "locomo-j-muse"]
