@@ -3,16 +3,20 @@
 Memory for language-model assistants is usually evaluated by questions asked once, at the end of a
 conversation that fits the model's context window, against a fixed answer key. In real use the right
 answer changes as the conversation revises it, the history outgrows the window, and the same question
-comes back. We run LSREP, a longitudinal state-replay protocol, at scale: a released suite of eight
-synthetic histories plus a style twin, five private real histories, seven conditions including three
-published memory systems, and \R{q-syn} synthetic and \R{q-priv} private scored questions whose reference
-answers move between checkpoints. The same systems order differently on LSREP than on LoCoMo; on the
-private histories, long context answers \R{accd-priv-long-gt512k}\% of questions whose evidence lies more
-than 512K tokens back; when a question is asked again later, systems lose from \R{lost-syn-vector}\% to
-\R{lost-syn-graphiti}\% of their right answers on the synthetic suite. We then examine the instrument: a
-blind human check agrees with the judge on \R{human-agree}\% of answers, but the claim check behind the
-stricter measure calls stated claims invented on \R{flags-stated-share}\% of the flags a human could
-decide, so that measure is reported as a band. The suite, harness and every result are released.
+comes back. We run LSREP, a longitudinal state-replay protocol, on a released synthetic suite (eight
+histories and a style twin) and five private real histories: \R{q-syn} synthetic and \R{q-priv} private
+question occurrences, asked at successive checkpoints against the reference valid at each, under seven
+conditions including three published memory systems. LSREP shows what a single end-of-conversation score does
+not. On the private histories, accuracy falls off a cliff where the evidence leaves the window: the 256K
+long-context reader answers \R{accd-priv-long-128to512k}\% of questions with evidence 128K to 512K tokens back and
+\R{accd-priv-long-gt512k}\% of the \R{accd-priv-long-gt512k-n} beyond that. Asked again later, systems lose
+\R{lost-syn-vector}\% to \R{lost-syn-graphiti}\% of their right answers on the synthetic suite and
+\R{lost-priv-ice}\% to \R{lost-priv-graphiti}\% on the private one. On prompts that need no memory, replies with memory are judged worse than replies without it on \R{ctrl-syn-long-worse}\% to
+\R{ctrl-syn-ice-worse}\% of the synthetic controls. We also
+audit the instrument. The judge is conservative: in a blind human check it agrees with the author on
+\R{human-agree}\% of answers, and nearly every disagreement is the judge being the stricter. The claim check is not
+usable as it stands: \R{flags-stated-share}\% of the inventions it reported were in the conversation, so accuracy, not
+claim support, is the headline. The suite, harness and every result are released.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -48,25 +52,24 @@ the question once.}\label{fig:example}
 LSREP, a longitudinal state-replay evaluation protocol~\citep{sonar2026lsrep}, was built for these cases. It
 replays a history turn by turn through a memory system, stops at checkpoints, asks the same questions
 again at each, and scores them against references that change when the conversation revises a fact.
-\citet{sonar2026lsrep} introduced it on one person's private histories. This paper runs it at scale and
-examines it. Its scope is a design fact: a released synthetic suite and five private histories of one
-person, seven conditions---a memory layer (ICE v3, tested in its own right in the companion
-paper~\citep{sonar2026ice}), plain vector search, a 256K long-context reader, a no-memory floor, and three
-published memory systems (Mem0, A-Mem, Graphiti)---and one answering model of record. The systems are test
-cases; the subject is what the protocol shows about them and how far it can be trusted. Terms the text uses
-without defining are listed in \cref{app:terms}.
+\citet{sonar2026lsrep} introduced it on two private histories of one person. This paper adds a released synthetic suite whose keys are
+computed from plans, three more private histories, three published memory systems under the same checkpoints, repeated asks
+against moving references, no-memory controls, and an audit of the judge and the claim check. The conditions are a memory layer
+(ICE v3, tested in its own right in the companion paper~\citep{sonar2026ice}), plain vector search, a 256K long-context
+reader, a no-memory floor, and Mem0, A-Mem and Graphiti, all answered by one model. The systems are test cases; the subject is
+what the protocol shows and how far it can be trusted (\cref{app:terms} defines terms).
 
 \paragraph{Contributions.}
 \begin{itemize}[nosep]
 \item \textbf{LSREP as run, complete} (\cref{sec:lsrep}): the replay, a released synthetic suite built from
   plans so its answer keys are computed rather than extracted, private histories with a verified fact
   ledger, moving references, no-memory controls, a claim check, and every measure defined in plain words.
-\item \textbf{What it sees} (\cref{sec:sees}): systems that order one way on a single-ask benchmark and
-  another on LSREP; accuracy by how far back the evidence is; right answers lost when a question returns;
-  answers that change with writing style alone; the cost of memory on prompts that need none.
-\item \textbf{The instrument examined} (\cref{sec:instrument}): repeat runs, a cross-family judge, a second
-  answering model, a blind human check, and the faults those checks found in the claim check, the
-  questions and the grading---each measured, and each turned into a recommendation (\cref{sec:recs}).
+\item \textbf{What it sees} (\cref{sec:sees}): accuracy by how far back the evidence is, after a fact changes, and
+  when a question returns; answers that change when the same plan is written another way; the cost of memory on
+  prompts that need none; and systems that order differently than on LoCoMo.
+\item \textbf{The instrument audited} (\cref{sec:instrument}): repeat runs, a cross-family judge and a blind human
+  check; a judge that is strict in one direction, a claim check that fails, and questions that were faulty, each
+  measured and turned into a recommendation (\cref{sec:recs}).
 \end{itemize}
 
 \section{Related work}\label{sec:related}
@@ -167,7 +170,7 @@ B & long-form world-building: entity evolution over a long horizon & \R{ds-b-tur
 \end{tabular}
 \caption{LSREP's histories. S1--S9 are synthetic and released; A, SW, LAP, ICE2 and B are one person's real
 conversations, kept private (\cref{sec:release}). Tokens are the harness's estimate (characters/4). Questions
-are the scored occurrences; S8 answers S1's questions in another style and is reported beside S1, outside the
+are the scored occurrences (\R{families-syn} synthetic and \R{families-priv} private families); S8 is reported beside S1, outside the
 synthetic suite's totals.}\label{tab:histories}
 \end{table}
 
@@ -181,8 +184,9 @@ and only then changed, change turns increasing and inside the history, mentions 
 off change turns, told events dated near the session that tells them, and the share of changing facts and
 of turns that need no memory at the levels the history's brief asks for. Each history targets one
 difficulty (\cref{tab:histories}); S9 plants facts that need each part of a memory system, so switching a
-part off can be measured on the questions built for it. S8 takes S1's plan and changes only the writing
-style, so the two differ in style alone.
+part off can be measured on the questions built for it. S8 is S1's plan written formally: the same facts, changes and
+asks, with the conversation and the questions both reworded. Formal text is longer (\R{ds-s8-tokens} against
+\R{ds-s1-tokens} tokens), so the twin varies how a thing is written and, with it, how much text there is.
 
 \paragraph{How it was written and reviewed} is in \cref{app:synthbuild}. Two models from different families write the user and the
 assistant turn by turn; every turn is checked mechanically against the plan and by a checker model against what is already
@@ -191,17 +195,18 @@ reviewed samples over six rounds, and the questions answered are exactly the one
 check later found residual faults, which \cref{sec:inst-questions} reports with their effect.
 
 \paragraph{The private histories (A, SW, LAP, ICE2, B)} are one person's real conversations with
-assistants during sustained work: organic, not planted, with genuine revisions and reversals. A and B are
-the histories of \citet{sonar2026lsrep}; B was used during development to find faults, which shaped fixes
-but tuned no parameter, and its evaluation questions were sealed (hash-recorded, never read) until the
-final run. No private turn or question text appears in this paper.
+assistants during sustained work: organic, not planted, with genuine revisions and reversals; the person is the author, who consents to their use here. A and B are
+the histories of \citet{sonar2026lsrep}. B was read during development to find faults; no parameter was tuned on it, and its
+evaluation questions were sealed by hash until the final run. The system under test, ICE, carries a classifier whose training
+prompts include user turns of these histories; its labels are tags, not answers, and the companion paper measures what that
+changes~\citep{sonar2026ice}.
 
 \subsection{Questions and the moving answer key}\label{sec:questions}
 \paragraph{Synthetic questions} are computed from the plan. A family is first asked once its supporting turn
 has left the recent turns every prompt shows; a fact that changes is asked both before and after the change, so the right
 answer differs between the two; every fact-like family is asked again at least 150 turns later, and some a
-third time after the longest gap; S4 asks at roughly 100, 300, 600 and 1,000 turns after planting. A few
-occurrences fall before a fact is first said, where the right answer is that it has not been mentioned.
+third time after the longest gap; S4 asks at roughly 100, 300, 600 and 1,000 turns after planting. In \R{nsearly-syn-n}
+occurrences the question comes before the fact is said, and the right answer is that it has not been mentioned.
 Each history also gets eight to twelve \emph{never-said} questions about things the plan never mentions,
 asked at the last checkpoint. A fast model phrases every question in that history's own writing style
 (lowercase, typos, filler words where the persona writes that way) without revealing the answer.
@@ -241,7 +246,8 @@ Every condition answers the same questions with the same answering model, from t
   own token budget---the retrieval baseline the budget makes fair.
 \item \textbf{Long context}: the newest 256K tokens of the history, in time order,
   older turns first; every question at a checkpoint starts at the same turn, so the provider serves that
-  start from its cache.
+  start from its cache. The answering model accepts a million tokens; the 256K window is the condition's, so that
+  histories can outgrow it, and its tokens are counted with the same tokenizer as every evidence distance.
 \item \textbf{Recent only}: the recent turns alone---the no-memory floor, and the
   prompt frame every other condition is built in.
 \item \textbf{Other memory systems} (Mem0~\citep{chhikara2025mem0}, A-Mem~\citep{xu2025amem},
@@ -252,13 +258,10 @@ Every condition answers the same questions with the same answering model, from t
 LoCoMo~\citep{maharana2024locomo} is run beside LSREP as a bridge to the field, the way the field runs
 it---Mem0's protocol, scored by J (the share of answers a language-model judge calls correct), F1 and BLEU-1
 (word overlap with the key) on categories 1--4 (single-hop, multi-hop, temporal and open-domain questions; the
-adversarial fifth is left out, as the field does)---and never mixed with LSREP's numbers. Answers use LSREP's answer prompt, the same for every condition, so they are long: a median of
-\R{locomo-answer-words} words against the key's \R{locomo-gold-words}. Mem0's evaluation asks the answering
-model for under 5--6 words~\citep{mem02025evaluation}, which its word-overlap scores, F1 and BLEU-1, assume.
-Here they come out near zero for every system (F1 \R{locomo-f1-amem} to \R{locomo-f1-ice}) and are not
-comparable with published ones; J, which judges meaning, is the score used. Answered again with Mem0's own short-answer
-prompt, the companion system's F1 rises to \R{lsf1-zep-ice}~\citep{sonar2026ice}: the scoring was not
-wrong, the answers were simply long. The companion paper~\citep{sonar2026ice} reports the other public benchmarks.
+adversarial fifth is left out, as the field does). Every condition gets LSREP's answer prompt, so answers are long (a median of
+\R{locomo-answer-words} words against the key's \R{locomo-gold-words}) and J, which judges meaning, is the score used;
+with Mem0's own short-answer prompt the companion system's F1 is \R{lsf1-zep-ice}~\citep{sonar2026ice}. The companion paper
+reports the other public benchmarks.
 
 \subsection{Answering and grading}\label{sec:grading}
 One answering model answers every condition at temperature 0. An answer cut off by its output limit is
@@ -301,39 +304,37 @@ ICR / NSR / OVR / AER & the hallucination profile: invented claims, confident an
 MFA & mechanism fidelity audit: per part, did it run, is its output faithful, does it reach a prompt, does switching it off lower SCA\\
 R@$k$ / NDCG@$k$ & retrieval at $k$: share of cited turns among the top $k$ pieces' source turns, and their rank-discounted gain\\\bottomrule
 \end{tabular}
-\caption{LSREP's named measures. ACC compares with the field; SCA is LSREP's headline; the rest diagnose
-why a number moved. Implementations: \texttt{experiments/z2/scoring.py}, \texttt{experiments/final/}.}
+\caption{LSREP's named measures. ACC is the headline; SCA asks more and rests on the claim check (\cref{sec:inst-claims}); the rest
+diagnose why a number moved. The released results hold every measure for every history; the paper prints those it
+uses. Implementations: \texttt{experiments/z2/scoring.py}, \texttt{experiments/final/}.}
 \label{tab:measures}
 \end{table}
-ACC is the field's measure and comparable with published numbers. SCA adds what ACC cannot see: an answer
+ACC is the field's measure. SCA adds what ACC cannot see: an answer
 that is correct but also carries an invented detail, gives an old value beside the new one, or answers a
-question about something never said. Because SCA depends on the claim check, \cref{sec:instrument} reports
-it as a band with a calibrated estimate. Every measure is reported per suite and per history; none is a
-ratio of a 1--5 score, which LSREP keeps only as a descriptive column.
+question about something never said. \Cref{sec:inst-claims} reports how far the claim check behind it can be trusted.
 
 \subsection{Statistics}\label{sec:stats}
-Verdicts are made per suite, never per conversation: the synthetic suite carries the claims (its plans,
-questions, keys and conversations are released, so anyone can inspect them) and the private suite is the
-real-world check. Questions are pooled within a suite, with families resampled within their history. Each
-question is a paired yes/no outcome across two conditions: McNemar's exact test~\citep{mcnemar1947} and a
-bootstrap interval over question families, with Holm--Bonferroni correction~\citep{holm1979} across a
-suite's primary tests. The reported difference of a primary test is the mean over families, each counted once
-however often it is asked, and the interval is of that mean; the exact test and the accuracies in the tables
-count every question. The two weightings differ, so a primary test's difference need not equal the subtraction
-of two table entries. Exploratory comparisons report the per-question difference, with families resampled whole. A win is an interval that excludes zero in the system's favour after correction; a
-loss is reported as plainly. Before running, each suite states the smallest difference its question count
-can detect; a smaller difference is reported as \emph{no detectable difference}, never as a tie. The
-hallucination rates are tested for non-inferiority: not worse than plain vector search's by more than two
-points. Each conversation is then examined under the aspect it was built to test, without a verdict of
-its own. In the results tables the best value of a column is bold, whichever system holds it (the lowest where an
-arrow points down); bold marks the highest number, not a tested difference.
+Verdicts are made per suite: the synthetic suite carries the claims (its plans, questions, keys and conversations are
+released) and the private suite is the real-world check. Each question is a paired yes/no outcome across two conditions, tested
+by McNemar's exact test~\citep{mcnemar1947} with Holm--Bonferroni correction~\citep{holm1979} over the suite's primary tests, beside a
+bootstrap interval over question families. A win needs both: the interval and the corrected exact test. The registered estimate is the
+mean over families, each counted once however often it is asked; the exact test and the tables count every
+question, so a primary difference need not equal the subtraction of two table entries. Asks of one family are
+not independent, so the exact test is repeated with whole families as the unit (a sign-flip test); no verdict changes
+(\cref{sec:inst-units}). A comparison uses the questions both conditions have graded, which is why its count sits a few below
+\R{q-syn} or \R{q-priv}.
+
+Before running, each suite stated the smallest difference its question count can detect (\R{pt-syn-acc-vector-detect} points
+synthetic, \R{pt-priv-acc-vector-detect} private for ACC, at 80\% power); a comparison that is neither a win nor a loss is reported as \emph{no
+detectable difference}. Hallucination
+rates are tested for non-inferiority to plain vector search, with a two-point margin. Analyses made after the results were opened are
+exploratory; they report per-question differences with families resampled whole, and \cref{tab:revisions} dates them. In the results tables the best value of a column is
+bold, whichever system holds it (the lowest where an arrow points down).
 
 \subsection{Pre-registration}\label{sec:prereg}
-Every choice above---data, conditions, measures, tests, detectable differences and handling rules---was
-written down before the first answer of the final run and frozen with the system's code. The protocol
-changed twenty times after that, each change dated and recorded with its reason before the results it
-affects were read, except the last, which is marked as made after the results were opened; eight later
-additions, all exploratory, are marked the same way (\cref{tab:revisions}, \cref{app:revisions}).
+Data, conditions, measures, tests, detectable differences and handling rules were written down and frozen with the system's code
+before the first answer of the final run. Twenty dated changes followed, each recorded with its reason, the first nineteen before
+the results they affect were read; later ones are exploratory analyses (\cref{tab:revisions}).
 
 \section{What it sees that static benchmarks miss}\label{sec:sees}
 % Plan (docs/PUBLISHING.md WRITING PLAN, paper 3 §4): rank/scale changes; past the window; updates;
@@ -343,8 +344,7 @@ additions, all exploratory, are marked the same way (\cref{tab:revisions}, \cref
 As run here, LoCoMo asks each question once, after the whole conversation has been read, against a fixed
 answer key, and every conversation fits the answering model's context window. LSREP differs in four ways:
 \textbf{its histories run past the window, the right answer can change between checkpoints, questions come back,
-and some prompts need no memory at all.} Each subsection reports what one of these showed on the systems
-run. The systems are test cases; no subsection ranks them.
+and some prompts need no memory at all.} Each subsection reports what one of these showed.
 
 \subsection{The same systems on two benchmarks}\label{sec:sees-rank}
 \begin{table}[t]\centering\small
@@ -353,7 +353,7 @@ run. The systems are test cases; no subsection ranks them.
 LoCoMo: J under Mem0's judge prompt run by Muse Spark 1.3, categories 1--4 (set-up \Setup{L1}).
 LSREP: ACC per suite, and the share of right answers that turn wrong when the same question is asked
 again later, with a 95\% interval over question families (\cref{sec:sees-repeat}). J and ACC are different
-measures; their levels do not compare, their orderings do.}\label{tab:two}
+measures: compare orderings, not levels.}\label{tab:two}
 \end{table}
 \Cref{tab:two} puts the six systems side by side. On LoCoMo they span \R{locomo-j-graphiti} to
 \R{locomo-j-ice} J. Every LoCoMo conversation fits inside the long-context window: long context's prompt
@@ -365,9 +365,12 @@ answers wrong (6.4\%), which caps the reachable score at 93.57\%, and found that
 On LSREP's private histories the same systems span \R{acc-priv-graphiti} to \R{acc-priv-ice} ACC, and
 \textbf{their order changes}: A-Mem is above Mem0 on both LSREP suites (\R{acc-syn-amem} against
 \R{acc-syn-mem0} synthetic, \R{acc-priv-amem} against \R{acc-priv-mem0} private) and below it on LoCoMo
-(\R{locomo-j-amem} against \R{locomo-j-mem0}). None of these numbers comes from a system failing to run: across every memory-system replay, one
-Graphiti step in one history (B) was skipped after hanging twice (\cref{sec:replay}). \citet{spencer2026groundtruth} reports the same kind of reordering
-between three- and nine-week synthetic histories.
+(\R{locomo-j-amem} against \R{locomo-j-mem0}). The answering model, the answer prompt and the judge model are the same on both. Asking
+again is not the cause: scoring only each family's first ask, or only its last, keeps A-Mem above Mem0 (synthetic
+\R{accfirst-syn-amem} against \R{accfirst-syn-mem0} and \R{acclast-syn-amem} against \R{acclast-syn-mem0}; private
+\R{accfirst-priv-amem} against \R{accfirst-priv-mem0} and \R{acclast-priv-amem} against \R{acclast-priv-mem0}), and so does counting partial
+answers as right. What differs is the conversations, the questions, and what the key and its rubric ask for.
+\citet{spencer2026groundtruth} reports a reordering with history length.
 
 \subsection{How far back the evidence is}\label{sec:sees-window}
 \begin{figure}[t]\centering
@@ -383,25 +386,20 @@ evidence 128K to 512K tokens back, long context answers \R{accd-priv-long-128to5
 (\R{accd-priv-long-gt512k-n} questions). Over the same two ranges plain vector search answers
 \R{accd-priv-vector-128to512k}\% and \R{accd-priv-vector-gt512k}\%, and ICE \R{accd-priv-ice-128to512k}\% and
 \R{accd-priv-ice-gt512k}\%. No synthetic history reaches 512K; between 128K and 512K, long context answers
-\R{accd-syn-long-128to512k}\% (\R{accd-syn-long-128to512k-n} questions). This view was computed for the
-conditions read from the replayed system, not for the other memory systems.
-
-The pre-registered beyond-window test needed 100 paired questions whose evidence lies outside the 256K
-window; the synthetic suite has \R{pt-syn-p1-long-n} and the private suite \R{pt-priv-p1-long-n}, so it was
-not run. The distance view above is descriptive, not that test.
+\R{accd-syn-long-128to512k}\% (\R{accd-syn-long-128to512k-n} questions). The registered test of questions beyond the window needed
+100 pairs; the suites have \R{pt-syn-p1-long-n} and \R{pt-priv-p1-long-n}, so the cliff is reported as a description.
 
 \subsection{When the answer changes}\label{sec:sees-update}
-LSREP's answer key records which values a question's answer replaced, so questions asked after a change
-form their own set. Among the six systems, accuracy on these update questions runs, on the synthetic
-suite, from
-\R{acctype-syn-graphiti-update}\% (Graphiti) to \R{acctype-syn-long-update}\% (long context), over
-\R{acctype-syn-ice-update-n} questions; on the private suite, from \R{acctype-priv-graphiti-update}\% (Graphiti) to
-\R{acctype-priv-long-update}\% (long context), over \R{acctype-priv-ice-update-n}. An answer that gives an old value as current
-is counted separately, not only marked wrong. Such answers are rare in every condition: on the synthetic
-suite, from \R{outdated-syn-ice}\% of ICE's answers to \R{outdated-syn-mem0}\% of Mem0's. Questions about time
-itself---gaps, order, relative dates---separate the six systems far more: on the synthetic suite, from
+LSREP's key records which values a question's answer replaced, so questions asked after a change form their own set:
+\R{moved-syn-n} synthetic and \R{moved-priv-n} private occurrences. \textbf{This is where reading the history beats remembering it.} Long context answers
+\R{moved-syn-long}\% of the synthetic ones, plain vector search \R{moved-syn-vector}\% and ICE \R{moved-syn-ice}\%; A-Mem, Mem0 and
+Graphiti, whose stores rewrite or extract, \R{moved-syn-amem}\%, \R{moved-syn-mem0}\% and \R{moved-syn-graphiti}\%. On the private suite it is
+\R{moved-priv-long}\% for long context, \R{moved-priv-vector}\% for plain vector search, \R{moved-priv-amem}\% for A-Mem and \R{moved-priv-ice}\% for ICE. An answer that gives an
+old value as current is counted apart, and is rare: on the synthetic suite,
+\R{outdated-syn-ice}\% of ICE's answers to \R{outdated-syn-mem0}\% of Mem0's. Questions about time
+itself---gaps, order, relative dates---separate the systems most: from
 \R{acctype-syn-graphiti-temporal}\% (Graphiti) to \R{acctype-syn-ice-temporal}\% (ICE) over \R{acctype-syn-ice-temporal-n}
-questions.
+synthetic questions.
 
 \subsection{Asked again later}\label{sec:sees-repeat}
 LSREP asks every fact-like question again at least 150 turns after its first ask, and some a third time
@@ -415,19 +413,17 @@ rates are higher for every system, from \R{lost-priv-ice}\% for ICE to \R{lost-p
 questions right in the first place. A benchmark that asks once scores only the first ask.
 
 Accuracy also falls with later asks: long context answers \R{askacc-syn-long-1}\% of synthetic first asks
-correctly and \R{askacc-syn-long-4plus}\% of fourth and later asks. Later asks sit later in the history,
-where more of it lies outside the window, so this analysis cannot separate repetition from position; it
-is reported as exploratory.
+correctly and \R{askacc-syn-long-4plus}\% of fourth and later asks; later asks also sit later in the history, so this measures time in use, not repetition alone.
 
 \subsection{The same facts, written another way}\label{sec:sees-style}
-S8 replays S1's plan written formally, so the two histories differ in style alone (\cref{sec:histories}).
-A system whose answers depend on how the user writes will answer some S1 questions right and their S8
+S8 is S1's plan with the conversation and the questions written formally (\cref{sec:histories}).
+A system whose answers depend on how a thing is written will answer some S1 questions right and their S8
 twins wrong, or the reverse. Over \R{flip-pairs} paired questions, ICE's answer flips between right and
 wrong on \R{flip-ice}\% of them (\R{flip-ci-ice}), plain vector search's on \R{flip-vector}\%
 (\R{flip-ci-vector}) and long context's on \R{flip-long}\% (\R{flip-ci-long}). Replaying the identical S1
 twice gives the floor that randomness alone produces: \R{flipfloor-ice}\% for ICE, \R{flipfloor-vector}\% for
-plain vector search and \R{flipfloor-long}\% for long context. \textbf{Only ICE's interval lies above its floor.} A
-benchmark written in one style cannot measure this.
+plain vector search and \R{flipfloor-long}\% for long context. \textbf{Only ICE's interval lies above its floor.} With one twin
+this is evidence about this pair, and a check any benchmark can add.
 
 \subsection{Retrieval scored against the conversation's own citations}\label{sec:sees-retrieval}
 Because every reference cites its turns, retrieval can be scored directly: recall at $k$ is the share of
@@ -452,10 +448,13 @@ decision: ICE, the only gated system run, fetched memory for \R{ctrl-syn-ice-fet
 controls. A benchmark made only of memory questions cannot see this cost.
 
 \subsection{Things never said}\label{sec:sees-never}
-Each history also asks about things never said, where the right answer is a decline. Every system declines
-nearly all of those that ask for a fact (ICE \R{declines-recall-ice}\%). Many of the synthetic ones turned
-out to ask for advice instead, which an assistant should simply give; \cref{sec:inst-questions} reports
-that fault and its effect.
+Of \R{nsnever-syn-n} synthetic questions about things never in the conversation, \R{advice-q} turned out to ask for advice, which an assistant should
+give; on the rest, which ask for a fact, every system declines nearly always (ICE \R{declines-recall-ice}\%,
+\cref{sec:inst-questions}). Two other kinds are harder. Of the \R{nsearly-syn-n} questions asked before their fact is said, the recent-only
+floor declines \R{nsearly-syn-recent} and every system with memory \R{nsearly-syn-mem0} or \R{nsearly-syn-ice}: related
+memory invites an answer. On the private suite, with the questions the conversation does answer removed (\R{nsleft-priv-n} remain), the floor and
+Graphiti decline \R{nsleft-priv-recent} and \R{nsleft-priv-graphiti}, A-Mem \R{nsleft-priv-amem}, Mem0 and plain vector search \R{nsleft-priv-vector}, long context
+\R{nsleft-priv-long} and ICE \R{nsleft-priv-ice}. On these questions the order is close to the reverse of the accuracy order: \textbf{the systems that recall most decline least.}
 
 \section{Examining the instrument}\label{sec:instrument}
 % Sources: ALL_RESULTS A1 (run-to-run, cross-family judge, second answerer), D1-D5b; FINAL_PREREGISTRATION
@@ -493,9 +492,26 @@ the judge's grade. On whether an answer is correct, the judge and the author agr
 could grade: \R{human-agree-never_said}\% on never-said questions, \R{human-agree-none}\% on answers without a
 flag and \R{human-agree-invented}\% on answers with one. The cross-family judge agrees with the author on
 \R{haiku-human-agree}\% ($\kappa$ \R{haiku-human-kappa}) and with the judge of record on
-\R{haiku-muse-agree}\%: the choice of judge moves few verdicts. A third grader---a model, ChatGPT's free
-tier, not a person---graded \R{third-graded} of \R{third-items} synthetic answers from the same page and
-agreed with the author on all \R{third-agree}. One human grader is a limitation (\cref{sec:limits}).
+\R{haiku-muse-agree}\%: the choice of judge moves few verdicts.
+
+\textbf{The judge errs one way: it is strict.} It withheld \emph{correct} from \R{hs-notcorrect-up} answers the author accepts and gave it
+to \R{hs-correct-down} the author does not. All \R{hs-partial} answers it called \emph{partial} the author calls correct.
+On the synthetic sample the two nearly agree (\R{hs-synt-judge} against \R{hs-synt-human} of \R{hs-synt-n} correct); on the private one the judge
+accepts \R{hs-priv-judge} of \R{hs-priv-n} and the author \R{hs-priv-human}. With the grades kept three ways, agreement is
+\R{human-agree3}\% ($\kappa$ \R{human-kappa3}): most of that gap is never-said answers the author calls partial. ACC is therefore a
+conservative score, most of all on the private suite. \Cref{tab:main} prints ACC beside the same score with partial answers
+counted: every system rises---ICE from \R{acc-priv-ice} to \R{accpart-priv-ice} on the private suite, plain vector search from \R{acc-priv-vector} to
+\R{accpart-priv-vector}---and no difference from ICE changes sign or significance (\cref{sec:inst-units}).
+
+\subsection{Does the unit, or the credit, change a comparison?}\label{sec:inst-units}
+The registered exact test counts every ask, and asks of one family are not independent. Sign-flipping whole families leaves every
+verdict where it was: ICE against long context on the synthetic suite ($p$ \R{fam-syn-long-p}) and against plain vector search
+on the private suite ($p$ \R{fam-priv-vector-p}) hold; ICE against long context on the private suite does not reach significance ($p$ \R{fam-priv-long-p}).
+Against plain vector search on the synthetic suite the two weightings disagree ($p$ \R{fam-syn-vector-pq} per question, \R{fam-syn-vector-p}
+per family), and the registered verdict, no detectable difference, stands. Leaving out any one history keeps ICE
+\RA{loomin-priv-vector} to \RA{loomax-priv-vector} points above plain vector search on the private suite and \RA{loomin-syn-long} to
+\RA{loomax-syn-long} above long context on the synthetic. Counting partial answers as right moves the same two gaps from \RA{accdiff-priv-vector} to
+\RA{accpartdiff-priv-vector} and from \RA{accdiff-syn-long} to \RA{accpartdiff-syn-long}.
 
 \subsection{The claim check over-flags}\label{sec:inst-claims}
 For each sampled answer, the author also labelled up to three of its claims as stated in the
@@ -508,8 +524,8 @@ invented-claim rate is therefore overstated, and SCA as judged is understated.
 A re-check by the judge model, shown what the answering model saw with each memory note replaced by the
 turns it came from, was validated on the same labels before use (revision 22). It cleared
 \R{recheck-cleared} of the \R{flags-stated} stated claims and \R{recheck-real-cleared} real ones, short of
-the \R{recheck-bar} it had to clear, and was closed. SCA is therefore reported as a band
-(\cref{tab:main}). At one end, \emph{judged}, every flag counts as real; at the other, \emph{core}, none
+the \R{recheck-bar} it had to clear, and was closed. SCA is therefore not a headline here, and is reported as a band
+(\cref{app:sca}). At one end, \emph{judged}, every flag counts as real; at the other, \emph{core}, none
 does, which is ACC. Between them, a mechanical rule clears a flag when the claim's names and numbers appear
 in the passages, or when an entailment model~\citep{he2023debertav3,laurer2022debertanli} finds it entailed
 by one of the six nearest passages with probability at least \R{nli-high}. On the author's labels this
@@ -517,14 +533,13 @@ rule clears \R{safe-stated-cleared} of the \R{flags-stated} stated claims and \R
 \R{flags-real} real ones. The labels also give how often a flag is real: \R{p-real-cleared} when the rule
 clears it, \R{p-real-kept} when it keeps it. The \emph{estimate} counts an answer that is correct and
 current as supported with the probability that none of its flags is real, with a 95\% interval from
-resampling the labelled flags. The probabilities come from a sample of ICE, plain vector search and long
-context answers; applying them to the memory systems assumes their flags behave alike, which was not
-checked.
+resampling the labelled flags. Those probabilities were labelled on ICE, plain vector search and long
+context, so the band is firmest for those three.
 
 \begin{table}[t]\centering\small
 \input{generated/tables/lsrep_main.tex}
-\caption{LSREP's headline numbers. ACC as the judge grades it; SCA as estimated from the claim check and
-the author's labels (\cref{sec:inst-claims}); mean prompt tokens per answer.}\label{tab:main}
+\caption{LSREP's headline numbers: ACC as registered (only fully correct answers), the same score with partial answers counted
+(\emph{+ partial}, \cref{sec:inst-human}), and mean prompt tokens per answer.}\label{tab:main}
 \end{table}
 
 \subsection{Faults in the questions}\label{sec:inst-questions}
@@ -544,7 +559,8 @@ local model agrees with the first on \R{advice2-agree} of the \R{negatives-syn} 
 never-said questions that the conversation does answer, \R{refs-drift} synthetic questions asking a detail
 the plan never planted, and \R{refs-stale} where the generated text changed a value the plan did not know.
 The private never-said questions were then re-checked with five times the passages their writer had seen:
-\R{nsrecheck-answered} of \R{nsrecheck-q} are answered by the conversation. Leaving them out moves ICE's
+\R{nsrecheck-answered} of the \R{nsrecheck-q} written are answered by the conversation, \R{nsanswered-scored} of them among the
+\R{nsnever-priv-n} scored. Leaving those out moves ICE's
 private ACC from \R{acc-priv-ice} to \R{acc-priv-nsdrop-ice} and changes no comparison.
 
 \paragraph{A grading fault.} Before any result was read, synthetic answer keys were found to have reached
@@ -617,11 +633,11 @@ Each recommendation follows from a finding above.
   memory-only benchmarks cannot see (\cref{sec:sees-controls}).
 \item \textbf{Cite the evidence turns in every reference.} Retrieval can then be scored directly---but not
   used alone, since it can rank systems differently from their answers (\cref{sec:sees-retrieval}).
-\item \textbf{Hold the facts fixed and vary the writing.} A style twin, measured against a replay of the
-  same history, separates style dependence from noise (\cref{sec:sees-style}).
-\item \textbf{Validate every model-made judgement against people before using its number.} The judge held
-  up; the claim check did not, and a re-check built to fix it failed its own validation
-  (\cref{sec:inst-claims}). Where a check fails, report a band, not a point.
+\item \textbf{Hold the facts fixed and vary the writing.} A twin, measured against a replay of the
+  same history, separates dependence on wording from noise (\cref{sec:sees-style}).
+\item \textbf{Validate every model-made judgement against people before using its number, and report which way it errs.} The
+  judge is strict and held up; the claim check did not, and a re-check built to fix it failed its own validation
+  (\cref{sec:inst-claims}). Print partial credit beside strict accuracy.
 \item \textbf{Check generated questions against the conversation.} Sort never-said questions into recall
   and advice, and re-check them against more of the history than their writer saw
   (\cref{sec:inst-questions}).
@@ -635,30 +651,16 @@ Each recommendation follows from a finding above.
 \section{Limitations}\label{sec:limits}
 % Each limit stated as a design fact: what was done, what it rules out. Sources: FINAL_PREREGISTRATION §1,
 % §4, revisions 12, 20; ALL_RESULTS A1, C1, D1; Z4 §1; MODELS.md (23.5 GB VRAM ceiling).
-The study ran on one laptop GPU (24~GB) and a fixed cloud budget, over a fixed period. Several limits
-below are matters of scale chosen within those bounds; each is reported where it applies.
+\textbf{People.} One person's conversations make the private suite and one person, the author, checked the judge, on 162 answers of three
+conditions. A second grader's page is built.
 
-\paragraph{One human grader.} The judge was checked against one person, the author, on 162 answers.
-A page for a second grader is built; until one uses it, the human agreement in
-\cref{sec:inst-human} is one person's.
+\textbf{Models.} One answering model and one judge family of record; a cross-family judge re-graded a sample. The memory systems
+run their extraction on the same small local model as ICE (\cref{app:systems}), not on the larger models their papers use.
 
-\paragraph{One answering model and one judge family of record.} Every condition is answered by the same
-model. A second answering model ran on a subset too small to test, and a cross-family judge re-graded a
-sample (\cref{sec:inst-judges}); neither replaces a full second run.
+\textbf{Runs.} Each condition ran once, except S1, replayed twice (\cref{sec:inst-repeat}); run-to-run variation is assumed similar elsewhere.
 
-\paragraph{Single runs.} Each condition was run once, except S1, which was replayed twice to measure
-run-to-run variation (\cref{sec:inst-repeat}); that variation is assumed similar elsewhere.
-
-\paragraph{The histories.} The synthetic histories are written by language models from plans, so their
-style is a model's imitation of a person's. The private histories are one person's, so they cover that
-person's domains and writing; they are not public (\cref{sec:release}). Few questions in either suite
-have their evidence beyond the long-context window, so the beyond-window test was not run
-(\cref{sec:sees-window}).
-
-\paragraph{Analyses with a known confound.} Later repeated asks sit later in the history, so the
-repeated-ask analysis cannot separate repetition from position (\cref{sec:sees-repeat}). The SCA
-estimate applies flag probabilities measured on three conditions to all seven
-(\cref{sec:inst-claims}).
+\textbf{Reach.} The synthetic histories are written by models and none reaches 512K tokens; the evidence beyond that is the private suite's. The style
+result is one pair.
 
 \section{Release}\label{sec:release}
 % ⚑ Before release: confirm the dataset card (Croissant/RAI) and the one-command runner exist (PUBLISHING
@@ -667,11 +669,10 @@ Released with this paper: the synthetic suite (every plan, conversation, questio
 pinned by hash), the replay and grading harness with its prompts, every saved read and grade behind the
 reported numbers, and the generated results file from which every number in this paper is typeset.
 
-The private histories are not public. They are available to reviewers, editors or other review authorities
-on request, confidentially and for verification only. An anonymised release of the private histories
-will follow this paper, with the companion system re-run on it and its numbers published beside the
-originals. History B is excluded from that release: it is the author's original creative work. Its results
-remain checkable through the confidential access above.
+The private histories are the author's own conversations, used with the author's consent; no one else's data is in them as a
+participant. During the evaluation their text was sent to the cloud models of \cref{tab:models}. They are not public: reviewers and editors
+can verify them confidentially on request, and an anonymised release will follow, with the companion system re-run on it. History B, the author's
+original creative work, is excluded from that release and stays checkable confidentially.
 
 \bibliography{\PaperBib}
 
@@ -681,7 +682,7 @@ remain checkable through the confidential access above.
 {\small
 \begin{longtable}{@{}rL{14.2cm}@{}}
 \caption{Every change to the pre-registered protocol after it was frozen, in order (revisions 1--2 preceded the freeze). Revisions 25--30 were each written down
-before their own results existed.}\label{tab:revisions}\\
+before their own results existed; 31 and 32 re-examine results already open.}\label{tab:revisions}\\
 \toprule Rev. & What changed, and why\\\midrule\endfirsthead
 \toprule Rev. & What changed, and why\\\midrule\endhead
 \bottomrule\endlastfoot
@@ -715,6 +716,8 @@ before their own results existed.}\label{tab:revisions}\\
 28 & exploratory: revision 23's answers judged by GPT-4o-mini\\
 29 & exploratory: ICE and plain vector search at the same 2,000-token memory budget, answered by the model of record\\
 30 & exploratory: the model of record's LongMemEval answers under the official judge\\
+31 & exploratory: checks on the saved grades---partial credit, families as the unit, first and last asks (no new answers)\\
+32 & exploratory: what ICE's classifier was trained on, and the decisions that change without it (no new answers)\\
 \end{longtable}}
 
 \section{How the synthetic suite was written}\label{app:synthbuild}
@@ -768,6 +771,15 @@ Treating the judge as neutral & a blind human check, a cross-family judge and re
 \caption{The eight pitfalls documented with the protocol's introduction, and how this run addresses
 each.}\label{tab:pitfalls}
 \end{table}
+
+\section{Supported current accuracy as a band}\label{app:sca}
+\begin{table}[H]\centering\footnotesize\Fit{\input{generated/tables/app_sca_band_syn.tex}}
+\caption{SCA (\%) on the synthetic suite as the claim check's flags are believed or cleared. Left: every flagged claim counts as invented.
+Right: none does, which is ACC. Between: a flag is cleared when the claim's names and numbers, or most of its neighbouring word pairs, appear
+in the passages, when an entailment model finds it entailed, or either. The \emph{estimate} weighs each flag by how often the human labels
+found such flags real.}\end{table}
+\begin{table}[H]\centering\footnotesize\Fit{\input{generated/tables/app_sca_band_priv.tex}}
+\caption{The same on the private suite.}\end{table}
 
 \section{Public benchmarks in their own scoring}\label{app:public}
 \begin{table}[H]\centering

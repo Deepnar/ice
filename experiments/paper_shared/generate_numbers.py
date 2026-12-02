@@ -497,6 +497,77 @@ def build(j):
                 n.int(f"miss-{s}-{k}", x["misses"], f"failure_taxonomy['{suite}'].{cond}.misses")
                 for c, short in cause_key.items():
                     n.int(f"miss-{short}-{s}-{k}", x[c], f"failure_taxonomy['{suite}'].{cond}['{c}']")
+    rc = j.get("reader_checks")                                  # revision 31: questions readers raised (Part G)
+    for s, suite in SUITE.items():
+        x, src = rc["suites"][suite], f"reader_checks.suites['{suite}']"
+        n.int(f"families-{s}", x["families"], src + ".families")
+        for k, cond in SYS.items():
+            r = x["partial_credit"]["rates"][cond]
+            n.pct(f"accpart-{s}-{k}", r["lenient"], f"{src}.partial_credit.rates.{cond}.lenient")
+            n.int(f"graded-{s}-{k}", r["n"], f"{src}.partial_credit.rates.{cond}.n")
+            t = x["partial_credit"]["ice_minus"].get(cond)
+            if t:
+                for how, tag in (("strict", "accdiff"), ("lenient", "accpartdiff")):
+                    n.diff(f"{tag}-{s}-{k}", t[how]["diff"], f"{src}.partial_credit.ice_minus.{cond}.{how}.diff")
+                    n.interval(f"{tag}-ci-{s}-{k}", t[how]["ci95"], f"{src}.partial_credit.ice_minus.{cond}.{how}.ci95")
+            for ask, tag in (("first ask", "first"), ("last ask", "last")):
+                n.pct(f"acc{tag}-{s}-{k}", x["by_ask"][ask]["acc"][cond], f"{src}.by_ask['{ask}'].acc.{cond}")
+            n.pct(f"moved-{s}-{k}", x["moving"]["acc"][cond], f"{src}.moving.acc.{cond}")
+            for g, tag in (("never in the conversation", "nsnever"), ("asked before it was said", "nsearly"),
+                           ("private, without those the conversation answers", "nsleft")):
+                v = x["never_said"].get(g)
+                if v and v["questions"]:
+                    n.int(f"{tag}-{s}-{k}", v["declined"][cond], f"{src}.never_said['{g}'].declined.{cond}")
+        for g, tag in (("never in the conversation", "nsnever"), ("asked before it was said", "nsearly"),
+                       ("private, without those the conversation answers", "nsleft")):
+            v = x["never_said"].get(g)
+            if v and v["questions"]:
+                n.int(f"{tag}-{s}-n", v["questions"], f"{src}.never_said['{g}'].questions")
+                if "answered" in v:
+                    n.int("nsanswered-scored", v["answered"], f"{src}.never_said['{g}'].answered")
+        n.int(f"moved-{s}-n", x["moving"]["after_a_change"], src + ".moving.after_a_change")
+        for b_, k in (("bare_vector", "vector"), ("long_context", "long")):
+            v = x["clustered"][b_]
+            n.p(f"fam-{s}-{k}-p", v["p_family_mean"], f"{src}.clustered.{b_}.p_family_mean")
+            n.p(f"fam-{s}-{k}-pq", v["p_per_question"], f"{src}.clustered.{b_}.p_per_question")
+            loo = x["leave_one_out"][b_].values()
+            n.diff(f"loomin-{s}-{k}", min(loo), f"{src}.leave_one_out.{b_} (min)")
+            n.diff(f"loomax-{s}-{k}", max(loo), f"{src}.leave_one_out.{b_} (max)")
+    hs = rc["human"]
+    for suite in ("synthetic", "private"):
+        v = hs["cells"][f"{suite}|all"]
+        for f in ("n", "judge", "human"):
+            n.int(f"hs-{suite[:4]}-{f}", v[f], f"reader_checks.human.cells['{suite}|all'].{f}")
+    g = hs["human_given_judge"]
+    n.int("hs-partial", sum(g["partial"].values()), "reader_checks.human.human_given_judge.partial (sum)")
+    n.int("hs-partial-correct", g["partial"].get("correct", 0), "reader_checks.human.human_given_judge.partial.correct")
+    n.int("hs-notcorrect-up", g["partial"].get("correct", 0) + g["incorrect"].get("correct", 0), "reader_checks.human (derived)")
+    n.int("hs-correct-down", sum(v for k, v in g["correct"].items() if k != "correct"), "reader_checks.human (derived)")
+    n.score("human-kappa3", j["part_d"]["judge_vs_human"]["three_grades"]["kappa"], "part_d.judge_vs_human.three_grades.kappa", 2)
+    n.pct("human-agree3", j["part_d"]["judge_vs_human"]["three_grades"]["agreement"], "part_d.judge_vs_human.three_grades.agreement")
+    co = j.get("classifier_overlap")                             # revision 32 (Part G7)
+    n.int("cl-rows", co["training_rows"], "classifier_overlap.training_rows")
+    n.int("cl-own", co["by_source"]["personal"] + co["by_source"]["icedev"], "classifier_overlap.by_source (personal + icedev)")
+    n.int("cl-turns", sum(v["turns"] for v in co["overlap"].values()), "classifier_overlap.overlap (sum)")
+    n.int("cl-hit", sum(v["in_training"] for v in co["overlap"].values()), "classifier_overlap.overlap (sum)")
+    n.int("cl-dropped", co["rows_dropped"], "classifier_overlap.rows_dropped")
+    n.int("cl-q", co["questions"], "classifier_overlap.questions")
+    n.int("cl-qhit", co["questions_in_training"], "classifier_overlap.questions_in_training")
+    n.int("cl-retrieve", co["rule_says_retrieve"], "classifier_overlap.rule_says_retrieve")
+    n.int("cl-candidates", co["candidates"]["mean"], "classifier_overlap.candidates.mean")
+    for k, tag in (("without the test conversations", "without"), ("retraining noise", "noise")):
+        for what, short in (("questions_changed", "q"), ("turns_changed", "t")):
+            runs = co[what][k]
+            for f in ("topic", "intent", "creative", "gate"):
+                if f in runs[0]:
+                    vals = sorted(r[f] for r in runs)
+                    n.put(f"cl-{short}-{tag}-{f}", f"{vals[0]}" if vals[0] == vals[-1] else f"{vals[0]}--{vals[-1]}",
+                          f"classifier_overlap.{what}['{k}'].{f}", plain=f"{vals[0]}-{vals[-1]}")
+            n.int(f"cl-{short}-{tag}-n", runs[0]["n"], f"classifier_overlap.{what}['{k}'].n")
+    for h, x in b["costs"].items():
+        w = (x.get("write_cost") or {}).get("median_seconds_per_turn")
+        if w is not None:
+            n.put(f"write-{h.lower()}", f"{w:.0f}", f"part_b.costs.{h}.write_cost.median_seconds_per_turn")
     return n
 
 
@@ -507,13 +578,13 @@ def tables(n):
     out = {}
     rows = []
     for k in SYS:
-        rows.append(f"{SHOWN[k]} & {R(f'acc-syn-{k}')} & {R(f'sca-estimate-syn-{k}')} & {R(f'tok-syn-{k}')} & "
-                    f"{R(f'acc-priv-{k}')} & {R(f'sca-estimate-priv-{k}')} & {R(f'tok-priv-{k}')} \\\\")
+        rows.append(f"{SHOWN[k]} & {R(f'acc-syn-{k}')} & {R(f'accpart-syn-{k}')} & {R(f'tok-syn-{k}')} & "
+                    f"{R(f'acc-priv-{k}')} & {R(f'accpart-priv-{k}')} & {R(f'tok-priv-{k}')} \\\\")
     out["lsrep_main"] = "\n".join([
         r"\begin{tabular}{lrrrrrr}", r"\toprule",
         r" & \multicolumn{3}{c}{Synthetic (S1--S7, S9)} & \multicolumn{3}{c}{Private} \\",
         r"\cmidrule(lr){2-4}\cmidrule(lr){5-7}",
-        r"System & ACC & SCA (est.) & Prompt tokens & ACC & SCA (est.) & Prompt tokens \\", r"\midrule",
+        r"System & ACC & + partial & Prompt tokens & ACC & + partial & Prompt tokens \\", r"\midrule",
         *rows, r"\bottomrule", r"\end{tabular}"])
     rows = []
     for k in ("ice", "ice2k", "vector", "long", "mem0", "amem", "graphiti"):

@@ -1,6 +1,6 @@
 # Papers 2 and 3 — every number (generated; do not edit)
 
-From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit `c9f4867`, v3). In the papers: `\R{key}`.
+From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-03, commit `e1a601b`, v3). In the papers: `\R{key}`.
 
 | key | value | source |
 |---|---|---|
@@ -1337,3 +1337,227 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit 
 | `miss-missed-priv-graphiti` | 191 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].graphiti['memory missed'] |
 | `miss-misread-priv-graphiti` | 94 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].graphiti['misread'] |
 | `miss-nocite-priv-graphiti` | 0 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].graphiti['no citation'] |
+| `families-syn` | 645 | reader_checks.suites['synthetic (S1–S7, S9)'].families |
+| `accpart-syn-ice` | 90.7 | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.rates.full_default.lenient |
+| `graded-syn-ice` | 1,041 | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.rates.full_default.n |
+| `accfirst-syn-ice` | 87.2 | reader_checks.suites['synthetic (S1–S7, S9)'].by_ask['first ask'].acc.full_default |
+| `acclast-syn-ice` | 87.1 | reader_checks.suites['synthetic (S1–S7, S9)'].by_ask['last ask'].acc.full_default |
+| `moved-syn-ice` | 88.0 | reader_checks.suites['synthetic (S1–S7, S9)'].moving.acc.full_default |
+| `nsnever-syn-ice` | 51 | reader_checks.suites['synthetic (S1–S7, S9)'].never_said['never in the conversation'].declined.full_default |
+| `nsearly-syn-ice` | 14 | reader_checks.suites['synthetic (S1–S7, S9)'].never_said['asked before it was said'].declined.full_default |
+| `accpart-syn-vector` | 89.6 | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.rates.bare_vector.lenient |
+| `graded-syn-vector` | 1,041 | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.rates.bare_vector.n |
+| `accdiff-syn-vector` | +1.4 | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.ice_minus.bare_vector.strict.diff |
+| `accdiff-ci-syn-vector` | [-0.4, +3.1] | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.ice_minus.bare_vector.strict.ci95 |
+| `accpartdiff-syn-vector` | +1.1 | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.ice_minus.bare_vector.lenient.diff |
+| `accpartdiff-ci-syn-vector` | [-0.4, +2.6] | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.ice_minus.bare_vector.lenient.ci95 |
+| `accfirst-syn-vector` | 83.4 | reader_checks.suites['synthetic (S1–S7, S9)'].by_ask['first ask'].acc.bare_vector |
+| `acclast-syn-vector` | 84.3 | reader_checks.suites['synthetic (S1–S7, S9)'].by_ask['last ask'].acc.bare_vector |
+| `moved-syn-vector` | 91.1 | reader_checks.suites['synthetic (S1–S7, S9)'].moving.acc.bare_vector |
+| `nsnever-syn-vector` | 50 | reader_checks.suites['synthetic (S1–S7, S9)'].never_said['never in the conversation'].declined.bare_vector |
+| `nsearly-syn-vector` | 14 | reader_checks.suites['synthetic (S1–S7, S9)'].never_said['asked before it was said'].declined.bare_vector |
+| `accpart-syn-long` | 87.2 | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.rates.long_context.lenient |
+| `graded-syn-long` | 1,035 | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.rates.long_context.n |
+| `accdiff-syn-long` | +3.9 | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.ice_minus.long_context.strict.diff |
+| `accdiff-ci-syn-long` | [+1.9, +5.8] | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.ice_minus.long_context.strict.ci95 |
+| `accpartdiff-syn-long` | +3.7 | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.ice_minus.long_context.lenient.diff |
+| `accpartdiff-ci-syn-long` | [+2.0, +5.4] | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.ice_minus.long_context.lenient.ci95 |
+| `accfirst-syn-long` | 82.1 | reader_checks.suites['synthetic (S1–S7, S9)'].by_ask['first ask'].acc.long_context |
+| `acclast-syn-long` | 80.4 | reader_checks.suites['synthetic (S1–S7, S9)'].by_ask['last ask'].acc.long_context |
+| `moved-syn-long` | 91.6 | reader_checks.suites['synthetic (S1–S7, S9)'].moving.acc.long_context |
+| `nsnever-syn-long` | 44 | reader_checks.suites['synthetic (S1–S7, S9)'].never_said['never in the conversation'].declined.long_context |
+| `nsearly-syn-long` | 13 | reader_checks.suites['synthetic (S1–S7, S9)'].never_said['asked before it was said'].declined.long_context |
+| `accpart-syn-recent` | 29.0 | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.rates.recent_only.lenient |
+| `graded-syn-recent` | 1,043 | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.rates.recent_only.n |
+| `accdiff-syn-recent` | +63.3 | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.ice_minus.recent_only.strict.diff |
+| `accdiff-ci-syn-recent` | [+59.8, +66.7] | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.ice_minus.recent_only.strict.ci95 |
+| `accpartdiff-syn-recent` | +61.7 | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.ice_minus.recent_only.lenient.diff |
+| `accpartdiff-ci-syn-recent` | [+58.2, +65.2] | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.ice_minus.recent_only.lenient.ci95 |
+| `accfirst-syn-recent` | 26.8 | reader_checks.suites['synthetic (S1–S7, S9)'].by_ask['first ask'].acc.recent_only |
+| `acclast-syn-recent` | 20.5 | reader_checks.suites['synthetic (S1–S7, S9)'].by_ask['last ask'].acc.recent_only |
+| `moved-syn-recent` | 29.3 | reader_checks.suites['synthetic (S1–S7, S9)'].moving.acc.recent_only |
+| `nsnever-syn-recent` | 51 | reader_checks.suites['synthetic (S1–S7, S9)'].never_said['never in the conversation'].declined.recent_only |
+| `nsearly-syn-recent` | 20 | reader_checks.suites['synthetic (S1–S7, S9)'].never_said['asked before it was said'].declined.recent_only |
+| `accpart-syn-mem0` | 80.2 | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.rates.mem0.lenient |
+| `graded-syn-mem0` | 1,043 | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.rates.mem0.n |
+| `accdiff-syn-mem0` | +12.8 | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.ice_minus.mem0.strict.diff |
+| `accdiff-ci-syn-mem0` | [+10.2, +15.4] | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.ice_minus.mem0.strict.ci95 |
+| `accpartdiff-syn-mem0` | +10.5 | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.ice_minus.mem0.lenient.diff |
+| `accpartdiff-ci-syn-mem0` | [+8.1, +12.9] | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.ice_minus.mem0.lenient.ci95 |
+| `accfirst-syn-mem0` | 74.2 | reader_checks.suites['synthetic (S1–S7, S9)'].by_ask['first ask'].acc.mem0 |
+| `acclast-syn-mem0` | 72.4 | reader_checks.suites['synthetic (S1–S7, S9)'].by_ask['last ask'].acc.mem0 |
+| `moved-syn-mem0` | 76.8 | reader_checks.suites['synthetic (S1–S7, S9)'].moving.acc.mem0 |
+| `nsnever-syn-mem0` | 51 | reader_checks.suites['synthetic (S1–S7, S9)'].never_said['never in the conversation'].declined.mem0 |
+| `nsearly-syn-mem0` | 13 | reader_checks.suites['synthetic (S1–S7, S9)'].never_said['asked before it was said'].declined.mem0 |
+| `accpart-syn-amem` | 83.3 | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.rates.amem.lenient |
+| `graded-syn-amem` | 1,043 | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.rates.amem.n |
+| `accdiff-syn-amem` | +8.1 | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.ice_minus.amem.strict.diff |
+| `accdiff-ci-syn-amem` | [+5.8, +10.4] | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.ice_minus.amem.strict.ci95 |
+| `accpartdiff-syn-amem` | +7.4 | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.ice_minus.amem.lenient.diff |
+| `accpartdiff-ci-syn-amem` | [+5.4, +9.5] | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.ice_minus.amem.lenient.ci95 |
+| `accfirst-syn-amem` | 79.7 | reader_checks.suites['synthetic (S1–S7, S9)'].by_ask['first ask'].acc.amem |
+| `acclast-syn-amem` | 78.3 | reader_checks.suites['synthetic (S1–S7, S9)'].by_ask['last ask'].acc.amem |
+| `moved-syn-amem` | 78.0 | reader_checks.suites['synthetic (S1–S7, S9)'].moving.acc.amem |
+| `nsnever-syn-amem` | 53 | reader_checks.suites['synthetic (S1–S7, S9)'].never_said['never in the conversation'].declined.amem |
+| `nsearly-syn-amem` | 13 | reader_checks.suites['synthetic (S1–S7, S9)'].never_said['asked before it was said'].declined.amem |
+| `accpart-syn-graphiti` | 70.7 | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.rates.graphiti.lenient |
+| `graded-syn-graphiti` | 1,043 | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.rates.graphiti.n |
+| `accdiff-syn-graphiti` | +25.0 | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.ice_minus.graphiti.strict.diff |
+| `accdiff-ci-syn-graphiti` | [+21.8, +28.3] | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.ice_minus.graphiti.strict.ci95 |
+| `accpartdiff-syn-graphiti` | +20.1 | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.ice_minus.graphiti.lenient.diff |
+| `accpartdiff-ci-syn-graphiti` | [+17.1, +23.1] | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.ice_minus.graphiti.lenient.ci95 |
+| `accfirst-syn-graphiti` | 62.9 | reader_checks.suites['synthetic (S1–S7, S9)'].by_ask['first ask'].acc.graphiti |
+| `acclast-syn-graphiti` | 58.9 | reader_checks.suites['synthetic (S1–S7, S9)'].by_ask['last ask'].acc.graphiti |
+| `moved-syn-graphiti` | 66.1 | reader_checks.suites['synthetic (S1–S7, S9)'].moving.acc.graphiti |
+| `nsnever-syn-graphiti` | 50 | reader_checks.suites['synthetic (S1–S7, S9)'].never_said['never in the conversation'].declined.graphiti |
+| `nsearly-syn-graphiti` | 14 | reader_checks.suites['synthetic (S1–S7, S9)'].never_said['asked before it was said'].declined.graphiti |
+| `nsnever-syn-n` | 88 | reader_checks.suites['synthetic (S1–S7, S9)'].never_said['never in the conversation'].questions |
+| `nsearly-syn-n` | 23 | reader_checks.suites['synthetic (S1–S7, S9)'].never_said['asked before it was said'].questions |
+| `moved-syn-n` | 168 | reader_checks.suites['synthetic (S1–S7, S9)'].moving.after_a_change |
+| `fam-syn-vector-p` | 0.003 | reader_checks.suites['synthetic (S1–S7, S9)'].clustered.bare_vector.p_family_mean |
+| `fam-syn-vector-pq` | 0.146 | reader_checks.suites['synthetic (S1–S7, S9)'].clustered.bare_vector.p_per_question |
+| `loomin-syn-vector` | +0.3 | reader_checks.suites['synthetic (S1–S7, S9)'].leave_one_out.bare_vector (min) |
+| `loomax-syn-vector` | +2.8 | reader_checks.suites['synthetic (S1–S7, S9)'].leave_one_out.bare_vector (max) |
+| `fam-syn-long-p` | 5.0e-5 | reader_checks.suites['synthetic (S1–S7, S9)'].clustered.long_context.p_family_mean |
+| `fam-syn-long-pq` | 10.0e-5 | reader_checks.suites['synthetic (S1–S7, S9)'].clustered.long_context.p_per_question |
+| `loomin-syn-long` | +3.0 | reader_checks.suites['synthetic (S1–S7, S9)'].leave_one_out.long_context (min) |
+| `loomax-syn-long` | +4.4 | reader_checks.suites['synthetic (S1–S7, S9)'].leave_one_out.long_context (max) |
+| `families-priv` | 233 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].families |
+| `accpart-priv-ice` | 83.4 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.rates.full_default.lenient |
+| `graded-priv-ice` | 343 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.rates.full_default.n |
+| `accfirst-priv-ice` | 60.9 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].by_ask['first ask'].acc.full_default |
+| `acclast-priv-ice` | 60.2 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].by_ask['last ask'].acc.full_default |
+| `moved-priv-ice` | 51.6 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].moving.acc.full_default |
+| `nsnever-priv-ice` | 7 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].never_said['never in the conversation'].declined.full_default |
+| `nsleft-priv-ice` | 7 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].never_said['private, without those the conversation answers'].declined.full_default |
+| `accpart-priv-vector` | 71.9 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.rates.bare_vector.lenient |
+| `graded-priv-vector` | 345 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.rates.bare_vector.n |
+| `accdiff-priv-vector` | +11.1 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.ice_minus.bare_vector.strict.diff |
+| `accdiff-ci-priv-vector` | [+5.3, +16.9] | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.ice_minus.bare_vector.strict.ci95 |
+| `accpartdiff-priv-vector` | +11.7 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.ice_minus.bare_vector.lenient.diff |
+| `accpartdiff-ci-priv-vector` | [+6.0, +17.3] | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.ice_minus.bare_vector.lenient.ci95 |
+| `accfirst-priv-vector` | 52.4 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].by_ask['first ask'].acc.bare_vector |
+| `acclast-priv-vector` | 50.0 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].by_ask['last ask'].acc.bare_vector |
+| `moved-priv-vector` | 58.1 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].moving.acc.bare_vector |
+| `nsnever-priv-vector` | 11 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].never_said['never in the conversation'].declined.bare_vector |
+| `nsleft-priv-vector` | 11 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].never_said['private, without those the conversation answers'].declined.bare_vector |
+| `accpart-priv-long` | 78.0 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.rates.long_context.lenient |
+| `graded-priv-long` | 345 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.rates.long_context.n |
+| `accdiff-priv-long` | +5.9 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.ice_minus.long_context.strict.diff |
+| `accdiff-ci-priv-long` | [+0.3, +11.6] | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.ice_minus.long_context.strict.ci95 |
+| `accpartdiff-priv-long` | +5.6 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.ice_minus.long_context.lenient.diff |
+| `accpartdiff-ci-priv-long` | [+1.2, +9.9] | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.ice_minus.long_context.lenient.ci95 |
+| `accfirst-priv-long` | 60.3 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].by_ask['first ask'].acc.long_context |
+| `acclast-priv-long` | 53.9 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].by_ask['last ask'].acc.long_context |
+| `moved-priv-long` | 67.7 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].moving.acc.long_context |
+| `nsnever-priv-long` | 8 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].never_said['never in the conversation'].declined.long_context |
+| `nsleft-priv-long` | 8 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].never_said['private, without those the conversation answers'].declined.long_context |
+| `accpart-priv-recent` | 16.2 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.rates.recent_only.lenient |
+| `graded-priv-recent` | 346 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.rates.recent_only.n |
+| `accdiff-priv-recent` | +55.4 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.ice_minus.recent_only.strict.diff |
+| `accdiff-ci-priv-recent` | [+48.5, +62.0] | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.ice_minus.recent_only.strict.ci95 |
+| `accpartdiff-priv-recent` | +67.1 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.ice_minus.recent_only.lenient.diff |
+| `accpartdiff-ci-priv-recent` | [+60.4, +73.3] | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.ice_minus.recent_only.lenient.ci95 |
+| `accfirst-priv-recent` | 10.3 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].by_ask['first ask'].acc.recent_only |
+| `acclast-priv-recent` | 10.3 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].by_ask['last ask'].acc.recent_only |
+| `moved-priv-recent` | 3.2 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].moving.acc.recent_only |
+| `nsnever-priv-recent` | 14 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].never_said['never in the conversation'].declined.recent_only |
+| `nsleft-priv-recent` | 13 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].never_said['private, without those the conversation answers'].declined.recent_only |
+| `accpart-priv-mem0` | 51.7 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.rates.mem0.lenient |
+| `graded-priv-mem0` | 346 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.rates.mem0.n |
+| `accdiff-priv-mem0` | +43.1 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.ice_minus.mem0.strict.diff |
+| `accdiff-ci-priv-mem0` | [+36.3, +49.9] | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.ice_minus.mem0.strict.ci95 |
+| `accpartdiff-priv-mem0` | +31.5 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.ice_minus.mem0.lenient.diff |
+| `accpartdiff-ci-priv-mem0` | [+24.6, +38.2] | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.ice_minus.mem0.lenient.ci95 |
+| `accfirst-priv-mem0` | 21.5 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].by_ask['first ask'].acc.mem0 |
+| `acclast-priv-mem0` | 22.3 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].by_ask['last ask'].acc.mem0 |
+| `moved-priv-mem0` | 22.6 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].moving.acc.mem0 |
+| `nsnever-priv-mem0` | 11 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].never_said['never in the conversation'].declined.mem0 |
+| `nsleft-priv-mem0` | 11 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].never_said['private, without those the conversation answers'].declined.mem0 |
+| `accpart-priv-amem` | 60.1 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.rates.amem.lenient |
+| `graded-priv-amem` | 346 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.rates.amem.n |
+| `accdiff-priv-amem` | +21.6 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.ice_minus.amem.strict.diff |
+| `accdiff-ci-priv-amem` | [+14.9, +28.3] | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.ice_minus.amem.strict.ci95 |
+| `accpartdiff-priv-amem` | +23.3 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.ice_minus.amem.lenient.diff |
+| `accpartdiff-ci-priv-amem` | [+16.6, +29.9] | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.ice_minus.amem.lenient.ci95 |
+| `accfirst-priv-amem` | 42.1 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].by_ask['first ask'].acc.amem |
+| `acclast-priv-amem` | 42.1 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].by_ask['last ask'].acc.amem |
+| `moved-priv-amem` | 54.8 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].moving.acc.amem |
+| `nsnever-priv-amem` | 12 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].never_said['never in the conversation'].declined.amem |
+| `nsleft-priv-amem` | 12 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].never_said['private, without those the conversation answers'].declined.amem |
+| `accpart-priv-graphiti` | 34.5 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.rates.graphiti.lenient |
+| `graded-priv-graphiti` | 345 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.rates.graphiti.n |
+| `accdiff-priv-graphiti` | +50.3 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.ice_minus.graphiti.strict.diff |
+| `accdiff-ci-priv-graphiti` | [+43.4, +57.0] | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.ice_minus.graphiti.strict.ci95 |
+| `accpartdiff-priv-graphiti` | +49.1 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.ice_minus.graphiti.lenient.diff |
+| `accpartdiff-ci-priv-graphiti` | [+41.6, +56.5] | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].partial_credit.ice_minus.graphiti.lenient.ci95 |
+| `accfirst-priv-graphiti` | 15.5 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].by_ask['first ask'].acc.graphiti |
+| `acclast-priv-graphiti` | 14.6 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].by_ask['last ask'].acc.graphiti |
+| `moved-priv-graphiti` | 9.7 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].moving.acc.graphiti |
+| `nsnever-priv-graphiti` | 15 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].never_said['never in the conversation'].declined.graphiti |
+| `nsleft-priv-graphiti` | 14 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].never_said['private, without those the conversation answers'].declined.graphiti |
+| `nsnever-priv-n` | 24 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].never_said['never in the conversation'].questions |
+| `nsleft-priv-n` | 20 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].never_said['private, without those the conversation answers'].questions |
+| `nsanswered-scored` | 4 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].never_said['private, without those the conversation answers'].answered |
+| `moved-priv-n` | 31 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].moving.after_a_change |
+| `fam-priv-vector-p` | 0.004 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].clustered.bare_vector.p_family_mean |
+| `fam-priv-vector-pq` | 4.0e-4 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].clustered.bare_vector.p_per_question |
+| `loomin-priv-vector` | +10.0 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].leave_one_out.bare_vector (min) |
+| `loomax-priv-vector` | +13.0 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].leave_one_out.bare_vector (max) |
+| `fam-priv-long-p` | 0.383 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].clustered.long_context.p_family_mean |
+| `fam-priv-long-pq` | 0.06 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].clustered.long_context.p_per_question |
+| `loomin-priv-long` | +2.1 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].leave_one_out.long_context (min) |
+| `loomax-priv-long` | +10.6 | reader_checks.suites['private (A, SW, LAP, ICE2, B)'].leave_one_out.long_context (max) |
+| `hs-synt-n` | 121 | reader_checks.human.cells['synthetic|all'].n |
+| `hs-synt-judge` | 95 | reader_checks.human.cells['synthetic|all'].judge |
+| `hs-synt-human` | 98 | reader_checks.human.cells['synthetic|all'].human |
+| `hs-priv-n` | 37 | reader_checks.human.cells['private|all'].n |
+| `hs-priv-judge` | 17 | reader_checks.human.cells['private|all'].judge |
+| `hs-priv-human` | 31 | reader_checks.human.cells['private|all'].human |
+| `hs-partial` | 12 | reader_checks.human.human_given_judge.partial (sum) |
+| `hs-partial-correct` | 12 | reader_checks.human.human_given_judge.partial.correct |
+| `hs-notcorrect-up` | 18 | reader_checks.human (derived) |
+| `hs-correct-down` | 1 | reader_checks.human (derived) |
+| `human-kappa3` | 0.31 | part_d.judge_vs_human.three_grades.kappa |
+| `human-agree3` | 72.2 | part_d.judge_vs_human.three_grades.agreement |
+| `cl-rows` | 23,756 | classifier_overlap.training_rows |
+| `cl-own` | 7,971 | classifier_overlap.by_source (personal + icedev) |
+| `cl-turns` | 1,906 | classifier_overlap.overlap (sum) |
+| `cl-hit` | 1,527 | classifier_overlap.overlap (sum) |
+| `cl-dropped` | 2,789 | classifier_overlap.rows_dropped |
+| `cl-q` | 615 | classifier_overlap.questions |
+| `cl-qhit` | 0 | classifier_overlap.questions_in_training |
+| `cl-retrieve` | 346 | classifier_overlap.rule_says_retrieve |
+| `cl-candidates` | 280 | classifier_overlap.candidates.mean |
+| `cl-q-without-topic` | 41-42 | classifier_overlap.questions_changed['without the test conversations'].topic |
+| `cl-q-without-intent` | 152-165 | classifier_overlap.questions_changed['without the test conversations'].intent |
+| `cl-q-without-creative` | 13-20 | classifier_overlap.questions_changed['without the test conversations'].creative |
+| `cl-q-without-gate` | 3-5 | classifier_overlap.questions_changed['without the test conversations'].gate |
+| `cl-q-without-n` | 346 | classifier_overlap.questions_changed['without the test conversations'].n |
+| `cl-t-without-topic` | 224-234 | classifier_overlap.turns_changed['without the test conversations'].topic |
+| `cl-t-without-intent` | 1043-1044 | classifier_overlap.turns_changed['without the test conversations'].intent |
+| `cl-t-without-creative` | 62-78 | classifier_overlap.turns_changed['without the test conversations'].creative |
+| `cl-t-without-n` | 1,969 | classifier_overlap.turns_changed['without the test conversations'].n |
+| `cl-q-noise-topic` | 7-10 | classifier_overlap.questions_changed['retraining noise'].topic |
+| `cl-q-noise-intent` | 63-75 | classifier_overlap.questions_changed['retraining noise'].intent |
+| `cl-q-noise-creative` | 1-4 | classifier_overlap.questions_changed['retraining noise'].creative |
+| `cl-q-noise-gate` | 0-0 | classifier_overlap.questions_changed['retraining noise'].gate |
+| `cl-q-noise-n` | 346 | classifier_overlap.questions_changed['retraining noise'].n |
+| `cl-t-noise-topic` | 93-96 | classifier_overlap.turns_changed['retraining noise'].topic |
+| `cl-t-noise-intent` | 489-560 | classifier_overlap.turns_changed['retraining noise'].intent |
+| `cl-t-noise-creative` | 20-22 | classifier_overlap.turns_changed['retraining noise'].creative |
+| `cl-t-noise-n` | 1,969 | classifier_overlap.turns_changed['retraining noise'].n |
+| `write-s1` | 17 | part_b.costs.S1.write_cost.median_seconds_per_turn |
+| `write-s2` | 50 | part_b.costs.S2.write_cost.median_seconds_per_turn |
+| `write-s3` | 34 | part_b.costs.S3.write_cost.median_seconds_per_turn |
+| `write-s4` | 32 | part_b.costs.S4.write_cost.median_seconds_per_turn |
+| `write-s5` | 17 | part_b.costs.S5.write_cost.median_seconds_per_turn |
+| `write-s6` | 12 | part_b.costs.S6.write_cost.median_seconds_per_turn |
+| `write-s7` | 22 | part_b.costs.S7.write_cost.median_seconds_per_turn |
+| `write-s8` | 42 | part_b.costs.S8.write_cost.median_seconds_per_turn |
+| `write-s9` | 22 | part_b.costs.S9.write_cost.median_seconds_per_turn |
+| `write-a` | 52 | part_b.costs.A.write_cost.median_seconds_per_turn |
+| `write-sw` | 27 | part_b.costs.SW.write_cost.median_seconds_per_turn |
+| `write-lap` | 38 | part_b.costs.LAP.write_cost.median_seconds_per_turn |
+| `write-ice2` | 146 | part_b.costs.ICE2.write_cost.median_seconds_per_turn |
+| `write-b` | 38 | part_b.costs.B.write_cost.median_seconds_per_turn |

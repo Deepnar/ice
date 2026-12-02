@@ -49,6 +49,17 @@ output above 0.75), and a question about a time. The length term was unbounded b
 conversation fetched memory. When the rule says no, ICE searches anyway and admits what it finds if the reranker scores its best
 piece at even odds or better (score at least 0): a \emph{rescue}.
 
+\paragraph{What the classifier was trained on.} The head was trained on \R{cl-rows} prompts: public chat logs (WildChat, ShareGPT, LMSYS), the
+author's own chats (\R{cl-own}), and synthetic and hand-written prompts. Two models of different families labelled each prompt, a third settled
+disagreements, and the labels are topic, intent and context tags. The author's chats include the private test histories: of \R{cl-turns}
+test-history user turns long enough to compare, \R{cl-hit} are in the training set word for word; of the \R{cl-q} evaluation questions,
+\R{cl-qhit} are. We retrained the head without every row of the test conversations (\R{cl-dropped} rows) and compared its
+decisions on the private questions with the shipped head's, beside the same recipe retrained on every row as the noise. The
+fetch decision changes on \R{cl-q-without-gate} of \R{cl-q-without-n} questions (noise \R{cl-q-noise-gate}), the creative flag on
+\R{cl-q-without-creative} (noise \R{cl-q-noise-creative}), the topic tags on \R{cl-q-without-topic} (noise \R{cl-q-noise-topic}) and the intent tags, which weigh the
+retrieval legs before the reranker reorders their candidates, on \R{cl-q-without-intent} (noise \R{cl-q-noise-intent}). Of about \R{cl-candidates} candidates a
+question, 256 are reranked whichever weights are used. The private memory was not read again with the retrained head.
+
 \subsection{Searching}
 \begin{table}[H]\centering\small
 \begin{tabular}{@{}L{2.4cm}L{12.7cm}@{}}\toprule
