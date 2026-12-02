@@ -607,6 +607,32 @@ def locomo_published_table(n):
                       *rows, r"\bottomrule", r"\end{tabular}"])
 
 
+SCA_RULE = {"judged": r"\shortstack[r]{every flag\\counts}", "details": r"\shortstack[r]{names, numbers\\found}",
+            "pairs": r"\shortstack[r]{word pairs\\found}", "nli": r"\shortstack[r]{entailed}",
+            "safe": r"\shortstack[r]{names, numbers\\or entailed}", "core": r"\shortstack[r]{no flag\\counts (ACC)}",
+            "estimate": r"\shortstack[r]{\textbf{estimate}}"}
+
+
+def beam_table(j):
+    """Both BEAM tiers by ability, the better of a tier bold."""
+    ba = j["part_b"]["beam_by_ability"]
+    conds = [k for k in ("full_default", "bare_vector", "long_context") if k in ba["100K"]]
+    rows = []
+    for a in sorted({a for t in ("100K", "500K") for v in ba[t].values() for a in v}, key=lambda a: (a == "all", a)):
+        cells = []
+        for t in ("100K", "500K"):
+            vals = [(lambda v: None if not v or v.get("mean") is None else f"{v['mean']:.3f}")(ba[t][k].get(a)) for k in conds]
+            best = max((float(v) for v in vals if v), default=None)
+            for k, v in zip(conds, vals):
+                c = "--" if v is None else rf"\Best{{{v}}}" if float(v) == best else v
+                cells.append((r"\OursCell " if k == "full_default" else "") + c)
+        rows.append(f"{a.replace('_', ' ')} & " + " & ".join(cells) + r" \\")
+    return "\n".join([r"\begin{tabular}{lrrrrrr}", r"\toprule",
+                      r" & \multicolumn{3}{c}{100K tokens} & \multicolumn{3}{c}{500K tokens} \\", r"\cmidrule(lr){2-4}\cmidrule(lr){5-7}",
+                      r"Ability & ICE & Plain vector & Long context & ICE & Plain vector & Long context \\", r"\midrule",
+                      *rows, r"\bottomrule", r"\end{tabular}"])
+
+
 def appendix_tables(j):
     """Paper 2's appendix: every results table, built straight from ALL_RESULTS.json (the one source),
     never typed. Percentages to one decimal, BEAM's 0-1 scores to three; n in parentheses."""
@@ -633,13 +659,14 @@ def appendix_tables(j):
     for s, suite in SUITE.items():
         out[f"app_sca_band_{s}"] = grid(
             [k for k in COND_ORDER if k in mech[suite]], rules,
-            lambda k, r: pc(mech[suite][k][r]), "System", lambda r: r)
+            lambda k, r: pc(mech[suite][k][r]), "System", lambda r: SCA_RULE[r])
     bt = b["by_type"]
     for s, suite in SUITE.items():
         types = sorted({t for k in COND_ORDER for t in (bt[suite].get(k) or {})})
         out[f"app_by_type_{s}"] = grid(
-            [k for k in COND_ORDER if k in bt[suite]], types,
-            lambda k, t: pc(((bt[suite][k] or {}).get(t) or {}).get("m1")), "System", label)
+            [label(t) for t in types], [k for k in COND_ORDER if k in bt[suite]],
+            lambda t, k: pc(((bt[suite][k] or {}).get(next(x for x in types if label(x) == t)) or {}).get("m1")),
+            "Question type", lambda k: COND_NAME[k])
     sd = b["sca_by_distance"]
     bins = ("<32K", "32K-128K", "128K-512K", ">512K", "no cited turn")
     for s, suite in (("syn", "LSREP synthetic — carries the claims (releasable)"), ("priv", REPORT_SUITE["priv"])):
@@ -649,7 +676,7 @@ def appendix_tables(j):
                                        else f"{pc(v['m1'])} ({v['graded']})")(sd[suite][k].get(x)),
             "System", lambda x: x.replace("<", r"$<$").replace(">", r"$>$"))
     lt = b["longmemeval_by_type"]
-    ltypes = sorted({t for v in lt.values() for t in v})
+    ltypes = sorted({t for v in lt.values() for t in v}, key=lambda t: (t == "all", t))
     out["app_lme_type"] = grid([label(t) for t in ltypes], [k for k in ("full", "bare_vector", "full_context", "all_evidence") if k in lt],
                                lambda t, k: (lambda v: "--" if not v else f"{pc(v['accuracy'])} ({v['n']})")(
                                    lt[k].get(next(x for x in ltypes if label(x) == t))),
@@ -658,13 +685,7 @@ def appendix_tables(j):
     lcats = ("single_hop", "multi_hop", "temporal", "open_domain", "all")
     out["app_locomo_cat"] = grid([k for k in ("full_default", "full_b2000", "bare_vector", "long_context", "mem0", "amem", "graphiti") if k in lc],
                                  lcats, lambda k, t: (lambda v: "--" if not v else pc(v["j"]))(lc[k].get(t)), "System", label)
-    ba = b["beam_by_ability"]
-    for tier in ("100K", "500K"):
-        abil = sorted({a for v in ba[tier].values() for a in v})
-        out[f"app_beam_{tier.lower()}"] = grid(abil, [k for k in ("full_default", "bare_vector", "long_context") if k in ba[tier]],
-                                              lambda a, k: (lambda v: "--" if not v or v.get("mean") is None else f"{v['mean']:.3f}")(ba[tier][k].get(a)),
-                                              "Ability", lambda k: COND_NAME[k])
-        out[f"app_beam_{tier.lower()}"] = out[f"app_beam_{tier.lower()}"].replace("Ability & ", "Ability & ", 1)
+    out["app_beam"] = beam_table(j)
     co = b["costs"]
     out["app_costs"] = grid(list(co), ("full_default", "bare_vector", "long_context", "recent_only", "write"),
                             lambda h, k: (num(co[h]["write_cost"]["median_seconds_per_turn"]) if k == "write"
@@ -706,24 +727,24 @@ def bench_ledger_table(n):
     have = {k for k, *_ in n.rows}
     R = lambda k: f"\\R{{{k}}}" if k in have else "--"
     own = "this study's frame"
-    mem = "retrieved memory only"
+    mem = "memory only"
     rows = [  # (id, needs key, metric, answer prompt, memory shown, answered by, scored by, who ran it, ICE, ICE 2K)
-        ("L1", "locomo-j-ice", "LoCoMo J", own + ", the same for every system", "retrieved memory and recent turns", "Muse Spark 1.2",
-         "Mem0's judge prompt, run by Muse Spark 1.3", "all seven systems, here", "locomo-j-ice", "locomo-j-ice2k"),
-        ("L2", "lsf1-rag-ice", "LoCoMo F1", "Mem0's plain-retrieval prompt", mem, "Muse Spark 1.2", "Mem0's F1 code",
+        ("L1", "locomo-j-ice", "LoCoMo J", own, "memory, recent turns", "Muse Spark 1.2",
+         "Mem0's judge, Muse Spark 1.3", "all seven systems, here", "locomo-j-ice", "locomo-j-ice2k"),
+        ("L2", "lsf1-rag-ice", "LoCoMo F1", "Mem0's plain-retrieval", mem, "Muse Spark 1.2", "Mem0's F1 code",
          "ICE, here", "lsf1-rag-ice", "lsf1-rag-ice2k"),
-        ("L3", "lsf1-zep-ice", "LoCoMo F1", "Mem0's memory-system prompt", mem, "Muse Spark 1.2", "Mem0's F1 code",
+        ("L3", "lsf1-zep-ice", "LoCoMo F1", "Mem0's memory-system", mem, "Muse Spark 1.2", "Mem0's F1 code",
          "ICE, here", "lsf1-zep-ice", "lsf1-zep-ice2k"),
         ("L4", "lsf1-zep4omini-ice", "LoCoMo F1", "as L3", mem, "GPT-4o-mini", "Mem0's F1 code", "ICE, here",
          "lsf1-zep4omini-ice", "lsf1-zep4omini-ice2k"),
-        ("L5", "lj-4omini-ice", "LoCoMo J", "L4's answers", mem, "GPT-4o-mini", "Mem0's judge prompt, run by GPT-4o-mini",
+        ("L5", "lj-4omini-ice", "LoCoMo J", "L4's answers", mem, "GPT-4o-mini", "Mem0's judge, GPT-4o-mini",
          "ICE, here", "lj-4omini-ice", "lj-4omini-ice2k"),
-        ("L6", "lj-41mini-ice2k", "LoCoMo J", "as L3", mem, "GPT-4.1-mini", "Mem0's judge prompt, run by GPT-4.1-mini",
+        ("L6", "lj-41mini-ice2k", "LoCoMo J", "as L3", mem, "GPT-4.1-mini", "Mem0's judge, GPT-4.1-mini",
          "ICE, here", "lj-41mini-ice", "lj-41mini-ice2k"),
-        ("L7", "lj-muse-ice", "LoCoMo J", "L3's answers", mem, "Muse Spark 1.2", "Mem0's judge prompt, run by GPT-4o-mini",
+        ("L7", "lj-muse-ice", "LoCoMo J", "L3's answers", mem, "Muse Spark 1.2", "Mem0's judge, GPT-4o-mini",
          "ICE, here", "lj-muse-ice", "lj-muse-ice2k"),
-        ("M1", "lme-ice", "LongMemEval", own, "as ICE decided (none on 8 questions)", "Muse Spark 1.2",
-         "its judge prompts, run by Muse Spark 1.3", "four settings, here", "lme-ice", None),
+        ("M1", "lme-ice", "LongMemEval", own, "as ICE decided: none on 8", "Muse Spark 1.2",
+         "its judge prompts, Muse Spark 1.3", "four settings, here", "lme-ice", None),
         ("M1b", "lmeown-shown", "LongMemEval", own, "shown on all 100", "Muse Spark 1.2", "as M1", "ICE, here", "lmeown-shown", None),
         ("M2", "lmeoff-ice", "LongMemEval", "LongMemEval's own", "memory only; shown on all 100", "GPT-4o-mini",
          "its official judge, GPT-4o", "ICE, here", "lmeoff-ice", "lmeoff-ice2k"),
@@ -734,15 +755,17 @@ def bench_ledger_table(n):
         ("M5", "lmemuse-decided", "LongMemEval", "M1's answers", "as ICE decided", "Muse Spark 1.2", "its official judge, GPT-4o",
          "ICE, here", "lmemuse-decided", None)]
     body, last = [], None
-    for rid, need, metric, *mid, ice, ice2k in rows:
+    for rid, need, metric, prompt, shown, answered, scored, _run, ice, ice2k in rows:     # who ran it is in the caption
         if need not in have:
             continue
-        if last and rid[0] != last:
-            body.append(r"\midrule")
+        if rid[0] != last:
+            body += ([r"\midrule"] if last else []) + [r"\multicolumn{8}{@{}l}{\emph{" + metric.split()[0] + r"}}\\"]
         last = rid[0]
-        body.append(" & ".join([rf"\SetupRow{{{rid}}}", metric, *mid, R(ice) if ice in have else "--", (R(ice2k) if ice2k else "--")]) + r" \\")
-    return "\n".join([r"\renewcommand{\arraystretch}{1.18}\begin{tabular}{@{}llL{3.3cm}L{3.0cm}lL{3.4cm}L{2.0cm}rr@{}}", r"\toprule",
-                      r" & Metric & Answer prompt & Memory shown & Answered by & Scored by & Run & ICE & ICE, 2K \\", r"\midrule",
+        body.append(" & ".join([rf"\SetupRow{{{rid}}}", (metric.split() + ["accuracy"])[1], prompt, shown, answered, scored,
+                                R(ice) if ice in have else "--", (R(ice2k) if ice2k else "--")]) + r" \\")
+    return "\n".join([r"\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}"
+                      r"\begin{tabular}{@{}llL{3.1cm}L{2.75cm}lL{3.2cm}rr@{}}", r"\toprule",
+                      r" & Metric & Answer prompt & Memory shown & Answered by & Scored by & ICE & ICE, 2K \\", r"\midrule",
                       *body, r"\bottomrule", r"\end{tabular}"])
 
 
@@ -828,11 +851,11 @@ MARKS = {
     "failure_taxonomy_syn": ("col", {1: "min"}, (), {"& Misses &": r"& Misses $\downarrow$ &"}),
     "failure_taxonomy_priv": ("col", {1: "min"}, (), {"& Misses &": r"& Misses $\downarrow$ &"}),
     "app_sca_band_syn": ("col", "max", (), {}), "app_sca_band_priv": ("col", "max", (), {}),
-    "app_by_type_syn": ("col", "max", (), {}), "app_by_type_priv": ("col", "max", (), {}),
+    "app_by_type_syn": ("row", "max", (), {}), "app_by_type_priv": ("row", "max", (), {}),
     "app_distance_syn": ("col", "max", (), {}), "app_distance_priv": ("col", "max", (), {}),
     "app_lme_type": ("row", "max", ("Oracle (evidence only)",), {}),
     "app_locomo_cat": ("col", "max", (), {}),
-    "app_acc_history": ("row", "max", (), {}), "app_beam_100k": ("row", "max", (), {}), "app_beam_500k": ("row", "max", (), {}),
+    "app_acc_history": ("row", "max", (), {}), 
     "app_costs": ("row", None, (), {}),
     "locomo_published": ("col", {}, (), {}), "locomo_4omini": ("col", {}, (), {}),
 }
@@ -904,6 +927,11 @@ def main():
            r"\PackageError{numbers}{Unknown result key `#1'}{Run generate_numbers.py or fix the key.}\fi}",
            r"\makeatother"]
     tex += [rf"\expandafter\def\csname res@{k}\endcsname{{{v}}}" for k, v, _, _ in n.rows]
+    # \RA{key}: a signed result without its sign, for sentences whose verb carries the direction ("falls 8.6 points")
+    tex += [r"\providecommand{\RA}[1]{\ifcsname abs@#1\endcsname\csname abs@#1\endcsname\else"
+            r"\PackageError{numbers}{No unsigned key `#1'}{Only signed differences have one.}\fi}"]
+    tex += [rf"\expandafter\def\csname abs@{k}\endcsname{{{pl[1:]}}}" for k, _, pl, _ in n.rows
+            if re.fullmatch(r"[+-][\d.,]+", pl)]
     md = ["# Papers 2 and 3 — every number (generated; do not edit)", "",
           f"From `experiments/final/results/ALL_RESULTS.json` (generated {j['generated']}, commit `{j['commit']}`, v3). "
           "In the papers: `\\R{key}`.", "", "| key | value | source |", "|---|---|---|"]
@@ -915,7 +943,7 @@ def main():
     if cloud_2k_table(n):
         tabs["cloud_2k"], tabs["app_cloud_2k"] = cloud_2k_table(n), cloud_2k_history_table(j)
     plain = {k: pl for k, _, pl, _ in n.rows}
-    unknown = set(tabs) - set(MARKS) - {"app_decision", "app_decay", "bench_ledger", "cloud_2k", "app_cloud_2k", "fig_distance"}   # ICE only, or marked where built
+    unknown = set(tabs) - set(MARKS) - {"app_decision", "app_decay", "bench_ledger", "cloud_2k", "app_cloud_2k", "app_beam", "fig_distance"}   # ICE only, or marked where built
     if unknown:
         raise ValueError(f"tables without a marking rule: {sorted(unknown)}")
     tabs = {k: mark_table(k, b, plain) if k in MARKS else b for k, b in tabs.items()}

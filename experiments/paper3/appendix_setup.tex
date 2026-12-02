@@ -4,41 +4,43 @@
 % Sources: experiments/z2/profiles.py, experiments/lme/cloud_provider.py, src/api/config.py at
 % v3-z3-freeze, experiments/synth/generate.py, experiments/final/baselines/{run_baseline.py,lsrep.py,
 % pyproject.toml,uv.lock,AMEM.json}, docs/specs/Z4_LSREP_MEMORY_SYSTEMS.md §3-§6, git log of the plans.
+\needspace{14\baselineskip}
 \section{Every model and external component}\label{app:models}
-\begin{table}[h]\centering\footnotesize
-\begin{tabular}{@{}L{3.6cm}L{4.7cm}L{4.9cm}@{}}\toprule
-Role & Model or component & Identifier, version and settings\\\midrule
-\multicolumn{3}{@{}l}{\emph{Answering and grading}}\\
+{\footnotesize
+\begin{longtable}{@{}L{3.9cm}L{4.4cm}L{6.2cm}@{}}
+\caption{Every model and external component used, by role. Claude Haiku 5.5 both wrote the synthetic
+plans and questions and served as the cross-family judge on a sample; it wrote no reference answer, which
+the plans determine.}\label{tab:models}\\
+\toprule Role & Model or component & Identifier, version and settings\\\midrule\endfirsthead
+\toprule Role & Model or component & Identifier, version and settings\\\midrule\endhead
+\bottomrule\endlastfoot
+\addlinespace\multicolumn{3}{@{}l}{\emph{Answering and grading}}\\
 Answering, every condition & Muse Spark 1.2 & \texttt{muse-spark-1.2-contributor}, temperature 0, output cap 16{,}000 tokens\\
 Judge of record & Muse Spark 1.3 & \texttt{muse-spark-1.3-contributor}, temperature 0\\
 Cross-family judge (sample) & Claude Haiku 5.5 & \texttt{claude-haiku-5-5} (the provider fixes its temperature)\\
 Second answering model (subset) & GPT-6 Luna & \texttt{gpt-6-luna}, temperature 0\\
-\multicolumn{3}{@{}l}{\emph{Building the synthetic suite}}\\
+\addlinespace\multicolumn{3}{@{}l}{\emph{Building the synthetic suite}}\\
 Plans and question phrasing & Claude Haiku 5.5 & each plan checked by \texttt{experiments/synth/plans.py}; questions by \texttt{phrase.py}\\
 Simulated user & MiMo-V2.6-Flash & \texttt{mimo-v2.6-flash}, plain text, thinking off\\
 Simulated assistant; turn checker & DeepSeek V4.1 Flash & \texttt{deepseek-v4.1-flash}, thinking off; the checker in JSON mode\\
-\multicolumn{3}{@{}l}{\emph{Building the private references}}\\
+\addlinespace\multicolumn{3}{@{}l}{\emph{Building the private references}}\\
 Fact ledger, never-said questions, forward walk & DeepSeek V4.1 Flash and MiMo-V2.6-Flash & each writes, the other checks; no tie-break model\\
-\multicolumn{3}{@{}l}{\emph{ICE v3 (tag \texttt{v3-z3-freeze})}}\\
+\addlinespace\multicolumn{3}{@{}l}{\emph{ICE v3 (tag \texttt{v3-z3-freeze})}}\\
 Embedder (also plain vector search) & Qwen3-Embedding-0.6B & \texttt{Qwen/Qwen3-Embedding-0.6B}\\
 Reranker & Qwen3-Reranker-0.6B & \texttt{Qwen/Qwen3-Reranker-0.6B}, revision \texttt{e61197e}\\
 Background model (writing, maintenance) & Gemma 4 E4B & \texttt{gemma4:e4b} on Ollama, thinking off\\
-Claim support (entailment) & DeBERTa-v3-large NLI~\citep{he2023debertav3,laurer2022debertanli} & \texttt{MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli}\\
+Claim support (entailment) & DeBERTa-v3-large NLI~\citep{he2023debertav3,laurer2022debertanli} & \texttt{MoritzLaurer/\allowbreak DeBERTa-v3-large-\allowbreak mnli-fever-anli-ling-wanli}\\
 Entity mentions & NuNER Zero & \texttt{numind/NuNER\_Zero}\\
 Classifier & ICE's head over the embedder & checkpoint \texttt{ice\_classifier\_v4\_schema2.pt}, 27 sigmoid outputs\\
-\multicolumn{3}{@{}l}{\emph{The other memory systems (\cref{app:systems})}}\\
+\addlinespace\multicolumn{3}{@{}l}{\emph{The other memory systems (\cref{app:systems})}}\\
 Their model & Gemma 4 E4B & \texttt{gemma4:e4b} as tag \texttt{gemma4-e4b-z4} with a 131{,}072-token window, temperature 0, thinking off\\
 Their embedders & nomic-embed-text; all-MiniLM-L6-v2 & Graphiti and Mem0 via Ollama; A-Mem on CPU\\
-\multicolumn{3}{@{}l}{\emph{Checks of the instrument}}\\
+\addlinespace\multicolumn{3}{@{}l}{\emph{Checks of the instrument}}\\
 Mechanical claim rule & DeBERTa-v3-large NLI; GLiNER & as above; \texttt{urchade/gliner\_large-v2.1}\\
-Second sort of advice questions & Nemotron 3.5 Lightning & \texttt{NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF:Q4\_0}, local\\
-\multicolumn{3}{@{}l}{\emph{Infrastructure}}\\
-Model server; store & Ollama; PostgreSQL with pgvector & Ollama 0.32.13; \texttt{pgvector/pgvector:pg16}\\\bottomrule
-\end{tabular}
-\caption{Every model and external component used, by role. Claude Haiku 5.5 both wrote the synthetic
-plans and questions and served as the cross-family judge on a sample; it wrote no reference answer, which
-the plans determine.}\label{tab:models}
-\end{table}
+Second sort of advice questions & Nemotron 3.5 Lightning & \texttt{NVIDIA-Nemotron-3.5-\allowbreak Lightning-30B-A3B-\allowbreak GGUF:Q4\_0}, local\\
+\addlinespace\multicolumn{3}{@{}l}{\emph{Infrastructure}}\\
+Model server; store & Ollama; PostgreSQL with pgvector & Ollama 0.32.13; \texttt{pgvector/pgvector:pg16}\\
+\end{longtable}}
 
 \section{The three memory systems, exactly as run}\label{app:systems}
 Each system keeps its memory its own way: it ingests the conversation and searches its store as its own

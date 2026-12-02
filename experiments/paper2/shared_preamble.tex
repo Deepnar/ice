@@ -4,6 +4,13 @@
 \usepackage{caption}
 \usepackage{array}
 \usepackage{ragged2e}
+\usepackage{float}      % [H]: an appendix table stays under its own heading
+\usepackage{adjustbox}
+\usepackage{needspace}
+% a table at its own size, shrunk only when it is wider than the page (never stretched)
+% rows of wrapped text need air between them
+\newcommand{\AiryRows}{\renewcommand{\arraystretch}{1.12}}
+\newcommand{\Fit}[1]{\adjustbox{max width=\linewidth}{#1}}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 \usetikzlibrary{patterns,arrows.meta,positioning,fit,backgrounds,calc}

@@ -16,7 +16,7 @@ SUSPECT = re.compile(r"(?<![\w\\.])(\d{1,3}(?:\{?,\}?\d{3})+|\d+\.\d+|\d+(?:\.\d
 
 def strip(tex):
     tex = re.sub(r"(?<!\\)%.*", "", tex)                                # comments
-    tex = re.sub(r"\\R\{[^}]*\}", "", tex)                               # generated results
+    tex = re.sub(r"\\RA?\{[^}]*\}", "", tex)                               # generated results
     tex = re.sub(r"\\(label|ref|cref|Cref|cite[pt]?|eqref|input|include|url|href|includegraphics)(\[[^\]]*\])?\{[^}]*\}", "", tex)
     tex = re.sub(r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}", "", tex, flags=re.S)
     tex = re.sub(r"[0-9.]+(cm|mm|pt|em|ex|in|\\columnwidth|\\textwidth|\\linewidth)", "", tex)

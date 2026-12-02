@@ -24,8 +24,8 @@ def secrets():
 
 
 def build(paper, main):
-    src, out = ROOT / "experiments" / paper, ROOT / "experiments" / paper / "anon"
-    out.mkdir(exist_ok=True)
+    src, out = ROOT / "experiments" / paper, ROOT / "experiments" / paper / "anon" / "source"
+    out.mkdir(parents=True, exist_ok=True)
     for f in [*src.glob("*.tex"), src / "references.bib"]:
         shutil.copy(f, out / f.name)
     shutil.copytree(src / "generated", out / "generated", dirs_exist_ok=True)
@@ -43,7 +43,7 @@ def build(paper, main):
         e = re.sub(r"\n\s*(eprint|archivePrefix|primaryClass|url|doi)\s*=[^\n]*", "", e)
         bib = bib.replace(m.group(0), e)
     (out / "references.bib").write_text(bib)
-    subprocess.run(["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", f"{main}.tex"], cwd=out,
+    subprocess.run(["latexmk", "-pdf", "-g", "-interaction=nonstopmode", "-halt-on-error", f"{main}.tex"], cwd=out,
                    stdout=subprocess.DEVNULL, check=True)
     pdf = out / f"{main}.pdf"
     text = subprocess.run(["pdftotext", str(pdf), "-"], capture_output=True, text=True, check=True).stdout
@@ -52,8 +52,8 @@ def build(paper, main):
     left = sorted(w for w in secrets() if w.lower() in (text + meta).lower() or w in raw)
     if left:
         raise SystemExit(f"{pdf}: still identifies the author: {len(left)} word(s) of the author block, e.g. {left[0][:3]}...")
-    final = out / f"{main}_anonymous.pdf"
-    shutil.copy(pdf, final)
+    final = out.parent / f"{main}_anonymous.pdf"        # the one PDF to read; its source and build files stay in source/
+    shutil.move(pdf, final)
     return final
 
 

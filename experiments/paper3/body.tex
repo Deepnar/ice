@@ -283,8 +283,8 @@ only that turn. \Cref{sec:instrument} measures how far this check can be trusted
 \paragraph{Controls} are judged blind against the recent-only answer to the same prompt, in both orders.
 
 \subsection{The measures}\label{sec:measures}
-\begin{table}[t]\centering\small
-\begin{tabular}{@{}L{2.6cm}L{9.6cm}@{}}\toprule
+\begin{table}[t]\centering\small\AiryRows
+\begin{tabular}{@{}L{2.6cm}L{12.2cm}@{}}\toprule
 Measure & What it counts\\\midrule
 ACC & accuracy: share of answers the judge calls fully correct (partial counts as wrong; uncertain is never credited)\\
 SCA & supported current accuracy: correct, no outdated value, no invented claim, and a decline when the thing was never said\\
@@ -480,8 +480,8 @@ its own family's answers than the cross-family judge does, beyond the same gap o
 answers---is \R{crossjudge-effect} points (\R{crossjudge-effect-ci}), so no family leniency is detectable. A second
 answering model (GPT-6 Luna) answered a subset of three histories, 19 to 25 paired questions each; that is
 too few to detect a difference, and none was. How much the answering model matters showed later: the same saved
-prompts of one system, answered by a quantised local model, lost \R{localans-syn-diff} ACC points on the
-synthetic suite and \R{localans-priv-diff} on the private suite~\citep{sonar2026ice}. This is why every
+prompts of one system, answered by a quantised local model, lost \RA{localans-syn-diff} ACC points on the
+synthetic suite and \RA{localans-priv-diff} on the private suite~\citep{sonar2026ice}. This is why every
 condition shares one answering model of record.
 
 \subsection{A blind human check of the judge}\label{sec:inst-human}
@@ -676,43 +676,46 @@ remain checkable through the confidential access above.
 \bibliography{\PaperBib}
 
 \appendix
+\AiryRows
 \section{The pre-registration's revisions}\label{app:revisions}
-\begin{table}[h]\centering\small
-\begin{tabular}{@{}rL{1.9cm}L{10.2cm}@{}}\toprule
-Rev. & When & What changed, and why\\\midrule
-3 & before any answer & the judge's rubric decides a grade by REQUIRED alone; extra details go to the claim check\\
-4 & before any answer & ICE2, the continuation of an earlier technical history, joins the private suite\\
-5 & before any answer & the memory decision is measured (MDM, MDF, NMH, POS); LoCoMo is never dropped\\
-6 & before any answer & the claim check sees dates; a minute-dated claim is decided by the clock, then on that turn only\\
-7 & before any answer & BEAM is judged by BEAM's own protocol, verbatim\\
-8 & before any answer & the claim check, the never-said check and the forward walk read every message whole, as overlapping passages\\
-9 & before any answer & the local phase starts during the external feedback window; the briefing gates the cloud phase\\
-10 & before any answer & S9 also reads the full system with a memory-use sentence in its system prompt (exploratory)\\
-11 & before any answer & blind integrity checks during the local phase\\
-12 & before any answer & from external feedback: SCA's parts reported beside SCA; a blind, stratified human check of the judge\\
-13 & before any grade & cloud answering may start before the feedback window closes; grading waits for it\\
-14 & before any LongMemEval answer & a question asked on its history's last day is asked just after the replayed history\\
-15 & before any grade & the cloud work runs in a fixed order of importance; nothing is dropped\\
-16 & recorded as run & a deviation kept: one memory system's library ran at its default temperature, not 0\\
-17 & before any grade & the feedback window closes when no answer is left to run; answering before grading\\
-18 & after a setup fault & one memory system's baseline is re-run with optional pieces its library uses when present\\
-19 & before the re-run & how revision 18's re-run is kept identical to the first run except the fix\\
-20 & before any call & the two second-model checks: a second answering model and a cross-family judge\\
-21 & before results read & a grading fault: synthetic answer keys reached the judge without their passages; every synthetic grade redone\\
-22 & \textbf{after results opened} & a claim-check fault found by the human check; an LLM re-check failed its validation and was closed; SCA reported as a band\\
-23 & \textbf{after results opened} & exploratory: the companion system on LoCoMo with Mem0's short-answer prompt, scored by F1 and BLEU-1, as a reference point beside published numbers\\
-24 & \textbf{after results opened} & exploratory: the companion system's saved prompts answered by a local model, to measure the answering model's share\\
-25 & \textbf{after results opened} & exploratory: the same at a 2,000-token memory budget\\
-26 & \textbf{after results opened} & exploratory: LongMemEval with its own answer prompt and official judge; Mem0's LoCoMo judge run by GPT-4o-mini\\
-27 & \textbf{after results opened} & exploratory: LoCoMo at the 2K budget answered and judged by GPT-4.1-mini\\
-28 & \textbf{after results opened} & exploratory: revision 23's answers judged by GPT-4o-mini\\
-29 & \textbf{after results opened} & exploratory: ICE and plain vector search at the same 2,000-token memory budget, answered by the model of record\\
-30 & \textbf{after results opened} & exploratory: the model of record's LongMemEval answers under the official judge\\\bottomrule
-\end{tabular}
+{\small
+\begin{longtable}{@{}rL{14.2cm}@{}}
 \caption{Every change to the pre-registered protocol after it was frozen, in order (revisions 1--2 preceded the freeze). Revisions 25--30 were each written down
-before their own results existed.}
-\label{tab:revisions}
-\end{table}
+before their own results existed.}\label{tab:revisions}\\
+\toprule Rev. & What changed, and why\\\midrule\endfirsthead
+\toprule Rev. & What changed, and why\\\midrule\endhead
+\bottomrule\endlastfoot
+\multicolumn{2}{@{}l}{\emph{Before the results were opened} (before any answer, unless the entry says otherwise)}\\
+3 & the judge's rubric decides a grade by REQUIRED alone; extra details go to the claim check\\
+4 & ICE2, the continuation of an earlier technical history, joins the private suite\\
+5 & the memory decision is measured (MDM, MDF, NMH, POS); LoCoMo is never dropped\\
+6 & the claim check sees dates; a minute-dated claim is decided by the clock, then on that turn only\\
+7 & BEAM is judged by BEAM's own protocol, verbatim\\
+8 & the claim check, the never-said check and the forward walk read every message whole, as overlapping passages\\
+9 & the local phase starts during the external feedback window; the briefing gates the cloud phase\\
+10 & S9 also reads the full system with a memory-use sentence in its system prompt (exploratory)\\
+11 & blind integrity checks during the local phase\\
+12 & from external feedback: SCA's parts reported beside SCA; a blind, stratified human check of the judge\\
+13 & \emph{(before any grade)} cloud answering may start before the feedback window closes; grading waits for it\\
+14 & \emph{(before any LongMemEval answer)} a question asked on its history's last day is asked just after the replayed history\\
+15 & \emph{(before any grade)} the cloud work runs in a fixed order of importance; nothing is dropped\\
+16 & \emph{(recorded as run)} a deviation kept: one memory system's library ran at its default temperature, not 0\\
+17 & \emph{(before any grade)} the feedback window closes when no answer is left to run; answering before grading\\
+18 & \emph{(after a setup fault)} one memory system's baseline is re-run with optional pieces its library uses when present\\
+19 & \emph{(before the re-run)} how revision 18's re-run is kept identical to the first run except the fix\\
+20 & \emph{(before any call)} the two second-model checks: a second answering model and a cross-family judge\\
+21 & \emph{(before results read)} a grading fault: synthetic answer keys reached the judge without their passages; every synthetic grade redone\\
+\addlinespace\multicolumn{2}{@{}l}{\emph{After the results were opened}}\\
+22 & a claim-check fault found by the human check; an LLM re-check failed its validation and was closed; SCA reported as a band\\
+23 & exploratory: the companion system on LoCoMo with Mem0's short-answer prompt, scored by F1 and BLEU-1, as a reference point beside published numbers\\
+24 & exploratory: the companion system's saved prompts answered by a local model, to measure the answering model's share\\
+25 & exploratory: the same at a 2,000-token memory budget\\
+26 & exploratory: LongMemEval with its own answer prompt and official judge; Mem0's LoCoMo judge run by GPT-4o-mini\\
+27 & exploratory: LoCoMo at the 2K budget answered and judged by GPT-4.1-mini\\
+28 & exploratory: revision 23's answers judged by GPT-4o-mini\\
+29 & exploratory: ICE and plain vector search at the same 2,000-token memory budget, answered by the model of record\\
+30 & exploratory: the model of record's LongMemEval answers under the official judge\\
+\end{longtable}}
 
 \section{How the synthetic suite was written}\label{app:synthbuild}
 \paragraph{How the text was generated.} Text is generated turn by turn by two models from different
@@ -742,8 +745,8 @@ asking a detail the plan never planted, a value the generated text changed that 
 know---which \cref{sec:inst-questions} reports with their effect.
 
 \section{The eight pitfalls}\label{app:pitfalls}
-\begin{table}[h]\centering\small
-\begin{tabular}{@{}L{4.6cm}L{8.6cm}@{}}\toprule
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{4.8cm}L{10.2cm}@{}}\toprule
 Pitfall~\citep{sonar2026lsrep} & How LSREP as run answers it\\\midrule
 Crediting a mechanism that never ran & each part switched off on questions built to need it (S9), and the
 mechanism audit (MFA) per part\\
@@ -767,13 +770,13 @@ each.}\label{tab:pitfalls}
 \end{table}
 
 \section{Public benchmarks in their own scoring}\label{app:public}
-\begin{table}[h]\centering
-\resizebox{\linewidth}{!}{\input{generated/tables/bench_ledger.tex}}
+\begin{table}[H]\centering
+\Fit{\footnotesize\input{generated/tables/bench_ledger.tex}}
 \caption{\textbf{What produced every LoCoMo and LongMemEval number of ICE in this paper and its companion.} Every row was run in this
-study. LoCoMo: categories 1--4, 1{,}540 questions. LongMemEval: 100 of the 500 questions of its S setting, so $\pm$ about 7 points.
+study. \emph{Memory} is the retrieved memory; a judge is a prompt and the model that ran it. \Setup{L1} and \Setup{M1} were also run for other systems; the other rows are ICE only. LoCoMo: categories 1--4, 1{,}540 questions. LongMemEval: 100 of the 500 questions of its S setting, so $\pm$ about 7 points.
 Compare rows only where they differ in one column.}\label{tab:ledger}
 \end{table}
-\begin{table}[h]\centering\small
+\begin{table}[H]\centering\small
 \input{generated/tables/locomo.tex}
 \caption{LoCoMo (Mem0's protocol, categories 1--4): judge score J, word-overlap F1 and BLEU-1, and mean
 prompt tokens. \textbf{Source:} every system run in this study, set-up \Setup{L1}. J is judged by this study's judge model, so it is not an official score; F1 and BLEU-1 are
@@ -783,8 +786,8 @@ near zero because the answers are long (\cref{sec:conditions}).}\label{tab:locom
 \input{appendix_setup.tex}
 
 \section{Terms}\label{app:terms}
-\begin{table}[h]\centering\small
-\begin{tabular}{@{}L{3.4cm}L{9.6cm}@{}}\toprule
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{3.4cm}L{11.6cm}@{}}\toprule
 Term & Meaning here\\\midrule
 Answering model, judge \emph{of record} & the one model whose answers, and the one judge whose verdicts, every number rests on unless the text names another\\
 Exploratory & decided or analysed after the results were opened; never one of the primary tests\\
@@ -803,7 +806,7 @@ Suite & the synthetic histories S1--S7 and S9 together, or the private histories
 \input{appendix_prompts.tex}
 
 \section{Condition names in the released code}\label{app:names}
-\begin{table}[h]\centering\small
+\begin{table}[H]\centering\small
 \begin{tabular}{@{}ll@{}}\toprule
 In this paper & In the released harness and results\\\midrule
 ICE as it runs & \texttt{full\_default}\\

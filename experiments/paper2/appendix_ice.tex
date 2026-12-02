@@ -5,8 +5,8 @@ This appendix describes the evaluated system at its frozen tag, part by part, wi
 lists the settings under their names in the code. \Cref{tab:ice-off} lists what exists in the code and was switched off.
 
 \subsection{Stores}
-\begin{table}[h]\centering\small
-\begin{tabular}{@{}L{2.5cm}L{10.6cm}@{}}\toprule
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{2.5cm}L{12.6cm}@{}}\toprule
 Store & One record holds\\\midrule
 Episodic turns & the user message and its reply verbatim, when they were said and stored, a 1024-dimension embedding of the turn, a decay score, how often it was shown\\
 Excerpts & overlapping windows of a long turn, each with its own embedding, so part of a long turn can be found and shown\\
@@ -50,8 +50,8 @@ conversation fetched memory. When the rule says no, ICE searches anyway and admi
 piece at even odds or better (score at least 0): a \emph{rescue}.
 
 \subsection{Searching}
-\begin{table}[h]\centering\small
-\begin{tabular}{@{}L{2.4cm}L{10.7cm}@{}}\toprule
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{2.4cm}L{12.7cm}@{}}\toprule
 Leg & What it searches and how it ranks\\\midrule
 Facts & three lists over current facts---keyword, meaning, and facts about entities named in the message---merged by reciprocal rank; up to 64. A fact that replaced another shows the earlier value inline. Entities it finds add their other names to the keyword search\\
 Keyword & full-text search of turns, up to 100\\
@@ -87,8 +87,8 @@ run the decay (every 90 minutes), topic clustering (30 minutes) and its merging 
 (2 hours), and the maintenance agent, which lets the background model settle open conflicts and duplicate entities from a fixed
 list of answers and does nothing when it is unsure (12 hours); most also run when a sitting ends.
 
-\begin{table}[h]\centering\small
-\begin{tabular}{@{}L{5.2cm}L{7.9cm}@{}}\toprule
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{6.2cm}L{8.9cm}@{}}\toprule
 Switched off in the evaluated system & Why\\\midrule
 Turn summaries in place of turns & reading them lowered accuracy in development; they are still written\\
 Learned procedures & about a quarter unfaithful to their source in development, no measurable gain\\
@@ -101,7 +101,7 @@ A cap on pieces per earlier conversation & no limit was kept\\\bottomrule
 \caption{Parts that exist in the code and reached no evaluated prompt.}\label{tab:ice-off}
 \end{table}
 
-\begin{table}[h]\centering\footnotesize
+\begin{table}[H]\centering\footnotesize
 \begin{tabular}{@{}ll@{\hspace{2em}}ll@{}}\toprule
 Setting & Value & Setting & Value\\\midrule
 \texttt{ltm\_decision\_threshold} & 0.5 & \texttt{retrieval\_rrf\_k} & 60\\
