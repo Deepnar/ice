@@ -486,6 +486,13 @@ COND_NAME = {"full_default": "ICE", "bare_vector": "Plain vector", "long_context
 MEM0_TABLE1_F1 = {"Mem0": (38.72, 28.64, 47.65, 48.93), "Mem0 (graph)": (38.09, 24.32, 49.27, 51.55),
                   "Zep": (35.74, 19.37, 49.56, 42.00), "LangMem": (35.51, 26.04, 40.91, 30.75),
                   "OpenAI memory": (34.30, 20.09, 39.31, 14.04), "A-Mem (re-run)": (20.76, 9.22, 33.34, 35.40)}
+# The answering model as the paper states it (verified 2026-12-02, §2.1, §2.2, §3.3): GPT-4o-mini is named for
+# Mem0 ("All language model operations"), Mem0g's extractors, LangMem and the OpenAI-memory baseline; for Zep
+# and the A-Mem re-run the paper names none (its evaluation code answers every baseline with one MODEL
+# setting, README example gpt-4o-mini) — shown as "not stated".
+MEM0_TABLE1_MODEL = {"Mem0": "GPT-4o-mini (all operations)", "Mem0 (graph)": "GPT-4o-mini (extraction)",
+                     "Zep": "none named", "LangMem": "GPT-4o-mini (its LLM)",
+                     "OpenAI memory": "GPT-4o-mini (role unclear)", "A-Mem (re-run)": "none named"}
 
 
 def locomo_published_table(n):
@@ -494,13 +501,13 @@ def locomo_published_table(n):
     have = {k for k, *_ in n.rows}
     R = lambda k: f"\\R{{{k}}}" if k in have else "--"
     rows = [f"ICE (this study) & {R('lsf1-zep-ice-singlehop')} & {R('lsf1-zep-ice-multihop')} & "
-            f"{R('lsf1-zep-ice-opendomain')} & {R('lsf1-zep-ice-temporal')} & Muse Spark 1.2 \\\\",
+            f"{R('lsf1-zep-ice-opendomain')} & {R('lsf1-zep-ice-temporal')} & Muse Spark 1.2 (answering) \\\\",
             f"ICE, 2K budget (this study) & {R('lsf1-zep-ice2k-singlehop')} & {R('lsf1-zep-ice2k-multihop')} & "
-            f"{R('lsf1-zep-ice2k-opendomain')} & {R('lsf1-zep-ice2k-temporal')} & Muse Spark 1.2 \\\\", r"\midrule"]
-    rows += [f"{name} (published) & " + " & ".join(f"{v:.2f}" for v in vals) + r" & GPT-4o-mini \\"
+            f"{R('lsf1-zep-ice2k-opendomain')} & {R('lsf1-zep-ice2k-temporal')} & Muse Spark 1.2 (answering) \\\\", r"\midrule"]
+    rows += [f"{name} (published) & " + " & ".join(f"{v:.2f}" for v in vals) + f" & {MEM0_TABLE1_MODEL[name]} " + "\\\\"
              for name, vals in MEM0_TABLE1_F1.items()]
     return "\n".join([r"\begin{tabular}{lrrrrl}", r"\toprule",
-                      r"System & Single-hop & Multi-hop & Open-domain & Temporal & Answering model \\", r"\midrule",
+                      r"System & Single-hop & Multi-hop & Open-domain & Temporal & Model the paper names \\", r"\midrule",
                       *rows, r"\bottomrule", r"\end{tabular}"])
 
 

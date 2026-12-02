@@ -39,7 +39,7 @@ Entries inherited from paper 1's bibliography are verified the first time papers
 
 | mem02025evaluation | evaluation/prompts.py at commit aae5989: answer prompt rule "The answer should be less than 5-6 words"; metrics folder present | gh api repos/mem0ai/mem0/contents/evaluation/prompts.py?ref=aae5989 | 2026-12-02 |
 
-| chhikara2025mem0 (Table 1 values) | F1 per category for Mem0, Mem0 graph, Zep, LangMem, OpenAI, A-Mem re-run, as printed; answering model GPT-4o-mini (Section 2.1); no overall F1 published; adversarial category excluded | https://arxiv.org/html/2504.19413 (v1), read in full via web fetch | 2026-12-02 |
+| chhikara2025mem0 (Table 1 values) | F1 per category for Mem0, Mem0 graph, Zep, LangMem, OpenAI, A-Mem re-run, as printed; answering model: GPT-4o-mini stated for Mem0 (§2.1 'All language model operations'), Mem0g's extractors (§2.2), LangMem and the OpenAI-memory baseline (§3.3); NOT stated for Zep, RAG, full-context or the A-Mem re-run (code: one MODEL setting for all, README example gpt-4o-mini); judge model never named; rows LoCoMo/ReadAgent/MemoryBank/MemGPT/A-Mem are 'previously benchmarked' with no per-row source; no overall F1 published; adversarial category excluded | https://arxiv.org/html/2504.19413 (v1), read in full via web fetch | 2026-12-02 |
 | mem02025evaluation (prompts) | ANSWER_PROMPT_ZEP used by evaluation/src/zep/search.py, ANSWER_PROMPT by memzero and langmem, rag.py's own PROMPT for the RAG baseline | gh api, mem0ai/mem0 @ aae5989 | 2026-12-02 |
 
 Not yet verified (inherited from paper 1; verify before citing): every other paper-1 entry.
