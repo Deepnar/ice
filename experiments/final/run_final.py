@@ -468,37 +468,44 @@ def local_2k_stages(replays, asks_of):
                   needs=("local-2k-answers",))]
 
 
-def locomo_short_stages():
+def locomo_short_stages(variant="rag"):
     """ICE on LoCoMo with Mem0's short-answer protocol (maintainer 2026-12-02; post-FINAL, ICE only, pre-
-    registration revision 23): FINAL's saved ICE retrievals re-answered with Mem0's plain-retrieval prompt
-    verbatim (experiments/final/locomo_short.py), F1 / BLEU-1 by Mem0's code, no judge — an external
-    reference point beside published LoCoMo numbers, not a matched comparison. New folders only:
-    short-read-LOCOMO-* (prompts), cloud-answers-LOCOMO-short-* (Muse 1.2), short-grade-LOCOMO-* (scores)."""
+    registration revision 23): FINAL's saved ICE retrievals re-answered with a Mem0 answer prompt verbatim
+    (experiments/final/locomo_short.py) — variant "rag": its plain-retrieval prompt (first run); "zep": its
+    memory-system prompt for one memory block, the one its published Table 1 gave Zep (second run) — F1 /
+    BLEU-1 by Mem0's code, no judge. An external reference point beside published LoCoMo numbers, not a
+    matched comparison. New folders only (short-read-LOCOMO-*, cloud-answers-LOCOMO-{short,zep}-*,
+    short-grade-LOCOMO-*). One key / more workers: ICE_KEY_LINES, ICE_ANSWER_WORKERS on the command."""
     import glob
+    from experiments.final import locomo_short as LS
     script = "experiments/final/locomo_short.py"
     run = ROOT / "logs/final-run-main"
     lk = [k for k in LOCOMO]
     sid = lambda k: k.removeprefix("LOCOMO-")
+    tag = "short" if variant == "rag" else variant
     n_questions = lambda k: sum(1 for f in glob.glob(str(run / f"local-read-{k}/units/full_default/*.json"))
                                 if json.loads(Path(f).read_text())["ask"].get("kind", "question") == "question")
-    build = [Once(f"prep-locomo-short-{sid(k)}", f"LoCoMo short-answer prompts {sid(k)}",
-                  [run / f"short-read-LOCOMO-{sid(k)}" / "build.json"],
-                  (lambda s=sid(k): subprocess.run([sys.executable, script, "build", "--sid", s], cwd=ROOT, check=True)),
+    build = [Once(f"prep-locomo-{tag}-{sid(k)}", f"LoCoMo {tag} prompts {sid(k)}",
+                  [LS.short_dir(sid(k), variant) / "build.json"],
+                  (lambda s=sid(k): subprocess.run([sys.executable, script, "build", "--sid", s, "--variant", variant],
+                                                   cwd=ROOT, check=True)),
                   inputs=[run / f"local-read-{k}" / "units" / "full_default"]) for k in lk]
-    answer = [Z.Answers(f"LOCOMO-short-{sid(k)}", key=f"cloud-answers-LOCOMO-short-{sid(k)}",
-                        title=f"answers LoCoMo short {sid(k)}", units_key=f"short-read-LOCOMO-{sid(k)}",
-                        needs=(f"prep-locomo-short-{sid(k)}",), planned=max(1, 2 * n_questions(k)),
+    answer = [Z.Answers(f"LOCOMO-{tag}-{sid(k)}", key=LS.answers_dir(sid(k), variant).name,
+                        title=f"answers LoCoMo {tag} {sid(k)}", units_key=LS.short_dir(sid(k), variant).name,
+                        needs=(f"prep-locomo-{tag}-{sid(k)}",), planned=max(1, 2 * n_questions(k)),
                         conditions=("full_default", "full_b2000")) for k in lk]
-    score = [Once(f"score-locomo-short-{sid(k)}", f"LoCoMo short-answer F1 / BLEU-1 {sid(k)}",
-                  [run / f"short-grade-LOCOMO-{sid(k)}" / "report.json"],
-                  (lambda s=sid(k): subprocess.run([sys.executable, script, "score", "--sid", s], cwd=ROOT, check=True)))
+    score = [Once(f"score-locomo-{tag}-{sid(k)}", f"LoCoMo {tag} F1 / BLEU-1 {sid(k)}",
+                  [LS.grade_dir(sid(k), variant) / "report.json"],
+                  (lambda s=sid(k): subprocess.run([sys.executable, script, "score", "--sid", s, "--variant", variant],
+                                                   cwd=ROOT, check=True)))
              for k in lk]
-    return [Group("prep-locomo-short", "LoCoMo short answers: Mem0's prompt over ICE's saved retrievals (local)",
+    what = "Mem0's plain-retrieval prompt" if variant == "rag" else "Mem0's memory-system prompt (Zep's)"
+    return [Group(f"prep-locomo-{tag}", f"LoCoMo {tag} answers: {what} over ICE's saved retrievals (local)",
                   build, "files"),
-            Group("cloud-answers-LOCOMO-short", "LoCoMo short answers: ICE, Muse 1.2 (cloud)", answer, "answers",
-                  needs=("prep-locomo-short",)),
-            Group("score-locomo-short", "LoCoMo short answers: F1 / BLEU-1, Mem0's code (local, no judge)", score,
-                  "files", needs=("cloud-answers-LOCOMO-short",))]
+            Group(f"cloud-answers-LOCOMO-{tag}", f"LoCoMo {tag} answers: ICE, Muse 1.2 (cloud)", answer, "answers",
+                  needs=(f"prep-locomo-{tag}",)),
+            Group(f"score-locomo-{tag}", f"LoCoMo {tag} answers: F1 / BLEU-1, Mem0's code (local, no judge)", score,
+                  "files", needs=(f"cloud-answers-LOCOMO-{tag}",))]
 
 
 def recheck_stages():
@@ -1327,6 +1334,7 @@ def final_stages(limit=None):
     # ── post-FINAL exploratory: ICE answered fully locally (Nemotron), graded by Muse
     cloud += local_answer_stages()
     cloud += locomo_short_stages()
+    cloud += locomo_short_stages("zep")
     cloud += local_2k_stages(replays, asks_of)
     return out + local + cloud
 

@@ -1,6 +1,6 @@
 # ALL RESULTS — FINAL (LSREP, LongMemEval-S, LoCoMo, BEAM) and Z4 (Mem0, A-Mem, Graphiti)
 
-Generated 2026-12-02 at commit `e18a6cd` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
+Generated 2026-12-02 at commit `bc9a17f` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
 
 Grades: judge Muse 1.3, rubric grade-2 (correct / partial / incorrect / uncertain; ACC counts only 'correct'); synthetic grades re-graded with SOURCES filled (pre-registration revision 21). Second-model checks: GPT-6 Luna answers, Claude Haiku 5.5 judges (revision 20).
 
@@ -29,7 +29,7 @@ Run parameters, models and corpora: docs/PROVENANCE.md. What was decided before 
 - **Part C** — added after the results were opened: C1 repeated asks · C2 style invariance S1 vs S8 · C3 S9 parts on every measure · C4 accuracy per conversation, all systems
 - **Part D** — the judge checked by hand: D1 grades · D2 claim checker · D3 SCA calibrated · D4 never-said advice questions · D5 wrong references
 - **Part E** — still open
-- **Part F** — added 2026-12-02: F1 how the synthetic suite was generated · F2 memory-system run record · F3 LoCoMo answer length · F4 ICE answered locally · F5 LoCoMo short answers
+- **Part F** — added 2026-12-02: F1 how the synthetic suite was generated · F2 memory-system run record · F3 LoCoMo answer length · F4 ICE answered locally · F5 LoCoMo short answers (plain-retrieval prompt) · F6 (memory-system prompt)
 
 # Part A — the pre-registered report and its additions
 
@@ -1863,9 +1863,9 @@ ICE's saved FINAL prompts (full_default) answered by Nemotron 3.5 Lightning 30B-
 | synthetic (S1–S7, S9) | 1039 | 88.9 | 70.5 | -18.5 | -22.9 … -16.3 | 2.63e-36 | 33 / 225 | 32 | 2 |
 | private (A, SW, LAP, ICE2, B) | 330 | 62.7 | 29.4 | -33.3 | -36.6 … -24.1 | 1.21e-25 | 9 / 119 | 5 | 13 |
 
-## F5. ICE on LoCoMo with Mem0's short-answer protocol (revision 23; external reference point)
+## F5. ICE on LoCoMo with Mem0's short-answer protocol — its plain-retrieval prompt (revision 23; external reference point)
 
-FINAL's saved ICE retrievals re-answered by Muse 1.2 with Mem0's plain-retrieval prompt verbatim (mem0ai/mem0 evaluation/src/rag.py @ aae5989); F1 / BLEU-1 by Mem0's code, no judge; categories 1–4. Comparable with published LoCoMo F1 in scoring and data, not in answering model.
+FINAL's saved ICE retrievals re-answered by Muse 1.2 with Mem0's plain-retrieval prompt (evaluation/src/rag.py), verbatim (mem0ai/mem0 evaluation @ aae5989); F1 / BLEU-1 by Mem0's code, no judge; categories 1–4. Comparable with published LoCoMo F1 in scoring and data, not in answering model.
 
 | condition | category | n | F1 | BLEU-1 |
 |---|---|---|---|---|

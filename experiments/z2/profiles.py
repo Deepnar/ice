@@ -187,14 +187,28 @@ def per_key():
     return n
 
 
+def active_key_lines():
+    """KEY_LINES, or only those named in ICE_KEY_LINES (comma-separated, e.g. PROBE_API_KEY_2) — a lane can
+    run on one key while another is spent (maintainer 2026-12-02)."""
+    raw = os.environ.get("ICE_KEY_LINES", "").strip()
+    if not raw:
+        return KEY_LINES
+    picked = tuple(x.strip() for x in raw.split(",") if x.strip())
+    unknown = [x for x in picked if x not in KEY_LINES]
+    if unknown or not picked:
+        raise ValueError(f"ICE_KEY_LINES={raw}: each one of {', '.join(KEY_LINES)}")
+    return picked
+
+
 def _key_lines(path):
-    """{line name: key} for the uncommented, non-blank KEY_LINES in the .env file at `path`."""
+    """{line name: key} for the uncommented, non-blank active key lines in the .env file at `path`."""
+    lines = active_key_lines()
     keys = {}
     if path.is_file():
         for raw in path.read_text().splitlines():
             name, sep, value = raw.strip().partition("=")
             value = value.strip().strip('"').strip("'")
-            if sep and name.strip() in KEY_LINES and value:
+            if sep and name.strip() in lines and value:
                 keys[name.strip()] = value
     return keys
 

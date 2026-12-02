@@ -31,7 +31,7 @@ def test_build_never_overwrites_different_content(tmp_path, monkeypatch):
                 checkpoint=1, stage=dict(prompt_messages=[{"role": "user", "content": L.CONTEXT_HEADER + "\nev"}]))
     (src / "a.json").write_text(json.dumps(unit))
     monkeypatch.setattr(L, "read_dir", lambda sid: tmp_path / "read")
-    monkeypatch.setattr(L, "short_dir", lambda sid: tmp_path / "short")
+    monkeypatch.setattr(L, "short_dir", lambda sid, variant="rag": tmp_path / "short")
     monkeypatch.setattr(L, "CONDITIONS", ("full_default",))
     monkeypatch.setattr(L, "ROOT", tmp_path)
     assert L.build("x")["full_default"] == dict(units=1, empty_context=0)
@@ -40,3 +40,28 @@ def test_build_never_overwrites_different_content(tmp_path, monkeypatch):
     out.write_text(out.read_text().replace("Where?", "Changed?"))
     with pytest.raises(SystemExit):
         L.build("x")
+
+
+def test_zep_variant_is_mem0s_memory_prompt_pinned():
+    text = L.zep_prompt()                                   # raises if the file is not the pinned prompt
+    assert "Always convert relative time references to specific dates" in text
+    assert "The answer should be less than 5-6 words." in text
+    msgs = L.zep_messages("When?", "CTX")
+    assert [m["role"] for m in msgs] == ["system"]          # zep/search.py: one system message
+    assert msgs[0]["content"] == text.replace("{{memories}}", "CTX").replace("{{question}}", "When?")
+
+
+def test_variants_write_separate_folders():
+    assert L.short_dir("conv-26") != L.short_dir("conv-26", "zep")
+    assert L.answers_dir("conv-26").name == "cloud-answers-LOCOMO-short-conv-26"
+    assert L.answers_dir("conv-26", "zep").name == "cloud-answers-LOCOMO-zep-conv-26"
+    assert L.grade_dir("conv-26", "zep").name == "short-grade-LOCOMO-zep-conv-26"
+
+
+def test_key_lines_and_workers_overrides(monkeypatch):
+    from experiments.z2 import profiles
+    monkeypatch.setenv("ICE_KEY_LINES", "PROBE_API_KEY_2")
+    assert profiles.active_key_lines() == ("PROBE_API_KEY_2",)
+    monkeypatch.setenv("ICE_KEY_LINES", "NOT_A_KEY")
+    with pytest.raises(ValueError):
+        profiles.active_key_lines()

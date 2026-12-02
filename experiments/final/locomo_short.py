@@ -50,6 +50,28 @@ SYSTEM = ("You are a helpful assistant that can answer "
 PROMPT = "\n# Question: \n{QUESTION}\n\n# Context: \n{CONTEXT}\n\n# Short answer:\n"   # trailing spaces as in rag.py
 
 
+# Mem0's memory-system prompt for a single memory block (evaluation/prompts.py ANSWER_PROMPT_ZEP @ aae5989,
+# Apache-2.0), verbatim in mem0_answer_prompt_zep.txt and pinned here; sent as ONE system message at
+# temperature 0, the raw reply scored (evaluation/src/zep/search.py answer_question). The prompt Mem0's
+# published Table 1 gave its memory systems (Zep; Mem0/LangMem got the two-speaker ANSWER_PROMPT): it
+# converts relative dates and asks for under 5-6 words. Revision 23, second run (maintainer 2026-12-02).
+ZEP_FILE = Path(__file__).with_name("mem0_answer_prompt_zep.txt")
+ZEP_SHA256 = "95b8170c30bb86f0e6819cd4846e6e3cd24c9a82030f90dbe36c880b522b92fc"
+VARIANTS = ("rag", "zep")
+
+
+def zep_prompt():
+    text = ZEP_FILE.read_text()
+    if hashlib.sha256(text.encode()).hexdigest() != ZEP_SHA256:
+        raise SystemExit(f"{ZEP_FILE} is not the pinned Mem0 prompt")
+    return text
+
+
+def zep_messages(question, context):
+    """Jinja's render(memories=..., question=...) of a template with no other syntax == plain replacement."""
+    return [{"role": "system", "content": zep_prompt().replace("{{memories}}", context).replace("{{question}}", question)}]
+
+
 def evidence(messages):
     """ICE's retrieved memory as given to the answerer: the evidence message's text after the header;
     '' when the read retrieved nothing (no evidence pair in the prompt)."""
@@ -69,22 +91,22 @@ def read_dir(sid):
     return RUN / f"local-read-LOCOMO-{sid}"
 
 
-def short_dir(sid):
-    return RUN / f"short-read-LOCOMO-{sid}"
+def short_dir(sid, variant="rag"):
+    return RUN / (f"short-read-LOCOMO-{sid}" if variant == "rag" else f"short-read-LOCOMO-{variant}-{sid}")
 
 
-def answers_dir(sid):
-    return RUN / f"cloud-answers-LOCOMO-short-{sid}"
+def answers_dir(sid, variant="rag"):
+    return RUN / (f"cloud-answers-LOCOMO-short-{sid}" if variant == "rag" else f"cloud-answers-LOCOMO-{variant}-{sid}")
 
 
-def grade_dir(sid):
-    return RUN / f"short-grade-LOCOMO-{sid}"
+def grade_dir(sid, variant="rag"):
+    return RUN / (f"short-grade-LOCOMO-{sid}" if variant == "rag" else f"short-grade-LOCOMO-{variant}-{sid}")
 
 
-def build(sid):
+def build(sid, variant="rag"):
     """Writes one short-answer unit per saved ICE read (question asks only), same file name and ask, the
     prompt replaced. Returns counts. Refuses to overwrite a unit whose content would differ."""
-    src, dst = read_dir(sid), short_dir(sid)
+    src, dst = read_dir(sid), short_dir(sid, variant)
     if not src.exists():
         raise SystemExit(f"{src} missing — FINAL's LoCoMo read is the input")
     counts = {c: dict(units=0, empty_context=0) for c in CONDITIONS}
@@ -98,8 +120,12 @@ def build(sid):
                        history=unit.get("history"), question_time=unit.get("question_time"), policy=POLICY,
                        source_unit=str(path.relative_to(ROOT)),
                        source_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
-                       stage=dict(prompt_messages=short_messages(unit["ask"]["question"], context),
+                       variant=variant,
+                       stage=dict(prompt_messages=(short_messages if variant == "rag" else zep_messages)(
+                                      unit["ask"]["question"], context),
                                   context_chars=len(context)))
+            if variant == "zep":                     # one provider cache session per conversation: the
+                new["stage"]["cache_session"] = f"locomo-zep-{sid}"   # long fixed instruction prefix is shared
             out = dst / "units" / cond / path.name
             text = json.dumps(new, indent=1, ensure_ascii=False) + "\n"
             if out.exists():
@@ -110,11 +136,11 @@ def build(sid):
                 out.write_text(text)
             counts[cond]["units"] += 1
             counts[cond]["empty_context"] += not context
-    (dst / "build.json").write_text(json.dumps(dict(policy=POLICY, sid=sid, counts=counts), indent=1) + "\n")
+    (dst / "build.json").write_text(json.dumps(dict(policy=POLICY, sid=sid, variant=variant, counts=counts), indent=1) + "\n")
     return counts
 
 
-def score(sid):
+def score(sid, variant="rag"):
     """F1 and BLEU-1 (Mem0's code, experiments/locomo/grade.py) of every complete answer, per condition;
     no judge. Writes short-grade-LOCOMO-<id>/short-grades.jsonl and report.json."""
     from experiments.locomo.grade import bleu1, contexts, f1, load_nltk
@@ -122,7 +148,7 @@ def score(sid):
            for o in json.loads((ROOT / f"logs/final-locomo/{sid}/occurrences.json").read_text())}
     load_nltk()
     rows = []
-    for unit, answer in contexts(short_dir(sid), answers_dir(sid)):
+    for unit, answer in contexts(short_dir(sid, variant), answers_dir(sid, variant)):
         o = occ.get(unit["ask"]["id"])
         if o is None or o.get("category") not in (1, 2, 3, 4):
             continue
@@ -135,7 +161,7 @@ def score(sid):
         rows.append(dict(key=key, condition=unit["condition"], category=o["type"], status="graded",
                          f1=round(f1(answer["text"], gold), 4), bleu1=round(bleu1(answer["text"], gold), 4),
                          words=len(answer["text"].split())))
-    out = grade_dir(sid)
+    out = grade_dir(sid, variant)
     out.mkdir(parents=True, exist_ok=True)
     (out / "short-grades.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
     report = {}
@@ -145,7 +171,7 @@ def score(sid):
                             f1=round(statistics.fmean(r["f1"] for r in g), 4) if g else None,
                             bleu1=round(statistics.fmean(r["bleu1"] for r in g), 4) if g else None,
                             median_words=statistics.median(r["words"] for r in g) if g else None)
-    (out / "report.json").write_text(json.dumps(dict(policy=POLICY, sid=sid, by_condition=report), indent=1) + "\n")
+    (out / "report.json").write_text(json.dumps(dict(policy=POLICY, sid=sid, variant=variant, by_condition=report), indent=1) + "\n")
     return report
 
 
@@ -153,8 +179,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("action", choices=("build", "score"))
     parser.add_argument("--sid", required=True, help="a LoCoMo conversation id, e.g. conv-26")
+    parser.add_argument("--variant", choices=VARIANTS, default="rag",
+                        help="rag: Mem0's plain-retrieval prompt; zep: its memory-system prompt (single memory block)")
     args = parser.parse_args()
-    print(json.dumps(build(args.sid) if args.action == "build" else score(args.sid), indent=1))
+    print(json.dumps(build(args.sid, args.variant) if args.action == "build" else score(args.sid, args.variant), indent=1))
     return 0
 
 

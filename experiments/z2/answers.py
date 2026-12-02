@@ -31,6 +31,7 @@ Built for a long unattended run:
 import argparse
 import hashlib
 import json
+import os
 import sys
 import threading
 import time
@@ -419,6 +420,11 @@ def main() -> int:
         role = args.answerer.split(":", 1)[1] if args.answerer.startswith("cloud:") else args.answerer
         answerer = Answerer(role)
         cap, workers = OUTPUT_TOKENS.get(role, OUTPUT_TOKENS["muse12"]), WORKERS.get(role, WORKERS["muse12"])
+        raw = os.environ.get("ICE_ANSWER_WORKERS", "").strip()      # a lane's override (1-16), e.g. one key, twice the workers
+        if raw:
+            if not raw.isdigit() or not 1 <= int(raw) <= 16:
+                raise ValueError(f"ICE_ANSWER_WORKERS={raw}: one of 1-16")
+            workers = int(raw)
         status = run(args.units, args.out, generate=answerer.generate, meta=dict(metadata(role), output_tokens=cap),
                      reload_env=answerer.refresh, workers=workers, pace=role == "luna", output_tokens=cap,
                      conditions=args.conditions.split(",") if args.conditions else None,

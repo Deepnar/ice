@@ -1091,7 +1091,7 @@ def locomo_answer_length():
     import statistics
     words = [len(json.loads(x)["text"].split())
              for f in sorted((ROOT / "logs" / "final-run-main").glob("cloud-answers-LOCOMO-*/answers.jsonl"))
-             if "-short-" not in f.parent.name                    # FINAL's answers only, not revision 23's
+             if "-short-" not in f.parent.name and "-zep-" not in f.parent.name   # FINAL's answers only, not revision 23's
              for x in f.read_text().splitlines()
              if x.strip() and json.loads(x).get("finish") == "complete" and json.loads(x).get("text")]
     gold = []
@@ -1103,12 +1103,14 @@ def locomo_answer_length():
                 gold=len(gold), gold_median_words=statistics.median(gold) if gold else None)
 
 
-def locomo_short():
+def locomo_short(variant="rag"):
     """Revision 23: ICE on LoCoMo with Mem0's short-answer protocol — F1 / BLEU-1 by Mem0's code over all 10
-    conversations (short-grade-LOCOMO-*/short-grades.jsonl), pooled and by LoCoMo category, per condition."""
+    conversations, pooled and by LoCoMo category, per condition. variant "rag": Mem0's plain-retrieval prompt
+    (short-grade-LOCOMO-conv-*); "zep": its memory-system prompt (short-grade-LOCOMO-zep-conv-*)."""
     import statistics
     from collections import defaultdict
-    rows = [json.loads(x) for f in sorted(FINAL.glob("short-grade-LOCOMO-*/short-grades.jsonl"))
+    pattern = "short-grade-LOCOMO-conv-*/short-grades.jsonl" if variant == "rag" else f"short-grade-LOCOMO-{variant}-conv-*/short-grades.jsonl"
+    rows = [json.loads(x) for f in sorted(FINAL.glob(pattern))
             for x in f.read_text().splitlines() if x.strip()]
     out = {}
     for cond in ("full_default", "full_b2000"):
@@ -1168,7 +1170,7 @@ def local_answerer():
     return out
 
 
-def part_f(gen, runs, la, loc, ls=None):
+def part_f(gen, runs, la, loc, ls=None, lz=None):
     """Part F (2026-12-02): the generation record of the synthetic suite, the memory systems' run record,
     why LoCoMo's F1 is near zero, and ICE answered locally — the papers cite these."""
     md = ["# Part F — added 2026-12-02 (records behind the papers)", "",
@@ -1198,13 +1200,18 @@ def part_f(gen, runs, la, loc, ls=None):
         md.append(f"| {name} | {x['pairs']} | {100 * x['cloud_acc']:.1f} | {100 * x['local_acc']:.1f} | {100 * x['diff']:+.1f} | "
                   f"{100 * ci[0]:+.1f} … {100 * ci[1]:+.1f} | {x['p']:.3g} | {x['local_better']} / {x['local_worse']} | "
                   f"{x['local_outdated']} | {x['local_ungraded']} |")
-    if ls:
-        md += ["", "## F5. ICE on LoCoMo with Mem0's short-answer protocol (revision 23; external reference point)", "",
-               "FINAL's saved ICE retrievals re-answered by Muse 1.2 with Mem0's plain-retrieval prompt verbatim "
-               "(mem0ai/mem0 evaluation/src/rag.py @ aae5989); F1 / BLEU-1 by Mem0's code, no judge; categories 1–4. "
+    for label, block, prompt in (("F5", ls, "plain-retrieval prompt (evaluation/src/rag.py)"),
+                                 ("F6", lz, "memory-system prompt for one memory block (prompts.py ANSWER_PROMPT_ZEP, "
+                                            "the prompt its Table 1 gave Zep; converts relative dates)")):
+        if not block:
+            continue
+        md += ["", f"## {label}. ICE on LoCoMo with Mem0's short-answer protocol — its {prompt.split(' (')[0]} "
+                   "(revision 23; external reference point)", "",
+               f"FINAL's saved ICE retrievals re-answered by Muse 1.2 with Mem0's {prompt}, verbatim "
+               "(mem0ai/mem0 evaluation @ aae5989); F1 / BLEU-1 by Mem0's code, no judge; categories 1–4. "
                "Comparable with published LoCoMo F1 in scoring and data, not in answering model.", "",
                "| condition | category | n | F1 | BLEU-1 |", "|---|---|---|---|---|"]
-        for cond, x in ls.items():
+        for cond, x in block.items():
             name = "ICE" if cond == "full_default" else "ICE, 2K budget"
             md.append(f"| {name} | all (median {x['median_words']} words; ungraded {x['ungraded']}) | {x['all']['n']} | "
                       f"{100 * x['all']['f1']:.1f} | {100 * x['all']['bleu1']:.1f} |")
@@ -1262,19 +1269,19 @@ def main():
         "D4 never-said advice questions · D5 wrong references",
         "- **Part E** — still open",
         "- **Part F** — added 2026-12-02: F1 how the synthetic suite was generated · F2 memory-system run record · "
-        "F3 LoCoMo answer length · F4 ICE answered locally · F5 LoCoMo short answers", ""]
+        "F3 LoCoMo answer length · F4 ICE answered locally · F5 LoCoMo short answers (plain-retrieval prompt) · F6 (memory-system prompt)", ""]
     body = head + ["# Part A — the pre-registered report and its additions", "",
                    "## A1. final-report (report.py)", "", demote(reports["final-report"][0], 2), "",
                    "## A2. final-results-extra (results_extra.py)", "", demote(reports["final-results-extra"][0], 2), "",
                    "## A3. final-sca-recheck (sca_recheck.py)", "", demote(reports["final-sca-recheck"][0], 2), ""]
-    gen, runs, la, loc, ls = (synthetic_generation(), memory_system_runs(), locomo_answer_length(), local_answerer(),
-                              locomo_short())
-    body += md_b + md_c + md_d + part_f(gen, runs, la, loc, ls)
+    gen, runs, la, loc, ls, lz = (synthetic_generation(), memory_system_runs(), locomo_answer_length(), local_answerer(),
+                                  locomo_short(), locomo_short("zep"))
+    body += md_b + md_c + md_d + part_f(gen, runs, la, loc, ls, lz)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "ALL_RESULTS.md").write_text("\n".join(body) + "\n")
     (OUT / "ALL_RESULTS.json").write_text(json.dumps(dict(
         generated=date.today().isoformat(), commit=commit, version="v3",
-        part_a={n: j for n, (_, j) in reports.items()}, part_b=b, part_c=c, part_d=d, datasets=datasets(), synthetic_generation=gen, memory_system_runs=runs, locomo_answer_length=la, local_answerer=loc, locomo_short=ls), indent=1, ensure_ascii=False) + "\n")
+        part_a={n: j for n, (_, j) in reports.items()}, part_b=b, part_c=c, part_d=d, datasets=datasets(), synthetic_generation=gen, memory_system_runs=runs, locomo_answer_length=la, local_answerer=loc, locomo_short=ls, locomo_short_zep=lz), indent=1, ensure_ascii=False) + "\n")
     print(OUT / "ALL_RESULTS.md")
 
 
