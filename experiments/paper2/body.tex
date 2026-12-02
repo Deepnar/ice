@@ -320,6 +320,20 @@ agreed with the judge on \R{human-agree}\% (Cohen's $\kappa$~\citep{cohen1960kap
 Leaving out the never-said questions that ask for advice raises every system's ACC by a similar amount and
 changes no comparison.
 
+\subsection{With a local answering model}\label{sec:local}
+Every part of ICE runs on the user's machine; in the evaluation, the answering model did not. To see the
+whole stack local, ICE's own saved prompts were answered again by a quantised local model (NVIDIA
+Nemotron 3.5 Lightning 30B-A3B, 4-bit, thinking off, temperature 0) on the same laptop GPU, and graded by
+the judge of record. This was decided after the results were opened and is exploratory. The memory is
+identical, so only the answering model differs. On the synthetic suite ACC falls from
+\R{localans-syn-cloud}\% to \R{localans-syn-local}\% (\R{localans-syn-diff} points, \R{localans-syn-ci},
+\R{localans-syn-n} pairs); on the private suite from \R{localans-priv-cloud}\% to \R{localans-priv-local}\%
+(\R{localans-priv-diff}, \R{localans-priv-ci}). The local model loses answers whose evidence was in its
+prompt---\R{localans-syn-worse} synthetic questions the cloud model got right and it did not, against
+\R{localans-syn-better} the other way---and gives an outdated value more often (\R{localans-syn-outdated}
+answers). A fully local stack works end to end on one laptop, at a measured cost that comes from the
+answering model, not from memory.
+
 \section{Where ICE fails}\label{sec:fails}
 % Failure taxonomy with counts (experiments/paper_shared/failure_taxonomy.py), with examples.
 \begin{table}[t]\centering\small

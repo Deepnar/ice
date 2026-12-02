@@ -220,6 +220,17 @@ def build(j):
         for m, short in (("m1", "acc"), ("m2", "scajudged")):
             if x.get(m):
                 n.test(f"decay-{h.lower()}-{short}", x[m], f"part_b.decay.{h}.{m}")
+    for suite, x in (j.get("local_answerer") or {}).items():   # ICE answered locally (post-FINAL, exploratory)
+        s_ = "syn" if suite.startswith("synthetic") else "priv"
+        src = f"local_answerer['{suite}']"
+        n.pct(f"localans-{s_}-cloud", x["cloud_acc"], src + ".cloud_acc")
+        n.pct(f"localans-{s_}-local", x["local_acc"], src + ".local_acc")
+        n.diff(f"localans-{s_}-diff", x["diff"], src + ".diff")
+        n.interval(f"localans-{s_}-ci", x["ci95"], src + ".ci95")
+        n.int(f"localans-{s_}-n", x["pairs"], src + ".pairs")
+        n.int(f"localans-{s_}-worse", x["local_worse"], src + ".local_worse")
+        n.int(f"localans-{s_}-better", x["local_better"], src + ".local_better")
+        n.int(f"localans-{s_}-outdated", x["local_outdated"], src + ".local_outdated")
     la = j.get("locomo_answer_length") or {}
     if la.get("answer_median_words") is not None:
         n.int("locomo-answer-words", round(la["answer_median_words"]), "locomo_answer_length.answer_median_words")

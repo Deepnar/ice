@@ -360,8 +360,8 @@ its own.
 Every choice above---data, conditions, measures, tests, detectable differences and handling rules---was
 written down before the first answer of the final run and frozen with the system's code. The protocol
 changed twenty times after that, each change dated and recorded with its reason before the results it
-affects were read, except the last, which is marked as made after the results were opened
-(\cref{tab:revisions}, \cref{app:revisions}).
+affects were read, except the last, which is marked as made after the results were opened; two later
+additions, both exploratory, are marked the same way (\cref{tab:revisions}, \cref{app:revisions}).
 
 \section{What it sees that static benchmarks miss}\label{sec:sees}
 % Plan (docs/PUBLISHING.md WRITING PLAN, paper 3 §4): rank/scale changes; past the window; updates;
@@ -501,7 +501,10 @@ family. It agreed with the judge of record on \R{crossjudge-agree}\% of the firs
 its own family's answers than the cross-family judge does, beyond the same gap on the other family's
 answers---is \R{crossjudge-effect} points (\R{crossjudge-effect-ci}), so no family leniency is detectable. A second
 answering model (GPT-6 Luna) answered a subset of three histories, 19 to 25 paired questions each; that is
-too few to detect a difference, and none was.
+too few to detect a difference, and none was. How much the answering model matters showed later: the same saved
+prompts of one system, answered by a quantised local model, lost \R{localans-syn-diff} ACC points on the
+synthetic suite and \R{localans-priv-diff} on the private suite~\citep{sonar2026ice}. This is why every
+condition shares one answering model of record.
 
 \subsection{A blind human check of the judge}\label{sec:inst-human}
 The author graded a blind, stratified sample of 162 answers: 54 from each of ICE, plain vector search and
@@ -665,7 +668,9 @@ Rev. & When & What changed, and why\\\midrule
 19 & before the re-run & how revision 18's re-run is kept identical to the first run except the fix\\
 20 & before any call & the two second-model checks: a second answering model and a cross-family judge\\
 21 & before results read & a grading fault: synthetic answer keys reached the judge without their passages; every synthetic grade redone\\
-22 & \textbf{after results opened} & a claim-check fault found by the human check; an LLM re-check failed its validation and was closed; SCA reported as a band\\\bottomrule
+22 & \textbf{after results opened} & a claim-check fault found by the human check; an LLM re-check failed its validation and was closed; SCA reported as a band\\
+23 & \textbf{after results opened} & exploratory: the companion system on LoCoMo with Mem0's short-answer prompt, scored by F1 and BLEU-1, as a reference point beside published numbers\\
+24 & \textbf{after results opened} & exploratory: the companion system's saved prompts answered by a local model, to measure the answering model's share\\\bottomrule
 \end{tabular}
 \caption{Every change to the pre-registered protocol after it was frozen, in order (revisions 1--2 preceded the freeze).}
 \label{tab:revisions}

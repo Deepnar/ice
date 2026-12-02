@@ -411,6 +411,14 @@ wherever it is used.
   published LoCoMo F1, not in answering model (published runs used their own), so it is reported as a
   reference point beside published numbers, never as a ranking.
 
+**Revision 24 — recorded 2026-12-02 for the maintainer's decision of 2026-12-01, AFTER FINAL's results were
+opened and BEFORE this run's: ICE answered locally, exploratory.** ICE's saved FINAL prompts
+(`full_default`, every LSREP history) answered by NVIDIA Nemotron 3.5 Lightning 30B-A3B (GGUF Q4_0, local
+Ollama, num_ctx 49,152, thinking off — it looped at temperature 0 with thinking on — temperature 0) and
+graded by the judge of record, verdicts only (ACC; no claim check). Runner stages `local-ice-answers`,
+`grade-local-ice`. Reported beside FINAL's cloud answers on the same questions (ALL_RESULTS F4); same
+memory, different answerer; never a primary test.
+
 ## 1. The system and the data are frozen
 - ICE at the commit recorded at freeze (after Z2's fix pass and the D9 simplification pass).
 - Datasets (how they are reported: §3, revised 2026-10-28): LSREP private — A, SW, LAP, ICE2 (held out; ICE2 added in revision 4)

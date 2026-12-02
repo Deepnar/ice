@@ -4,3 +4,4 @@
 40,000  # ICE setting default at the freeze: context_budget_max
 20%     # development measurement (docs/ICE_Architecture.md §6.7): the old token estimate's overcount on prose
 1.68    # development measurement (docs/ICE_Architecture.md §6.7): the old estimate's undercount factor on ICE's stamped format
+3.5     # a model name (NVIDIA Nemotron 3.5 Lightning, the local answering model)

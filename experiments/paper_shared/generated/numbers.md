@@ -1,6 +1,6 @@
 # Papers 2 and 3 — every number (generated; do not edit)
 
-From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit `bc8e903`, v3). In the papers: `\R{key}`.
+From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit `7f53daf`, v3). In the papers: `\R{key}`.
 
 | key | value | source |
 |---|---|---|
@@ -590,6 +590,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit 
 | `decay-s9-scajudged-p` | 0.51 | part_b.decay.S9.m2 |
 | `decay-s9-scajudged-n` | 270 | part_b.decay.S9.m2 |
 | `decay-s9-scajudged-detect` | 9.4 | part_b.decay.S9.m2.detectable |
+| `localans-syn-cloud` | 88.9 | local_answerer['synthetic (S1–S7, S9)'].cloud_acc |
+| `localans-syn-local` | 70.5 | local_answerer['synthetic (S1–S7, S9)'].local_acc |
+| `localans-syn-diff` | -18.5 | local_answerer['synthetic (S1–S7, S9)'].diff |
+| `localans-syn-ci` | [-22.9, -16.3] | local_answerer['synthetic (S1–S7, S9)'].ci95 |
+| `localans-syn-n` | 1,039 | local_answerer['synthetic (S1–S7, S9)'].pairs |
+| `localans-syn-worse` | 225 | local_answerer['synthetic (S1–S7, S9)'].local_worse |
+| `localans-syn-better` | 33 | local_answerer['synthetic (S1–S7, S9)'].local_better |
+| `localans-syn-outdated` | 32 | local_answerer['synthetic (S1–S7, S9)'].local_outdated |
+| `localans-priv-cloud` | 62.7 | local_answerer['private (A, SW, LAP, ICE2, B)'].cloud_acc |
+| `localans-priv-local` | 29.4 | local_answerer['private (A, SW, LAP, ICE2, B)'].local_acc |
+| `localans-priv-diff` | -33.3 | local_answerer['private (A, SW, LAP, ICE2, B)'].diff |
+| `localans-priv-ci` | [-36.6, -24.1] | local_answerer['private (A, SW, LAP, ICE2, B)'].ci95 |
+| `localans-priv-n` | 330 | local_answerer['private (A, SW, LAP, ICE2, B)'].pairs |
+| `localans-priv-worse` | 119 | local_answerer['private (A, SW, LAP, ICE2, B)'].local_worse |
+| `localans-priv-better` | 9 | local_answerer['private (A, SW, LAP, ICE2, B)'].local_better |
+| `localans-priv-outdated` | 5 | local_answerer['private (A, SW, LAP, ICE2, B)'].local_outdated |
 | `locomo-answer-words` | 286 | locomo_answer_length.answer_median_words |
 | `locomo-gold-words` | 3 | locomo_answer_length.gold_median_words |
 | `gen-turns` | 4,900 | synthetic_generation (summed over S1-S9).turns |

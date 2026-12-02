@@ -1091,6 +1091,7 @@ def locomo_answer_length():
     import statistics
     words = [len(json.loads(x)["text"].split())
              for f in sorted((ROOT / "logs" / "final-run-main").glob("cloud-answers-LOCOMO-*/answers.jsonl"))
+             if "-short-" not in f.parent.name                    # FINAL's answers only, not revision 23's
              for x in f.read_text().splitlines()
              if x.strip() and json.loads(x).get("finish") == "complete" and json.loads(x).get("text")]
     gold = []
@@ -1100,6 +1101,81 @@ def locomo_answer_length():
                  if q.get("category") in (1, 2, 3, 4)]
     return dict(answers=len(words), answer_median_words=statistics.median(words) if words else None,
                 gold=len(gold), gold_median_words=statistics.median(gold) if gold else None)
+
+
+def local_answerer():
+    """ICE answered fully locally (post-FINAL, exploratory; maintainer 2026-12-01): ICE's own saved FINAL
+    prompts (full_default) answered by NVIDIA Nemotron 3.5 Lightning 30B-A3B (Q4_0, Ollama, thinking off,
+    temperature 0) and graded by the judge of record (verdicts only), paired with FINAL's cloud answers
+    (Muse Spark 1.2, which reasons) on the same questions. The memory is identical; only the answerer
+    differs. ACC, paired difference (local - cloud) with a family-bootstrap 95% interval and McNemar p."""
+    from collections import defaultdict
+    from experiments.z2.scoring import family_interval, mcnemar
+    suites = {"synthetic (S1–S7, S9)": ("S1", "S2", "S3", "S4", "S5", "S6", "S7", "S9"),
+              "private (A, SW, LAP, ICE2, B)": ("A", "SW", "LAP", "ICE2", "B")}
+    out = {}
+    for name, hs in suites.items():
+        fam, cloud_ok, local_ok, better, worse, outdated, ungraded, n = defaultdict(list), 0, 0, 0, 0, 0, 0, 0
+        for h in hs:
+            lp, cp = FINAL / f"grade-local-ice-{h}" / "grades.json", FINAL / f"grade-{h}" / "grades.json"
+            if not (lp.exists() and cp.exists()):
+                continue
+            local, cloud = json.loads(lp.read_text())["graded"], json.loads(cp.read_text())["graded"]
+            for key, v in local.items():
+                if not key.startswith("full_default|"):
+                    continue
+                if v.get("status") != "graded":
+                    ungraded += 1
+                    continue
+                c = cloud.get(key)
+                if not c or c.get("status") != "graded":
+                    continue
+                a, b = c["grade"] == "correct", v["grade"] == "correct"
+                n += 1
+                cloud_ok, local_ok = cloud_ok + a, local_ok + b
+                better, worse = better + (b and not a), worse + (a and not b)
+                outdated += bool(v.get("superseded_used"))
+                fam[f"{h}:" + key.split("|", 1)[1].split("@")[0]].append(b - a)
+        if n:
+            out[name] = dict(pairs=n, cloud_acc=round(cloud_ok / n, 4), local_acc=round(local_ok / n, 4),
+                             diff=round((local_ok - cloud_ok) / n, 4),
+                             ci95=family_interval({f: sum(v) / len(v) for f, v in fam.items()}),
+                             p=mcnemar(better, worse), local_better=better, local_worse=worse,
+                             local_outdated=outdated, local_ungraded=ungraded)
+    return out
+
+
+def part_f(gen, runs, la, loc):
+    """Part F (2026-12-02): the generation record of the synthetic suite, the memory systems' run record,
+    why LoCoMo's F1 is near zero, and ICE answered locally — the papers cite these."""
+    md = ["# Part F — added 2026-12-02 (records behind the papers)", "",
+          "## F1. How the synthetic suite was generated and checked (experiments/synth/generate.py logs)", "",
+          "| history | turns kept | unverified | needed >1 attempt | drafts rejected | rewinds | top rejection kinds |",
+          "|---|---|---|---|---|---|---|"]
+    for h, x in gen.items():
+        top = ", ".join(f"{k} {v}" for k, v in sorted(x["problems"].items(), key=lambda kv: -kv[1])[:3])
+        md.append(f"| {h} | {x['turns']} | {x['unverified']} | {x['retried']} | {x['rejected_drafts']} | {x['rollbacks']} | {top} |")
+    md += ["", "## F2. The memory systems' run record (Z4, search stage done.json)", "",
+           "| system | histories | exchanges skipped | hangs | list repairs | model calls | fallbacks |",
+           "|---|---|---|---|---|---|---|"]
+    md += [f"| {s} | {x.get('histories')} | {x.get('skipped')} | {x.get('hangs')} | {x.get('repairs')} | "
+           f"{x.get('model_calls') or '—'} | {x.get('fallbacks')} |" for s, x in runs.items()]
+    md += ["", "## F3. LoCoMo answer length (why F1 / BLEU-1 are near zero)", "",
+           f"- answers: {la.get('answers')} complete, median {la.get('answer_median_words')} words; gold answers "
+           f"(categories 1–4): {la.get('gold')}, median {la.get('gold_median_words')} words. Mem0's evaluation asks the "
+           "answerer for under 5–6 words (mem0ai/mem0 evaluation/prompts.py @ aae5989).", "",
+           "## F4. ICE answered locally (post-FINAL, exploratory)", "",
+           "ICE's saved FINAL prompts (full_default) answered by Nemotron 3.5 Lightning 30B-A3B Q4_0 (local, thinking off, "
+           "temperature 0), graded by Muse 1.3 (verdicts only); paired with FINAL's cloud answers (Muse 1.2) on the same "
+           "questions. Same memory, different answerer.", "",
+           "| suite | pairs | ACC cloud | ACC local | local − cloud | 95% interval | McNemar p | local better / worse | local outdated | local ungraded |",
+           "|---|---|---|---|---|---|---|---|---|---|"]
+    for name, x in loc.items():
+        ci = x["ci95"] or [None, None]
+        md.append(f"| {name} | {x['pairs']} | {100 * x['cloud_acc']:.1f} | {100 * x['local_acc']:.1f} | {100 * x['diff']:+.1f} | "
+                  f"{100 * ci[0]:+.1f} … {100 * ci[1]:+.1f} | {x['p']:.3g} | {x['local_better']} / {x['local_worse']} | "
+                  f"{x['local_outdated']} | {x['local_ungraded']} |")
+    return md + [""]
 
 
 def refresh():
@@ -1150,17 +1226,20 @@ def main():
         "C3 S9 parts on every measure · C4 accuracy per conversation, all systems",
         "- **Part D** — the judge checked by hand: D1 grades · D2 claim checker · D3 SCA calibrated · "
         "D4 never-said advice questions · D5 wrong references",
-        "- **Part E** — still open", ""]
+        "- **Part E** — still open",
+        "- **Part F** — added 2026-12-02: F1 how the synthetic suite was generated · F2 memory-system run record · "
+        "F3 LoCoMo answer length · F4 ICE answered locally", ""]
     body = head + ["# Part A — the pre-registered report and its additions", "",
                    "## A1. final-report (report.py)", "", demote(reports["final-report"][0], 2), "",
                    "## A2. final-results-extra (results_extra.py)", "", demote(reports["final-results-extra"][0], 2), "",
                    "## A3. final-sca-recheck (sca_recheck.py)", "", demote(reports["final-sca-recheck"][0], 2), ""]
-    body += md_b + md_c + md_d
+    gen, runs, la, loc = synthetic_generation(), memory_system_runs(), locomo_answer_length(), local_answerer()
+    body += md_b + md_c + md_d + part_f(gen, runs, la, loc)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "ALL_RESULTS.md").write_text("\n".join(body) + "\n")
     (OUT / "ALL_RESULTS.json").write_text(json.dumps(dict(
         generated=date.today().isoformat(), commit=commit, version="v3",
-        part_a={n: j for n, (_, j) in reports.items()}, part_b=b, part_c=c, part_d=d, datasets=datasets(), synthetic_generation=synthetic_generation(), memory_system_runs=memory_system_runs(), locomo_answer_length=locomo_answer_length()), indent=1, ensure_ascii=False) + "\n")
+        part_a={n: j for n, (_, j) in reports.items()}, part_b=b, part_c=c, part_d=d, datasets=datasets(), synthetic_generation=gen, memory_system_runs=runs, locomo_answer_length=la, local_answerer=loc), indent=1, ensure_ascii=False) + "\n")
     print(OUT / "ALL_RESULTS.md")
 
 

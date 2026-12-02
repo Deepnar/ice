@@ -1,6 +1,6 @@
 # ALL RESULTS — FINAL (LSREP, LongMemEval-S, LoCoMo, BEAM) and Z4 (Mem0, A-Mem, Graphiti)
 
-Generated 2026-12-02 at commit `bc8e903` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
+Generated 2026-12-02 at commit `7f53daf` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
 
 Grades: judge Muse 1.3, rubric grade-2 (correct / partial / incorrect / uncertain; ACC counts only 'correct'); synthetic grades re-graded with SOURCES filled (pre-registration revision 21). Second-model checks: GPT-6 Luna answers, Claude Haiku 5.5 judges (revision 20).
 
@@ -29,6 +29,7 @@ Run parameters, models and corpora: docs/PROVENANCE.md. What was decided before 
 - **Part C** — added after the results were opened: C1 repeated asks · C2 style invariance S1 vs S8 · C3 S9 parts on every measure · C4 accuracy per conversation, all systems
 - **Part D** — the judge checked by hand: D1 grades · D2 claim checker · D3 SCA calibrated · D4 never-said advice questions · D5 wrong references
 - **Part E** — still open
+- **Part F** — added 2026-12-02: F1 how the synthetic suite was generated · F2 memory-system run record · F3 LoCoMo answer length · F4 ICE answered locally
 
 # Part A — the pre-registered report and its additions
 
@@ -1824,4 +1825,41 @@ Measured on the 25,392 LSREP claim-check calls already made (FINAL + Z4, retries
 
 - **Private never-said check** — the same top-8 limit wrote never-said questions the conversation answers (D5); re-check them with whole-conversation search.
 - **S9 codex and SCA** — removing the codex raises SCA against `full` (C3), not against `full_default`, and adding it in the build-up ladder leaves SCA unchanged: unconfirmed until the claim checker is fixed.
+
+# Part F — added 2026-12-02 (records behind the papers)
+
+## F1. How the synthetic suite was generated and checked (experiments/synth/generate.py logs)
+
+| history | turns kept | unverified | needed >1 attempt | drafts rejected | rewinds | top rejection kinds |
+|---|---|---|---|---|---|---|
+| S1 | 400 | 0 | 148 | 440 | 1 | contradiction 219, mechanical 117, invented_memory 27 |
+| S2 | 300 | 0 | 83 | 202 | 0 | contradiction 43, invented 40, mechanical 38 |
+| S3 | 200 | 0 | 65 | 215 | 0 | mechanical 113, contradiction 40, invented_memory 18 |
+| S4 | 1200 | 0 | 190 | 307 | 1 | contradiction 109, invented 79, mechanical 68 |
+| S5 | 500 | 0 | 145 | 396 | 3 | mechanical 151, contradiction 128, invented 26 |
+| S6 | 300 | 0 | 65 | 199 | 0 | mechanical 72, contradiction 43, off 19 |
+| S7 | 600 | 0 | 158 | 441 | 5 | mechanical 169, invented 79, contradiction 72 |
+| S8 | 400 | 0 | 141 | 523 | 9 | contradiction 290, mechanical 112, invented 35 |
+| S9 | 1000 | 0 | 200 | 337 | 3 | contradiction 91, invented 75, mechanical 68 |
+
+## F2. The memory systems' run record (Z4, search stage done.json)
+
+| system | histories | exchanges skipped | hangs | list repairs | model calls | fallbacks |
+|---|---|---|---|---|---|---|
+| amem | 14 | 0 | 0 | 0 | 27476 | 247 |
+| graphiti | 14 | 1 | 1 | 0 | — | 0 |
+| mem0 | 14 | 0 | 0 | 0 | — | 0 |
+
+## F3. LoCoMo answer length (why F1 / BLEU-1 are near zero)
+
+- answers: 6478 complete, median 286.0 words; gold answers (categories 1–4): 1540, median 3.0 words. Mem0's evaluation asks the answerer for under 5–6 words (mem0ai/mem0 evaluation/prompts.py @ aae5989).
+
+## F4. ICE answered locally (post-FINAL, exploratory)
+
+ICE's saved FINAL prompts (full_default) answered by Nemotron 3.5 Lightning 30B-A3B Q4_0 (local, thinking off, temperature 0), graded by Muse 1.3 (verdicts only); paired with FINAL's cloud answers (Muse 1.2) on the same questions. Same memory, different answerer.
+
+| suite | pairs | ACC cloud | ACC local | local − cloud | 95% interval | McNemar p | local better / worse | local outdated | local ungraded |
+|---|---|---|---|---|---|---|---|---|---|
+| synthetic (S1–S7, S9) | 1039 | 88.9 | 70.5 | -18.5 | -22.9 … -16.3 | 2.63e-36 | 33 / 225 | 32 | 2 |
+| private (A, SW, LAP, ICE2, B) | 330 | 62.7 | 29.4 | -33.3 | -36.6 … -24.1 | 1.21e-25 | 9 / 119 | 5 | 13 |
 
