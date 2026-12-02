@@ -338,6 +338,73 @@ def lme_judge(dry=None):
     return report
 
 
+# ── revision 30: Muse 1.2's LongMemEval answers (FINAL's) under the official judge ─────────────────────────
+
+MUSE_FORCED = RUN / "lme-muse-forced"                # the withheld questions, FINAL's own frame, memory forced
+MUSE_JUDGE = RUN / "lme-official-judge-muse"
+
+
+def lme_muse_build():
+    """The questions ICE's last check withheld in FINAL, in FINAL's own prompt with the bar-off memory
+    (lme-reread's `full_rescue`, unchanged): one new unit each. The plain re-read beside it must be FINAL's prompt
+    byte for byte, and the forced one may differ from it only by the added memory."""
+    from experiments.z2.read_passes import unit_path, write_unit
+    n = 0
+    for name, fin in final_units().items():
+        if not withheld(fin["stage"]):
+            continue
+        q = fin["ask"]["id"]
+        plain = json.loads(unit_path(REREAD["rescue"], "full", q).read_text())["stage"]["prompt_messages"]
+        forced = json.loads(unit_path(REREAD["rescue"], "full_rescue", q).read_text())
+        msgs, final_msgs = forced["stage"]["prompt_messages"], fin["stage"]["prompt_messages"]
+        if plain != final_msgs:
+            raise SystemExit(f"{q}: the plain re-read is not FINAL's prompt")
+        if msgs[0] != final_msgs[0] or msgs[-1] != final_msgs[-1] or not evidence(msgs):
+            raise SystemExit(f"{q}: the forced prompt differs from FINAL's beyond its memory")
+        write_unit(MUSE_FORCED / "units" / "full_forced" / name, dict(forced, condition="full_forced", policy=POLICY))
+        n += 1
+    report = dict(policy=POLICY, units=dict(full_forced=n))
+    (MUSE_FORCED / "build.json").write_text(json.dumps(report, indent=1) + "\n")
+    return report
+
+
+def lme_muse_judge():
+    """The official judge (as lme_judge) over FINAL's 100 ICE answers by Muse 1.2 and its re-answers of the
+    withheld questions. `forced`: the 100 with those re-answers in place; `as_ice_decided`: FINAL's 100 as they are."""
+    from experiments.lme.score import get_anscheck_prompt
+    from experiments.locomo.grade import contexts
+    from experiments.z2.profiles import generator
+    pairs = [(u, a) for u, a in contexts(LME_FINAL, RUN / "cloud-answers-lmes") if u["condition"] == "full"]
+    pairs += list(contexts(MUSE_FORCED, RUN / "cloud-answers-lme-muse-forced"))
+    store = MUSE_JUDGE / "judge.jsonl"
+    done = _durable(store)
+    jobs = [(u, a) for u, a in pairs
+            if a.get("finish") == "complete" and f"{u['condition']}|{u['ask']['id']}" not in done]
+    if jobs:
+        judge = generator("gpt4o-judge")
+
+        def one(job):
+            unit, answer = job
+            ask = unit["ask"]
+            prompt = get_anscheck_prompt(ask["type"], ask["question"], ask["answer"], answer["text"],
+                                         abstention=bool(ask.get("abstention")))
+            result = judge.generate([{"role": "user", "content": prompt}], temperature=0, max_output_tokens=10)
+            return dict(key=f"{unit['condition']}|{ask['id']}", condition=unit["condition"], question=ask["id"],
+                        type=ask["type"], abstention=bool(ask.get("abstention")), correct="yes" in result.text.lower(),
+                        reply=result.text, **_usage(result))
+        _run_jobs(jobs, store, one)
+    rows = _durable(store).values()
+    decided = {r["question"]: r for r in rows if r["condition"] == "full"}
+    reans = {r["question"]: r for r in rows if r["condition"] == "full_forced"}
+    if len(decided) != 100 or len(reans) != sum(withheld(u["stage"]) for u in final_units().values()):
+        raise SystemExit(f"incomplete: {len(decided)} of 100 FINAL answers and {len(reans)} re-answers judged")
+    report = dict(policy=POLICY, forced=_accuracy(dict(decided, **reans).values()), as_ice_decided=_accuracy(decided.values()),
+                  withheld_forced={q: r["correct"] for q, r in reans.items()},
+                  withheld_as_decided={q: decided[q]["correct"] for q in reans})
+    (MUSE_JUDGE / "report.json").write_text(json.dumps(report, indent=1) + "\n")
+    return report
+
+
 def _accuracy(rows):
     rows = list(rows)
     by = defaultdict(list)
@@ -444,7 +511,7 @@ def tokens():
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("action", choices=("lme-reread", "lme-reread-child", "lme-build", "lme-judge", "locomo-j",
-                                           "locomo41-dry-build", "tokens"))
+                                           "locomo41-dry-build", "lme-muse-build", "lme-muse-judge", "tokens"))
     parser.add_argument("--setup", choices=tuple(J_SETUPS), default="4omini", help="LoCoMo J: answers + judge")
     parser.add_argument("--mode", choices=tuple(REREAD), default="rescue")
     parser.add_argument("--database")
@@ -455,7 +522,8 @@ def main():
         return reread_child(args.mode, args.database, args.questions)
     fn = {"lme-reread": lambda: reread(args.mode, args.questions), "lme-build": lambda: lme_build(args.dry),
           "lme-judge": lambda: lme_judge(args.dry),
-          "locomo-j": lambda: locomo_j(args.dry, args.setup), "locomo41-dry-build": build_dry41, "tokens": tokens}
+          "locomo-j": lambda: locomo_j(args.dry, args.setup), "locomo41-dry-build": build_dry41,
+          "lme-muse-build": lme_muse_build, "lme-muse-judge": lme_muse_judge, "tokens": tokens}
     print(json.dumps(fn[args.action](), indent=1))
     return 0
 

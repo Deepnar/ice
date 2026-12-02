@@ -101,3 +101,28 @@ def test_paid_budget_spends_only_past_the_free_cap_and_never_past_the_budget(tmp
     with pytest.raises(ProviderAccessError):                 # budget 0: past the free cap nothing is sent
         P._free_guard(gen2, "gpt41mini").generate(msg, max_output_tokens=10)
     assert calls2 == []
+
+
+def test_vector_2k_cut_is_the_greedy_rule_and_never_passes_the_budget():
+    from experiments.final import vector_2k as V
+    from experiments.v3_repair.bare_vector import Chunk
+    pieces = [dict(turn=i, role="user", score=1 - i / 10, tokens=t, text=f"p{i}") for i, t in enumerate((1500, 900, 400, 200, 90))]
+    assert [p["turn"] for p in V.cut(pieces, 2000)] == [0, 2, 4]           # 900 does not fit: passed over, not stopped at
+    assert sum(p["tokens"] for p in V.cut(pieces, 2000)) <= 2000
+    recent = dict(prompt_messages=[{"role": "system", "content": "s"}, {"role": "user", "content": "q?"}])
+    from experiments.z2.read_passes import bare_messages
+    chunk = Chunk(3, "user", 0, 5, "hello")
+    saved = [dict(text=chunk.render(), tokens=5, score=0.9, turn=3, role="user")]
+    assert V.messages_of(recent, saved, "q?") == bare_messages(recent, [(chunk, 0.9)], "q?")   # FINAL's prompt, byte for byte
+    assert V.CONDITION == "bare_b2000" and V.BUDGET == 2000
+
+
+def test_new_stages_are_registered_and_write_new_folders_only():
+    from experiments.final import run_final as F
+    groups = {g.key: g for g in F.cloud_2k_stages() + F.lme_muse_stages()}
+    assert list(groups) == ["vec-2k-read", "cloud-2k-answers", "grade-cloud-2k", "cloud-2kvec-answers", "grade-cloud-2kvec",
+                            "lme-muse-forced", "lme-muse-official"]
+    assert groups["cloud-2kvec-answers"].needs == ("vec-2k-read",) and groups["lme-muse-official"].needs == ("lme-muse-forced",)
+    for key in ("cloud-2k-answers", "cloud-2kvec-answers"):
+        assert all(m.answerer == F.Z.ANSWERER for m in groups[key].members)       # the model of record
+        assert len(groups[key].members) == len(F.LOCAL_RUN)

@@ -604,6 +604,56 @@ def locomo_41mini_stages():
                   needs=("locomo-41mini",))]
 
 
+def cloud_2k_stages():
+    """ICE and plain vector search at the same 2,000-token memory budget, answered by the model of record
+    (maintainer 2026-12-02; post-FINAL, exploratory; pre-registration revision 29). ICE: revision 25's reads
+    (local-read-2k-<h>, the same saved prompts the local model answered). Vector: FINAL's own saved ranking cut at
+    2,000 tokens (experiments/final/vector_2k.py; local, seconds). Muse 1.2 answers, the judge of record grades
+    verdicts only (accuracy; no claim check). New folders only; FINAL's are read."""
+    import glob
+    script, run = "experiments/final/vector_2k.py", ROOT / "logs/final-run-main"
+    n_q = lambda h: max(1, len(glob.glob(str(run / f"local-read-2k-{h}/units/full_b2000/*.json"))))
+    reads = [Once(f"local-read-2kvec-{h}", f"vector 2K prompts {h}", [run / f"local-read-2kvec-{h}" / "report.json"],
+                  (lambda h=h: subprocess.run([sys.executable, script, "--history", h], cwd=ROOT, check=True)))
+             for h in LOCAL_RUN]
+    groups = [Group("vec-2k-read", "plain vector at 2K: FINAL's ranking cut at 2,000 tokens (local)", reads, "files")]
+    for tag, what, units, cond, needs in (("2k", "ICE at 2K", "local-read-2k", "full_b2000", ()),
+                                          ("2kvec", "plain vector at 2K", "local-read-2kvec", "bare_b2000", ("vec-2k-read",))):
+        answers = [Z.Answers(h, key=f"cloud-{tag}-answers-{h}", title=f"{what} answered by Muse 1.2 {h}",
+                             units_key=f"{units}-{h}", needs=needs, planned=n_q(h), conditions=(cond,)) for h in LOCAL_RUN]
+        grades = [grade_stage(h, judge="muse", units=f"{units}-{h}", answers_dir=f"cloud-{tag}-answers-{h}",
+                              key=f"grade-cloud-{tag}-{h}", verdicts_only=True, replay=False,
+                              needs=(f"cloud-{tag}-answers-{h}",)) for h in LOCAL_RUN]
+        groups += [Group(f"cloud-{tag}-answers", f"{what}: answers by Muse 1.2 (cloud, Go)", answers, "answers", needs=needs),
+                   Group(f"grade-cloud-{tag}", f"{what}: grades by Muse 1.3, verdicts only (cloud, Go)", grades, "calls",
+                         needs=(f"cloud-{tag}-answers",))]
+    return groups
+
+
+def lme_muse_stages():
+    """LongMemEval-S with Muse 1.2 (revision 30, maintainer 2026-12-02): the 8 questions ICE's last check withheld in
+    FINAL answered again in FINAL's own prompt with that memory shown, judged by Muse 1.3 as FINAL's were; then
+    FINAL's 100 ICE answers and those 8 judged by LongMemEval's official judge (gpt-4o-2024-08-06; OpenAI free
+    allowance). An unofficial reader (ICE's prompt) under the official judge."""
+    script, run = "experiments/final/official_judges.py", ROOT / "logs/final-run-main"
+    call = lambda *a: (lambda: subprocess.run([sys.executable, script, *a], cwd=ROOT, check=True))
+    units, ans = "lme-muse-forced", "cloud-answers-lme-muse-forced"
+    members = [Once("prep-lme-muse-forced", "the 8 withheld questions, memory shown", [run / units / "build.json"],
+                    call("lme-muse-build"), inputs=[run / "lme-reread" / "report.json"]),
+               Z.Answers("lme-muse-forced", key=ans, title="answers by Muse 1.2", units_key=units,
+                         needs=("prep-lme-muse-forced",), planned=8, conditions=("full_forced",)),
+               FinalGrade("grade-lme-muse-forced", "grade the 8 re-answers (Muse 1.3)",
+                          lambda ctx, out: ["experiments/z2/oracle.py", "grade", "--dataset", "s",
+                                            "--units", str(Z._rel(ctx.dir / units)), "--answers", str(Z._rel(ctx.dir / ans)),
+                                            "--out", str(Z._rel(out)), "--upstream-only"], (ans,))]
+    return [Group("lme-muse-forced", "LongMemEval: the 8 withheld questions by Muse 1.2, judged by Muse 1.3 (cloud, Go)",
+                  members, "steps"),
+            Group("lme-muse-official", "LongMemEval: Muse 1.2's answers under the official GPT-4o judge (OpenAI)",
+                  [Once("lme-official-judge-muse", "official judge over Muse's answers",
+                        [run / "lme-official-judge-muse" / "report.json"], call("lme-muse-judge"))], "files",
+                  needs=("lme-muse-forced",))]
+
+
 def recheck_stages():
     """`recheck-claims-sample` (the human sample, then its validation), then `recheck-claims` — every
     LSREP grade folder of FINAL and Z4, one member each, gated on the validation."""
@@ -1435,6 +1485,8 @@ def final_stages(limit=None):
     cloud += local_2k_stages(replays, asks_of)
     cloud += official_stages()
     cloud += locomo_41mini_stages()
+    cloud += cloud_2k_stages()
+    cloud += lme_muse_stages()
     return out + local + cloud
 
 
