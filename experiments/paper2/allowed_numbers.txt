@@ -9,3 +9,8 @@
 2,000   # the 2K memory-budget preset, a design constant
 1,540   # external, cited: LoCoMo's question count in categories 1-4 (a design constant)
 1.3     # a model name (Muse Spark 1.3, the judge of record)
+27,000  # rounded: the full-budget prompt size, exact keys in tab:lsrep-main
+6,400   # rounded from c2k-syn-tok-ice2k
+6,800   # rounded from c2k-priv-tok-ice2k
+5,200   # rounded from tok-priv-graphiti / tok-syn-graphiti (the memory systems smallest prompts)
+36,200  # rounded from tok-priv-amem (the memory systems largest prompts)

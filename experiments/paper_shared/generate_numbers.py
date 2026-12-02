@@ -267,6 +267,11 @@ def build(j):
             n.int(f"lmeoff-{k}-decided-right", sum(v["withheld_as_decided"].values()), src + ".withheld_as_decided")
             n.int(f"lmeoff-{k}-tok", oc["lme"]["answers"][lane]["mean_prompt_tokens"],
                   f"official_checks.lme.answers.{lane}.mean_prompt_tokens")
+    if oc.get("lme_muse_own"):                            # revision 30: the 8 re-answered, Muse's judge
+        x = oc["lme_muse_own"]
+        n.pct("lmeown-shown", x["shown"], "official_checks.lme_muse_own.shown")
+        for k in ("withheld_right_shown", "withheld_right_decided", "turned_right", "turned_wrong"):
+            n.int(f"lmeown-{k.replace('_', '')}", x[k], f"official_checks.lme_muse_own.{k}")
     if oc.get("lme_muse"):                                # revision 30: Muse's answers, official judge
         r = oc["lme_muse"]["report"]
         n.pct("lmemuse-shown", r["forced"]["accuracy"], "official_checks.lme_muse.report.forced.accuracy")
@@ -279,6 +284,17 @@ def build(j):
         n.int(f"c2k-{s_}-n", x["questions"], src + ".questions")
         for k, v in x["prompt_tokens"].items():
             n.int(f"c2k-{s_}-tok-{k.replace('_', '')}", v, f"{src}.prompt_tokens.{k}")
+        wt = x["without_temporal"]
+        n.int(f"c2k-{s_}-notime-n", wt["questions"], src + ".without_temporal.questions")
+        n.pct(f"c2k-{s_}-notime-ice", wt["acc"]["ice_2k"], src + ".without_temporal.acc.ice_2k")
+        n.pct(f"c2k-{s_}-notime-vec", wt["acc"]["vec_2k"], src + ".without_temporal.acc.vec_2k")
+        n.diff(f"c2k-{s_}-notime-diff", wt["diff"], src + ".without_temporal.diff")
+        n.p(f"c2k-{s_}-notime-p", wt["p"], src + ".without_temporal.p")
+        n.pct(f"c2k-{s_}-dropped", x["vector_best_piece_dropped"], src + ".vector_best_piece_dropped")
+        for t in ("temporal", "fact_recall", "update", "preference"):
+            if t in x["by_type"]:
+                for k_, short in (("ice_2k", "ice"), ("vec_2k", "vec")):
+                    n.pct(f"c2k-{s_}-{t.replace('_', '')}-{short}", x["by_type"][t]["acc"][k_], f"{src}.by_type.{t}.acc.{k_}")
         for t, v in x["tests"].items():
             t_ = {"main": "main", "ice_drop": "icedrop", "vec_drop": "vecdrop"}[t]
             n.diff(f"c2k-{s_}-{t_}-diff", v["diff"], f"{src}.tests.{t}.diff")
@@ -708,6 +724,7 @@ def bench_ledger_table(n):
          "ICE, here", "lj-muse-ice", "lj-muse-ice2k"),
         ("M1", "lme-ice", "LongMemEval", own, "as ICE decided (none on 8 questions)", "Muse Spark 1.2",
          "its judge prompts, run by Muse Spark 1.3", "four settings, here", "lme-ice", None),
+        ("M1b", "lmeown-shown", "LongMemEval", own, "shown on all 100", "Muse Spark 1.2", "as M1", "ICE, here", "lmeown-shown", None),
         ("M2", "lmeoff-ice", "LongMemEval", "LongMemEval's own", "memory only; shown on all 100", "GPT-4o-mini",
          "its official judge, GPT-4o", "ICE, here", "lmeoff-ice", "lmeoff-ice2k"),
         ("M3", "lmeoff-ice-decided", "LongMemEval", "LongMemEval's own", "memory only; as ICE decided", "GPT-4o-mini",
@@ -727,6 +744,34 @@ def bench_ledger_table(n):
     return "\n".join([r"\renewcommand{\arraystretch}{1.18}\begin{tabular}{@{}llL{3.3cm}L{3.0cm}lL{3.4cm}L{2.0cm}rr@{}}", r"\toprule",
                       r" & Metric & Answer prompt & Memory shown & Answered by & Scored by & Run & ICE & ICE, 2K \\", r"\midrule",
                       *body, r"\bottomrule", r"\end{tabular}"])
+
+
+def cloud_2k_history_table(j):
+    """Every history and question type at 2K (revision 29), ICE and plain vector beside their full budgets."""
+    c = j.get("cloud_2k") or {}
+    if not c:
+        return None
+    pc = lambda v: f"{100 * v:.1f}"
+    rows = []
+    for suite, x in c.items():
+        for block, show in (("by_history", lambda k: k), ("by_type", lambda k: str(k).replace("_", " "))):
+            rows.append(r"\midrule" if rows else "")
+            for key, v in sorted(x[block].items(), key=lambda kv: (-kv[1]["questions"], str(kv[0]))) if block == "by_type" else x[block].items():
+                if v["questions"] < 10:
+                    continue
+                cells = [pc(v["acc"][s]) for s in ("ice_2k", "vec_2k", "ice_full", "vec_full", "recent")]
+                for a, b in ((0, 1), (2, 3)):                  # bold the better of each pair (both when level)
+                    hi = max(float(cells[a]), float(cells[b]))
+                    for i in (a, b):
+                        if float(cells[i]) == hi:
+                            cells[i] = rf"\Best{{{cells[i]}}}"
+                label = show(key) + ("" if block == "by_history" else " (synthetic)" if suite.startswith("syn") else " (private)")
+                rows.append(f"{label} & {v['questions']} & " + " & ".join(cells) + r" \\")
+    return "\n".join([r"\begin{tabular}{lrrrrrr}", r"\toprule",
+                      r" & & \multicolumn{2}{c}{2K memory} & \multicolumn{2}{c}{Full budget} & \\",
+                      r"\cmidrule(lr){3-4}\cmidrule(lr){5-6}",
+                      r" & Questions & ICE & Vector & ICE & Vector & Recent only \\", r"\midrule",
+                      *[r for r in rows if r], r"\bottomrule", r"\end{tabular}"])
 
 
 def distance_figure(j):
@@ -868,9 +913,9 @@ def main():
     tabs = {**tables(n), **appendix_tables(j), "locomo_published": locomo_published_table(n),
             "locomo_4omini": locomo_4omini_table(n), "bench_ledger": bench_ledger_table(n), "fig_distance": distance_figure(j)}
     if cloud_2k_table(n):
-        tabs["cloud_2k"] = cloud_2k_table(n)
+        tabs["cloud_2k"], tabs["app_cloud_2k"] = cloud_2k_table(n), cloud_2k_history_table(j)
     plain = {k: pl for k, _, pl, _ in n.rows}
-    unknown = set(tabs) - set(MARKS) - {"app_decision", "app_decay", "bench_ledger", "cloud_2k", "fig_distance"}   # ICE only, or marked where built
+    unknown = set(tabs) - set(MARKS) - {"app_decision", "app_decay", "bench_ledger", "cloud_2k", "app_cloud_2k", "fig_distance"}   # ICE only, or marked where built
     if unknown:
         raise ValueError(f"tables without a marking rule: {sorted(unknown)}")
     tabs = {k: mark_table(k, b, plain) if k in MARKS else b for k, b in tabs.items()}

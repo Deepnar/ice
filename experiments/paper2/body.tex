@@ -57,8 +57,8 @@ judge of record. Terms the text uses without defining are listed in \cref{app:te
   the cases past the window.
 \item \textbf{Which parts earn their place} (\cref{sec:parts}): each part of ICE switched off on a history
   whose questions were built to need it.
-\item \textbf{What it costs} (\cref{sec:cost}): prompt tokens on every benchmark run, and where in a history
-  the saving appears.
+\item \textbf{What it costs} (\cref{sec:cost}): prompt tokens on every benchmark run, and, as an exploratory test, ICE
+  and plain vector search at the same small memory budget (\cref{sec:small}).
 \end{itemize}
 ICE v2, the system evaluated in the paper that introduced LSREP, motivates this version: its execution audit found mechanisms that
 never triggered and procedure retrieval that was broken~\citep{sonar2026lsrep}. ICE v3 is the system rebuilt after that audit
@@ -247,11 +247,38 @@ interval that includes zero.
 \subsection{What it costs}\label{sec:cost}
 ICE's prompts average \textbf{\R{tok-syn-ice}} tokens on the synthetic suite and \textbf{\R{tok-priv-ice}} on the private
 suite: a full-budget ICE prompt is not a short one, and what a 2,000-token memory budget changes is measured separately
-(\cref{sec:local}). They compare with \R{tok-syn-long} and \R{tok-priv-long} for long context and \R{tok-syn-vector} and
+(\cref{sec:small}, and \cref{sec:local} for a local answering model). They compare with \R{tok-syn-long} and \R{tok-priv-long} for long context and \R{tok-syn-vector} and
 \R{tok-priv-vector} for plain vector search at the same budget. On BEAM's 500K tier the averages are
 \R{beamtok500k-ice} tokens for ICE, \R{beamtok500k-vector} for plain vector search, \R{beamtok500k-long} for
 long context and \R{beamtok500k-fullhistory} for the whole history; on LongMemEval, \R{lmetok-ice},
 \R{lmetok-vector} and \R{lmetok-fullctx} for its full-context setting.
+
+\subsection{At the same small memory budget}\label{sec:small}
+\begin{table}[t]\centering\small
+\input{generated/tables/cloud_2k.tex}
+\caption{\textbf{ICE and plain vector search with at most 2,000 tokens of retrieved memory each.} ACC (\%) on the questions all five
+conditions were graded on (\R{c2k-syn-n} synthetic, \R{c2k-priv-n} private). \textbf{Source:} run in this study, Muse Spark 1.2 answering, Muse
+Spark 1.3 judging. The recent turns, system prompt and question come on top of the memory. Bold: the better of the two at 2K.
+Exploratory.}\label{tab:small}
+\end{table}
+At full budget every prompt here holds about 27,000 tokens, and a strong answering model can find an answer in much of that. At a small
+budget the \emph{choice} of memory has to carry it. After the results were opened, the same questions were therefore answered again with
+retrieved memory capped at 2,000 tokens, for ICE and for plain vector search alike; the cap is LoCoMo's from the pre-registration, and the
+run is exploratory. ICE's saved 2K reads were answered as they are; vector's are its own saved ranking cut at 2,000 tokens.
+
+\textbf{On the private suite ICE is \R{c2k-priv-main-diff} points above plain vector search} (\R{c2k-priv-main-ci}, $p$ \R{c2k-priv-main-p}), a wider
+gap than at full budget (\cref{tab:small}); on the synthetic suite, \textbf{\R{c2k-syn-main-diff}} (\R{c2k-syn-main-ci}, $p$ \R{c2k-syn-main-p}). Both lose
+accuracy by shrinking: ICE \R{c2k-syn-icedrop-diff} and \R{c2k-priv-icedrop-diff} points, vector \R{c2k-syn-vecdrop-diff} and
+\R{c2k-priv-vecdrop-diff}. ICE at 2K (about 6,400 to 6,800 prompt tokens) also stays above the three memory systems of
+\cref{tab:lsrep-main}, whose prompts run from about 5,200 to 36,200 tokens, on both suites.
+
+\textbf{What the gap is made of.} On the synthetic suite it comes from questions about time: ICE answers \R{c2k-syn-temporal-ice}\% of them and
+vector \R{c2k-syn-temporal-vec}\%, and without them the difference is \R{c2k-syn-notime-diff} ($p$ \R{c2k-syn-notime-p}). ICE's pieces carry the date they
+were recorded; this baseline's carry only the turn number, as in the pre-registered runs, so part of that gap is the dates and not the
+choice of pieces. On the private suite it does not: without time questions the difference is \R{c2k-priv-notime-diff} ($p$ \R{c2k-priv-notime-p}), and on
+time questions vector is slightly ahead (\R{c2k-priv-temporal-vec}\% against \R{c2k-priv-temporal-ice}\%). Plain vector search keeps whole messages, which
+could hurt it when little fits; its best-ranked piece was too long for the cap on \R{c2k-syn-dropped}\% of synthetic and \R{c2k-priv-dropped}\% of
+private questions. ICE does not win everywhere: vector is ahead on S1, S6 and SW (\cref{app:tables}).
 
 \subsection{Public benchmarks in their own scoring}\label{sec:public}
 The same benchmark gives different numbers under different set-ups: another answering model, answer prompt, judge, or
@@ -271,7 +298,8 @@ benchmark's oracle setting with only the evidence sessions \R{lme-oracle}\%. ICE
 the 100: it was retrieved and fitted, then held back because the reranker scored its best piece below even odds. Under the
 benchmark's own answer prompt and official judge, with GPT-4o-mini answering, ICE answers \textbf{\R{lmeoff-ice}\%} with those
 questions' memory shown (\Setup{M2}) and \R{lmeoff-ice-decided}\% with it withheld as ICE decided (\Setup{M3}); showing it
-turned two of the eight right and none wrong. One rule covers all eight, the three never-said ones included, since which
+turned two of the eight right and none wrong. With Muse Spark 1.2 answering in this study's frame, showing it turned two
+right and one wrong (a never-said question), \R{lmeown-shown}\% overall (\Setup{M1b}). One rule covers all eight, the three never-said ones included, since which
 question is a never-said one is known only from the answer key. At a 2K memory budget it answers \R{lmeoff-ice2k}\%
 (\R{lmeoff-ice2k-tok} prompt tokens against \R{lmeoff-ice-tok}).
 
@@ -417,7 +445,6 @@ quarter of the prompt (\R{l2k-syn-tok2k} tokens against \R{l2k-syn-tokfull} on t
 \R{l2k-syn-full}\% at the full budget (\R{l2k-syn-diff} points, \R{l2k-syn-ci}, \R{l2k-syn-n} questions) and, on the private suite,
 \textbf{\R{l2k-priv-2k}\%} against \R{l2k-priv-full}\% (\R{l2k-priv-diff}, \R{l2k-priv-ci}): no detectable difference on either. Less memory does not close
 the gap to the cloud model, and costs little. This too is exploratory.
-% Revision 29 (ICE and vector at 2K, cloud answers): table cloud_2k and a paragraph here when the run is final.
 
 \section{Where ICE fails}\label{sec:fails}
 % Failure taxonomy with counts (experiments/paper_shared/failure_taxonomy.py), with examples.
@@ -462,7 +489,9 @@ budget-matched vector search on the private suite, with no detectable difference
 comparisons, at a fraction of long context's tokens. With the evidence more than 512K tokens back it still answered
 \R{accd-priv-ice-gt512k}\% of the questions, against \R{accd-priv-vector-gt512k}\% for plain vector search and
 \R{accd-priv-long-gt512k}\% for long context; on BEAM's 500K tier it and plain vector search stay level with reading the whole
-history, and plain vector search is slightly ahead. The reranker is the part that earns its place most clearly on accuracy; the
+history, and plain vector search is slightly ahead. At the same 2,000-token memory budget it was
+\R{c2k-priv-main-diff} points above plain vector search on the private suite; on the synthetic suite its smaller lead came from dated memory and
+questions about time. The reranker is the part that earns its place most clearly on accuracy; the
 verified-fact store kept accuracy at fewer tokens but added detail the claim check penalises. Its weaknesses---sensitivity to writing
 style and the cost of memory on prompts that need none---are where the next version starts.
 
@@ -516,6 +545,9 @@ defined in the companion paper~\citep{sonar2026answerkey}.}
 \caption{ICE's memory decision per history: misses on questions that need memory (\%), and on no-memory
 controls the share where memory was fetched and where the reply was judged worse or better than the
 no-memory reply (\%).}\end{table}
+\begin{table}[h]\centering\scriptsize\input{generated/tables/app_cloud_2k.tex}
+\caption{ICE and plain vector search at 2K memory and at full budget: ACC (\%) by history (S1--S7, S9, then A, SW, LAP, ICE2, B) and by
+question type, groups of at least 10 questions; the better of each pair bold. \textbf{Source:} as \cref{tab:small}.}\end{table}
 \begin{table}[h]\centering\scriptsize\input{generated/tables/app_decay.tex}
 \caption{Decay on (ICE as it runs) minus decay neutral, paired, on the histories built to test it.}\end{table}
 \begin{table}[h]\centering\scriptsize\input{generated/tables/app_lme_type.tex}

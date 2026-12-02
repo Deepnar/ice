@@ -1,6 +1,6 @@
 # Papers 2 and 3 — every number (generated; do not edit)
 
-From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit `d374c8f`, v3). In the papers: `\R{key}`.
+From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit `c9f4867`, v3). In the papers: `\R{key}`.
 
 | key | value | source |
 |---|---|---|
@@ -680,6 +680,75 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit 
 | `lmeoff-ice2k-forced-right` | 4 | official_checks.lme.report.lanes.full_b2000.withheld_official |
 | `lmeoff-ice2k-decided-right` | 3 | official_checks.lme.report.lanes.full_b2000.withheld_as_decided |
 | `lmeoff-ice2k-tok` | 1,752 | official_checks.lme.answers.full_b2000.mean_prompt_tokens |
+| `lmeown-shown` | 89.0 | official_checks.lme_muse_own.shown |
+| `lmeown-withheldrightshown` | 4 | official_checks.lme_muse_own.withheld_right_shown |
+| `lmeown-withheldrightdecided` | 3 | official_checks.lme_muse_own.withheld_right_decided |
+| `lmeown-turnedright` | 2 | official_checks.lme_muse_own.turned_right |
+| `lmeown-turnedwrong` | 1 | official_checks.lme_muse_own.turned_wrong |
+| `c2k-syn-ice2k` | 85.5 | cloud_2k['synthetic (S1–S7, S9)'].acc.ice_2k |
+| `c2k-syn-vec2k` | 82.2 | cloud_2k['synthetic (S1–S7, S9)'].acc.vec_2k |
+| `c2k-syn-icefull` | 88.9 | cloud_2k['synthetic (S1–S7, S9)'].acc.ice_full |
+| `c2k-syn-vecfull` | 87.5 | cloud_2k['synthetic (S1–S7, S9)'].acc.vec_full |
+| `c2k-syn-recent` | 25.5 | cloud_2k['synthetic (S1–S7, S9)'].acc.recent |
+| `c2k-syn-n` | 1,033 | cloud_2k['synthetic (S1–S7, S9)'].questions |
+| `c2k-syn-tok-ice2k` | 6,391 | cloud_2k['synthetic (S1–S7, S9)'].prompt_tokens.ice_2k |
+| `c2k-syn-tok-vec2k` | 6,620 | cloud_2k['synthetic (S1–S7, S9)'].prompt_tokens.vec_2k |
+| `c2k-syn-tok-icefull` | 27,016 | cloud_2k['synthetic (S1–S7, S9)'].prompt_tokens.ice_full |
+| `c2k-syn-notime-n` | 970 | cloud_2k['synthetic (S1–S7, S9)'].without_temporal.questions |
+| `c2k-syn-notime-ice` | 86.0 | cloud_2k['synthetic (S1–S7, S9)'].without_temporal.acc.ice_2k |
+| `c2k-syn-notime-vec` | 85.2 | cloud_2k['synthetic (S1–S7, S9)'].without_temporal.acc.vec_2k |
+| `c2k-syn-notime-diff` | +0.8 | cloud_2k['synthetic (S1–S7, S9)'].without_temporal.diff |
+| `c2k-syn-notime-p` | 0.501 | cloud_2k['synthetic (S1–S7, S9)'].without_temporal.p |
+| `c2k-syn-dropped` | 0.2 | cloud_2k['synthetic (S1–S7, S9)'].vector_best_piece_dropped |
+| `c2k-syn-temporal-ice` | 77.8 | cloud_2k['synthetic (S1–S7, S9)'].by_type.temporal.acc.ice_2k |
+| `c2k-syn-temporal-vec` | 36.5 | cloud_2k['synthetic (S1–S7, S9)'].by_type.temporal.acc.vec_2k |
+| `c2k-syn-factrecall-ice` | 89.6 | cloud_2k['synthetic (S1–S7, S9)'].by_type.fact_recall.acc.ice_2k |
+| `c2k-syn-factrecall-vec` | 84.8 | cloud_2k['synthetic (S1–S7, S9)'].by_type.fact_recall.acc.vec_2k |
+| `c2k-syn-update-ice` | 87.5 | cloud_2k['synthetic (S1–S7, S9)'].by_type.update.acc.ice_2k |
+| `c2k-syn-update-vec` | 89.5 | cloud_2k['synthetic (S1–S7, S9)'].by_type.update.acc.vec_2k |
+| `c2k-syn-preference-ice` | 84.4 | cloud_2k['synthetic (S1–S7, S9)'].by_type.preference.acc.ice_2k |
+| `c2k-syn-preference-vec` | 93.3 | cloud_2k['synthetic (S1–S7, S9)'].by_type.preference.acc.vec_2k |
+| `c2k-syn-main-diff` | +3.3 | cloud_2k['synthetic (S1–S7, S9)'].tests.main.diff |
+| `c2k-syn-main-ci` | [+0.9, +5.6] | cloud_2k['synthetic (S1–S7, S9)'].tests.main.ci95 |
+| `c2k-syn-main-p` | 0.004 | cloud_2k['synthetic (S1–S7, S9)'].tests.main.p |
+| `c2k-syn-icedrop-diff` | -3.4 | cloud_2k['synthetic (S1–S7, S9)'].tests.ice_drop.diff |
+| `c2k-syn-icedrop-ci` | [-5.1, -1.7] | cloud_2k['synthetic (S1–S7, S9)'].tests.ice_drop.ci95 |
+| `c2k-syn-icedrop-p` | 5.1e-5 | cloud_2k['synthetic (S1–S7, S9)'].tests.ice_drop.p |
+| `c2k-syn-vecdrop-diff` | -5.3 | cloud_2k['synthetic (S1–S7, S9)'].tests.vec_drop.diff |
+| `c2k-syn-vecdrop-ci` | [-7.1, -3.6] | cloud_2k['synthetic (S1–S7, S9)'].tests.vec_drop.ci95 |
+| `c2k-syn-vecdrop-p` | 2.0e-9 | cloud_2k['synthetic (S1–S7, S9)'].tests.vec_drop.p |
+| `c2k-priv-ice2k` | 50.6 | cloud_2k['private (A, SW, LAP, ICE2, B)'].acc.ice_2k |
+| `c2k-priv-vec2k` | 33.9 | cloud_2k['private (A, SW, LAP, ICE2, B)'].acc.vec_2k |
+| `c2k-priv-icefull` | 63.2 | cloud_2k['private (A, SW, LAP, ICE2, B)'].acc.ice_full |
+| `c2k-priv-vecfull` | 52.0 | cloud_2k['private (A, SW, LAP, ICE2, B)'].acc.vec_full |
+| `c2k-priv-recent` | 7.6 | cloud_2k['private (A, SW, LAP, ICE2, B)'].acc.recent |
+| `c2k-priv-n` | 342 | cloud_2k['private (A, SW, LAP, ICE2, B)'].questions |
+| `c2k-priv-tok-ice2k` | 6,826 | cloud_2k['private (A, SW, LAP, ICE2, B)'].prompt_tokens.ice_2k |
+| `c2k-priv-tok-vec2k` | 6,782 | cloud_2k['private (A, SW, LAP, ICE2, B)'].prompt_tokens.vec_2k |
+| `c2k-priv-tok-icefull` | 28,329 | cloud_2k['private (A, SW, LAP, ICE2, B)'].prompt_tokens.ice_full |
+| `c2k-priv-notime-n` | 282 | cloud_2k['private (A, SW, LAP, ICE2, B)'].without_temporal.questions |
+| `c2k-priv-notime-ice` | 54.6 | cloud_2k['private (A, SW, LAP, ICE2, B)'].without_temporal.acc.ice_2k |
+| `c2k-priv-notime-vec` | 33.7 | cloud_2k['private (A, SW, LAP, ICE2, B)'].without_temporal.acc.vec_2k |
+| `c2k-priv-notime-diff` | +20.9 | cloud_2k['private (A, SW, LAP, ICE2, B)'].without_temporal.diff |
+| `c2k-priv-notime-p` | 8.6e-9 | cloud_2k['private (A, SW, LAP, ICE2, B)'].without_temporal.p |
+| `c2k-priv-dropped` | 4.1 | cloud_2k['private (A, SW, LAP, ICE2, B)'].vector_best_piece_dropped |
+| `c2k-priv-temporal-ice` | 31.7 | cloud_2k['private (A, SW, LAP, ICE2, B)'].by_type.temporal.acc.ice_2k |
+| `c2k-priv-temporal-vec` | 35.0 | cloud_2k['private (A, SW, LAP, ICE2, B)'].by_type.temporal.acc.vec_2k |
+| `c2k-priv-factrecall-ice` | 89.1 | cloud_2k['private (A, SW, LAP, ICE2, B)'].by_type.fact_recall.acc.ice_2k |
+| `c2k-priv-factrecall-vec` | 39.1 | cloud_2k['private (A, SW, LAP, ICE2, B)'].by_type.fact_recall.acc.vec_2k |
+| `c2k-priv-update-ice` | 46.3 | cloud_2k['private (A, SW, LAP, ICE2, B)'].by_type.update.acc.ice_2k |
+| `c2k-priv-update-vec` | 34.2 | cloud_2k['private (A, SW, LAP, ICE2, B)'].by_type.update.acc.vec_2k |
+| `c2k-priv-preference-ice` | 75.0 | cloud_2k['private (A, SW, LAP, ICE2, B)'].by_type.preference.acc.ice_2k |
+| `c2k-priv-preference-vec` | 91.7 | cloud_2k['private (A, SW, LAP, ICE2, B)'].by_type.preference.acc.vec_2k |
+| `c2k-priv-main-diff` | +16.7 | cloud_2k['private (A, SW, LAP, ICE2, B)'].tests.main.diff |
+| `c2k-priv-main-ci` | [+8.6, +24.6] | cloud_2k['private (A, SW, LAP, ICE2, B)'].tests.main.ci95 |
+| `c2k-priv-main-p` | 3.5e-7 | cloud_2k['private (A, SW, LAP, ICE2, B)'].tests.main.p |
+| `c2k-priv-icedrop-diff` | -12.6 | cloud_2k['private (A, SW, LAP, ICE2, B)'].tests.ice_drop.diff |
+| `c2k-priv-icedrop-ci` | [-17.8, -7.5] | cloud_2k['private (A, SW, LAP, ICE2, B)'].tests.ice_drop.ci95 |
+| `c2k-priv-icedrop-p` | 4.1e-7 | cloud_2k['private (A, SW, LAP, ICE2, B)'].tests.ice_drop.p |
+| `c2k-priv-vecdrop-diff` | -18.1 | cloud_2k['private (A, SW, LAP, ICE2, B)'].tests.vec_drop.diff |
+| `c2k-priv-vecdrop-ci` | [-24.2, -12.1] | cloud_2k['private (A, SW, LAP, ICE2, B)'].tests.vec_drop.ci95 |
+| `c2k-priv-vecdrop-p` | 1.7e-10 | cloud_2k['private (A, SW, LAP, ICE2, B)'].tests.vec_drop.p |
 | `lj-4omini-ice` | 77.2 | official_checks.locomo_j.4omini.report.by_condition.full_default.j |
 | `lj-4omini-ice-n` | 1,540 | official_checks.locomo_j.4omini.report.by_condition.full_default.judged |
 | `lj-4omini-ice-tok` | 15,786 | official_checks.locomo_j.4omini.answers.full_default.mean_prompt_tokens |
