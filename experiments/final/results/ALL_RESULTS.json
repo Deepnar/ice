@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-02",
- "commit": "6aa4a68",
+ "commit": "f2310cb",
  "version": "v3",
  "part_a": {
   "final-report": {
@@ -31188,6 +31188,225 @@
    "turns": 1119,
    "tokens_est": 910984,
    "questions": 120
+  }
+ },
+ "synthetic_generation": {
+  "S1": {
+   "turns": 400,
+   "unverified": 0,
+   "retried": 148,
+   "rejected_drafts": 440,
+   "problems": {
+    "wrong": 26,
+    "contradiction": 219,
+    "invented_memory": 27,
+    "invented": 26,
+    "forgets": 16,
+    "mechanical": 117,
+    "off": 15,
+    "contrived": 7,
+    "inconsistent": 9,
+    "impossible": 1,
+    "not_a_message": 3,
+    "missing": 1
+   },
+   "rollbacks": 1
+  },
+  "S2": {
+   "turns": 300,
+   "unverified": 0,
+   "retried": 83,
+   "rejected_drafts": 202,
+   "problems": {
+    "off": 25,
+    "inconsistent": 10,
+    "invented": 40,
+    "wrong": 22,
+    "invented_memory": 18,
+    "contrived": 14,
+    "contradiction": 43,
+    "mechanical": 38,
+    "missing": 9,
+    "forgets": 6,
+    "repeat": 1,
+    "not_a_message": 2
+   },
+   "rollbacks": 0
+  },
+  "S3": {
+   "turns": 200,
+   "unverified": 0,
+   "retried": 65,
+   "rejected_drafts": 215,
+   "problems": {
+    "mechanical": 113,
+    "invented_memory": 18,
+    "repeat": 2,
+    "contrived": 3,
+    "contradiction": 40,
+    "wrong": 18,
+    "invented": 12,
+    "not_a_message": 6,
+    "off": 8,
+    "inconsistent": 2,
+    "missing": 1,
+    "forgets": 1
+   },
+   "rollbacks": 0
+  },
+  "S4": {
+   "turns": 1200,
+   "unverified": 0,
+   "retried": 190,
+   "rejected_drafts": 307,
+   "problems": {
+    "invented_memory": 16,
+    "mechanical": 68,
+    "repeat": 2,
+    "contradiction": 109,
+    "wrong": 10,
+    "off": 9,
+    "not_a_message": 21,
+    "invented": 79,
+    "missing": 4,
+    "contrived": 2,
+    "forgets": 2,
+    "contrast": 1
+   },
+   "rollbacks": 1
+  },
+  "S5": {
+   "turns": 500,
+   "unverified": 0,
+   "retried": 145,
+   "rejected_drafts": 396,
+   "problems": {
+    "invented": 26,
+    "wrong": 24,
+    "mechanical": 151,
+    "contradiction": 128,
+    "contrived": 3,
+    "repeat": 11,
+    "missing": 8,
+    "invented_memory": 20,
+    "not_a_message": 18,
+    "forgets": 19,
+    "off": 15,
+    "inconsistent": 3
+   },
+   "rollbacks": 3
+  },
+  "S6": {
+   "turns": 300,
+   "unverified": 0,
+   "retried": 65,
+   "rejected_drafts": 199,
+   "problems": {
+    "mechanical": 72,
+    "repeat": 5,
+    "invented_memory": 12,
+    "forgets": 8,
+    "off": 19,
+    "contradiction": 43,
+    "invented": 18,
+    "wrong": 16,
+    "contrived": 9,
+    "not_a_message": 2,
+    "inconsistent": 7,
+    "impossible": 2
+   },
+   "rollbacks": 0
+  },
+  "S7": {
+   "turns": 600,
+   "unverified": 0,
+   "retried": 158,
+   "rejected_drafts": 441,
+   "problems": {
+    "not_a_message": 22,
+    "contradiction": 72,
+    "invented": 79,
+    "forgets": 18,
+    "mechanical": 169,
+    "invented_memory": 38,
+    "wrong": 28,
+    "repeat": 1,
+    "off": 12,
+    "contrived": 1,
+    "impossible": 2,
+    "missing": 3,
+    "inconsistent": 2
+   },
+   "rollbacks": 5
+  },
+  "S8": {
+   "turns": 400,
+   "unverified": 0,
+   "retried": 141,
+   "rejected_drafts": 523,
+   "problems": {
+    "mechanical": 112,
+    "invented": 35,
+    "repeat": 3,
+    "wrong": 31,
+    "off": 24,
+    "contrived": 3,
+    "contradiction": 290,
+    "forgets": 9,
+    "not_a_message": 13,
+    "invented_memory": 35,
+    "impossible": 2,
+    "missing": 4,
+    "inconsistent": 2
+   },
+   "rollbacks": 9
+  },
+  "S9": {
+   "turns": 1000,
+   "unverified": 0,
+   "retried": 200,
+   "rejected_drafts": 337,
+   "problems": {
+    "wrong": 22,
+    "contradiction": 91,
+    "contrived": 3,
+    "mechanical": 68,
+    "inconsistent": 8,
+    "off": 14,
+    "invented": 75,
+    "invented_memory": 34,
+    "missing": 8,
+    "not_a_message": 14,
+    "forgets": 6,
+    "impossible": 1
+   },
+   "rollbacks": 3
+  }
+ },
+ "memory_system_runs": {
+  "amem": {
+   "histories": 14,
+   "skipped": 0,
+   "hangs": 0,
+   "repairs": 0,
+   "model_calls": 27476,
+   "fallbacks": 247
+  },
+  "graphiti": {
+   "histories": 14,
+   "skipped": 1,
+   "hangs": 1,
+   "repairs": 0,
+   "model_calls": 0,
+   "fallbacks": 0
+  },
+  "mem0": {
+   "histories": 14,
+   "skipped": 0,
+   "hangs": 0,
+   "repairs": 0,
+   "model_calls": 0,
+   "fallbacks": 0
   }
  }
 }

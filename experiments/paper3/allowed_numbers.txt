@@ -10,3 +10,5 @@
 1.2     # a model's name (Muse Spark 1.2, the answering model of record)
 1.3     # a model's name (Muse Spark 1.3, the judge of record)
 5.5     # a model's name (Claude Haiku 5.5, the cross-family judge)
+2.6     # a model's name (MiMo-V2.6-Flash, the simulated user)
+4.1     # a model's name (DeepSeek V4.1 Flash, the simulated assistant)

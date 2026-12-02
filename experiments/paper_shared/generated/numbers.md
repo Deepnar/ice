@@ -1,6 +1,6 @@
 # Papers 2 and 3 — every number (generated; do not edit)
 
-From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit `6aa4a68`, v3). In the papers: `\R{key}`.
+From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit `f2310cb`, v3). In the papers: `\R{key}`.
 
 | key | value | source |
 |---|---|---|
@@ -537,6 +537,33 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit 
 | `ctrl-priv-long-worse` | 25.8 | part_b.controls[A,SW,LAP,ICE2,B].long_context (pooled, derived) |
 | `ctrl-priv-long-better` | 43.5 | part_b.controls[A,SW,LAP,ICE2,B].long_context (pooled, derived) |
 | `ctrl-priv-long-fetched` | 100.0 | part_b.controls[A,SW,LAP,ICE2,B].long_context (pooled, derived) |
+| `msr-amem-histories` | 14 | memory_system_runs.amem.histories |
+| `msr-amem-skipped` | 0 | memory_system_runs.amem.skipped |
+| `msr-amem-hangs` | 0 | memory_system_runs.amem.hangs |
+| `msr-amem-repairs` | 0 | memory_system_runs.amem.repairs |
+| `msr-amem-modelcalls` | 27,476 | memory_system_runs.amem.model_calls |
+| `msr-amem-fallbacks` | 247 | memory_system_runs.amem.fallbacks |
+| `msr-amem-fallbackrate` | 0.9 | memory_system_runs.amem (derived) |
+| `msr-graphiti-histories` | 14 | memory_system_runs.graphiti.histories |
+| `msr-graphiti-skipped` | 1 | memory_system_runs.graphiti.skipped |
+| `msr-graphiti-hangs` | 1 | memory_system_runs.graphiti.hangs |
+| `msr-graphiti-repairs` | 0 | memory_system_runs.graphiti.repairs |
+| `msr-graphiti-modelcalls` | 0 | memory_system_runs.graphiti.model_calls |
+| `msr-graphiti-fallbacks` | 0 | memory_system_runs.graphiti.fallbacks |
+| `msr-mem0-histories` | 14 | memory_system_runs.mem0.histories |
+| `msr-mem0-skipped` | 0 | memory_system_runs.mem0.skipped |
+| `msr-mem0-hangs` | 0 | memory_system_runs.mem0.hangs |
+| `msr-mem0-repairs` | 0 | memory_system_runs.mem0.repairs |
+| `msr-mem0-modelcalls` | 0 | memory_system_runs.mem0.model_calls |
+| `msr-mem0-fallbacks` | 0 | memory_system_runs.mem0.fallbacks |
+| `gen-turns` | 4,900 | synthetic_generation (summed over S1-S9).turns |
+| `gen-unverified` | 0 | synthetic_generation (summed over S1-S9).unverified |
+| `gen-retried` | 1,195 | synthetic_generation (summed over S1-S9).retried |
+| `gen-rejected` | 3,060 | synthetic_generation (summed over S1-S9).rejected_drafts |
+| `gen-rollbacks` | 22 | synthetic_generation (summed over S1-S9).rollbacks |
+| `gen-contradiction` | 1,035 | synthetic_generation (summed over S1-S9).problems.contradiction |
+| `gen-invented` | 608 | synthetic_generation (summed over S1-S9).problems.invented+invented_memory |
+| `gen-mechanical` | 908 | synthetic_generation (summed over S1-S9).problems.mechanical (value checks, repeats) |
 | `mdm-a` | 0.0 | part_a.final-report.histories['A'].memory_decision.decision.mdm |
 | `mdm-a-n` | 89 | part_a.final-report.histories['A'].memory_decision.decision.questions |
 | `mdm-a-preference` | 0.0 | part_a.final-report.histories['A'].memory_decision.decision.mdm_by_type.preference.mdm |

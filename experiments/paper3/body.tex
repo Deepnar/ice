@@ -126,11 +126,14 @@ never sees a turn after its checkpoint, and its reference never uses one. Each s
 prompt the answering model received, every piece it was shown with the turns that piece came from, the
 gate's decision and the prompt's size, so every answer can be traced back to its evidence.
 
-\paragraph{Other memory systems} are run through the same checkpoints by a harness that ingests up to a
+\paragraph{Other memory systems} (exact set-up in \cref{app:systems}; every model in \cref{tab:models}) are run through the same checkpoints by a harness that ingests up to a
 checkpoint, searches that checkpoint's questions, and continues: each system ingests through its own write
 path, is searched with the raw question, and its top results take exactly the position plain vector
 search's results take in the prompt; each returned piece carries its own source turns. A system that
-fails on a history is a result about that system, reported in its own numbers, never fixed for it.
+fails on a history is a result about that system, reported in its own numbers, never fixed for it. Across the
+\R{msr-graphiti-histories} histories, Graphiti skipped \R{msr-graphiti-skipped} exchange after it hung twice and
+needed \R{msr-graphiti-repairs} repairs, Mem0 skipped \R{msr-mem0-skipped}, and A-Mem's own code fell back to an
+empty result on \R{msr-amem-fallbacks} of its \R{msr-amem-modelcalls} model calls (\R{msr-amem-fallbackrate}\%).
 
 \subsection{The histories}\label{sec:histories}
 \begin{table}[t]\centering\small
@@ -157,18 +160,44 @@ are the scored occurrences; S8 answers S1's questions in another style and is re
 synthetic suite's totals.}\label{tab:histories}
 \end{table}
 
-\paragraph{The synthetic suite (S1--S9).} Each synthetic history starts as a written \emph{plan}: a persona,
-its sessions (date, size, writing style, beats) and every planted fact with the turns at which it is
-introduced, changed, corrected or merely mentioned again. Plans are validated for internal consistency
-before any text exists, because the answer key is computed from the plan. Text is then generated turn by
-turn: a simulated user writes each message from the persona, the session's style and the facts due at
-that turn, and a simulated assistant from a different model family replies. Every turn is checked
-mechanically---each planted value due must appear in its side's text---and regenerated until it does; a
-turn that never passes is recorded, never kept silently. S8 is derived from S1 by code: the same plan,
-written formally, so the two differ in style alone. Derived files are pinned by hash, so the questions
-answered are exactly the ones reviewed. Each history targets one difficulty (\cref{tab:histories}); S9
-plants facts that need each part of a system, so switching a part off can be measured on the questions
-built for it.
+\paragraph{The synthetic suite (S1--S9): how it was built.} Each synthetic history starts as a written
+\emph{plan}: a persona, its sessions (date, size, writing style and what each session is about) and every
+planted fact with the turns at which it is introduced, changed, corrected, reversed or merely mentioned
+again, with who says it and whether it is decided, suggested or hypothetical. Because the answer key is
+computed from the plan, a plan that contradicts itself would corrupt the key silently, so every plan must
+pass a validator before any text exists: sessions in order and dated forwards, every fact introduced once
+and only then changed, change turns increasing and inside the history, mentions after the introduction and
+off change turns, told events dated near the session that tells them, and the share of changing facts and
+of turns that need no memory at the levels the history's brief asks for. Each history targets one
+difficulty (\cref{tab:histories}); S9 plants facts that need each part of a memory system, so switching a
+part off can be measured on the questions built for it. S8 takes S1's plan and changes only the writing
+style, so the two differ in style alone.
+
+\paragraph{How the text was generated.} Text is generated turn by turn by two models from different
+families: MiMo-V2.6-Flash writes the user, from the persona, the session's style and the facts due at that
+turn, and DeepSeek V4.1 Flash writes the assistant's reply. Both see about the last 30K tokens of the
+conversation. A planned value is hidden from the user side until its turn, so it cannot be said early.
+Every turn is then checked twice. Mechanically, each planted value due must appear in its side's text, and
+a message that repeats an earlier one or says a changing fact's later value too soon is rejected. A
+checker model reads every user message and every reply against what is already established and rejects
+invented values, silent contradictions, forgetting, role reversal and contrived wording. A rejected turn is
+regenerated, up to eight times; a turn that still fails stops its history, which is rewound and resumed,
+never kept. Over the \R{gen-turns} turns of S1--S9, \R{gen-retried} needed more than one attempt,
+\R{gen-rejected} drafts were rejected---\R{gen-contradiction} for a silent contradiction, \R{gen-invented} for
+an invented value or memory, \R{gen-mechanical} by the mechanical checks---and the generation was rewound
+\R{gen-rollbacks} times; \R{gen-unverified} kept turns are unverified. Every rejected draft is logged with
+its reasons.
+
+\paragraph{How it was reviewed.} The generator was revised over six rounds, each after the author read a
+sample of its output: the reviews found repetitive turns, facts announced rather than said, the assistant
+mentioning what had not been said yet, and models inventing memories when they saw too little of the
+conversation, and each round fixed what the last one found. The full run then went in stages, with a
+review between them. By design, nothing checks whether the simulated assistant's advice is good: the key is
+the plan, and the assistant's words count only where the plan has it suggest something. The derived files
+the replay and questions use are regenerated from the committed plans and pinned by hash, so the questions
+answered are exactly the ones reviewed. The blind human check later found residual faults---a question
+asking a detail the plan never planted, a value the generated text changed that the plan did not
+know---which \cref{sec:inst-questions} reports with their effect.
 
 \paragraph{The private histories (A, SW, LAP, ICE2, B)} are one person's real conversations with
 assistants during sustained work: organic, not planted, with genuine revisions and reversals. A and B are
@@ -190,8 +219,10 @@ asked at the last checkpoint. A fast model phrases every question in that histor
 window by window, every durable fact, preference, decision, plan and piece of advice, and every change to
 one (correction, reversal, update), each with exact citations. A checker shown only an entry's subject and
 sentence reports what the turns show---who says it, how (asserted, suggested, hypothetical, not stated)
-and any contradicted detail---and code compares the two; disagreements go to a third model family, then to
-human review. Nothing is deleted: entries that fail are kept as \emph{unconfirmed} with their reason, so an
+and any contradicted detail---and code compares the two. A disagreement is not settled by a third model:
+the entry stays unconfirmed, and no model from the answering or judging family writes any part of the
+reference. The author then reviewed each history's questions; a question the review dropped stays dropped.
+Nothing is deleted: entries that fail are kept as \emph{unconfirmed} with their reason, so an
 answer repeating one is flagged as unconfirmed, never as invented. Only confirmed entries build questions.
 Changes are captured as they are extracted, and an independent forward walk between checkpoints asks
 whether anything new changes each family's answer; a disagreement between the two goes to review.
@@ -330,9 +361,8 @@ answers wrong (6.4\%), which caps the reachable score at 93.57\%, and found that
 On LSREP's private histories the same systems span \R{acc-priv-graphiti} to \R{acc-priv-ice} ACC, and
 their order changes: A-Mem is above Mem0 on both LSREP suites (\R{acc-syn-amem} against
 \R{acc-syn-mem0} synthetic, \R{acc-priv-amem} against \R{acc-priv-mem0} private) and below it on LoCoMo
-(\R{locomo-j-amem} against \R{locomo-j-mem0}). None of these numbers comes from a system failing to run:
-across every memory-system replay, one Graphiti step in one history (B) was skipped after hanging twice,
-and every other step completed. \citet{spencer2026groundtruth} reports the same kind of reordering
+(\R{locomo-j-amem} against \R{locomo-j-mem0}). None of these numbers comes from a system failing to run: across every memory-system replay, one
+Graphiti step in one history (B) was skipped after hanging twice (\cref{sec:replay}). \citet{spencer2026groundtruth} reports the same kind of reordering
 between three- and nine-week synthetic histories.
 
 \subsection{How far back the evidence is}\label{sec:sees-window}
@@ -433,7 +463,8 @@ long context. The part that moves is the claim check (\cref{sec:inst-claims}).
 
 \subsection{A judge from another family, and a second answering model}\label{sec:inst-judges}
 A judge from the same family as the answering model might favour its answers. A cross-family judge (Claude
-Haiku 5.5) re-graded \R{crossjudge-n} answers by the answering model and as many by a model of another
+Haiku 5.5, which had also written the synthetic plans and questions but no reference answer;
+\cref{tab:models}) re-graded \R{crossjudge-n} answers by the answering model and as many by a model of another
 family. It agreed with the judge of record on \R{crossjudge-agree}\% of the first set and
 \R{crossjudge-agree-other}\% of the second. The family effect---how much more the judge of record credits
 its own family's answers than the cross-family judge does, beyond the same gap on the other family's
@@ -615,6 +646,8 @@ Rev. & When & What changed, and why\\\midrule
 \caption{LoCoMo (Mem0's protocol, categories 1--4): judge score J and mean prompt tokens. J is judged by
 this study's judge model, so it is not an official score.}\label{tab:locomo}
 \end{table}
+
+\input{appendix_setup.tex}
 
 \section{Condition names in the released code}\label{app:names}
 \begin{table}[h]\centering\small

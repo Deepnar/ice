@@ -208,6 +208,24 @@ def build(j):
                 n.pct(f"ctrl-{s}-{k}-better", better / total, src)
                 n.pct(f"ctrl-{s}-{k}-fetched", sum(fetched) / len(fetched), src)
                 n.int(f"ctrl-{s}-n", total, src) if k == "ice" else None
+    for system, x in (j.get("memory_system_runs") or {}).items():   # Z4 run record per memory system
+        src = f"memory_system_runs.{system}"
+        for k in ("histories", "skipped", "hangs", "repairs", "model_calls", "fallbacks"):
+            n.int(f"msr-{system}-{k.replace('_', '')}", x.get(k, 0), f"{src}.{k}")
+        if x.get("model_calls"):
+            n.pct(f"msr-{system}-fallbackrate", x["fallbacks"] / x["model_calls"], f"{src} (derived)")
+    gen = j.get("synthetic_generation") or {}
+    if gen:                                               # how the synthetic suite was generated and checked
+        src = "synthetic_generation (summed over S1-S9)"
+        n.int("gen-turns", sum(x["turns"] for x in gen.values()), src + ".turns")
+        n.int("gen-unverified", sum(x["unverified"] for x in gen.values()), src + ".unverified")
+        n.int("gen-retried", sum(x["retried"] for x in gen.values()), src + ".retried")
+        n.int("gen-rejected", sum(x["rejected_drafts"] for x in gen.values()), src + ".rejected_drafts")
+        n.int("gen-rollbacks", sum(x["rollbacks"] for x in gen.values()), src + ".rollbacks")
+        tot = lambda *ks: sum(x["problems"].get(k, 0) for x in gen.values() for k in ks)
+        n.int("gen-contradiction", tot("contradiction"), src + ".problems.contradiction")
+        n.int("gen-invented", tot("invented", "invented_memory"), src + ".problems.invented+invented_memory")
+        n.int("gen-mechanical", tot("mechanical"), src + ".problems.mechanical (value checks, repeats)")
     for h, x in rep["histories"].items():                 # ICE's gate: memory-decision misses per history
         md = ((x.get("memory_decision") or {}).get("decision") or {})
         if md.get("mdm") is not None:

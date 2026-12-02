@@ -1031,6 +1031,58 @@ def datasets():
     return out
 
 
+def synthetic_generation():
+    """How the synthetic suite was generated and checked (experiments/synth/generate.py logs, read-only):
+    per history, turns kept, turns that needed more than one attempt, rejected drafts by the checks'
+    problem kind, and rollbacks. Every kept turn passed verification; the counts are the papers'
+    evidence that the generation was checked, not a quality score of the text."""
+    import re
+    from collections import Counter
+    root = ROOT / "logs" / "final-synth"
+    out = {}
+    for h in ("S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9"):
+        d = root / h
+        turns_f, att_f, rb_f = d / "turns.jsonl", d / "attempts.jsonl", d / "rollbacks.jsonl"
+        if not turns_f.exists():
+            continue
+        rows = [json.loads(x) for x in turns_f.read_text().splitlines() if x.strip()]
+        kinds = Counter()
+        drafts = 0
+        if att_f.exists():
+            for x in att_f.read_text().splitlines():
+                if not x.strip():
+                    continue
+                drafts += 1
+                for prob in json.loads(x).get("problems") or []:
+                    m = re.match(r"checker (\w+)", str(prob))
+                    kinds[m.group(1) if m else "mechanical"] += 1
+        out[h] = dict(turns=len(rows), unverified=sum(1 for r in rows if r.get("verified") is False),
+                      retried=sum(1 for r in rows if (r.get("attempts") or 1) > 1), rejected_drafts=drafts,
+                      problems=dict(kinds),
+                      rollbacks=sum(1 for x in rb_f.read_text().splitlines() if x.strip()) if rb_f.exists() else 0)
+    return out
+
+
+def memory_system_runs():
+    """Z4's run record per memory system, from each search stage's done.json (the wrap stage repeats the
+    same counts, so it is not added again): exchanges skipped, hangs, Graphiti's counted list repairs,
+    A-Mem's model calls and its counted fallbacks (a failed call stored as an empty result)."""
+    from collections import Counter
+    out = {}
+    for f in sorted((ROOT / "logs" / "z4-run-main").glob("local-z4-search-*/instances/*/done.json")):
+        system = f.parts[-4].removeprefix("local-z4-search-").rsplit("-", 1)[0]
+        d = json.loads(f.read_text())
+        st = d.get("stats") or {}
+        c = out.setdefault(system, Counter())
+        c["histories"] += 1
+        c["skipped"] += d.get("skipped") or 0
+        c["hangs"] += d.get("hangs") or 0
+        c["repairs"] += sum((st.get("repairs") or {}).values())
+        c["model_calls"] += st.get("model_calls") or 0
+        c["fallbacks"] += sum((st.get("fallbacks") or {}).values())
+    return {k: dict(v) for k, v in out.items()}
+
+
 def refresh():
     for args in (["experiments/final/report.py", "--run", str(FINAL)], ["experiments/final/results_extra.py"],
                  ["experiments/final/sca_recheck.py"]):
@@ -1089,7 +1141,7 @@ def main():
     (OUT / "ALL_RESULTS.md").write_text("\n".join(body) + "\n")
     (OUT / "ALL_RESULTS.json").write_text(json.dumps(dict(
         generated=date.today().isoformat(), commit=commit, version="v3",
-        part_a={n: j for n, (_, j) in reports.items()}, part_b=b, part_c=c, part_d=d, datasets=datasets()), indent=1, ensure_ascii=False) + "\n")
+        part_a={n: j for n, (_, j) in reports.items()}, part_b=b, part_c=c, part_d=d, datasets=datasets(), synthetic_generation=synthetic_generation(), memory_system_runs=memory_system_runs()), indent=1, ensure_ascii=False) + "\n")
     print(OUT / "ALL_RESULTS.md")
 
 
