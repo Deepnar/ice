@@ -1,6 +1,6 @@
 # ALL RESULTS — FINAL (LSREP, LongMemEval-S, LoCoMo, BEAM) and Z4 (Mem0, A-Mem, Graphiti)
 
-Generated 2026-12-02 at commit `88a0cb3` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
+Generated 2026-12-02 at commit `632cdfd` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
 
 Grades: judge Muse 1.3, rubric grade-2 (correct / partial / incorrect / uncertain; ACC counts only 'correct'); synthetic grades re-graded with SOURCES filled (pre-registration revision 21). Second-model checks: GPT-6 Luna answers, Claude Haiku 5.5 judges (revision 20).
 
@@ -1860,8 +1860,8 @@ ICE's saved FINAL prompts (full_default) answered by Nemotron 3.5 Lightning 30B-
 
 | suite | pairs | ACC cloud | ACC local | local − cloud | 95% interval | McNemar p | local better / worse | local outdated | local ungraded |
 |---|---|---|---|---|---|---|---|---|---|
-| synthetic (S1–S7, S9) | 1039 | 88.9 | 70.5 | -18.5 | -22.9 … -16.3 | 2.63e-36 | 33 / 225 | 32 | 2 |
-| private (A, SW, LAP, ICE2, B) | 330 | 62.7 | 29.4 | -33.3 | -36.6 … -24.1 | 1.21e-25 | 9 / 119 | 5 | 13 |
+| synthetic (S1–S7, S9) | 1039 | 88.9 | 70.5 | -18.5 | -21.4 … -15.5 | 2.63e-36 | 33 / 225 | 32 | 2 |
+| private (A, SW, LAP, ICE2, B) | 330 | 62.7 | 29.4 | -33.3 | -39.7 … -27.1 | 1.21e-25 | 9 / 119 | 5 | 13 |
 
 ## F5. ICE on LoCoMo with Mem0's short-answer protocol — its plain-retrieval prompt (revision 23; external reference point)
 
@@ -1920,8 +1920,8 @@ Every LSREP history read again with ICE's memory budget fixed at 2,000 tokens, a
 
 | suite | questions | local, 2K | local, full | cloud, full | 2K − full (local) | 95% interval | McNemar p | 2K better / worse | mean prompt tokens 2K / full |
 |---|---|---|---|---|---|---|---|---|---|
-| synthetic (S1–S7, S9) | 1039 | 69.0 | 70.5 | 88.9 | -1.4 | -4.5 … +1.1 | 0.287 | 79 / 94 | 6381 / 26953 |
-| private (A, SW, LAP, ICE2, B) | 327 | 27.5 | 29.7 | 62.7 | -2.1 | -7.8 … +1.9 | 0.464 | 30 / 37 | 6818 / 28247 |
+| synthetic (S1–S7, S9) | 1039 | 69.0 | 70.5 | 88.9 | -1.4 | -3.9 … +1.0 | 0.287 | 79 / 94 | 6381 / 26953 |
+| private (A, SW, LAP, ICE2, B) | 327 | 27.5 | 29.7 | 62.7 | -2.1 | -7.1 … +2.8 | 0.464 | 30 / 37 | 6818 / 28247 |
 
 ## F8. LongMemEval-S, official protocol (revision 26; external reference point)
 

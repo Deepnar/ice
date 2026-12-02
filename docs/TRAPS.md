@@ -3213,3 +3213,24 @@ every new variant name is a fresh chance. A summary statistic over a pooled glob
 (`cloud-answers-LOCOMO-conv-*`), never by excluding the others. When a new run writes folders next to a
 reported run, re-generate ALL_RESULTS and diff it before and after — a reported number that changes
 without its run changing is this trap.
+
+### 168. The paper described parts that were switched off at the freeze
+
+**What happened (2026-12-02).** Paper 2 §3 listed procedures and conversation summaries as retrieval sources and said
+the evaluated system had "every part on". At `v3-z3-freeze` procedures, turn summaries in reads, conversation notes,
+batch summaries and topic scoping are all OFF; none reached any of FINAL's 1,555 prompts. Found while writing a glossary.
+
+**Shape.** The text was written from the architecture doc, which describes everything that exists; what ran is the
+frozen defaults. A capability in the code reads like a capability in the experiment.
+
+**Rule.** Before a paper says a part is used, check its switch at the frozen tag (`git show v3-z3-freeze:src/api/config.py`)
+AND count it in the saved prompts. FEATURE_INVENTORY's "Default now" column is the index.
+
+### 169. A per-question difference printed with a family-weighted interval
+
+**What happened (2026-12-02).** `family_interval` bounds the mean of family means; the exploratory analyses (F4, F4b, F4c)
+paired it with a per-question difference. And neither paper said that the primary tests' differences are family means,
+so the text (+3.2) and the table's subtraction (1.3) disagreed with no explanation.
+
+**Rule.** An interval must bound the estimate it stands beside. Say which weighting a difference uses wherever a reader can
+subtract two table entries and get another number.

@@ -1129,6 +1129,22 @@ def locomo_short(variant="rag"):
     return out
 
 
+def cluster_interval(per_family, resamples=10_000, seed=20261202):
+    """95% interval of a PER-QUESTION mean difference, resampling families whole (a family with five questions
+    counts five times, as the difference itself does). The primary tests' estimate is another one — the mean of
+    family means (scoring.family_interval) — and must not be paired with a per-question difference."""
+    import random
+    fams = [(sum(v), len(v)) for v in per_family.values()]
+    if len(fams) < 2:
+        return None
+    rng, out = random.Random(seed), []
+    for _ in range(resamples):
+        pick = rng.choices(fams, k=len(fams))
+        out.append(sum(a for a, _ in pick) / sum(b for _, b in pick))
+    out.sort()
+    return [round(out[int(0.025 * resamples)], 4), round(out[int(0.975 * resamples) - 1], 4)]
+
+
 def local_answerer():
     """ICE answered fully locally (post-FINAL, exploratory; maintainer 2026-12-01): ICE's own saved FINAL
     prompts (full_default) answered by NVIDIA Nemotron 3.5 Lightning 30B-A3B (Q4_0, Ollama, thinking off,
@@ -1136,7 +1152,7 @@ def local_answerer():
     (Muse Spark 1.2, which reasons) on the same questions. The memory is identical; only the answerer
     differs. ACC, paired difference (local - cloud) with a family-bootstrap 95% interval and McNemar p."""
     from collections import defaultdict
-    from experiments.z2.scoring import family_interval, mcnemar
+    from experiments.z2.scoring import mcnemar
     suites = {"synthetic (S1–S7, S9)": ("S1", "S2", "S3", "S4", "S5", "S6", "S7", "S9"),
               "private (A, SW, LAP, ICE2, B)": ("A", "SW", "LAP", "ICE2", "B")}
     out = {}
@@ -1165,7 +1181,7 @@ def local_answerer():
         if n:
             out[name] = dict(pairs=n, cloud_acc=round(cloud_ok / n, 4), local_acc=round(local_ok / n, 4),
                              diff=round((local_ok - cloud_ok) / n, 4),
-                             ci95=family_interval({f: sum(v) / len(v) for f, v in fam.items()}),
+                             ci95=cluster_interval(fam),
                              p=mcnemar(better, worse), local_better=better, local_worse=worse,
                              local_outdated=outdated, local_ungraded=ungraded)
     return out
@@ -1177,7 +1193,7 @@ def local_2k():
     all three graded. Paired difference 2K − full (both local) with a family-bootstrap 95% interval and McNemar p;
     mean prompt tokens from the saved reads (the whole prompt: system, recent turns, memory, question)."""
     from collections import defaultdict
-    from experiments.z2.scoring import family_interval, mcnemar
+    from experiments.z2.scoring import mcnemar
     suites = {"synthetic (S1–S7, S9)": ("S1", "S2", "S3", "S4", "S5", "S6", "S7", "S9"),
               "private (A, SW, LAP, ICE2, B)": ("A", "SW", "LAP", "ICE2", "B")}
 
@@ -1211,7 +1227,7 @@ def local_2k():
             mean = lambda xs: round(sum(xs) / len(xs)) if xs else None
             out[name] = dict(questions=n, acc_local_2k=round(ok2 / n, 4), acc_local_full=round(okf / n, 4),
                              acc_cloud_full=round(okc / n, 4), diff_2k_minus_full=round((ok2 - okf) / n, 4),
-                             ci95=family_interval({k: sum(v) / len(v) for k, v in fam.items()}),
+                             ci95=cluster_interval(fam),
                              p=mcnemar(better, worse), two_k_better=better, two_k_worse=worse,
                              prompt_tokens_2k=mean(tok2), prompt_tokens_full=mean(tokf))
     return out
@@ -1223,7 +1239,7 @@ def cloud_2k():
     its recent-turns-only floor — on the questions all five graded. Main comparison: ICE - vector at 2K (paired,
     family-bootstrap 95% interval, McNemar). Mean prompt tokens of the same questions."""
     from collections import defaultdict
-    from experiments.z2.scoring import family_interval, mcnemar
+    from experiments.z2.scoring import mcnemar
     suites = {"synthetic (S1–S7, S9)": ("S1", "S2", "S3", "S4", "S5", "S6", "S7", "S9"),
               "private (A, SW, LAP, ICE2, B)": ("A", "SW", "LAP", "ICE2", "B")}
     names = ("ice_2k", "vec_2k", "ice_full", "vec_full", "recent")
@@ -1260,7 +1276,7 @@ def cloud_2k():
                            (FINAL / folder / "units" / cond).glob("*.json")) if u["ask"]["id"] in asks and u["stage"].get("prompt_tokens")]
         if n:
             tests = {t: dict(diff=round(sum(sum(v) for v in fam[t].values()) / n, 4),
-                             ci95=family_interval({k: sum(v) / len(v) for k, v in fam[t].items()}),
+                             ci95=cluster_interval(fam[t]),
                              p=mcnemar(*pairs[t]), better=pairs[t][0], worse=pairs[t][1]) for t in fam}
             out[name] = dict(questions=n, acc={k: round(right[k] / n, 4) for k in names}, tests=tests,
                              prompt_tokens={k: round(sum(v) / len(v)) for k, v in tok.items() if v})
