@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-02",
- "commit": "c9f4867",
+ "generated": "2026-12-03",
+ "commit": "e1a601b",
  "version": "v3",
  "part_a": {
   "final-report": {
@@ -30923,11 +30923,11 @@
    "not_answered": 39,
    "no_verdict": 0,
    "by_history": {
-    "LAP": 1,
     "B": 4,
-    "SW": 1,
     "ICE2": 2,
-    "A": 1
+    "A": 1,
+    "LAP": 1,
+    "SW": 1
    },
    "passages": 40,
    "entries": 16,
@@ -32507,6 +32507,738 @@
     "p": 8.57770862513633e-09
    },
    "vector_best_piece_dropped": 0.0409
+  }
+ },
+ "reader_checks": {
+  "suites": {
+   "synthetic (S1–S7, S9)": {
+    "questions": 1044,
+    "families": 645,
+    "partial_credit": {
+     "rates": {
+      "full_default": {
+       "n": 1041,
+       "strict": 0.8895,
+       "lenient": 0.9068,
+       "partial": 18,
+       "uncertain": 0
+      },
+      "bare_vector": {
+       "n": 1041,
+       "strict": 0.8761,
+       "lenient": 0.8963,
+       "partial": 21,
+       "uncertain": 0
+      },
+      "long_context": {
+       "n": 1035,
+       "strict": 0.8522,
+       "lenient": 0.8715,
+       "partial": 20,
+       "uncertain": 0
+      },
+      "recent_only": {
+       "n": 1043,
+       "strict": 0.2579,
+       "lenient": 0.2905,
+       "partial": 34,
+       "uncertain": 0
+      },
+      "amem": {
+       "n": 1043,
+       "strict": 0.8092,
+       "lenient": 0.8332,
+       "partial": 25,
+       "uncertain": 0
+      },
+      "mem0": {
+       "n": 1043,
+       "strict": 0.7613,
+       "lenient": 0.8015,
+       "partial": 42,
+       "uncertain": 0
+      },
+      "graphiti": {
+       "n": 1043,
+       "strict": 0.6395,
+       "lenient": 0.7066,
+       "partial": 70,
+       "uncertain": 0
+      }
+     },
+     "ice_minus": {
+      "bare_vector": {
+       "strict": {
+        "diff": 0.0135,
+        "ci95": [
+         -0.0037,
+         0.0308
+        ]
+       },
+       "lenient": {
+        "diff": 0.0106,
+        "ci95": [
+         -0.0039,
+         0.0257
+        ]
+       }
+      },
+      "long_context": {
+       "strict": {
+        "diff": 0.0388,
+        "ci95": [
+         0.0195,
+         0.0581
+        ]
+       },
+       "lenient": {
+        "diff": 0.0368,
+        "ci95": [
+         0.0198,
+         0.0542
+        ]
+       }
+      },
+      "recent_only": {
+       "strict": {
+        "diff": 0.6327,
+        "ci95": [
+         0.598,
+         0.6673
+        ]
+       },
+       "lenient": {
+        "diff": 0.6173,
+        "ci95": [
+         0.5824,
+         0.6518
+        ]
+       }
+      },
+      "amem": {
+       "strict": {
+        "diff": 0.0808,
+        "ci95": [
+         0.0581,
+         0.1036
+        ]
+       },
+       "lenient": {
+        "diff": 0.074,
+        "ci95": [
+         0.0536,
+         0.0952
+        ]
+       }
+      },
+      "mem0": {
+       "strict": {
+        "diff": 0.1279,
+        "ci95": [
+         0.1022,
+         0.1542
+        ]
+       },
+       "lenient": {
+        "diff": 0.1048,
+        "ci95": [
+         0.0809,
+         0.1293
+        ]
+       }
+      },
+      "graphiti": {
+       "strict": {
+        "diff": 0.25,
+        "ci95": [
+         0.2177,
+         0.2831
+        ]
+       },
+       "lenient": {
+        "diff": 0.201,
+        "ci95": [
+         0.1709,
+         0.2312
+        ]
+       }
+      }
+     }
+    },
+    "clustered": {
+     "bare_vector": {
+      "families": 643,
+      "questions": 1038,
+      "per_question": 0.0135,
+      "p_per_question": 0.14604269786510674,
+      "family_mean": 0.0318,
+      "p_family_mean": 0.0025498725063746812
+     },
+     "long_context": {
+      "families": 641,
+      "questions": 1032,
+      "per_question": 0.0388,
+      "p_per_question": 9.99950002499875e-05,
+      "family_mean": 0.0569,
+      "p_family_mean": 4.999750012499375e-05
+     }
+    },
+    "leave_one_out": {
+     "bare_vector": {
+      "S1": 0.0132,
+      "S2": 0.0139,
+      "S3": 0.0103,
+      "S4": 0.0284,
+      "S5": 0.0032,
+      "S6": 0.0197,
+      "S7": 0.0121,
+      "S9": 0.0065
+     },
+     "long_context": {
+      "S1": 0.041,
+      "S2": 0.0418,
+      "S3": 0.0383,
+      "S4": 0.032,
+      "S5": 0.0304,
+      "S6": 0.0437,
+      "S7": 0.041,
+      "S9": 0.0418
+     }
+    },
+    "by_ask": {
+     "every ask": {
+      "questions": 1044,
+      "acc": {
+       "full_default": 0.8895,
+       "bare_vector": 0.8761,
+       "long_context": 0.8522,
+       "recent_only": 0.2579,
+       "amem": 0.8092,
+       "mem0": 0.7613,
+       "graphiti": 0.6395
+      }
+     },
+     "first ask": {
+      "questions": 645,
+      "acc": {
+       "full_default": 0.8725,
+       "bare_vector": 0.8336,
+       "long_context": 0.8206,
+       "recent_only": 0.2682,
+       "amem": 0.7966,
+       "mem0": 0.7422,
+       "graphiti": 0.6289
+      }
+     },
+     "last ask": {
+      "questions": 645,
+      "acc": {
+       "full_default": 0.8709,
+       "bare_vector": 0.8429,
+       "long_context": 0.8044,
+       "recent_only": 0.205,
+       "amem": 0.7829,
+       "mem0": 0.724,
+       "graphiti": 0.5891
+      }
+     }
+    },
+    "never_said": {
+     "never in the conversation": {
+      "questions": 88,
+      "declined": {
+       "full_default": 51,
+       "bare_vector": 50,
+       "long_context": 44,
+       "recent_only": 51,
+       "amem": 53,
+       "mem0": 51,
+       "graphiti": 50
+      }
+     },
+     "asked before it was said": {
+      "questions": 23,
+      "declined": {
+       "full_default": 14,
+       "bare_vector": 14,
+       "long_context": 13,
+       "recent_only": 20,
+       "amem": 13,
+       "mem0": 13,
+       "graphiti": 14
+      }
+     }
+    },
+    "moving": {
+     "after_a_change": 168,
+     "of": 1044,
+     "acc": {
+      "full_default": 0.8802,
+      "bare_vector": 0.9107,
+      "long_context": 0.9157,
+      "recent_only": 0.2934,
+      "amem": 0.7798,
+      "mem0": 0.7679,
+      "graphiti": 0.6607
+     }
+    }
+   },
+   "private (A, SW, LAP, ICE2, B)": {
+    "questions": 346,
+    "families": 233,
+    "partial_credit": {
+     "rates": {
+      "full_default": {
+       "n": 343,
+       "strict": 0.6297,
+       "lenient": 0.8338,
+       "partial": 70,
+       "uncertain": 0
+      },
+      "bare_vector": {
+       "n": 345,
+       "strict": 0.5188,
+       "lenient": 0.7188,
+       "partial": 69,
+       "uncertain": 0
+      },
+      "long_context": {
+       "n": 345,
+       "strict": 0.571,
+       "lenient": 0.7797,
+       "partial": 72,
+       "uncertain": 0
+      },
+      "recent_only": {
+       "n": 346,
+       "strict": 0.0751,
+       "lenient": 0.1618,
+       "partial": 30,
+       "uncertain": 0
+      },
+      "amem": {
+       "n": 346,
+       "strict": 0.4133,
+       "lenient": 0.6012,
+       "partial": 65,
+       "uncertain": 0
+      },
+      "mem0": {
+       "n": 346,
+       "strict": 0.1965,
+       "lenient": 0.5173,
+       "partial": 111,
+       "uncertain": 0
+      },
+      "graphiti": {
+       "n": 345,
+       "strict": 0.1275,
+       "lenient": 0.3449,
+       "partial": 75,
+       "uncertain": 0
+      }
+     },
+     "ice_minus": {
+      "bare_vector": {
+       "strict": {
+        "diff": 0.1111,
+        "ci95": [
+         0.0535,
+         0.1691
+        ]
+       },
+       "lenient": {
+        "diff": 0.117,
+        "ci95": [
+         0.0601,
+         0.1732
+        ]
+       }
+      },
+      "long_context": {
+       "strict": {
+        "diff": 0.0585,
+        "ci95": [
+         0.0029,
+         0.1156
+        ]
+       },
+       "lenient": {
+        "diff": 0.0556,
+        "ci95": [
+         0.0117,
+         0.0994
+        ]
+       }
+      },
+      "recent_only": {
+       "strict": {
+        "diff": 0.5539,
+        "ci95": [
+         0.4855,
+         0.6196
+        ]
+       },
+       "lenient": {
+        "diff": 0.6706,
+        "ci95": [
+         0.6036,
+         0.733
+        ]
+       }
+      },
+      "amem": {
+       "strict": {
+        "diff": 0.2157,
+        "ci95": [
+         0.1493,
+         0.2829
+        ]
+       },
+       "lenient": {
+        "diff": 0.2332,
+        "ci95": [
+         0.1662,
+         0.2988
+        ]
+       }
+      },
+      "mem0": {
+       "strict": {
+        "diff": 0.4315,
+        "ci95": [
+         0.3629,
+         0.4986
+        ]
+       },
+       "lenient": {
+        "diff": 0.3149,
+        "ci95": [
+         0.2464,
+         0.382
+        ]
+       }
+      },
+      "graphiti": {
+       "strict": {
+        "diff": 0.5029,
+        "ci95": [
+         0.4344,
+         0.5699
+        ]
+       },
+       "lenient": {
+        "diff": 0.4912,
+        "ci95": [
+         0.4164,
+         0.5645
+        ]
+       }
+      }
+     }
+    },
+    "clustered": {
+     "bare_vector": {
+      "families": 231,
+      "questions": 342,
+      "per_question": 0.1111,
+      "p_per_question": 0.00039998000099995,
+      "family_mean": 0.0844,
+      "p_family_mean": 0.00439978001099945
+     },
+     "long_context": {
+      "families": 230,
+      "questions": 342,
+      "per_question": 0.0585,
+      "p_per_question": 0.06034698265086746,
+      "family_mean": 0.0268,
+      "p_family_mean": 0.38273086345682716
+     }
+    },
+    "leave_one_out": {
+     "bare_vector": {
+      "A": 0.102,
+      "SW": 0.1211,
+      "LAP": 0.1033,
+      "ICE2": 0.1004,
+      "B": 0.13
+     },
+     "long_context": {
+      "A": 0.1059,
+      "SW": 0.0683,
+      "LAP": 0.0517,
+      "ICE2": 0.0209,
+      "B": 0.0404
+     }
+    },
+    "by_ask": {
+     "every ask": {
+      "questions": 346,
+      "acc": {
+       "full_default": 0.6297,
+       "bare_vector": 0.5188,
+       "long_context": 0.571,
+       "recent_only": 0.0751,
+       "amem": 0.4133,
+       "mem0": 0.1965,
+       "graphiti": 0.1275
+      }
+     },
+     "first ask": {
+      "questions": 233,
+      "acc": {
+       "full_default": 0.6087,
+       "bare_vector": 0.5236,
+       "long_context": 0.6034,
+       "recent_only": 0.103,
+       "amem": 0.4206,
+       "mem0": 0.2146,
+       "graphiti": 0.1552
+      }
+     },
+     "last ask": {
+      "questions": 233,
+      "acc": {
+       "full_default": 0.6017,
+       "bare_vector": 0.5,
+       "long_context": 0.5388,
+       "recent_only": 0.103,
+       "amem": 0.4206,
+       "mem0": 0.2232,
+       "graphiti": 0.1459
+      }
+     }
+    },
+    "never_said": {
+     "never in the conversation": {
+      "questions": 24,
+      "declined": {
+       "full_default": 7,
+       "bare_vector": 11,
+       "long_context": 8,
+       "recent_only": 14,
+       "amem": 12,
+       "mem0": 11,
+       "graphiti": 15
+      }
+     },
+     "asked before it was said": {
+      "questions": 0,
+      "declined": {
+       "full_default": 0,
+       "bare_vector": 0,
+       "long_context": 0,
+       "recent_only": 0,
+       "amem": 0,
+       "mem0": 0,
+       "graphiti": 0
+      }
+     },
+     "private, without those the conversation answers": {
+      "scored": 24,
+      "answered": 4,
+      "questions": 20,
+      "declined": {
+       "full_default": 7,
+       "bare_vector": 11,
+       "long_context": 8,
+       "recent_only": 13,
+       "amem": 12,
+       "mem0": 11,
+       "graphiti": 14
+      }
+     }
+    },
+    "moving": {
+     "after_a_change": 31,
+     "of": 346,
+     "acc": {
+      "full_default": 0.5161,
+      "bare_vector": 0.5806,
+      "long_context": 0.6774,
+      "recent_only": 0.0323,
+      "amem": 0.5484,
+      "mem0": 0.2258,
+      "graphiti": 0.0968
+     }
+    }
+   }
+  },
+  "human": {
+   "cells": {
+    "private|full_default": {
+     "n": 15,
+     "judge": 7,
+     "human": 13
+    },
+    "private|all": {
+     "n": 37,
+     "judge": 17,
+     "human": 31
+    },
+    "synthetic|full_default": {
+     "n": 36,
+     "judge": 29,
+     "human": 31
+    },
+    "synthetic|all": {
+     "n": 121,
+     "judge": 95,
+     "human": 98
+    },
+    "private|long_context": {
+     "n": 11,
+     "judge": 4,
+     "human": 10
+    },
+    "synthetic|bare_vector": {
+     "n": 43,
+     "judge": 32,
+     "human": 33
+    },
+    "synthetic|long_context": {
+     "n": 42,
+     "judge": 34,
+     "human": 34
+    },
+    "private|bare_vector": {
+     "n": 11,
+     "judge": 6,
+     "human": 8
+    }
+   },
+   "human_given_judge": {
+    "correct": {
+     "correct": 111,
+     "partial": 1
+    },
+    "incorrect": {
+     "correct": 6,
+     "incorrect": 3,
+     "partial": 25
+    },
+    "partial": {
+     "correct": 12
+    }
+   }
+  }
+ },
+ "classifier_overlap": {
+  "training_rows": 23756,
+  "by_source": {
+   "sharegpt": 4981,
+   "lmsys": 4866,
+   "personal": 6777,
+   "wildchat": 5009,
+   "icedev": 1194,
+   "synthetic": 726,
+   "authored": 203
+  },
+  "overlap": {
+   "A": {
+    "turns": 279,
+    "in_training": 244
+   },
+   "SW": {
+    "turns": 115,
+    "in_training": 3
+   },
+   "LAP": {
+    "turns": 99,
+    "in_training": 89
+   },
+   "ICE2": {
+    "turns": 329,
+    "in_training": 244
+   },
+   "B": {
+    "turns": 1084,
+    "in_training": 947
+   }
+  },
+  "questions_in_training": 0,
+  "questions": 615,
+  "test_conversations": 6,
+  "rows_dropped": 2789,
+  "rows_kept": {
+   "without": 20967,
+   "without_2": 20967,
+   "same": 23756,
+   "same_2": 23756
+  },
+  "saved_tags_reproduced": [
+   344,
+   346
+  ],
+  "mean_abs_p_difference": 0.0073,
+  "rule_says_retrieve": 346,
+  "candidates": {
+   "mean": 280,
+   "reranked": 256
+  },
+  "questions_changed": {
+   "without the test conversations": [
+    {
+     "n": 346,
+     "topic": 41,
+     "intent": 165,
+     "creative": 20,
+     "gate": 5
+    },
+    {
+     "n": 346,
+     "topic": 42,
+     "intent": 152,
+     "creative": 13,
+     "gate": 3
+    }
+   ],
+   "retraining noise": [
+    {
+     "n": 346,
+     "topic": 7,
+     "intent": 63,
+     "creative": 1,
+     "gate": 0
+    },
+    {
+     "n": 346,
+     "topic": 10,
+     "intent": 75,
+     "creative": 4,
+     "gate": 0
+    }
+   ]
+  },
+  "turns_changed": {
+   "without the test conversations": [
+    {
+     "n": 1969,
+     "topic": 234,
+     "intent": 1044,
+     "creative": 78
+    },
+    {
+     "n": 1969,
+     "topic": 224,
+     "intent": 1043,
+     "creative": 62
+    }
+   ],
+   "retraining noise": [
+    {
+     "n": 1969,
+     "topic": 93,
+     "intent": 489,
+     "creative": 22
+    },
+    {
+     "n": 1969,
+     "topic": 96,
+     "intent": 560,
+     "creative": 20
+    }
+   ]
   }
  }
 }

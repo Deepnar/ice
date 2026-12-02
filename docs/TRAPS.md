@@ -3234,3 +3234,22 @@ so the text (+3.2) and the table's subtraction (1.3) disagreed with no explanati
 
 **Rule.** An interval must bound the estimate it stands beside. Say which weighting a difference uses wherever a reader can
 subtract two table entries and get another number.
+
+### 170. A trained part of the system had seen the test set, and nobody had looked
+
+**What happened (2026-12-03).** The classifier head (July) was trained on 23,756 prompts, 7,971 of them the maintainer's own
+chats — among them 1,527 of 1,906 comparable user turns of the private TEST histories, chosen months later. "B tuned no
+parameter" was true of settings and silent about the head. A reader of the draft asked; the overlap took one query.
+Measured (ALL_RESULTS G7): retrained without the test conversations, 3–5 of 346 fetch decisions change (noise 0).
+
+**Rule.** Before a held-out set is called held out, match it against the training data of EVERY learned component, not only
+against what was tuned. When measuring the effect, drop only the test rows: dropping the whole source also removes the
+capability it taught (dropping all own chats moved 124 of 346 decisions and said nothing about the leak).
+
+### 171. The same caveat said in every paragraph reads as a weak result
+
+**What happened (2026-12-03).** Both papers repeated "exploratory", "a reference point, not a ranking", "reported as plainly" beside each
+number; eight AI readers summarised them as "honest, but". Every caveat was true; the count was the fault.
+
+**Rule.** State the result, then its cause. Each caveat once, where a reader meets it first or in Limitations; exploratory
+sections are listed once. Never drop a caveat to achieve this.

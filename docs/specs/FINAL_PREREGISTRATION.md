@@ -515,6 +515,21 @@ answers and those 8 judged by the official judge (gpt-4o-2024-08-06, revision 26
 memory shown (the 8 replaced) and as ICE decided (FINAL's 100 as they are). FINAL's 88.0 stands unchanged.
 Runner groups `lme-muse-forced`, `lme-muse-official`.
 
+**Revision 31 — 2026-12-02, AFTER every result was open: checks on the saved grades, no model call
+(`experiments/final/reader_checks.py`, ALL_RESULTS Part G).** Why: readers of the drafts asked whether partial
+answers, repeated asks of one family, and the last-ask-only view change a comparison. What is computed: ACC
+counting 'partial' as correct beside the registered ACC; the primary comparisons tested with whole families
+sign-flipped; one history left out; first-ask-only and last-ask-only ACC; never-said questions split by whether
+the fact is never in the conversation or not yet said; the human sample by suite; ACC on questions asked after a
+change. Exploratory: the registered numbers and verdicts stand unchanged.
+
+**Revision 32 — 2026-12-03, AFTER every result was open: what the classifier head had been trained on
+(`experiments/final/classifier_overlap.py`, ALL_RESULTS G7).** Found when a reader asked: the shipped head's training
+prompts include most of the private test histories' own user turns (never an evaluation question; the labels are
+topic, intent and context tags, not answers). What is measured: the overlap, and how many of the head's decisions on
+the private questions and turns change when it is retrained without the test conversations, beside retraining noise.
+Nothing is re-read or re-answered here. The registered numbers stand, with the overlap stated beside them.
+
 ## 1. The system and the data are frozen
 - ICE at the commit recorded at freeze (after Z2's fix pass and the D9 simplification pass).
 - Datasets (how they are reported: §3, revised 2026-10-28): LSREP private — A, SW, LAP, ICE2 (held out; ICE2 added in revision 4)

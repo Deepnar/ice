@@ -1592,7 +1592,8 @@ def main():
         "- **Part E** — still open",
         "- **Part F** — added 2026-12-02: F1 how the synthetic suite was generated · F2 memory-system run record · "
         "F3 LoCoMo answer length · F4 ICE answered locally · F4b at a 2K budget, locally · F4c ICE and vector at 2K, cloud · F5 LoCoMo short answers (plain-retrieval prompt) · F6 (memory-system prompt) · "
-        "F7 (GPT-4o-mini answering) · F8 LongMemEval-S official protocol · F9 LoCoMo J under Mem0's judge", ""]
+        "F7 (GPT-4o-mini answering) · F8 LongMemEval-S official protocol · F9 LoCoMo J under Mem0's judge",
+        "- **Part G** — questions readers raised, answered from the saved grades (revision 31): partial credit · families as the unit · first/last ask · never said · the human sample by suite", ""]
     body = head + ["# Part A — the pre-registered report and its additions", "",
                    "## A1. final-report (report.py)", "", demote(reports["final-report"][0], 2), "",
                    "## A2. final-results-extra (results_extra.py)", "", demote(reports["final-results-extra"][0], 2), "",
@@ -1602,11 +1603,16 @@ def main():
     oc, l2, c2 = official_checks(), local_2k(), cloud_2k()
     body += (md_b + md_c + md_d + part_f(gen, runs, la, loc, ls, lz, lo) + part_f_local_2k(l2) + part_f_cloud_2k(c2)
              + part_f_official(oc))
+    import experiments.final.reader_checks as reader_checks
+    me = sys.modules[__name__]
+    rc = reader_checks.compute(me)
+    overlap = load(FINAL / "classifier-overlap.json")
+    body += reader_checks.markdown(me, rc) + reader_checks.overlap_markdown(overlap)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "ALL_RESULTS.md").write_text("\n".join(body) + "\n")
     (OUT / "ALL_RESULTS.json").write_text(json.dumps(dict(
         generated=date.today().isoformat(), commit=commit, version="v3",
-        part_a={n: j for n, (_, j) in reports.items()}, part_b=b, part_c=c, part_d=d, datasets=datasets(), synthetic_generation=gen, memory_system_runs=runs, locomo_answer_length=la, local_answerer=loc, locomo_short=ls, locomo_short_zep=lz, locomo_short_zep4omini=lo, official_checks=oc, local_2k=l2, cloud_2k=c2), indent=1, ensure_ascii=False) + "\n")
+        part_a={n: j for n, (_, j) in reports.items()}, part_b=b, part_c=c, part_d=d, datasets=datasets(), synthetic_generation=gen, memory_system_runs=runs, locomo_answer_length=la, local_answerer=loc, locomo_short=ls, locomo_short_zep=lz, locomo_short_zep4omini=lo, official_checks=oc, local_2k=l2, cloud_2k=c2, reader_checks=rc, classifier_overlap=overlap), indent=1, ensure_ascii=False) + "\n")
     print(OUT / "ALL_RESULTS.md")
 
 

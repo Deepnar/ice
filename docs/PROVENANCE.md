@@ -9906,3 +9906,13 @@ the rescue's bar off. 146/146, 0 failures; report `logs/gpu-extra-main/nomem-rep
 OpenAI calls ran on the public-benchmark project under the free daily allowance (guard ledger
 `logs/openai-free-ledger.json`; its day total matched the provider's dashboard, 1,284,767 tokens). No private text
 was sent to OpenAI. Results: ALL_RESULTS F4b, F4c, F8, F8a, F9.
+
+## 2026-12-03 — checks readers asked for, on saved grades; the classifier's training overlap (revisions 31–32, v3)
+
+**31 — `experiments/final/reader_checks.py`, no model call, ALL_RESULTS Part G (G1–G6).** Inputs: FINAL and Z4 grades as they stand.
+Partial credit beside strict ACC, families as the unit (sign-flip, 20,000 draws, seed 1), one history left out, first/last ask,
+never-said split, human sample by suite. No registered verdict changes.
+**32 — `experiments/final/classifier_overlap.py`, GPU minutes, `logs/final-run-main/classifier-overlap.json`, ALL_RESULTS G7.** Head
+`ice_classifier_v4_schema2.pt`; training rows `data/labeled/v2/train.jsonl` and their cached embeddings; recipe of
+`scripts/classifier/pipeline/train.py` (seeds 42 and 7). Saved tags reproduced on 344 of 346 questions (bar 97%). The retrained
+heads were not saved; no memory was re-read and no answer re-made.

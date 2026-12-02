@@ -1,6 +1,6 @@
 # ALL RESULTS — FINAL (LSREP, LongMemEval-S, LoCoMo, BEAM) and Z4 (Mem0, A-Mem, Graphiti)
 
-Generated 2026-12-02 at commit `c9f4867` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
+Generated 2026-12-03 at commit `e1a601b` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
 
 Grades: judge Muse 1.3, rubric grade-2 (correct / partial / incorrect / uncertain; ACC counts only 'correct'); synthetic grades re-graded with SOURCES filled (pre-registration revision 21). Second-model checks: GPT-6 Luna answers, Claude Haiku 5.5 judges (revision 20).
 
@@ -30,6 +30,7 @@ Run parameters, models and corpora: docs/PROVENANCE.md. What was decided before 
 - **Part D** — the judge checked by hand: D1 grades · D2 claim checker · D3 SCA calibrated · D4 never-said advice questions · D5 wrong references
 - **Part E** — still open
 - **Part F** — added 2026-12-02: F1 how the synthetic suite was generated · F2 memory-system run record · F3 LoCoMo answer length · F4 ICE answered locally · F4b at a 2K budget, locally · F4c ICE and vector at 2K, cloud · F5 LoCoMo short answers (plain-retrieval prompt) · F6 (memory-system prompt) · F7 (GPT-4o-mini answering) · F8 LongMemEval-S official protocol · F9 LoCoMo J under Mem0's judge
+- **Part G** — questions readers raised, answered from the saved grades (revision 31): partial credit · families as the unit · first/last ask · never said · the human sample by suite
 
 # Part A — the pre-registered report and its additions
 
@@ -2007,4 +2008,121 @@ Mem0's ACCURACY_PROMPT verbatim (JSON mode, temperature 0) over revision 23's sh
 |---|---|---|---|---|---|---|---|---|---|---|
 | GPT-4o-mini | gpt-4o-mini-2024-07-18 | ICE | 77.2 | 1540 | 0 | 15786 | 86.1 | 65.6 | 74.1 | 43.8 |
 | GPT-4o-mini | gpt-4o-mini-2024-07-18 | ICE, 2K budget | 77.7 | 1540 | 0 | 2043 | 85.5 | 68.8 | 75.4 | 42.7 |
+
+# Part G — questions readers raised, answered from the saved grades (revision 31; exploratory)
+
+No new model call. Nothing here replaces a pre-registered number.
+
+## synthetic (S1–S7, S9): 1044 questions, 645 families
+
+**G1. Partial credit.** ACC as registered (only 'correct') and counting 'partial' as correct; ICE minus each, 95% interval (families resampled whole).
+
+| system | graded | strict | partial = correct | partials | uncertain | ICE minus, strict | ICE minus, partial = correct |
+|---|---|---|---|---|---|---|---|
+| ICE | 1041 | 88.9 | 90.7 | 18 | 0 | — | — |
+| plain vector | 1041 | 87.6 | 89.6 | 21 | 0 | +1.4 [-0.4 … +3.1] | +1.1 [-0.4 … +2.6] |
+| long context | 1035 | 85.2 | 87.2 | 20 | 0 | +3.9 [+1.9 … +5.8] | +3.7 [+2.0 … +5.4] |
+| recent only | 1043 | 25.8 | 29.0 | 34 | 0 | +63.3 [+59.8 … +66.7] | +61.7 [+58.2 … +65.2] |
+| A-Mem | 1043 | 80.9 | 83.3 | 25 | 0 | +8.1 [+5.8 … +10.4] | +7.4 [+5.4 … +9.5] |
+| Mem0 | 1043 | 76.1 | 80.2 | 42 | 0 | +12.8 [+10.2 … +15.4] | +10.5 [+8.1 … +12.9] |
+| Graphiti | 1043 | 63.9 | 70.7 | 70 | 0 | +25.0 [+21.8 … +28.3] | +20.1 [+17.1 … +23.1] |
+
+**G2. Families as the unit.** Sign-flip test over whole families.
+
+| ICE minus | families | questions | per question | p | family mean | p |
+|---|---|---|---|---|---|---|
+| plain vector | 643 | 1038 | 1.4 | 0.1460 | 3.2 | 0.0025 |
+| long context | 641 | 1032 | 3.9 | 0.0001 | 5.7 | 0.0000 |
+
+One history left out, ICE minus: plain vector −S1 +1.3 −S2 +1.4 −S3 +1.0 −S4 +2.8 −S5 +0.3 −S6 +2.0 −S7 +1.2 −S9 +0.7; long context −S1 +4.1 −S2 +4.2 −S3 +3.8 −S4 +3.2 −S5 +3.0 −S6 +4.4 −S7 +4.1 −S9 +4.2.
+
+**G3. Which asks are scored.** ACC.
+
+| asks | questions | ICE | plain vector | long context | recent only | A-Mem | Mem0 | Graphiti |
+|---|---|---|---|---|---|---|---|---|
+| every ask | 1044 | 88.9 | 87.6 | 85.2 | 25.8 | 80.9 | 76.1 | 63.9 |
+| first ask | 645 | 87.2 | 83.4 | 82.1 | 26.8 | 79.7 | 74.2 | 62.9 |
+| last ask | 645 | 87.1 | 84.3 | 80.4 | 20.5 | 78.3 | 72.4 | 58.9 |
+
+**G4. Never said.** Declined, of the questions.
+
+| group | questions | ICE | plain vector | long context | recent only | A-Mem | Mem0 | Graphiti |
+|---|---|---|---|---|---|---|---|---|
+| never in the conversation | 88 | 51 | 50 | 44 | 51 | 53 | 51 | 50 |
+| asked before it was said | 23 | 14 | 14 | 13 | 20 | 13 | 13 | 14 |
+
+**G5. Asked after a change:** 168 of 1044. ACC: ICE 88.0, plain vector 91.1, long context 91.6, recent only 29.3, A-Mem 78.0, Mem0 76.8, Graphiti 66.1.
+
+## private (A, SW, LAP, ICE2, B): 346 questions, 233 families
+
+**G1. Partial credit.** ACC as registered (only 'correct') and counting 'partial' as correct; ICE minus each, 95% interval (families resampled whole).
+
+| system | graded | strict | partial = correct | partials | uncertain | ICE minus, strict | ICE minus, partial = correct |
+|---|---|---|---|---|---|---|---|
+| ICE | 343 | 63.0 | 83.4 | 70 | 0 | — | — |
+| plain vector | 345 | 51.9 | 71.9 | 69 | 0 | +11.1 [+5.3 … +16.9] | +11.7 [+6.0 … +17.3] |
+| long context | 345 | 57.1 | 78.0 | 72 | 0 | +5.9 [+0.3 … +11.6] | +5.6 [+1.2 … +9.9] |
+| recent only | 346 | 7.5 | 16.2 | 30 | 0 | +55.4 [+48.5 … +62.0] | +67.1 [+60.4 … +73.3] |
+| A-Mem | 346 | 41.3 | 60.1 | 65 | 0 | +21.6 [+14.9 … +28.3] | +23.3 [+16.6 … +29.9] |
+| Mem0 | 346 | 19.7 | 51.7 | 111 | 0 | +43.1 [+36.3 … +49.9] | +31.5 [+24.6 … +38.2] |
+| Graphiti | 345 | 12.8 | 34.5 | 75 | 0 | +50.3 [+43.4 … +57.0] | +49.1 [+41.6 … +56.5] |
+
+**G2. Families as the unit.** Sign-flip test over whole families.
+
+| ICE minus | families | questions | per question | p | family mean | p |
+|---|---|---|---|---|---|---|
+| plain vector | 231 | 342 | 11.1 | 0.0004 | 8.4 | 0.0044 |
+| long context | 230 | 342 | 5.9 | 0.0603 | 2.7 | 0.3827 |
+
+One history left out, ICE minus: plain vector −A +10.2 −SW +12.1 −LAP +10.3 −ICE2 +10.0 −B +13.0; long context −A +10.6 −SW +6.8 −LAP +5.2 −ICE2 +2.1 −B +4.0.
+
+**G3. Which asks are scored.** ACC.
+
+| asks | questions | ICE | plain vector | long context | recent only | A-Mem | Mem0 | Graphiti |
+|---|---|---|---|---|---|---|---|---|
+| every ask | 346 | 63.0 | 51.9 | 57.1 | 7.5 | 41.3 | 19.7 | 12.8 |
+| first ask | 233 | 60.9 | 52.4 | 60.3 | 10.3 | 42.1 | 21.5 | 15.5 |
+| last ask | 233 | 60.2 | 50.0 | 53.9 | 10.3 | 42.1 | 22.3 | 14.6 |
+
+**G4. Never said.** Declined, of the questions.
+
+| group | questions | ICE | plain vector | long context | recent only | A-Mem | Mem0 | Graphiti |
+|---|---|---|---|---|---|---|---|---|
+| never in the conversation | 24 | 7 | 11 | 8 | 14 | 12 | 11 | 15 |
+| asked before it was said | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| private, without those the conversation answers | 20 | 7 | 11 | 8 | 13 | 12 | 11 | 14 |
+
+**G5. Asked after a change:** 31 of 346. ACC: ICE 51.6, plain vector 58.1, long context 67.7, recent only 3.2, A-Mem 54.8, Mem0 22.6, Graphiti 9.7.
+
+## G6. The blind human sample by suite
+
+| suite | system | answers | judge correct | human correct |
+|---|---|---|---|
+| private|all | 37 | 17 | 31 |
+| private|bare_vector | 11 | 6 | 8 |
+| private|full_default | 15 | 7 | 13 |
+| private|long_context | 11 | 4 | 10 |
+| synthetic|all | 121 | 95 | 98 |
+| synthetic|bare_vector | 43 | 32 | 33 |
+| synthetic|full_default | 36 | 29 | 31 |
+| synthetic|long_context | 42 | 34 | 34 |
+
+What the human gave the judge's grades: correct → correct 111, partial 1; incorrect → correct 6, incorrect 3, partial 25; partial → correct 12.
+
+## G7. The classifier's training data and the private histories (revision 32; `classifier_overlap.py`)
+
+The head was trained on 23,756 prompts (sharegpt 4,981, lmsys 4,866, personal 6,777, wildchat 5,009, icedev 1,194, synthetic 726, authored 203). Of 1,906 private test-history user turns long enough to compare, 1,527 are among them word for word (A 244/279, SW 3/115, LAP 89/99, ICE2 244/329, B 947/1084); of 615 evaluation questions, 0. Labels are topic, intent and context tags.
+
+Retrained without every row of the 6 test conversations (2,789 rows), two seeds, against the shipped head; the same recipe on every row, two seeds, is the retraining noise. FINAL's saved tags reproduced on 344 of 346 questions. The rule said retrieve on 346.
+
+| changed decisions | n | topic tags | intent tags | creative flag | fetch decision |
+|---|---|---|---|---|---|
+| questions, without the test conversations | 346 | 41 | 165 | 20 | 5 |
+| questions, without the test conversations | 346 | 42 | 152 | 13 | 3 |
+| questions, retraining noise | 346 | 7 | 63 | 1 | 0 |
+| questions, retraining noise | 346 | 10 | 75 | 4 | 0 |
+| turns, without the test conversations | 1969 | 234 | 1044 | 78 | — |
+| turns, without the test conversations | 1969 | 224 | 1043 | 62 | — |
+| turns, retraining noise | 1969 | 93 | 489 | 22 | — |
+| turns, retraining noise | 1969 | 96 | 560 | 20 | — |
 
