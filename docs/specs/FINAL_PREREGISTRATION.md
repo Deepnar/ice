@@ -419,6 +419,17 @@ graded by the judge of record, verdicts only (ACC; no claim check). Runner stage
 `grade-local-ice`. Reported beside FINAL's cloud answers on the same questions (ALL_RESULTS F4); same
 memory, different answerer; never a primary test.
 
+**Revision 25 — DECIDED by the maintainer 2026-12-02, BEFORE any of its results: ICE at a 2K memory
+budget, answered locally, exploratory.** Why: revision 24's local answerer lost 18.5 ACC points
+(synthetic) and 33.3 (private) against the cloud answerer on the same prompts; on LoCoMo, ICE at a 2K
+memory budget lost little. Does less, better-chosen memory narrow the local gap? What runs: every
+LSREP history read again at `full_b2000` (ICE as it runs, memory budget fixed at 2,000 tokens,
+questions only) from FINAL's kept replay databases (no replay), into new folders; answered by
+revision 24's local model and settings; graded by the judge of record, verdicts only. Reported beside
+the full-budget local and cloud answers on the same questions (ALL_RESULTS F4); never a primary test.
+Runner stages `local-read-2k`, `local-2k-answers`, `grade-local-2k`. Checked on LAP before the run:
+memory ~2,000 tokens, prompts ~4K instead of ~16K.
+
 ## 1. The system and the data are frozen
 - ICE at the commit recorded at freeze (after Z2's fix pass and the D9 simplification pass).
 - Datasets (how they are reported: §3, revised 2026-10-28): LSREP private — A, SW, LAP, ICE2 (held out; ICE2 added in revision 4)

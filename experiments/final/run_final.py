@@ -439,6 +439,35 @@ def local_answer_stages():
                   needs=("local-ice-answers",))]
 
 
+def local_2k_stages(replays, asks_of):
+    """ICE at a 2K memory budget, answered locally (maintainer 2026-12-02; post-FINAL, exploratory; pre-
+    registration revision 25; ROADMAP local-2k): every LSREP history read again at `full_b2000` (ICE as it
+    runs, memory budget fixed at 2,000 tokens, questions only — the condition LoCoMo's preset already reads)
+    from FINAL's kept replay (no replay), into NEW folders local-read-2k-<h>; answered by the local model
+    (LOCAL_ANSWERER, thinking off) into local-2k-answers-<h>; graded by the judge of record, verdicts only,
+    into grade-local-2k-<h>. Paired later with the full-budget local and cloud answers on the same questions.
+    FINAL's local-read-*, cloud-answers-*, grade-* folders are only read."""
+    import glob
+    reads, answers, grades = [], [], []
+    for h in LOCAL_RUN:
+        read = FinalRead(h, asks_of[h], replays[h], preset="full_b2000")
+        read.key, read.title = f"local-read-2k-{h}", f"read passes {h} at a 2K memory budget"
+        reads.append(read)
+        planned = len(glob.glob(str(ROOT / f"logs/final-run-main/local-read-{h}/units/full_default/*.json")))
+        answers.append(Z.Answers(h, key=f"local-2k-answers-{h}", title=f"ICE at 2K answered locally {h} (Nemotron)",
+                                 units_key=f"local-read-2k-{h}", needs=(f"local-read-2k-{h}",), planned=max(1, planned),
+                                 answerer=LOCAL_ANSWERER, conditions=("full_b2000",)))
+        grades.append(grade_stage(h, judge="muse", units=f"local-read-2k-{h}", answers_dir=f"local-2k-answers-{h}",
+                                  key=f"grade-local-2k-{h}", verdicts_only=True, replay=False,
+                                  needs=(f"local-2k-answers-{h}",)))
+    return [Group("local-read-2k", "ICE at a 2K memory budget: read passes, every LSREP history (GPU)", reads,
+                  "contexts"),
+            Group("local-2k-answers", "ICE at 2K answered locally — Nemotron 3.5 Lightning (GPU)", answers, "answers",
+                  needs=("local-read-2k",)),
+            Group("grade-local-2k", "grade ICE-at-2K local answers — Muse 1.3, grades only (cloud)", grades, "calls",
+                  needs=("local-2k-answers",))]
+
+
 def locomo_short_stages():
     """ICE on LoCoMo with Mem0's short-answer protocol (maintainer 2026-12-02; post-FINAL, ICE only, pre-
     registration revision 23): FINAL's saved ICE retrievals re-answered with Mem0's plain-retrieval prompt
@@ -1152,10 +1181,10 @@ def final_stages(limit=None):
              for k in PRIVATE if k != "B"]]
     local, cloud = [], []
     special_answers, special_grades = [], []      # revision 15: tier 2, appended after the main results
-    replays = {}
+    replays, asks_of = {}, {}
     for k in PRIVATE + list(SYNTHETIC):
         h = HISTORIES[k]
-        asks = b_asks if k == "B" else h.path("asks")
+        asks = asks_of[k] = b_asks if k == "B" else h.path("asks")
         replay = replays[k] = FinalReplay(k, limit)
         replay.needs = ((f"prep-generate-{k}",) if k in SYNTHETIC else ()) + (("prep-asks-B",) if k == "B" else ())
         read = FinalRead(k, asks, replay)
@@ -1298,6 +1327,7 @@ def final_stages(limit=None):
     # ── post-FINAL exploratory: ICE answered fully locally (Nemotron), graded by Muse
     cloud += local_answer_stages()
     cloud += locomo_short_stages()
+    cloud += local_2k_stages(replays, asks_of)
     return out + local + cloud
 
 
