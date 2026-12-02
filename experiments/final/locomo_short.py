@@ -58,6 +58,7 @@ PROMPT = "\n# Question: \n{QUESTION}\n\n# Context: \n{CONTEXT}\n\n# Short answer
 ZEP_FILE = Path(__file__).with_name("mem0_answer_prompt_zep.txt")
 ZEP_SHA256 = "95b8170c30bb86f0e6819cd4846e6e3cd24c9a82030f90dbe36c880b522b92fc"
 VARIANTS = ("rag", "zep")
+SHARDS = 8                                            # cache sessions per conversation (see build)
 
 
 def zep_prompt():
@@ -103,6 +104,11 @@ def grade_dir(sid, variant="rag"):
     return RUN / (f"short-grade-LOCOMO-{sid}" if variant == "rag" else f"short-grade-LOCOMO-{variant}-{sid}")
 
 
+def _without_session(unit):
+    """A unit with its provider cache-session label removed — the label never changes the prompt."""
+    return {**unit, "stage": {k: v for k, v in unit["stage"].items() if k != "cache_session"}}
+
+
 def build(sid, variant="rag"):
     """Writes one short-answer unit per saved ICE read (question asks only), same file name and ask, the
     prompt replaced. Returns counts. Refuses to overwrite a unit whose content would differ."""
@@ -124,13 +130,22 @@ def build(sid, variant="rag"):
                        stage=dict(prompt_messages=(short_messages if variant == "rag" else zep_messages)(
                                       unit["ask"]["question"], context),
                                   context_chars=len(context)))
-            if variant == "zep":                     # one provider cache session per conversation: the
-                new["stage"]["cache_session"] = f"locomo-zep-{sid}"   # long fixed instruction prefix is shared
+            if variant == "zep":
+                # SHARDS provider cache sessions per conversation, not one: answers.py runs a session's
+                # prompts in order on ONE worker (2026-12-02: one session per conversation made the run
+                # serial, ~5 s per answer); with SHARDS sessions the workers stay busy and each session
+                # still finds the fixed instruction prefix cached after its first call.
+                n_unit = counts[cond]["units"]
+                new["stage"]["cache_session"] = f"locomo-zep-{sid}-{n_unit % SHARDS}"
             out = dst / "units" / cond / path.name
             text = json.dumps(new, indent=1, ensure_ascii=False) + "\n"
             if out.exists():
                 if out.read_text() != text:
-                    raise SystemExit(f"{out} exists with different content — not overwritten")
+                    have = json.loads(out.read_text())
+                    if variant == "zep" and _without_session(have) == _without_session(new):
+                        out.write_text(text)          # only the cache-session label changed (resharding)
+                    else:
+                        raise SystemExit(f"{out} exists with different content — not overwritten")
             else:
                 out.parent.mkdir(parents=True, exist_ok=True)
                 out.write_text(text)

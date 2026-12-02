@@ -65,3 +65,23 @@ def test_key_lines_and_workers_overrides(monkeypatch):
     monkeypatch.setenv("ICE_KEY_LINES", "NOT_A_KEY")
     with pytest.raises(ValueError):
         profiles.active_key_lines()
+
+
+def test_zep_units_spread_over_shards_and_reshard_safely(tmp_path, monkeypatch):
+    src = tmp_path / "read" / "units" / "full_default"
+    src.mkdir(parents=True)
+    for i in range(10):
+        unit = dict(ask=dict(id=f"LOCOMO-x:Q{i}@1#0", question=f"Q{i}?", kind="question"), condition="full_default",
+                    checkpoint=1, stage=dict(prompt_messages=[{"role": "user", "content": L.CONTEXT_HEADER + "\nev"}]))
+        (src / f"{i:02d}.json").write_text(json.dumps(unit))
+    monkeypatch.setattr(L, "read_dir", lambda sid: tmp_path / "read")
+    monkeypatch.setattr(L, "short_dir", lambda sid, variant="rag": tmp_path / "zep")
+    monkeypatch.setattr(L, "CONDITIONS", ("full_default",))
+    monkeypatch.setattr(L, "ROOT", tmp_path)
+    L.build("x", "zep")
+    sessions = {json.loads(f.read_text())["stage"]["cache_session"] for f in (tmp_path / "zep" / "units" / "full_default").glob("*.json")}
+    assert len(sessions) == min(10, L.SHARDS)                # not one serial session per conversation
+    f = tmp_path / "zep" / "units" / "full_default" / "00.json"
+    u = json.loads(f.read_text()); u["stage"]["cache_session"] = "old-label"; f.write_text(json.dumps(u))
+    L.build("x", "zep")                                      # a label-only difference is rewritten, not refused
+    assert json.loads(f.read_text())["stage"]["cache_session"] != "old-label"
