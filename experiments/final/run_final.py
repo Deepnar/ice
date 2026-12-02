@@ -559,11 +559,13 @@ def official_stages():
                      conditions=("full", "full_as_decided", "full_b2000", "full_b2000_as_decided")),
            Once("lme-official-judge", "LongMemEval official judge (GPT-4o)", [run / "lme-official-judge" / "report.json"],
                 call("lme-judge"))]
-    return [Group("lme-reread", "LongMemEval re-reads from FINAL's kept stores (GPU)", [rescue, two], "files"),
+    return [Group("lme-reread", "LongMemEval: withheld questions read again, bar off (GPU)", [rescue], "files"),
+            Group("lme-reread-2k", "LongMemEval: every question read again at a 2K budget (GPU)", [two], "files",
+                  needs=("lme-reread",)),
             Group("dry-official", "official judges dry run: LongMemEval reader + judge, LoCoMo J (OpenAI)", dry, "steps",
                   needs=("lme-reread",)),
             Group("lme-official", "LongMemEval official: GPT-4o-mini reader, GPT-4o judge (OpenAI)", lme, "steps",
-                  needs=("dry-official",)),
+                  needs=("dry-official", "lme-reread-2k")),
             Group("locomo-j", "LoCoMo J, Mem0's judge (GPT-4o-mini) over the GPT-4o-mini answers (OpenAI)",
                   [Once("locomo-j-official", "LoCoMo J (GPT-4o-mini)", [run / "locomo-j-official" / "report.json"],
                         call("locomo-j"))], "files", needs=("dry-official",))]
