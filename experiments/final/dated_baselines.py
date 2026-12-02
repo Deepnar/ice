@@ -1,0 +1,212 @@
+"""Plain vector search and long context with the dates ICE's pieces carry (maintainer 2026-12-03; post-FINAL,
+exploratory; pre-registration revision 33).
+
+FINAL's baselines label a piece "[User, turn N]"; ICE's pieces also open with when the turn was recorded. People say
+"last Friday", so a piece without that day cannot answer "when". This rebuilds the baselines' prompts from FINAL's
+saved reads with the SAME stamp in front of every piece — the label and replay-clock time ICE's own saved prompts show
+for that history — and the stamp counted in the same token budget. No model, no GPU, no database.
+
+  bare_dated         plain vector search, FINAL's own budget, its saved ranking
+  bare_dated_b2000   the same ranking cut at 2,000 tokens
+  bare_b2000         LoCoMo only: the same cut without stamps (LSREP has it: vector_2k.py, revision 29)
+  long_dated         long context: the newest 256K tokens, stamped (LSREP and LoCoMo; LongMemEval's own full-context
+                     condition already dates every session)
+
+Proved on every question before its unit is written: the undated prompt rebuilt here equals FINAL's saved prompt byte
+for byte, and every stamp in ICE's saved prompts equals the one used here.
+
+    dated_baselines.py --history S1 | LOCOMO-conv-26 | LME
+writes logs/final-run-main/local-read-dated-<history>/ (LME: lme-dated/)
+"""
+import argparse
+import collections
+import functools
+import json
+import re
+import sys
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+from experiments.final.vector_2k import cut, messages_of  # noqa: E402
+from experiments.v3_repair.bare_vector import Chunk  # noqa: E402
+
+RUN = ROOT / "logs/final-run-main"
+BUDGET_2K = 2_000
+ICE_STAMP = re.compile(r"\[([a-z; ]+): ([^\]]{8,40})\] \[Verified conversation order: (\d+);")
+
+
+def when(value):
+    from src.memory.time_format import format_time
+    t = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    return format_time(t if t.tzinfo else t.replace(tzinfo=timezone.utc))
+
+
+def stamps(clock_times, ice_prompts):
+    """{turn: "[label: time] "} — the label ICE's prompts use for this history (one label, or nothing is built), and
+    every stamp ICE showed checked against the replay clock (clock.table: a synthetic or LoCoMo history's own dates;
+    a private history's declared clock, whose days are the replay's and not real ones)."""
+    labels, shown = set(), {}
+    for text in ice_prompts:
+        for label, time, turn in ICE_STAMP.findall(text):
+            labels.add(label)
+            shown[int(turn)] = time
+    times = {turn: when(v) for turn, v in enumerate(clock_times, 1)}
+    wrong = [t for t, v in shown.items() if times.get(t) != v]
+    if len(labels) != 1 or wrong or not shown:
+        raise SystemExit(f"stamps: labels {sorted(labels)}, {len(shown)} shown by ICE, {len(wrong)} not the replay clock's")
+    label = labels.pop()
+    return {t: f"[{label}: {v}] " for t, v in times.items()}
+
+
+@dataclass(frozen=True)
+class Stamped(Chunk):
+    stamp: str = ""
+
+    def render(self):
+        return self.stamp + super().render()
+
+
+def stamp_pieces(pieces, stamp, count):
+    """Saved pieces (text "[User, turn N] ...") with the stamp in front, costed again."""
+    out = []
+    for p in pieces:
+        text = stamp[p["turn"]] + p["text"]
+        out.append(dict(p, text=text, tokens=count(text)))
+    return out
+
+
+def stage_of(messages, budget, chosen, count):
+    return dict(prompt_messages=messages, retrieval_budget=budget, selected=chosen,
+                selected_tokens=sum(p["tokens"] for p in chosen), prompt_tokens=sum(count(m["content"]) for m in messages))
+
+
+def vector_stages(recent, saved, question, stamp, count, *, undated_2k):
+    """{condition: stage} from FINAL's saved bare_vector stage, its undated prompt rebuilt first."""
+    pieces, budget = saved["selected"], saved["retrieval_budget"]
+    scores = [p["score"] for p in pieces]
+    if scores != sorted(scores, reverse=True):
+        raise SystemExit("FINAL's saved pieces are not in score order")
+    if messages_of(recent, pieces, question) != saved["prompt_messages"]:
+        raise SystemExit("FINAL's vector prompt not rebuilt from its saved pieces")
+    dated = stamp_pieces(pieces, stamp, count)
+    made = {"bare_dated": (cut(dated, budget), budget), "bare_dated_b2000": (cut(dated, min(BUDGET_2K, budget)), BUDGET_2K)}
+    if undated_2k:
+        made["bare_b2000"] = (cut(pieces, min(BUDGET_2K, budget)), BUDGET_2K)
+    return {c: stage_of(messages_of(recent, chosen, question), b, chosen, count) for c, (chosen, b) in made.items()}
+
+
+def build(history):
+    from experiments.z2 import read_passes as R
+    from experiments.z2.ledger import load_history
+    from src.memory import tokens
+    count = functools.lru_cache(maxsize=200_000)(tokens.count)
+    src, out = RUN / f"local-read-{history}", RUN / f"local-read-dated-{history}"
+    originals = load_history(history)
+    from experiments.z2 import clock
+    clock_times = clock.table(history, originals)["turn_times"]
+    units = lambda cond: [u for u in (json.loads(p.read_text()) for p in sorted((src / "units" / cond).glob("*.json")))
+                          if u["ask"].get("kind", "question") == "question"]
+    ice = ("\n".join(m["content"] for m in u["stage"]["prompt_messages"]) for u in units("full_default"))
+    stamp = stamps(clock_times, ice)
+    recents = {u["ask"]["id"]: u for u in units("recent_only")}
+    tallies, locomo = collections.defaultdict(list), history.startswith("LOCOMO")
+
+    def write(condition, base, stage):
+        R.write_unit(R.unit_path(out, condition, base["ask"]["id"]), dict(
+            policy=R.POLICY, history=history, condition=condition, ask=base["ask"], checkpoint=base["checkpoint"],
+            question_time=base["question_time"], decay_overlay="none", stage=stage))
+        tallies[condition].append(stage["prompt_tokens"])
+
+    for u in units("bare_vector"):
+        recent = recents[u["ask"]["id"]]["stage"]
+        for condition, stage in vector_stages(recent, u["stage"], u["ask"]["question"], stamp, count, undated_2k=locomo).items():
+            write(condition, u, stage)
+
+    from experiments.v3_repair import bare_vector as B
+    plain = B.chunk_turns
+    dated = lambda turns, words: [Stamped(c.turn, c.role, c.start, c.end, c.text, stamp[c.turn]) for c in plain(turns, words)]
+    saved, by_checkpoint = {u["ask"]["id"]: u for u in units("long_context")}, collections.defaultdict(list)
+    for ask, u in saved.items():
+        by_checkpoint[u["checkpoint"]].append(ask)
+    for checkpoint, asks in sorted(by_checkpoint.items()):
+        every = {a: r["stage"] for a, r in recents.items() if r["checkpoint"] == checkpoint}
+        # FINAL's shared start was set by every question of the checkpoint, controls included
+        controls = [json.loads(p.read_text()) for p in sorted((src / "units/recent_only").glob("*.json"))]
+        every.update({u["ask"]["id"]: u["stage"] for u in controls if u["checkpoint"] == checkpoint})
+        has_long = {u["ask"]["id"] for u in (json.loads(p.read_text()) for p in (src / "units/long_context").glob("*.json"))}
+        every = {a: s for a, s in every.items() if a in has_long}
+        again = R.long_context_stages(history, checkpoint, every, originals, count)
+        for a in asks:
+            if again[a]["prompt_messages"] != saved[a]["stage"]["prompt_messages"]:
+                raise SystemExit(f"{a}: FINAL's long-context prompt not rebuilt")
+        with patch.object(B, "chunk_turns", dated):
+            stages = R.long_context_stages(history, checkpoint, every, originals, count)
+        for a in asks:
+            stage = dict(stages[a], cache_session=f"ice-final-long-dated-{history}-{checkpoint}")
+            write("long_dated", saved[a], stage)
+    return finish(out, history, tallies, stamps_checked=len(stamp))
+
+
+def build_lme():
+    """LongMemEval's plain vector search (its full-context and oracle settings already date every session)."""
+    from experiments.z2 import oracle as O
+    from experiments.z2 import read_passes as R
+    from src.memory import tokens
+    O.select_dataset("s")
+    src, out = RUN / "local-lmes", RUN / "lme-dated"
+    load = lambda cond: {u["ask"]["id"]: u for u in (json.loads(p.read_text()) for p in sorted((src / "units" / cond).glob("*.json")))}
+    recents, vector, full = load("recent_only"), load("bare_vector"), load("full")
+    tallies = collections.defaultdict(list)
+    for inst in O.load_instances():
+        ask = inst["question_id"]
+        if ask not in vector:
+            continue
+        plan = O.layout(inst)
+        chunks, stamp, number = {}, {}, 0
+        for s in plan["sessions"]:
+            for row in plan["conversations"][s["slug"]]:
+                number += 1
+                stamp[number] = f"[source recorded: {when(row['timestamp'])}] "
+                for role, text in (("user", row["prompt"]), ("assistant", row["response"])):
+                    if text.strip():
+                        chunks[(number, role)] = Chunk(number, role, 0, len(text), text)
+        # ICE's own stamps on this question: every one must be a time this replay gave a turn
+        times = {v for v in stamp.values()}
+        for label, time, _ in ICE_STAMP.findall("\n".join(m["content"] for m in full[ask]["stage"]["prompt_messages"])):
+            if f"[{label}: {time}] " not in times:
+                raise SystemExit(f"{ask}: ICE showed {label}: {time}, which is no turn's time here")
+        saved = vector[ask]["stage"]
+        pieces = []
+        for p in saved["selected"]:
+            text = chunks[(p["turn"], p["role"])].render()
+            pieces.append(dict(p, text=text, tokens=tokens.count(text)))
+        for condition, stage in vector_stages(recents[ask]["stage"], dict(saved, selected=pieces), inst["question"], stamp,
+                                              tokens.count, undated_2k=True).items():
+            R.write_unit(R.unit_path(out, condition, ask), dict(vector[ask], condition=condition, stage=stage))
+            tallies[condition].append(stage["prompt_tokens"])
+    return finish(out, "LME", tallies, stamps_checked=None)
+
+
+def finish(out, history, tallies, stamps_checked):
+    report = dict(history=history, questions={c: len(v) for c, v in tallies.items()}, stamps_checked=stamps_checked,
+                  mean_prompt_tokens={c: round(sum(v) / len(v)) for c, v in tallies.items()},
+                  total_prompt_tokens={c: sum(v) for c, v in tallies.items()})
+    (out / "report.json").write_text(json.dumps(report, indent=1) + "\n")
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser.add_argument("--history", required=True)
+    history = parser.parse_args().history
+    print(json.dumps(build_lme() if history == "LME" else build(history)))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

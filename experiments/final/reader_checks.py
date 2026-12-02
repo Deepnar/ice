@@ -183,3 +183,65 @@ def overlap_markdown(x):
             for r in runs:
                 md.append(f"| {what.split('_')[0]}, {k} | {r['n']} | {r['topic']} | {r['intent']} | {r['creative']} | {r.get('gate', '—')} |")
     return md + [""]
+
+
+def dated(A):
+    """Part G8 (revision 33): ICE and the baselines with dates, all questions and without time questions. Empty until every
+    LSREP history is answered and graded — never some histories."""
+    need = [A.FINAL / f"grade-dated-{h}" / "status.json" for hs in A.SUITES.values() for h in hs]
+    if not all(p.exists() and json.loads(p.read_text()).get("finished") for p in need):
+        return {}
+    out = {}
+    mean = lambda xs: round(sum(xs) / len(xs), 4) if xs else None
+    for suite, hs in A.SUITES.items():
+        final = graded(A, hs)
+        _, facts = A.outcomes(hs)
+        new = {}
+        for h in hs:
+            for key, v in json.loads((A.FINAL / f"grade-dated-{h}/grades.json").read_text())["graded"].items():
+                c, ask = key.split("|", 1)
+                if v.get("status") == "graded":
+                    new[(c, f"{h}|{ask}")] = v["grade"]
+        for h in hs:                                         # ICE and plain vector at 2K: revision 29's grades
+            for folder, cond in (("cloud-2k", "full_b2000"), ("cloud-2kvec", "bare_b2000")):
+                for key, v in json.loads((A.FINAL / f"grade-{folder}-{h}/grades.json").read_text())["graded"].items():
+                    c, ask = key.split("|", 1)
+                    if c == cond and v.get("status") == "graded":
+                        new[(c, f"{h}|{ask}")] = v["grade"]
+        new.update({(c, k): g for (c, k), g in final.items() if c in ("full_default", "bare_vector", "long_context")})
+        pairs = {"ICE vs vector, dated": ("full_default", "bare_dated"), "ICE vs long context, dated": ("full_default", "long_dated"),
+                 "ICE vs vector at 2K, dated": ("full_b2000", "bare_dated_b2000"),
+                 "ICE vs vector": ("full_default", "bare_vector"), "ICE vs long context": ("full_default", "long_context"),
+                 "ICE vs vector at 2K": ("full_b2000", "bare_b2000"),
+                 "what dates add, vector": ("bare_dated", "bare_vector"), "what dates add, long context": ("long_dated", "long_context"),
+                 "what dates add, vector at 2K": ("bare_dated_b2000", "bare_b2000")}
+        out[suite] = {}
+        for view, keep in (("all", lambda q: True), ("time", lambda q: q["type"] == "temporal"), ("without time", lambda q: q["type"] != "temporal")):
+            out[suite][view] = {}
+            for name, (x, y) in pairs.items():
+                fam, right = collections.defaultdict(list), [0, 0]
+                for k, q in facts.items():
+                    a, b = new.get((x, k)), new.get((y, k))
+                    if keep(q) and a and b:
+                        fam[q["family"]].append((a == "correct") - (b == "correct"))
+                        right[0] += a == "correct"
+                        right[1] += b == "correct"
+                n = sum(map(len, fam.values()))
+                if n:
+                    out[suite][view][name] = dict(questions=n, acc=[round(r / n, 4) for r in right],
+                                                  diff=mean([d for f in fam.values() for d in f]), ci95=A.cluster_interval(fam),
+                                                  p=sign_flip_p(list(fam.values()), True))
+    return out
+
+
+def dated_markdown(A, x):
+    if not x:
+        return []
+    md = ["## G8. The baselines with dates (revision 33; exploratory)", "",
+          "Same retrieved pieces, ICE's own stamp in front of each, counted in the same budget. First minus second.", ""]
+    for suite, views in x.items():
+        md += [f"**{suite}**", ""]
+        md += A.table(["comparison", "questions", "first", "second", "difference [95%]", "p (families)", "view"],
+                      [[n, v["questions"], A.pct(v["acc"][0]), A.pct(v["acc"][1]), f"{100 * v['diff']:+.1f} [{A.ci(v['ci95'])}]",
+                        f"{v['p']:.4f}", view] for view, rows in views.items() for n, v in rows.items()]) + [""]
+    return md

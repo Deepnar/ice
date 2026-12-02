@@ -630,6 +630,44 @@ def cloud_2k_stages():
     return groups
 
 
+def dated_stages():
+    """Plain vector search and long context with the dates ICE's pieces carry (maintainer 2026-12-03; post-FINAL,
+    exploratory; pre-registration revision 33; experiments/final/dated_baselines.py). Reads are local (no model); Muse
+    1.2 answers; Muse 1.3 grades verdicts only, LoCoMo and LongMemEval by their own graders as in FINAL. LSREP first,
+    then LongMemEval, then LoCoMo. New folders only."""
+    script, run = "experiments/final/dated_baselines.py", ROOT / "logs/final-run-main"
+    locomo = tuple(f"LOCOMO-{sid}" for sid in ("conv-26", "conv-30", "conv-41", "conv-42", "conv-43", "conv-44", "conv-47",
+                                               "conv-48", "conv-49", "conv-50"))
+    folder = lambda h: "lme-dated" if h == "LME" else f"local-read-dated-{h}"
+    conds = lambda h: {"LME": ("bare_dated", "bare_dated_b2000", "bare_b2000")}.get(
+        h, ("bare_dated", "bare_dated_b2000", "bare_b2000", "long_dated") if h.startswith("LOCOMO")
+        else ("bare_dated", "bare_dated_b2000", "long_dated"))
+    planned = lambda h: max(1, len(list((run / folder(h) / "units").glob("*/*.json"))))
+    reads = [Once(f"read-dated-{h}", f"dated prompts {h}", [run / folder(h) / "report.json"],
+                  (lambda h=h: subprocess.run([sys.executable, script, "--history", h], cwd=ROOT, check=True)))
+             for h in (*LOCAL_RUN, "LME", *locomo)]
+    answers = lambda hs: [Z.Answers(h, key=f"cloud-dated-answers-{h}", title=f"dated baselines answered by Muse 1.2 {h}",
+                                    units_key=folder(h), needs=("dated-read",), planned=planned(h), conditions=conds(h)) for h in hs]
+    lsrep = [grade_stage(h, judge="muse", units=folder(h), answers_dir=f"cloud-dated-answers-{h}", key=f"grade-dated-{h}",
+                         verdicts_only=True, replay=False, needs=(f"cloud-dated-answers-{h}",)) for h in LOCAL_RUN]
+    lme = [FinalGrade("grade-dated-LME", "grade dated LongMemEval-S (Muse 1.3)",
+                      lambda ctx, out: ["experiments/z2/oracle.py", "grade", "--dataset", "s",
+                                        "--units", str(Z._rel(ctx.dir / "lme-dated")),
+                                        "--answers", str(Z._rel(ctx.dir / "cloud-dated-answers-LME")),
+                                        "--out", str(Z._rel(out)), "--upstream-only"], ("cloud-dated-answers-LME",))]
+    loc = [locomo_grade(h, units=folder(h), answers_dir=f"cloud-dated-answers-{h}", out_key=f"grade-dated-{h}") for h in locomo]
+    for g, h in zip(loc, locomo):
+        g.needs = (f"cloud-dated-answers-{h}",)
+    out = [Group("dated-read", "dated baselines: FINAL's reads with ICE's stamps (local, no model)", reads, "files")]
+    for tag, what, hs, grades in (("lsrep", "LSREP", LOCAL_RUN, lsrep), ("lme", "LongMemEval-S", ("LME",), lme),
+                                  ("locomo", "LoCoMo", locomo, loc)):
+        out += [Group(f"dated-answers-{tag}", f"dated baselines, {what}: answers by Muse 1.2 (cloud, Go)", answers(hs),
+                      "answers", needs=("dated-read",)),
+                Group(f"grade-dated-{tag}", f"dated baselines, {what}: grades by Muse 1.3 (cloud, Go)", grades, "calls",
+                      needs=(f"dated-answers-{tag}",))]
+    return out
+
+
 def lme_muse_stages():
     """LongMemEval-S with Muse 1.2 (revision 30, maintainer 2026-12-02): the 8 questions ICE's last check withheld in
     FINAL answered again in FINAL's own prompt with that memory shown, judged by Muse 1.3 as FINAL's were; then
@@ -1487,6 +1525,7 @@ def final_stages(limit=None):
     mini = locomo_41mini_stages()                # order agreed 2026-12-02: GPT-4.1-mini, LongMemEval's official
     cloud += lme_muse_stages()[:1] + mini[:2] + lme_muse_stages()[1:] + mini[2:]     # judge, then Muse's LoCoMo J
     cloud += cloud_2k_stages()
+    cloud += dated_stages()                       # revision 33: run when the maintainer says
     return out + local + cloud
 
 

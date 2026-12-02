@@ -530,6 +530,18 @@ topic, intent and context tags, not answers). What is measured: the overlap, and
 the private questions and turns change when it is retrained without the test conversations, beside retraining noise.
 Nothing is re-read or re-answered here. The registered numbers stand, with the overlap stated beside them.
 
+**Revision 33 — DECIDED by the maintainer 2026-12-03, BEFORE any of its results: the baselines with dates.** Why: FINAL's
+plain vector and long-context pieces carry turn numbers and ICE's carry the recorded date (TRAPS 172); on time questions that is most of
+the difference. Known when decided: without time questions ICE's synthetic lead over long context is +1.4 [-0.3, +3.2] and over vector
+-1.1 [-2.6, +0.3]; on LoCoMo 91.0 / 91.3 / 92.8. What runs: FINAL's saved vector ranking and its long-context construction with the stamp ICE's
+prompts show (same label, replay-clock time) in front of every piece, the stamp counted in the same budget; the same ranking at 2,000
+tokens; on LoCoMo and LongMemEval also the undated 2,000-token cut. Muse 1.2 answers, Muse 1.3 grades (verdicts; LoCoMo and LongMemEval by
+their own graders). Proved before any call: every undated prompt rebuilt byte for byte, every ICE stamp equal to the one used.
+Reported whatever it shows: ICE minus each dated baseline on every suite, all questions and without time questions, per question with families
+resampled whole, and sign-flip p over families; the dated baselines stand beside FINAL's registered ones, which do not change. On the
+private histories the stamps are the replay's declared clock (3 minutes a turn, days between sessions), not real dates — as in ICE's prompts.
+Paper 2's abstract and section 5.1 are rewritten on this result either way.
+
 ## 1. The system and the data are frozen
 - ICE at the commit recorded at freeze (after Z2's fix pass and the D9 simplification pass).
 - Datasets (how they are reported: §3, revised 2026-10-28): LSREP private — A, SW, LAP, ICE2 (held out; ICE2 added in revision 4)
