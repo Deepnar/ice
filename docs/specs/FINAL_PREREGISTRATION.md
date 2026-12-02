@@ -447,6 +447,30 @@ the full-budget local and cloud answers on the same questions (ALL_RESULTS F4); 
 Runner stages `local-read-2k`, `local-2k-answers`, `grade-local-2k`. Checked on LAP before the run:
 memory ~2,000 tokens, prompts ~4K instead of ~16K.
 
+**Revision 26 — DECIDED by the maintainer 2026-12-02, BEFORE any of its results: official-protocol
+checks on the public benchmarks, ICE only, external reference points.** Why: FINAL's LongMemEval run
+answered with ICE's own prompt frame and ran LongMemEval's judge prompts on FINAL's judge, so its 88.0
+cannot sit beside published LongMemEval numbers; LoCoMo J was likewise judged by FINAL's model.
+What runs (`experiments/final/official_judges.py`; runner groups `lme-reread`, `dry-official`,
+`lme-official`, `locomo-j`): **LongMemEval-S**, FINAL's 100-question slice — one lane: LongMemEval's
+own recommended reader prompt (`con`, step by step) verbatim, history slot = ICE's retrieved memory as
+FINAL built it, answered by gpt-4o-mini (temperature 0, max 800 tokens, one user message), judged by
+the official judge (gpt-4o-2024-08-06, its prompts verbatim, temperature 0, max 10 tokens). The
+official reader always sees history, so every question whose memory ICE's last check withheld in
+FINAL (8 of 100, `rescue_withheld`: retrieved and budgeted, then held back because the reranker's
+best score fell under the bar) is read again from FINAL's kept store with that bar off (R10's
+designed override, `memory_source_rescue_min_score` −1000) — one rule for every withheld question,
+never chosen by question type; the same read without the override is taken beside it and must
+reproduce FINAL's decision. Those questions are also answered with the empty history ICE gave, and
+both scores are reported ("official prompt, memory forced where withheld" / "as ICE decided"). The
+same at a 2K memory budget (every question read again at the LSREP 2K preset, same rule), if the
+day's free allowance holds it. **LoCoMo**: Mem0's J (its judge prompt verbatim, gpt-4o-mini, JSON
+mode, temperature 0) over revision 23's GPT-4o-mini short answers — nothing re-answered. Both are
+reference points, never primary tests; FINAL's own LongMemEval and LoCoMo numbers stand unchanged.
+OpenAI calls run on the maintainer's public-benchmark project only (no private text) and pause at
+85% of the free daily allowance. A dry run (3 LongMemEval answers and judgements, 5 J calls) comes
+first, its cost checked on the provider's dashboard before the full run.
+
 ## 1. The system and the data are frozen
 - ICE at the commit recorded at freeze (after Z2's fix pass and the D9 simplification pass).
 - Datasets (how they are reported: §3, revised 2026-10-28): LSREP private — A, SW, LAP, ICE2 (held out; ICE2 added in revision 4)
