@@ -594,9 +594,14 @@ def locomo_41mini_stages():
                          planned=154, answerer="gpt41mini", conditions=("full_b2000",)) for s in sids]
     judge = Once("locomo-j-41mini", "LoCoMo J, GPT-4.1-mini judge", [run / "locomo-j-zep41mini-gpt41mini" / "report.json"],
                  call("locomo-j", "--setup", "41mini"))
+    muse = Once("locomo-j-muse-run", "LoCoMo J (GPT-4o-mini) over Muse 1.2's zep answers",
+                [run / "locomo-j-zep-gpt4omini" / "report.json"], call("locomo-j", "--setup", "muse"))
     return [Group("dry-locomo-41mini", "LoCoMo GPT-4.1-mini dry run: 5 answers, 5 J (OpenAI)", dry, "steps"),
-            Group("locomo-41mini", "LoCoMo 2K: GPT-4.1-mini answers, then GPT-4.1-mini J (OpenAI, free days)",
-                  answers + [judge], "steps", needs=("dry-locomo-41mini",))]
+            Group("locomo-41mini", "LoCoMo 2K: GPT-4.1-mini answers, then GPT-4.1-mini J (OpenAI)",
+                  answers + [judge], "steps", needs=("dry-locomo-41mini",)),
+            # revision 28: queued after revision 27 so the two share the free days in order
+            Group("locomo-j-muse", "LoCoMo J (GPT-4o-mini) over Muse 1.2's short answers (OpenAI)", [muse], "files",
+                  needs=("locomo-41mini",))]
 
 
 def recheck_stages():

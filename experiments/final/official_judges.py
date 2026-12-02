@@ -348,9 +348,11 @@ def _accuracy(rows):
 
 
 # LoCoMo J setups: answers (a locomo_short variant) -> judge role -> output folder. "4omini" is revision 26's
-# run; "41mini" revision 27's (GPT-4.1-mini answers the 2K condition, GPT-4.1-mini judges).
+# run; "41mini" revision 27's (GPT-4.1-mini answers the 2K condition, GPT-4.1-mini judges); "muse" revision 28's.
 J_SETUPS = {"4omini": ("zep4omini", "gpt4omini-json", "locomo-j-official"),
-            "41mini": ("zep41mini", "gpt41mini-json", "locomo-j-zep41mini-gpt41mini")}
+            "41mini": ("zep41mini", "gpt41mini-json", "locomo-j-zep41mini-gpt41mini"),
+            # revision 28: Muse 1.2's answers to the same zep prompts (revision 23's second run), judged as in 26
+            "muse": ("zep", "gpt4omini-json", "locomo-j-zep-gpt4omini")}
 DRY41 = RUN / "short-read-LOCOMO-zep41mini-dry"      # 5 of conv-26's 2K zep prompts, byte for byte
 
 

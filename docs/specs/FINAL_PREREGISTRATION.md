@@ -484,6 +484,14 @@ the same gpt-4.1-mini snapshot. The full budget is not run (~24M tokens). The ju
 revision 26's (GPT-4o-mini), so the score moves with both the answering model and the judge; it is
 reported as such. Free allowance only (the guard pauses at each UTC day's cap): it spans the reset.
 
+**Revision 28 — DECIDED by the maintainer 2026-12-02, BEFORE any of its results: Muse 1.2's LoCoMo
+short answers judged by GPT-4o-mini.** Why: revision 23's second run (Muse 1.2 answering Mem0's
+memory-system prompt over ICE's saved retrievals, F1 59.6) was never judged; with revision 26's judge
+(Mem0's J, GPT-4o-mini, JSON mode, temperature 0) it gives ICE's J under the same memory, prompt and
+judge with Muse instead of GPT-4o-mini answering — the answering model's share of the score. Both
+conditions, categories 1–4. Runner group `locomo-j-muse`, after revision 27. Revision 27 may spend up to
+$0.85 of the maintainer's prepaid credit past the free cap (ICE_OPENAI_PAID_USD), decided the same day.
+
 ## 1. The system and the data are frozen
 - ICE at the commit recorded at freeze (after Z2's fix pass and the D9 simplification pass).
 - Datasets (how they are reported: §3, revised 2026-10-28): LSREP private — A, SW, LAP, ICE2 (held out; ICE2 added in revision 4)
