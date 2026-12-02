@@ -47,4 +47,22 @@ Entries inherited from paper 1's bibliography are verified the first time papers
 | yehia2026mempp | title, 7 authors, v1 2026-10-01; Table 2 gpt-4o-mini F1: avg 53.1, SH 59.7, MH 39.0, T 56.9, OD 24.2; Mem0 baseline quoted from Nemori; judge gpt-4o-mini | arXiv abs + HTML v1 Table 2 | 2026-12-02 |
 | jha2026locomoscore | title, 2 authors, v1 2026-11-14; answer prompt moves LLM-judge scores by up to 9.3 points, the judge by up to 7.2; Nemori's prompt; gpt-4o-mini-2024-07-18 snapshot | arXiv abs + HTML v1 (full) | 2026-12-02 |
 
+### LoCoMo J (LLM judge) — published values with their answering and judge models (read 2026-12-02)
+All categories 1-4 / 1,540 questions unless noted. "answerer" = the model that wrote the answers.
+
+| source | system: overall J | answerer | judge | judge prompt | read at |
+|---|---|---|---|---|---|
+| chhikara2025mem0 (Table 2, overall) | Mem0 66.88; Mem0g 68.44; Zep 65.99; full context 72.90; best RAG 60.97; LangMem 58.10; OpenAI 52.90; A-Mem 48.38 | GPT-4o-mini named for Mem0's operations; baselines "where gpt-4o-mini was used" | not named ("a separate, more capable LLM") | Appendix A (= ACCURACY_PROMPT) | https://arxiv.org/html/2504.19413 |
+| ENGRAM 2511.12960 v2 (Table 1) | ENGRAM 77.55; memOS 72.99; mem0 64.73; langmem 55.28; openai 52.81; zep 42.29; full context 72.60 (Table 2) | gpt-4o-mini, all rows | GPT-4o-mini | not printed (described only) | https://arxiv.org/html/2511.12960 |
+| Nemori 2508.03341 v4 | gpt-4.1-mini block: Nemori 80.8, full context 80.6, LangMem 73.4, Mem0 66.3, Zep 61.6 (verbatim); gpt-4o-mini block 73.0 (summary only — recheck) | block label | gpt-4o-mini (summary only) | LoCoMo's unified prompt (summary only) | https://arxiv.org/html/2508.03341 |
+| Mem++ 2610.02002 v1 (Table 2) | gpt-4o-mini: Mem++ 77.4, Memg++ 76.7, Nemori 74.4, full context 72.3, Mem0 61.3, Zep 58.5; gpt-4.1-mini: Mem++ 81.5, full context 80.6 (baselines copied from Nemori) | block label | gpt-4o-mini | "the Mem0 judge prompt" | https://arxiv.org/html/2610.02002 |
+| T-Mem 2606.15405 v2 (Table 2) | T-Mem 80.26 (official pipeline); 93.70 only with HyperMem's own QA pipeline; HyperMem 77.01, "HyperMem (reported)" 92.73 = GPT-4.1-mini answerer + 7-step CoT prompt | GPT-4o-mini | GPT-4o-mini | reused verbatim from a cited source (cut off in fetch) | https://arxiv.org/html/2606.15405 |
+| EverMemOS 2601.02163 v2 (Table 1) | gpt-4o-mini: EverMemOS 86.76, Zep 81.06, MemOS 75.87, Mem0 61.00; gpt-4.1-mini: EverMemOS 93.05, Zep 85.22 | backbone label, answering stage only | GPT-4o-mini + two unnamed judges, averaged | not stated | https://arxiv.org/html/2601.02163 |
+| MemMachine 2604.04853 v1 (Tables 10-11) | gpt-4.1-mini agent 91.69 (headline); gpt-4o-mini agent 88.12, memory 87.47; Memobase 75.78, Zep 75.14, Mem0 66.88 (publicly reported) | Eval-LLM column | gpt-4o-mini | Mem0's evaluation framework | https://arxiv.org/html/2604.04853 |
+| EXIA GHOST (GitHub snap-research/locomo#31, no paper) | 89.94 cats 1-4 ("strict judge"); 1,339 QA pairs stated; GPT-4o-mini answer+judge update: 86.15 cats 1-5 | Claude Haiku 4.5, later GPT-4o-mini | GPT-4o-mini | not stated (RESULTS.md not read) | https://github.com/snap-research/locomo/issues/31 |
+| remember-stack README | 94.09 (Mem0-style judge), 90.26 (native judge) | gpt-6-luna-pro | gpt-6-luna-pro | "Mem0-inspired acceptance policy" | GitHub writeitai/remember-stack benchmarks/locomo |
+| Synthius-Mem 2604.11563 | "94.37% accuracy" over 1,813 questions (abstract) — answerer, judge, prompt NOT read (HTML 404, PDF unreadable) | ? | ? | ? | arXiv abs |
+| Zero-Mem 2607.29377, Membox 2601.03785 | no J reported (F1/BLEU-1 only) | — | — | — | arXiv HTML |
+| HanumemAI, MemFabric | no source found by search (2026-12-02) | — | — | — | — |
+
 Not yet verified (inherited from paper 1; verify before citing): every other paper-1 entry.

@@ -469,7 +469,8 @@ mode, temperature 0) over revision 23's GPT-4o-mini short answers — nothing re
 reference points, never primary tests; FINAL's own LongMemEval and LoCoMo numbers stand unchanged.
 OpenAI calls run on the maintainer's public-benchmark project only (no private text) and pause at
 85% of the free daily allowance (raised to 90% after the dry run, before any main-run call, so
-LoCoMo J fits the same day; the dry run billed $0.00). A dry run (3 LongMemEval answers and judgements, 5 J calls) comes
+LoCoMo J fits the same day; the dry run billed $0.00; then to 98% once the provider's dashboard showed the guard's ledger exact
+— 1,284,767 tokens on both, 2026-12-02). A dry run (3 LongMemEval answers and judgements, 5 J calls) comes
 first, its cost checked on the provider's dashboard before the full run.
 
 ## 1. The system and the data are frozen

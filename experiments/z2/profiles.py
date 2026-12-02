@@ -384,7 +384,7 @@ def _text_generator(role, key=None):
 # processes; a call that would cross it raises a usage-limit error, which `retrying` waits out (QUOTA_WAIT)
 # until the day resets — the run pauses, never pays.
 FREE_QUOTA = {"large": 250_000, "mini": 2_500_000}
-FREE_SHARE = 0.90
+FREE_SHARE = 0.98
 FREE_LEDGER = ROOT / "logs" / "openai-free-ledger.json"
 
 

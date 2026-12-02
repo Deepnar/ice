@@ -1,6 +1,6 @@
 """Official-protocol checks on public benchmarks (maintainer 2026-12-02; post-FINAL, ICE only; pre-registration
 revision 26). OpenAI calls go through profiles' free-allowance guard: a call that would take the day's use of the
-shared public-benchmark project past 90% of its free quota waits for the 00:00 UTC reset instead of paying.
+shared public-benchmark project past 98% of its free quota waits for the 00:00 UTC reset instead of paying.
 
 LongMemEval-S, FINAL's 100-question stratified slice, ICE only, ONE official lane:
   * answer prompt: LongMemEval's own recommended reader, verbatim (src/generation/run_generation.py, reading
