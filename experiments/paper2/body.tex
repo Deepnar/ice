@@ -264,7 +264,10 @@ under 5--6 words~\citep{mem02025evaluation}.
 
 \paragraph{An external reference point.} To set ICE beside published LoCoMo numbers, its saved retrievals
 were answered again---ICE only, after the results were opened---with Mem0's own short-answer prompt and
-scored by Mem0's F1 code, no judge. The first attempt used Mem0's plain-retrieval prompt (F1
+scored by Mem0's F1 code, no judge. As in Mem0's protocol, where each system's answerer sees only that
+system's memories, the answering model was given ICE's retrieved memory alone: the recent turns ICE shows on
+every turn, and its own system prompt, were left out, so this is not the prompt ICE itself builds, and the
+difference could move the score either way. The first attempt used Mem0's plain-retrieval prompt (F1
 \R{lsf1-rag-ice}); its temporal answers were right but relative (``yesterday'' rather than the date), and that
 prompt is not the one Mem0's published table gave its memory systems. With that one---its memory-system
 prompt, which converts relative dates~\citep{mem02025evaluation}---ICE's F1 is \R{lsf1-zep-ice} over
