@@ -1,6 +1,6 @@
 # Papers 2 and 3 — every number (generated; do not edit)
 
-From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit `91cd62d`, v3). In the papers: `\R{key}`.
+From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit `a49623e`, v3). In the papers: `\R{key}`.
 
 | key | value | source |
 |---|---|---|
@@ -638,7 +638,23 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit 
 | `lsf1-zep-ice2k-opendomain` | 28.9 | locomo_short_zep.full_b2000.by_category.open_domain.f1 |
 | `lsf1-zep-ice2k-singlehop` | 63.2 | locomo_short_zep.full_b2000.by_category.single_hop.f1 |
 | `lsf1-zep-ice2k-temporal` | 61.1 | locomo_short_zep.full_b2000.by_category.temporal.f1 |
-| `locomo-answer-words` | 286 | locomo_answer_length.answer_median_words |
+| `lsf1-zep4omini-ice` | 51.1 | locomo_short_zep4omini.full_default.all.f1 |
+| `lsbleu-zep4omini-ice` | 39.4 | locomo_short_zep4omini.full_default.all.bleu1 |
+| `lsf1-zep4omini-ice-n` | 1,540 | locomo_short_zep4omini.full_default.all.n |
+| `lswords-zep4omini-ice` | 4 | locomo_short_zep4omini.full_default.median_words |
+| `lsf1-zep4omini-ice-multihop` | 37.0 | locomo_short_zep4omini.full_default.by_category.multi_hop.f1 |
+| `lsf1-zep4omini-ice-opendomain` | 20.1 | locomo_short_zep4omini.full_default.by_category.open_domain.f1 |
+| `lsf1-zep4omini-ice-singlehop` | 58.0 | locomo_short_zep4omini.full_default.by_category.single_hop.f1 |
+| `lsf1-zep4omini-ice-temporal` | 54.5 | locomo_short_zep4omini.full_default.by_category.temporal.f1 |
+| `lsf1-zep4omini-ice2k` | 51.8 | locomo_short_zep4omini.full_b2000.all.f1 |
+| `lsbleu-zep4omini-ice2k` | 41.0 | locomo_short_zep4omini.full_b2000.all.bleu1 |
+| `lsf1-zep4omini-ice2k-n` | 1,540 | locomo_short_zep4omini.full_b2000.all.n |
+| `lswords-zep4omini-ice2k` | 4 | locomo_short_zep4omini.full_b2000.median_words |
+| `lsf1-zep4omini-ice2k-multihop` | 38.0 | locomo_short_zep4omini.full_b2000.by_category.multi_hop.f1 |
+| `lsf1-zep4omini-ice2k-opendomain` | 21.8 | locomo_short_zep4omini.full_b2000.by_category.open_domain.f1 |
+| `lsf1-zep4omini-ice2k-singlehop` | 58.7 | locomo_short_zep4omini.full_b2000.by_category.single_hop.f1 |
+| `lsf1-zep4omini-ice2k-temporal` | 55.0 | locomo_short_zep4omini.full_b2000.by_category.temporal.f1 |
+| `locomo-answer-words` | 199 | locomo_answer_length.answer_median_words |
 | `locomo-gold-words` | 3 | locomo_answer_length.gold_median_words |
 | `gen-turns` | 4,900 | synthetic_generation (summed over S1-S9).turns |
 | `gen-unverified` | 0 | synthetic_generation (summed over S1-S9).unverified |

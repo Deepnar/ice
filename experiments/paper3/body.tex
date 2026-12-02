@@ -102,7 +102,8 @@ and histories long enough to pass its window.
 \paragraph{The answer key and the judge.} Benchmarks are only as good as their keys: an independent audit
 of LoCoMo found a share of its reference answers wrong and its judge lenient~\citep{dial4812026locomoaudit}.
 Language-model judges agree well with people on many tasks~\citep{zheng2023judging,liu2023geval} but can
-be biased, for example by the order of the answers they compare~\citep{wang2024unfair}. LSREP's judge is
+be biased, for example by the order of the answers they compare~\citep{wang2024unfair}. On LoCoMo specifically, changing
+only the answer prompt or only the judge moves a score by several points~\citep{jha2026locomoscore}. LSREP's judge is
 therefore checked against a person, a judge from another model family and repeat runs
 (\cref{sec:instrument}), and its controls are judged in both orders.
 

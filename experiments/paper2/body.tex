@@ -277,6 +277,22 @@ LoCoMo category number each label is. It is
 a reference point, not a ranking. ICE's lowest category is open-domain, the 96 questions that need
 inference beyond what was said.
 
+Because the answering model alone moves such scores, the same prompts were also answered by GPT-4o-mini
+(snapshot gpt-4o-mini-2024-07-18), the answering model the 2025--26 LoCoMo literature reports with. ICE's F1
+is then \R{lsf1-zep4omini-ice}, and \R{lsf1-zep4omini-ice2k} at a 2K memory budget: above Mem0's own
+published F1 on three of its four categories and below it on open-domain (\cref{tab:locomo-published}),
+and below the strongest current systems that report GPT-4o-mini F1 (\cref{tab:locomo-4omini}). Those papers do not print their answer prompts, and answer prompts and judges
+alone move LoCoMo scores by several points~\citep{jha2026locomoscore}, so this places ICE in a range; it
+does not rank it. The same memory answered by Muse Spark 1.2 scored \R{lsf1-zep-ice}: the answering model
+accounts for a gap of that size.
+
+\begin{table}[t]\centering\small
+\resizebox{\linewidth}{!}{\input{generated/tables/locomo_4omini.tex}}
+\caption{LoCoMo F1 with GPT-4o-mini answering: ICE under Mem0's memory-system prompt and scoring (this
+study) beside the F1 each paper publishes for its system with the same answering model. Answer prompts
+differ or are unstated; a range, not a ranking.}\label{tab:locomo-4omini}
+\end{table}
+
 \begin{table}[t]\centering\small
 \resizebox{\linewidth}{!}{\input{generated/tables/locomo_published.tex}}
 \caption{LoCoMo F1 by category: ICE under Mem0's memory-system short-answer prompt and scoring (this study)

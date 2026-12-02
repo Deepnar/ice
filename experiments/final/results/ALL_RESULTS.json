@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-02",
- "commit": "91cd62d",
+ "commit": "a49623e",
  "version": "v3",
  "part_a": {
   "final-report": {
@@ -30924,9 +30924,9 @@
    "no_verdict": 0,
    "by_history": {
     "B": 4,
-    "SW": 1,
-    "LAP": 1,
     "ICE2": 2,
+    "LAP": 1,
+    "SW": 1,
     "A": 1
    },
    "passages": 40,
@@ -31410,8 +31410,8 @@
   }
  },
  "locomo_answer_length": {
-  "answers": 6478,
-  "answer_median_words": 286.0,
+  "answers": 9521,
+  "answer_median_words": 199,
   "gold": 1540,
   "gold_median_words": 3.0
  },
@@ -31571,6 +31571,70 @@
      "n": 321,
      "f1": 0.6109,
      "bleu1": 0.5224
+    }
+   }
+  }
+ },
+ "locomo_short_zep4omini": {
+  "full_default": {
+   "all": {
+    "n": 1540,
+    "f1": 0.5109,
+    "bleu1": 0.394
+   },
+   "ungraded": 0,
+   "median_words": 4.0,
+   "by_category": {
+    "multi_hop": {
+     "n": 282,
+     "f1": 0.3704,
+     "bleu1": 0.2612
+    },
+    "open_domain": {
+     "n": 96,
+     "f1": 0.2011,
+     "bleu1": 0.1652
+    },
+    "single_hop": {
+     "n": 841,
+     "f1": 0.5803,
+     "bleu1": 0.4528
+    },
+    "temporal": {
+     "n": 321,
+     "f1": 0.5454,
+     "bleu1": 0.4252
+    }
+   }
+  },
+  "full_b2000": {
+   "all": {
+    "n": 1540,
+    "f1": 0.5183,
+    "bleu1": 0.4104
+   },
+   "ungraded": 0,
+   "median_words": 4.0,
+   "by_category": {
+    "multi_hop": {
+     "n": 282,
+     "f1": 0.3797,
+     "bleu1": 0.2786
+    },
+    "open_domain": {
+     "n": 96,
+     "f1": 0.2182,
+     "bleu1": 0.1745
+    },
+    "single_hop": {
+     "n": 841,
+     "f1": 0.587,
+     "bleu1": 0.4701
+    },
+    "temporal": {
+     "n": 321,
+     "f1": 0.5499,
+     "bleu1": 0.4404
     }
    }
   }

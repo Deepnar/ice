@@ -1170,7 +1170,7 @@ def local_answerer():
     return out
 
 
-def part_f(gen, runs, la, loc, ls=None, lz=None):
+def part_f(gen, runs, la, loc, ls=None, lz=None, lo=None):
     """Part F (2026-12-02): the generation record of the synthetic suite, the memory systems' run record,
     why LoCoMo's F1 is near zero, and ICE answered locally — the papers cite these."""
     md = ["# Part F — added 2026-12-02 (records behind the papers)", "",
@@ -1202,12 +1202,14 @@ def part_f(gen, runs, la, loc, ls=None, lz=None):
                   f"{x['local_outdated']} | {x['local_ungraded']} |")
     for label, block, prompt in (("F5", ls, "plain-retrieval prompt (evaluation/src/rag.py)"),
                                  ("F6", lz, "memory-system prompt for one memory block (prompts.py ANSWER_PROMPT_ZEP, "
-                                            "the prompt its Table 1 gave Zep; converts relative dates)")):
+                                            "the prompt its Table 1 gave Zep; converts relative dates)"),
+                                 ("F7", lo, "memory-system prompt for one memory block, ANSWERED BY GPT-4o-mini "
+                                            "(gpt-4o-mini-2024-07-18, the 2025–26 literature's answerer; F6's prompts byte for byte)")):
         if not block:
             continue
         md += ["", f"## {label}. ICE on LoCoMo with Mem0's short-answer protocol — its {prompt.split(' (')[0]} "
                    "(revision 23; external reference point)", "",
-               f"FINAL's saved ICE retrievals re-answered by Muse 1.2 with Mem0's {prompt}, verbatim "
+               f"FINAL's saved ICE retrievals re-answered by {'GPT-4o-mini' if label == 'F7' else 'Muse 1.2'} with Mem0's {prompt}, verbatim "
                "(mem0ai/mem0 evaluation @ aae5989); F1 / BLEU-1 by Mem0's code, no judge; categories 1–4. "
                "Comparable with published LoCoMo F1 in scoring and data, not in answering model.", "",
                "| condition | category | n | F1 | BLEU-1 |", "|---|---|---|---|---|"]
@@ -1274,14 +1276,14 @@ def main():
                    "## A1. final-report (report.py)", "", demote(reports["final-report"][0], 2), "",
                    "## A2. final-results-extra (results_extra.py)", "", demote(reports["final-results-extra"][0], 2), "",
                    "## A3. final-sca-recheck (sca_recheck.py)", "", demote(reports["final-sca-recheck"][0], 2), ""]
-    gen, runs, la, loc, ls, lz = (synthetic_generation(), memory_system_runs(), locomo_answer_length(), local_answerer(),
-                                  locomo_short(), locomo_short("zep"))
-    body += md_b + md_c + md_d + part_f(gen, runs, la, loc, ls, lz)
+    gen, runs, la, loc, ls, lz, lo = (synthetic_generation(), memory_system_runs(), locomo_answer_length(),
+                                      local_answerer(), locomo_short(), locomo_short("zep"), locomo_short("zep4omini"))
+    body += md_b + md_c + md_d + part_f(gen, runs, la, loc, ls, lz, lo)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "ALL_RESULTS.md").write_text("\n".join(body) + "\n")
     (OUT / "ALL_RESULTS.json").write_text(json.dumps(dict(
         generated=date.today().isoformat(), commit=commit, version="v3",
-        part_a={n: j for n, (_, j) in reports.items()}, part_b=b, part_c=c, part_d=d, datasets=datasets(), synthetic_generation=gen, memory_system_runs=runs, locomo_answer_length=la, local_answerer=loc, locomo_short=ls, locomo_short_zep=lz), indent=1, ensure_ascii=False) + "\n")
+        part_a={n: j for n, (_, j) in reports.items()}, part_b=b, part_c=c, part_d=d, datasets=datasets(), synthetic_generation=gen, memory_system_runs=runs, locomo_answer_length=la, local_answerer=loc, locomo_short=ls, locomo_short_zep=lz, locomo_short_zep4omini=lo), indent=1, ensure_ascii=False) + "\n")
     print(OUT / "ALL_RESULTS.md")
 
 

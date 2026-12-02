@@ -231,10 +231,11 @@ def build(j):
         n.int(f"localans-{s_}-worse", x["local_worse"], src + ".local_worse")
         n.int(f"localans-{s_}-better", x["local_better"], src + ".local_better")
         n.int(f"localans-{s_}-outdated", x["local_outdated"], src + ".local_outdated")
-    for variant, block in (("rag", j.get("locomo_short") or {}), ("zep", j.get("locomo_short_zep") or {})):
+    for variant, block in (("rag", j.get("locomo_short") or {}), ("zep", j.get("locomo_short_zep") or {}),
+                           ("zep4omini", j.get("locomo_short_zep4omini") or {})):
         for cond, x in block.items():                   # revision 23: ICE's LoCoMo F1 under Mem0's short answers
             k = "ice" if cond == "full_default" else "ice2k"
-            src = f"locomo_short{'' if variant == 'rag' else '_zep'}.{cond}"
+            src = f"locomo_short{'' if variant == 'rag' else '_' + variant}.{cond}"
             n.pct(f"lsf1-{variant}-{k}", x["all"]["f1"], src + ".all.f1")
             n.pct(f"lsbleu-{variant}-{k}", x["all"]["bleu1"], src + ".all.bleu1")
             n.int(f"lsf1-{variant}-{k}-n", x["all"]["n"], src + ".all.n")
@@ -495,6 +496,29 @@ MEM0_TABLE1_MODEL = {"Mem0": "GPT-4o-mini (all operations)", "Mem0 (graph)": "GP
                      "OpenAI memory": "GPT-4o-mini (role unclear)", "A-Mem (re-run)": "none named"}
 
 
+# 2026 LoCoMo results under GPT-4o-mini answering, F1 as printed in each paper (verified 2026-12-02 from the
+# arXiv HTML tables): (overall, single-hop, multi-hop, temporal, open-domain). Their answer prompts are not
+# printed; their category labels are their own.
+LOCOMO_2026_4OMINI = {
+    r"Zero-Mem~\citep{xiao2026zeromem}": ("59.15", "66.65", "41.61", "61.97", "35.52"),
+    r"Membox, trace~\citep{tao2026membox}": ("55.28", "61.18", "41.19", "59.63", "30.36"),
+    r"Mem++~\citep{yehia2026mempp}": ("53.1", "59.7", "39.0", "56.9", "24.2"),
+}
+
+
+def locomo_4omini_table(n):
+    """ICE under GPT-4o-mini (revision 23, third run) beside 2026 systems' published GPT-4o-mini F1."""
+    have = {k for k, *_ in n.rows}
+    R = lambda k: f"\\R{{{k}}}" if k in have else "--"
+    ice = [f"ICE{lbl} (this study) & " + " & ".join(R(f"lsf1-zep4omini-{k}{c}") for c in
+           ("", "-singlehop", "-multihop", "-temporal", "-opendomain")) + " \\\\"
+           for k, lbl in (("ice", ""), ("ice2k", ", 2K budget"))]
+    pub = [f"{name} & " + " & ".join(vals) + " \\\\" for name, vals in LOCOMO_2026_4OMINI.items()]
+    return "\n".join([r"\begin{tabular}{lrrrrr}", r"\toprule",
+                      r"System & Overall & Single-hop & Multi-hop & Temporal & Open-domain \\", r"\midrule",
+                      *ice, r"\midrule", *pub, r"\bottomrule", r"\end{tabular}"])
+
+
 def locomo_published_table(n):
     """ICE's short-answer F1 (Mem0's memory prompt, revision 23) beside Mem0's published Table 1 — a
     reference point, not a matched comparison (different answering model)."""
@@ -503,7 +527,12 @@ def locomo_published_table(n):
     rows = [f"ICE (this study) & {R('lsf1-zep-ice-singlehop')} & {R('lsf1-zep-ice-multihop')} & "
             f"{R('lsf1-zep-ice-opendomain')} & {R('lsf1-zep-ice-temporal')} & Muse Spark 1.2 (answering) \\\\",
             f"ICE, 2K budget (this study) & {R('lsf1-zep-ice2k-singlehop')} & {R('lsf1-zep-ice2k-multihop')} & "
-            f"{R('lsf1-zep-ice2k-opendomain')} & {R('lsf1-zep-ice2k-temporal')} & Muse Spark 1.2 (answering) \\\\", r"\midrule"]
+            f"{R('lsf1-zep-ice2k-opendomain')} & {R('lsf1-zep-ice2k-temporal')} & Muse Spark 1.2 (answering) \\\\",
+            f"ICE (this study) & {R('lsf1-zep4omini-ice-singlehop')} & {R('lsf1-zep4omini-ice-multihop')} & "
+            f"{R('lsf1-zep4omini-ice-opendomain')} & {R('lsf1-zep4omini-ice-temporal')} & GPT-4o-mini (answering) \\\\",
+            f"ICE, 2K budget (this study) & {R('lsf1-zep4omini-ice2k-singlehop')} & {R('lsf1-zep4omini-ice2k-multihop')} & "
+            f"{R('lsf1-zep4omini-ice2k-opendomain')} & {R('lsf1-zep4omini-ice2k-temporal')} & GPT-4o-mini (answering) \\\\",
+            r"\midrule"]
     rows += [f"{name} (published) & " + " & ".join(f"{v:.2f}" for v in vals) + f" & {MEM0_TABLE1_MODEL[name]} " + "\\\\"
              for name, vals in MEM0_TABLE1_F1.items()]
     return "\n".join([r"\begin{tabular}{lrrrrl}", r"\toprule",
@@ -620,7 +649,8 @@ def main():
     md += [f"| `{k}` | {p} | {s} |" for k, _, p, s in n.rows]
     SHARED.mkdir(parents=True, exist_ok=True)
     (SHARED / "numbers.md").write_text("\n".join(md) + "\n")
-    tabs = {**tables(n), **appendix_tables(j), "locomo_published": locomo_published_table(n)}
+    tabs = {**tables(n), **appendix_tables(j), "locomo_published": locomo_published_table(n),
+            "locomo_4omini": locomo_4omini_table(n)}
     for dest in PAPERS:
         if dest.exists():
             shutil.rmtree(dest)
