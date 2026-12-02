@@ -1,6 +1,6 @@
 # ALL RESULTS — FINAL (LSREP, LongMemEval-S, LoCoMo, BEAM) and Z4 (Mem0, A-Mem, Graphiti)
 
-Generated 2026-12-02 at commit `a49623e` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
+Generated 2026-12-02 at commit `883777e` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
 
 Grades: judge Muse 1.3, rubric grade-2 (correct / partial / incorrect / uncertain; ACC counts only 'correct'); synthetic grades re-graded with SOURCES filled (pre-registration revision 21). Second-model checks: GPT-6 Luna answers, Claude Haiku 5.5 judges (revision 20).
 
@@ -29,7 +29,7 @@ Run parameters, models and corpora: docs/PROVENANCE.md. What was decided before 
 - **Part C** — added after the results were opened: C1 repeated asks · C2 style invariance S1 vs S8 · C3 S9 parts on every measure · C4 accuracy per conversation, all systems
 - **Part D** — the judge checked by hand: D1 grades · D2 claim checker · D3 SCA calibrated · D4 never-said advice questions · D5 wrong references
 - **Part E** — still open
-- **Part F** — added 2026-12-02: F1 how the synthetic suite was generated · F2 memory-system run record · F3 LoCoMo answer length · F4 ICE answered locally · F5 LoCoMo short answers (plain-retrieval prompt) · F6 (memory-system prompt)
+- **Part F** — added 2026-12-02: F1 how the synthetic suite was generated · F2 memory-system run record · F3 LoCoMo answer length · F4 ICE answered locally · F5 LoCoMo short answers (plain-retrieval prompt) · F6 (memory-system prompt) · F7 (GPT-4o-mini answering) · F8 LongMemEval-S official protocol · F9 LoCoMo J under Mem0's judge
 
 # Part A — the pre-registered report and its additions
 
@@ -1852,7 +1852,7 @@ Measured on the 25,392 LSREP claim-check calls already made (FINAL + Z4, retries
 
 ## F3. LoCoMo answer length (why F1 / BLEU-1 are near zero)
 
-- answers: 9521 complete, median 199 words; gold answers (categories 1–4): 1540, median 3.0 words. Mem0's evaluation asks the answerer for under 5–6 words (mem0ai/mem0 evaluation/prompts.py @ aae5989).
+- answers: 6478 complete, median 286.0 words; gold answers (categories 1–4): 1540, median 3.0 words. Mem0's evaluation asks the answerer for under 5–6 words (mem0ai/mem0 evaluation/prompts.py @ aae5989).
 
 ## F4. ICE answered locally (post-FINAL, exploratory)
 
@@ -1913,4 +1913,36 @@ FINAL's saved ICE retrievals re-answered by GPT-4o-mini with Mem0's memory-syste
 | ICE, 2K budget | open_domain | 96 | 21.8 | 17.4 |
 | ICE, 2K budget | single_hop | 841 | 58.7 | 47.0 |
 | ICE, 2K budget | temporal | 321 | 55.0 | 44.0 |
+
+## F8. LongMemEval-S, official protocol (revision 26; external reference point)
+
+FINAL's 100-question slice. Answer prompt: LongMemEval's own recommended reader (`con`, step by step), verbatim, its history slot = ICE's retrieved memory as FINAL built it; answered by GPT-4o-mini (gpt-4o-mini-2024-07-18, temperature 0, max 800). Judge: the official one (gpt-4o-2024-08-06, its prompts verbatim, temperature 0, max 10). Where ICE's last check withheld memory in FINAL (8 of 100), the question was read again from FINAL's kept store with that bar off (plain re-read reproduces FINAL: 8 of 8); 'as ICE decided' = those questions answered with the empty history ICE gave. ±~7 points at n = 100.
+
+| lane | official | as ICE decided | mean prompt tokens |
+|---|---|---|---|
+| ICE | 86.0 | 84.0 | 6690 |
+| ICE, 2K budget | 78.0 | 77.0 | 1752 |
+
+| question type | ICE (n) | ICE, 2K budget (n) |
+|---|---|---|
+| abstention | 100.0 (6) | 66.7 (6) |
+| knowledge-update | 80.0 (15) | 80.0 (15) |
+| multi-session | 79.2 (24) | 70.8 (24) |
+| single-session-assistant | 100.0 (11) | 90.9 (11) |
+| single-session-preference | 66.7 (6) | 50.0 (6) |
+| single-session-user | 92.3 (13) | 92.3 (13) |
+| temporal-reasoning | 88.0 (25) | 80.0 (25) |
+
+- withheld questions, full: official 5 of 8 correct, as ICE decided 3
+- withheld questions, full_b2000: official 4 of 8 correct, as ICE decided 3
+- calls: 216 answers (identical prompts answered once), 216 judgements; judge tokens 88297 in / 411 out
+
+## F9. LoCoMo J, Mem0's judge (revisions 26-28; external reference points)
+
+Mem0's ACCURACY_PROMPT verbatim (JSON mode, temperature 0) over revision 23's short answers to Mem0's memory-system prompt (ICE's retrieved memory only — no recent turns, no ICE system prompt), categories 1–4, 1,540 questions per condition. Category labels by size (Mem0's paper does not map them). FINAL's own LoCoMo J (Muse answering ICE's own prompt, Muse judging) is in Part B.
+
+| answered by | judged by | condition | J | judged | unlabelled | mean prompt tokens (answer) | single-hop | multi-hop | temporal | open-domain |
+|---|---|---|---|---|---|---|---|---|---|---|
+| GPT-4o-mini | gpt-4o-mini-2024-07-18 | ICE | 77.2 | 1540 | 0 | 15786 | 86.1 | 65.6 | 74.1 | 43.8 |
+| GPT-4o-mini | gpt-4o-mini-2024-07-18 | ICE, 2K budget | 77.7 | 1540 | 0 | 2043 | 85.5 | 68.8 | 75.4 | 42.7 |
 

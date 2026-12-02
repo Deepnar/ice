@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-02",
- "commit": "a49623e",
+ "commit": "883777e",
  "version": "v3",
  "part_a": {
   "final-report": {
@@ -30923,11 +30923,11 @@
    "not_answered": 39,
    "no_verdict": 0,
    "by_history": {
-    "B": 4,
-    "ICE2": 2,
-    "LAP": 1,
     "SW": 1,
-    "A": 1
+    "ICE2": 2,
+    "B": 4,
+    "A": 1,
+    "LAP": 1
    },
    "passages": 40,
    "entries": 16,
@@ -31410,8 +31410,8 @@
   }
  },
  "locomo_answer_length": {
-  "answers": 9521,
-  "answer_median_words": 199,
+  "answers": 6478,
+  "answer_median_words": 286.0,
   "gold": 1540,
   "gold_median_words": 3.0
  },
@@ -31635,6 +31635,342 @@
      "n": 321,
      "f1": 0.5499,
      "bleu1": 0.4404
+    }
+   }
+  }
+ },
+ "official_checks": {
+  "lme": {
+   "report": {
+    "policy": "ice-final-official-judges-1",
+    "judged": 216,
+    "lanes": {
+     "full": {
+      "official": {
+       "n": 100,
+       "accuracy": 0.86,
+       "by_type": {
+        "abstention": {
+         "n": 6,
+         "accuracy": 1.0
+        },
+        "knowledge-update": {
+         "n": 15,
+         "accuracy": 0.8
+        },
+        "multi-session": {
+         "n": 24,
+         "accuracy": 0.7917
+        },
+        "single-session-assistant": {
+         "n": 11,
+         "accuracy": 1.0
+        },
+        "single-session-preference": {
+         "n": 6,
+         "accuracy": 0.6667
+        },
+        "single-session-user": {
+         "n": 13,
+         "accuracy": 0.9231
+        },
+        "temporal-reasoning": {
+         "n": 25,
+         "accuracy": 0.88
+        }
+       }
+      },
+      "as_ice_decided": {
+       "n": 100,
+       "accuracy": 0.84,
+       "by_type": {
+        "abstention": {
+         "n": 6,
+         "accuracy": 1.0
+        },
+        "knowledge-update": {
+         "n": 15,
+         "accuracy": 0.8
+        },
+        "multi-session": {
+         "n": 24,
+         "accuracy": 0.7083
+        },
+        "single-session-assistant": {
+         "n": 11,
+         "accuracy": 1.0
+        },
+        "single-session-preference": {
+         "n": 6,
+         "accuracy": 0.6667
+        },
+        "single-session-user": {
+         "n": 13,
+         "accuracy": 0.9231
+        },
+        "temporal-reasoning": {
+         "n": 25,
+         "accuracy": 0.88
+        }
+       }
+      },
+      "withheld_questions": [
+       "0862e8bf_abs",
+       "2698e78f_abs",
+       "6d550036",
+       "d6062bb9",
+       "eeda8a6d",
+       "gpt4_7abb270c",
+       "gpt4_fe651585",
+       "gpt4_fe651585_abs"
+      ],
+      "withheld_official": {
+       "0862e8bf_abs": true,
+       "2698e78f_abs": true,
+       "6d550036": false,
+       "d6062bb9": true,
+       "eeda8a6d": true,
+       "gpt4_7abb270c": false,
+       "gpt4_fe651585": false,
+       "gpt4_fe651585_abs": true
+      },
+      "withheld_as_decided": {
+       "0862e8bf_abs": true,
+       "2698e78f_abs": true,
+       "6d550036": false,
+       "d6062bb9": false,
+       "eeda8a6d": false,
+       "gpt4_7abb270c": false,
+       "gpt4_fe651585": false,
+       "gpt4_fe651585_abs": true
+      }
+     },
+     "full_b2000": {
+      "official": {
+       "n": 100,
+       "accuracy": 0.78,
+       "by_type": {
+        "abstention": {
+         "n": 6,
+         "accuracy": 0.6667
+        },
+        "knowledge-update": {
+         "n": 15,
+         "accuracy": 0.8
+        },
+        "multi-session": {
+         "n": 24,
+         "accuracy": 0.7083
+        },
+        "single-session-assistant": {
+         "n": 11,
+         "accuracy": 0.9091
+        },
+        "single-session-preference": {
+         "n": 6,
+         "accuracy": 0.5
+        },
+        "single-session-user": {
+         "n": 13,
+         "accuracy": 0.9231
+        },
+        "temporal-reasoning": {
+         "n": 25,
+         "accuracy": 0.8
+        }
+       }
+      },
+      "as_ice_decided": {
+       "n": 100,
+       "accuracy": 0.77,
+       "by_type": {
+        "abstention": {
+         "n": 6,
+         "accuracy": 0.8333
+        },
+        "knowledge-update": {
+         "n": 15,
+         "accuracy": 0.8
+        },
+        "multi-session": {
+         "n": 24,
+         "accuracy": 0.625
+        },
+        "single-session-assistant": {
+         "n": 11,
+         "accuracy": 0.9091
+        },
+        "single-session-preference": {
+         "n": 6,
+         "accuracy": 0.5
+        },
+        "single-session-user": {
+         "n": 13,
+         "accuracy": 0.9231
+        },
+        "temporal-reasoning": {
+         "n": 25,
+         "accuracy": 0.8
+        }
+       }
+      },
+      "withheld_questions": [
+       "0862e8bf_abs",
+       "2698e78f_abs",
+       "6d550036",
+       "d6062bb9",
+       "eeda8a6d",
+       "gpt4_7abb270c",
+       "gpt4_fe651585",
+       "gpt4_fe651585_abs"
+      ],
+      "withheld_official": {
+       "0862e8bf_abs": true,
+       "2698e78f_abs": true,
+       "6d550036": true,
+       "d6062bb9": true,
+       "eeda8a6d": false,
+       "gpt4_7abb270c": false,
+       "gpt4_fe651585": false,
+       "gpt4_fe651585_abs": false
+      },
+      "withheld_as_decided": {
+       "0862e8bf_abs": true,
+       "2698e78f_abs": true,
+       "6d550036": false,
+       "d6062bb9": false,
+       "eeda8a6d": false,
+       "gpt4_7abb270c": false,
+       "gpt4_fe651585": false,
+       "gpt4_fe651585_abs": true
+      }
+     }
+    }
+   },
+   "answers": {
+    "full": {
+     "n": 100,
+     "mean_prompt_tokens": 6690,
+     "completion_tokens": 26527,
+     "served": [
+      "gpt-4o-mini-2024-07-18"
+     ]
+    },
+    "full_as_decided": {
+     "n": 8,
+     "mean_prompt_tokens": 97,
+     "completion_tokens": 1459,
+     "served": [
+      "gpt-4o-mini-2024-07-18"
+     ]
+    },
+    "full_b2000": {
+     "n": 100,
+     "mean_prompt_tokens": 1752,
+     "completion_tokens": 26891,
+     "served": [
+      "gpt-4o-mini-2024-07-18"
+     ]
+    },
+    "full_b2000_as_decided": {
+     "n": 8,
+     "mean_prompt_tokens": 97,
+     "completion_tokens": 1459,
+     "served": [
+      "gpt-4o-mini-2024-07-18"
+     ]
+    }
+   },
+   "judge": {
+    "calls": 216,
+    "prompt_tokens": 88297,
+    "completion_tokens": 411,
+    "served": [
+     "gpt-4o-2024-08-06"
+    ]
+   },
+   "reread": 8
+  },
+  "locomo_j": {
+   "4omini": {
+    "answerer": "GPT-4o-mini",
+    "report": {
+     "policy": "ice-final-official-judges-1",
+     "judged": 3080,
+     "by_condition": {
+      "full_default": {
+       "judged": 1540,
+       "unlabelled": 0,
+       "j": 0.7721,
+       "by_category": {
+        "1": {
+         "n": 282,
+         "j": 0.656
+        },
+        "2": {
+         "n": 321,
+         "j": 0.7414
+        },
+        "3": {
+         "n": 96,
+         "j": 0.4375
+        },
+        "4": {
+         "n": 841,
+         "j": 0.8609
+        }
+       }
+      },
+      "full_b2000": {
+       "judged": 1540,
+       "unlabelled": 0,
+       "j": 0.7766,
+       "by_category": {
+        "1": {
+         "n": 282,
+         "j": 0.6879
+        },
+        "2": {
+         "n": 321,
+         "j": 0.7539
+        },
+        "3": {
+         "n": 96,
+         "j": 0.4271
+        },
+        "4": {
+         "n": 841,
+         "j": 0.8549
+        }
+       }
+      }
+     }
+    },
+    "answers": {
+     "full_b2000": {
+      "n": 1540,
+      "mean_prompt_tokens": 2043,
+      "completion_tokens": 9126,
+      "served": [
+       "gpt-4o-mini-2024-07-18"
+      ]
+     },
+     "full_default": {
+      "n": 1540,
+      "mean_prompt_tokens": 15786,
+      "completion_tokens": 9509,
+      "served": [
+       "gpt-4o-mini-2024-07-18"
+      ]
+     }
+    },
+    "judge": {
+     "calls": 3080,
+     "prompt_tokens": 1241755,
+     "completion_tokens": 18483,
+     "served": [
+      "gpt-4o-mini-2024-07-18"
+     ]
     }
    }
   }

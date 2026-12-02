@@ -1171,6 +1171,62 @@ def local_answerer():
     return out
 
 
+def _answer_usage(answers_dir, conditions=None):
+    """Mean prompt tokens per answer and the served models, per condition (answers.py's index + usage)."""
+    from collections import defaultdict
+    out = defaultdict(lambda: dict(n=0, prompt_tokens=0, completion_tokens=0, served=set()))
+    dirs = sorted(Path(p) for p in __import__("glob").glob(str(answers_dir)) if Path(p).is_dir())
+    for d in dirs:
+        rows = {}
+        for line in (d / "answers.jsonl").read_text().splitlines():
+            if line.strip():
+                r = json.loads(line)
+                rows[r["prompt_sha256"]] = r
+        for key, sha in json.loads((d / "index.json").read_text())["index"].items():
+            cond, r = key.split("|")[0], rows.get(sha)
+            if r is None or (conditions and cond not in conditions):
+                continue
+            u = r.get("usage") or {}
+            x = out[cond]
+            x["n"] += 1
+            x["prompt_tokens"] += u.get("prompt_tokens") or 0
+            x["completion_tokens"] += u.get("completion_tokens") or 0
+            x["served"].add(u.get("served_model"))
+    return {c: dict(n=x["n"], mean_prompt_tokens=round(x["prompt_tokens"] / x["n"]) if x["n"] else None,
+                    completion_tokens=x["completion_tokens"], served=sorted(m for m in x["served"] if m))
+            for c, x in out.items()}
+
+
+def _judge_usage(store):
+    rows = [json.loads(x) for x in store.read_text().splitlines() if x.strip()] if store.exists() else []
+    return dict(calls=len(rows), prompt_tokens=sum(r.get("prompt_tokens") or 0 for r in rows),
+                completion_tokens=sum(r.get("completion_tokens") or 0 for r in rows),
+                served=sorted({r.get("served_model") for r in rows if r.get("served_model")}))
+
+
+def official_checks():
+    """Revisions 26-28 (post-FINAL, ICE only, external reference points): LongMemEval-S's official reader and
+    judge on FINAL's 100-question slice; Mem0's LoCoMo J with GPT-4o-mini / GPT-4.1-mini judges."""
+    out = {}
+    lme = FINAL / "lme-official-judge" / "report.json"
+    if lme.exists():
+        rep = json.loads(lme.read_text())
+        out["lme"] = dict(report=rep, answers=_answer_usage(FINAL / "cloud-answers-lme-official"),
+                          judge=_judge_usage(FINAL / "lme-official-judge" / "judge.jsonl"),
+                          reread=json.loads((FINAL / "lme-reread" / "report.json").read_text()).get("reproduces_final"))
+    out["locomo_j"] = {}
+    for setup, folder, answers, answerer in (
+            ("4omini", "locomo-j-official", "cloud-answers-LOCOMO-zep4omini-conv-*", "GPT-4o-mini"),
+            ("41mini", "locomo-j-zep41mini-gpt41mini", "cloud-answers-LOCOMO-zep41mini-conv-*", "GPT-4.1-mini"),
+            ("muse", "locomo-j-zep-gpt4omini", "cloud-answers-LOCOMO-zep-conv-*", "Muse Spark 1.2")):
+        rp = FINAL / folder / "report.json"
+        if rp.exists():
+            out["locomo_j"][setup] = dict(answerer=answerer, report=json.loads(rp.read_text()),
+                                          answers=_answer_usage(FINAL / answers),
+                                          judge=_judge_usage(FINAL / folder / "j.jsonl"))
+    return out
+
+
 def part_f(gen, runs, la, loc, ls=None, lz=None, lo=None):
     """Part F (2026-12-02): the generation record of the synthetic suite, the memory systems' run record,
     why LoCoMo's F1 is near zero, and ICE answered locally — the papers cite these."""
@@ -1220,6 +1276,60 @@ def part_f(gen, runs, la, loc, ls=None, lz=None, lo=None):
                       f"{100 * x['all']['f1']:.1f} | {100 * x['all']['bleu1']:.1f} |")
             md += [f"| {name} | {c} | {v['n']} | {100 * v['f1']:.1f} | {100 * v['bleu1']:.1f} |" for c, v in x["by_category"].items()]
     return md + [""]
+
+
+LOCOMO_CATEGORY = {"1": "multi-hop", "2": "temporal", "3": "open-domain", "4": "single-hop"}   # by size: 282/321/96/841
+
+
+def part_f_official(oc):
+    md = []
+    if "lme" in oc:
+        x = oc["lme"]
+        md += ["## F8. LongMemEval-S, official protocol (revision 26; external reference point)", "",
+               "FINAL's 100-question slice. Answer prompt: LongMemEval's own recommended reader (`con`, step by step), "
+               "verbatim, its history slot = ICE's retrieved memory as FINAL built it; answered by GPT-4o-mini "
+               f"({', '.join(sorted({m for v in x['answers'].values() for m in v['served']}))}, temperature 0, max 800). "
+               f"Judge: the official one ({', '.join(x['judge']['served'])}, its prompts verbatim, temperature 0, max 10). "
+               "Where ICE's last check withheld memory in FINAL (8 of 100), the question was read again from FINAL's kept "
+               f"store with that bar off (plain re-read reproduces FINAL: {x['reread']} of 8); 'as ICE decided' = those "
+               "questions answered with the empty history ICE gave. ±~7 points at n = 100.", "",
+               "| lane | official | as ICE decided | mean prompt tokens |", "|---|---|---|---|"]
+        for lane, v in x["report"]["lanes"].items():
+            name = "ICE" if lane == "full" else "ICE, 2K budget"
+            md.append(f"| {name} | {100 * v['official']['accuracy']:.1f} | {100 * v['as_ice_decided']['accuracy']:.1f} | "
+                      f"{x['answers'].get(lane, {}).get('mean_prompt_tokens')} |")
+        md += ["", "| question type | ICE (n) | ICE, 2K budget (n) |", "|---|---|---|"]
+        lanes = x["report"]["lanes"]
+        for t in lanes["full"]["official"]["by_type"]:
+            a, b = lanes["full"]["official"]["by_type"][t], lanes.get("full_b2000", {}).get("official", {}).get("by_type", {}).get(t)
+            md.append(f"| {t} | {100 * a['accuracy']:.1f} ({a['n']}) | " + (f"{100 * b['accuracy']:.1f} ({b['n']})" if b else "—") + " |")
+        md.append("")
+        for lane, v in lanes.items():
+            md.append(f"- withheld questions, {lane}: official {sum(v['withheld_official'].values())} of "
+                      f"{len(v['withheld_official'])} correct, as ICE decided {sum(v['withheld_as_decided'].values())}")
+        md.append(f"- calls: {sum(v['n'] for v in x['answers'].values())} answers (identical prompts answered once), "
+                  f"{x['judge']['calls']} judgements; judge tokens {x['judge']['prompt_tokens']} in / "
+                  f"{x['judge']['completion_tokens']} out")
+        md.append("")
+    if oc.get("locomo_j"):
+        md += ["## F9. LoCoMo J, Mem0's judge (revisions 26-28; external reference points)", "",
+               "Mem0's ACCURACY_PROMPT verbatim (JSON mode, temperature 0) over revision 23's short answers to Mem0's "
+               "memory-system prompt (ICE's retrieved memory only — no recent turns, no ICE system prompt), categories "
+               "1–4, 1,540 questions per condition. Category labels by size (Mem0's paper does not map them). FINAL's own "
+               "LoCoMo J (Muse answering ICE's own prompt, Muse judging) is in Part B.", "",
+               "| answered by | judged by | condition | J | judged | unlabelled | mean prompt tokens (answer) | "
+               + " | ".join(LOCOMO_CATEGORY[k] for k in ("4", "1", "2", "3")) + " |",
+               "|---|---|---|---|---|---|---|---|---|---|---|"]
+        for setup, x in oc["locomo_j"].items():
+            judge = ", ".join(x["judge"]["served"]) or x["report"].get("judge")
+            for cond, v in x["report"]["by_condition"].items():
+                bc = v["by_category"]
+                md.append(f"| {x['answerer']} | {judge} | {'ICE' if cond == 'full_default' else 'ICE, 2K budget'} | "
+                          f"{100 * v['j']:.1f} | {v['judged']} | {v['unlabelled']} | "
+                          f"{x['answers'].get(cond, {}).get('mean_prompt_tokens')} | "
+                          + " | ".join(f"{100 * bc[k]['j']:.1f}" if k in bc else "—" for k in ("4", "1", "2", "3")) + " |")
+        md.append("")
+    return md
 
 
 def refresh():
@@ -1272,19 +1382,21 @@ def main():
         "D4 never-said advice questions · D5 wrong references",
         "- **Part E** — still open",
         "- **Part F** — added 2026-12-02: F1 how the synthetic suite was generated · F2 memory-system run record · "
-        "F3 LoCoMo answer length · F4 ICE answered locally · F5 LoCoMo short answers (plain-retrieval prompt) · F6 (memory-system prompt)", ""]
+        "F3 LoCoMo answer length · F4 ICE answered locally · F5 LoCoMo short answers (plain-retrieval prompt) · F6 (memory-system prompt) · "
+        "F7 (GPT-4o-mini answering) · F8 LongMemEval-S official protocol · F9 LoCoMo J under Mem0's judge", ""]
     body = head + ["# Part A — the pre-registered report and its additions", "",
                    "## A1. final-report (report.py)", "", demote(reports["final-report"][0], 2), "",
                    "## A2. final-results-extra (results_extra.py)", "", demote(reports["final-results-extra"][0], 2), "",
                    "## A3. final-sca-recheck (sca_recheck.py)", "", demote(reports["final-sca-recheck"][0], 2), ""]
     gen, runs, la, loc, ls, lz, lo = (synthetic_generation(), memory_system_runs(), locomo_answer_length(),
                                       local_answerer(), locomo_short(), locomo_short("zep"), locomo_short("zep4omini"))
-    body += md_b + md_c + md_d + part_f(gen, runs, la, loc, ls, lz, lo)
+    oc = official_checks()
+    body += md_b + md_c + md_d + part_f(gen, runs, la, loc, ls, lz, lo) + part_f_official(oc)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "ALL_RESULTS.md").write_text("\n".join(body) + "\n")
     (OUT / "ALL_RESULTS.json").write_text(json.dumps(dict(
         generated=date.today().isoformat(), commit=commit, version="v3",
-        part_a={n: j for n, (_, j) in reports.items()}, part_b=b, part_c=c, part_d=d, datasets=datasets(), synthetic_generation=gen, memory_system_runs=runs, locomo_answer_length=la, local_answerer=loc, locomo_short=ls, locomo_short_zep=lz, locomo_short_zep4omini=lo), indent=1, ensure_ascii=False) + "\n")
+        part_a={n: j for n, (_, j) in reports.items()}, part_b=b, part_c=c, part_d=d, datasets=datasets(), synthetic_generation=gen, memory_system_runs=runs, locomo_answer_length=la, local_answerer=loc, locomo_short=ls, locomo_short_zep=lz, locomo_short_zep4omini=lo, official_checks=oc), indent=1, ensure_ascii=False) + "\n")
     print(OUT / "ALL_RESULTS.md")
 
 
