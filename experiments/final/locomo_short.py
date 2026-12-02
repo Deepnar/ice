@@ -57,7 +57,7 @@ PROMPT = "\n# Question: \n{QUESTION}\n\n# Context: \n{CONTEXT}\n\n# Short answer
 # converts relative dates and asks for under 5-6 words. Revision 23, second run (maintainer 2026-12-02).
 ZEP_FILE = Path(__file__).with_name("mem0_answer_prompt_zep.txt")
 ZEP_SHA256 = "95b8170c30bb86f0e6819cd4846e6e3cd24c9a82030f90dbe36c880b522b92fc"
-VARIANTS = ("rag", "zep")
+VARIANTS = ("rag", "zep", "zep4omini")   # zep4omini: the zep prompts, answered by GPT-4o-mini
 SHARDS = 8                                            # cache sessions per conversation (see build)
 
 
@@ -93,7 +93,8 @@ def read_dir(sid):
 
 
 def short_dir(sid, variant="rag"):
-    return RUN / (f"short-read-LOCOMO-{sid}" if variant == "rag" else f"short-read-LOCOMO-{variant}-{sid}")
+    prompts = "zep" if variant == "zep4omini" else variant     # the third run re-answers the zep prompts as built
+    return RUN / (f"short-read-LOCOMO-{sid}" if prompts == "rag" else f"short-read-LOCOMO-{prompts}-{sid}")
 
 
 def answers_dir(sid, variant="rag"):
@@ -110,8 +111,11 @@ def _without_session(unit):
 
 
 def build(sid, variant="rag"):
-    """Writes one short-answer unit per saved ICE read (question asks only), same file name and ask, the
+    """(zep4omini builds nothing new: it reuses the zep prompts, so both answerers see the same bytes.)
+    Writes one short-answer unit per saved ICE read (question asks only), same file name and ask, the
     prompt replaced. Returns counts. Refuses to overwrite a unit whose content would differ."""
+    if variant == "zep4omini":
+        variant = "zep"
     src, dst = read_dir(sid), short_dir(sid, variant)
     if not src.exists():
         raise SystemExit(f"{src} missing — FINAL's LoCoMo read is the input")
@@ -155,6 +159,31 @@ def build(sid, variant="rag"):
     return counts
 
 
+DRY = RUN / "short-read-LOCOMO-zep4omini-dry"
+
+
+def build_dry(n_per_category=3):
+    """The paid dry run's prompts: a few full-budget zep units of conv-26 per LoCoMo category (10 at most),
+    copied unchanged from the zep prompts, so the dry run answers exactly what the full run will."""
+    occ = {f"{o['family']}@{o['checkpoint_turn']}#{o['repeat_index']}": o
+           for o in json.loads((ROOT / "logs/final-locomo/conv-26/occurrences.json").read_text())}
+    picked, per = [], {}
+    for path in sorted((short_dir("conv-26", "zep") / "units" / "full_default").glob("*.json")):
+        unit = json.loads(path.read_text())
+        cat = (occ.get(unit["ask"]["id"]) or {}).get("type")
+        if cat and per.get(cat, 0) < n_per_category and len(picked) < 10:
+            per[cat] = per.get(cat, 0) + 1
+            picked.append(path)
+    out = DRY / "units" / "full_default"
+    out.mkdir(parents=True, exist_ok=True)
+    for path in picked:
+        target = out / path.name
+        if not target.exists():
+            target.write_bytes(path.read_bytes())
+    (DRY / "build.json").write_text(json.dumps(dict(policy=POLICY, units=len(picked), per_category=per), indent=1) + "\n")
+    return dict(units=len(picked), per_category=per)
+
+
 def score(sid, variant="rag"):
     """F1 and BLEU-1 (Mem0's code, experiments/locomo/grade.py) of every complete answer, per condition;
     no judge. Writes short-grade-LOCOMO-<id>/short-grades.jsonl and report.json."""
@@ -192,11 +221,14 @@ def score(sid, variant="rag"):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("action", choices=("build", "score"))
-    parser.add_argument("--sid", required=True, help="a LoCoMo conversation id, e.g. conv-26")
+    parser.add_argument("action", choices=("build", "score", "build-dry"))
+    parser.add_argument("--sid", default="conv-26", help="a LoCoMo conversation id, e.g. conv-26")
     parser.add_argument("--variant", choices=VARIANTS, default="rag",
                         help="rag: Mem0's plain-retrieval prompt; zep: its memory-system prompt (single memory block)")
     args = parser.parse_args()
+    if args.action == "build-dry":
+        print(json.dumps(build_dry(), indent=1))
+        return 0
     print(json.dumps(build(args.sid, args.variant) if args.action == "build" else score(args.sid, args.variant), indent=1))
     return 0
 

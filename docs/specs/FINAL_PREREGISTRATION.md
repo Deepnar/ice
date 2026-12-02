@@ -418,6 +418,15 @@ wherever it is used.
   as ICE hands over), verbatim and pinned, one system message, temperature 0; stages `prep-locomo-zep`,
   `cloud-answers-LOCOMO-zep`, `score-locomo-zep`. Both runs are reported (ALL_RESULTS F5, F6); the
   second is the one set beside the published table, because its prompt is the published systems'.
+- **Third run (decided 2026-12-02, after the second run's results, BEFORE any of its own):** the second run's
+  prompts, byte for byte, answered by GPT-4o-mini (`gpt-4o-mini` on OpenAI's API, temperature 0, output cap
+  2,000; the served snapshot recorded per answer) — the answering model the 2025–26 LoCoMo literature
+  reports with (Mem0's paper names it for Mem0; Zero-Mem, Membox, Mem++ and 2611.19199 use it). Why: a
+  search of current LoCoMo results found many systems above Mem0 under GPT-4o-mini (F1 up to ~59), so the
+  bar is the current literature, and ICE's 59.6 came from a stronger, reasoning answerer. A 10-question paid
+  dry run first (`dry-locomo-4omini`), checked before the full run (`cloud-answers-LOCOMO-zep4omini`,
+  `score-locomo-zep4omini`). Public LoCoMo text only goes to OpenAI. Still a reference point: the cited
+  papers' own answer prompts are mostly unstated, and prompts move LoCoMo scores (2611.19199).
 
 **Revision 24 — recorded 2026-12-02 for the maintainer's decision of 2026-12-01, AFTER FINAL's results were
 opened and BEFORE this run's: ICE answered locally, exploratory.** ICE's saved FINAL prompts

@@ -37,6 +37,7 @@ Z2_PROFILES = {
     # FINAL's cross-family judge (pre-registration revision 20): Claude Haiku 5.5 on OpenCode Go's
     # chat completions. It rejects a temperature (models.dev; a call without one answered on
     # 2026-11-30), so none is sent; its thinking stays at the provider's default.
+    "gpt4omini": PROFILES["openai-gpt-4o-mini"],       # revision 23's third run (OpenAI key, not the Go pool)
     "haiku": ProviderProfile(name="opencode-haiku55", endpoint="chat_completions", model="claude-haiku-5-5",
                              base_url_env="PROBE_API_BASE_URL", api_key_env="PROBE_API_KEY",
                              supports_temperature=False),

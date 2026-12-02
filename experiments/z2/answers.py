@@ -42,11 +42,11 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 POLICY = "ice-z2-answers-2"
-OUTPUT_TOKENS = {"local": 16_000, "luna": 4_000, "muse12": 16_000}    # D6c local ceiling; D7 Luna; D6d
+OUTPUT_TOKENS = {"local": 16_000, "luna": 4_000, "muse12": 16_000, "gpt4omini": 2_000}    # D6c local ceiling; D7 Luna; D6d
 LOCAL_MIN_OUTPUT = 8_000                 # the window must leave at least this much
 LUNA_PER_5H = 4_000                      # under the plan's 4,230 per 5 hours
 WINDOW = 5 * 3600
-WORKERS = {"local": 1, "luna": 4, "muse12": 4}    # Ollama serves one request at a time
+WORKERS = {"local": 1, "luna": 4, "muse12": 4, "gpt4omini": 4}    # Ollama serves one request at a time
 MAX_ERRORS = 3
 REFUSED = "content_policy_violation"   # the provider's content filter: a final outcome, not an error
 AUTH_WAIT, QUOTA_WAIT = 300, 600

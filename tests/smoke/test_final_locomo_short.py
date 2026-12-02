@@ -85,3 +85,14 @@ def test_zep_units_spread_over_shards_and_reshard_safely(tmp_path, monkeypatch):
     u = json.loads(f.read_text()); u["stage"]["cache_session"] = "old-label"; f.write_text(json.dumps(u))
     L.build("x", "zep")                                      # a label-only difference is rewritten, not refused
     assert json.loads(f.read_text())["stage"]["cache_session"] != "old-label"
+
+
+def test_gpt4omini_run_reuses_zep_prompts_and_reads_its_own_key():
+    from experiments.lme.cloud_provider import PROFILES
+    from experiments.z2 import profiles
+    prof = profiles.profile("gpt4omini")
+    assert prof is PROFILES["openai-gpt-4o-mini"] and prof.model == "gpt-4o-mini"
+    assert prof.api_key_env == "OPENAI_API_KEY" and prof.endpoint == "chat_completions"
+    assert "OPENAI_API_KEY" not in profiles.KEY_LINES               # never in the Go key pool
+    assert L.short_dir("conv-26", "zep4omini") == L.short_dir("conv-26", "zep")   # the same prompt bytes
+    assert L.answers_dir("conv-26", "zep4omini").name == "cloud-answers-LOCOMO-zep4omini-conv-26"

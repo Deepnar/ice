@@ -468,7 +468,23 @@ def local_2k_stages(replays, asks_of):
                   needs=("local-2k-answers",))]
 
 
-def locomo_short_stages(variant="rag"):
+def locomo_4omini_dry():
+    """Revision 23's third run, its paid dry run first (maintainer 2026-12-02): 10 of conv-26's zep prompts
+    (full budget, across LoCoMo's categories) answered by GPT-4o-mini into cloud-answers-LOCOMO-zep4omini-dry,
+    to check the answers, the cost and that the model is served before the full run."""
+    from experiments.final import locomo_short as LS
+    script = "experiments/final/locomo_short.py"
+    prep = Once("prep-locomo-4omini-dry", "LoCoMo GPT-4o-mini dry run: 10 zep prompts (local)", [LS.DRY / "build.json"],
+                lambda: subprocess.run([sys.executable, script, "build-dry"], cwd=ROOT, check=True),
+                inputs=[LS.short_dir("conv-26", "zep") / "build.json"])
+    answer = Z.Answers("LOCOMO-4omini-dry", key="cloud-answers-LOCOMO-zep4omini-dry",
+                       title="answers LoCoMo GPT-4o-mini dry run", units_key=LS.DRY.name,
+                       needs=("prep-locomo-4omini-dry",), planned=10, answerer="gpt4omini")
+    return [Group("dry-locomo-4omini", "LoCoMo GPT-4o-mini dry run: 10 answers (cloud, OpenAI key)", [prep, answer],
+                  "steps")]
+
+
+def locomo_short_stages(variant="rag", answerer=None):
     """ICE on LoCoMo with Mem0's short-answer protocol (maintainer 2026-12-02; post-FINAL, ICE only, pre-
     registration revision 23): FINAL's saved ICE retrievals re-answered with a Mem0 answer prompt verbatim
     (experiments/final/locomo_short.py) — variant "rag": its plain-retrieval prompt (first run); "zep": its
@@ -487,22 +503,24 @@ def locomo_short_stages(variant="rag"):
                                 if json.loads(Path(f).read_text())["ask"].get("kind", "question") == "question")
     build = [Once(f"prep-locomo-{tag}-{sid(k)}", f"LoCoMo {tag} prompts {sid(k)}",
                   [LS.short_dir(sid(k), variant) / "build.json"],
-                  (lambda s=sid(k): subprocess.run([sys.executable, script, "build", "--sid", s, "--variant", variant],
-                                                   cwd=ROOT, check=True)),
+                  (lambda s=sid(k): subprocess.run([sys.executable, script, "build", "--sid", s, "--variant",
+                                                    "zep" if variant == "zep4omini" else variant], cwd=ROOT, check=True)),
                   inputs=[run / f"local-read-{k}" / "units" / "full_default"]) for k in lk]
     answer = [Z.Answers(f"LOCOMO-{tag}-{sid(k)}", key=LS.answers_dir(sid(k), variant).name,
                         title=f"answers LoCoMo {tag} {sid(k)}", units_key=LS.short_dir(sid(k), variant).name,
                         needs=(f"prep-locomo-{tag}-{sid(k)}",), planned=max(1, 2 * n_questions(k)),
-                        conditions=("full_default", "full_b2000")) for k in lk]
+                        conditions=("full_default", "full_b2000"), answerer=answerer) for k in lk]
     score = [Once(f"score-locomo-{tag}-{sid(k)}", f"LoCoMo {tag} F1 / BLEU-1 {sid(k)}",
                   [LS.grade_dir(sid(k), variant) / "report.json"],
                   (lambda s=sid(k): subprocess.run([sys.executable, script, "score", "--sid", s, "--variant", variant],
                                                    cwd=ROOT, check=True)))
              for k in lk]
-    what = "Mem0's plain-retrieval prompt" if variant == "rag" else "Mem0's memory-system prompt (Zep's)"
+    what = {"rag": "Mem0's plain-retrieval prompt", "zep": "Mem0's memory-system prompt (Zep's)",
+            "zep4omini": "Mem0's memory-system prompt, GPT-4o-mini"}[variant]
     return [Group(f"prep-locomo-{tag}", f"LoCoMo {tag} answers: {what} over ICE's saved retrievals (local)",
                   build, "files"),
-            Group(f"cloud-answers-LOCOMO-{tag}", f"LoCoMo {tag} answers: ICE, Muse 1.2 (cloud)", answer, "answers",
+            Group(f"cloud-answers-LOCOMO-{tag}", f"LoCoMo {tag} answers: ICE, " + ("GPT-4o-mini" if answerer == "gpt4omini"
+                  else "Muse 1.2") + " (cloud)", answer, "answers",
                   needs=(f"prep-locomo-{tag}",)),
             Group(f"score-locomo-{tag}", f"LoCoMo {tag} answers: F1 / BLEU-1, Mem0's code (local, no judge)", score,
                   "files", needs=(f"cloud-answers-LOCOMO-{tag}",))]
@@ -1335,6 +1353,7 @@ def final_stages(limit=None):
     cloud += local_answer_stages()
     cloud += locomo_short_stages()
     cloud += locomo_short_stages("zep")
+    cloud += locomo_4omini_dry() + locomo_short_stages("zep4omini", answerer="gpt4omini")
     cloud += local_2k_stages(replays, asks_of)
     return out + local + cloud
 

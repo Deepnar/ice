@@ -119,6 +119,17 @@ PROFILES: dict[str, ProviderProfile] = {
         model="gemma4:26b-a4b-it-q4_K_M",
         base_url="http://localhost:11434/v1",
     ),
+    # FINAL revision 23, third run (maintainer 2026-12-02): GPT-4o-mini, the answering model the 2025-26 LoCoMo
+    # literature reports with; OpenAI's API, key OPENAI_API_KEY in .env (read by load_selected_env, never
+    # printed). Public LoCoMo prompts only.
+    "openai-gpt-4o-mini": ProviderProfile(
+        name="openai-gpt-4o-mini",
+        endpoint="chat_completions",
+        model="gpt-4o-mini",
+        base_url="https://api.openai.com/v1",
+        api_key_env="OPENAI_API_KEY",
+        timeout_seconds=120.0,
+    ),
     "opencode-muse13": ProviderProfile(
         name="opencode-muse13",
         endpoint="responses",
@@ -374,10 +385,14 @@ class TextGenerator:
             if access_error:
                 raise access_error from exc
             raise
+        usage = _model_dump(_field(response, "usage"))
+        served = _field(response, "model")             # the snapshot the provider actually served
+        if served and isinstance(usage, dict):
+            usage = {**usage, "served_model": served}
         return Generation(
             text=text,
             response_id=_field(response, "id"),
-            usage=_model_dump(_field(response, "usage")),
+            usage=usage,
             completion_status=completion_status,
             completion_details=completion_receipt(response, self.profile.endpoint, completion_status),
         )
