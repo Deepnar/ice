@@ -1181,10 +1181,10 @@ def local_2k():
     suites = {"synthetic (S1–S7, S9)": ("S1", "S2", "S3", "S4", "S5", "S6", "S7", "S9"),
               "private (A, SW, LAP, ICE2, B)": ("A", "SW", "LAP", "ICE2", "B")}
 
-    def tokens(folder, cond):
-        vals = [json.loads(f.read_text())["stage"].get("prompt_tokens") for f in (FINAL / folder / "units" / cond).glob("*.json")]
-        vals = [v for v in vals if v]
-        return round(sum(vals) / len(vals)) if vals else None
+    def tokens(folder, cond, asks):
+        """Prompt tokens of the paired questions only (the full-budget folder also holds no-memory controls)."""
+        units = (json.loads(f.read_text()) for f in (FINAL / folder / "units" / cond).glob("*.json"))
+        return [u["stage"].get("prompt_tokens") for u in units if u["ask"]["id"] in asks and u["stage"].get("prompt_tokens")]
     out = {}
     for name, hs in suites.items():
         fam, n, ok2, okf, okc, better, worse, tok2, tokf = defaultdict(list), 0, 0, 0, 0, 0, 0, [], []
@@ -1194,19 +1194,21 @@ def local_2k():
             if not all(x.exists() for x in paths):
                 continue
             two, full, cloud = (json.loads(x.read_text())["graded"] for x in paths)
+            asks = set()
             for key, v in two.items():
                 ask = key.split("|", 1)[1]
                 f, c = full.get("full_default|" + ask), cloud.get("full_default|" + ask)
                 if not (v.get("status") == f.get("status") == c.get("status") == "graded" if f and c else False):
                     continue
+                asks.add(ask)
                 a, b, cc = v["grade"] == "correct", f["grade"] == "correct", c["grade"] == "correct"
                 n, ok2, okf, okc = n + 1, ok2 + a, okf + b, okc + cc
                 better, worse = better + (a and not b), worse + (b and not a)
                 fam[f"{h}:" + ask.split("@")[0]].append(a - b)
-            tok2.append(tokens(f"local-read-2k-{h}", "full_b2000"))
-            tokf.append(tokens(f"local-read-{h}", "full_default"))
+            tok2 += tokens(f"local-read-2k-{h}", "full_b2000", asks)
+            tokf += tokens(f"local-read-{h}", "full_default", asks)
         if n:
-            mean = lambda xs: round(sum(x for x in xs if x) / max(1, len([x for x in xs if x])))
+            mean = lambda xs: round(sum(xs) / len(xs)) if xs else None
             out[name] = dict(questions=n, acc_local_2k=round(ok2 / n, 4), acc_local_full=round(okf / n, 4),
                              acc_cloud_full=round(okc / n, 4), diff_2k_minus_full=round((ok2 - okf) / n, 4),
                              ci95=family_interval({k: sum(v) / len(v) for k, v in fam.items()}),

@@ -1,6 +1,6 @@
 # Papers 2 and 3 — every number (generated; do not edit)
 
-From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit `14738e0`, v3). In the papers: `\R{key}`.
+From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit `27bdf94`, v3). In the papers: `\R{key}`.
 
 | key | value | source |
 |---|---|---|
@@ -660,16 +660,16 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit 
 | `l2k-syn-diff` | -1.4 | local_2k['synthetic (S1–S7, S9)'].diff_2k_minus_full |
 | `l2k-syn-ci` | [-4.5, +1.1] | local_2k['synthetic (S1–S7, S9)'].ci95 |
 | `l2k-syn-n` | 1,039 | local_2k['synthetic (S1–S7, S9)'].questions |
-| `l2k-syn-tok2k` | 6,348 | local_2k['synthetic (S1–S7, S9)'].prompt_tokens_2k |
-| `l2k-syn-tokfull` | 25,151 | local_2k['synthetic (S1–S7, S9)'].prompt_tokens_full |
+| `l2k-syn-tok2k` | 6,381 | local_2k['synthetic (S1–S7, S9)'].prompt_tokens_2k |
+| `l2k-syn-tokfull` | 26,953 | local_2k['synthetic (S1–S7, S9)'].prompt_tokens_full |
 | `l2k-priv-2k` | 27.5 | local_2k['private (A, SW, LAP, ICE2, B)'].acc_local_2k |
 | `l2k-priv-full` | 29.7 | local_2k['private (A, SW, LAP, ICE2, B)'].acc_local_full |
 | `l2k-priv-cloud` | 62.7 | local_2k['private (A, SW, LAP, ICE2, B)'].acc_cloud_full |
 | `l2k-priv-diff` | -2.1 | local_2k['private (A, SW, LAP, ICE2, B)'].diff_2k_minus_full |
 | `l2k-priv-ci` | [-7.8, +1.9] | local_2k['private (A, SW, LAP, ICE2, B)'].ci95 |
 | `l2k-priv-n` | 327 | local_2k['private (A, SW, LAP, ICE2, B)'].questions |
-| `l2k-priv-tok2k` | 6,031 | local_2k['private (A, SW, LAP, ICE2, B)'].prompt_tokens_2k |
-| `l2k-priv-tokfull` | 24,684 | local_2k['private (A, SW, LAP, ICE2, B)'].prompt_tokens_full |
+| `l2k-priv-tok2k` | 6,818 | local_2k['private (A, SW, LAP, ICE2, B)'].prompt_tokens_2k |
+| `l2k-priv-tokfull` | 28,247 | local_2k['private (A, SW, LAP, ICE2, B)'].prompt_tokens_full |
 | `lmeoff-ice` | 86.0 | official_checks.lme.report.lanes.full.official.accuracy |
 | `lmeoff-ice-decided` | 84.0 | official_checks.lme.report.lanes.full.as_ice_decided.accuracy |
 | `lmeoff-ice-forced-right` | 5 | official_checks.lme.report.lanes.full.withheld_official |

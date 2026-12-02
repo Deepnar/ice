@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-02",
- "commit": "14738e0",
+ "commit": "27bdf94",
  "version": "v3",
  "part_a": {
   "final-report": {
@@ -30923,10 +30923,10 @@
    "not_answered": 39,
    "no_verdict": 0,
    "by_history": {
+    "SW": 1,
     "B": 4,
     "ICE2": 2,
     "LAP": 1,
-    "SW": 1,
     "A": 1
    },
    "passages": 40,
@@ -31989,8 +31989,8 @@
    "p": 0.2871181950978105,
    "two_k_better": 79,
    "two_k_worse": 94,
-   "prompt_tokens_2k": 6348,
-   "prompt_tokens_full": 25151
+   "prompt_tokens_2k": 6381,
+   "prompt_tokens_full": 26953
   },
   "private (A, SW, LAP, ICE2, B)": {
    "questions": 327,
@@ -32005,8 +32005,8 @@
    "p": 0.4638176178968696,
    "two_k_better": 30,
    "two_k_worse": 37,
-   "prompt_tokens_2k": 6031,
-   "prompt_tokens_full": 24684
+   "prompt_tokens_2k": 6818,
+   "prompt_tokens_full": 28247
   }
  }
 }

@@ -1,6 +1,6 @@
 # ALL RESULTS — FINAL (LSREP, LongMemEval-S, LoCoMo, BEAM) and Z4 (Mem0, A-Mem, Graphiti)
 
-Generated 2026-12-02 at commit `14738e0` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
+Generated 2026-12-02 at commit `27bdf94` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
 
 Grades: judge Muse 1.3, rubric grade-2 (correct / partial / incorrect / uncertain; ACC counts only 'correct'); synthetic grades re-graded with SOURCES filled (pre-registration revision 21). Second-model checks: GPT-6 Luna answers, Claude Haiku 5.5 judges (revision 20).
 
@@ -1920,8 +1920,8 @@ Every LSREP history read again with ICE's memory budget fixed at 2,000 tokens, a
 
 | suite | questions | local, 2K | local, full | cloud, full | 2K − full (local) | 95% interval | McNemar p | 2K better / worse | mean prompt tokens 2K / full |
 |---|---|---|---|---|---|---|---|---|---|
-| synthetic (S1–S7, S9) | 1039 | 69.0 | 70.5 | 88.9 | -1.4 | -4.5 … +1.1 | 0.287 | 79 / 94 | 6348 / 25151 |
-| private (A, SW, LAP, ICE2, B) | 327 | 27.5 | 29.7 | 62.7 | -2.1 | -7.8 … +1.9 | 0.464 | 30 / 37 | 6031 / 24684 |
+| synthetic (S1–S7, S9) | 1039 | 69.0 | 70.5 | 88.9 | -1.4 | -4.5 … +1.1 | 0.287 | 79 / 94 | 6381 / 26953 |
+| private (A, SW, LAP, ICE2, B) | 327 | 27.5 | 29.7 | 62.7 | -2.1 | -7.8 … +1.9 | 0.464 | 30 / 37 | 6818 / 28247 |
 
 ## F8. LongMemEval-S, official protocol (revision 26; external reference point)
 
