@@ -391,6 +391,26 @@ found by §4's human check; the flagged claims are checked again.** Post-hoc, an
   the validation result beside them. If it does not pass, SCA is reported as the human-calibrated range
   (ALL_RESULTS D3) instead.
 
+**Revision 23 — DECIDED by the maintainer 2026-12-02, AFTER the results were opened: ICE on LoCoMo
+with Mem0's short-answer protocol, an external reference point.** Post-hoc, ICE only, and said so
+wherever it is used.
+- **Why:** FINAL answered LoCoMo with LSREP's answer prompt (one prompt for every condition), so answers
+  run a median of 286 words against the key's 3 and Mem0's word-overlap scores (F1, BLEU-1) are near zero
+  for every system (ALL_RESULTS, LoCoMo; papers 2 and 3). Mem0's own evaluation asks the answerer for the
+  shortest possible answer (mem0ai/mem0 evaluation, commit aae5989). A short-answer F1 is the one LoCoMo
+  number scored the way published numbers are.
+- **What runs:** FINAL's saved ICE retrievals (no replay, no re-retrieval), conditions `full_default` and
+  `full_b2000`, categories 1–4, re-answered by the answerer of record (Muse Spark 1.2, temperature 0) with
+  Mem0's plain-retrieval request verbatim (`evaluation/src/rag.py`: its system message and prompt; checked
+  byte for byte against the source); the context is ICE's retrieved evidence block as FINAL gave it.
+  Scored by Mem0's F1 and BLEU-1 code (`experiments/locomo/grade.py`), no judge. Runner stages
+  `prep-locomo-short`, `cloud-answers-LOCOMO-short`, `score-locomo-short`
+  (`experiments/final/locomo_short.py`); new folders only.
+- **Why ICE only:** the comparison with Mem0, A-Mem and Graphiti stays FINAL's matched LoCoMo run (J,
+  every system answered the same way). This run gives ICE a number comparable *in scoring and data* with
+  published LoCoMo F1, not in answering model (published runs used their own), so it is reported as a
+  reference point beside published numbers, never as a ranking.
+
 ## 1. The system and the data are frozen
 - ICE at the commit recorded at freeze (after Z2's fix pass and the D9 simplification pass).
 - Datasets (how they are reported: §3, revised 2026-10-28): LSREP private — A, SW, LAP, ICE2 (held out; ICE2 added in revision 4)
