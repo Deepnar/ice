@@ -9891,3 +9891,18 @@ the rescue's bar off. 146/146, 0 failures; report `logs/gpu-extra-main/nomem-rep
   (`ADVICE_NEGATIVES`, sorted by hand) — dropping them lifts every system's ACC 2.5–3.5 points and changes no
   comparison; 9 wrong references in the sample (private never-said questions the conversation answers,
   phrasing drift, one unplanned value change in S9's text).
+
+## 2026-12-02 — post-FINAL runs under pre-registration revisions 25–30 (all `logs/final-run-main/`)
+
+| run | what was read / answered / judged | folders |
+|---|---|---|
+| ICE at 2K, local (rev 25) | `full_b2000` reads of S1–S7, S9, A, SW, LAP, ICE2, B from FINAL's kept replays; Nemotron 3.5 Lightning 30B-A3B Q4_0 (Ollama, thinking off, temperature 0); Muse 1.3 verdicts | `local-read-2k-*`, `local-2k-answers-*`, `grade-local-2k-*` |
+| LongMemEval official (rev 26) | 8 withheld questions re-read with `memory_source_rescue_min_score` −1000 (plain re-read = FINAL 8/8); all 100 re-read at 2K; gpt-4o-mini-2024-07-18, LongMemEval's `con` reader; judge gpt-4o-2024-08-06 | `lme-reread`, `lme-reread-2k`, `lme-official*`, `cloud-answers-lme-official`, `lme-official-judge` |
+| LoCoMo J (rev 26) | revision 23's GPT-4o-mini answers; Mem0's ACCURACY_PROMPT, gpt-4o-mini, JSON mode | `locomo-j-official` |
+| LoCoMo 2K, GPT-4.1-mini (rev 27) | 1,155 of 1,540 answered (gpt-4.1-mini-2025-04-14; $0.849 of prepaid credit), rest and J not run yet | `cloud-answers-LOCOMO-zep41mini-*` |
+| ICE and vector at 2K, cloud (rev 29) | the rev-25 ICE reads and FINAL's saved vector ranking cut at 2,000 tokens (1,390 prompts, every FINAL prompt rebuilt byte for byte); Muse 1.2; Muse 1.3 verdicts; Go allowance $4.69 | `local-read-2kvec-*`, `cloud-2k*-answers-*`, `grade-cloud-2k*-*` |
+| LongMemEval, 8 re-answered (rev 30) | FINAL's prompt with the bar-off memory; Muse 1.2; Muse 1.3 judge | `lme-muse-forced`, `cloud-answers-lme-muse-forced`, `grade-lme-muse-forced` |
+
+OpenAI calls ran on the public-benchmark project under the free daily allowance (guard ledger
+`logs/openai-free-ledger.json`; its day total matched the provider's dashboard, 1,284,767 tokens). No private text
+was sent to OpenAI. Results: ALL_RESULTS F4b, F4c, F8, F8a, F9.

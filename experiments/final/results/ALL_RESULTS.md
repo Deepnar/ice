@@ -1,6 +1,6 @@
 # ALL RESULTS — FINAL (LSREP, LongMemEval-S, LoCoMo, BEAM) and Z4 (Mem0, A-Mem, Graphiti)
 
-Generated 2026-12-02 at commit `d374c8f` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
+Generated 2026-12-02 at commit `c9f4867` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
 
 Grades: judge Muse 1.3, rubric grade-2 (correct / partial / incorrect / uncertain; ACC counts only 'correct'); synthetic grades re-graded with SOURCES filled (pre-registration revision 21). Second-model checks: GPT-6 Luna answers, Claude Haiku 5.5 judges (revision 20).
 
@@ -1923,6 +1923,55 @@ Every LSREP history read again with ICE's memory budget fixed at 2,000 tokens, a
 | synthetic (S1–S7, S9) | 1039 | 69.0 | 70.5 | 88.9 | -1.4 | -3.9 … +1.0 | 0.287 | 79 / 94 | 6381 / 26953 |
 | private (A, SW, LAP, ICE2, B) | 327 | 27.5 | 29.7 | 62.7 | -2.1 | -7.1 … +2.8 | 0.464 | 30 / 37 | 6818 / 28247 |
 
+## F4c. ICE and plain vector search at the same 2K memory budget, cloud answers (revision 29; exploratory)
+
+2,000 tokens of retrieved memory each (the recent turns, system prompt and question are the same beside it); Muse 1.2 answering, Muse 1.3 verdicts only. Vector is FINAL's own saved ranking cut at 2,000 tokens. Beside FINAL's full-budget answers and recent turns only, on the questions all five graded. Accuracy only: no claim check.
+
+| suite | questions | ICE 2K | vector 2K | ICE full | vector full | recent only | ICE − vector at 2K | 95% interval | p | ICE 2K − full | vector 2K − full | prompt tokens ICE 2K / vector 2K / ICE full |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| synthetic (S1–S7, S9) | 1033 | 85.5 | 82.2 | 88.9 | 87.5 | 25.5 | +3.3 | +0.9 … +5.6 | 0.00448 | -3.4 | -5.3 | 6391 / 6620 / 27016 |
+| private (A, SW, LAP, ICE2, B) | 342 | 50.6 | 33.9 | 63.2 | 52.0 | 7.6 | +16.7 | +8.6 … +24.6 | 3.47e-07 | -12.6 | -18.1 | 6826 / 6782 / 28329 |
+
+- **synthetic (S1–S7, S9)**: without questions about time, 970 questions, ICE 86.0 and vector 85.2 at 2K (+0.8, p 0.501). Vector's best-ranked piece was too long for 2,000 tokens on 0.2% of questions.
+
+| | questions | ICE 2K | vector 2K | ICE full | vector full | recent only |
+|---|---|---|---|---|---|---|
+| history S1 | 130 | 87.7 | 90.8 | 92.3 | 90.8 | 43.9 |
+| history S2 | 100 | 89.0 | 82.0 | 88.0 | 87.0 | 16.0 |
+| history S3 | 66 | 81.8 | 72.7 | 86.4 | 80.3 | 21.2 |
+| history S4 | 157 | 83.4 | 80.9 | 84.7 | 91.7 | 10.8 |
+| history S5 | 112 | 91.1 | 78.6 | 92.0 | 82.1 | 26.8 |
+| history S6 | 69 | 76.8 | 84.1 | 78.3 | 85.5 | 55.1 |
+| history S7 | 130 | 93.8 | 93.1 | 96.2 | 93.8 | 48.5 |
+| history S9 | 269 | 81.0 | 77.0 | 88.5 | 85.1 | 10.4 |
+| type update | 287 | 87.5 | 89.5 | 92.0 | 93.4 | 31.7 |
+| type preference | 90 | 84.4 | 93.3 | 92.2 | 94.4 | 54.4 |
+| type negative | 87 | 54.0 | 60.9 | 57.5 | 57.5 | 57.5 |
+| type fact_recall | 414 | 89.6 | 84.8 | 92.3 | 93.5 | 15.0 |
+| type temporal | 63 | 77.8 | 36.5 | 79.4 | 39.7 | 0.0 |
+| type hypothetical | 27 | 100.0 | 96.3 | 96.3 | 100.0 | 25.9 |
+| type attribution | 65 | 95.4 | 84.6 | 96.9 | 95.4 | 6.2 |
+
+- **private (A, SW, LAP, ICE2, B)**: without questions about time, 282 questions, ICE 54.6 and vector 33.7 at 2K (+20.9, p 8.58e-09). Vector's best-ranked piece was too long for 2,000 tokens on 4.1% of questions.
+
+| | questions | ICE 2K | vector 2K | ICE full | vector full | recent only |
+|---|---|---|---|---|---|---|
+| history A | 87 | 52.9 | 23.0 | 63.2 | 49.4 | 6.9 |
+| history SW | 20 | 55.0 | 80.0 | 80.0 | 85.0 | 25.0 |
+| history LAP | 13 | 76.9 | 46.2 | 84.6 | 53.8 | 0.0 |
+| history ICE2 | 103 | 45.6 | 21.4 | 52.4 | 38.8 | 7.8 |
+| history B | 119 | 49.6 | 43.7 | 67.2 | 59.7 | 5.9 |
+| type temporal | 60 | 31.7 | 35.0 | 56.7 | 53.3 | 3.3 |
+| type multi_hop | 16 | 56.2 | 37.5 | 75.0 | 56.2 | 6.2 |
+| type procedure_advice | 51 | 56.9 | 17.6 | 68.6 | 51.0 | 2.0 |
+| type negative | 24 | 37.5 | 54.2 | 29.2 | 45.8 | 58.3 |
+| type fact_recall | 64 | 89.1 | 39.1 | 93.8 | 64.1 | 7.8 |
+| type messy_variant | 46 | 41.3 | 30.4 | 69.6 | 43.5 | 2.2 |
+| type update | 41 | 46.3 | 34.2 | 51.2 | 58.5 | 2.4 |
+| type cumulative | 19 | 10.5 | 15.8 | 10.5 | 5.3 | 0.0 |
+| type preference | 12 | 75.0 | 91.7 | 91.7 | 100.0 | 8.3 |
+| type aggregation | 9 | 11.1 | 0.0 | 22.2 | 22.2 | 0.0 |
+
 ## F8. LongMemEval-S, official protocol (revision 26; external reference point)
 
 FINAL's 100-question slice. Answer prompt: LongMemEval's own recommended reader (`con`, step by step), verbatim, its history slot = ICE's retrieved memory as FINAL built it; answered by GPT-4o-mini (gpt-4o-mini-2024-07-18, temperature 0, max 800). Judge: the official one (gpt-4o-2024-08-06, its prompts verbatim, temperature 0, max 10). Where ICE's last check withheld memory in FINAL (8 of 100), the question was read again from FINAL's kept store with that bar off (plain re-read reproduces FINAL: 8 of 8); 'as ICE decided' = those questions answered with the empty history ICE gave. ±~7 points at n = 100.
@@ -1945,6 +1994,10 @@ FINAL's 100-question slice. Answer prompt: LongMemEval's own recommended reader 
 - withheld questions, full: official 5 of 8 correct, as ICE decided 3
 - withheld questions, full_b2000: official 4 of 8 correct, as ICE decided 3
 - calls: 216 answers (identical prompts answered once), 216 judgements; judge tokens 88297 in / 411 out
+
+## F8a. LongMemEval-S: the 8 withheld questions answered again by Muse 1.2 with their memory shown (revision 30)
+
+FINAL's own prompt, memory shown, judged by Muse 1.3 as FINAL's were. Of the 8: 4 right with memory, 3 as ICE decided (2 turned right, 1 turned wrong). ICE over the 100: 89.0 with memory shown on all, 88.0 as ICE decided.
 
 ## F9. LoCoMo J, Mem0's judge (revisions 26-28; external reference points)
 

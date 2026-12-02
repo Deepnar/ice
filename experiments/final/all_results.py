@@ -1248,6 +1248,7 @@ def cloud_2k():
     if not all(finished(f"grade-cloud-{t}-{h}") for t in ("2k", "2kvec") for hs in suites.values() for h in hs):
         return {}                                    # never a partial run: pooled over some histories it is another number
     for name, hs in suites.items():
+        per_q, kept = [], []                                  # (history, type, {system: right}); was vector's best piece kept
         right, fam, n, tok = defaultdict(int), {k: defaultdict(list) for k in ("main", "ice_drop", "vec_drop")}, 0, defaultdict(list)
         pairs = {"main": [0, 0], "ice_drop": [0, 0], "vec_drop": [0, 0]}
         for h in hs:
@@ -1257,6 +1258,9 @@ def cloud_2k():
                 continue
             g = {k: json.loads(x.read_text())["graded"] for k, x in paths.items()}
             asks = set()
+            unit = lambda folder, cond: {u["ask"]["id"]: u for u in (json.loads(f.read_text()) for f in
+                                         (FINAL / folder / "units" / cond).glob("*.json"))}
+            cut, whole = unit(f"local-read-2kvec-{h}", "bare_b2000"), unit(f"local-read-{h}", "bare_vector")
             for key in g["ice_2k"]:
                 ask = key.split("|", 1)[1]
                 v = {"ice_2k": g["ice_2k"].get("full_b2000|" + ask), "vec_2k": g["vec_2k"].get("bare_b2000|" + ask),
@@ -1267,6 +1271,10 @@ def cloud_2k():
                 ok = {k: x["grade"] == "correct" for k, x in v.items()}
                 n += 1
                 asks.add(ask)
+                per_q.append((h, cut[ask]["ask"].get("type"), ok))
+                best = whole[ask]["stage"]["selected"][:1]
+                kept.append(not best or any((p["turn"], p["role"]) == (best[0]["turn"], best[0]["role"])
+                                            for p in cut[ask]["stage"]["selected"]))
                 for k in names:
                     right[k] += ok[k]
                 for test, a, b in (("main", "ice_2k", "vec_2k"), ("ice_drop", "ice_2k", "ice_full"), ("vec_drop", "vec_2k", "vec_full")):
@@ -1281,8 +1289,16 @@ def cloud_2k():
             tests = {t: dict(diff=round(sum(sum(v) for v in fam[t].values()) / n, 4),
                              ci95=cluster_interval(fam[t]),
                              p=mcnemar(*pairs[t]), better=pairs[t][0], worse=pairs[t][1]) for t in fam}
+            def view(rows):
+                b = sum(o["ice_2k"] and not o["vec_2k"] for _, _, o in rows)
+                w = sum(o["vec_2k"] and not o["ice_2k"] for _, _, o in rows)
+                return dict(questions=len(rows), acc={k: round(sum(o[k] for _, _, o in rows) / len(rows), 4) for k in names},
+                            diff=round((b - w) / len(rows), 4), p=mcnemar(b, w))
+            group = lambda i: {k: view([r for r in per_q if r[i] == k]) for k in dict.fromkeys(r[i] for r in per_q)}
             out[name] = dict(questions=n, acc={k: round(right[k] / n, 4) for k in names}, tests=tests,
-                             prompt_tokens={k: round(sum(v) / len(v)) for k, v in tok.items() if v})
+                             prompt_tokens={k: round(sum(v) / len(v)) for k, v in tok.items() if v},
+                             by_history=group(0), by_type=group(1), without_temporal=view([r for r in per_q if r[1] != "temporal"]),
+                             vector_best_piece_dropped=round(1 - sum(kept) / n, 4))
     return out
 
 
@@ -1329,6 +1345,14 @@ def official_checks():
         out["lme"] = dict(report=rep, answers=_answer_usage(FINAL / "cloud-answers-lme-official"),
                           judge=_judge_usage(FINAL / "lme-official-judge" / "judge.jsonl"),
                           reread=json.loads((FINAL / "lme-reread" / "report.json").read_text()).get("reproduces_final"))
+    forced, decided = FINAL / "grade-lme-muse-forced" / "oracle-grades.json", FINAL / "grade-lmes" / "oracle-grades.json"
+    if forced.exists() and (forced.parent / "status.json").exists() and json.loads((forced.parent / "status.json").read_text()).get("finished"):
+        f = {k.split("|", 1)[1]: bool(v["upstream"]) for k, v in json.loads(forced.read_text()).items()}
+        d = {k.split("|", 1)[1]: bool(v["upstream"]) for k, v in json.loads(decided.read_text()).items() if k.startswith("full|")}
+        out["lme_muse_own"] = dict(n=len(d), as_ice_decided=round(sum(d.values()) / len(d), 4),
+                                   shown=round(sum(f.get(q, r) for q, r in d.items()) / len(d), 4), withheld=len(f),
+                                   withheld_right_shown=sum(f.values()), withheld_right_decided=sum(d[q] for q in f),
+                                   turned_right=sum(f[q] and not d[q] for q in f), turned_wrong=sum(d[q] and not f[q] for q in f))
     muse = FINAL / "lme-official-judge-muse" / "report.json"     # revision 30
     if muse.exists():
         out["lme_muse"] = dict(report=json.loads(muse.read_text()), judge=_judge_usage(muse.parent / "judge.jsonl"))
@@ -1437,6 +1461,15 @@ def part_f_cloud_2k(c2):
                   f"{pc(a['recent'])} | {100 * t['main']['diff']:+.1f} | {100 * ci[0]:+.1f} … {100 * ci[1]:+.1f} | {t['main']['p']:.3g} | "
                   f"{100 * t['ice_drop']['diff']:+.1f} | {100 * t['vec_drop']['diff']:+.1f} | "
                   f"{k.get('ice_2k')} / {k.get('vec_2k')} / {k.get('ice_full')} |")
+    for name, x in c2.items():
+        wt = x["without_temporal"]
+        md += ["", f"- **{name}**: without questions about time, {wt['questions']} questions, ICE {pc(wt['acc']['ice_2k'])} and vector "
+               f"{pc(wt['acc']['vec_2k'])} at 2K ({100 * wt['diff']:+.1f}, p {wt['p']:.3g}). Vector's best-ranked piece was too long for 2,000 "
+               f"tokens on {pc(x['vector_best_piece_dropped'])}% of questions.", "",
+               "| | questions | ICE 2K | vector 2K | ICE full | vector full | recent only |", "|---|---|---|---|---|---|---|"]
+        for label, block in (("history", x["by_history"]), ("type", x["by_type"])):
+            md += [f"| {label} {key} | {v['questions']} | " + " | ".join(pc(v["acc"][s]) for s in ("ice_2k", "vec_2k", "ice_full", "vec_full", "recent"))
+                   + " |" for key, v in block.items()]
     return md + [""]
 
 
@@ -1470,6 +1503,12 @@ def part_f_official(oc):
                   f"{x['judge']['calls']} judgements; judge tokens {x['judge']['prompt_tokens']} in / "
                   f"{x['judge']['completion_tokens']} out")
         md.append("")
+    if "lme_muse_own" in oc:
+        x = oc["lme_muse_own"]
+        md += ["## F8a. LongMemEval-S: the 8 withheld questions answered again by Muse 1.2 with their memory shown (revision 30)", "",
+               f"FINAL's own prompt, memory shown, judged by Muse 1.3 as FINAL's were. Of the {x['withheld']}: {x['withheld_right_shown']} right with "
+               f"memory, {x['withheld_right_decided']} as ICE decided ({x['turned_right']} turned right, {x['turned_wrong']} turned wrong). "
+               f"ICE over the {x['n']}: {100 * x['shown']:.1f} with memory shown on all, {100 * x['as_ice_decided']:.1f} as ICE decided.", ""]
     if "lme_muse" in oc:
         x = oc["lme_muse"]["report"]
         md += ["## F8b. LongMemEval-S: Muse 1.2's answers (ICE's own prompt) under the official judge (revision 30)", "",

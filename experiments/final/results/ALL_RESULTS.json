@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-02",
- "commit": "d374c8f",
+ "commit": "c9f4867",
  "version": "v3",
  "part_a": {
   "final-report": {
@@ -30923,11 +30923,11 @@
    "not_answered": 39,
    "no_verdict": 0,
    "by_history": {
-    "A": 1,
-    "ICE2": 2,
-    "B": 4,
     "LAP": 1,
-    "SW": 1
+    "B": 4,
+    "SW": 1,
+    "ICE2": 2,
+    "A": 1
    },
    "passages": 40,
    "entries": 16,
@@ -31891,6 +31891,16 @@
    },
    "reread": 8
   },
+  "lme_muse_own": {
+   "n": 100,
+   "as_ice_decided": 0.88,
+   "shown": 0.89,
+   "withheld": 8,
+   "withheld_right_shown": 4,
+   "withheld_right_decided": 3,
+   "turned_right": 2,
+   "turned_wrong": 1
+  },
   "locomo_j": {
    "4omini": {
     "answerer": "GPT-4o-mini",
@@ -32009,5 +32019,494 @@
    "prompt_tokens_full": 28247
   }
  },
- "cloud_2k": {}
+ "cloud_2k": {
+  "synthetic (S1–S7, S9)": {
+   "questions": 1033,
+   "acc": {
+    "ice_2k": 0.8548,
+    "vec_2k": 0.8219,
+    "ice_full": 0.8887,
+    "vec_full": 0.8751,
+    "recent": 0.2546
+   },
+   "tests": {
+    "main": {
+     "diff": 0.0329,
+     "ci95": [
+      0.0095,
+      0.0558
+     ],
+     "p": 0.004481251675252524,
+     "better": 85,
+     "worse": 51
+    },
+    "ice_drop": {
+     "diff": -0.0339,
+     "ci95": [
+      -0.0513,
+      -0.0171
+     ],
+     "p": 5.0622659111780655e-05,
+     "better": 19,
+     "worse": 54
+    },
+    "vec_drop": {
+     "diff": -0.0532,
+     "ci95": [
+      -0.071,
+      -0.0357
+     ],
+     "p": 1.9569930350880073e-09,
+     "better": 16,
+     "worse": 71
+    }
+   },
+   "prompt_tokens": {
+    "ice_2k": 6391,
+    "vec_2k": 6620,
+    "ice_full": 27016
+   },
+   "by_history": {
+    "S1": {
+     "questions": 130,
+     "acc": {
+      "ice_2k": 0.8769,
+      "vec_2k": 0.9077,
+      "ice_full": 0.9231,
+      "vec_full": 0.9077,
+      "recent": 0.4385
+     },
+     "diff": -0.0308,
+     "p": 0.454498291015625
+    },
+    "S2": {
+     "questions": 100,
+     "acc": {
+      "ice_2k": 0.89,
+      "vec_2k": 0.82,
+      "ice_full": 0.88,
+      "vec_full": 0.87,
+      "recent": 0.16
+     },
+     "diff": 0.07,
+     "p": 0.0654296875
+    },
+    "S3": {
+     "questions": 66,
+     "acc": {
+      "ice_2k": 0.8182,
+      "vec_2k": 0.7273,
+      "ice_full": 0.8636,
+      "vec_full": 0.803,
+      "recent": 0.2121
+     },
+     "diff": 0.0909,
+     "p": 0.109375
+    },
+    "S4": {
+     "questions": 157,
+     "acc": {
+      "ice_2k": 0.8344,
+      "vec_2k": 0.8089,
+      "ice_full": 0.8471,
+      "vec_full": 0.9172,
+      "recent": 0.1083
+     },
+     "diff": 0.0255,
+     "p": 0.557197093963623
+    },
+    "S5": {
+     "questions": 112,
+     "acc": {
+      "ice_2k": 0.9107,
+      "vec_2k": 0.7857,
+      "ice_full": 0.9196,
+      "vec_full": 0.8214,
+      "recent": 0.2679
+     },
+     "diff": 0.125,
+     "p": 0.004343509674072266
+    },
+    "S6": {
+     "questions": 69,
+     "acc": {
+      "ice_2k": 0.7681,
+      "vec_2k": 0.8406,
+      "ice_full": 0.7826,
+      "vec_full": 0.8551,
+      "recent": 0.5507
+     },
+     "diff": -0.0725,
+     "p": 0.0625
+    },
+    "S7": {
+     "questions": 130,
+     "acc": {
+      "ice_2k": 0.9385,
+      "vec_2k": 0.9308,
+      "ice_full": 0.9615,
+      "vec_full": 0.9385,
+      "recent": 0.4846
+     },
+     "diff": 0.0077,
+     "p": 1.0
+    },
+    "S9": {
+     "questions": 269,
+     "acc": {
+      "ice_2k": 0.8104,
+      "vec_2k": 0.7695,
+      "ice_full": 0.8848,
+      "vec_full": 0.8513,
+      "recent": 0.1041
+     },
+     "diff": 0.0409,
+     "p": 0.11727520595741225
+    }
+   },
+   "by_type": {
+    "update": {
+     "questions": 287,
+     "acc": {
+      "ice_2k": 0.8746,
+      "vec_2k": 0.8955,
+      "ice_full": 0.9199,
+      "vec_full": 0.9338,
+      "recent": 0.3171
+     },
+     "diff": -0.0209,
+     "p": 0.32693958282470703
+    },
+    "preference": {
+     "questions": 90,
+     "acc": {
+      "ice_2k": 0.8444,
+      "vec_2k": 0.9333,
+      "ice_full": 0.9222,
+      "vec_full": 0.9444,
+      "recent": 0.5444
+     },
+     "diff": -0.0889,
+     "p": 0.03857421875
+    },
+    "negative": {
+     "questions": 87,
+     "acc": {
+      "ice_2k": 0.5402,
+      "vec_2k": 0.6092,
+      "ice_full": 0.5747,
+      "vec_full": 0.5747,
+      "recent": 0.5747
+     },
+     "diff": -0.069,
+     "p": 0.109375
+    },
+    "fact_recall": {
+     "questions": 414,
+     "acc": {
+      "ice_2k": 0.8961,
+      "vec_2k": 0.8478,
+      "ice_full": 0.9227,
+      "vec_full": 0.9348,
+      "recent": 0.1498
+     },
+     "diff": 0.0483,
+     "p": 0.005515201485501109
+    },
+    "temporal": {
+     "questions": 63,
+     "acc": {
+      "ice_2k": 0.7778,
+      "vec_2k": 0.3651,
+      "ice_full": 0.7937,
+      "vec_full": 0.3968,
+      "recent": 0.0
+     },
+     "diff": 0.4127,
+     "p": 2.1606683731079102e-07
+    },
+    "hypothetical": {
+     "questions": 27,
+     "acc": {
+      "ice_2k": 1.0,
+      "vec_2k": 0.963,
+      "ice_full": 0.963,
+      "vec_full": 1.0,
+      "recent": 0.2593
+     },
+     "diff": 0.037,
+     "p": 1.0
+    },
+    "attribution": {
+     "questions": 65,
+     "acc": {
+      "ice_2k": 0.9538,
+      "vec_2k": 0.8462,
+      "ice_full": 0.9692,
+      "vec_full": 0.9538,
+      "recent": 0.0615
+     },
+     "diff": 0.1077,
+     "p": 0.0654296875
+    }
+   },
+   "without_temporal": {
+    "questions": 970,
+    "acc": {
+     "ice_2k": 0.8598,
+     "vec_2k": 0.8515,
+     "ice_full": 0.8948,
+     "vec_full": 0.9062,
+     "recent": 0.2711
+    },
+    "diff": 0.0082,
+    "p": 0.5007663934164361
+   },
+   "vector_best_piece_dropped": 0.0019
+  },
+  "private (A, SW, LAP, ICE2, B)": {
+   "questions": 342,
+   "acc": {
+    "ice_2k": 0.5058,
+    "vec_2k": 0.3392,
+    "ice_full": 0.6316,
+    "vec_full": 0.5205,
+    "recent": 0.076
+   },
+   "tests": {
+    "main": {
+     "diff": 0.1667,
+     "ci95": [
+      0.0864,
+      0.2456
+     ],
+     "p": 3.473800882847061e-07,
+     "better": 91,
+     "worse": 34
+    },
+    "ice_drop": {
+     "diff": -0.1257,
+     "ci95": [
+      -0.1778,
+      -0.0749
+     ],
+     "p": 4.0931991166650604e-07,
+     "better": 15,
+     "worse": 58
+    },
+    "vec_drop": {
+     "diff": -0.1813,
+     "ci95": [
+      -0.2422,
+      -0.1207
+     ],
+     "p": 1.6606697571045604e-10,
+     "better": 18,
+     "worse": 80
+    }
+   },
+   "prompt_tokens": {
+    "ice_2k": 6826,
+    "vec_2k": 6782,
+    "ice_full": 28329
+   },
+   "by_history": {
+    "A": {
+     "questions": 87,
+     "acc": {
+      "ice_2k": 0.5287,
+      "vec_2k": 0.2299,
+      "ice_full": 0.6322,
+      "vec_full": 0.4943,
+      "recent": 0.069
+     },
+     "diff": 0.2989,
+     "p": 6.16488978266716e-06
+    },
+    "SW": {
+     "questions": 20,
+     "acc": {
+      "ice_2k": 0.55,
+      "vec_2k": 0.8,
+      "ice_full": 0.8,
+      "vec_full": 0.85,
+      "recent": 0.25
+     },
+     "diff": -0.25,
+     "p": 0.0625
+    },
+    "LAP": {
+     "questions": 13,
+     "acc": {
+      "ice_2k": 0.7692,
+      "vec_2k": 0.4615,
+      "ice_full": 0.8462,
+      "vec_full": 0.5385,
+      "recent": 0.0
+     },
+     "diff": 0.3077,
+     "p": 0.21875
+    },
+    "ICE2": {
+     "questions": 103,
+     "acc": {
+      "ice_2k": 0.4563,
+      "vec_2k": 0.2136,
+      "ice_full": 0.5243,
+      "vec_full": 0.3883,
+      "recent": 0.0777
+     },
+     "diff": 0.2427,
+     "p": 4.649162292480469e-06
+    },
+    "B": {
+     "questions": 119,
+     "acc": {
+      "ice_2k": 0.4958,
+      "vec_2k": 0.437,
+      "ice_full": 0.6723,
+      "vec_full": 0.5966,
+      "recent": 0.0588
+     },
+     "diff": 0.0588,
+     "p": 0.3916029105474905
+    }
+   },
+   "by_type": {
+    "temporal": {
+     "questions": 60,
+     "acc": {
+      "ice_2k": 0.3167,
+      "vec_2k": 0.35,
+      "ice_full": 0.5667,
+      "vec_full": 0.5333,
+      "recent": 0.0333
+     },
+     "diff": -0.0333,
+     "p": 0.8145294189453125
+    },
+    "multi_hop": {
+     "questions": 16,
+     "acc": {
+      "ice_2k": 0.5625,
+      "vec_2k": 0.375,
+      "ice_full": 0.75,
+      "vec_full": 0.5625,
+      "recent": 0.0625
+     },
+     "diff": 0.1875,
+     "p": 0.25
+    },
+    "procedure_advice": {
+     "questions": 51,
+     "acc": {
+      "ice_2k": 0.5686,
+      "vec_2k": 0.1765,
+      "ice_full": 0.6863,
+      "vec_full": 0.5098,
+      "recent": 0.0196
+     },
+     "diff": 0.3922,
+     "p": 3.5881996154785156e-05
+    },
+    "negative": {
+     "questions": 24,
+     "acc": {
+      "ice_2k": 0.375,
+      "vec_2k": 0.5417,
+      "ice_full": 0.2917,
+      "vec_full": 0.4583,
+      "recent": 0.5833
+     },
+     "diff": -0.1667,
+     "p": 0.125
+    },
+    "fact_recall": {
+     "questions": 64,
+     "acc": {
+      "ice_2k": 0.8906,
+      "vec_2k": 0.3906,
+      "ice_full": 0.9375,
+      "vec_full": 0.6406,
+      "recent": 0.0781
+     },
+     "diff": 0.5,
+     "p": 1.941225491464138e-08
+    },
+    "messy_variant": {
+     "questions": 46,
+     "acc": {
+      "ice_2k": 0.413,
+      "vec_2k": 0.3043,
+      "ice_full": 0.6957,
+      "vec_full": 0.4348,
+      "recent": 0.0217
+     },
+     "diff": 0.1087,
+     "p": 0.359283447265625
+    },
+    "update": {
+     "questions": 41,
+     "acc": {
+      "ice_2k": 0.4634,
+      "vec_2k": 0.3415,
+      "ice_full": 0.5122,
+      "vec_full": 0.5854,
+      "recent": 0.0244
+     },
+     "diff": 0.122,
+     "p": 0.266845703125
+    },
+    "cumulative": {
+     "questions": 19,
+     "acc": {
+      "ice_2k": 0.1053,
+      "vec_2k": 0.1579,
+      "ice_full": 0.1053,
+      "vec_full": 0.0526,
+      "recent": 0.0
+     },
+     "diff": -0.0526,
+     "p": 1.0
+    },
+    "preference": {
+     "questions": 12,
+     "acc": {
+      "ice_2k": 0.75,
+      "vec_2k": 0.9167,
+      "ice_full": 0.9167,
+      "vec_full": 1.0,
+      "recent": 0.0833
+     },
+     "diff": -0.1667,
+     "p": 0.5
+    },
+    "aggregation": {
+     "questions": 9,
+     "acc": {
+      "ice_2k": 0.1111,
+      "vec_2k": 0.0,
+      "ice_full": 0.2222,
+      "vec_full": 0.2222,
+      "recent": 0.0
+     },
+     "diff": 0.1111,
+     "p": 1.0
+    }
+   },
+   "without_temporal": {
+    "questions": 282,
+    "acc": {
+     "ice_2k": 0.5461,
+     "vec_2k": 0.3369,
+     "ice_full": 0.6454,
+     "vec_full": 0.5177,
+     "recent": 0.0851
+    },
+    "diff": 0.2092,
+    "p": 8.57770862513633e-09
+   },
+   "vector_best_piece_dropped": 0.0409
+  }
+ }
 }
