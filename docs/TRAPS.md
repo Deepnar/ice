@@ -3179,3 +3179,20 @@ inputs to the synthetic histories (S1–S9) or ask — and name the provider's r
 Evaluate a new model on synthetic data first; private text follows only on an explicit yes.
 (The maintainer cleared OpenCode Go's decision models for private text afterwards, 2026-12-01 — the same
 terms already accepted for Muse; the rule is about asking first, not about this provider.)
+
+### 166. A new key added to `.env` crashed every new ICE process — and leaked its prefix into a log
+
+**What happened (2026-12-02).** An OpenAI key for an experiment-only answerer was added to `.env` as
+`OPENAI_API_KEY=…`. ICE's `Settings` (`src/api/config.py`) forbid unknown keys (`extra_forbidden`), so
+every ICE process started afterwards died on import — the running 2K read stage failed twice on S5
+before anyone looked. The pydantic error printed a truncated copy of the key (`sk-proj-…`) into the
+stage log. `experiments/lme/cloud_provider.py::load_selected_env` already said why ("the v2 Settings
+class rejects unknown keys"); nobody read it before giving the instruction.
+
+**Shape.** `.env` is ICE's settings file, not a general secrets drawer. Anything ICE's `Settings` does
+not declare breaks ICE — silently for a runner that retries with back-off.
+
+**Rule.** Experiment-only credentials go in their own git-ignored file — `.env.openai`, read by
+`load_selected_env` (2026-12-02) — never in `.env`. Before telling anyone to add a line to `.env`,
+check `Settings` declares it. After any `.env` edit with runs going, check the next stage start in
+`runner.log`. A crash that prints a secret: redact the log line, and say so to the maintainer.

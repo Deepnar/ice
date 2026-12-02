@@ -204,6 +204,9 @@ PROFILES: dict[str, ProviderProfile] = {
 }
 
 
+OPENAI_ENV = MAIN_ENV.with_name(".env.openai")   # OpenAI's key lives apart: ICE's Settings reject unknown .env keys
+
+
 def load_selected_env(path: Path = MAIN_ENV) -> None:
     """Load only provider variables, without letting arbitrary .env keys leak.
 
@@ -211,6 +214,8 @@ def load_selected_env(path: Path = MAIN_ENV) -> None:
     rejects unknown keys, and the main repository contains settings introduced
     after v2.  Existing process values always win.
     """
+    if path == MAIN_ENV and OPENAI_ENV.is_file():
+        load_selected_env(OPENAI_ENV)
     if not path.is_file():
         return
     allowed = {
