@@ -1,2 +1,4 @@
 # Numbers allowed in body.tex outside \R{} — one per line, each with a reason after #
 95%     # interval level, a design constant (every interval in the paper is 95%)
+4,000   # ICE setting default at the freeze: context_budget_min
+40,000  # ICE setting default at the freeze: context_budget_max

@@ -99,6 +99,8 @@ class Numbers:
         self.int(f"{key}-n", t["pairs"], source)
         if "verdict" in t:
             self.put(f"{key}-verdict", t["verdict"], source)
+        if t.get("detectable") is not None:
+            self.pct(f"{key}-detect", t["detectable"], source + ".detectable")
 
 
 def build(j):
@@ -127,6 +129,15 @@ def build(j):
             m = {"M1 all": "acc", "M2 all": "scajudged", "P1 M2 out-of-window": "p1"}[name.split(":")[0]]
             base = {"long_context": "long", "bare_vector": "vector"}[name.rsplit(" vs ", 1)[1]]
             n.test(f"pt-{s}-{m}-{base}", t, f"part_a.final-report.suites['{s}'].primary_tests['{name}']")
+        for kind, x in rep["suites"][REPORT_SUITE[s]]["noninferiority"].items():
+            tag = {"invented": "invented", "confident_never_said": "neversaid", "outdated": "outdated",
+                   "attribution_wrong": "attribution"}[kind]
+            src = f"part_a.final-report.suites['{s}'].noninferiority.{kind}"
+            if "non_inferior" not in x:                      # an empty test (no pairs) has no verdict
+                continue
+            n.put(f"ni-{s}-{tag}", "shown" if x["non_inferior"] else "not shown", src + ".non_inferior")
+            n.diff(f"ni-{s}-{tag}-diff", x["diff"], src + ".diff")
+            n.interval(f"ni-{s}-{tag}-ci", x["ci95"], src + ".ci95")
         mech = d["sca_mechanical"]["suites"][suite]
         for k, cond in SYS.items():
             x = mech.get(cond)
@@ -197,6 +208,15 @@ def build(j):
                 n.pct(f"ctrl-{s}-{k}-better", better / total, src)
                 n.pct(f"ctrl-{s}-{k}-fetched", sum(fetched) / len(fetched), src)
                 n.int(f"ctrl-{s}-n", total, src) if k == "ice" else None
+    for h, x in rep["histories"].items():                 # ICE's gate: memory-decision misses per history
+        md = ((x.get("memory_decision") or {}).get("decision") or {})
+        if md.get("mdm") is not None:
+            src = f"part_a.final-report.histories['{h}'].memory_decision.decision"
+            n.pct(f"mdm-{h.lower()}", md["mdm"], src + ".mdm")
+            n.int(f"mdm-{h.lower()}-n", md["questions"], src + ".questions")
+            pref = (md.get("mdm_by_type") or {}).get("preference")
+            if pref and pref.get("n"):
+                n.pct(f"mdm-{h.lower()}-preference", pref["mdm"], src + ".mdm_by_type.preference.mdm")
     for tier in ("100K", "500K"):
         for k, cond in {**SYS, "fullhistory": "full_history"}.items():
             x = (rep["beam"][tier].get(cond) or {}).get("prompt_tokens")

@@ -37,36 +37,44 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit 
 | `pt-syn-acc-mem0-ci` | [+11.0, +16.7] | part_a.final-results-extra['synthetic (S1–S7, S9)'].paired['full_default vs mem0 · m1'] |
 | `pt-syn-acc-mem0-p` | 8.1e-25 | part_a.final-results-extra['synthetic (S1–S7, S9)'].paired['full_default vs mem0 · m1'] |
 | `pt-syn-acc-mem0-n` | 1,040 | part_a.final-results-extra['synthetic (S1–S7, S9)'].paired['full_default vs mem0 · m1'] |
+| `pt-syn-acc-mem0-detect` | 3.9 | part_a.final-results-extra['synthetic (S1–S7, S9)'].paired['full_default vs mem0 · m1'].detectable |
 | `pt-syn-scajudged-mem0-diff` | +4.5 | part_a.final-results-extra['synthetic (S1–S7, S9)'].paired['full_default vs mem0 · m2'] |
 | `pt-syn-scajudged-mem0-ci` | [+0.3, +8.7] | part_a.final-results-extra['synthetic (S1–S7, S9)'].paired['full_default vs mem0 · m2'] |
 | `pt-syn-scajudged-mem0-p` | 0.116 | part_a.final-results-extra['synthetic (S1–S7, S9)'].paired['full_default vs mem0 · m2'] |
 | `pt-syn-scajudged-mem0-n` | 1,040 | part_a.final-results-extra['synthetic (S1–S7, S9)'].paired['full_default vs mem0 · m2'] |
+| `pt-syn-scajudged-mem0-detect` | 5.5 | part_a.final-results-extra['synthetic (S1–S7, S9)'].paired['full_default vs mem0 · m2'].detectable |
 | `pt-syn-acc-amem-diff` | +8.0 | part_a.final-results-extra['synthetic (S1–S7, S9)'].paired['full_default vs amem · m1'] |
 | `pt-syn-acc-amem-ci` | [+5.6, +10.4] | part_a.final-results-extra['synthetic (S1–S7, S9)'].paired['full_default vs amem · m1'] |
 | `pt-syn-acc-amem-p` | 9.9e-13 | part_a.final-results-extra['synthetic (S1–S7, S9)'].paired['full_default vs amem · m1'] |
 | `pt-syn-acc-amem-n` | 1,040 | part_a.final-results-extra['synthetic (S1–S7, S9)'].paired['full_default vs amem · m1'] |
+| `pt-syn-acc-amem-detect` | 3.9 | part_a.final-results-extra['synthetic (S1–S7, S9)'].paired['full_default vs amem · m1'].detectable |
 | `pt-syn-scajudged-amem-diff` | -0.3 | part_a.final-results-extra['synthetic (S1–S7, S9)'].paired['full_default vs amem · m2'] |
 | `pt-syn-scajudged-amem-ci` | [-4.1, +3.4] | part_a.final-results-extra['synthetic (S1–S7, S9)'].paired['full_default vs amem · m2'] |
 | `pt-syn-scajudged-amem-p` | 1 | part_a.final-results-extra['synthetic (S1–S7, S9)'].paired['full_default vs amem · m2'] |
 | `pt-syn-scajudged-amem-n` | 1,040 | part_a.final-results-extra['synthetic (S1–S7, S9)'].paired['full_default vs amem · m2'] |
+| `pt-syn-scajudged-amem-detect` | 5.2 | part_a.final-results-extra['synthetic (S1–S7, S9)'].paired['full_default vs amem · m2'].detectable |
 | `pt-syn-acc-graphiti-diff` | +26.4 | part_a.final-results-extra['synthetic (S1–S7, S9)'].paired['full_default vs graphiti · m1'] |
 | `pt-syn-acc-graphiti-ci` | [+23.0, +29.8] | part_a.final-results-extra['synthetic (S1–S7, S9)'].paired['full_default vs graphiti · m1'] |
 | `pt-syn-acc-graphiti-p` | 1.1e-61 | part_a.final-results-extra['synthetic (S1–S7, S9)'].paired['full_default vs graphiti · m1'] |
 | `pt-syn-acc-graphiti-n` | 1,040 | part_a.final-results-extra['synthetic (S1–S7, S9)'].paired['full_default vs graphiti · m1'] |
+| `pt-syn-acc-graphiti-detect` | 4.6 | part_a.final-results-extra['synthetic (S1–S7, S9)'].paired['full_default vs graphiti · m1'].detectable |
 | `pt-syn-scajudged-graphiti-diff` | +15.4 | part_a.final-results-extra['synthetic (S1–S7, S9)'].paired['full_default vs graphiti · m2'] |
 | `pt-syn-scajudged-graphiti-ci` | [+11.5, +19.1] | part_a.final-results-extra['synthetic (S1–S7, S9)'].paired['full_default vs graphiti · m2'] |
 | `pt-syn-scajudged-graphiti-p` | 2.2e-14 | part_a.final-results-extra['synthetic (S1–S7, S9)'].paired['full_default vs graphiti · m2'] |
 | `pt-syn-scajudged-graphiti-n` | 1,040 | part_a.final-results-extra['synthetic (S1–S7, S9)'].paired['full_default vs graphiti · m2'] |
+| `pt-syn-scajudged-graphiti-detect` | 5.2 | part_a.final-results-extra['synthetic (S1–S7, S9)'].paired['full_default vs graphiti · m2'].detectable |
 | `pt-syn-acc-long-diff` | +5.7 | part_a.final-report.suites['syn'].primary_tests['M1 all: full_default vs long_context'] |
 | `pt-syn-acc-long-ci` | [+3.4, +8.1] | part_a.final-report.suites['syn'].primary_tests['M1 all: full_default vs long_context'] |
 | `pt-syn-acc-long-p` | 2.6e-4 | part_a.final-report.suites['syn'].primary_tests['M1 all: full_default vs long_context'] (Holm) |
 | `pt-syn-acc-long-n` | 1,032 | part_a.final-report.suites['syn'].primary_tests['M1 all: full_default vs long_context'] |
 | `pt-syn-acc-long-verdict` | win | part_a.final-report.suites['syn'].primary_tests['M1 all: full_default vs long_context'] |
+| `pt-syn-acc-long-detect` | 3.9 | part_a.final-report.suites['syn'].primary_tests['M1 all: full_default vs long_context'].detectable |
 | `pt-syn-scajudged-long-diff` | +2.3 | part_a.final-report.suites['syn'].primary_tests['M2 all: full_default vs long_context'] |
 | `pt-syn-scajudged-long-ci` | [-1.8, +6.4] | part_a.final-report.suites['syn'].primary_tests['M2 all: full_default vs long_context'] |
 | `pt-syn-scajudged-long-p` | 0.439 | part_a.final-report.suites['syn'].primary_tests['M2 all: full_default vs long_context'] (Holm) |
 | `pt-syn-scajudged-long-n` | 1,032 | part_a.final-report.suites['syn'].primary_tests['M2 all: full_default vs long_context'] |
 | `pt-syn-scajudged-long-verdict` | no detectable difference | part_a.final-report.suites['syn'].primary_tests['M2 all: full_default vs long_context'] |
+| `pt-syn-scajudged-long-detect` | 5.3 | part_a.final-report.suites['syn'].primary_tests['M2 all: full_default vs long_context'].detectable |
 | `pt-syn-p1-long-n` | 20 | part_a.final-report.suites['syn'].primary_tests['P1 M2 out-of-window: full_default vs long_context'] |
 | `pt-syn-p1-long-verdict` | not tested: fewer than 100 out-of-window pairs | part_a.final-report.suites['syn'].primary_tests['P1 M2 out-of-window: full_default vs long_context'] |
 | `pt-syn-acc-vector-diff` | +3.2 | part_a.final-report.suites['syn'].primary_tests['M1 all: full_default vs bare_vector'] |
@@ -74,13 +82,27 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit 
 | `pt-syn-acc-vector-p` | 0.291 | part_a.final-report.suites['syn'].primary_tests['M1 all: full_default vs bare_vector'] (Holm) |
 | `pt-syn-acc-vector-n` | 1,038 | part_a.final-report.suites['syn'].primary_tests['M1 all: full_default vs bare_vector'] |
 | `pt-syn-acc-vector-verdict` | no detectable difference | part_a.final-report.suites['syn'].primary_tests['M1 all: full_default vs bare_vector'] |
+| `pt-syn-acc-vector-detect` | 3.9 | part_a.final-report.suites['syn'].primary_tests['M1 all: full_default vs bare_vector'].detectable |
 | `pt-syn-scajudged-vector-diff` | -2.9 | part_a.final-report.suites['syn'].primary_tests['M2 all: full_default vs bare_vector'] |
 | `pt-syn-scajudged-vector-ci` | [-6.9, +1.1] | part_a.final-report.suites['syn'].primary_tests['M2 all: full_default vs bare_vector'] |
 | `pt-syn-scajudged-vector-p` | 0.079 | part_a.final-report.suites['syn'].primary_tests['M2 all: full_default vs bare_vector'] (Holm) |
 | `pt-syn-scajudged-vector-n` | 1,038 | part_a.final-report.suites['syn'].primary_tests['M2 all: full_default vs bare_vector'] |
 | `pt-syn-scajudged-vector-verdict` | no detectable difference | part_a.final-report.suites['syn'].primary_tests['M2 all: full_default vs bare_vector'] |
+| `pt-syn-scajudged-vector-detect` | 5.3 | part_a.final-report.suites['syn'].primary_tests['M2 all: full_default vs bare_vector'].detectable |
 | `pt-syn-p1-vector-n` | 21 | part_a.final-report.suites['syn'].primary_tests['P1 M2 out-of-window: full_default vs bare_vector'] |
 | `pt-syn-p1-vector-verdict` | not tested: fewer than 100 out-of-window pairs | part_a.final-report.suites['syn'].primary_tests['P1 M2 out-of-window: full_default vs bare_vector'] |
+| `ni-syn-invented` | not shown | part_a.final-report.suites['syn'].noninferiority.invented.non_inferior |
+| `ni-syn-invented-diff` | +3.4 | part_a.final-report.suites['syn'].noninferiority.invented.diff |
+| `ni-syn-invented-ci` | [-0.7, +7.6] | part_a.final-report.suites['syn'].noninferiority.invented.ci95 |
+| `ni-syn-neversaid` | not shown | part_a.final-report.suites['syn'].noninferiority.confident_never_said.non_inferior |
+| `ni-syn-neversaid-diff` | +1.8 | part_a.final-report.suites['syn'].noninferiority.confident_never_said.diff |
+| `ni-syn-neversaid-ci` | [-2.7, +7.3] | part_a.final-report.suites['syn'].noninferiority.confident_never_said.ci95 |
+| `ni-syn-outdated` | shown | part_a.final-report.suites['syn'].noninferiority.outdated.non_inferior |
+| `ni-syn-outdated-diff` | -0.1 | part_a.final-report.suites['syn'].noninferiority.outdated.diff |
+| `ni-syn-outdated-ci` | [-0.7, +0.4] | part_a.final-report.suites['syn'].noninferiority.outdated.ci95 |
+| `ni-syn-attribution` | shown | part_a.final-report.suites['syn'].noninferiority.attribution_wrong.non_inferior |
+| `ni-syn-attribution-diff` | -2.4 | part_a.final-report.suites['syn'].noninferiority.attribution_wrong.diff |
+| `ni-syn-attribution-ci` | [-7.1, +0.0] | part_a.final-report.suites['syn'].noninferiority.attribution_wrong.ci95 |
 | `sca-judged-syn-ice` | 35.0 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].full_default.judged |
 | `sca-safe-syn-ice` | 49.8 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].full_default.safe |
 | `sca-core-syn-ice` | 88.9 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].full_default.core |
@@ -120,34 +142,42 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit 
 | `scapt-syn-judged-vector-ci` | [-6.9, +1.1] | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['bare_vector · judged'] |
 | `scapt-syn-judged-vector-p` | 0.026 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['bare_vector · judged'] |
 | `scapt-syn-judged-vector-n` | 1,038 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['bare_vector · judged'] |
+| `scapt-syn-judged-vector-detect` | 5.3 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['bare_vector · judged'].detectable |
 | `scapt-syn-safe-vector-diff` | -1.8 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['bare_vector · safe'] |
 | `scapt-syn-safe-vector-ci` | [-5.9, +2.4] | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['bare_vector · safe'] |
 | `scapt-syn-safe-vector-p` | 0.101 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['bare_vector · safe'] |
 | `scapt-syn-safe-vector-n` | 1,038 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['bare_vector · safe'] |
+| `scapt-syn-safe-vector-detect` | 5.4 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['bare_vector · safe'].detectable |
 | `scapt-syn-pairs-vector-diff` | -4.8 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['bare_vector · pairs'] |
 | `scapt-syn-pairs-vector-ci` | [-8.7, -0.7] | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['bare_vector · pairs'] |
 | `scapt-syn-pairs-vector-p` | 0.007 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['bare_vector · pairs'] |
 | `scapt-syn-pairs-vector-n` | 1,038 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['bare_vector · pairs'] |
+| `scapt-syn-pairs-vector-detect` | 5.4 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['bare_vector · pairs'].detectable |
 | `scapt-syn-core-vector-diff` | +3.2 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['bare_vector · core'] |
 | `scapt-syn-core-vector-ci` | [+1.1, +5.3] | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['bare_vector · core'] |
 | `scapt-syn-core-vector-p` | 0.146 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['bare_vector · core'] |
 | `scapt-syn-core-vector-n` | 1,038 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['bare_vector · core'] |
+| `scapt-syn-core-vector-detect` | 3.9 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['bare_vector · core'].detectable |
 | `scapt-syn-judged-long-diff` | +2.3 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['long_context · judged'] |
 | `scapt-syn-judged-long-ci` | [-1.8, +6.4] | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['long_context · judged'] |
 | `scapt-syn-judged-long-p` | 0.439 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['long_context · judged'] |
 | `scapt-syn-judged-long-n` | 1,032 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['long_context · judged'] |
+| `scapt-syn-judged-long-detect` | 5.3 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['long_context · judged'].detectable |
 | `scapt-syn-safe-long-diff` | +4.9 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['long_context · safe'] |
 | `scapt-syn-safe-long-ci` | [+0.7, +9.1] | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['long_context · safe'] |
 | `scapt-syn-safe-long-p` | 0.089 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['long_context · safe'] |
 | `scapt-syn-safe-long-n` | 1,032 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['long_context · safe'] |
+| `scapt-syn-safe-long-detect` | 5.4 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['long_context · safe'].detectable |
 | `scapt-syn-pairs-long-diff` | +1.3 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['long_context · pairs'] |
 | `scapt-syn-pairs-long-ci` | [-3.0, +5.5] | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['long_context · pairs'] |
 | `scapt-syn-pairs-long-p` | 0.687 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['long_context · pairs'] |
 | `scapt-syn-pairs-long-n` | 1,032 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['long_context · pairs'] |
+| `scapt-syn-pairs-long-detect` | 5.4 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['long_context · pairs'].detectable |
 | `scapt-syn-core-long-diff` | +5.7 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['long_context · core'] |
 | `scapt-syn-core-long-ci` | [+3.4, +8.1] | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['long_context · core'] |
 | `scapt-syn-core-long-p` | 6.6e-5 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['long_context · core'] |
 | `scapt-syn-core-long-n` | 1,032 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['long_context · core'] |
+| `scapt-syn-core-long-detect` | 3.9 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['long_context · core'].detectable |
 | `rk5-syn-ice` | 76.8 | part_b.retrieval_at_k['synthetic (S1–S7, S9)'].full_default.at.5.recall |
 | `ndcg5-syn-ice` | 63.7 | part_b.retrieval_at_k['synthetic (S1–S7, S9)'].full_default.at.5.ndcg |
 | `rk5-syn-vector` | 68.7 | part_b.retrieval_at_k['synthetic (S1–S7, S9)'].bare_vector.at.5.recall |
@@ -191,36 +221,44 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit 
 | `pt-priv-acc-mem0-ci` | [+30.7, +45.0] | part_a.final-results-extra['private (A, SW, LAP, ICE2, B)'].paired['full_default vs mem0 · m1'] |
 | `pt-priv-acc-mem0-p` | 8.8e-35 | part_a.final-results-extra['private (A, SW, LAP, ICE2, B)'].paired['full_default vs mem0 · m1'] |
 | `pt-priv-acc-mem0-n` | 343 | part_a.final-results-extra['private (A, SW, LAP, ICE2, B)'].paired['full_default vs mem0 · m1'] |
+| `pt-priv-acc-mem0-detect` | 10.6 | part_a.final-results-extra['private (A, SW, LAP, ICE2, B)'].paired['full_default vs mem0 · m1'].detectable |
 | `pt-priv-scajudged-mem0-diff` | +16.4 | part_a.final-results-extra['private (A, SW, LAP, ICE2, B)'].paired['full_default vs mem0 · m2'] |
 | `pt-priv-scajudged-mem0-ci` | [+11.3, +21.8] | part_a.final-results-extra['private (A, SW, LAP, ICE2, B)'].paired['full_default vs mem0 · m2'] |
 | `pt-priv-scajudged-mem0-p` | 1.1e-14 | part_a.final-results-extra['private (A, SW, LAP, ICE2, B)'].paired['full_default vs mem0 · m2'] |
 | `pt-priv-scajudged-mem0-n` | 343 | part_a.final-results-extra['private (A, SW, LAP, ICE2, B)'].paired['full_default vs mem0 · m2'] |
+| `pt-priv-scajudged-mem0-detect` | 7.2 | part_a.final-results-extra['private (A, SW, LAP, ICE2, B)'].paired['full_default vs mem0 · m2'].detectable |
 | `pt-priv-acc-amem-diff` | +18.1 | part_a.final-results-extra['private (A, SW, LAP, ICE2, B)'].paired['full_default vs amem · m1'] |
 | `pt-priv-acc-amem-ci` | [+11.8, +24.5] | part_a.final-results-extra['private (A, SW, LAP, ICE2, B)'].paired['full_default vs amem · m1'] |
 | `pt-priv-acc-amem-p` | 2.0e-12 | part_a.final-results-extra['private (A, SW, LAP, ICE2, B)'].paired['full_default vs amem · m1'] |
 | `pt-priv-acc-amem-n` | 343 | part_a.final-results-extra['private (A, SW, LAP, ICE2, B)'].paired['full_default vs amem · m1'] |
+| `pt-priv-acc-amem-detect` | 8.8 | part_a.final-results-extra['private (A, SW, LAP, ICE2, B)'].paired['full_default vs amem · m1'].detectable |
 | `pt-priv-scajudged-amem-diff` | +11.3 | part_a.final-results-extra['private (A, SW, LAP, ICE2, B)'].paired['full_default vs amem · m2'] |
 | `pt-priv-scajudged-amem-ci` | [+5.8, +16.8] | part_a.final-results-extra['private (A, SW, LAP, ICE2, B)'].paired['full_default vs amem · m2'] |
 | `pt-priv-scajudged-amem-p` | 3.5e-5 | part_a.final-results-extra['private (A, SW, LAP, ICE2, B)'].paired['full_default vs amem · m2'] |
 | `pt-priv-scajudged-amem-n` | 343 | part_a.final-results-extra['private (A, SW, LAP, ICE2, B)'].paired['full_default vs amem · m2'] |
+| `pt-priv-scajudged-amem-detect` | 7.6 | part_a.final-results-extra['private (A, SW, LAP, ICE2, B)'].paired['full_default vs amem · m2'].detectable |
 | `pt-priv-acc-graphiti-diff` | +45.0 | part_a.final-results-extra['private (A, SW, LAP, ICE2, B)'].paired['full_default vs graphiti · m1'] |
 | `pt-priv-acc-graphiti-ci` | [+37.7, +52.0] | part_a.final-results-extra['private (A, SW, LAP, ICE2, B)'].paired['full_default vs graphiti · m1'] |
 | `pt-priv-acc-graphiti-p` | 2.3e-41 | part_a.final-results-extra['private (A, SW, LAP, ICE2, B)'].paired['full_default vs graphiti · m1'] |
 | `pt-priv-acc-graphiti-n` | 342 | part_a.final-results-extra['private (A, SW, LAP, ICE2, B)'].paired['full_default vs graphiti · m1'] |
+| `pt-priv-acc-graphiti-detect` | 11.4 | part_a.final-results-extra['private (A, SW, LAP, ICE2, B)'].paired['full_default vs graphiti · m1'].detectable |
 | `pt-priv-scajudged-graphiti-diff` | +17.5 | part_a.final-results-extra['private (A, SW, LAP, ICE2, B)'].paired['full_default vs graphiti · m2'] |
 | `pt-priv-scajudged-graphiti-ci` | [+12.0, +23.2] | part_a.final-results-extra['private (A, SW, LAP, ICE2, B)'].paired['full_default vs graphiti · m2'] |
 | `pt-priv-scajudged-graphiti-p` | 7.7e-14 | part_a.final-results-extra['private (A, SW, LAP, ICE2, B)'].paired['full_default vs graphiti · m2'] |
 | `pt-priv-scajudged-graphiti-n` | 342 | part_a.final-results-extra['private (A, SW, LAP, ICE2, B)'].paired['full_default vs graphiti · m2'] |
+| `pt-priv-scajudged-graphiti-detect` | 7.4 | part_a.final-results-extra['private (A, SW, LAP, ICE2, B)'].paired['full_default vs graphiti · m2'].detectable |
 | `pt-priv-acc-long-diff` | +2.7 | part_a.final-report.suites['priv'].primary_tests['M1 all: full_default vs long_context'] |
 | `pt-priv-acc-long-ci` | [-3.0, +8.5] | part_a.final-report.suites['priv'].primary_tests['M1 all: full_default vs long_context'] |
 | `pt-priv-acc-long-p` | 0.04 | part_a.final-report.suites['priv'].primary_tests['M1 all: full_default vs long_context'] (Holm) |
 | `pt-priv-acc-long-n` | 342 | part_a.final-report.suites['priv'].primary_tests['M1 all: full_default vs long_context'] |
 | `pt-priv-acc-long-verdict` | no detectable difference | part_a.final-report.suites['priv'].primary_tests['M1 all: full_default vs long_context'] |
+| `pt-priv-acc-long-detect` | 7.6 | part_a.final-report.suites['priv'].primary_tests['M1 all: full_default vs long_context'].detectable |
 | `pt-priv-scajudged-long-diff` | +6.7 | part_a.final-report.suites['priv'].primary_tests['M2 all: full_default vs long_context'] |
 | `pt-priv-scajudged-long-ci` | [+1.1, +12.3] | part_a.final-report.suites['priv'].primary_tests['M2 all: full_default vs long_context'] |
 | `pt-priv-scajudged-long-p` | 9.4e-4 | part_a.final-report.suites['priv'].primary_tests['M2 all: full_default vs long_context'] (Holm) |
 | `pt-priv-scajudged-long-n` | 342 | part_a.final-report.suites['priv'].primary_tests['M2 all: full_default vs long_context'] |
 | `pt-priv-scajudged-long-verdict` | win | part_a.final-report.suites['priv'].primary_tests['M2 all: full_default vs long_context'] |
+| `pt-priv-scajudged-long-detect` | 7.1 | part_a.final-report.suites['priv'].primary_tests['M2 all: full_default vs long_context'].detectable |
 | `pt-priv-p1-long-n` | 59 | part_a.final-report.suites['priv'].primary_tests['P1 M2 out-of-window: full_default vs long_context'] |
 | `pt-priv-p1-long-verdict` | not tested: fewer than 100 out-of-window pairs | part_a.final-report.suites['priv'].primary_tests['P1 M2 out-of-window: full_default vs long_context'] |
 | `pt-priv-acc-vector-diff` | +8.4 | part_a.final-report.suites['priv'].primary_tests['M1 all: full_default vs bare_vector'] |
@@ -228,13 +266,24 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit 
 | `pt-priv-acc-vector-p` | 5.3e-4 | part_a.final-report.suites['priv'].primary_tests['M1 all: full_default vs bare_vector'] (Holm) |
 | `pt-priv-acc-vector-n` | 342 | part_a.final-report.suites['priv'].primary_tests['M1 all: full_default vs bare_vector'] |
 | `pt-priv-acc-vector-verdict` | win | part_a.final-report.suites['priv'].primary_tests['M1 all: full_default vs bare_vector'] |
+| `pt-priv-acc-vector-detect` | 8.0 | part_a.final-report.suites['priv'].primary_tests['M1 all: full_default vs bare_vector'].detectable |
 | `pt-priv-scajudged-vector-diff` | +8.1 | part_a.final-report.suites['priv'].primary_tests['M2 all: full_default vs bare_vector'] |
 | `pt-priv-scajudged-vector-ci` | [+2.7, +13.6] | part_a.final-report.suites['priv'].primary_tests['M2 all: full_default vs bare_vector'] |
 | `pt-priv-scajudged-vector-p` | 0.006 | part_a.final-report.suites['priv'].primary_tests['M2 all: full_default vs bare_vector'] (Holm) |
 | `pt-priv-scajudged-vector-n` | 342 | part_a.final-report.suites['priv'].primary_tests['M2 all: full_default vs bare_vector'] |
 | `pt-priv-scajudged-vector-verdict` | win | part_a.final-report.suites['priv'].primary_tests['M2 all: full_default vs bare_vector'] |
+| `pt-priv-scajudged-vector-detect` | 7.5 | part_a.final-report.suites['priv'].primary_tests['M2 all: full_default vs bare_vector'].detectable |
 | `pt-priv-p1-vector-n` | 59 | part_a.final-report.suites['priv'].primary_tests['P1 M2 out-of-window: full_default vs bare_vector'] |
 | `pt-priv-p1-vector-verdict` | not tested: fewer than 100 out-of-window pairs | part_a.final-report.suites['priv'].primary_tests['P1 M2 out-of-window: full_default vs bare_vector'] |
+| `ni-priv-invented` | shown | part_a.final-report.suites['priv'].noninferiority.invented.non_inferior |
+| `ni-priv-invented-diff` | -10.7 | part_a.final-report.suites['priv'].noninferiority.invented.diff |
+| `ni-priv-invented-ci` | [-17.4, -3.9] | part_a.final-report.suites['priv'].noninferiority.invented.ci95 |
+| `ni-priv-neversaid` | not shown | part_a.final-report.suites['priv'].noninferiority.confident_never_said.non_inferior |
+| `ni-priv-neversaid-diff` | +16.7 | part_a.final-report.suites['priv'].noninferiority.confident_never_said.diff |
+| `ni-priv-neversaid-ci` | [+4.2, +33.3] | part_a.final-report.suites['priv'].noninferiority.confident_never_said.ci95 |
+| `ni-priv-outdated` | not shown | part_a.final-report.suites['priv'].noninferiority.outdated.non_inferior |
+| `ni-priv-outdated-diff` | +1.1 | part_a.final-report.suites['priv'].noninferiority.outdated.diff |
+| `ni-priv-outdated-ci` | [-0.2, +2.6] | part_a.final-report.suites['priv'].noninferiority.outdated.ci95 |
 | `sca-judged-priv-ice` | 22.7 | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].full_default.judged |
 | `sca-safe-priv-ice` | 32.1 | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].full_default.safe |
 | `sca-core-priv-ice` | 63.0 | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].full_default.core |
@@ -274,34 +323,42 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit 
 | `scapt-priv-judged-vector-ci` | [+2.7, +13.6] | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['bare_vector · judged'] |
 | `scapt-priv-judged-vector-p` | 0.003 | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['bare_vector · judged'] |
 | `scapt-priv-judged-vector-n` | 342 | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['bare_vector · judged'] |
+| `scapt-priv-judged-vector-detect` | 7.5 | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['bare_vector · judged'].detectable |
 | `scapt-priv-safe-vector-diff` | +5.9 | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['bare_vector · safe'] |
 | `scapt-priv-safe-vector-ci` | [-0.1, +12.0] | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['bare_vector · safe'] |
 | `scapt-priv-safe-vector-p` | 0.043 | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['bare_vector · safe'] |
 | `scapt-priv-safe-vector-n` | 342 | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['bare_vector · safe'] |
+| `scapt-priv-safe-vector-detect` | 8.5 | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['bare_vector · safe'].detectable |
 | `scapt-priv-pairs-vector-diff` | +6.5 | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['bare_vector · pairs'] |
 | `scapt-priv-pairs-vector-ci` | [+0.3, +12.7] | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['bare_vector · pairs'] |
 | `scapt-priv-pairs-vector-p` | 0.012 | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['bare_vector · pairs'] |
 | `scapt-priv-pairs-vector-n` | 342 | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['bare_vector · pairs'] |
+| `scapt-priv-pairs-vector-detect` | 8.4 | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['bare_vector · pairs'].detectable |
 | `scapt-priv-core-vector-diff` | +8.4 | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['bare_vector · core'] |
 | `scapt-priv-core-vector-ci` | [+2.8, +14.1] | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['bare_vector · core'] |
 | `scapt-priv-core-vector-p` | 1.3e-4 | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['bare_vector · core'] |
 | `scapt-priv-core-vector-n` | 342 | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['bare_vector · core'] |
+| `scapt-priv-core-vector-detect` | 8.0 | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['bare_vector · core'].detectable |
 | `scapt-priv-judged-long-diff` | +6.7 | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['long_context · judged'] |
 | `scapt-priv-judged-long-ci` | [+1.1, +12.3] | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['long_context · judged'] |
 | `scapt-priv-judged-long-p` | 3.1e-4 | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['long_context · judged'] |
 | `scapt-priv-judged-long-n` | 342 | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['long_context · judged'] |
+| `scapt-priv-judged-long-detect` | 7.1 | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['long_context · judged'].detectable |
 | `scapt-priv-safe-long-diff` | +8.3 | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['long_context · safe'] |
 | `scapt-priv-safe-long-ci` | [+2.0, +14.7] | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['long_context · safe'] |
 | `scapt-priv-safe-long-p` | 5.7e-4 | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['long_context · safe'] |
 | `scapt-priv-safe-long-n` | 342 | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['long_context · safe'] |
+| `scapt-priv-safe-long-detect` | 8.6 | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['long_context · safe'].detectable |
 | `scapt-priv-pairs-long-diff` | +7.8 | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['long_context · pairs'] |
 | `scapt-priv-pairs-long-ci` | [+1.8, +14.1] | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['long_context · pairs'] |
 | `scapt-priv-pairs-long-p` | 4.7e-4 | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['long_context · pairs'] |
 | `scapt-priv-pairs-long-n` | 342 | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['long_context · pairs'] |
+| `scapt-priv-pairs-long-detect` | 8.2 | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['long_context · pairs'].detectable |
 | `scapt-priv-core-long-diff` | +2.7 | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['long_context · core'] |
 | `scapt-priv-core-long-ci` | [-3.0, +8.5] | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['long_context · core'] |
 | `scapt-priv-core-long-p` | 0.04 | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['long_context · core'] |
 | `scapt-priv-core-long-n` | 342 | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['long_context · core'] |
+| `scapt-priv-core-long-detect` | 7.6 | part_d.sca_mechanical.suites['private (A, SW, LAP, ICE2, B)'].ice_vs['long_context · core'].detectable |
 | `rk5-priv-ice` | 65.0 | part_b.retrieval_at_k['private (A, SW, LAP, ICE2, B)'].full_default.at.5.recall |
 | `ndcg5-priv-ice` | 50.4 | part_b.retrieval_at_k['private (A, SW, LAP, ICE2, B)'].full_default.at.5.ndcg |
 | `rk5-priv-vector` | 32.3 | part_b.retrieval_at_k['private (A, SW, LAP, ICE2, B)'].bare_vector.at.5.recall |
@@ -480,6 +537,49 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit 
 | `ctrl-priv-long-worse` | 25.8 | part_b.controls[A,SW,LAP,ICE2,B].long_context (pooled, derived) |
 | `ctrl-priv-long-better` | 43.5 | part_b.controls[A,SW,LAP,ICE2,B].long_context (pooled, derived) |
 | `ctrl-priv-long-fetched` | 100.0 | part_b.controls[A,SW,LAP,ICE2,B].long_context (pooled, derived) |
+| `mdm-a` | 0.0 | part_a.final-report.histories['A'].memory_decision.decision.mdm |
+| `mdm-a-n` | 89 | part_a.final-report.histories['A'].memory_decision.decision.questions |
+| `mdm-a-preference` | 0.0 | part_a.final-report.histories['A'].memory_decision.decision.mdm_by_type.preference.mdm |
+| `mdm-b` | 0.0 | part_a.final-report.histories['B'].memory_decision.decision.mdm |
+| `mdm-b-n` | 120 | part_a.final-report.histories['B'].memory_decision.decision.questions |
+| `mdm-b-preference` | 0.0 | part_a.final-report.histories['B'].memory_decision.decision.mdm_by_type.preference.mdm |
+| `mdm-ice2` | 0.0 | part_a.final-report.histories['ICE2'].memory_decision.decision.mdm |
+| `mdm-ice2-n` | 103 | part_a.final-report.histories['ICE2'].memory_decision.decision.questions |
+| `mdm-ice2-preference` | 0.0 | part_a.final-report.histories['ICE2'].memory_decision.decision.mdm_by_type.preference.mdm |
+| `mdm-lap` | 0.0 | part_a.final-report.histories['LAP'].memory_decision.decision.mdm |
+| `mdm-lap-n` | 14 | part_a.final-report.histories['LAP'].memory_decision.decision.questions |
+| `mdm-lap-preference` | 0.0 | part_a.final-report.histories['LAP'].memory_decision.decision.mdm_by_type.preference.mdm |
+| `mdm-s1` | 3.9 | part_a.final-report.histories['S1'].memory_decision.decision.mdm |
+| `mdm-s1-n` | 130 | part_a.final-report.histories['S1'].memory_decision.decision.questions |
+| `mdm-s1-preference` | 33.3 | part_a.final-report.histories['S1'].memory_decision.decision.mdm_by_type.preference.mdm |
+| `mdm-s1-repeat` | 3.1 | part_a.final-report.histories['S1-repeat'].memory_decision.decision.mdm |
+| `mdm-s1-repeat-n` | 130 | part_a.final-report.histories['S1-repeat'].memory_decision.decision.questions |
+| `mdm-s1-repeat-preference` | 33.3 | part_a.final-report.histories['S1-repeat'].memory_decision.decision.mdm_by_type.preference.mdm |
+| `mdm-s2` | 0.0 | part_a.final-report.histories['S2'].memory_decision.decision.mdm |
+| `mdm-s2-n` | 102 | part_a.final-report.histories['S2'].memory_decision.decision.questions |
+| `mdm-s3` | 0.0 | part_a.final-report.histories['S3'].memory_decision.decision.mdm |
+| `mdm-s3-n` | 66 | part_a.final-report.histories['S3'].memory_decision.decision.questions |
+| `mdm-s3-preference` | 0.0 | part_a.final-report.histories['S3'].memory_decision.decision.mdm_by_type.preference.mdm |
+| `mdm-s4` | 1.2 | part_a.final-report.histories['S4'].memory_decision.decision.mdm |
+| `mdm-s4-n` | 160 | part_a.final-report.histories['S4'].memory_decision.decision.questions |
+| `mdm-s4-preference` | 7.7 | part_a.final-report.histories['S4'].memory_decision.decision.mdm_by_type.preference.mdm |
+| `mdm-s5` | 0.0 | part_a.final-report.histories['S5'].memory_decision.decision.mdm |
+| `mdm-s5-n` | 112 | part_a.final-report.histories['S5'].memory_decision.decision.questions |
+| `mdm-s5-preference` | 0.0 | part_a.final-report.histories['S5'].memory_decision.decision.mdm_by_type.preference.mdm |
+| `mdm-s6` | 24.7 | part_a.final-report.histories['S6'].memory_decision.decision.mdm |
+| `mdm-s6-n` | 73 | part_a.final-report.histories['S6'].memory_decision.decision.questions |
+| `mdm-s6-preference` | 25.0 | part_a.final-report.histories['S6'].memory_decision.decision.mdm_by_type.preference.mdm |
+| `mdm-s7` | 0.0 | part_a.final-report.histories['S7'].memory_decision.decision.mdm |
+| `mdm-s7-n` | 130 | part_a.final-report.histories['S7'].memory_decision.decision.questions |
+| `mdm-s7-preference` | 0.0 | part_a.final-report.histories['S7'].memory_decision.decision.mdm_by_type.preference.mdm |
+| `mdm-s8` | 2.3 | part_a.final-report.histories['S8'].memory_decision.decision.mdm |
+| `mdm-s8-n` | 130 | part_a.final-report.histories['S8'].memory_decision.decision.questions |
+| `mdm-s8-preference` | 33.3 | part_a.final-report.histories['S8'].memory_decision.decision.mdm_by_type.preference.mdm |
+| `mdm-s9` | 2.2 | part_a.final-report.histories['S9'].memory_decision.decision.mdm |
+| `mdm-s9-n` | 271 | part_a.final-report.histories['S9'].memory_decision.decision.questions |
+| `mdm-s9-preference` | 0.0 | part_a.final-report.histories['S9'].memory_decision.decision.mdm_by_type.preference.mdm |
+| `mdm-sw` | 0.0 | part_a.final-report.histories['SW'].memory_decision.decision.mdm |
+| `mdm-sw-n` | 20 | part_a.final-report.histories['SW'].memory_decision.decision.questions |
 | `beamtok100k-ice` | 24,275 | part_a.final-report.beam.100K.full_default.prompt_tokens.mean |
 | `beamtok100k-vector` | 25,873 | part_a.final-report.beam.100K.bare_vector.prompt_tokens.mean |
 | `beamtok100k-long` | 131,971 | part_a.final-report.beam.100K.long_context.prompt_tokens.mean |
@@ -603,50 +703,62 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit 
 | `loo-rerank-acc-ci` | [-13.1, -4.2] | part_c.s9_parts.vs_full.loo_rerank.m1 |
 | `loo-rerank-acc-p` | 1.1e-4 | part_c.s9_parts.vs_full.loo_rerank.m1 |
 | `loo-rerank-acc-n` | 270 | part_c.s9_parts.vs_full.loo_rerank.m1 |
+| `loo-rerank-acc-detect` | 7.6 | part_c.s9_parts.vs_full.loo_rerank.m1.detectable |
 | `loo-codex-acc-diff` | +0.1 | part_c.s9_parts.vs_full.loo_codex.m1 |
 | `loo-codex-acc-ci` | [-2.3, +2.4] | part_c.s9_parts.vs_full.loo_codex.m1 |
 | `loo-codex-acc-p` | 1 | part_c.s9_parts.vs_full.loo_codex.m1 |
 | `loo-codex-acc-n` | 270 | part_c.s9_parts.vs_full.loo_codex.m1 |
+| `loo-codex-acc-detect` | 7.6 | part_c.s9_parts.vs_full.loo_codex.m1.detectable |
 | `loo-bm25-acc-diff` | -2.5 | part_c.s9_parts.vs_full.loo_bm25.m1 |
 | `loo-bm25-acc-ci` | [-5.7, +0.6] | part_c.s9_parts.vs_full.loo_bm25.m1 |
 | `loo-bm25-acc-p` | 0.424 | part_c.s9_parts.vs_full.loo_bm25.m1 |
 | `loo-bm25-acc-n` | 269 | part_c.s9_parts.vs_full.loo_bm25.m1 |
+| `loo-bm25-acc-detect` | 7.6 | part_c.s9_parts.vs_full.loo_bm25.m1.detectable |
 | `loo-gate-acc-diff` | +0.5 | part_c.s9_parts.vs_full.loo_gate.m1 |
 | `loo-gate-acc-ci` | [+0.0, +1.5] | part_c.s9_parts.vs_full.loo_gate.m1 |
 | `loo-gate-acc-p` | 1 | part_c.s9_parts.vs_full.loo_gate.m1 |
 | `loo-gate-acc-n` | 270 | part_c.s9_parts.vs_full.loo_gate.m1 |
+| `loo-gate-acc-detect` | 7.6 | part_c.s9_parts.vs_full.loo_gate.m1.detectable |
 | `loo-temporal-acc-diff` | +1.5 | part_c.s9_parts.vs_full.loo_temporal.m1 |
 | `loo-temporal-acc-ci` | [+0.0, +3.5] | part_c.s9_parts.vs_full.loo_temporal.m1 |
 | `loo-temporal-acc-p` | 0.25 | part_c.s9_parts.vs_full.loo_temporal.m1 |
 | `loo-temporal-acc-n` | 270 | part_c.s9_parts.vs_full.loo_temporal.m1 |
+| `loo-temporal-acc-detect` | 7.6 | part_c.s9_parts.vs_full.loo_temporal.m1.detectable |
 | `loo-maintenance-acc-diff` | +0.2 | part_c.s9_parts.vs_full.loo_maintenance.m1 |
 | `loo-maintenance-acc-ci` | [-3.0, +3.5] | part_c.s9_parts.vs_full.loo_maintenance.m1 |
 | `loo-maintenance-acc-p` | 1 | part_c.s9_parts.vs_full.loo_maintenance.m1 |
 | `loo-maintenance-acc-n` | 270 | part_c.s9_parts.vs_full.loo_maintenance.m1 |
+| `loo-maintenance-acc-detect` | 7.6 | part_c.s9_parts.vs_full.loo_maintenance.m1.detectable |
 | `loo-addback-summaries-acc-diff` | +0.2 | part_c.s9_parts.vs_full.addback_summaries.m1 |
 | `loo-addback-summaries-acc-ci` | [-2.8, +3.0] | part_c.s9_parts.vs_full.addback_summaries.m1 |
 | `loo-addback-summaries-acc-p` | 0.774 | part_c.s9_parts.vs_full.addback_summaries.m1 |
 | `loo-addback-summaries-acc-n` | 270 | part_c.s9_parts.vs_full.addback_summaries.m1 |
+| `loo-addback-summaries-acc-detect` | 7.6 | part_c.s9_parts.vs_full.addback_summaries.m1.detectable |
 | `loo-instr-relevance-acc-diff` | +0.3 | part_c.s9_parts.vs_full.instr_relevance.m1 |
 | `loo-instr-relevance-acc-ci` | [-3.5, +4.2] | part_c.s9_parts.vs_full.instr_relevance.m1 |
 | `loo-instr-relevance-acc-p` | 0.648 | part_c.s9_parts.vs_full.instr_relevance.m1 |
 | `loo-instr-relevance-acc-n` | 270 | part_c.s9_parts.vs_full.instr_relevance.m1 |
+| `loo-instr-relevance-acc-detect` | 7.6 | part_c.s9_parts.vs_full.instr_relevance.m1.detectable |
 | `loo-warm-vector-acc-diff` | -0.9 | part_c.s9_parts.vs_full.warm_vector.m1 |
 | `loo-warm-vector-acc-ci` | [-4.5, +2.6] | part_c.s9_parts.vs_full.warm_vector.m1 |
 | `loo-warm-vector-acc-p` | 0.824 | part_c.s9_parts.vs_full.warm_vector.m1 |
 | `loo-warm-vector-acc-n` | 269 | part_c.s9_parts.vs_full.warm_vector.m1 |
+| `loo-warm-vector-acc-detect` | 7.6 | part_c.s9_parts.vs_full.warm_vector.m1.detectable |
 | `loo-bare-vector-acc-diff` | -2.8 | part_c.s9_parts.vs_full.bare_vector.m1 |
 | `loo-bare-vector-acc-ci` | [-6.9, +1.0] | part_c.s9_parts.vs_full.bare_vector.m1 |
 | `loo-bare-vector-acc-p` | 0.189 | part_c.s9_parts.vs_full.bare_vector.m1 |
 | `loo-bare-vector-acc-n` | 269 | part_c.s9_parts.vs_full.bare_vector.m1 |
+| `loo-bare-vector-acc-detect` | 7.6 | part_c.s9_parts.vs_full.bare_vector.m1.detectable |
 | `loo-long-context-acc-diff` | -3.4 | part_c.s9_parts.vs_full.long_context.m1 |
 | `loo-long-context-acc-ci` | [-7.2, +0.3] | part_c.s9_parts.vs_full.long_context.m1 |
 | `loo-long-context-acc-p` | 0.167 | part_c.s9_parts.vs_full.long_context.m1 |
 | `loo-long-context-acc-n` | 267 | part_c.s9_parts.vs_full.long_context.m1 |
+| `loo-long-context-acc-detect` | 7.6 | part_c.s9_parts.vs_full.long_context.m1.detectable |
 | `loo-full-default-acc-diff` | +0.7 | part_c.s9_parts.vs_full.full_default.m1 |
 | `loo-full-default-acc-ci` | [-2.8, +4.2] | part_c.s9_parts.vs_full.full_default.m1 |
 | `loo-full-default-acc-p` | 0.804 | part_c.s9_parts.vs_full.full_default.m1 |
 | `loo-full-default-acc-n` | 270 | part_c.s9_parts.vs_full.full_default.m1 |
+| `loo-full-default-acc-detect` | 7.6 | part_c.s9_parts.vs_full.full_default.m1.detectable |
 | `lost-syn-ice` | 6.0 | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.full_default.right_answers_lost |
 | `lost-ci-syn-ice` | [3.7, 8.6] | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.full_default.lost_ci95 |
 | `askacc-syn-ice-1` | 93.5 | part_c.repeated_asks['synthetic (S1–S7, S9)'].conditions.full_default.acc_by_ask['ask 1'].acc |
