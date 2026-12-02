@@ -17,6 +17,7 @@
 \usepackage{amssymb}
 \usepackage{graphicx}
 \usepackage{xcolor}
+\usepackage{colortbl}
 \usepackage{enumitem}
 \usepackage{microtype}
 \usepackage{url}
@@ -32,6 +33,10 @@
 \newcommand{\PaperKeywords}{}
 \newcommand{\BroaderImpact}[1]{\section*{Broader Impact Statement}#1}
 \input{shared_preamble}
+% Table marks (generate_numbers.py MARKS): the best value bold; ICE's rows and columns shaded in this paper.
+\newcommand{\Best}[1]{\textbf{#1}}
+\newcommand{\OursRow}{\rowcolor{black!8}}
+\newcommand{\OursCell}{\cellcolor{black!8}}
 
 % --- Section spacing (compact, journal-article feel) ---
 \usepackage{titlesec}

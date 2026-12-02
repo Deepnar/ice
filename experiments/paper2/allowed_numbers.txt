@@ -6,3 +6,4 @@
 1.68    # development measurement (docs/ICE_Architecture.md §6.7): the old estimate's undercount factor on ICE's stamped format
 3.5     # a model name (NVIDIA Nemotron 3.5 Lightning, the local answering model)
 1.2     # a model name (Muse Spark 1.2, the answering model of record)
+2,000   # the 2K memory-budget preset, a design constant

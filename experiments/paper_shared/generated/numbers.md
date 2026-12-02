@@ -1,6 +1,6 @@
 # Papers 2 and 3 — every number (generated; do not edit)
 
-From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit `27bdf94`, v3). In the papers: `\R{key}`.
+From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit `632cdfd`, v3). In the papers: `\R{key}`.
 
 | key | value | source |
 |---|---|---|
@@ -593,7 +593,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit 
 | `localans-syn-cloud` | 88.9 | local_answerer['synthetic (S1–S7, S9)'].cloud_acc |
 | `localans-syn-local` | 70.5 | local_answerer['synthetic (S1–S7, S9)'].local_acc |
 | `localans-syn-diff` | -18.5 | local_answerer['synthetic (S1–S7, S9)'].diff |
-| `localans-syn-ci` | [-22.9, -16.3] | local_answerer['synthetic (S1–S7, S9)'].ci95 |
+| `localans-syn-ci` | [-21.4, -15.5] | local_answerer['synthetic (S1–S7, S9)'].ci95 |
 | `localans-syn-n` | 1,039 | local_answerer['synthetic (S1–S7, S9)'].pairs |
 | `localans-syn-worse` | 225 | local_answerer['synthetic (S1–S7, S9)'].local_worse |
 | `localans-syn-better` | 33 | local_answerer['synthetic (S1–S7, S9)'].local_better |
@@ -601,7 +601,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit 
 | `localans-priv-cloud` | 62.7 | local_answerer['private (A, SW, LAP, ICE2, B)'].cloud_acc |
 | `localans-priv-local` | 29.4 | local_answerer['private (A, SW, LAP, ICE2, B)'].local_acc |
 | `localans-priv-diff` | -33.3 | local_answerer['private (A, SW, LAP, ICE2, B)'].diff |
-| `localans-priv-ci` | [-36.6, -24.1] | local_answerer['private (A, SW, LAP, ICE2, B)'].ci95 |
+| `localans-priv-ci` | [-39.7, -27.1] | local_answerer['private (A, SW, LAP, ICE2, B)'].ci95 |
 | `localans-priv-n` | 330 | local_answerer['private (A, SW, LAP, ICE2, B)'].pairs |
 | `localans-priv-worse` | 119 | local_answerer['private (A, SW, LAP, ICE2, B)'].local_worse |
 | `localans-priv-better` | 9 | local_answerer['private (A, SW, LAP, ICE2, B)'].local_better |
@@ -658,7 +658,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit 
 | `l2k-syn-full` | 70.5 | local_2k['synthetic (S1–S7, S9)'].acc_local_full |
 | `l2k-syn-cloud` | 88.9 | local_2k['synthetic (S1–S7, S9)'].acc_cloud_full |
 | `l2k-syn-diff` | -1.4 | local_2k['synthetic (S1–S7, S9)'].diff_2k_minus_full |
-| `l2k-syn-ci` | [-4.5, +1.1] | local_2k['synthetic (S1–S7, S9)'].ci95 |
+| `l2k-syn-ci` | [-3.9, +1.0] | local_2k['synthetic (S1–S7, S9)'].ci95 |
 | `l2k-syn-n` | 1,039 | local_2k['synthetic (S1–S7, S9)'].questions |
 | `l2k-syn-tok2k` | 6,381 | local_2k['synthetic (S1–S7, S9)'].prompt_tokens_2k |
 | `l2k-syn-tokfull` | 26,953 | local_2k['synthetic (S1–S7, S9)'].prompt_tokens_full |
@@ -666,7 +666,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-02, commit 
 | `l2k-priv-full` | 29.7 | local_2k['private (A, SW, LAP, ICE2, B)'].acc_local_full |
 | `l2k-priv-cloud` | 62.7 | local_2k['private (A, SW, LAP, ICE2, B)'].acc_cloud_full |
 | `l2k-priv-diff` | -2.1 | local_2k['private (A, SW, LAP, ICE2, B)'].diff_2k_minus_full |
-| `l2k-priv-ci` | [-7.8, +1.9] | local_2k['private (A, SW, LAP, ICE2, B)'].ci95 |
+| `l2k-priv-ci` | [-7.1, +2.8] | local_2k['private (A, SW, LAP, ICE2, B)'].ci95 |
 | `l2k-priv-n` | 327 | local_2k['private (A, SW, LAP, ICE2, B)'].questions |
 | `l2k-priv-tok2k` | 6,818 | local_2k['private (A, SW, LAP, ICE2, B)'].prompt_tokens_2k |
 | `l2k-priv-tokfull` | 28,247 | local_2k['private (A, SW, LAP, ICE2, B)'].prompt_tokens_full |

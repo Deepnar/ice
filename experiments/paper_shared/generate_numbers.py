@@ -13,6 +13,7 @@ hand-typed result. Re-run after ALL_RESULTS changes (all_results.py); both paper
 v3 numbers only (FINAL + Z4); paper 1's v2 numbers are never mixed in.
 """
 import json
+import re
 import math
 import shutil
 import sys
@@ -616,10 +617,10 @@ def appendix_tables(j):
             "System", lambda x: x.replace("<", r"$<$").replace(">", r"$>$"))
     lt = b["longmemeval_by_type"]
     ltypes = sorted({t for v in lt.values() for t in v})
-    out["app_lme_type"] = grid([k for k in ("full", "bare_vector", "full_context", "all_evidence") if k in lt],
-                               ltypes, lambda k, t: (lambda v: "--" if not v else f"{pc(v['accuracy'])} ({v['n']})")(lt[k].get(t)),
-                               "", label)
-    out["app_lme_type"] = out["app_lme_type"].replace(" \\\\\n", " \\\\\n", 1)
+    out["app_lme_type"] = grid([label(t) for t in ltypes], [k for k in ("full", "bare_vector", "full_context", "all_evidence") if k in lt],
+                               lambda t, k: (lambda v: "--" if not v else f"{pc(v['accuracy'])} ({v['n']})")(
+                                   lt[k].get(next(x for x in ltypes if label(x) == t))),
+                               "Question type", lambda k: COND_NAME[k])
     lc = b["locomo_by_category"]
     lcats = ("single_hop", "multi_hop", "temporal", "open_domain", "all")
     out["app_locomo_cat"] = grid([k for k in ("full_default", "full_b2000", "bare_vector", "long_context", "mem0", "amem", "graphiti") if k in lc],
@@ -666,6 +667,86 @@ def appendix_tables(j):
     return out
 
 
+# ── table marks (maintainer 2026-12-02) ───────────────────────────────────────────────────────────────────
+# \Best{..}: the best value of a column (of a row, where systems are the columns), whoever holds it, ties
+# together, compared at the precision printed. \OursRow / \OursCell: ICE's row or column — each paper's main
+# file defines them (paper 2 shades; paper 3, where every system is a test case, does not). Not marked: prompt
+# tokens, reference rows (an oracle), and tables beside other papers' published numbers.
+# name: (axis, {column index: "max"|"min"}, rows that are references, {header text: header text with an arrow})
+MARKS = {
+    "lsrep_main": ("col", {1: "max", 2: "max", 4: "max", 5: "max"}, (), {}),
+    "two_benchmarks": ("col", {1: "max", 2: "max", 3: "max", 4: "min", 5: "min"}, (),
+                       {"LSREP: right answers lost on a later ask": r"LSREP: right answers lost on a later ask $\downarrow$"}),
+    "locomo": ("col", {1: "max"}, (), {}),
+    "failure_taxonomy_syn": ("col", {1: "min"}, (), {"& Misses &": r"& Misses $\downarrow$ &"}),
+    "failure_taxonomy_priv": ("col", {1: "min"}, (), {"& Misses &": r"& Misses $\downarrow$ &"}),
+    "app_sca_band_syn": ("col", "max", (), {}), "app_sca_band_priv": ("col", "max", (), {}),
+    "app_by_type_syn": ("col", "max", (), {}), "app_by_type_priv": ("col", "max", (), {}),
+    "app_distance_syn": ("col", "max", (), {}), "app_distance_priv": ("col", "max", (), {}),
+    "app_lme_type": ("row", "max", ("Oracle (evidence only)",), {}),
+    "app_locomo_cat": ("col", "max", (), {}),
+    "app_acc_history": ("row", "max", (), {}), "app_beam_100k": ("row", "max", (), {}), "app_beam_500k": ("row", "max", (), {}),
+    "app_costs": ("row", None, (), {}),
+    "locomo_published": ("col", {}, (), {}), "locomo_4omini": ("col", {}, (), {}),
+}
+
+
+def _cell_value(cell, plain):
+    """The number a reader compares in a cell: its first \\R key's value, or its first printed number."""
+    m = re.search(r"\\R\{([^}]*)\}", cell)
+    text = plain.get(m.group(1), "") if m else cell
+    m = re.search(r"-?\d+(?:\.\d+)?", text.replace("{,}", "").replace(",", ""))
+    return float(m.group(0)) if m and not text.strip().startswith("--") else None
+
+
+def _bold(cell):
+    m = re.search(r"\\R\{[^}]*\}|\d[\d{},]*(?:\.\d+)?", cell)
+    return cell[:m.start()] + r"\Best{" + m.group(0) + "}" + cell[m.end():]
+
+
+def mark_table(name, body, plain):
+    axis, spec, refs, heads = MARKS[name]
+    for old, rep in heads.items():
+        if body.count(old) != 1:
+            raise ValueError(f"{name}: header {old!r} not found once")
+        body = body.replace(old, rep)
+    lines = body.split("\n")
+    start = lines.index(r"\midrule") + 1
+    idx = [i for i in range(start, len(lines)) if " & " in lines[i] and lines[i].endswith(r"\\")]
+    rows = {i: lines[i][:-2].strip().split(" & ") for i in idx}
+    ours = lambda label: re.match(r"ICE($|[ ,])", label.strip()) is not None
+    head = lines[start - 2][:-2].strip().split(" & ") if axis == "row" else None
+    if axis == "col":
+        width = len(next(iter(rows.values())))
+        want = {c: spec for c in range(1, width)} if isinstance(spec, str) else (spec or {})
+        for c, how in want.items():
+            vals = {i: _cell_value(r[c], plain) for i, r in rows.items() if r[0].strip() not in refs}
+            vals = {i: v for i, v in vals.items() if v is not None}
+            if len(vals) > 1:
+                best = (max if how == "max" else min)(vals.values())
+                for i, v in vals.items():
+                    if v == best:
+                        rows[i][c] = _bold(rows[i][c])
+    else:
+        systems = [c for c in range(1, len(head)) if "write" not in head[c] and head[c].strip() not in refs]
+        mine = [c for c in systems if ours(head[c])]
+        for i, r in rows.items():
+            vals = {c: _cell_value(r[c], plain) for c in systems}
+            vals = {c: v for c, v in vals.items() if v is not None}
+            if spec and len(vals) > 1:
+                best = (max if spec == "max" else min)(vals.values())
+                for c, v in vals.items():
+                    if v == best:
+                        r[c] = _bold(r[c])
+            for c in mine:
+                r[c] = r"\OursCell " + r[c]
+    for i in idx:
+        mark = r"\OursRow " if axis == "col" and ours(rows[i][0]) else ""
+        ref = r"\midrule" + "\n" if rows[i][0].strip() in refs else ""
+        lines[i] = ref + mark + " & ".join(rows[i]) + r" \\"
+    return "\n".join(lines)
+
+
 def main():
     j = json.loads(SRC.read_text())
     n = build(j)
@@ -684,6 +765,11 @@ def main():
     (SHARED / "numbers.md").write_text("\n".join(md) + "\n")
     tabs = {**tables(n), **appendix_tables(j), "locomo_published": locomo_published_table(n),
             "locomo_4omini": locomo_4omini_table(n)}
+    plain = {k: pl for k, _, pl, _ in n.rows}
+    unknown = set(tabs) - set(MARKS) - {"app_decision", "app_decay"}        # one system only: nothing to compare
+    if unknown:
+        raise ValueError(f"tables without a marking rule: {sorted(unknown)}")
+    tabs = {k: mark_table(k, b, plain) if k in MARKS else b for k, b in tabs.items()}
     for dest in PAPERS:
         if dest.exists():
             shutil.rmtree(dest)

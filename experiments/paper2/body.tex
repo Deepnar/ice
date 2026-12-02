@@ -47,7 +47,7 @@ them~\citep{sonar2026lsrep}; the protocol as run, its measures and the checks on
 the companion paper~\citep{sonar2026answerkey}. The scope is a design fact: eight released synthetic
 histories, five private histories of one person, plain vector search at ICE's own token budget, a 256K
 long-context reader, a no-memory floor and three published memory systems, one answering model and one
-judge of record.
+judge of record. Terms the text uses without defining are listed in \cref{app:terms}.
 
 \paragraph{Contributions.}
 \begin{itemize}[nosep]
@@ -98,29 +98,30 @@ store; any answering model can sit behind it.
 \fbox{\parbox{0.94\linewidth}{%
 \textbf{Read path (before the answer).} message $\rightarrow$ classifier (27 sigmoid outputs over a frozen
 embedder) $\rightarrow$ memory decision (one log-odds rule) $\rightarrow$ retrieval legs (keyword, vector with
-decay, verified facts, procedures, conversation summaries, archived turns for time-scoped questions)
+decay, verified facts, archived turns for time-scoped questions)
 $\rightarrow$ weighted rank fusion $\rightarrow$ reranker $\rightarrow$ token budget $\rightarrow$ prompt
 (standing slots, recent turns, retrieved pieces, the message).\\[3pt]
 \textbf{Write path (after the answer, in the background).} turn stored with its embedding $\rightarrow$
-dense turns kept verbatim, others summarised $\rightarrow$ claim pass: verified fact sentences with speaker,
-quote, date and validity $\rightarrow$ duplicate or replacement check against current facts $\rightarrow$
-procedures extracted.\\[3pt]
-\textbf{Maintenance (on its own schedule).} decay, clustering, reflection, batch summaries, a maintenance
-agent.}}
+claim pass: verified fact sentences with speaker, quote, date and validity $\rightarrow$ duplicate or
+replacement check against current facts.\\[3pt]
+\textbf{Maintenance (on its own schedule).} decay, topic clustering, reflection (writes the standing slots), a
+maintenance agent (settles open fact conflicts and duplicate entities).}}
 \caption{ICE v3 in one pass. Every retrieved piece carries the turns it came from.}\label{fig:ice}
 \end{figure}
 
-\paragraph{Data model.} Each turn is stored as an episodic record with its text, time and embedding. The
-guiding rule is that memory is earned: a turn dense enough to matter is kept verbatim for retrieval, and the
-rest is summarised by the background model. A second store, the \emph{codex}, holds facts: one
+\paragraph{Data model.} Each turn is stored as an episodic record with its text, time, embedding and a decay
+score. The score falls with time and rises each time the turn is shown to the model; vector search multiplies
+similarity by it, and a turn whose score falls low enough is archived and later moved to cold storage, where
+questions about a past time can still find it. A second store, the \emph{codex}, holds facts: one
 self-contained sentence per fact, written by the background model, resting on an exact quote from the turns
 it came from, with a speaker, a date and a validity, for example \emph{``[Fact; user, asserted; 2025-01-15;
 current] The user said they moved to Lisbon in March.''} Subjects and objects stay in the source's own words;
-there is no fixed vocabulary of relations. Procedures (how the user likes things done), standing memory
-slots, conversation summaries and archived turns complete the stores.
+there is no fixed vocabulary of relations. \emph{Standing slots} are a few short notes shown in every prompt:
+what the conversation is currently about and what is still open.
 
-\paragraph{Write path.} After each reply, a background stage decides whether the turn is kept verbatim or
-summarised, then runs one claim pass that produces both summary claims and fact sentences. Each claim must
+\paragraph{Write path.} After each reply, a background stage runs one claim pass over the turn that produces
+fact sentences. (It also writes summaries of turns that are not dense; the evaluated system's reads use the
+original turns, since reading summaries instead lowered accuracy in development.) Each claim must
 quote its source window, name a speaker present in it, and be entailed by it under a natural-language
 inference check. A new fact is compared with the current facts of the same speaker that share an entity or
 sit nearest in meaning; the background model answers two questions---same information? can both be true
@@ -135,8 +136,9 @@ threshold. When the rule says no, ICE still searches and admits the result if th
 reaches even odds, so the decision rests on what memory holds rather than on how the question is worded.
 Standing slots and recent turns are included on every turn regardless.
 
-\paragraph{Retrieval and the budget.} The retrieval legs run in parallel, are fused by weighted reciprocal
-rank fusion, adjusted for keyword overlap, recency and session diversity, deduplicated, and reranked. The
+\paragraph{Retrieval and the budget.} The retrieval legs (a \emph{leg} is one way of searching a store:
+keyword search~\citep{robertson2009bm25}, vector search, facts, archived turns) run in parallel, are fused by
+weighted reciprocal rank fusion~\citep{cormack2009rrf}, adjusted for keyword overlap, recency and session diversity, deduplicated, and reranked. The
 prompt is then filled to a token budget derived from the model's actual window (three quarters of it,
 between 4{,}000 and 40{,}000 tokens), counted with one tokenizer across every block, and stopped early once
 the question's evidence is covered. Blocks are ordered so the stable prefix of the prompt stays the same
@@ -145,8 +147,8 @@ across turns.
 \paragraph{What v3 rebuilt after v2's audit.} The execution audit of ICE v2 found procedure retrieval
 raising an error and returning nothing, the document and batch-summary stores empty, timeline retrieval
 never asked for, the knowledge graph's usefulness unestablished, and keyword search harmful until rank
-fusion was added~\citep{sonar2026lsrep}. v3 rebuilt each of these. Procedures are now retrieved on every
-turn under their own confidence and trigger gates. The entity--relation graph was replaced by the verified
+fusion was added~\citep{sonar2026lsrep}. v3 rebuilt each of these, and then kept only what development
+measurements supported (below). The entity--relation graph was replaced by the verified
 fact sentences above, and its timeline by showing a current fact's replaced predecessor inline. Every leg
 is fused into one ranked list and reranked. The memory decision, which in v2 forced retrieval from four
 separate places, is one rule. The budget is measured with one tokenizer against the window the model
@@ -163,8 +165,11 @@ fewer facts. Reconciling a new fact with an old one was right on 88 of 99 real p
 replacements in 94. Before one tokenizer counted everything, the old estimate overcounted plain prose by
 20\% and undercounted ICE's own date-stamped format by a factor of 1.68.
 
-\paragraph{Frozen for the test.} The evaluated system is the tagged freeze \texttt{v3-z3-freeze}, with every
-part on and its defaults unchanged. The full design, with every setting and its default, is in the companion
+\paragraph{Frozen for the test.} The evaluated system is the tagged freeze \texttt{v3-z3-freeze} with its
+shipped defaults. Parts that did not earn a place in development are switched off in those defaults and
+reached no evaluated prompt: learned procedures, turn summaries in place of the turns, batch and conversation
+summaries, and automatic scoping to topic clusters. What did reach the prompts is recent turns, standing
+slots, and pieces from keyword search, vector search, the fact store and archived turns. The full design, with every setting and its default, is in the companion
 architecture reference.
 
 \section{The pre-registered evaluation}\label{sec:eval}
@@ -187,7 +192,9 @@ exact test~\citep{mcnemar1947} with a bootstrap interval over question families 
 correction~\citep{holm1979}. A difference smaller than the suite can detect is reported as \emph{no
 detectable difference}. Hallucination rates are tested for non-inferiority against plain vector search. SCA
 depends on a claim check that the companion paper found to over-flag; it is reported as an estimate within a
-band~\citep[\S5]{sonar2026answerkey}.
+band~\citep[\S5]{sonar2026answerkey}. In the results tables ICE's rows are shaded and the best value of a column
+is bold, whichever system holds it (the lowest where an arrow points down); bold marks the highest number, not a
+tested difference, and is left out of tables beside other papers' published numbers.
 
 \paragraph{Deviations.} Every change after the freeze is dated in the companion paper's revision
 table~\citep{sonar2026answerkey}; those that touch this test are a memory system's baseline re-run after a
@@ -209,7 +216,10 @@ per answer.}\label{tab:lsrep-main}
 suite can detect: no detectable difference. On the private suite the order of the two baselines reverses:
 ICE is \R{pt-priv-acc-vector-diff} points above plain vector search (\R{pt-priv-acc-vector-ci}, a win) and
 \R{pt-priv-acc-long-diff} above long context (\R{pt-priv-acc-long-ci}), below the \R{pt-priv-acc-long-detect}
-points detectable.
+points detectable. These differences are means over question families, each family counted once however often
+it is asked, while \cref{tab:lsrep-main} and the exact test count every question; they therefore need not equal
+the subtraction of two table entries, and the interval against plain vector search on the synthetic suite excludes
+zero where the exact test does not (Holm $p$ \R{pt-syn-acc-vector-p}).
 
 On SCA as judged---every flagged claim counted as invented---ICE shows no detectable difference from either
 baseline on the synthetic suite (\R{pt-syn-scajudged-long-diff} against long context,
@@ -254,7 +264,7 @@ long context and \R{beamtok500k-fullhistory} for the whole history; on LongMemEv
 On LongMemEval~\citep{wu2025longmemeval}, judged by its own prompt, ICE answers \R{lme-ice}\% of the 100
 questions run, plain vector search \R{lme-vector}\%, the full history \R{lme-fullctx}\%, and the benchmark's
 oracle setting with only the evidence sessions \R{lme-oracle}\%. On LoCoMo~\citep{maharana2024locomo}, under
-Mem0's protocol, ICE scores \R{locomo-j-ice} J with \R{locomo-tok-ice} prompt tokens and \R{locomo-j-ice2k}
+Mem0's protocol, ICE scores \R{locomo-j-ice} J (the share of answers the judge calls correct) with \R{locomo-tok-ice} prompt tokens and \R{locomo-j-ice2k}
 with a 2K-token memory budget (\R{locomo-tok-ice2k} tokens), against \R{locomo-j-long} for long context and
 \R{locomo-j-vector} for plain vector search. LoCoMo's judge is lenient and part of its key is
 wrong~\citep{dial4812026locomoaudit}, so these scores bound little. LoCoMo's word-overlap scores, F1 and BLEU-1, are near zero for every
@@ -336,8 +346,9 @@ for it (the parts test, against ICE with decay neutral; every part on every meas
 \item \textbf{The memory decision} saves tokens: switched off, prompts grow by \R{loo-gate-tok}, with ACC
   \R{loo-gate-acc-diff}.
 \item \textbf{Keyword search} \R{loo-bm25-acc-diff} (\R{loo-bm25-acc-ci}), \textbf{temporal handling}
-  \R{loo-temporal-acc-diff} and \textbf{maintenance} \R{loo-maintenance-acc-diff}: no detectable change in ACC.
-  Adding the conversation summaries back changes ACC by \R{loo-addback-summaries-acc-diff}, and a
+  (searching the time a question names) \R{loo-temporal-acc-diff} and \textbf{maintenance} (the standing slots and
+  entity merges) \R{loo-maintenance-acc-diff}: no detectable change in ACC.
+  Reading turn summaries again in place of the turns changes ACC by \R{loo-addback-summaries-acc-diff}, and a
   system-prompt sentence asking the model to say when memory does not hold an answer by
   \R{loo-instr-relevance-acc-diff}.
 \item \textbf{Decay} has a cost where it was built to be tested: on S4, the history whose facts are planted
@@ -426,6 +437,28 @@ style and the cost of memory on prompts that need none---are where the next vers
 \bibliography{\PaperBib}
 
 \appendix
+\section{Terms}\label{app:terms}
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}L{3.6cm}L{9.4cm}@{}}\toprule
+Term & Meaning here\\\midrule
+Answering model, judge \emph{of record} & the one model whose answers, and the one judge whose verdicts, every number rests on unless the text names another\\
+BEAM score & BEAM's own score: its judge checks each point a right answer should make; the mean runs from 0 to 1\\
+Decay neutral & ICE read with every turn's decay score held at full, so age lowers nothing\\
+Family & the occurrences of one question asked at different checkpoints; intervals resample families\\
+Flip & a question answered right in one of two matched histories and wrong in the other\\
+History names & S1--S9 synthetic (S8 is S1 written formally; S9 is built to need each part of ICE), A, SW, LAP, ICE2 and B private; what each tests is in the companion paper's Table~2\\
+Memory budget, 2K & the number of tokens of retrieved memory a prompt may hold; \emph{2K} fixes it at 2,000. Recent turns, system prompt and question come on top\\
+Never-said question & a question about something the conversation never mentions; the right answer says so\\
+No-memory control & a prompt that needs no memory, such as general knowledge or small talk\\
+Part & one component of ICE that can be switched off, such as the reranker or the fact store\\
+Reflection & a background pass that rereads recent conversations and rewrites the standing slots\\
+Replay floor & how often answers differ between two identical replays of one history\\
+Topic clustering & a background grouping of turns by topic; not used to choose memory in the evaluated system\\\bottomrule
+\end{tabular}
+\caption{Terms the text uses without defining them where they first appear. LSREP's own terms and measures are
+defined in the companion paper~\citep{sonar2026answerkey}.}
+\end{table}
+
 \section{Every results table}\label{app:tables}
 % Generated by experiments/paper_shared/generate_numbers.py from ALL_RESULTS.json; nothing typed by hand.
 \begin{table}[h]\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/tables/app_acc_history.tex}}
@@ -451,7 +484,7 @@ controls the share where memory was fetched and where the reply was judged worse
 no-memory reply (\%).}\end{table}
 \begin{table}[h]\centering\scriptsize\input{generated/tables/app_decay.tex}
 \caption{Decay on (ICE as it runs) minus decay neutral, paired, on the histories built to test it.}\end{table}
-\begin{table}[h]\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/tables/app_lme_type.tex}}
+\begin{table}[h]\centering\scriptsize\input{generated/tables/app_lme_type.tex}
 \caption{LongMemEval-S by question type: accuracy (\%) under its own judge prompt, questions in parentheses.}\end{table}
 \begin{table}[h]\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/tables/app_locomo_cat.tex}}
 \caption{LoCoMo J (\%) by category, Mem0's protocol.}\end{table}

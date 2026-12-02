@@ -53,7 +53,8 @@ examines it. Its scope is a design fact: a released synthetic suite and five pri
 person, seven conditions---a memory layer (ICE v3, tested in its own right in the companion
 paper~\citep{sonar2026ice}), plain vector search, a 256K long-context reader, a no-memory floor, and three
 published memory systems (Mem0, A-Mem, Graphiti)---and one answering model of record. The systems are test
-cases; the subject is what the protocol shows about them and how far it can be trusted.
+cases; the subject is what the protocol shows about them and how far it can be trusted. Terms the text uses
+without defining are listed in \cref{app:terms}.
 
 \paragraph{Contributions.}
 \begin{itemize}[nosep]
@@ -151,8 +152,8 @@ pipeline without the replay depending on a fresh answer~\citep{sonar2026lsrep}. 
 replay stops, freezes the store, and reads every condition from that same frozen state. Questions never
 write to memory: the state a later checkpoint sees is the state the history alone produced. A question
 never sees a turn after its checkpoint, and its reference never uses one. Each saved read keeps the exact
-prompt the answering model received, every piece it was shown with the turns that piece came from, the
-gate's decision and the prompt's size, so every answer can be traced back to its evidence.
+prompt the answering model received, every piece of memory it was shown with the turns that piece came from,
+the system's decision whether to fetch memory, and the prompt's size, so every answer can be traced back to its evidence.
 
 \paragraph{Other memory systems} (exact set-up in \cref{app:systems}; every model in \cref{tab:models}) are run through the same checkpoints by a harness that ingests up to a
 checkpoint, searches that checkpoint's questions, and continues: each system ingests through its own write
@@ -235,7 +236,7 @@ final run. No private turn or question text appears in this paper.
 
 \subsection{Questions and the moving answer key}\label{sec:questions}
 \paragraph{Synthetic questions} are computed from the plan. A family is first asked once its supporting turn
-has left the recent window; a fact that changes is asked both before and after the change, so the right
+has left the recent turns every prompt shows; a fact that changes is asked both before and after the change, so the right
 answer differs between the two; every fact-like family is asked again at least 150 turns later, and some a
 third time after the longest gap; S4 asks at roughly 100, 300, 600 and 1,000 turns after planting. A few
 occurrences fall before a fact is first said, where the right answer is that it has not been mentioned.
@@ -272,7 +273,8 @@ whether that memory harms an answer.
 \subsection{Conditions}\label{sec:conditions}
 Every condition answers the same questions with the same answering model, from the same frozen state:
 \begin{itemize}[nosep]
-\item \textbf{The system under test as it runs} (for ICE: every part on, as shipped).
+\item \textbf{The system under test as it runs} (for ICE: its shipped defaults, with the parts its development
+  had switched off left off).
 \item \textbf{Plain vector search}: embedding search over the turns, at the system's
   own token budget---the retrieval baseline the budget makes fair.
 \item \textbf{Long context}: the newest 256K tokens of the history, in time order,
@@ -286,8 +288,9 @@ Every condition answers the same questions with the same answering model, from t
   added one at a time from plain vector search.
 \end{itemize}
 LoCoMo~\citep{maharana2024locomo} is run beside LSREP as a bridge to the field, the way the field runs
-it---Mem0's protocol, scored by J, F1 and BLEU-1 on categories 1--4---and never mixed with LSREP's
-numbers. Answers use LSREP's answer prompt, the same for every condition, so they are long: a median of
+it---Mem0's protocol, scored by J (the share of answers a language-model judge calls correct), F1 and BLEU-1
+(word overlap with the key) on categories 1--4 (single-hop, multi-hop, temporal and open-domain questions; the
+adversarial fifth is left out, as the field does)---and never mixed with LSREP's numbers. Answers use LSREP's answer prompt, the same for every condition, so they are long: a median of
 \R{locomo-answer-words} words against the key's \R{locomo-gold-words}. Mem0's evaluation asks the answering
 model for under 5--6 words~\citep{mem02025evaluation}, which its word-overlap scores, F1 and BLEU-1, assume.
 Here they come out near zero for every system (F1 \R{locomo-f1-amem} to \R{locomo-f1-ice}) and are not
@@ -352,12 +355,16 @@ questions, keys and conversations are released, so anyone can inspect them) and 
 real-world check. Questions are pooled within a suite, with families resampled within their history. Each
 question is a paired yes/no outcome across two conditions: McNemar's exact test~\citep{mcnemar1947} and a
 bootstrap interval over question families, with Holm--Bonferroni correction~\citep{holm1979} across a
-suite's primary tests. A win is an interval that excludes zero in the system's favour after correction; a
+suite's primary tests. The reported difference of a primary test is the mean over families, each counted once
+however often it is asked, and the interval is of that mean; the exact test and the accuracies in the tables
+count every question. The two weightings differ, so a primary test's difference need not equal the subtraction
+of two table entries. Exploratory comparisons report the per-question difference, with families resampled whole. A win is an interval that excludes zero in the system's favour after correction; a
 loss is reported as plainly. Before running, each suite states the smallest difference its question count
 can detect; a smaller difference is reported as \emph{no detectable difference}, never as a tie. The
 hallucination rates are tested for non-inferiority: not worse than plain vector search's by more than two
 points. Each conversation is then examined under the aspect it was built to test, without a verdict of
-its own.
+its own. In the results tables the best value of a column is bold, whichever system holds it (the lowest where an
+arrow points down); bold marks the highest number, not a tested difference.
 
 \subsection{Pre-registration}\label{sec:prereg}
 Every choice above---data, conditions, measures, tests, detectable differences and handling rules---was
@@ -491,8 +498,8 @@ Spark 1.2 and the judge Muse Spark 1.3, both at temperature 0.
 
 \subsection{Repeating the run}\label{sec:inst-repeat}
 S1 was replayed and answered twice from scratch. ACC moved by \R{runtorun-ice-acc} points for ICE,
-\R{runtorun-vector-acc} for plain vector search and \R{runtorun-long-acc} for long context. SCA as judged
-moved more: \R{runtorun-vector-scajudged} points for plain vector search and \R{runtorun-long-scajudged} for
+\R{runtorun-vector-acc} for plain vector search and \R{runtorun-long-acc} for long context. SCA as judged (every flagged claim counted as
+invented) moved more: \R{runtorun-vector-scajudged} points for plain vector search and \R{runtorun-long-scajudged} for
 long context. The part that moves is the claim check (\cref{sec:inst-claims}).
 
 \subsection{A judge from another family, and a second answering model}\label{sec:inst-judges}
@@ -616,10 +623,10 @@ family agreed with it on \R{crossjudge-agree}\% of the answers it re-graded (\cr
 different answering models, judges and prompts, or do not name them.
 
 \paragraph{The protocol held, the system fixed.} Under LongMemEval's own answer prompt, GPT-4o-mini answering
-and the benchmark's official judge (GPT-4o), ICE scores \R{lmeoff-ice} on FINAL's 100 LongMemEval questions,
-where FINAL's frame (ICE's own prompt, Muse Spark 1.2 answering, LongMemEval's judge prompts run by Muse
+and the benchmark's official judge (GPT-4o), ICE scores \R{lmeoff-ice} on the 100 LongMemEval questions this
+study ran, where this study's own frame (ICE's prompt, Muse Spark 1.2 answering, LongMemEval's judge prompts run by Muse
 Spark 1.3) scored \R{lme-ice}. Under Mem0's LoCoMo protocol with GPT-4o-mini answering and judging, ICE
-scores \R{lj-4omini-ice} J, where FINAL's frame scored \R{locomo-j-ice}. The LoCoMo change bundles the
+scores \R{lj-4omini-ice} J, where this study's own frame scored \R{locomo-j-ice}. The LoCoMo change bundles the
 answering model, the prompt, the judge and the recent turns left out of the short-answer prompt; this study
 does not split it among them. A memory budget acts differently per benchmark too: at 2,000 tokens ICE's
 LoCoMo J is \R{lj-4omini-ice2k} and its LongMemEval accuracy \R{lmeoff-ice2k}.
@@ -741,6 +748,24 @@ near zero because the answers are long (\cref{sec:conditions}).}\label{tab:locom
 \end{table}
 
 \input{appendix_setup.tex}
+
+\section{Terms}\label{app:terms}
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}L{3.4cm}L{9.6cm}@{}}\toprule
+Term & Meaning here\\\midrule
+Answering model, judge \emph{of record} & the one model whose answers, and the one judge whose verdicts, every number rests on unless the text names another\\
+Exploratory & decided or analysed after the results were opened; never one of the primary tests\\
+Flag & a claim the claim check calls invented\\
+Frame & everything in a prompt that is not memory: the system prompt, the recent turns and the question\\
+Memory budget & the number of tokens of retrieved memory a prompt may hold; the frame comes on top of it\\
+Mem0's protocol & the LoCoMo evaluation Mem0 released: its judge prompt, its F1 and BLEU-1 code, categories 1--4\\
+Pair & one question answered under two conditions and compared\\
+Revision & a dated change to the pre-registration (\cref{tab:revisions})\\
+Suite & the synthetic histories S1--S7 and S9 together, or the private histories together\\\bottomrule
+\end{tabular}
+\caption{Terms the text uses without defining them where they first appear. The histories are in
+\cref{tab:histories} and the measures in \cref{tab:measures}.}
+\end{table}
 
 \section{Condition names in the released code}\label{app:names}
 \begin{table}[h]\centering\small
