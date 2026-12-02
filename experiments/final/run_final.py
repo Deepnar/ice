@@ -571,6 +571,34 @@ def official_stages():
                         call("locomo-j"))], "files", needs=("dry-official",))]
 
 
+def locomo_41mini_stages():
+    """Pre-registration revision 27 (maintainer 2026-12-02, before any result): ICE's LoCoMo 2K prompts (revision
+    23's zep prompts, byte for byte) answered by GPT-4.1-mini and judged by Mem0's J with GPT-4.1-mini — the
+    answering model of the 2026 LoCoMo rows above 90. 2K condition only (the full budget is ~24M tokens). Free
+    allowance only: the guard pauses at each day's cap, so it spans the reset. Dry group first (5 + 5 calls)."""
+    from experiments.final import locomo_short as LS
+    from experiments.final import official_judges as OJ
+    script = "experiments/final/official_judges.py"
+    run = ROOT / "logs/final-run-main"
+    call = lambda *a: (lambda: subprocess.run([sys.executable, script, *a], cwd=ROOT, check=True))
+    sids = [k.removeprefix("LOCOMO-") for k in LOCOMO]
+    dry = [Once("prep-locomo-41mini-dry", "LoCoMo GPT-4.1-mini dry run: 5 2K prompts", [OJ.DRY41 / "build.json"],
+                call("locomo41-dry-build")),
+           Z.Answers("LOCOMO-41mini-dry", key="cloud-answers-LOCOMO-zep41mini-dry", title="answers LoCoMo GPT-4.1-mini dry",
+                     units_key=OJ.DRY41.name, needs=("prep-locomo-41mini-dry",), planned=5, answerer="gpt41mini",
+                     conditions=("full_b2000",)),
+           Once("locomo-j-41mini-dry", "LoCoMo J GPT-4.1-mini dry run", [run / "locomo-j-zep41mini-gpt41mini-dry5" / "report.json"],
+                call("locomo-j", "--setup", "41mini", "--dry", "5"))]
+    answers = [Z.Answers(f"LOCOMO-41mini-{s}", key=LS.answers_dir(s, "zep41mini").name,
+                         title=f"answers LoCoMo GPT-4.1-mini {s}", units_key=LS.short_dir(s, "zep41mini").name,
+                         planned=154, answerer="gpt41mini", conditions=("full_b2000",)) for s in sids]
+    judge = Once("locomo-j-41mini", "LoCoMo J, GPT-4.1-mini judge", [run / "locomo-j-zep41mini-gpt41mini" / "report.json"],
+                 call("locomo-j", "--setup", "41mini"))
+    return [Group("dry-locomo-41mini", "LoCoMo GPT-4.1-mini dry run: 5 answers, 5 J (OpenAI)", dry, "steps"),
+            Group("locomo-41mini", "LoCoMo 2K: GPT-4.1-mini answers, then GPT-4.1-mini J (OpenAI, free days)",
+                  answers + [judge], "steps", needs=("dry-locomo-41mini",))]
+
+
 def recheck_stages():
     """`recheck-claims-sample` (the human sample, then its validation), then `recheck-claims` — every
     LSREP grade folder of FINAL and Z4, one member each, gated on the validation."""
@@ -1401,6 +1429,7 @@ def final_stages(limit=None):
     cloud += locomo_4omini_dry() + locomo_short_stages("zep4omini", answerer="gpt4omini")
     cloud += local_2k_stages(replays, asks_of)
     cloud += official_stages()
+    cloud += locomo_41mini_stages()
     return out + local + cloud
 
 

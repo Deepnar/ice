@@ -42,6 +42,8 @@ Z2_PROFILES = {
     "gpt4omini-lme": PROFILES["openai-gpt-4o-mini"],   # LongMemEval's reader settings (answers.py cap 800)
     "gpt4omini-json": PROFILES["openai-gpt-4o-mini"],  # Mem0's LoCoMo J judge: JSON mode (llm_judge.py)
     "gpt4o-judge": PROFILES["openai-gpt-4o-2024-08-06"],  # LongMemEval's official judge
+    "gpt41mini": PROFILES["openai-gpt-4.1-mini-2025-04-14"],       # revision 27: LoCoMo answers
+    "gpt41mini-json": PROFILES["openai-gpt-4.1-mini-2025-04-14"],  # revision 27: Mem0's J, judged by GPT-4.1-mini
     "haiku": ProviderProfile(name="opencode-haiku55", endpoint="chat_completions", model="claude-haiku-5-5",
                              base_url_env="PROBE_API_BASE_URL", api_key_env="PROBE_API_KEY",
                              supports_temperature=False),
@@ -365,7 +367,7 @@ def _text_generator(role, key=None):
         client = OpenAI(base_url=prof.resolved_base_url(), api_key=key,
                         timeout=prof.timeout_seconds, max_retries=prof.max_retries)
     gen = TextGenerator(prof, client=client)
-    if role == "gpt4omini-json":                      # Mem0's llm_judge.py: response_format json_object
+    if role in ("gpt4omini-json", "gpt41mini-json"):  # Mem0's llm_judge.py: response_format json_object
         from openai import OpenAI as _OpenAI
         gen.client = _Injecting(gen.client or _OpenAI(base_url=prof.resolved_base_url(), api_key=prof.resolved_api_key(),
                                                       timeout=prof.timeout_seconds, max_retries=prof.max_retries),

@@ -57,7 +57,8 @@ PROMPT = "\n# Question: \n{QUESTION}\n\n# Context: \n{CONTEXT}\n\n# Short answer
 # converts relative dates and asks for under 5-6 words. Revision 23, second run (maintainer 2026-12-02).
 ZEP_FILE = Path(__file__).with_name("mem0_answer_prompt_zep.txt")
 ZEP_SHA256 = "95b8170c30bb86f0e6819cd4846e6e3cd24c9a82030f90dbe36c880b522b92fc"
-VARIANTS = ("rag", "zep", "zep4omini")   # zep4omini: the zep prompts, answered by GPT-4o-mini
+VARIANTS = ("rag", "zep", "zep4omini", "zep41mini")   # zep4omini / zep41mini: the zep prompts, answered by
+REANSWERS_ZEP = ("zep4omini", "zep41mini")             # GPT-4o-mini / GPT-4.1-mini (revisions 23, 27)
 SHARDS = 8                                            # cache sessions per conversation (see build)
 
 
@@ -93,7 +94,7 @@ def read_dir(sid):
 
 
 def short_dir(sid, variant="rag"):
-    prompts = "zep" if variant == "zep4omini" else variant     # the third run re-answers the zep prompts as built
+    prompts = "zep" if variant in REANSWERS_ZEP else variant   # re-answers of the zep prompts, as built
     return RUN / (f"short-read-LOCOMO-{sid}" if prompts == "rag" else f"short-read-LOCOMO-{prompts}-{sid}")
 
 
@@ -111,10 +112,10 @@ def _without_session(unit):
 
 
 def build(sid, variant="rag"):
-    """(zep4omini builds nothing new: it reuses the zep prompts, so both answerers see the same bytes.)
+    """(zep4omini / zep41mini build nothing new: they reuse the zep prompts, so every answerer sees the same bytes.)
     Writes one short-answer unit per saved ICE read (question asks only), same file name and ask, the
     prompt replaced. Returns counts. Refuses to overwrite a unit whose content would differ."""
-    if variant == "zep4omini":
+    if variant in REANSWERS_ZEP:
         variant = "zep"
     src, dst = read_dir(sid), short_dir(sid, variant)
     if not src.exists():

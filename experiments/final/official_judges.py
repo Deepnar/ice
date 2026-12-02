@@ -347,13 +347,33 @@ def _accuracy(rows):
                 by_type={k: dict(n=len(v), accuracy=round(statistics.fmean(v), 4)) for k, v in sorted(by.items())})
 
 
-def locomo_items():
+# LoCoMo J setups: answers (a locomo_short variant) -> judge role -> output folder. "4omini" is revision 26's
+# run; "41mini" revision 27's (GPT-4.1-mini answers the 2K condition, GPT-4.1-mini judges).
+J_SETUPS = {"4omini": ("zep4omini", "gpt4omini-json", "locomo-j-official"),
+            "41mini": ("zep41mini", "gpt41mini-json", "locomo-j-zep41mini-gpt41mini")}
+DRY41 = RUN / "short-read-LOCOMO-zep41mini-dry"      # 5 of conv-26's 2K zep prompts, byte for byte
+
+
+def build_dry41(n=5):
+    from experiments.final import locomo_short as LS
+    src = sorted((LS.short_dir("conv-26", "zep") / "units" / "full_b2000").glob("*.json"))[:n]
+    for path in src:
+        out = DRY41 / "units" / "full_b2000" / path.name
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(path.read_bytes())
+    (DRY41 / "build.json").write_text(json.dumps(dict(policy=POLICY, units=len(src)), indent=1) + "\n")
+    return dict(units=len(src))
+
+
+def locomo_items(variant="zep4omini", dry=False):
     from experiments.final import locomo_short as LS
     from experiments.locomo.grade import contexts
-    for sid in LOCOMO_SIDS:
+    for sid in (("conv-26",) if dry else LOCOMO_SIDS):
         occ = {f"{o['family']}@{o['checkpoint_turn']}#{o['repeat_index']}": o
                for o in json.loads((ROOT / f"logs/final-locomo/{sid}/occurrences.json").read_text())}
-        for unit, answer in contexts(LS.short_dir(sid, "zep4omini"), LS.answers_dir(sid, "zep4omini")):
+        units, answers = ((DRY41, RUN / "cloud-answers-LOCOMO-zep41mini-dry") if dry
+                          else (LS.short_dir(sid, variant), LS.answers_dir(sid, variant)))
+        for unit, answer in contexts(units, answers):
             o = occ.get(unit["ask"]["id"])
             if o is None:
                 raise SystemExit(f"{sid}: no LoCoMo occurrence for {unit['ask']['id']}")
@@ -361,16 +381,17 @@ def locomo_items():
                 yield f"{sid}|{unit['condition']}|{unit['ask']['id']}", unit["condition"], o, answer["text"]
 
 
-def locomo_j(dry=None):
+def locomo_j(dry=None, setup="4omini"):
     from experiments.locomo.grade import J_PROMPT, label
     from experiments.z2.profiles import generator
-    out = RUN / ("locomo-j-official" + (f"-dry{dry}" if dry else ""))
+    variant, role, name = J_SETUPS[setup]
+    out = RUN / (name + (f"-dry{dry}" if dry else ""))
     store = out / "j.jsonl"
     done = _durable(store)
-    items = list(locomo_items())[: dry or None]
+    items = list(locomo_items(variant, dry=bool(dry) and setup == "41mini"))[: dry or None]
     jobs = [i for i in items if i[0] not in done]
     if jobs:
-        judge = generator("gpt4omini-json")
+        judge = generator(role)
 
         def one(job):
             key, cond, o, text = job
@@ -381,8 +402,8 @@ def locomo_j(dry=None):
                         **_usage(result))
         _run_jobs(jobs, store, one)
     rows = list(_durable(store).values())
-    report = dict(policy=POLICY, judged=len(rows), by_condition={})
-    for cond in ("full_default", "full_b2000"):
+    report = dict(policy=POLICY, setup=setup, answers=variant, judge=role, judged=len(rows), by_condition={})
+    for cond in sorted({r["condition"] for r in rows}):
         g = [r for r in rows if r["condition"] == cond and r["j"] is not None]
         by = defaultdict(list)
         for r in g:
@@ -421,7 +442,8 @@ def tokens():
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("action", choices=("lme-reread", "lme-reread-child", "lme-build", "lme-judge", "locomo-j",
-                                           "tokens"))
+                                           "locomo41-dry-build", "tokens"))
+    parser.add_argument("--setup", choices=tuple(J_SETUPS), default="4omini", help="LoCoMo J: answers + judge")
     parser.add_argument("--mode", choices=tuple(REREAD), default="rescue")
     parser.add_argument("--database")
     parser.add_argument("--questions", nargs="*")
@@ -430,7 +452,8 @@ def main():
     if args.action == "lme-reread-child":
         return reread_child(args.mode, args.database, args.questions)
     fn = {"lme-reread": lambda: reread(args.mode, args.questions), "lme-build": lambda: lme_build(args.dry),
-          "lme-judge": lambda: lme_judge(args.dry), "locomo-j": lambda: locomo_j(args.dry), "tokens": tokens}
+          "lme-judge": lambda: lme_judge(args.dry),
+          "locomo-j": lambda: locomo_j(args.dry, args.setup), "locomo41-dry-build": build_dry41, "tokens": tokens}
     print(json.dumps(fn[args.action](), indent=1))
     return 0
 

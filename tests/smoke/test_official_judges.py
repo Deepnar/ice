@@ -65,3 +65,13 @@ def test_guard_wraps_only_openai_roles(monkeypatch):
     monkeypatch.setattr(P, "_text_generator", lambda role, key=None: SimpleNamespace(generate=lambda *a, **k: None))
     P.generator("gpt4omini-lme")
     assert seen == ["gpt4omini-lme"]
+
+
+def test_gpt41mini_run_reuses_the_zep_prompts_and_its_own_folders():
+    from experiments.final import locomo_short as L
+    assert P.profile("gpt41mini").model == P.profile("gpt41mini-json").model == "gpt-4.1-mini-2025-04-14"
+    assert P.free_group("gpt-4.1-mini-2025-04-14") == "mini"
+    assert L.short_dir("conv-26", "zep41mini") == L.short_dir("conv-26", "zep")      # the same prompt bytes
+    assert L.answers_dir("conv-26", "zep41mini") != L.answers_dir("conv-26", "zep4omini")
+    assert O.J_SETUPS["41mini"][:2] == ("zep41mini", "gpt41mini-json")
+    assert O.J_SETUPS["4omini"][2] == "locomo-j-official"                           # revision 26's folder unchanged
