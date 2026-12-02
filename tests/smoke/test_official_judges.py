@@ -51,7 +51,7 @@ def test_free_guard_counts_real_usage_and_pauses_before_the_quota(tmp_path, monk
     guarded.generate(msg, max_output_tokens=10)
     day = json.loads((tmp_path / "ledger.json").read_text())
     assert list(day.values())[0]["large"] == 802             # prompt + completion, as reported
-    with pytest.raises(ProviderAccessError) as exc:          # 802 + 110 > 850: the third call is not sent
+    with pytest.raises(ProviderAccessError) as exc:          # 802 + 110 > 900: the third call is not sent
         guarded.generate(msg, max_output_tokens=10)
     assert exc.value.kind == "usage" and len(calls) == 2
     gen2, calls2 = _fake(1)                                  # the mini group has its own count

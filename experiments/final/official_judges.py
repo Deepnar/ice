@@ -1,6 +1,6 @@
 """Official-protocol checks on public benchmarks (maintainer 2026-12-02; post-FINAL, ICE only; pre-registration
 revision 26). OpenAI calls go through profiles' free-allowance guard: a call that would take the day's use of the
-shared public-benchmark project past 85% of its free quota waits for the 00:00 UTC reset instead of paying.
+shared public-benchmark project past 90% of its free quota waits for the 00:00 UTC reset instead of paying.
 
 LongMemEval-S, FINAL's 100-question stratified slice, ICE only, ONE official lane:
   * answer prompt: LongMemEval's own recommended reader, verbatim (src/generation/run_generation.py, reading
@@ -58,7 +58,7 @@ LME_READER = ("I will give you several history chats between you and a user. Ple
               "the relevant chat history. Answer the question step by step: first extract all the relevant "
               "information, and then reason over the information to get the answer.\n\n\nHistory Chats:\n\n{}\n\n"
               "Current Date: {}\nQuestion: {}\nAnswer (step by step):")
-JUDGE_WORKERS = 4
+JUDGE_WORKERS = max(1, min(32, int(os.environ.get("ICE_JUDGE_WORKERS", "4"))))   # calls side by side
 
 
 def evidence(messages):
