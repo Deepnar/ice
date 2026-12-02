@@ -380,18 +380,29 @@ def _text_generator(role, key=None):
 
 
 # OpenAI's free daily allowance for traffic shared with OpenAI (maintainer's public-benchmark project,
-# 2026-12-02): 250K tokens/day for the large group (gpt-4o …), 2.5M for the mini group (gpt-4o-mini …),
-# reset 00:00 UTC; a request that would cross the day's quota is billed IN FULL. The guard keeps every
-# OpenAI call inside FREE_SHARE of the quota by counting tokens per UTC day in a ledger shared by all
-# processes; a call that would cross it raises a usage-limit error, which `retrying` waits out (QUOTA_WAIT)
-# until the day resets — the run pauses, never pays.
+# 2026-12-02): 250K tokens/day for the large group (gpt-4o …), 2.5M for the mini group (gpt-4o-mini,
+# gpt-4.1-mini …), reset 00:00 UTC; a request that would cross the day's quota is billed IN FULL, at the
+# normal rate. The guard counts tokens per UTC day in a ledger shared by all processes and keeps every call
+# inside FREE_SHARE of the quota; past it a call is PAID, allowed only while the run's total paid estimate
+# stays within ICE_OPENAI_PAID_USD (default 0: never pay) — otherwise it raises a usage-limit error, which
+# `retrying` waits out (QUOTA_WAIT) until the day resets. Paid spend is a running total, never reset.
 FREE_QUOTA = {"large": 250_000, "mini": 2_500_000}
 FREE_SHARE = 0.98
 FREE_LEDGER = ROOT / "logs" / "openai-free-ledger.json"
+# USD per 1M tokens (input, output), OpenAI's price page as the maintainer showed it 2026-12-02. A model not
+# listed is never paid for.
+PRICES = {"gpt-4.1-mini-2025-04-14": (0.40, 1.60), "gpt-4o-mini": (0.15, 0.60), "gpt-4o-2024-08-06": (2.50, 10.00)}
 
 
 def free_group(model):
     return "mini" if "mini" in model or "nano" in model else "large"
+
+
+def paid_budget():
+    try:
+        return max(0.0, float(os.environ.get("ICE_OPENAI_PAID_USD", "0")))
+    except ValueError:
+        return 0.0
 
 
 def _free_guard(gen, role):
@@ -400,9 +411,10 @@ def _free_guard(gen, role):
     from experiments.lme.cloud_provider import ProviderAccessError
     prof = profile(role)
     group = free_group(prof.model)
+    price = PRICES.get(prof.model)
     real = gen.generate
 
-    def ledger(update=None):
+    def ledger(tokens=None, paid=None):
         FREE_LEDGER.parent.mkdir(parents=True, exist_ok=True)
         with open(FREE_LEDGER, "a+") as fh:
             fcntl.flock(fh, fcntl.LOCK_EX)
@@ -410,22 +422,29 @@ def _free_guard(gen, role):
             raw = fh.read()
             data = json.loads(raw) if raw.strip() else {}
             day = _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%d")
-            used = data.get(day, {}).get(group, 0)
-            if update is not None:
-                data.setdefault(day, {})[group] = used + update
+            used, spent = data.get(day, {}).get(group, 0), data.get("paid_usd", 0.0)
+            if tokens is not None:
+                data.setdefault(day, {})[group] = used + tokens
+                if paid is not None:
+                    data["paid_usd"] = round(spent + paid, 6)
                 fh.seek(0)
                 fh.truncate()
                 fh.write(json.dumps(data, indent=1))
-            return used
+            return used, spent
 
     def generate(messages, **kwargs):
-        estimate = sum(len(m.get("content") or "") for m in messages) // 3 + int(kwargs.get("max_output_tokens") or 0)
-        if ledger() + estimate > FREE_QUOTA[group] * FREE_SHARE:
+        prompt_est = sum(len(m.get("content") or "") for m in messages) // 3
+        out_max = int(kwargs.get("max_output_tokens") or 0)
+        used, spent = ledger()
+        paid = used + prompt_est + out_max > FREE_QUOTA[group] * FREE_SHARE
+        if paid and (price is None or spent + (prompt_est * price[0] + out_max * price[1]) / 1e6 > paid_budget()):
             raise ProviderAccessError(prof.name, "usage", None,
-                                      f"free daily {group} allowance would be exceeded; pausing until 00:00 UTC")
+                                      f"free daily {group} allowance used and paid budget ${paid_budget():.2f} "
+                                      f"(${spent:.4f} spent) would be exceeded; pausing until 00:00 UTC")
         result = real(messages, **kwargs)
         usage = result.usage if isinstance(result.usage, dict) else {}
-        ledger((usage.get("prompt_tokens") or 0) + (usage.get("completion_tokens") or 0))
+        n_in, n_out = usage.get("prompt_tokens") or 0, usage.get("completion_tokens") or 0
+        ledger(n_in + n_out, (n_in * price[0] + n_out * price[1]) / 1e6 if paid else None)
         return result
     gen.generate = generate
     return gen

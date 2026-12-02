@@ -75,3 +75,29 @@ def test_gpt41mini_run_reuses_the_zep_prompts_and_its_own_folders():
     assert L.answers_dir("conv-26", "zep41mini") != L.answers_dir("conv-26", "zep4omini")
     assert O.J_SETUPS["41mini"][:2] == ("zep41mini", "gpt41mini-json")
     assert O.J_SETUPS["4omini"][2] == "locomo-j-official"                           # revision 26's folder unchanged
+
+
+def test_paid_budget_spends_only_past_the_free_cap_and_never_past_the_budget(tmp_path, monkeypatch):
+    from experiments.lme.cloud_provider import ProviderAccessError
+    monkeypatch.setattr(P, "FREE_LEDGER", tmp_path / "ledger.json")
+    monkeypatch.setattr(P, "FREE_QUOTA", {"large": 1000, "mini": 1000})
+    monkeypatch.setattr(P, "PRICES", {"gpt-4.1-mini-2025-04-14": (400_000.0, 1_600_000.0)})   # $0.40 per token
+    monkeypatch.setenv("ICE_OPENAI_PAID_USD", "1000")
+    gen, calls = _fake(400)                                   # 400 prompt + 1 completion per call
+    guarded = P._free_guard(gen, "gpt41mini")
+    msg = [{"role": "user", "content": "x" * 600}]           # estimate 200 + 10
+    guarded.generate(msg, max_output_tokens=10)              # free (0 + 210 <= 980)
+    guarded.generate(msg, max_output_tokens=10)              # free (401 + 210 <= 980)
+    assert "paid_usd" not in json.loads((tmp_path / "ledger.json").read_text())
+    guarded.generate(msg, max_output_tokens=10)              # paid: 802 + 210 > 980; est $96, actual $161.6
+    assert json.loads((tmp_path / "ledger.json").read_text())["paid_usd"] == pytest.approx(161.6)
+    with pytest.raises(ProviderAccessError):                 # 161.6 + 96 + ... the next stays inside? est 80+16=96
+        for _ in range(10):
+            guarded.generate(msg, max_output_tokens=10)
+    spent = json.loads((tmp_path / "ledger.json").read_text())["paid_usd"]
+    assert spent <= 1000
+    monkeypatch.setenv("ICE_OPENAI_PAID_USD", "0")
+    gen2, calls2 = _fake(1)
+    with pytest.raises(ProviderAccessError):                 # budget 0: past the free cap nothing is sent
+        P._free_guard(gen2, "gpt41mini").generate(msg, max_output_tokens=10)
+    assert calls2 == []
