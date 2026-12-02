@@ -130,6 +130,15 @@ PROFILES: dict[str, ProviderProfile] = {
         api_key_env="OPENAI_API_KEY",
         timeout_seconds=120.0,
     ),
+    # LongMemEval's official judge (src/evaluation/evaluate_qa.py model_zoo 'gpt-4o'): the pinned snapshot.
+    "openai-gpt-4o-2024-08-06": ProviderProfile(
+        name="openai-gpt-4o-2024-08-06",
+        endpoint="chat_completions",
+        model="gpt-4o-2024-08-06",
+        base_url="https://api.openai.com/v1",
+        api_key_env="OPENAI_API_KEY",
+        timeout_seconds=120.0,
+    ),
     "opencode-muse13": ProviderProfile(
         name="opencode-muse13",
         endpoint="responses",

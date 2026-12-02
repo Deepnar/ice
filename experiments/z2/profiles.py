@@ -6,6 +6,7 @@ The free Zen variants are refused to API clients (D6b, 2026-10-17), so none
 appear here. Every call records the profile's public metadata.
 """
 
+import json
 import os
 import re
 import sys
@@ -38,6 +39,9 @@ Z2_PROFILES = {
     # chat completions. It rejects a temperature (models.dev; a call without one answered on
     # 2026-11-30), so none is sent; its thinking stays at the provider's default.
     "gpt4omini": PROFILES["openai-gpt-4o-mini"],       # revision 23's third run (OpenAI key, not the Go pool)
+    "gpt4omini-lme": PROFILES["openai-gpt-4o-mini"],   # LongMemEval's reader settings (answers.py cap 800)
+    "gpt4omini-json": PROFILES["openai-gpt-4o-mini"],  # Mem0's LoCoMo J judge: JSON mode (llm_judge.py)
+    "gpt4o-judge": PROFILES["openai-gpt-4o-2024-08-06"],  # LongMemEval's official judge
     "haiku": ProviderProfile(name="opencode-haiku55", endpoint="chat_completions", model="claude-haiku-5-5",
                              base_url_env="PROBE_API_BASE_URL", api_key_env="PROBE_API_KEY",
                              supports_temperature=False),
@@ -361,10 +365,67 @@ def _text_generator(role, key=None):
         client = OpenAI(base_url=prof.resolved_base_url(), api_key=key,
                         timeout=prof.timeout_seconds, max_retries=prof.max_retries)
     gen = TextGenerator(prof, client=client)
+    if role == "gpt4omini-json":                      # Mem0's llm_judge.py: response_format json_object
+        from openai import OpenAI as _OpenAI
+        gen.client = _Injecting(gen.client or _OpenAI(base_url=prof.resolved_base_url(), api_key=prof.resolved_api_key(),
+                                                      timeout=prof.timeout_seconds, max_retries=prof.max_retries),
+                                {"response_format": {"type": "json_object"}})
     if _thinking_off(role):
         gen.client = _Injecting(gen.client, WRITER_EXTRA_BODY)
     elif role in SPEAKERS:
         gen.client = _Injecting(gen.client, SPEAKER_EXTRA_BODY)
+    return gen
+
+
+# OpenAI's free daily allowance for traffic shared with OpenAI (maintainer's public-benchmark project,
+# 2026-12-02): 250K tokens/day for the large group (gpt-4o …), 2.5M for the mini group (gpt-4o-mini …),
+# reset 00:00 UTC; a request that would cross the day's quota is billed IN FULL. The guard keeps every
+# OpenAI call inside FREE_SHARE of the quota by counting tokens per UTC day in a ledger shared by all
+# processes; a call that would cross it raises a usage-limit error, which `retrying` waits out (QUOTA_WAIT)
+# until the day resets — the run pauses, never pays.
+FREE_QUOTA = {"large": 250_000, "mini": 2_500_000}
+FREE_SHARE = 0.85
+FREE_LEDGER = ROOT / "logs" / "openai-free-ledger.json"
+
+
+def free_group(model):
+    return "mini" if "mini" in model or "nano" in model else "large"
+
+
+def _free_guard(gen, role):
+    import datetime as _dt
+    import fcntl
+    from experiments.lme.cloud_provider import ProviderAccessError
+    prof = profile(role)
+    group = free_group(prof.model)
+    real = gen.generate
+
+    def ledger(update=None):
+        FREE_LEDGER.parent.mkdir(parents=True, exist_ok=True)
+        with open(FREE_LEDGER, "a+") as fh:
+            fcntl.flock(fh, fcntl.LOCK_EX)
+            fh.seek(0)
+            raw = fh.read()
+            data = json.loads(raw) if raw.strip() else {}
+            day = _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%d")
+            used = data.get(day, {}).get(group, 0)
+            if update is not None:
+                data.setdefault(day, {})[group] = used + update
+                fh.seek(0)
+                fh.truncate()
+                fh.write(json.dumps(data, indent=1))
+            return used
+
+    def generate(messages, **kwargs):
+        estimate = sum(len(m.get("content") or "") for m in messages) // 3 + int(kwargs.get("max_output_tokens") or 0)
+        if ledger() + estimate > FREE_QUOTA[group] * FREE_SHARE:
+            raise ProviderAccessError(prof.name, "usage", None,
+                                      f"free daily {group} allowance would be exceeded; pausing until 00:00 UTC")
+        result = real(messages, **kwargs)
+        usage = result.usage if isinstance(result.usage, dict) else {}
+        ledger((usage.get("prompt_tokens") or 0) + (usage.get("completion_tokens") or 0))
+        return result
+    gen.generate = generate
     return gen
 
 
@@ -375,6 +436,8 @@ def generator(role):
         gen = _Pooled(role, key_pool(), lambda key: _text_generator(role, key))
     else:
         gen = _text_generator(role)     # a local model: no key, no pool
+        if profile(role).api_key_env == "OPENAI_API_KEY":
+            gen = _free_guard(gen, role)
     gen.generate = retrying(gen.generate, role)
     return gen
 
