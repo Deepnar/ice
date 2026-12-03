@@ -581,7 +581,9 @@ Questions (through FINAL's private chain: two writer models, code compares, the 
 least 20 of them asked when every current evidence turn is older than the newest 256K tokens; REQUIRED holds only what the question asks (FINAL's loss audit found over-demanding keys); types by FINAL's
 shares. Plus 5 everyday questions a history scored by revision 34's three verdicts. Counts confirmed by the maintainer before the first question is written.
 Conditions, every piece dated (revision 33's stamp): ICE as it runs, ICE at 2,000 tokens, vector search at ICE's budget and at 2,000 tokens, long context (256K), recent
-turns only; Mem0, A-Mem and Graphiti last, if time allows, reported as run or not run. Muse 1.2 answers, Muse 1.3 grades; partial credit shown beside strict, as in FINAL.
+turns only; Mem0, A-Mem and Graphiti last, if time allows, reported as run or not run. Muse 1.2 answers. Graded in full, as FINAL's private histories are: verdicts, M1 and the claim check (with the mechanical rule), outdated values, never-said questions,
+no-memory controls and the decision's MDM, MDF and NMH, evidence recall, repeated asks, exact prompt tokens; Muse 1.3 judges, partial credit shown beside strict
+(full grading added 2026-12-03 on the maintainer's word, before any question).
 Tests, over the six histories together, per question, families resampled whole, 95% interval and sign-flip p over families: (1) ICE minus dated vector search at ICE's budget,
 (2) ICE minus dated long context; a win needs the interval above 0. Reported beside them whatever they show: the beyond-window questions alone, each history alone, questions whose
 answer changed, prompt tokens and tokens per correct answer, ICE minus vector at 2,000 tokens. People: the maintainer and the second grader each judge 60 of the answers blind.
