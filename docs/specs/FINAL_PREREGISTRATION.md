@@ -588,6 +588,15 @@ Tests, over the six histories together, per question, families resampled whole, 
 (2) ICE minus dated long context; a win needs the interval above 0. Reported beside them whatever they show: the beyond-window questions alone, each history alone, questions whose
 answer changed, prompt tokens and tokens per correct answer, ICE minus vector at 2,000 tokens. People: the maintainer and the second grader each judge 60 of the answers blind.
 
+**Revision 37 — DECIDED by the maintainer 2026-12-03, BEFORE any of its results: every Muse answer FINAL saved on LongMemEval-S and LoCoMo under the
+official or the field's judge** (`official_judges.py lme-muse-baselines`, `locomo-j --setup final`). Why: revision 30 sent only ICE's LongMemEval answers to the official judge and
+revision 28 judges only ICE's, so the model of record's numbers have no baseline beside them. Checked at the sources: neither benchmark names an official reader;
+LongMemEval's judge is gpt-4o-2024-08-06; LoCoMo's own metric is F1 and it has no LLM judge (J is Mem0's protocol). What runs: LongMemEval's official judge over FINAL's Muse 1.2 answers for plain
+vector search, full context and the answer-sessions oracle (300 judgements); Mem0's J (GPT-4o-mini) over FINAL's Muse 1.2 LoCoMo answers for ICE, ICE at
+2,000 tokens, plain vector search, long context, Mem0, Graphiti and A-Mem (FINAL's own prompts, not the short-answer ones; about 10,770 judgements, 9.6M tokens). FINAL's vector and
+long-context pieces carry no dates (revision 33). Which number leads: the model of record under the benchmark's official judge (LongMemEval) and under Mem0's J (LoCoMo), the same reader for
+every row of its table; the table beside published systems keeps the reader they used (GPT-4o-mini). Both are shown. Reported whatever it shows.
+
 ## 1. The system and the data are frozen
 - ICE at the commit recorded at freeze (after Z2's fix pass and the D9 simplification pass).
 - Datasets (how they are reported: §3, revised 2026-10-28): LSREP private — A, SW, LAP, ICE2 (held out; ICE2 added in revision 4)

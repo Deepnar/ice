@@ -405,6 +405,67 @@ def lme_muse_judge():
     return report
 
 
+# ── revision 37: every Muse 1.2 answer FINAL saved on the two benchmarks under the official / field judge ────────
+
+MUSE_BASELINES = ("bare_vector", "full_context", "all_evidence")     # ICE's are revision 30's; undated, as FINAL's reads
+MUSE_ALL_JUDGE = RUN / "lme-official-judge-muse-baselines"
+
+
+def lme_muse_baselines():
+    """LongMemEval's official judge over FINAL's Muse 1.2 answers of the conditions that are not ICE (plain vector
+    search, full context, LongMemEval's own answer sessions): the same 100 questions and the same prompts as ICE's in revision 30."""
+    from experiments.lme.score import get_anscheck_prompt
+    from experiments.locomo.grade import contexts
+    from experiments.z2.profiles import generator
+    pairs = [(u, a) for u, a in contexts(LME_FINAL, RUN / "cloud-answers-lmes") if u["condition"] in MUSE_BASELINES]
+    store = MUSE_ALL_JUDGE / "judge.jsonl"
+    done = _durable(store)
+    jobs = [(u, a) for u, a in pairs
+            if a.get("finish") == "complete" and f"{u['condition']}|{u['ask']['id']}" not in done]
+    if jobs:
+        judge = generator("gpt4o-judge")
+
+        def one(job):
+            unit, answer = job
+            ask = unit["ask"]
+            prompt = get_anscheck_prompt(ask["type"], ask["question"], ask["answer"], answer["text"],
+                                         abstention=bool(ask.get("abstention")))
+            result = judge.generate([{"role": "user", "content": prompt}], temperature=0, max_output_tokens=10)
+            return dict(key=f"{unit['condition']}|{ask['id']}", condition=unit["condition"], question=ask["id"],
+                        type=ask["type"], abstention=bool(ask.get("abstention")), correct="yes" in result.text.lower(),
+                        reply=result.text, **_usage(result))
+        _run_jobs(jobs, store, one)
+    rows = list(_durable(store).values())
+    expected = len([1 for u, a in pairs if a.get("finish") == "complete"])
+    if len(rows) < expected:
+        raise SystemExit(f"incomplete: {len(rows)} of {expected} judged")
+    report = dict(policy=POLICY, judged=len(rows), not_complete=len(pairs) - expected,
+                  by_condition={c: _accuracy(r for r in rows if r["condition"] == c) for c in MUSE_BASELINES})
+    (MUSE_ALL_JUDGE / "report.json").write_text(json.dumps(report, indent=1) + "\n")
+    return report
+
+
+# LoCoMo: FINAL's Muse 1.2 answers (FINAL's own prompts, not Mem0's short ones), every condition and memory system
+J_ALL_JUDGE = RUN / "locomo-j-final-gpt4omini"
+J_ALL_SYSTEMS = ("mem0", "graphiti", "amem")
+J_ALL_CONDITIONS = ("full_default", "full_b2000", "bare_vector", "long_context")
+
+
+def locomo_final_items():
+    from experiments.locomo.grade import contexts
+    for part in (("", J_ALL_CONDITIONS), *((s, None) for s in J_ALL_SYSTEMS)):
+        for sid in LOCOMO_SIDS:
+            occ = {f"{o['family']}@{o['checkpoint_turn']}#{o['repeat_index']}": o
+                   for o in json.loads((ROOT / f"logs/final-locomo/{sid}/occurrences.json").read_text())}
+            units = RUN / (f"local-baseline-{part[0]}-LOCOMO-{sid}" if part[0] else f"local-read-LOCOMO-{sid}")
+            answers = RUN / (f"cloud-answers-baseline-{part[0]}-LOCOMO-{sid}" if part[0] else f"cloud-answers-LOCOMO-{sid}")
+            for unit, answer in contexts(units, answers):
+                o = occ.get(unit["ask"]["id"])
+                cond = part[0] or unit["condition"]
+                if o and o.get("category") in (1, 2, 3, 4) and answer.get("finish") == "complete" and (part[0] or cond in J_ALL_CONDITIONS):
+                    yield f"{sid}|{cond}|{unit['ask']['id']}", cond, o, answer["text"]
+
+
 def _accuracy(rows):
     rows = list(rows)
     by = defaultdict(list)
@@ -419,7 +480,9 @@ def _accuracy(rows):
 J_SETUPS = {"4omini": ("zep4omini", "gpt4omini-json", "locomo-j-official"),
             "41mini": ("zep41mini", "gpt41mini-json", "locomo-j-zep41mini-gpt41mini"),
             # revision 28: Muse 1.2's answers to the same zep prompts (revision 23's second run), judged as in 26
-            "muse": ("zep", "gpt4omini-json", "locomo-j-zep-gpt4omini")}
+            "muse": ("zep", "gpt4omini-json", "locomo-j-zep-gpt4omini"),
+            # revision 37: FINAL's own Muse 1.2 answers, every condition and memory system, judged as in 26
+            "final": ("final", "gpt4omini-json", "locomo-j-final-gpt4omini")}
 DRY41 = RUN / "short-read-LOCOMO-zep41mini-dry"      # 5 of conv-26's 2K zep prompts, byte for byte
 
 
@@ -454,10 +517,11 @@ def locomo_j(dry=None, setup="4omini"):
     from experiments.locomo.grade import J_PROMPT, label
     from experiments.z2.profiles import generator
     variant, role, name = J_SETUPS[setup]
+    items_of = locomo_final_items if setup == "final" else (lambda: locomo_items(variant, dry=bool(dry) and setup == "41mini"))
     out = RUN / (name + (f"-dry{dry}" if dry else ""))
     store = out / "j.jsonl"
     done = _durable(store)
-    items = list(locomo_items(variant, dry=bool(dry) and setup == "41mini"))[: dry or None]
+    items = list(items_of())[: dry or None]
     jobs = [i for i in items if i[0] not in done]
     if jobs:
         judge = generator(role)
@@ -511,7 +575,7 @@ def tokens():
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("action", choices=("lme-reread", "lme-reread-child", "lme-build", "lme-judge", "locomo-j",
-                                           "locomo41-dry-build", "lme-muse-build", "lme-muse-judge", "tokens"))
+                                           "locomo41-dry-build", "lme-muse-build", "lme-muse-judge", "lme-muse-baselines", "tokens"))
     parser.add_argument("--setup", choices=tuple(J_SETUPS), default="4omini", help="LoCoMo J: answers + judge")
     parser.add_argument("--mode", choices=tuple(REREAD), default="rescue")
     parser.add_argument("--database")
@@ -523,7 +587,8 @@ def main():
     fn = {"lme-reread": lambda: reread(args.mode, args.questions), "lme-build": lambda: lme_build(args.dry),
           "lme-judge": lambda: lme_judge(args.dry),
           "locomo-j": lambda: locomo_j(args.dry, args.setup), "locomo41-dry-build": build_dry41,
-          "lme-muse-build": lme_muse_build, "lme-muse-judge": lme_muse_judge, "tokens": tokens}
+          "lme-muse-build": lme_muse_build, "lme-muse-judge": lme_muse_judge,
+          "lme-muse-baselines": lme_muse_baselines, "tokens": tokens}
     print(json.dumps(fn[args.action](), indent=1))
     return 0
 

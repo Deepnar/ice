@@ -697,6 +697,19 @@ def dated_stages():
     return out
 
 
+def muse_official_stages():
+    """Every Muse 1.2 answer FINAL saved on LongMemEval-S and LoCoMo, baselines and memory systems included, under the official
+    (LongMemEval, GPT-4o) and the field's (Mem0's J, GPT-4o-mini) judge (revision 37; OpenAI free allowance)."""
+    script, run = "experiments/final/official_judges.py", ROOT / "logs/final-run-main"
+    call = lambda *a: (lambda: subprocess.run([sys.executable, script, *a], cwd=ROOT, check=True))
+    return [Group("lme-muse-baselines", "LongMemEval: Muse 1.2's baseline answers under the official GPT-4o judge (OpenAI)",
+                  [Once("lme-official-judge-muse-baselines", "official judge over Muse's baselines",
+                        [run / "lme-official-judge-muse-baselines" / "report.json"], call("lme-muse-baselines"))], "files"),
+            Group("locomo-j-final", "LoCoMo J (GPT-4o-mini) over FINAL's Muse 1.2 answers, every condition and memory system (OpenAI)",
+                  [Once("locomo-j-final-run", "LoCoMo J over FINAL's answers", [run / "locomo-j-final-gpt4omini" / "report.json"],
+                        call("locomo-j", "--setup", "final"))], "files")]
+
+
 def real_stages(limit=None):
     """Six other real people (pre-registration revision 36): the same replay and reads as FINAL's histories. Replays
     need no question: a checkpoint is a session end. Reads wait for the asks (the private question chain)."""
@@ -1611,7 +1624,7 @@ def final_stages(limit=None):
     local += real_stages(limit)                   # revision 36: the add-on's six people
     cloud += dated_stages()                       # revision 33: run when the maintainer says
     cloud += everyday_stages()
-    cloud += official_dated_stages()
+    cloud += official_dated_stages() + muse_official_stages()
     return out + local + cloud
 
 
