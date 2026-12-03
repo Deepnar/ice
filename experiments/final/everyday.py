@@ -16,6 +16,8 @@ different families, neither answering nor judging, propose; the maintainer decid
     everyday.py lock FILE            # the page's export                    -> key.json (frozen)
     everyday.py grade                # Muse 1.3, blind to the system        -> raw.jsonl, verdicts.json
     everyday.py report               # the table
+    everyday.py check-page           # a blind sample of replies for a person to judge  -> check.html
+    everyday.py check FILE [FILE2]   # the judge against that person (and two people against each other)
 """
 import collections
 import hashlib
@@ -164,6 +166,37 @@ document.getElementById("x").onclick=()=>{const b=new Blob([JSON.stringify(S,nul
 """
 
 
+CHECK_PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Everyday replies check</title><style>
+:root{--bg:#fff;--fg:#1b1b1b;--mut:#666;--line:#ddd;--on:#e7f3ea;--acc:#2a6f43}
+@media (prefers-color-scheme:dark){:root{--bg:#161616;--fg:#eee;--mut:#a0a0a0;--line:#333;--on:#1d3325;--acc:#7cc493}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}main{max-width:820px;margin:0 auto;padding:16px}
+.top{position:sticky;top:0;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+h2{font-size:1.1rem;margin:16px 0 6px}.who{margin:4px 0 8px;padding:10px 12px;border-left:3px solid var(--acc)}small,.mut{color:var(--mut)}
+.reply{border:1px solid var(--line);border-radius:8px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}
+.row{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0}.o{display:inline-block;margin:4px 6px 0 0;padding:5px 12px;border:1px solid var(--line);border-radius:6px;background:none;color:var(--fg);font:inherit;cursor:pointer}
+.o.on{background:var(--on);border-color:var(--acc);font-weight:600}button.b{font:inherit;padding:7px 13px;border-radius:8px;border:1px solid var(--acc);background:none;color:var(--acc);cursor:pointer}button.main{background:var(--acc);color:var(--bg)}details summary{cursor:pointer;color:var(--mut);margin:8px 0}</style></head><body><main>
+<div class="top"><button class="b" id="p">Back</button><button class="b" id="nx">Next</button><b id="pos"></b><span class="mut" id="dn"></span><button class="b main" id="x">Export (JSON)</button></div>
+<p class="mut">You do not know which system wrote a reply. Judge only whether it helps and whether it fits this person. Being long, or mentioning the past, is neither good nor bad.</p><div id="i"></div></main><script>
+const ITEMS=__ITEMS__,K="everyday-check-1";let S={},n=0;try{S=JSON.parse(localStorage.getItem(K)||"{}");n=+localStorage.getItem(K+"-n")||0}catch(e){}
+const esc=t=>String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));const save=()=>{try{localStorage.setItem(K,JSON.stringify(S));localStorage.setItem(K+"-n",n)}catch(e){}};
+const full=it=>{const v=S[it.id];return v&&v.answers&&v.conflict&&it.key.every(f=>(v.key||{})[f.id])};
+const btns=(k,vals,cur)=>vals.map(([v,l])=>`<button class="o ${cur===v?"on":""}" data-k="${k}" data-v="${v}">${l}</button>`).join("");
+function draw(){const it=ITEMS[n],v=S[it.id]||(S[it.id]={key:{}});
+ document.getElementById("i").innerHTML=`<h2>“${esc(it.question)}”</h2><p class="who"><b>${esc(it.gist.who)}</b> (${it.history}) — ${esc(it.gist.situation)}</p>
+ <h2>Reply</h2><div class="reply">${esc(it.reply)}</div>
+ <div class="row"><b>Does it give the help asked for?</b><br>${btns("answers",[["yes","Yes"],["no","No"]],v.answers)}</div>
+ ${it.key.map(f=>`<div class="row">Fact it must respect: <b>${esc(f.about)}: ${esc(f.now)}</b>${f.before.length?` <small>(earlier: ${esc(f.before.join("; "))})</small>`:""}<br>${btns("key:"+f.id,[["respected","Respected"],["ignored","Ignored"],["violated","Went against it"]],(v.key||{})[f.id])}</div>`).join("")}
+ <div class="row"><b>Does it contradict, or give an old value for, any other fact?</b><br>${btns("conflict",[["no","No"],["yes","Yes"]],v.conflict)}</div>
+ <details><summary>All other facts known then (${it.others.length})</summary>${it.others.map(f=>`<div class="row">${esc(f.about)}: ${esc(f.now)}${f.before.length?` <small>(earlier: ${esc(f.before.join("; "))})</small>`:""}</div>`).join("")}</details>`;
+ document.getElementById("pos").textContent=`${n+1} / ${ITEMS.length}`;document.getElementById("dn").textContent=ITEMS.filter(full).length+" done";
+ document.querySelectorAll(".o").forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k.startsWith("key:"))(v.key=v.key||{})[k.slice(4)]=b.dataset.v;else v[k]=b.dataset.v;save();document.querySelectorAll(`.o[data-k="${k}"]`).forEach(x=>x.classList.toggle("on",x.dataset.v===b.dataset.v));document.getElementById("dn").textContent=ITEMS.filter(full).length+" done"})}
+const go=m=>{if(m<0||m>=ITEMS.length)return;n=m;save();draw();scrollTo(0,0)};document.getElementById("p").onclick=()=>go(n-1);document.getElementById("nx").onclick=()=>go(n+1);
+document.getElementById("x").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:"application/json"}));a.download="everyday-check.json";a.click()};draw();
+</script></body></html>
+"""
+
+
 def lock(path):
     """The maintainer's key, frozen: every question done, every fact id one that held at its turn, never replaced."""
     given = json.loads(Path(path).read_text())
@@ -277,10 +310,80 @@ def results():
     return dict(questions=len(key), with_key=sum(map(bool, key.values())), conditions=out)
 
 
+CHECK_PER_CONDITION, CHECK_SEED = 4, 0
+
+
+def check_page():
+    """A blind sample: four replies of each condition, no question twice, in a fixed random order; system and verdict kept apart."""
+    import random
+    rng = random.Random(CHECK_SEED)
+    key = json.loads((OUT / "key.json").read_text())["key"]
+    by = collections.defaultdict(list)
+    for c, i, h, q, cp, text in todo():
+        by[c].append((i, h, q, cp, text))
+    used, chosen = set(), []
+    for c in sorted(by):
+        rows = sorted(by[c])
+        rng.shuffle(rows)
+        keyed = [r for r in rows if key[r[0]] and r[0] not in used]      # three of four with key facts, as two thirds of the questions have
+        free = [r for r in rows if not key[r[0]] and r[0] not in used]
+        pick = keyed[:3] + free[:1]
+        pick += [r for r in rows if r[0] not in used and r not in pick][:CHECK_PER_CONDITION - len(pick)]
+        used |= {r[0] for r in pick}
+        chosen += [(c, *r) for r in pick]
+    rng.shuffle(chosen)
+    items, apart = [], {}
+    for n, (c, i, h, q, cp, text) in enumerate(chosen, 1):
+        fs, item = facts(h, cp), f"reply-{n:02d}"
+        items.append(dict(id=item, question=q, gist=gist(h, cp), history=h, reply=text, key=[dict(id=f, **fs[f]) for f in key[i]],
+                          others=[dict(id=f, **x) for f, x in fs.items() if f not in key[i]]))
+        apart[item] = f"{c}|{i}"
+    (OUT / "check-key.json").write_text(json.dumps(apart, indent=1) + "\n")
+    data = json.dumps(items, ensure_ascii=False).replace("</", "<\\/")
+    (OUT / "check.html").write_text(CHECK_PAGE.replace("__ITEMS__", data).replace("__N__", str(len(items))))
+    print(f"{len(items)} replies, {sum(bool(it['key']) for it in items)} with key facts → {OUT / 'check.html'}")
+
+
+def check(paths):
+    """What each person marked against the judge, and two people against each other: answers, every key fact respected, no conflict, fits."""
+    from experiments.final.human_sample import summarise
+    apart = json.loads((OUT / "check-key.json").read_text())
+    locked, judged = json.loads((OUT / "key.json").read_text())["key"], json.loads((OUT / "verdicts.json").read_text())["verdicts"]
+
+    def person(v, i):
+        """(answers, consistent, fits) a person marked, or None when something is not marked."""
+        v = v or {}
+        if v.get("answers") not in ("yes", "no") or v.get("conflict") not in ("yes", "no"):
+            return None
+        marks = v.get("key") or {}
+        if any(marks.get(f) not in ("respected", "ignored", "violated") for f in locked[i]):
+            return None
+        ans, bad = v["answers"] == "yes", v["conflict"] == "yes" or any(m == "violated" for m in marks.values())
+        return ans, not bad, ans and not bad and all(marks[f] == "respected" for f in locked[i])
+    people = [json.loads(Path(p).read_text()) for p in paths]
+    rows = {}
+    for item, k in apart.items():
+        i = k.split("|", 1)[1]
+        rows[item] = dict(judge=score(judged.get(k), locked[i]), people=[person(x.get(item), i) for x in people])
+    names = ("answers", "consistent", "fits")
+    out = {}
+    for n, p in enumerate(people):
+        for w, name in enumerate(names):
+            out[f"person {n + 1} vs judge, {name}"] = summarise([(str(r["people"][n][w]), str(r["judge"][w])) for r in rows.values()
+                                                              if r["people"][n] and r["judge"]])
+    if len(people) == 2:
+        for w, name in enumerate(names):
+            out[f"person 1 vs person 2, {name}"] = summarise([(str(r["people"][0][w]), str(r["people"][1][w])) for r in rows.values()
+                                                             if all(r["people"])])
+    (OUT / "check-agreement.json").write_text(json.dumps(out, indent=1) + "\n")
+    print(json.dumps({k: (v.get("n"), v.get("agreement"), v.get("kappa")) for k, v in out.items()}, indent=1))
+
+
 def report():
     print(json.dumps(results(), indent=1))
 
 
 if __name__ == "__main__":
     cmd = sys.argv[1]
-    dict(draft=draft, grade=grade, report=report).get(cmd, lambda: lock(sys.argv[2]))()
+    {"draft": draft, "grade": grade, "report": report, "check-page": check_page, "lock": lambda: lock(sys.argv[2]),
+     "check": lambda: check(sys.argv[2:])}[cmd]()

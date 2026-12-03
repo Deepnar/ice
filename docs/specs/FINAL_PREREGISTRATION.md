@@ -553,6 +553,8 @@ respect — is proposed by two local models of different families that neither a
 by hash before any reply is scored. Muse 1.3 judges each reply blind to its system: answers; consistent (contradicts no fact);
 fits (answers, consistent, every key fact respected). Reported for every system whatever it shows; exploratory. Known when decided: who
 answered which of these questions with a decline, and a few replies read during the loss audit (S6, S9), none scored.
+Key locked 2026-12-03: the maintainer's certain picks (76 facts) and 6 of their 25 uncertain ones, kept when ignoring the fact would make the reply
+wrong, unsuitable or less useful; sha256 in key.json.
 
 **Revision 35 — DECIDED by the maintainer 2026-12-03, BEFORE any of its results: the vector baselines under the official readers and
 judges, with and without dates** (`experiments/final/official_dated.py`). Why: the published comparisons use GPT-4o-mini reading and an official judge, and

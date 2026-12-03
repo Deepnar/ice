@@ -470,7 +470,8 @@ A local memory that stores everything, writes verified facts beside it and shows
 answers more questions than a 256K long-context reader on the synthetic suite at a quarter of its tokens, and more than
 budget-matched vector search on real conversations, where its lead grows as the budget shrinks. Where the evidence is more than 512K tokens back it answers
 \R{accd-priv-ice-gt512k}\%, the long-context reader \R{accd-priv-long-gt512k}\%, and on BEAM's 500K tier it
-matches reading the whole history on a fraction of the tokens. The reranker carries most of the accuracy; the fact
+matches reading the whole history on a fraction of the tokens. Under the public benchmarks' own protocols, with GPT-4o-mini reading, it answers \R{lmeoff-ice-decided}\% of LongMemEval and scores \R{lj-4omini-ice2k} J on LoCoMo at
+a 2,000-token memory budget. The reranker carries most of the accuracy; the fact
 store saves tokens. Vector search is a strong baseline: on the synthetic suite the two are not told apart, and on BEAM it is ahead. The next version starts from what the evaluation
 found: admitting what is not known, answers after a change, independence from wording, and decay.
 

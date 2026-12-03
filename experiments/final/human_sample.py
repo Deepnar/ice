@@ -308,12 +308,38 @@ def build_second():
     print(f"{len(chosen)} items (synthetic only) → {SECOND / 'grade-second.html'}")
 
 
+def advice_item(k):
+    """An item whose question is one of the 47 advice questions: scored as an everyday question, never as an abstention (revision 34)."""
+    from experiments.final.all_results import ADVICE_NEGATIVES
+    ask = k["key"].split("|", 1)[1]
+    return ":NEG" in ask and int(ask.split(":NEG")[1][:2]) in ADVICE_NEGATIVES.get(k["history"], ())
+
+
+def build_second_v2():
+    """The second grader's page without the advice questions (2026-12-03): the same 50 items, each advice one replaced by a never-said
+    item of the same sample that asks for a fact (none left over: the page is shorter). The first page and its items stay as they are."""
+    from experiments.z2 import grade as G
+    key = json.loads((OUT / "key.json").read_text())
+    chosen = json.loads((SECOND / "items.json").read_text())
+    pool = sorted(i for i, k in key.items() if k["stratum"] == "never_said" and k["history"] in SYNTHETIC_SET and not advice_item(k)
+                  and i not in chosen)
+    random.Random(SEED + 2).shuffle(pool)
+    kept = [i if not advice_item(key[i]) else (pool.pop() if pool else None) for i in chosen]
+    kept = [i for i in kept if i]
+    items = {it["id"]: it for it in page_items()}
+    (SECOND / "items-v2.json").write_text(json.dumps(kept, indent=1) + "\n")
+    (SECOND / "grade-second-v2.html").write_text(page([items[i] for i in kept], G.GRADE_SYSTEM, store="judge-check-second-v2",
+                                                      download="judge-check-second-v2-verdicts.json"))
+    print(f"{len(kept)} items, {sum(advice_item(key[i]) for i in chosen)} advice items replaced or left out → {SECOND / 'grade-second-v2.html'}")
+
+
 def agree_second(path):
     """The second grader against the maintainer, the judge of record and (if run) Haiku, on the same answers."""
     key = json.loads((OUT / "key.json").read_text())
     first = json.loads((OUT / "verdicts.json").read_text())
     second = json.loads(Path(path).read_text())
-    chosen = json.loads((SECOND / "items.json").read_text())
+    v2 = SECOND / "items-v2.json"                           # the page without the advice questions, when that is what was graded
+    chosen = json.loads((v2 if v2.exists() and "v2" in Path(path).name else SECOND / "items.json").read_text())
     correct = lambda g: "correct" if g == "correct" else "not correct"
     pairs = {p: [] for p in ("second_vs_maintainer", "second_vs_muse", "maintainer_vs_muse")}
     claims = []
@@ -335,10 +361,10 @@ def agree_second(path):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    p.add_argument("action", choices=("build", "agree", "build-second", "agree-second"))
+    p.add_argument("action", choices=("build", "agree", "build-second", "build-second-v2", "agree-second"))
     p.add_argument("file", nargs="?")
     a = p.parse_args()
-    {"build": lambda: build(), "agree": lambda: agree(a.file), "build-second": build_second,
+    {"build": lambda: build(), "agree": lambda: agree(a.file), "build-second": build_second, "build-second-v2": build_second_v2,
      "agree-second": lambda: agree_second(a.file)}[a.action]()
 
 
