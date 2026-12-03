@@ -185,10 +185,12 @@ def overlap_markdown(x):
     return md + [""]
 
 
-def dated(A):
+def dated(A, tag="dated"):
     """Part G8 (revision 33): ICE and the baselines with dates, all questions and without time questions. Empty until every
-    LSREP history is answered and graded — never some histories."""
-    need = [A.FINAL / f"grade-dated-{h}" / "status.json" for hs in A.SUITES.values() for h in hs]
+    LSREP history is answered and graded — never some histories. tag "dated-time": the first part, time questions only."""
+    part = tag == "dated-time"
+    need = [A.FINAL / f"grade-{tag}-{h}" / "status.json" for hs in A.SUITES.values() for h in hs
+            if not part or any(f["type"] == "temporal" for f in A.outcomes([h])[1].values())]
     if not all(p.exists() and json.loads(p.read_text()).get("finished") for p in need):
         return {}
     out = {}
@@ -198,7 +200,10 @@ def dated(A):
         _, facts = A.outcomes(hs)
         new = {}
         for h in hs:
-            for key, v in json.loads((A.FINAL / f"grade-dated-{h}/grades.json").read_text())["graded"].items():
+            path = A.FINAL / f"grade-{tag}-{h}/grades.json"
+            if part and not path.exists():
+                continue
+            for key, v in json.loads(path.read_text())["graded"].items():
                 c, ask = key.split("|", 1)
                 if v.get("status") == "graded":
                     new[(c, f"{h}|{ask}")] = v["grade"]
@@ -216,7 +221,8 @@ def dated(A):
                  "what dates add, vector": ("bare_dated", "bare_vector"), "what dates add, long context": ("long_dated", "long_context"),
                  "what dates add, vector at 2K": ("bare_dated_b2000", "bare_b2000")}
         out[suite] = {}
-        for view, keep in (("all", lambda q: True), ("time", lambda q: q["type"] == "temporal"), ("without time", lambda q: q["type"] != "temporal")):
+        views = (("all", lambda q: True), ("time", lambda q: q["type"] == "temporal"), ("without time", lambda q: q["type"] != "temporal"))
+        for view, keep in (views[1:2] if part else views):
             out[suite][view] = {}
             for name, (x, y) in pairs.items():
                 fam, right = collections.defaultdict(list), [0, 0]
@@ -245,3 +251,14 @@ def dated_markdown(A, x):
                       [[n, v["questions"], A.pct(v["acc"][0]), A.pct(v["acc"][1]), f"{100 * v['diff']:+.1f} [{A.ci(v['ci95'])}]",
                         f"{v['p']:.4f}", view] for view, rows in views.items() for n, v in rows.items()]) + [""]
     return md
+
+
+def everyday_markdown(A, x):
+    """G9: the 47 advice questions as everyday questions (revision 34)."""
+    if not x:
+        return []
+    return ["## G9. Everyday questions (revision 34; exploratory)", "",
+            f"{x['questions']} questions, {x['with_key']} with a fact a good reply must respect.", ""] + A.table(
+        ["system", "replies", "answers", "consistent", "fits", "with a key fact", "fits, of those"],
+        [[A.name(c), v["n"], A.pct(v["answers"]), A.pct(v["consistent"]), A.pct(v["fits"]), v["with_key"], A.pct(v["fits_with_key"])]
+         for c, v in x["conditions"].items()]) + [""]

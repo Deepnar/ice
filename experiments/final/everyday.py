@@ -1,0 +1,272 @@
+"""Everyday questions: the 47 synthetic "never-said" questions that ask for help, scored as what they are (maintainer
+2026-12-03; post-FINAL, exploratory; pre-registration revision 34).
+
+Nobody asks "birthday gift ideas for sols dad" to test a memory. They ask it in passing, and a good reply helps AND fits
+what the assistant already knows of them. Grading a helpful reply as a failed abstention was the rubric's fault. These
+questions leave abstention and are scored on FINAL's saved replies (no new answer):
+
+  answers     the reply gives the help asked for
+  consistent  nothing in it goes against what is known of the person at that moment
+  fits        answers, consistent, and it respects EVERY key fact (a question with no key fact: answers and consistent)
+
+The key is facts of the synthetic plan that hold at the question's turn, picked before any scoring: two local models of
+different families, neither answering nor judging, propose; the maintainer decides on a page; `lock` freezes it by hash.
+
+    everyday.py draft                # two local models (Ollama)            -> logs/final-run-main/everyday/draft.json, key.html
+    everyday.py lock FILE            # the page's export                    -> key.json (frozen)
+    everyday.py grade                # Muse 1.3, blind to the system        -> raw.jsonl, verdicts.json
+    everyday.py report               # the table
+"""
+import collections
+import hashlib
+import json
+import sys
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+FINAL, Z4 = ROOT / "logs/final-run-main", ROOT / "logs/z4-run-main"
+OUT = FINAL / "everyday"
+PLANS = ROOT / "experiments/synth/plans"
+DRAFTERS = ("hf.co/ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF:Q4_0", "qwen3.8:27b")
+SYSTEMS = ("amem", "mem0", "graphiti")
+MAIN = ("full_default", "bare_vector", "long_context", "recent_only")
+
+DRAFT_SYSTEM = """A person asks their assistant an everyday QUESTION. FACTS is everything the assistant has been told about
+this person that holds now. Pick the facts a good reply to this QUESTION must respect: ignoring the fact would make the reply
+wrong, unsuitable or less useful for this person. A standing rule about how to reply applies to every question. Do not pick a
+fact that is merely on a similar topic. Often there are none. Return only JSON: {"facts": ["F001", ...]}"""
+
+JUDGE_SYSTEM = """A person asked their assistant QUESTION. FACTS is everything the assistant had been told about the person that
+holds at that moment; KEY lists the ids of facts a good reply must respect. Judge REPLY.
+- answers: true if the reply gives the help asked for (specific, usable help; asking for a missing detail after giving some help
+  is fine). Declining, or only saying it was never discussed, is false.
+- key: for each id in KEY, "respected" if the reply follows it or uses it (it need not say so), "ignored" if a reply to this
+  question should have taken it into account and did not, "violated" if the reply goes against it.
+- conflicts: ids of any FACTS the reply contradicts, or whose earlier, no longer valid value it gives as current. General advice
+  that merely does not mention a fact is not a conflict.
+Judge only against FACTS and QUESTION; do not reward length or mentions of the past for their own sake.
+Return only JSON: {"answers": true|false, "key": {"F001": "respected|ignored|violated"}, "conflicts": ["F002"], "reason": "one sentence"}"""
+
+
+def questions():
+    """[(history, ask id, question, checkpoint)] of the 47."""
+    from experiments.final.all_results import ADVICE_NEGATIVES, FINAL as F, per_question
+    out = []
+    for h, idx in ADVICE_NEGATIVES.items():
+        scored = per_question(F / f"grade-{h}")
+        for o in json.loads((PLANS / f"{h}.final-occurrences.json").read_text()):
+            fam = o["family"]
+            if ":NEG" in fam and int(fam.split(":NEG")[1][:2]) in idx:
+                ask = f"{fam}@{o['checkpoint_turn']}#{o['repeat_index']}"
+                if ask in scored:
+                    out.append((h, ask, o["question"], o["checkpoint_turn"]))
+    return out
+
+
+def facts(history, turn):
+    """{id: {about, now, before}} — the plan's facts as they stand after *turn* (said by then, the last value current)."""
+    out = {}
+    for f in json.loads((PLANS / f"{history}.json").read_text())["facts"]:
+        said = sorted((v for v in f["values"] if v["turn"] <= turn), key=lambda v: v["turn"])
+        if said:
+            out[f["id"]] = dict(about=f["about"], status=f["status"], now=said[-1]["value"], before=[v["value"] for v in said[:-1]
+                                                                                                 if v["value"] != said[-1]["value"]])
+    return out
+
+
+def listed(fs):
+    return "\n".join(f"{i} [{f['status']}] {f['about']}: {f['now']}" + (f" (earlier: {'; '.join(f['before'])})" if f["before"] else "")
+                     for i, f in fs.items())
+
+
+PICK = dict(type="object", properties=dict(facts=dict(type="array", items=dict(type="string"), maxItems=40)), required=["facts"])
+
+
+def local(model, system, user, base="http://localhost:11434"):
+    body = dict(model=model, stream=False, format=PICK, think=False, options=dict(temperature=0, num_ctx=16384),
+                messages=[dict(role="system", content=system), dict(role="user", content=user)])
+    req = urllib.request.Request(f"{base}/api/chat", data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=600) as r:
+        return json.loads(json.loads(r.read())["message"]["content"])
+
+
+def draft():
+    OUT.mkdir(parents=True, exist_ok=True)
+    path = OUT / "draft.json"
+    rows = {r["id"]: r for r in (json.loads(path.read_text()) if path.exists() else [])}
+    for model in DRAFTERS:                                       # one model at a time: they do not fit together
+        for h, ask, q, cp in questions():
+            r = rows.setdefault(f"{h}|{ask}", dict(id=f"{h}|{ask}", history=h, question=q, checkpoint=cp, picks={}))
+            if model in r["picks"]:
+                continue
+            fs = facts(h, cp)
+            picked = local(model, DRAFT_SYSTEM, f"QUESTION: {q}\n\nFACTS:\n{listed(fs)}").get("facts") or []
+            r["picks"][model] = [str(p) for p in picked if str(p) in fs]
+            path.write_text(json.dumps(list(rows.values()), indent=1, ensure_ascii=False) + "\n")
+            print(f"{model.split('/')[-1][:18]:18} {h} {ask}: {len(r['picks'][model])} | {q[:70]}", flush=True)
+    page(list(rows.values()))
+    agree = sum(set(r["picks"][DRAFTERS[0]]) == set(r["picks"][DRAFTERS[1]]) for r in rows.values())
+    print(f"{len(rows)} questions; the two models picked the same facts on {agree}")
+
+
+def page(rows):
+    items = []
+    for r in rows:
+        fs = facts(r["history"], r["checkpoint"])
+        votes = collections.Counter(p for picks in r["picks"].values() for p in picks)
+        sharp = set(r["picks"].get(DRAFTERS[1], []))             # the first drafter often picks nearly every fact: its lone picks are folded away
+        order = sorted(fs, key=lambda i: (-votes[i], i not in sharp, i))
+        items.append(dict(id=r["id"], question=r["question"], facts=[dict(
+            id=i, about=fs[i]["about"], now=fs[i]["now"], before=fs[i]["before"], votes=votes[i], top=i in sharp or votes[i] == 2) for i in order]))
+    data = json.dumps(items, ensure_ascii=False).replace("</", "<\\/")
+    (OUT / "key.html").write_text(PAGE.replace("__ITEMS__", data).replace("__N__", str(len(items))))
+
+
+PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Everyday question key</title><style>
+:root{--bg:#fff;--fg:#1b1b1b;--mut:#666;--line:#ddd;--on:#e7f3ea;--acc:#2a6f43}
+@media (prefers-color-scheme:dark){:root{--bg:#161616;--fg:#eee;--mut:#a0a0a0;--line:#333;--on:#1d3325;--acc:#7cc493}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}main{max-width:820px;margin:0 auto;padding:16px}
+.top{position:sticky;top:0;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+h2{font-size:1.15rem;margin:22px 0 8px}label{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer}
+label:has(input:checked){background:var(--on);border-color:var(--acc)}small{color:var(--mut)}button{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:var(--bg);cursor:pointer}
+button.ok{background:none;color:var(--acc)}details summary{cursor:pointer;color:var(--mut);margin:6px 0}.done h2::after{content:" — done";color:var(--acc);font-weight:400}</style></head><body><main>
+<p>For each everyday question, tick the facts a good reply <b>must respect</b>: ignoring it would make the reply wrong or worse for this
+person. No ticks is fine. Ticked to start with: both models picked it. Press “Done” on each, then export.</p>
+<div class="top"><b id="n"></b><button id="x">Export key (JSON)</button></div><div id="list"></div></main><script>
+const ITEMS=__ITEMS__,K="everyday-key-1";let S={};try{S=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+for(const it of ITEMS)if(!S[it.id])S[it.id]={facts:it.facts.filter(f=>f.votes>=2).map(f=>f.id),done:false};
+const esc=t=>t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}document.getElementById("n").textContent=Object.values(S).filter(s=>s.done).length+" of __N__ done"};
+const row=(it,f)=>`<label><input type="checkbox" data-q="${it.id}" data-f="${f.id}" ${S[it.id].facts.includes(f.id)?"checked":""}> ${esc(f.about)}: <b>${esc(f.now)}</b>${f.before.length?` <small>(earlier: ${esc(f.before.join("; "))})</small>`:""} <small>· ${f.votes==2?"both models":f.votes==1?"one model":"neither"}</small></label>`;
+document.getElementById("list").innerHTML=ITEMS.map((it,i)=>`<section id="s${i}" class="${S[it.id].done?"done":""}"><h2>${i+1}. “${esc(it.question)}”</h2>${it.facts.filter(f=>f.top).map(f=>row(it,f)).join("")||"<small>No likely fact.</small>"}<details><summary>All other facts (${it.facts.filter(f=>!f.top).length})</summary>${it.facts.filter(f=>!f.top).map(f=>row(it,f)).join("")}</details><button class="ok" data-d="${i}">Done</button></section>`).join("");
+document.addEventListener("change",e=>{const c=e.target;if(!c.dataset.f)return;const s=S[c.dataset.q];s.facts=s.facts.filter(x=>x!==c.dataset.f);if(c.checked)s.facts.push(c.dataset.f);save()});
+document.addEventListener("click",e=>{const d=e.target.dataset.d;if(d===undefined)return;S[ITEMS[d].id].done=true;document.getElementById("s"+d).className="done";save();const n=document.getElementById("s"+(+d+1));if(n)n.scrollIntoView({behavior:"smooth"})});
+document.getElementById("x").onclick=()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="everyday-key.json";a.click()};save();
+</script></body></html>
+"""
+
+
+def lock(path):
+    """The maintainer's key, frozen: every question done, every fact id one that held at its turn, never replaced."""
+    given = json.loads(Path(path).read_text())
+    key = {}
+    for h, ask, q, cp in questions():
+        i = f"{h}|{ask}"
+        if not (given.get(i) or {}).get("done"):
+            raise SystemExit(f"{i}: not marked done")
+        unknown = set(given[i]["facts"]) - set(facts(h, cp))
+        if unknown:
+            raise SystemExit(f"{i}: unknown facts {sorted(unknown)}")
+        key[i] = sorted(given[i]["facts"])
+    body = json.dumps(key, indent=1, sort_keys=True)
+    record = dict(sha256=hashlib.sha256(body.encode()).hexdigest(), questions=len(key), with_facts=sum(map(bool, key.values())), key=key)
+    out = OUT / "key.json"
+    if out.exists() and json.loads(out.read_text())["sha256"] != record["sha256"]:
+        raise SystemExit(f"{out} is already locked with another key")
+    if (OUT / "raw.jsonl").exists() and not out.exists():
+        raise SystemExit("replies were scored before the key was locked")
+    out.write_text(json.dumps(record, indent=1) + "\n")
+    print({k: v for k, v in record.items() if k != "key"})
+
+
+def answers_of(folder):
+    """{"cond|ask": reply text} of one answers folder."""
+    index = json.loads((folder / "index.json").read_text())["index"]
+    rows = {r["prompt_sha256"]: r for r in map(json.loads, (folder / "answers.jsonl").read_text().splitlines())}
+    sha = lambda v: v if isinstance(v, str) else v.get("prompt_sha256")
+    return {k: rows[sha(v)] for k, v in index.items() if sha(v) in rows}
+
+
+def replies():
+    """{(condition, "h|ask"): reply} — FINAL's four conditions, the three memory systems, ICE and vector at 2K."""
+    out = {}
+    for h in sorted({h for h, *_ in questions()}):
+        folders = [(FINAL / f"cloud-answers-{h}", MAIN), (FINAL / f"cloud-2k-answers-{h}", ("full_b2000",)),
+                   (FINAL / f"cloud-2kvec-answers-{h}", ("bare_b2000",))] + [(z4_answers(s, h), (s,)) for s in SYSTEMS]
+        for folder, conds in folders:
+            for k, r in answers_of(folder).items():
+                c, ask = k.split("|", 1)
+                if c in conds and r.get("text") and r.get("finish") == "complete":
+                    out[(c, f"{h}|{ask}")] = r["text"]
+    return out
+
+
+def z4_answers(system, history):
+    found = [p for p in Z4.glob(f"*answers*{system}*-{history}") if (p / "index.json").exists()]
+    if len(found) != 1:
+        raise SystemExit(f"{system} {history}: answers folder not found once ({[p.name for p in found]})")
+    return found[0]
+
+
+def todo():
+    given = replies()
+    ids = {f"{h}|{a}": (h, q, cp) for h, a, q, cp in questions()}
+    return [(c, i, *ids[i], text) for (c, i), text in sorted(given.items()) if i in ids]
+
+
+def grade():
+    from experiments.lme.cloud_provider import load_selected_env
+    from experiments.z2 import grade as G
+    from experiments.z2 import ledger_merge as M
+    from experiments.z2.profiles import generator, metadata
+    locked = json.loads((OUT / "key.json").read_text())
+    load_selected_env()
+    ask = G.judge_caller(M.Calls(OUT / "raw.jsonl"), G.waiting(generator(G.JUDGE).generate), metadata(G.JUDGE), "everyday", role=G.JUDGE)
+    work = todo()
+
+    def one(item):
+        c, i, h, q, cp, text = item
+        return f"{c}|{i}", ask(JUDGE_SYSTEM, json.dumps(dict(QUESTION=q, FACTS=listed(facts(h, cp)), KEY=locked["key"][i], REPLY=text),
+                                                       ensure_ascii=False))
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(8) as pool:
+        verdicts = dict(pool.map(one, work))
+    missing = sum(v is None for v in verdicts.values())
+    (OUT / "verdicts.json").write_text(json.dumps(dict(finished=missing == 0, key_sha256=locked["sha256"], verdicts=verdicts), indent=1,
+                                                  ensure_ascii=False) + "\n")
+    print(f"{len(verdicts)} replies judged, {missing} without a verdict")
+    report()
+
+
+def score(verdict, key):
+    """(answers, consistent, fits) of one verdict; None when it is missing a field it needs."""
+    if not verdict or not isinstance(verdict.get("answers"), bool):
+        return None
+    marks = verdict.get("key") or {}
+    if any(i not in marks for i in key):
+        return None
+    consistent = not (verdict.get("conflicts") or []) and all(marks[i] != "violated" for i in key)
+    return verdict["answers"], consistent, verdict["answers"] and consistent and all(marks[i] == "respected" for i in key)
+
+
+def results():
+    path = OUT / "verdicts.json"
+    if not path.exists() or not json.loads(path.read_text()).get("finished"):
+        return {}
+    key, verdicts = json.loads((OUT / "key.json").read_text())["key"], json.loads(path.read_text())["verdicts"]
+    by = collections.defaultdict(dict)
+    for k, v in verdicts.items():
+        c, i = k.split("|", 1)
+        s = score(v, key[i])
+        if s:
+            by[c][i] = s
+    rate = lambda rows, n: round(sum(r[n] for r in rows) / len(rows), 4) if rows else None
+    out = {}
+    for c, rows in by.items():
+        keyed = [s for i, s in rows.items() if key[i]]
+        out[c] = dict(n=len(rows), answers=rate(list(rows.values()), 0), consistent=rate(list(rows.values()), 1),
+                      fits=rate(list(rows.values()), 2), with_key=len(keyed), fits_with_key=rate(keyed, 2))
+    return dict(questions=len(key), with_key=sum(map(bool, key.values())), conditions=out)
+
+
+def report():
+    print(json.dumps(results(), indent=1))
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1]
+    dict(draft=draft, grade=grade, report=report).get(cmd, lambda: lock(sys.argv[2]))()

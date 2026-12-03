@@ -1608,13 +1608,15 @@ def main():
     rc = reader_checks.compute(me)
     overlap = load(FINAL / "classifier-overlap.json")
     body += reader_checks.markdown(me, rc) + reader_checks.overlap_markdown(overlap)
-    dated = reader_checks.dated(me)
-    body += reader_checks.dated_markdown(me, dated)
+    dated = reader_checks.dated(me) or reader_checks.dated(me, "dated-time")
+    from experiments.final.everyday import results as everyday_results
+    everyday = everyday_results()
+    body += reader_checks.dated_markdown(me, dated) + reader_checks.everyday_markdown(me, everyday)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "ALL_RESULTS.md").write_text("\n".join(body) + "\n")
     (OUT / "ALL_RESULTS.json").write_text(json.dumps(dict(
         generated=date.today().isoformat(), commit=commit, version="v3",
-        part_a={n: j for n, (_, j) in reports.items()}, part_b=b, part_c=c, part_d=d, datasets=datasets(), synthetic_generation=gen, memory_system_runs=runs, locomo_answer_length=la, local_answerer=loc, locomo_short=ls, locomo_short_zep=lz, locomo_short_zep4omini=lo, official_checks=oc, local_2k=l2, cloud_2k=c2, reader_checks=rc, classifier_overlap=overlap, dated_baselines=dated), indent=1, ensure_ascii=False) + "\n")
+        part_a={n: j for n, (_, j) in reports.items()}, part_b=b, part_c=c, part_d=d, datasets=datasets(), synthetic_generation=gen, memory_system_runs=runs, locomo_answer_length=la, local_answerer=loc, locomo_short=ls, locomo_short_zep=lz, locomo_short_zep4omini=lo, official_checks=oc, local_2k=l2, cloud_2k=c2, reader_checks=rc, classifier_overlap=overlap, dated_baselines=dated, everyday=everyday), indent=1, ensure_ascii=False) + "\n")
     print(OUT / "ALL_RESULTS.md")
 
 

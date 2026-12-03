@@ -659,13 +659,58 @@ def dated_stages():
     for g, h in zip(loc, locomo):
         g.needs = (f"cloud-dated-answers-{h}",)
     out = [Group("dated-read", "dated baselines: FINAL's reads with ICE's stamps (local, no model)", reads, "files")]
+    every = (*LOCAL_RUN, "LME", *locomo)
+    local = lambda key, what, outputs, flag: [Once(f"{key}-{h}", f"{what} {h}", [outputs(h)], (lambda h=h: subprocess.run(
+        [sys.executable, script, "--history", h, flag], cwd=ROOT, check=True))) for h in every]
+    # time questions first (maintainer 2026-12-03): vector search only, a few dollars; the full run starts from these answers
+    tfolder, tconds = (lambda h: f"local-read-dated-time-{h}"), ("bare_dated", "bare_dated_b2000", "bare_b2000")
+    tplan = lambda h: max(1, len(list((run / tfolder(h) / "units").glob("*/*.json"))))
+    has = [h for h in every if not (run / tfolder(h) / "report.json").exists()
+           or json.loads((run / tfolder(h) / "report.json").read_text())["units"]]          # a history with no time question has nothing
+    tneed = lambda h: (f"cloud-dated-time-answers-{h}",)
+    tgrades = [grade_stage(h, judge="muse", units=tfolder(h), answers_dir=f"cloud-dated-time-answers-{h}", key=f"grade-dated-time-{h}",
+                           verdicts_only=True, replay=False, needs=tneed(h)) for h in has if h in LOCAL_RUN]
+    tgrades += [FinalGrade("grade-dated-time-LME", "grade dated LongMemEval-S, time questions (Muse 1.3)",
+                           lambda ctx, o: ["experiments/z2/oracle.py", "grade", "--dataset", "s", "--units",
+                                           str(Z._rel(ctx.dir / tfolder("LME"))), "--answers",
+                                           str(Z._rel(ctx.dir / "cloud-dated-time-answers-LME")), "--out", str(Z._rel(o)), "--upstream-only"],
+                           tneed("LME"))]
+    for h in locomo:
+        g = locomo_grade(h, units=tfolder(h), answers_dir=f"cloud-dated-time-answers-{h}", out_key=f"grade-dated-time-{h}")
+        g.needs = tneed(h)
+        tgrades.append(g)
+    out += [Group("dated-time-read", "dated baselines: the time questions' vector prompts apart (local, no model)",
+                  local("read-dated-time", "time questions", lambda h: run / tfolder(h) / "report.json", "--time"), "files", needs=("dated-read",)),
+            Group("dated-time-answers", "dated vector search, time questions: answers by Muse 1.2 (cloud, Go)",
+                  [Z.Answers(h, key=f"cloud-dated-time-answers-{h}", title=f"dated vector, time questions {h}", units_key=tfolder(h),
+                             needs=("dated-time-read",), planned=tplan(h), conditions=tconds) for h in has], "answers", needs=("dated-time-read",)),
+            Group("grade-dated-time", "dated vector search, time questions: grades by Muse 1.3 (cloud, Go)", tgrades, "calls",
+                  needs=("dated-time-answers",)),
+            Group("dated-seed", "dated baselines: the full run starts from the time questions' answers (local)",
+                  local("dated-seed", "seed", lambda h: run / f"dated-seed-{h}.json", "--seed"), "files", needs=("dated-read",))]
     for tag, what, hs, grades in (("lsrep", "LSREP", LOCAL_RUN, lsrep), ("lme", "LongMemEval-S", ("LME",), lme),
                                   ("locomo", "LoCoMo", locomo, loc)):
         out += [Group(f"dated-answers-{tag}", f"dated baselines, {what}: answers by Muse 1.2 (cloud, Go)", answers(hs),
-                      "answers", needs=("dated-read",)),
+                      "answers", needs=("dated-seed",)),
                 Group(f"grade-dated-{tag}", f"dated baselines, {what}: grades by Muse 1.3 (cloud, Go)", grades, "calls",
                       needs=(f"dated-answers-{tag}",))]
     return out
+
+
+class EverydayGrade(ClaimRecheck):
+    """The everyday questions' replies scored (experiments/final/everyday.py) — waits for the maintainer's locked key."""
+
+    def missing(self, ctx):
+        key = ROOT / "logs/final-run-main/everyday/key.json"
+        return [] if key.exists() else [f"{Z._rel(key)} (the maintainer's key: everyday.py lock FILE)"]
+
+
+def everyday_stages():
+    """The 47 advice questions scored as everyday questions on FINAL's saved replies (revision 34; maintainer 2026-12-03)."""
+    d = ROOT / "logs/final-run-main/everyday"
+    return [Group("everyday-grade", "everyday questions: saved replies scored by Muse 1.3 (cloud, Go)",
+                  [EverydayGrade("everyday-grade-calls", "everyday questions: 423 saved replies", ["experiments/final/everyday.py", "grade"],
+                                 d / "verdicts.json", [d / "raw.jsonl"], lambda: 423)], "calls")]
 
 
 def lme_muse_stages():
@@ -1526,6 +1571,7 @@ def final_stages(limit=None):
     cloud += lme_muse_stages()[:1] + mini[:2] + lme_muse_stages()[1:] + mini[2:]     # judge, then Muse's LoCoMo J
     cloud += cloud_2k_stages()
     cloud += dated_stages()                       # revision 33: run when the maintainer says
+    cloud += everyday_stages()
     return out + local + cloud
 
 

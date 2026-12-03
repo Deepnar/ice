@@ -192,6 +192,39 @@ def build_lme():
     return finish(out, "LME", tallies, stamps_checked=None)
 
 
+TIME_CONDITIONS = ("bare_dated", "bare_dated_b2000", "bare_b2000")
+
+
+def time_only(history):
+    """The time questions' vector units of a built history, copied apart: the part of the run that says most per dollar
+    (a few dollars of the plan before its week resets); the full run starts from these answers (seed)."""
+    src = RUN / ("lme-dated" if history == "LME" else f"local-read-dated-{history}")
+    out, n = RUN / f"local-read-dated-time-{history}", 0
+    for path in sorted((src / "units").glob("*/*.json")):
+        unit = json.loads(path.read_text())
+        if unit["condition"] in TIME_CONDITIONS and "temporal" in str(unit["ask"].get("type")):
+            target = out / "units" / unit["condition"] / path.name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(path.read_text())
+            n += 1
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "report.json").write_text(json.dumps(dict(history=history, units=n), indent=1) + "\n")
+    return dict(history=history, units=n)
+
+
+def seed(history):
+    """The full run's answers folder starts with the time questions' answers (same prompts, same answerer): never paid twice."""
+    done, full = RUN / f"cloud-dated-time-answers-{history}", RUN / f"cloud-dated-answers-{history}"
+    full.mkdir(parents=True, exist_ok=True)
+    n = 0
+    if (done / "answers.jsonl").exists() and not (full / "answers.jsonl").exists():
+        text = (done / "answers.jsonl").read_text()
+        (full / "answers.jsonl").write_text(text)
+        n = len(text.splitlines())
+    (RUN / f"dated-seed-{history}.json").write_text(json.dumps(dict(history=history, answers=n)) + "\n")
+    return dict(history=history, seeded=n)
+
+
 def finish(out, history, tallies, stamps_checked):
     report = dict(history=history, questions={c: len(v) for c, v in tallies.items()}, stamps_checked=stamps_checked,
                   mean_prompt_tokens={c: round(sum(v) / len(v)) for c, v in tallies.items()},
@@ -203,8 +236,12 @@ def finish(out, history, tallies, stamps_checked):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--history", required=True)
-    history = parser.parse_args().history
-    print(json.dumps(build_lme() if history == "LME" else build(history)))
+    parser.add_argument("--time", action="store_true", help="copy the time questions' vector units apart")
+    parser.add_argument("--seed", action="store_true", help="start the full run from the time questions' answers")
+    args = parser.parse_args()
+    history = args.history
+    print(json.dumps(time_only(history) if args.time else seed(history) if args.seed else
+                     build_lme() if history == "LME" else build(history)))
     return 0
 
 

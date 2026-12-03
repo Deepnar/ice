@@ -541,6 +541,18 @@ Reported whatever it shows: ICE minus each dated baseline on every suite, all qu
 resampled whole, and sign-flip p over families; the dated baselines stand beside FINAL's registered ones, which do not change. On the
 private histories the stamps are the replay's declared clock (3 minutes a turn, days between sessions), not real dates — as in ICE's prompts.
 Paper 2's abstract and section 5.1 are rewritten on this result either way.
+Order (2026-12-03): the vector conditions' TIME questions may run first (runner groups `dated-time-*`), the full run then
+starts from those answers; the full run is the result, the first part is reported as the part it is.
+
+**Revision 34 — DECIDED by the maintainer 2026-12-03, BEFORE any of its results: the 47 synthetic advice questions scored as everyday
+questions** (`experiments/final/everyday.py`). Why: they were written as never-said questions and graded as failed abstentions when answered
+(D4); a person asks them in passing and wants help that fits. They leave abstention wherever ACC is shown without them; the registered ACC
+stays as it is. What is scored: FINAL's saved replies (ICE, plain vector search, long context, recent only, A-Mem, Mem0, Graphiti) and
+revision 29's ICE and vector search at 2,000 tokens; no new answer. The key — the plan's facts, as they hold at the question's turn, that a good reply must
+respect — is proposed by two local models of different families that neither answered nor judged, decided by the maintainer, and locked
+by hash before any reply is scored. Muse 1.3 judges each reply blind to its system: answers; consistent (contradicts no fact);
+fits (answers, consistent, every key fact respected). Reported for every system whatever it shows; exploratory. Known when decided: who
+answered which of these questions with a decline, and a few replies read during the loss audit (S6, S9), none scored.
 
 ## 1. The system and the data are frozen
 - ICE at the commit recorded at freeze (after Z2's fix pass and the D9 simplification pass).
