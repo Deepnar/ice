@@ -614,6 +614,17 @@ VIDEO 170/288/422/575, CIRCUIT 160/333/509/661, STUDENT 233/485/701/935, DEMAND 
 What is asked: at each point every family introduced (first asked) by then, changed facts included, in the words of its FIRST ask (the synthetic asks of one family are
 worded differently each time in FINAL; the private ones never are). An ask already made at that exact checkpoint in those words, or a first ask at most 5% of
 the history before the point, stands for the point and is not asked again. New asks: 417 private, 1,494 synthetic (none asked by this rule yet).
+Checkpoints: none is added anywhere. Every history keeps the checkpoints it has (its session ends: FINAL's declared sessions for the private and synthetic histories, the six
+people's real sessions, a new one after six hours without a turn), and a point is always the existing one nearest to the share.
+One design for every history: the old histories have FINAL's asks (Z2 D4's schedule: first ask, >= 150 turns later, some a third; a change asked before and after) PLUS the four
+points. The six get the same two sets: their questions are scheduled by the same D4 code, and then the four points. No history asks at every checkpoint.
+How the two sets combine: an ask is one family at one checkpoint. The full LSREP result is the union of FINAL's asks and the four points' asks, each once, one table, the same
+for old and new histories; the four-point figure uses the points only. FINAL's registered tests and tables stay on FINAL's asks alone and are reported as they are; the union is the added result,
+for the six the main one (revision 36's tests are on the union). Families are resampled whole, so a family asked more often does not count as more evidence.
+S8 (S1's style twin) is asked too and reported beside S1, outside the synthetic totals, as in FINAL.
+Dates: in the union every answer of vector search and long context is dated, old asks and new. The old asks' dated answers are revision 33's run (private finished, 2,251
+of 4,161 answers saved; the rest resumes unchanged, S8's vector and long-context asks added to it); the undated ones stay FINAL's registered numbers. ICE, Mem0, Graphiti and A-Mem already
+show their own dates and are not answered again. The four points and the six have no undated version.
 Key: computed as of the point, as FINAL's are (ledger or plan); a family whose fact has ended by the point is not asked there. Before any answer: every private key at a new
 point goes through the forward walk (walk_audit.py: a third-family verifier reads the turns between the evidence and the point) and a family it disagrees on is
 reviewed or dropped at that point; never-said questions are searched again up to each new point. Checked already, without a model: every saved key
@@ -628,7 +639,7 @@ Budgets stated: FINAL's plain vector search has ICE's own ceiling at each questi
 Memory systems at past points: Z4 kept one store per system and history. Mem0's stores hold only additions (all 14 histories); Graphiti's facts carry the time they were
 made and ended; A-Mem's log holds every model decision it made. Each is rebuilt as of a point from these, with no model call, and used only if it returns FINAL's saved
 searches: Mem0 16,980 of 16,980 saved hits are in the final store unchanged and created by their checkpoint; Graphiti 15,615 of 15,644 saved facts are rebuilt with
-the same text; A-Mem's rebuild returns the saved searches exactly on the histories finished so far (LAP, SW: 44 of 44). Mem0's and Graphiti's own searches are repeated on
+the same text; A-Mem's rebuild returns the saved searches exactly on the histories finished so far (LAP, SW, A, ICE2: 254 of 254). Mem0's and Graphiti's own searches are repeated on
 their rebuilt stores (they need the embedder) before any of this is used; a system that does not match keeps its FINAL asks only. From now on every store is kept at every checkpoint.
 Grading: in full, as FINAL's private histories (the registered judge, verdicts, M1, the claim check, outdated values, never-said, repeated asks). Reported: accuracy at each of the
 four points, the share of right answers kept, lost and regained between points, by tokens since the evidence, and by type; ICE minus each
