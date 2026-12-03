@@ -602,7 +602,7 @@ Muse dated answers for LongMemEval and LoCoMo are not run either; revision 35's 
 
 **Revision 38 — DECIDED by the maintainer 2026-12-04: every question asked again at four points of the history, as LSREP's first paper asked every
 question at every later checkpoint; and a vector baseline with a fixed budget.** Decided AFTER FINAL's results are known for the private and synthetic
-histories (so the papers say they were added after; FINAL's registered tests are kept, in an appendix), and BEFORE any question of the six people
+histories (so the papers say they were added after; FINAL's registered tests are kept in the results), and BEFORE any question of the six people
 (revision 36) is written, whose asks follow it from the start.
 Why: LSREP's first paper asks a question at every later checkpoint once it is introduced. Z2 D4 (2026-10-15), which FINAL ran, asks a fact-like family first, once
 >= 150 turns later, and about 30% a third time; a changing family once before and once after its change; never-said questions once. 142 of 233 private and 367 of 645 synthetic
@@ -622,7 +622,8 @@ How results are counted, as LSREP's first paper counted them (its 1,211 observat
 checkpoint, one answer, one score. **The main result of both papers is every observation: FINAL's asks and the four points' asks together, each family at each checkpoint
 once, every system on the same observations, the same for old and new histories.** Intervals and p values resample whole families (the first paper's probe-clustered
 interval), so repeats add observations, not independent evidence; the count of families is printed beside the count of observations.
-FINAL's registered tables and tests, on FINAL's asks alone, move to an appendix with the undated baselines; the main text says once that the four points, the dates and the 30,000 vector were added
+FINAL's registered tables and tests, on FINAL's asks alone and with the undated baselines, stay in the released results file; which of them the papers print, and where, is decided when the
+papers are written; the main text says once that the four points, the dates and the 30,000 vector were added
 after FINAL's results were known.
 The change over time is a separate figure and table (the first paper's score by turn position and token cost by position), from the four points only, per system: (a) score at
 each point, all questions introduced by then; (b) the same questions followed, those introduced by the 25% point and those by the 50% point, at every later point, because new questions enter
