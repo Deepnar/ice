@@ -602,7 +602,7 @@ Muse dated answers for LongMemEval and LoCoMo are not run either; revision 35's 
 
 **Revision 38 — DECIDED by the maintainer 2026-12-04: every question asked again at four points of the history, as LSREP's first paper asked every
 question at every later checkpoint; and a vector baseline with a fixed budget.** Decided AFTER FINAL's results are known for the private and synthetic
-histories (reported there as an addition beside FINAL, never replacing or pooled into its registered tests), and BEFORE any question of the six people
+histories (so the papers say they were added after; FINAL's registered tests are kept, in an appendix), and BEFORE any question of the six people
 (revision 36) is written, whose asks follow it from the start.
 Why: LSREP's first paper asks a question at every later checkpoint once it is introduced. Z2 D4 (2026-10-15), which FINAL ran, asks a fact-like family first, once
 >= 150 turns later, and about 30% a third time; a changing family once before and once after its change; never-said questions once. 142 of 233 private and 367 of 645 synthetic
@@ -618,9 +618,17 @@ Checkpoints: none is added anywhere. Every history keeps the checkpoints it has 
 people's real sessions, a new one after six hours without a turn), and a point is always the existing one nearest to the share.
 One design for every history: the old histories have FINAL's asks (Z2 D4's schedule: first ask, >= 150 turns later, some a third; a change asked before and after) PLUS the four
 points. The six get the same two sets: their questions are scheduled by the same D4 code, and then the four points. No history asks at every checkpoint.
-How the two sets combine: an ask is one family at one checkpoint. The full LSREP result is the union of FINAL's asks and the four points' asks, each once, one table, the same
-for old and new histories; the four-point figure uses the points only. FINAL's registered tests and tables stay on FINAL's asks alone and are reported as they are; the union is the added result,
-for the six the main one (revision 36's tests are on the union). Families are resampled whole, so a family asked more often does not count as more evidence.
+How results are counted, as LSREP's first paper counted them (its 1,211 observations repeat 219 probes and all enter the aggregate): an observation is one family asked at one
+checkpoint, one answer, one score. **The main result of both papers is every observation: FINAL's asks and the four points' asks together, each family at each checkpoint
+once, every system on the same observations, the same for old and new histories.** Intervals and p values resample whole families (the first paper's probe-clustered
+interval), so repeats add observations, not independent evidence; the count of families is printed beside the count of observations.
+FINAL's registered tables and tests, on FINAL's asks alone, move to an appendix with the undated baselines; the main text says once that the four points, the dates and the 30,000 vector were added
+after FINAL's results were known.
+The change over time is a separate figure and table (the first paper's score by turn position and token cost by position), from the four points only, per system: (a) score at
+each point, all questions introduced by then; (b) the same questions followed, those introduced by the 25% point and those by the 50% point, at every later point, because new questions enter
+at each point and change what (a) measures; (c) right answers kept, lost and regained from one point to the next; (d) prompt tokens at each point and the history's length
+there; (e) score at each point by question type (fact, changed fact, temporal, procedure or advice, preference, cumulative or aggregation, never said), drawn only where the
+point has enough families to read.
 S8 (S1's style twin) is asked too and reported beside S1, outside the synthetic totals, as in FINAL.
 Dates: in the union every answer of vector search and long context is dated, old asks and new. The old asks' dated answers are revision 33's run (private finished, 2,251
 of 4,161 answers saved; the rest resumes unchanged, S8's vector and long-context asks added to it); the undated ones stay FINAL's registered numbers. ICE, Mem0, Graphiti and A-Mem already
