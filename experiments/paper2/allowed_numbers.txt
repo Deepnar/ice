@@ -17,3 +17,5 @@
 4.1     # a model name (GPT-4.1-mini)
 55.4    # external, cited (rasmussen2025zep Table 2): full context, GPT-4o-mini
 72.4    # external, cited (yehia2026mempp Table 3): Mem^g++, GPT-4o-mini
+30,000  # illustrative window size in an argument, not a result
+7%     # ratio of the harness's token counter to the provider's (docs/PROVENANCE 2026-12-03), measured 1.02-1.07

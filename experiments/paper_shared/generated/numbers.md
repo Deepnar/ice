@@ -1,6 +1,6 @@
 # Papers 2 and 3 — every number (generated; do not edit)
 
-From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-03, commit `cf69a36`, v3). In the papers: `\R{key}`.
+From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-03, commit `4b77543`, v3). In the papers: `\R{key}`.
 
 | key | value | source |
 |---|---|---|
@@ -1203,46 +1203,74 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-03, commit 
 | `flipfloor-long` | 2.3 | part_c.style_invariance.long_context.m1.noise_floor_flip |
 | `flip-pairs` | 130 | part_c.style_invariance.full_default.m1.pairs |
 | `ds-s1-turns` | 400 | datasets.S1.turns |
-| `ds-s1-tokens` | 88K | datasets.S1.tokens_est |
+| `ds-s1-tokens` | 86K | datasets.S1.tokens |
+| `ds-s1-days` | 119 | datasets.S1.days |
+| `ds-s1-ckpts` | 16 | datasets.S1.checkpoints |
 | `ds-s1-q` | 130 | datasets.S1.questions |
 | `ds-s2-turns` | 300 | datasets.S2.turns |
-| `ds-s2-tokens` | 209K | datasets.S2.tokens_est |
+| `ds-s2-tokens` | 191K | datasets.S2.tokens |
+| `ds-s2-days` | 71 | datasets.S2.days |
+| `ds-s2-ckpts` | 11 | datasets.S2.checkpoints |
 | `ds-s2-q` | 102 | datasets.S2.questions |
 | `ds-s3-turns` | 200 | datasets.S3.turns |
-| `ds-s3-tokens` | 104K | datasets.S3.tokens_est |
+| `ds-s3-tokens` | 96K | datasets.S3.tokens |
+| `ds-s3-days` | 60 | datasets.S3.days |
+| `ds-s3-ckpts` | 7 | datasets.S3.checkpoints |
 | `ds-s3-q` | 66 | datasets.S3.questions |
 | `ds-s4-turns` | 1,200 | datasets.S4.turns |
-| `ds-s4-tokens` | 411K | datasets.S4.tokens_est |
+| `ds-s4-tokens` | 376K | datasets.S4.tokens |
+| `ds-s4-days` | 353 | datasets.S4.days |
+| `ds-s4-ckpts` | 42 | datasets.S4.checkpoints |
 | `ds-s4-q` | 160 | datasets.S4.questions |
 | `ds-s5-turns` | 500 | datasets.S5.turns |
-| `ds-s5-tokens` | 86K | datasets.S5.tokens_est |
+| `ds-s5-tokens` | 87K | datasets.S5.tokens |
+| `ds-s5-days` | 126 | datasets.S5.days |
+| `ds-s5-ckpts` | 19 | datasets.S5.checkpoints |
 | `ds-s5-q` | 112 | datasets.S5.questions |
 | `ds-s6-turns` | 300 | datasets.S6.turns |
-| `ds-s6-tokens` | 39K | datasets.S6.tokens_est |
+| `ds-s6-tokens` | 39K | datasets.S6.tokens |
+| `ds-s6-days` | 63 | datasets.S6.days |
+| `ds-s6-ckpts` | 11 | datasets.S6.checkpoints |
 | `ds-s6-q` | 73 | datasets.S6.questions |
 | `ds-s7-turns` | 600 | datasets.S7.turns |
-| `ds-s7-tokens` | 186K | datasets.S7.tokens_est |
+| `ds-s7-tokens` | 172K | datasets.S7.tokens |
+| `ds-s7-days` | 138 | datasets.S7.days |
+| `ds-s7-ckpts` | 23 | datasets.S7.checkpoints |
 | `ds-s7-q` | 130 | datasets.S7.questions |
 | `ds-s8-turns` | 400 | datasets.S8.turns |
-| `ds-s8-tokens` | 220K | datasets.S8.tokens_est |
+| `ds-s8-tokens` | 196K | datasets.S8.tokens |
+| `ds-s8-days` | 119 | datasets.S8.days |
+| `ds-s8-ckpts` | 16 | datasets.S8.checkpoints |
 | `ds-s8-q` | 130 | datasets.S8.questions |
 | `ds-s9-turns` | 1,000 | datasets.S9.turns |
-| `ds-s9-tokens` | 318K | datasets.S9.tokens_est |
+| `ds-s9-tokens` | 295K | datasets.S9.tokens |
+| `ds-s9-days` | 250 | datasets.S9.days |
+| `ds-s9-ckpts` | 40 | datasets.S9.checkpoints |
 | `ds-s9-q` | 271 | datasets.S9.questions |
 | `ds-a-turns` | 290 | datasets.A.turns |
-| `ds-a-tokens` | 267K | datasets.A.tokens_est |
+| `ds-a-tokens` | 263K | datasets.A.tokens |
+| `ds-a-days` | 28 | datasets.A.days |
+| `ds-a-ckpts` | 11 | datasets.A.checkpoints |
 | `ds-a-q` | 89 | datasets.A.questions |
 | `ds-sw-turns` | 128 | datasets.SW.turns |
-| `ds-sw-tokens` | 96K | datasets.SW.tokens_est |
+| `ds-sw-tokens` | 91K | datasets.SW.tokens |
+| `ds-sw-days` | 8 | datasets.SW.days |
+| `ds-sw-ckpts` | 4 | datasets.SW.checkpoints |
 | `ds-sw-q` | 20 | datasets.SW.questions |
 | `ds-lap-turns` | 101 | datasets.LAP.turns |
-| `ds-lap-tokens` | 105K | datasets.LAP.tokens_est |
+| `ds-lap-tokens` | 98K | datasets.LAP.tokens |
+| `ds-lap-days` | 7 | datasets.LAP.days |
+| `ds-lap-ckpts` | 3 | datasets.LAP.checkpoints |
 | `ds-lap-q` | 14 | datasets.LAP.questions |
 | `ds-ice2-turns` | 331 | datasets.ICE2.turns |
-| `ds-ice2-tokens` | 1,088K | datasets.ICE2.tokens_est |
+| `ds-ice2-tokens` | 1,085K | datasets.ICE2.tokens |
+| `ds-ice2-days` | 28 | datasets.ICE2.days |
+| `ds-ice2-ckpts` | 13 | datasets.ICE2.checkpoints |
 | `ds-ice2-q` | 103 | datasets.ICE2.questions |
 | `ds-b-turns` | 1,119 | datasets.B.turns |
-| `ds-b-tokens` | 911K | datasets.B.tokens_est |
+| `ds-b-tokens` | 787K | datasets.B.tokens |
+| `ds-b-days` | 90 | datasets.B.days |
+| `ds-b-ckpts` | 39 | datasets.B.checkpoints |
 | `ds-b-q` | 120 | datasets.B.questions |
 | `miss-syn-ice` | 115 | failure_taxonomy['synthetic (S1–S7, S9)'].full_default.misses |
 | `miss-advice-syn-ice` | 37 | failure_taxonomy['synthetic (S1–S7, S9)'].full_default['never-said, advice'] |
@@ -1342,6 +1370,126 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-03, commit 
 | `miss-missed-priv-graphiti` | 191 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].graphiti['memory missed'] |
 | `miss-misread-priv-graphiti` | 94 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].graphiti['misread'] |
 | `miss-nocite-priv-graphiti` | 0 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].graphiti['no citation'] |
+| `ds-syn-turns` | 4,500 | datasets[S1,S2,S3,S4,S5,S6,S7,S9].turns (sum) |
+| `ds-syn-questions` | 1,044 | datasets[S1,S2,S3,S4,S5,S6,S7,S9].questions (sum) |
+| `ds-syn-checkpoints` | 169 | datasets[S1,S2,S3,S4,S5,S6,S7,S9].checkpoints (sum) |
+| `ds-syn-tokens` | 1,343K | datasets[S1,S2,S3,S4,S5,S6,S7,S9].tokens (sum) |
+| `tpc-tok-syn-ice` | 25,229 | tokens_per_correct['synthetic (S1–S7, S9)'].full_default.tokens |
+| `tpc-acc-syn-ice` | 88.9 | tokens_per_correct['synthetic (S1–S7, S9)'].full_default.acc |
+| `tpc-syn-ice` | 28,363 | tokens_per_correct['synthetic (S1–S7, S9)'].full_default.per_correct |
+| `tpc-tok-syn-vector` | 28,214 | tokens_per_correct['synthetic (S1–S7, S9)'].bare_vector.tokens |
+| `tpc-acc-syn-vector` | 87.6 | tokens_per_correct['synthetic (S1–S7, S9)'].bare_vector.acc |
+| `tpc-syn-vector` | 32,205 | tokens_per_correct['synthetic (S1–S7, S9)'].bare_vector.per_correct |
+| `tpc-tok-syn-long` | 106,415 | tokens_per_correct['synthetic (S1–S7, S9)'].long_context.tokens |
+| `tpc-acc-syn-long` | 85.2 | tokens_per_correct['synthetic (S1–S7, S9)'].long_context.acc |
+| `tpc-syn-long` | 124,874 | tokens_per_correct['synthetic (S1–S7, S9)'].long_context.per_correct |
+| `tpc-tok-syn-recent` | 4,474 | tokens_per_correct['synthetic (S1–S7, S9)'].recent_only.tokens |
+| `tpc-acc-syn-recent` | 25.8 | tokens_per_correct['synthetic (S1–S7, S9)'].recent_only.acc |
+| `tpc-syn-recent` | 17,346 | tokens_per_correct['synthetic (S1–S7, S9)'].recent_only.per_correct |
+| `tpc-tok-syn-mem0` | 5,031 | tokens_per_correct['synthetic (S1–S7, S9)'].mem0.tokens |
+| `tpc-acc-syn-mem0` | 76.1 | tokens_per_correct['synthetic (S1–S7, S9)'].mem0.acc |
+| `tpc-syn-mem0` | 6,609 | tokens_per_correct['synthetic (S1–S7, S9)'].mem0.per_correct |
+| `tpc-tok-syn-amem` | 9,793 | tokens_per_correct['synthetic (S1–S7, S9)'].amem.tokens |
+| `tpc-acc-syn-amem` | 80.9 | tokens_per_correct['synthetic (S1–S7, S9)'].amem.acc |
+| `tpc-syn-amem` | 12,102 | tokens_per_correct['synthetic (S1–S7, S9)'].amem.per_correct |
+| `tpc-tok-syn-graphiti` | 4,846 | tokens_per_correct['synthetic (S1–S7, S9)'].graphiti.tokens |
+| `tpc-acc-syn-graphiti` | 63.9 | tokens_per_correct['synthetic (S1–S7, S9)'].graphiti.acc |
+| `tpc-syn-graphiti` | 7,578 | tokens_per_correct['synthetic (S1–S7, S9)'].graphiti.per_correct |
+| `tpc-tok-syn-ice2k` | 6,018 | tokens_per_correct['synthetic (S1–S7, S9)'].full_b2000.tokens |
+| `tpc-acc-syn-ice2k` | 85.6 | tokens_per_correct['synthetic (S1–S7, S9)'].full_b2000.acc |
+| `tpc-syn-ice2k` | 7,030 | tokens_per_correct['synthetic (S1–S7, S9)'].full_b2000.per_correct |
+| `tpc-tok-syn-vector2k` | 6,393 | tokens_per_correct['synthetic (S1–S7, S9)'].bare_b2000.tokens |
+| `tpc-acc-syn-vector2k` | 82.2 | tokens_per_correct['synthetic (S1–S7, S9)'].bare_b2000.acc |
+| `tpc-syn-vector2k` | 7,782 | tokens_per_correct['synthetic (S1–S7, S9)'].bare_b2000.per_correct |
+| `tokq1-syn-ice` | 18,306 | token_progress['synthetic (S1–S7, S9)'].quarters[0].full_default |
+| `tokq1-syn-vector` | 20,005 | token_progress['synthetic (S1–S7, S9)'].quarters[0].bare_vector |
+| `tokq1-syn-long` | 29,592 | token_progress['synthetic (S1–S7, S9)'].quarters[0].long_context |
+| `tokq1-syn-recent` | 5,094 | token_progress['synthetic (S1–S7, S9)'].quarters[0].recent_only |
+| `tokq1-syn-mem0` | 5,646 | token_progress['synthetic (S1–S7, S9)'].quarters[0].mem0 |
+| `tokq1-syn-amem` | 10,027 | token_progress['synthetic (S1–S7, S9)'].quarters[0].amem |
+| `tokq1-syn-graphiti` | 5,421 | token_progress['synthetic (S1–S7, S9)'].quarters[0].graphiti |
+| `tokq2-syn-ice` | 24,591 | token_progress['synthetic (S1–S7, S9)'].quarters[1].full_default |
+| `tokq2-syn-vector` | 27,378 | token_progress['synthetic (S1–S7, S9)'].quarters[1].bare_vector |
+| `tokq2-syn-long` | 76,652 | token_progress['synthetic (S1–S7, S9)'].quarters[1].long_context |
+| `tokq2-syn-recent` | 4,414 | token_progress['synthetic (S1–S7, S9)'].quarters[1].recent_only |
+| `tokq2-syn-mem0` | 4,970 | token_progress['synthetic (S1–S7, S9)'].quarters[1].mem0 |
+| `tokq2-syn-amem` | 9,472 | token_progress['synthetic (S1–S7, S9)'].quarters[1].amem |
+| `tokq2-syn-graphiti` | 4,789 | token_progress['synthetic (S1–S7, S9)'].quarters[1].graphiti |
+| `tokq3-syn-ice` | 27,598 | token_progress['synthetic (S1–S7, S9)'].quarters[2].full_default |
+| `tokq3-syn-vector` | 30,820 | token_progress['synthetic (S1–S7, S9)'].quarters[2].bare_vector |
+| `tokq3-syn-long` | 133,296 | token_progress['synthetic (S1–S7, S9)'].quarters[2].long_context |
+| `tokq3-syn-recent` | 4,254 | token_progress['synthetic (S1–S7, S9)'].quarters[2].recent_only |
+| `tokq3-syn-mem0` | 4,821 | token_progress['synthetic (S1–S7, S9)'].quarters[2].mem0 |
+| `tokq3-syn-amem` | 9,666 | token_progress['synthetic (S1–S7, S9)'].quarters[2].amem |
+| `tokq3-syn-graphiti` | 4,656 | token_progress['synthetic (S1–S7, S9)'].quarters[2].graphiti |
+| `tokq4-syn-ice` | 27,755 | token_progress['synthetic (S1–S7, S9)'].quarters[3].full_default |
+| `tokq4-syn-vector` | 31,418 | token_progress['synthetic (S1–S7, S9)'].quarters[3].bare_vector |
+| `tokq4-syn-long` | 156,075 | token_progress['synthetic (S1–S7, S9)'].quarters[3].long_context |
+| `tokq4-syn-recent` | 4,368 | token_progress['synthetic (S1–S7, S9)'].quarters[3].recent_only |
+| `tokq4-syn-mem0` | 4,922 | token_progress['synthetic (S1–S7, S9)'].quarters[3].mem0 |
+| `tokq4-syn-amem` | 10,080 | token_progress['synthetic (S1–S7, S9)'].quarters[3].amem |
+| `tokq4-syn-graphiti` | 4,739 | token_progress['synthetic (S1–S7, S9)'].quarters[3].graphiti |
+| `ds-priv-turns` | 1,969 | datasets[A,SW,LAP,ICE2,B].turns (sum) |
+| `ds-priv-questions` | 346 | datasets[A,SW,LAP,ICE2,B].questions (sum) |
+| `ds-priv-checkpoints` | 70 | datasets[A,SW,LAP,ICE2,B].checkpoints (sum) |
+| `ds-priv-tokens` | 2,325K | datasets[A,SW,LAP,ICE2,B].tokens (sum) |
+| `tpc-tok-priv-ice` | 27,607 | tokens_per_correct['private (A, SW, LAP, ICE2, B)'].full_default.tokens |
+| `tpc-acc-priv-ice` | 63.0 | tokens_per_correct['private (A, SW, LAP, ICE2, B)'].full_default.acc |
+| `tpc-priv-ice` | 43,839 | tokens_per_correct['private (A, SW, LAP, ICE2, B)'].full_default.per_correct |
+| `tpc-tok-priv-vector` | 28,077 | tokens_per_correct['private (A, SW, LAP, ICE2, B)'].bare_vector.tokens |
+| `tpc-acc-priv-vector` | 51.9 | tokens_per_correct['private (A, SW, LAP, ICE2, B)'].bare_vector.acc |
+| `tpc-priv-vector` | 54,116 | tokens_per_correct['private (A, SW, LAP, ICE2, B)'].bare_vector.per_correct |
+| `tpc-tok-priv-long` | 202,676 | tokens_per_correct['private (A, SW, LAP, ICE2, B)'].long_context.tokens |
+| `tpc-acc-priv-long` | 57.1 | tokens_per_correct['private (A, SW, LAP, ICE2, B)'].long_context.acc |
+| `tpc-priv-long` | 354,940 | tokens_per_correct['private (A, SW, LAP, ICE2, B)'].long_context.per_correct |
+| `tpc-tok-priv-recent` | 4,750 | tokens_per_correct['private (A, SW, LAP, ICE2, B)'].recent_only.tokens |
+| `tpc-acc-priv-recent` | 7.5 | tokens_per_correct['private (A, SW, LAP, ICE2, B)'].recent_only.acc |
+| `tpc-priv-recent` | 63,216 | tokens_per_correct['private (A, SW, LAP, ICE2, B)'].recent_only.per_correct |
+| `tpc-tok-priv-mem0` | 5,307 | tokens_per_correct['private (A, SW, LAP, ICE2, B)'].mem0.tokens |
+| `tpc-acc-priv-mem0` | 19.7 | tokens_per_correct['private (A, SW, LAP, ICE2, B)'].mem0.acc |
+| `tpc-priv-mem0` | 27,005 | tokens_per_correct['private (A, SW, LAP, ICE2, B)'].mem0.per_correct |
+| `tpc-tok-priv-amem` | 34,908 | tokens_per_correct['private (A, SW, LAP, ICE2, B)'].amem.tokens |
+| `tpc-acc-priv-amem` | 41.3 | tokens_per_correct['private (A, SW, LAP, ICE2, B)'].amem.acc |
+| `tpc-priv-amem` | 84,464 | tokens_per_correct['private (A, SW, LAP, ICE2, B)'].amem.per_correct |
+| `tpc-tok-priv-graphiti` | 5,128 | tokens_per_correct['private (A, SW, LAP, ICE2, B)'].graphiti.tokens |
+| `tpc-acc-priv-graphiti` | 12.8 | tokens_per_correct['private (A, SW, LAP, ICE2, B)'].graphiti.acc |
+| `tpc-priv-graphiti` | 40,211 | tokens_per_correct['private (A, SW, LAP, ICE2, B)'].graphiti.per_correct |
+| `tpc-tok-priv-ice2k` | 6,659 | tokens_per_correct['private (A, SW, LAP, ICE2, B)'].full_b2000.tokens |
+| `tpc-acc-priv-ice2k` | 50.6 | tokens_per_correct['private (A, SW, LAP, ICE2, B)'].full_b2000.acc |
+| `tpc-priv-ice2k` | 13,166 | tokens_per_correct['private (A, SW, LAP, ICE2, B)'].full_b2000.per_correct |
+| `tpc-tok-priv-vector2k` | 6,710 | tokens_per_correct['private (A, SW, LAP, ICE2, B)'].bare_b2000.tokens |
+| `tpc-acc-priv-vector2k` | 33.5 | tokens_per_correct['private (A, SW, LAP, ICE2, B)'].bare_b2000.acc |
+| `tpc-priv-vector2k` | 20,013 | tokens_per_correct['private (A, SW, LAP, ICE2, B)'].bare_b2000.per_correct |
+| `tokq1-priv-ice` | 23,095 | token_progress['private (A, SW, LAP, ICE2, B)'].quarters[0].full_default |
+| `tokq1-priv-vector` | 23,848 | token_progress['private (A, SW, LAP, ICE2, B)'].quarters[0].bare_vector |
+| `tokq1-priv-long` | 144,275 | token_progress['private (A, SW, LAP, ICE2, B)'].quarters[0].long_context |
+| `tokq1-priv-recent` | 5,987 | token_progress['private (A, SW, LAP, ICE2, B)'].quarters[0].recent_only |
+| `tokq1-priv-mem0` | 6,549 | token_progress['private (A, SW, LAP, ICE2, B)'].quarters[0].mem0 |
+| `tokq1-priv-amem` | 69,030 | token_progress['private (A, SW, LAP, ICE2, B)'].quarters[0].amem |
+| `tokq1-priv-graphiti` | 6,348 | token_progress['private (A, SW, LAP, ICE2, B)'].quarters[0].graphiti |
+| `tokq2-priv-ice` | 26,412 | token_progress['private (A, SW, LAP, ICE2, B)'].quarters[1].full_default |
+| `tokq2-priv-vector` | 27,101 | token_progress['private (A, SW, LAP, ICE2, B)'].quarters[1].bare_vector |
+| `tokq2-priv-long` | 174,958 | token_progress['private (A, SW, LAP, ICE2, B)'].quarters[1].long_context |
+| `tokq2-priv-recent` | 5,199 | token_progress['private (A, SW, LAP, ICE2, B)'].quarters[1].recent_only |
+| `tokq2-priv-mem0` | 5,767 | token_progress['private (A, SW, LAP, ICE2, B)'].quarters[1].mem0 |
+| `tokq2-priv-amem` | 34,934 | token_progress['private (A, SW, LAP, ICE2, B)'].quarters[1].amem |
+| `tokq2-priv-graphiti` | 5,625 | token_progress['private (A, SW, LAP, ICE2, B)'].quarters[1].graphiti |
+| `tokq3-priv-ice` | 28,139 | token_progress['private (A, SW, LAP, ICE2, B)'].quarters[2].full_default |
+| `tokq3-priv-vector` | 28,631 | token_progress['private (A, SW, LAP, ICE2, B)'].quarters[2].bare_vector |
+| `tokq3-priv-long` | 205,950 | token_progress['private (A, SW, LAP, ICE2, B)'].quarters[2].long_context |
+| `tokq3-priv-recent` | 4,723 | token_progress['private (A, SW, LAP, ICE2, B)'].quarters[2].recent_only |
+| `tokq3-priv-mem0` | 5,286 | token_progress['private (A, SW, LAP, ICE2, B)'].quarters[2].mem0 |
+| `tokq3-priv-amem` | 31,906 | token_progress['private (A, SW, LAP, ICE2, B)'].quarters[2].amem |
+| `tokq3-priv-graphiti` | 5,093 | token_progress['private (A, SW, LAP, ICE2, B)'].quarters[2].graphiti |
+| `tokq4-priv-ice` | 28,817 | token_progress['private (A, SW, LAP, ICE2, B)'].quarters[3].full_default |
+| `tokq4-priv-vector` | 29,116 | token_progress['private (A, SW, LAP, ICE2, B)'].quarters[3].bare_vector |
+| `tokq4-priv-long` | 225,695 | token_progress['private (A, SW, LAP, ICE2, B)'].quarters[3].long_context |
+| `tokq4-priv-recent` | 4,294 | token_progress['private (A, SW, LAP, ICE2, B)'].quarters[3].recent_only |
+| `tokq4-priv-mem0` | 4,841 | token_progress['private (A, SW, LAP, ICE2, B)'].quarters[3].mem0 |
+| `tokq4-priv-amem` | 28,918 | token_progress['private (A, SW, LAP, ICE2, B)'].quarters[3].amem |
+| `tokq4-priv-graphiti` | 4,664 | token_progress['private (A, SW, LAP, ICE2, B)'].quarters[3].graphiti |
+| `tokprog-cheaper-last` | 12 | token_progress (histories whose last-quarter ICE-vector interval is below zero) |
+| `tokprog-histories` | 13 | token_progress |
 | `lmeoff-ice-decided-ci` | [75.6, 89.9] | lmeoff-ice-decided (Wilson 95% interval, 100 questions) |
 | `lmeoff-ice2k-decided-ci` | [67.8, 84.2] | lmeoff-ice2k-decided (Wilson 95% interval, 100 questions) |
 | `lmeoff-ice-ci` | [77.9, 91.5] | lmeoff-ice (Wilson 95% interval, 100 questions) |

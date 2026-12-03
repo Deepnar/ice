@@ -481,8 +481,10 @@ def build(j):
         n.int("flip-pairs", st["full_default"]["m1"]["pairs"], "part_c.style_invariance.full_default.m1.pairs")
     for h, x in (j.get("datasets") or {}).items():
         n.int(f"ds-{h.lower()}-turns", x["turns"], f"datasets.{h}.turns")
-        n.put(f"ds-{h.lower()}-tokens", f"{round(x['tokens_est'] / 1000):,}K".replace(",", "{,}"), f"datasets.{h}.tokens_est",
-              plain=f"{round(x['tokens_est'] / 1000):,}K")
+        n.put(f"ds-{h.lower()}-tokens", f"{round(x['tokens'] / 1000):,}K".replace(",", "{,}"), f"datasets.{h}.tokens",
+              plain=f"{round(x['tokens'] / 1000):,}K")
+        n.int(f"ds-{h.lower()}-days", x["days"], f"datasets.{h}.days")
+        n.int(f"ds-{h.lower()}-ckpts", x["checkpoints"], f"datasets.{h}.checkpoints")
         n.int(f"ds-{h.lower()}-q", x["questions"], f"datasets.{h}.questions")
     tax = ROOT / "experiments/paper_shared/generated/failure_taxonomy.json"
     if tax.exists():
@@ -497,6 +499,26 @@ def build(j):
                 n.int(f"miss-{s}-{k}", x["misses"], f"failure_taxonomy['{suite}'].{cond}.misses")
                 for c, short in cause_key.items():
                     n.int(f"miss-{short}-{s}-{k}", x[c], f"failure_taxonomy['{suite}'].{cond}['{c}']")
+    ds = j["datasets"]
+    for s, hs_ in (("syn", ("S1", "S2", "S3", "S4", "S5", "S6", "S7", "S9")), ("priv", ("A", "SW", "LAP", "ICE2", "B"))):
+        for f in ("turns", "questions", "checkpoints"):
+            n.int(f"ds-{s}-{f}", sum(ds[h][f] for h in hs_), f"datasets[{','.join(hs_)}].{f} (sum)")
+        tot = round(sum(ds[h]["tokens"] for h in hs_) / 1000)
+        n.put(f"ds-{s}-tokens", f"{tot:,}K".replace(",", "{,}"), f"datasets[{','.join(hs_)}].tokens (sum)", plain=f"{tot:,}K")
+        pc = j["tokens_per_correct"][SUITE[s]]
+        for k, cond in {**SYS, "ice2k": "full_b2000", "vector2k": "bare_b2000"}.items():
+            src = f"tokens_per_correct['{SUITE[s]}'].{cond}"
+            n.int(f"tpc-tok-{s}-{k}", pc[cond]["tokens"], src + ".tokens")
+            n.pct(f"tpc-acc-{s}-{k}", pc[cond]["acc"], src + ".acc")
+            n.int(f"tpc-{s}-{k}", pc[cond]["per_correct"], src + ".per_correct")
+        tp = j["token_progress"][SUITE[s]]
+        for q in range(4):
+            for k, cond in SYS.items():
+                n.int(f"tokq{q + 1}-{s}-{k}", tp["quarters"][str(q)][cond], f"token_progress['{SUITE[s]}'].quarters[{q}].{cond}")
+    cheaper = [h for x in j["token_progress"].values() for h, qs in x["histories"].items()
+               if qs["last"]["bare_vector"] and qs["last"]["bare_vector"]["ci95"][1] < 0]
+    n.int("tokprog-cheaper-last", len(cheaper), "token_progress (histories whose last-quarter ICE-vector interval is below zero)")
+    n.int("tokprog-histories", sum(len(x["histories"]) for x in j["token_progress"].values()), "token_progress")
     def wilson(x, m, z=1.959964):
         c, r = (x + z * z / (2 * m)) / (1 + z * z / m), z * math.sqrt(x * (1 - x) / m + z * z / (4 * m * m)) / (1 + z * z / m)
         return [c - r, c + r]
@@ -857,6 +879,76 @@ def appendix_tables(j):
     return out
 
 
+HISTORY_DESC = {"S1": "changing decisions: values updated, corrected and reversed", "S2": "who said what: suggestions vs decisions, rejected options",
+    "S3": "pasted material: long documents, logs and code", "S4": "long retention: facts planted once, asked hundreds of turns later",
+    "S5": "time: calendar gaps, relative dates, durations, order", "S6": "standing preferences and instructions, some changed",
+    "S7": "topic hopping: four interleaved projects, same-shaped facts", "S8": "S1's plan, written formally",
+    "S9": "the parts test: every component group has facts that need it", "A": "creative writing: narrative continuity, character evolution",
+    "SW": "a software project", "LAP": "a purchase decision", "ICE2": "technical planning: long pasted specifications and code",
+    "B": "long-form world-building: entity evolution over a long horizon"}
+
+
+def histories_table(j):
+    """Every history's size, exact tokens, days on the replay clock, checkpoints and questions — with a total per suite."""
+    row = lambda h: f"{h} & {HISTORY_DESC[h]} & \\R{{ds-{h.lower()}-turns}} & \\R{{ds-{h.lower()}-tokens}} & \\R{{ds-{h.lower()}-days}} & " \
+                    f"\\R{{ds-{h.lower()}-ckpts}} & \\R{{ds-{h.lower()}-q}} \\\\"
+    total = lambda s, name: f"\\multicolumn{{2}}{{@{{}}l}}{{\\emph{{{name}}}}} & \\R{{ds-{s}-turns}} & \\R{{ds-{s}-tokens}} &  & \\R{{ds-{s}-checkpoints}} & \\R{{ds-{s}-questions}} \\\\"
+    return "\n".join([r"\begin{tabular}{@{}llrrrrr@{}}", r"\toprule", r"History & Built to test & Turns & Tokens & Days & Checkpoints & Questions \\", r"\midrule",
+                      *[row(h) for h in ("S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9")], total("syn", "Synthetic suite (without S8)"), r"\midrule",
+                      *[row(h) for h in ("A", "SW", "LAP", "ICE2", "B")], total("priv", "Private suite"), r"\bottomrule", r"\end{tabular}"])
+
+
+def token_efficiency_table(n):
+    """Prompt tokens (the provider's count) and what one correct answer cost, per system and suite."""
+    R = lambda k: f"\\R{{{k}}}"
+    rows = [(r"\OursRow " if k.startswith("ice") else "") + f"{name} & {R(f'tpc-tok-syn-{k}')} & {R(f'tpc-syn-{k}')} & {R(f'tpc-tok-priv-{k}')} & {R(f'tpc-priv-{k}')} \\\\" for k, name in (
+        ("ice2k", "ICE, 2K budget"), ("ice", "ICE"), ("vector2k", "Plain vector, 2K budget"), ("vector", "Plain vector"), ("long", "Long context"),
+        ("mem0", "Mem0"), ("amem", "A-Mem"), ("graphiti", "Graphiti"), ("recent", "Recent only"))]
+    return "\n".join([r"\begin{tabular}{lrrrr}", r"\toprule", r" & \multicolumn{2}{c}{Synthetic} & \multicolumn{2}{c}{Private} \\",
+                      r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}", r"System & Prompt tokens & per correct & Prompt tokens & per correct \\", r"\midrule",
+                      *rows, r"\bottomrule", r"\end{tabular}"])
+
+
+def token_position_table(j):
+    """First and last quarter of every history: ICE minus plain vector search and minus long context, paired, in tokens."""
+    pos = lambda v: f"{v:+,}".replace("-", "$-$").replace(",", "{,}")
+    iv = lambda c: "--" if not c["ci95"] else f"[{pos(c['ci95'][0])}, {pos(c['ci95'][1])}]"
+    rows = []
+    for suite, x in j["token_progress"].items():
+        if rows:
+            rows.append(r"\midrule")
+        for h, qs in x["histories"].items():
+            for name in ("first", "last"):
+                c = qs[name]
+                if not c["bare_vector"]:
+                    continue
+                v, l = c["bare_vector"], c["long_context"]
+                rows.append(f"{h if name == 'first' or not qs['first']['bare_vector'] else ''} & {name} & {v['pairs']} & {pos(v['diff'])} & {iv(v)} & {100 * v['cheaper']:.0f}\\% & "
+                            f"{pos(l['diff'])} & {100 * l['cheaper']:.0f}\\% \\\\")
+    return "\n".join([r"\begin{tabular}{@{}llrrlrrr@{}}", r"\toprule",
+                      r" & & & \multicolumn{3}{c}{ICE minus plain vector} & \multicolumn{2}{c}{ICE minus long context} \\",
+                      r"\cmidrule(lr){4-6}\cmidrule(lr){7-8}",
+                      r"History & Quarter & Pairs & Tokens & 95\% interval & ICE cheaper & Tokens & ICE cheaper \\", r"\midrule",
+                      *rows, r"\bottomrule", r"\end{tabular}"])
+
+
+def token_figure(j):
+    """Mean prompt tokens by quarter of the history, log scale: what grows with the conversation and what does not."""
+    style = {"long_context": ("red!70!black, dashed, mark=triangle*", "Long context (256K)"), "bare_vector": ("orange!80!black, mark=square*", "Plain vector"),
+             "full_default": ("blue!60!black, mark=*", "ICE"), "amem": ("teal!60!black, dotted, mark=diamond*", "A-Mem"),
+             "mem0": ("gray!80!black, dotted, mark=o", "Mem0")}
+    out = [r"\begin{tikzpicture}\begin{groupplot}[group style={group size=2 by 1, horizontal sep=1.1cm}, width=0.5\linewidth, height=4.6cm, ymode=log, "
+           r"ymin=3000, ymax=400000, xtick={1,2,3,4}, xticklabels={Q1,Q2,Q3,Q4}, tick label style={font=\scriptsize}, title style={font=\small}, "
+           r"ylabel style={font=\scriptsize}, grid=major, grid style={gray!20}, legend style={font=\scriptsize, at={(-0.12,-0.2)}, anchor=north, draw=none, legend columns=5, column sep=4pt}]"]
+    for i, (suite, x) in enumerate(j["token_progress"].items()):
+        out.append(r"\nextgroupplot[title={" + ("Synthetic suite" if suite.startswith("synthetic") else "Private suite") + "}"
+                   + (r", ylabel={Prompt tokens (log)}" if i == 0 else "") + "]")
+        for c, (st, label) in style.items():
+            out.append(rf"\addplot[{st}, thick] coordinates {{" + " ".join(f"({q + 1},{x['quarters'][str(q)][c]})" for q in range(4)) + "};"
+                       + (rf"\addlegendentry{{{label}}}" if i == 1 else ""))
+    return "\n".join(out + [r"\end{groupplot}\end{tikzpicture}"])
+
+
 def bench_ledger_table(n):
     """Every LoCoMo and LongMemEval number ICE has, and what produced it — one row per set-up, so two values for one
     benchmark are never mistaken for an inconsistency. A row appears once its run has finished."""
@@ -890,6 +982,8 @@ def bench_ledger_table(n):
          "ICE, here", "lmemuse-shown", None),
         ("M5", "lmemuse-decided", "LongMemEval", "M1's answers", "as ICE decided", "Muse Spark 1.2", "its official judge, GPT-4o",
          "ICE, here", "lmemuse-decided", None)]
+    order = ("L5", "L6", "L7", "L4", "L3", "L2", "L1", "M3", "M2", "M5", "M4", "M1", "M1b")      # published protocols first, this study's frame last
+    rows.sort(key=lambda r: order.index(r[0]))
     body, last = [], None
     for rid, need, metric, prompt, shown, answered, scored, _run, ice, ice2k in rows:     # who ran it is in the caption
         if need not in have:
@@ -1076,11 +1170,12 @@ def main():
     SHARED.mkdir(parents=True, exist_ok=True)
     (SHARED / "numbers.md").write_text("\n".join(md) + "\n")
     tabs = {**tables(n), **appendix_tables(j), "locomo_published": locomo_published_table(n),
-            "locomo_4omini": locomo_4omini_table(n), "bench_ledger": bench_ledger_table(n), "locomo_j_published": locomo_j_published_table(n), "lme_published": lme_published_table(n), "fig_distance": distance_figure(j)}
+            "locomo_4omini": locomo_4omini_table(n), "bench_ledger": bench_ledger_table(n), "locomo_j_published": locomo_j_published_table(n), "lme_published": lme_published_table(n), "fig_distance": distance_figure(j),
+            "histories": histories_table(j), "token_efficiency": token_efficiency_table(n), "app_token_position": token_position_table(j), "fig_tokens": token_figure(j)}
     if cloud_2k_table(n):
         tabs["cloud_2k"], tabs["app_cloud_2k"] = cloud_2k_table(n), cloud_2k_history_table(j)
     plain = {k: pl for k, _, pl, _ in n.rows}
-    unknown = set(tabs) - set(MARKS) - {"app_decision", "app_decay", "bench_ledger", "cloud_2k", "app_cloud_2k", "app_beam", "fig_distance"}   # ICE only, or marked where built
+    unknown = set(tabs) - set(MARKS) - {"app_decision", "app_decay", "bench_ledger", "cloud_2k", "app_cloud_2k", "app_beam", "fig_distance", "histories", "app_token_position", "fig_tokens", "token_efficiency"}   # ICE only, or marked where built
     if unknown:
         raise ValueError(f"tables without a marking rule: {sorted(unknown)}")
     tabs = {k: mark_table(k, b, plain) if k in MARKS else b for k, b in tabs.items()}

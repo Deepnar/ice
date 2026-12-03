@@ -151,27 +151,11 @@ empty result on \R{msr-amem-fallbacks} of its \R{msr-amem-modelcalls} model call
 
 \subsection{The histories}\label{sec:histories}
 \begin{table}[t]\centering\footnotesize
-\begin{tabular}{@{}llrrr@{}}\toprule
-History & Built to test & Turns & Tokens (est.) & Questions\\\midrule
-S1 & changing decisions: values updated, corrected and reversed & \R{ds-s1-turns} & \R{ds-s1-tokens} & \R{ds-s1-q}\\
-S2 & who said what: suggestions vs decisions, rejected options & \R{ds-s2-turns} & \R{ds-s2-tokens} & \R{ds-s2-q}\\
-S3 & pasted material: long documents, logs and code & \R{ds-s3-turns} & \R{ds-s3-tokens} & \R{ds-s3-q}\\
-S4 & long retention: facts planted once, asked hundreds of turns later & \R{ds-s4-turns} & \R{ds-s4-tokens} & \R{ds-s4-q}\\
-S5 & time: calendar gaps, relative dates, durations, order & \R{ds-s5-turns} & \R{ds-s5-tokens} & \R{ds-s5-q}\\
-S6 & standing preferences and instructions, some changed & \R{ds-s6-turns} & \R{ds-s6-tokens} & \R{ds-s6-q}\\
-S7 & topic hopping: four interleaved projects, same-shaped facts & \R{ds-s7-turns} & \R{ds-s7-tokens} & \R{ds-s7-q}\\
-S8 & S1's style twin: the same plan, written formally & \R{ds-s8-turns} & \R{ds-s8-tokens} & \R{ds-s8-q}\\
-S9 & the parts test: every component group has facts that need it & \R{ds-s9-turns} & \R{ds-s9-tokens} & \R{ds-s9-q}\\\midrule
-A & creative writing: narrative continuity, character evolution & \R{ds-a-turns} & \R{ds-a-tokens} & \R{ds-a-q}\\
-SW & a software project & \R{ds-sw-turns} & \R{ds-sw-tokens} & \R{ds-sw-q}\\
-LAP & a purchase decision & \R{ds-lap-turns} & \R{ds-lap-tokens} & \R{ds-lap-q}\\
-ICE2 & technical planning: long pasted specifications and code & \R{ds-ice2-turns} & \R{ds-ice2-tokens} & \R{ds-ice2-q}\\
-B & long-form world-building: entity evolution over a long horizon & \R{ds-b-turns} & \R{ds-b-tokens} & \R{ds-b-q}\\\bottomrule
-\end{tabular}
-\caption{LSREP's histories. S1--S9 are synthetic and released; A, SW, LAP, ICE2 and B are one person's real
-conversations, kept private (\cref{sec:release}). Tokens are the harness's estimate (characters/4). Questions
-are the scored occurrences (\R{families-syn} synthetic and \R{families-priv} private families); S8 is reported beside S1, outside the
-synthetic suite's totals.}\label{tab:histories}
+\Fit{\input{generated/tables/histories.tex}}
+\caption{LSREP's histories. S1--S9 are synthetic and released; A, SW, LAP, ICE2 and B are one person's real conversations, kept private (\cref{sec:release}). Tokens are exact
+counts of the conversation; questions are the scored occurrences (\R{families-syn} synthetic and \R{families-priv} private families). \emph{Days} is the span on
+the replay's clock: a synthetic history's own dates; the private histories are replayed on a declared clock (three minutes between turns, one to three
+days between sessions of 25), not on their own dates, and that is the clock the dates in their prompts show. S8 is reported beside S1, outside the synthetic suite's totals.}\label{tab:histories}
 \end{table}
 
 \paragraph{The synthetic suite (S1--S9): how it was built.} Each synthetic history starts as a written

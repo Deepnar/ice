@@ -172,6 +172,13 @@ search} over the turns at ICE's own token budget; \emph{long context}, the newes
 \emph{recent only}, the no-memory floor; and Mem0~\citep{chhikara2025mem0}, A-Mem~\citep{xu2025amem} and
 Graphiti/Zep~\citep{rasmussen2025zep}, each ingesting and searching its own way.
 
+\begin{table}[t]\centering\footnotesize
+\Fit{\input{generated/tables/histories.tex}}
+\caption{The histories (S1--S9 synthetic and released; A, SW, LAP, ICE2 and B one person's real conversations). Tokens are exact counts of the conversation. \emph{Days}
+is the span on the replay's clock: a synthetic history's own dates; the private histories are replayed on a declared clock (three minutes
+between turns, one to three days between sessions of 25), not on their own dates. S8 is outside the synthetic suite's totals.}\label{tab:histories}
+\end{table}
+
 \paragraph{The claim as tested.} Two measures carry it: ACC, the share of answers the judge calls fully
 correct, and SCA, supported current accuracy, which also requires no outdated value, no invented claim, and
 a decline when the thing was never said. Primary tests compare ICE with long context and with plain vector
@@ -231,12 +238,33 @@ window holds, the answering model scores \R{beam500k-fullhistory}: ICE matches i
 \R{beamtok500k-ice} tokens against \R{beamtok500k-fullhistory}.
 
 \subsection{What it costs}\label{sec:cost}
-ICE's prompts average \textbf{\R{tok-syn-ice}} tokens on the synthetic suite and \textbf{\R{tok-priv-ice}} on the private
-suite, against \R{tok-syn-long} and \R{tok-priv-long} for long context and \R{tok-syn-vector} and
-\R{tok-priv-vector} for plain vector search, whose budget is ICE's. On LongMemEval they are \R{lmetok-ice},
-\R{lmetok-vector} and \R{lmetok-fullctx} for the full history. Writing happens after the reply: a median of \R{write-s6} to
+\begin{figure}[t]\centering
+\input{generated/tables/fig_tokens.tex}
+\caption{\textbf{What grows with the conversation.} Mean prompt tokens, as billed by the answering model's provider, by quarter of each history's
+turns (every question of the suite). Log scale.}\label{fig:tokens}
+\end{figure}
+Every token count in this section is the provider's own, one tokenizer for every system, question by question; elsewhere they are the harness's,
+three to 7\% higher. \textbf{Long context grows with the history; ICE does not.}
+From the first to the last quarter of a conversation, its prompts go from \R{tokq1-syn-long} to \R{tokq4-syn-long} tokens on the synthetic suite, ICE's from
+\R{tokq1-syn-ice} to \R{tokq4-syn-ice} (\cref{fig:tokens}). Against plain vector search at the same budget ICE is also cheaper, by a few per cent: in the last
+quarter its prompts are smaller in \R{tokprog-cheaper-last} of \R{tokprog-histories} histories (\cref{tab:token-position}), because the reranked pieces that earn a place stop before the budget does.
+
+\textbf{What a correct answer costs} is prompt tokens divided by accuracy (\cref{tab:token-efficiency}). At a 2K memory budget ICE spends \R{tpc-priv-ice2k} tokens per
+correct private answer, fewer than any other system run (plain vector search at 2K \R{tpc-priv-vector2k}, Mem0 \R{tpc-priv-mem0}, long context \R{tpc-priv-long}), and
+\R{tpc-syn-ice2k} per correct synthetic one, behind Mem0's \R{tpc-syn-mem0}. Writing happens after the reply: a median of \R{write-s6} to
 \R{write-a} seconds per turn on one laptop GPU for every history but ICE2, whose long pasted documents take \R{write-ice2}
 (\cref{app:tables}). No reply waits for it.
+
+\begin{table}[t]\centering\small
+\Fit{\input{generated/tables/token_efficiency.tex}}
+\caption{\textbf{Prompt tokens and what one correct answer costs} (mean prompt tokens, as billed, divided by ACC). \textbf{Source:} run in this study, Muse
+Spark 1.2 answering; the 2K rows are revision 29's. A system that answers little is cheap per prompt and can still cost more per correct answer.}\label{tab:token-efficiency}
+\end{table}
+
+\paragraph{The baseline's budget is ICE's.} Plain vector search has no notion of the window it will be read in. ICE sizes its memory from the window the model server
+allocates: three quarters of it, between 4{,}000 and 40{,}000 tokens, capped by the conversation's length. The vector baseline borrows that budget, so it is a stronger
+baseline than one deployed with a fixed number of pieces: at a fixed 40{,}000-token budget it would not fit a model served with a 30{,}000-token window, and at a fixed small
+one it would waste a large window. Sizing the prompt to the model is part of the memory, not of the retriever.
 
 \subsection{At the same small memory budget}\label{sec:small}
 \begin{table}[t]\centering\small
@@ -281,10 +309,13 @@ the 100 questions, retrieved and then judged not relevant enough; shown it, the 
 judge is stricter on the same answers (\R{lme-ice}\%, \Setup{M1}). In that frame plain vector search, whose pieces carry no dates, scores \R{lme-vector}\%, the full history
 \R{lme-fullctx}\% and the oracle, given only the evidence sessions, \R{lme-oracle}\%.
 
-\paragraph{LoCoMo.} Under Mem0's protocol, every system answered by Muse Spark 1.2 under one prompt and judged by Mem0's prompt run by Muse
-Spark 1.3 (\Setup{L1})~\citep{maharana2024locomo}, ICE scores \textbf{\R{locomo-j-ice}} J, the share the judge calls correct (\R{locomo-tok-ice} prompt tokens), and
-\R{locomo-j-ice2k} at a 2K budget (\R{locomo-tok-ice2k}), against \R{locomo-j-long} for long context and \R{locomo-j-vector} for plain vector
-search. LoCoMo's judge is lenient and part of its key is wrong~\citep{dial4812026locomoaudit}, so J compares systems under one set-up only.
+\paragraph{LoCoMo under Mem0's protocol.} Answered and judged by GPT-4o-mini, the pair most papers use (\Setup{L5}), ICE scores \textbf{\R{lj-4omini-ice}} J on
+\R{lj-4omini-ice-tok} prompt tokens and \textbf{\R{lj-4omini-ice2k}} on \R{lj-4omini-ice2k-tok}: the 2K budget costs nothing here. Answered and judged by GPT-4.1-mini (\Setup{L6}),
+the 2K budget scores \textbf{\R{lj-41mini-ice2k}} J on \R{lj-41mini-ice2k-tok}. \Cref{tab:locomo-j-published} sets both beside published scores: ICE is above the whole conversation, Mem0 and
+Zep, beside ENGRAM and Mem++, and below T-Mem, EverMemOS and MemMachine. \Setup{L1}'s \R{locomo-j-ice}, with a stronger answering model, ICE's own prompt and another
+judge, is not comparable with these.
+% Revision 28 (L7) adds a sentence here when it finishes.
+The companion paper measures how far the answering model, the prompt and the judge each move such scores~\citep{sonar2026answerkey}.
 
 \paragraph{Beside published LoCoMo numbers.} ICE's saved retrievals were answered again with Mem0's own short-answer prompt and scored by Mem0's F1
 code~\citep{mem02025evaluation}. As in Mem0's protocol the answering model sees the retrieved memory alone, without ICE's recent turns or system prompt.
@@ -296,13 +327,10 @@ published F1 on three of its four categories and below it on open-domain, the 96
 not print their answer prompts, and the prompt alone moves LoCoMo by several points~\citep{jha2026locomoscore}: the tables place ICE in a
 range. Under Mem0's plain-retrieval prompt (\Setup{L2}) F1 is \R{lsf1-rag-ice}, because its answers to time questions are relative (``yesterday'').
 
-\paragraph{LoCoMo under Mem0's protocol.} Answered and judged by GPT-4o-mini, the pair most papers use (\Setup{L5}), ICE scores \textbf{\R{lj-4omini-ice}} J on
-\R{lj-4omini-ice-tok} prompt tokens and \textbf{\R{lj-4omini-ice2k}} on \R{lj-4omini-ice2k-tok}: the 2K budget costs nothing here. Answered and judged by GPT-4.1-mini (\Setup{L6}),
-the 2K budget scores \textbf{\R{lj-41mini-ice2k}} J on \R{lj-41mini-ice2k-tok}. \Cref{tab:locomo-j-published} sets both beside published scores: ICE is above the whole conversation, Mem0 and
-Zep, beside ENGRAM and Mem++, and below T-Mem, EverMemOS and MemMachine. \Setup{L1}'s \R{locomo-j-ice}, with a stronger answering model, ICE's own prompt and another
-judge, is not comparable with these.
-% Revision 28 (L7) adds a sentence here when it finishes.
-The companion paper measures how far the answering model, the prompt and the judge each move such scores~\citep{sonar2026answerkey}.
+\paragraph{LoCoMo in this study's own frame.} Under Mem0's protocol, every system answered by Muse Spark 1.2 under one prompt and judged by Mem0's prompt run by Muse
+Spark 1.3 (\Setup{L1})~\citep{maharana2024locomo}, ICE scores \textbf{\R{locomo-j-ice}} J, the share the judge calls correct (\R{locomo-tok-ice} prompt tokens), and
+\R{locomo-j-ice2k} at a 2K budget (\R{locomo-tok-ice2k}), against \R{locomo-j-long} for long context and \R{locomo-j-vector} for plain vector
+search. LoCoMo's judge is lenient and part of its key is wrong~\citep{dial4812026locomoaudit}, so J compares systems under one set-up only.
 
 \begin{table}[t]\centering\small
 \Fit{\input{generated/tables/lme_published.tex}}
@@ -495,6 +523,9 @@ real; it is the SCA of \cref{tab:lsrep-main}.}\end{table}
 \caption{The same on the private suite.}\end{table}
 \begin{table}[H]\centering\footnotesize\Fit{\input{generated/tables/app_costs.tex}}
 \caption{Mean prompt tokens per answer by history, and ICE's median write time per turn (seconds) on one laptop GPU.}\end{table}
+\begin{table}[H]\centering\footnotesize\Fit{\input{generated/tables/app_token_position.tex}}
+\caption{Prompt tokens by position in the history: ICE minus plain vector search and minus long context, paired by question, first and last quarter of the turns
+(provider's own count; 95\% interval over question families). A negative number means ICE is cheaper; \emph{ICE cheaper} is the share of questions.}\label{tab:token-position}\end{table}
 \begin{table}[H]\centering\footnotesize\Fit{\input{generated/tables/app_decision.tex}}
 \caption{ICE's memory decision per history: misses on questions that need memory (\%), and on no-memory
 controls the share where memory was fetched and where the reply was judged worse or better than the

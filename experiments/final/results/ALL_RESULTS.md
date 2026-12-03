@@ -1,6 +1,6 @@
 # ALL RESULTS — FINAL (LSREP, LongMemEval-S, LoCoMo, BEAM) and Z4 (Mem0, A-Mem, Graphiti)
 
-Generated 2026-12-03 at commit `cf69a36` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
+Generated 2026-12-03 at commit `4b77543` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
 
 Grades: judge Muse 1.3, rubric grade-2 (correct / partial / incorrect / uncertain; ACC counts only 'correct'); synthetic grades re-graded with SOURCES filled (pre-registration revision 21). Second-model checks: GPT-6 Luna answers, Claude Haiku 5.5 judges (revision 20).
 
@@ -2137,4 +2137,90 @@ Retrained without every row of the 6 test conversations (2,789 rows), two seeds,
 | turns, without the test conversations | 1969 | 224 | 1043 | 62 | — |
 | turns, retraining noise | 1969 | 93 | 489 | 22 | — |
 | turns, retraining noise | 1969 | 96 | 560 | 20 | — |
+
+## G10. Exact prompt tokens through each history (provider's count)
+
+**synthetic (S1–S7, S9)** — mean prompt tokens by quarter of the history's turns
+
+| quarter | ICE | plain vector | long context | recent only | A-Mem | Mem0 | Graphiti |
+|---|---|---|---|---|---|---|---|
+| Q1 | 18306 | 20005 | 29592 | 5094 | 10027 | 5646 | 5421 |
+| Q2 | 24591 | 27378 | 76652 | 4414 | 9472 | 4970 | 4789 |
+| Q3 | 27598 | 30820 | 133296 | 4254 | 9666 | 4821 | 4656 |
+| Q4 | 27755 | 31418 | 156075 | 4368 | 10080 | 4922 | 4739 |
+
+ICE minus plain vector search, paired: first and last quarter
+
+| history | quarter | pairs | ICE minus vector [95%] | ICE cheaper | ICE minus long context [95%] | ICE cheaper |
+|---|---|---|---|---|---|---|
+| S1 | first | 22 | -252 [[-1665, 723]] | 18.2 | -252 | 18.2 |
+| S1 | last | 38 | -2,967 [[-3250, -2730]] | 100.0 | -50,072 | 100.0 |
+| S2 | first | 9 | -1,902 [[-2199, -1585]] | 100.0 | -16,983 | 100.0 |
+| S2 | last | 41 | -1,197 [[-1326, -1074]] | 100.0 | -147,735 | 100.0 |
+| S3 | first | 8 | -2,359 [[-2870, -1861]] | 100.0 | -10,681 | 100.0 |
+| S3 | last | 28 | -1,838 [[-2247, -1512]] | 100.0 | -69,350 | 100.0 |
+| S4 | first | 35 | -2,909 [[-3130, -2699]] | 100.0 | -27,187 | 100.0 |
+| S4 | last | 43 | -2,183 [[-3703, -1337]] | 100.0 | -212,679 | 100.0 |
+| S5 | first | 24 | +267 [[-372, 813]] | 25.0 | +267 | 25.0 |
+| S5 | last | 35 | -3,369 [[-3881, -2945]] | 100.0 | -55,698 | 100.0 |
+| S6 | first | 17 | -98 [[-1120, 660]] | 23.5 | -210 | 27.8 |
+| S6 | last | 27 | -10,772 [[-14257, -7449]] | 100.0 | -21,287 | 100.0 |
+| S7 | first | 29 | -2,151 [[-2709, -1581]] | 75.9 | -4,726 | 75.9 |
+| S7 | last | 20 | -2,382 [[-2571, -2194]] | 100.0 | -128,925 | 100.0 |
+| S9 | first | 31 | -2,680 [[-3193, -2177]] | 87.1 | -21,179 | 87.1 |
+| S9 | last | 70 | -4,828 [[-6653, -3338]] | 100.0 | -210,113 | 100.0 |
+
+**private (A, SW, LAP, ICE2, B)** — mean prompt tokens by quarter of the history's turns
+
+| quarter | ICE | plain vector | long context | recent only | A-Mem | Mem0 | Graphiti |
+|---|---|---|---|---|---|---|---|
+| Q1 | 23095 | 23848 | 144275 | 5987 | 69030 | 6549 | 6348 |
+| Q2 | 26412 | 27101 | 174958 | 5199 | 34934 | 5767 | 5625 |
+| Q3 | 28139 | 28631 | 205950 | 4723 | 31906 | 5286 | 5093 |
+| Q4 | 28817 | 29116 | 225695 | 4294 | 28918 | 4841 | 4664 |
+
+ICE minus plain vector search, paired: first and last quarter
+
+| history | quarter | pairs | ICE minus vector [95%] | ICE cheaper | ICE minus long context [95%] | ICE cheaper |
+|---|---|---|---|---|---|---|
+| A | first | 3 | -1,252 [[-1689, -977]] | 100.0 | -29,563 | 100.0 |
+| A | last | 42 | -673 [[-810, -551]] | 100.0 | -215,667 | 100.0 |
+| SW | first | 0 | — | — | — | — |
+| SW | last | 12 | -955 [[-1171, -735]] | 100.0 | -57,465 | 100.0 |
+| LAP | first | 0 | — | — | — | — |
+| LAP | last | 5 | -1,713 [[-2182, -1193]] | 100.0 | -74,348 | 100.0 |
+| ICE2 | first | 14 | -235 [[-436, -31]] | 71.4 | -202,899 | 100.0 |
+| ICE2 | last | 47 | +625 [[299, 964]] | 36.2 | -209,150 | 100.0 |
+| B | first | 18 | -1,073 [[-1348, -817]] | 94.4 | -72,889 | 94.4 |
+| B | last | 42 | -462 [[-634, -278]] | 78.6 | -217,376 | 100.0 |
+
+**Tokens per fully correct answer**
+
+synthetic (S1–S7, S9)
+
+| system | tokens | ACC | tokens per correct |
+|---|---|---|---|
+| ICE | 25229 | 88.9 | 28363 |
+| plain vector | 28214 | 87.6 | 32205 |
+| long context | 106415 | 85.2 | 124874 |
+| recent only | 4474 | 25.8 | 17346 |
+| A-Mem | 9793 | 80.9 | 12102 |
+| Mem0 | 5031 | 76.1 | 6609 |
+| Graphiti | 4846 | 63.9 | 7578 |
+| ICE, 2K budget | 6018 | 85.6 | 7030 |
+| plain vector, 2K budget | 6393 | 82.2 | 7782 |
+
+private (A, SW, LAP, ICE2, B)
+
+| system | tokens | ACC | tokens per correct |
+|---|---|---|---|
+| ICE | 27607 | 63.0 | 43839 |
+| plain vector | 28077 | 51.9 | 54116 |
+| long context | 202676 | 57.1 | 354940 |
+| recent only | 4750 | 7.5 | 63216 |
+| A-Mem | 34908 | 41.3 | 84464 |
+| Mem0 | 5307 | 19.7 | 27005 |
+| Graphiti | 5128 | 12.8 | 40211 |
+| ICE, 2K budget | 6659 | 50.6 | 13166 |
+| plain vector, 2K budget | 6710 | 33.5 | 20013 |
 

@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-03",
- "commit": "cf69a36",
+ "commit": "4b77543",
  "version": "v3",
  "part_a": {
   "final-report": {
@@ -30923,11 +30923,11 @@
    "not_answered": 39,
    "no_verdict": 0,
    "by_history": {
-    "LAP": 1,
-    "ICE2": 2,
     "B": 4,
+    "A": 1,
+    "LAP": 1,
     "SW": 1,
-    "A": 1
+    "ICE2": 2
    },
    "passages": 40,
    "entries": 16,
@@ -31122,72 +31122,128 @@
   "S1": {
    "turns": 400,
    "tokens_est": 87878,
-   "questions": 130
+   "tokens": 86183,
+   "questions": 130,
+   "checkpoints": 16,
+   "days": 119,
+   "clock": "source_clock"
   },
   "S2": {
    "turns": 300,
    "tokens_est": 208944,
-   "questions": 102
+   "tokens": 190786,
+   "questions": 102,
+   "checkpoints": 11,
+   "days": 71,
+   "clock": "source_clock"
   },
   "S3": {
    "turns": 200,
    "tokens_est": 104386,
-   "questions": 66
+   "tokens": 95527,
+   "questions": 66,
+   "checkpoints": 7,
+   "days": 60,
+   "clock": "source_clock"
   },
   "S4": {
    "turns": 1200,
    "tokens_est": 411020,
-   "questions": 160
+   "tokens": 376235,
+   "questions": 160,
+   "checkpoints": 42,
+   "days": 353,
+   "clock": "source_clock"
   },
   "S5": {
    "turns": 500,
    "tokens_est": 85967,
-   "questions": 112
+   "tokens": 87280,
+   "questions": 112,
+   "checkpoints": 19,
+   "days": 126,
+   "clock": "source_clock"
   },
   "S6": {
    "turns": 300,
    "tokens_est": 38701,
-   "questions": 73
+   "tokens": 39297,
+   "questions": 73,
+   "checkpoints": 11,
+   "days": 63,
+   "clock": "source_clock"
   },
   "S7": {
    "turns": 600,
    "tokens_est": 186218,
-   "questions": 130
+   "tokens": 172379,
+   "questions": 130,
+   "checkpoints": 23,
+   "days": 138,
+   "clock": "source_clock"
   },
   "S8": {
    "turns": 400,
    "tokens_est": 219557,
-   "questions": 130
+   "tokens": 195548,
+   "questions": 130,
+   "checkpoints": 16,
+   "days": 119,
+   "clock": "source_clock"
   },
   "S9": {
    "turns": 1000,
    "tokens_est": 317678,
-   "questions": 271
+   "tokens": 295457,
+   "questions": 271,
+   "checkpoints": 40,
+   "days": 250,
+   "clock": "source_clock"
   },
   "A": {
    "turns": 290,
    "tokens_est": 266713,
-   "questions": 89
+   "tokens": 263299,
+   "questions": 89,
+   "checkpoints": 11,
+   "days": 28,
+   "clock": "declared"
   },
   "SW": {
    "turns": 128,
    "tokens_est": 96355,
-   "questions": 20
+   "tokens": 91491,
+   "questions": 20,
+   "checkpoints": 4,
+   "days": 8,
+   "clock": "declared"
   },
   "LAP": {
    "turns": 101,
    "tokens_est": 104836,
-   "questions": 14
+   "tokens": 98221,
+   "questions": 14,
+   "checkpoints": 3,
+   "days": 7,
+   "clock": "declared"
   },
   "ICE2": {
    "turns": 331,
    "tokens_est": 1088043,
-   "questions": 103
+   "tokens": 1085089,
+   "questions": 103,
+   "checkpoints": 13,
+   "days": 28,
+   "clock": "declared"
   },
   "B": {
    "turns": 1119,
    "tokens_est": 910984,
-   "questions": 120
+   "tokens": 786582,
+   "questions": 120,
+   "checkpoints": 39,
+   "days": 90,
+   "clock": "declared"
   }
  },
  "synthetic_generation": {
@@ -33406,5 +33462,979 @@
   }
  },
  "dated_baselines": {},
- "everyday": {}
+ "everyday": {},
+ "token_progress": {
+  "synthetic (S1–S7, S9)": {
+   "quarters": {
+    "0": {
+     "full_default": 18306,
+     "bare_vector": 20005,
+     "long_context": 29592,
+     "recent_only": 5094,
+     "amem": 10027,
+     "mem0": 5646,
+     "graphiti": 5421
+    },
+    "1": {
+     "full_default": 24591,
+     "bare_vector": 27378,
+     "long_context": 76652,
+     "recent_only": 4414,
+     "amem": 9472,
+     "mem0": 4970,
+     "graphiti": 4789
+    },
+    "2": {
+     "full_default": 27598,
+     "bare_vector": 30820,
+     "long_context": 133296,
+     "recent_only": 4254,
+     "amem": 9666,
+     "mem0": 4821,
+     "graphiti": 4656
+    },
+    "3": {
+     "full_default": 27755,
+     "bare_vector": 31418,
+     "long_context": 156075,
+     "recent_only": 4368,
+     "amem": 10080,
+     "mem0": 4922,
+     "graphiti": 4739
+    }
+   },
+   "histories": {
+    "S1": {
+     "first": {
+      "questions": 22,
+      "tokens": {
+       "full_default": 13550,
+       "bare_vector": 13801,
+       "long_context": 13801,
+       "recent_only": 5042,
+       "amem": 8220,
+       "mem0": 5575,
+       "graphiti": 5389
+      },
+      "bare_vector": {
+       "pairs": 22,
+       "diff": -252,
+       "ci95": [
+        -1665,
+        723
+       ],
+       "cheaper": 0.1818
+      },
+      "long_context": {
+       "pairs": 22,
+       "diff": -252,
+       "ci95": [
+        -1665,
+        723
+       ],
+       "cheaper": 0.1818
+      }
+     },
+     "last": {
+      "questions": 38,
+      "tokens": {
+       "full_default": 26360,
+       "bare_vector": 29326,
+       "long_context": 76431,
+       "recent_only": 3741,
+       "amem": 8008,
+       "mem0": 4270,
+       "graphiti": 4115
+      },
+      "bare_vector": {
+       "pairs": 38,
+       "diff": -2967,
+       "ci95": [
+        -3250,
+        -2730
+       ],
+       "cheaper": 1.0
+      },
+      "long_context": {
+       "pairs": 38,
+       "diff": -50072,
+       "ci95": [
+        -52809,
+        -47351
+       ],
+       "cheaper": 1.0
+      }
+     }
+    },
+    "S2": {
+     "first": {
+      "questions": 9,
+      "tokens": {
+       "full_default": 19553,
+       "bare_vector": 21455,
+       "long_context": 36536,
+       "recent_only": 6528,
+       "amem": 12271,
+       "mem0": 7104,
+       "graphiti": 6971
+      },
+      "bare_vector": {
+       "pairs": 9,
+       "diff": -1902,
+       "ci95": [
+        -2199,
+        -1585
+       ],
+       "cheaper": 1.0
+      },
+      "long_context": {
+       "pairs": 9,
+       "diff": -16983,
+       "ci95": [
+        -20933,
+        -12923
+       ],
+       "cheaper": 1.0
+      }
+     },
+     "last": {
+      "questions": 42,
+      "tokens": {
+       "full_default": 27180,
+       "bare_vector": 28404,
+       "long_context": 174918,
+       "recent_only": 4762,
+       "amem": 12679,
+       "mem0": 5329,
+       "graphiti": 5222
+      },
+      "bare_vector": {
+       "pairs": 41,
+       "diff": -1197,
+       "ci95": [
+        -1326,
+        -1074
+       ],
+       "cheaper": 1.0
+      },
+      "long_context": {
+       "pairs": 41,
+       "diff": -147735,
+       "ci95": [
+        -151348,
+        -143948
+       ],
+       "cheaper": 1.0
+      }
+     }
+    },
+    "S3": {
+     "first": {
+      "questions": 8,
+      "tokens": {
+       "full_default": 14134,
+       "bare_vector": 16493,
+       "long_context": 24815,
+       "recent_only": 2499,
+       "amem": 9428,
+       "mem0": 3119,
+       "graphiti": 2842
+      },
+      "bare_vector": {
+       "pairs": 8,
+       "diff": -2359,
+       "ci95": [
+        -2870,
+        -1861
+       ],
+       "cheaper": 1.0
+      },
+      "long_context": {
+       "pairs": 8,
+       "diff": -10681,
+       "ci95": [
+        -11288,
+        -10103
+       ],
+       "cheaper": 1.0
+      }
+     },
+     "last": {
+      "questions": 28,
+      "tokens": {
+       "full_default": 22433,
+       "bare_vector": 24271,
+       "long_context": 91783,
+       "recent_only": 2952,
+       "amem": 10368,
+       "mem0": 3520,
+       "graphiti": 3315
+      },
+      "bare_vector": {
+       "pairs": 28,
+       "diff": -1838,
+       "ci95": [
+        -2247,
+        -1512
+       ],
+       "cheaper": 1.0
+      },
+      "long_context": {
+       "pairs": 28,
+       "diff": -69350,
+       "ci95": [
+        -71165,
+        -67403
+       ],
+       "cheaper": 1.0
+      }
+     }
+    },
+    "S4": {
+     "first": {
+      "questions": 35,
+      "tokens": {
+       "full_default": 25527,
+       "bare_vector": 28436,
+       "long_context": 52714,
+       "recent_only": 6187,
+       "amem": 11325,
+       "mem0": 6713,
+       "graphiti": 6464
+      },
+      "bare_vector": {
+       "pairs": 35,
+       "diff": -2909,
+       "ci95": [
+        -3130,
+        -2699
+       ],
+       "cheaper": 1.0
+      },
+      "long_context": {
+       "pairs": 35,
+       "diff": -27187,
+       "ci95": [
+        -32386,
+        -21936
+       ],
+       "cheaper": 1.0
+      }
+     },
+     "last": {
+      "questions": 43,
+      "tokens": {
+       "full_default": 32887,
+       "bare_vector": 35070,
+       "long_context": 245537,
+       "recent_only": 6128,
+       "amem": 12286,
+       "mem0": 6665,
+       "graphiti": 6458
+      },
+      "bare_vector": {
+       "pairs": 43,
+       "diff": -2183,
+       "ci95": [
+        -3703,
+        -1337
+       ],
+       "cheaper": 1.0
+      },
+      "long_context": {
+       "pairs": 42,
+       "diff": -212679,
+       "ci95": [
+        -214150,
+        -211839
+       ],
+       "cheaper": 1.0
+      }
+     }
+    },
+    "S5": {
+     "first": {
+      "questions": 24,
+      "tokens": {
+       "full_default": 16430,
+       "bare_vector": 16163,
+       "long_context": 16163,
+       "recent_only": 5233,
+       "amem": 8901,
+       "mem0": 5756,
+       "graphiti": 5570
+      },
+      "bare_vector": {
+       "pairs": 24,
+       "diff": 267,
+       "ci95": [
+        -372,
+        813
+       ],
+       "cheaper": 0.25
+      },
+      "long_context": {
+       "pairs": 24,
+       "diff": 267,
+       "ci95": [
+        -372,
+        813
+       ],
+       "cheaper": 0.25
+      }
+     },
+     "last": {
+      "questions": 35,
+      "tokens": {
+       "full_default": 28679,
+       "bare_vector": 32048,
+       "long_context": 84377,
+       "recent_only": 4478,
+       "amem": 8528,
+       "mem0": 5025,
+       "graphiti": 4792
+      },
+      "bare_vector": {
+       "pairs": 35,
+       "diff": -3369,
+       "ci95": [
+        -3881,
+        -2945
+       ],
+       "cheaper": 1.0
+      },
+      "long_context": {
+       "pairs": 35,
+       "diff": -55698,
+       "ci95": [
+        -57875,
+        -53531
+       ],
+       "cheaper": 1.0
+      }
+     }
+    },
+    "S6": {
+     "first": {
+      "questions": 18,
+      "tokens": {
+       "full_default": 8550,
+       "bare_vector": 8856,
+       "long_context": 8760,
+       "recent_only": 4615,
+       "amem": 12118,
+       "mem0": 5227,
+       "graphiti": 4860
+      },
+      "bare_vector": {
+       "pairs": 17,
+       "diff": -98,
+       "ci95": [
+        -1120,
+        660
+       ],
+       "cheaper": 0.2353
+      },
+      "long_context": {
+       "pairs": 18,
+       "diff": -210,
+       "ci95": [
+        -1194,
+        562
+       ],
+       "cheaper": 0.2778
+      }
+     },
+     "last": {
+      "questions": 27,
+      "tokens": {
+       "full_default": 18025,
+       "bare_vector": 28798,
+       "long_context": 39312,
+       "recent_only": 4663,
+       "amem": 9237,
+       "mem0": 5167,
+       "graphiti": 4940
+      },
+      "bare_vector": {
+       "pairs": 27,
+       "diff": -10772,
+       "ci95": [
+        -14257,
+        -7449
+       ],
+       "cheaper": 1.0
+      },
+      "long_context": {
+       "pairs": 27,
+       "diff": -21287,
+       "ci95": [
+        -25408,
+        -17339
+       ],
+       "cheaper": 1.0
+      }
+     }
+    },
+    "S7": {
+     "first": {
+      "questions": 29,
+      "tokens": {
+       "full_default": 18718,
+       "bare_vector": 20870,
+       "long_context": 23444,
+       "recent_only": 5308,
+       "amem": 9935,
+       "mem0": 5844,
+       "graphiti": 5676
+      },
+      "bare_vector": {
+       "pairs": 29,
+       "diff": -2151,
+       "ci95": [
+        -2709,
+        -1581
+       ],
+       "cheaper": 0.7586
+      },
+      "long_context": {
+       "pairs": 29,
+       "diff": -4726,
+       "ci95": [
+        -6429,
+        -3169
+       ],
+       "cheaper": 0.7586
+      }
+     },
+     "last": {
+      "questions": 20,
+      "tokens": {
+       "full_default": 31901,
+       "bare_vector": 34282,
+       "long_context": 160826,
+       "recent_only": 3493,
+       "amem": 7603,
+       "mem0": 4039,
+       "graphiti": 3938
+      },
+      "bare_vector": {
+       "pairs": 20,
+       "diff": -2382,
+       "ci95": [
+        -2571,
+        -2194
+       ],
+       "cheaper": 1.0
+      },
+      "long_context": {
+       "pairs": 20,
+       "diff": -128925,
+       "ci95": [
+        -134995,
+        -122056
+       ],
+       "cheaper": 1.0
+      }
+     }
+    },
+    "S9": {
+     "first": {
+      "questions": 31,
+      "tokens": {
+       "full_default": 20976,
+       "bare_vector": 23656,
+       "long_context": 42155,
+       "recent_only": 4123,
+       "amem": 9088,
+       "mem0": 4696,
+       "graphiti": 4437
+      },
+      "bare_vector": {
+       "pairs": 31,
+       "diff": -2680,
+       "ci95": [
+        -3193,
+        -2177
+       ],
+       "cheaper": 0.871
+      },
+      "long_context": {
+       "pairs": 31,
+       "diff": -21179,
+       "ci95": [
+        -25889,
+        -16763
+       ],
+       "cheaper": 0.871
+      }
+     },
+     "last": {
+      "questions": 71,
+      "tokens": {
+       "full_default": 29938,
+       "bare_vector": 34762,
+       "long_context": 239843,
+       "recent_only": 4042,
+       "amem": 9984,
+       "mem0": 4632,
+       "graphiti": 4430
+      },
+      "bare_vector": {
+       "pairs": 70,
+       "diff": -4828,
+       "ci95": [
+        -6653,
+        -3338
+       ],
+       "cheaper": 1.0
+      },
+      "long_context": {
+       "pairs": 69,
+       "diff": -210113,
+       "ci95": [
+        -212241,
+        -208187
+       ],
+       "cheaper": 1.0
+      }
+     }
+    }
+   }
+  },
+  "private (A, SW, LAP, ICE2, B)": {
+   "quarters": {
+    "0": {
+     "full_default": 23095,
+     "bare_vector": 23848,
+     "long_context": 144275,
+     "recent_only": 5987,
+     "amem": 69030,
+     "mem0": 6549,
+     "graphiti": 6348
+    },
+    "1": {
+     "full_default": 26412,
+     "bare_vector": 27101,
+     "long_context": 174958,
+     "recent_only": 5199,
+     "amem": 34934,
+     "mem0": 5767,
+     "graphiti": 5625
+    },
+    "2": {
+     "full_default": 28139,
+     "bare_vector": 28631,
+     "long_context": 205950,
+     "recent_only": 4723,
+     "amem": 31906,
+     "mem0": 5286,
+     "graphiti": 5093
+    },
+    "3": {
+     "full_default": 28817,
+     "bare_vector": 29116,
+     "long_context": 225695,
+     "recent_only": 4294,
+     "amem": 28918,
+     "mem0": 4841,
+     "graphiti": 4664
+    }
+   },
+   "histories": {
+    "A": {
+     "first": {
+      "questions": 3,
+      "tokens": {
+       "full_default": 20950,
+       "bare_vector": 22203,
+       "long_context": 50513,
+       "recent_only": 7535,
+       "amem": 37143,
+       "mem0": 8030,
+       "graphiti": 7904
+      },
+      "bare_vector": {
+       "pairs": 3,
+       "diff": -1252,
+       "ci95": [
+        -1689,
+        -977
+       ],
+       "cheaper": 1.0
+      },
+      "long_context": {
+       "pairs": 3,
+       "diff": -29563,
+       "ci95": [
+        -29971,
+        -29351
+       ],
+       "cheaper": 1.0
+      }
+     },
+     "last": {
+      "questions": 44,
+      "tokens": {
+       "full_default": 29390,
+       "bare_vector": 30025,
+       "long_context": 244865,
+       "recent_only": 5511,
+       "amem": 23931,
+       "mem0": 6036,
+       "graphiti": 5814
+      },
+      "bare_vector": {
+       "pairs": 42,
+       "diff": -673,
+       "ci95": [
+        -810,
+        -551
+       ],
+       "cheaper": 1.0
+      },
+      "long_context": {
+       "pairs": 43,
+       "diff": -215667,
+       "ci95": [
+        -219470,
+        -211609
+       ],
+       "cheaper": 1.0
+      }
+     }
+    },
+    "SW": {
+     "first": {
+      "questions": 0,
+      "tokens": {
+       "full_default": null,
+       "bare_vector": null,
+       "long_context": null,
+       "recent_only": null,
+       "amem": null,
+       "mem0": null,
+       "graphiti": null
+      },
+      "bare_vector": null,
+      "long_context": null
+     },
+     "last": {
+      "questions": 12,
+      "tokens": {
+       "full_default": 20075,
+       "bare_vector": 21030,
+       "long_context": 77540,
+       "recent_only": 2062,
+       "amem": 15244,
+       "mem0": 2612,
+       "graphiti": 2483
+      },
+      "bare_vector": {
+       "pairs": 12,
+       "diff": -955,
+       "ci95": [
+        -1171,
+        -735
+       ],
+       "cheaper": 1.0
+      },
+      "long_context": {
+       "pairs": 12,
+       "diff": -57465,
+       "ci95": [
+        -60692,
+        -54190
+       ],
+       "cheaper": 1.0
+      }
+     }
+    },
+    "LAP": {
+     "first": {
+      "questions": 0,
+      "tokens": {
+       "full_default": null,
+       "bare_vector": null,
+       "long_context": null,
+       "recent_only": null,
+       "amem": null,
+       "mem0": null,
+       "graphiti": null
+      },
+      "bare_vector": null,
+      "long_context": null
+     },
+     "last": {
+      "questions": 5,
+      "tokens": {
+       "full_default": 19868,
+       "bare_vector": 21581,
+       "long_context": 94216,
+       "recent_only": 2773,
+       "amem": 17879,
+       "mem0": 3335,
+       "graphiti": 3230
+      },
+      "bare_vector": {
+       "pairs": 5,
+       "diff": -1713,
+       "ci95": [
+        -2182,
+        -1193
+       ],
+       "cheaper": 1.0
+      },
+      "long_context": {
+       "pairs": 5,
+       "diff": -74348,
+       "ci95": [
+        -75393,
+        -73303
+       ],
+       "cheaper": 1.0
+      }
+     }
+    },
+    "ICE2": {
+     "first": {
+      "questions": 14,
+      "tokens": {
+       "full_default": 16456,
+       "bare_vector": 16691,
+       "long_context": 219355,
+       "recent_only": 2238,
+       "amem": 133153,
+       "mem0": 2856,
+       "graphiti": 2579
+      },
+      "bare_vector": {
+       "pairs": 14,
+       "diff": -235,
+       "ci95": [
+        -436,
+        -31
+       ],
+       "cheaper": 0.7143
+      },
+      "long_context": {
+       "pairs": 14,
+       "diff": -202899,
+       "ci95": [
+        -204284,
+        -200595
+       ],
+       "cheaper": 1.0
+      }
+     },
+     "last": {
+      "questions": 47,
+      "tokens": {
+       "full_default": 25590,
+       "bare_vector": 24965,
+       "long_context": 234740,
+       "recent_only": 2021,
+       "amem": 50259,
+       "mem0": 2592,
+       "graphiti": 2416
+      },
+      "bare_vector": {
+       "pairs": 47,
+       "diff": 625,
+       "ci95": [
+        299,
+        964
+       ],
+       "cheaper": 0.3617
+      },
+      "long_context": {
+       "pairs": 47,
+       "diff": -209150,
+       "ci95": [
+        -211197,
+        -207015
+       ],
+       "cheaper": 1.0
+      }
+     }
+    },
+    "B": {
+     "first": {
+      "questions": 18,
+      "tokens": {
+       "full_default": 28616,
+       "bare_vector": 29689,
+       "long_context": 101506,
+       "recent_only": 8646,
+       "amem": 24470,
+       "mem0": 9175,
+       "graphiti": 9021
+      },
+      "bare_vector": {
+       "pairs": 18,
+       "diff": -1073,
+       "ci95": [
+        -1348,
+        -817
+       ],
+       "cheaper": 0.9444
+      },
+      "long_context": {
+       "pairs": 18,
+       "diff": -72889,
+       "ci95": [
+        -86231,
+        -59383
+       ],
+       "cheaper": 0.9444
+      }
+     },
+     "last": {
+      "questions": 43,
+      "tokens": {
+       "full_default": 35406,
+       "bare_vector": 35877,
+       "long_context": 252827,
+       "recent_only": 6333,
+       "amem": 15794,
+       "mem0": 6874,
+       "graphiti": 6722
+      },
+      "bare_vector": {
+       "pairs": 42,
+       "diff": -462,
+       "ci95": [
+        -634,
+        -278
+       ],
+       "cheaper": 0.7857
+      },
+      "long_context": {
+       "pairs": 42,
+       "diff": -217376,
+       "ci95": [
+        -218059,
+        -216617
+       ],
+       "cheaper": 1.0
+      }
+     }
+    }
+   }
+  }
+ },
+ "tokens_per_correct": {
+  "synthetic (S1–S7, S9)": {
+   "full_default": {
+    "questions": 1041,
+    "tokens": 25229,
+    "acc": 0.8895,
+    "per_correct": 28363
+   },
+   "bare_vector": {
+    "questions": 1041,
+    "tokens": 28214,
+    "acc": 0.8761,
+    "per_correct": 32205
+   },
+   "long_context": {
+    "questions": 1035,
+    "tokens": 106415,
+    "acc": 0.8522,
+    "per_correct": 124874
+   },
+   "recent_only": {
+    "questions": 1043,
+    "tokens": 4474,
+    "acc": 0.2579,
+    "per_correct": 17346
+   },
+   "amem": {
+    "questions": 1043,
+    "tokens": 9793,
+    "acc": 0.8092,
+    "per_correct": 12102
+   },
+   "mem0": {
+    "questions": 1043,
+    "tokens": 5031,
+    "acc": 0.7613,
+    "per_correct": 6609
+   },
+   "graphiti": {
+    "questions": 1043,
+    "tokens": 4846,
+    "acc": 0.6395,
+    "per_correct": 7578
+   },
+   "full_b2000": {
+    "questions": 1042,
+    "tokens": 6018,
+    "acc": 0.856,
+    "per_correct": 7030
+   },
+   "bare_b2000": {
+    "questions": 1042,
+    "tokens": 6393,
+    "acc": 0.8215,
+    "per_correct": 7782
+   }
+  },
+  "private (A, SW, LAP, ICE2, B)": {
+   "full_default": {
+    "questions": 343,
+    "tokens": 27607,
+    "acc": 0.6297,
+    "per_correct": 43839
+   },
+   "bare_vector": {
+    "questions": 345,
+    "tokens": 28077,
+    "acc": 0.5188,
+    "per_correct": 54116
+   },
+   "long_context": {
+    "questions": 345,
+    "tokens": 202676,
+    "acc": 0.571,
+    "per_correct": 354940
+   },
+   "recent_only": {
+    "questions": 346,
+    "tokens": 4750,
+    "acc": 0.0751,
+    "per_correct": 63216
+   },
+   "amem": {
+    "questions": 346,
+    "tokens": 34908,
+    "acc": 0.4133,
+    "per_correct": 84464
+   },
+   "mem0": {
+    "questions": 346,
+    "tokens": 5307,
+    "acc": 0.1965,
+    "per_correct": 27005
+   },
+   "graphiti": {
+    "questions": 345,
+    "tokens": 5128,
+    "acc": 0.1275,
+    "per_correct": 40211
+   },
+   "full_b2000": {
+    "questions": 346,
+    "tokens": 6659,
+    "acc": 0.5058,
+    "per_correct": 13166
+   },
+   "bare_b2000": {
+    "questions": 346,
+    "tokens": 6710,
+    "acc": 0.3353,
+    "per_correct": 20013
+   }
+  }
+ }
 }
