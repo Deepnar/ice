@@ -596,6 +596,9 @@ vector search, full context and the answer-sessions oracle (300 judgements); Mem
 2,000 tokens, plain vector search, long context, Mem0, Graphiti and A-Mem (FINAL's own prompts, not the short-answer ones; about 10,770 judgements, 9.6M tokens). FINAL's vector and
 long-context pieces carry no dates (revision 33). Which number leads: the model of record under the benchmark's official judge (LongMemEval) and under Mem0's J (LoCoMo), the same reader for
 every row of its table; the table beside published systems keeps the reader they used (GPT-4o-mini). Both are shown. Reported whatever it shows.
+**Withdrawn 2026-12-03 by the maintainer, before any call (revision 37 is built and not run).** One reader per public benchmark: GPT-4o-mini, the one most papers report, leads on both
+(LongMemEval: its own prompt and the official GPT-4o judge; LoCoMo: Mem0's prompt, F1 and J). The model of record's public-benchmark numbers stay in an appendix, not compared. Revision 33's
+Muse dated answers for LongMemEval and LoCoMo are not run either; revision 35's GPT-4o-mini dated and undated vector rows are.
 
 ## 1. The system and the data are frozen
 - ICE at the commit recorded at freeze (after Z2's fix pass and the D9 simplification pass).
