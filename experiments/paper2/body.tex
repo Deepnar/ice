@@ -10,7 +10,8 @@ plain vector search at the same token budget, a 256K long-context reader and thr
 synthetic suite ICE answers \R{acc-syn-ice}\% of \R{q-syn} questions correctly against long context's \R{acc-syn-long}\%, a win at a quarter of
 the prompt tokens, with no detectable difference from vector search (\R{acc-syn-vector}\%). On real conversations it answers \R{acc-priv-ice}\% against
 \R{acc-priv-vector}\% for vector search, a win, and \R{acc-priv-long}\% for long context. It is above Mem0, A-Mem and Graphiti on
-both. With retrieved memory cut to 2,000 tokens for both, its lead over vector search on real conversations grows to \RA{c2k-priv-main-diff} points. On
+both. With retrieved memory cut to 2,000 tokens for both, its lead over vector search on real conversations grows to \RA{c2k-priv-main-diff} points. On LongMemEval under the official judge, with GPT-4o-mini reading, ICE answers \R{lmeoff-ice-decided}\% of 100 questions, and on LoCoMo under Mem0's protocol it scores \R{lj-4omini-ice2k} J on
+\R{lj-4omini-ice2k-tok} prompt tokens. On
 BEAM, vector search is ahead at 100K and 500K tokens (\R{beam500k-vector} against ICE's \R{beam500k-ice} at 500K), where the 256K long-context
 reader scores \R{beam500k-long}. On real conversations ICE admits not knowing less often than the baselines, and its answers depend more on wording;
 both are measured.
@@ -272,12 +273,13 @@ questions of its S setting, drawn in proportion to its question types before any
 \emph{2K}: at most 2,000 tokens of retrieved memory. Compare rows only where they differ in one column.}\label{tab:ledger}
 \end{table*}
 
-\paragraph{LongMemEval.} Under the benchmark's own answer prompt and official judge, with GPT-4o-mini answering~\citep{wu2025longmemeval}, ICE answers
-\textbf{\R{lmeoff-ice}\%} of the 100 questions run (\Setup{M2}) and \R{lmeoff-ice2k}\% at a 2K budget (\R{lmeoff-ice2k-tok} prompt
-tokens against \R{lmeoff-ice-tok}). In this study's frame (\Setup{M1}) ICE answers \R{lme-ice}\%, plain vector search \R{lme-vector}\%, the full history
-\R{lme-fullctx}\% and the benchmark's oracle, given only the evidence sessions, \R{lme-oracle}\%. ICE's last check withheld memory it had already retrieved
-on 8 questions; \Setup{M2} shows it, and withholding it as ICE decided gives \R{lmeoff-ice-decided}\% (\Setup{M3}). With Muse Spark 1.2 answering,
-showing it turned two of the eight right and one wrong, \R{lmeown-shown}\% overall (\Setup{M1b}). Under the official judge the same Muse answers score \R{lmemuse-decided}\% as ICE decided (\Setup{M5}) and \textbf{\R{lmemuse-shown}\%} with that memory shown (\Setup{M4}).
+\paragraph{LongMemEval.} Under the benchmark's own answer prompt and official judge, with GPT-4o-mini reading~\citep{wu2025longmemeval}, ICE as it runs answers
+\textbf{\R{lmeoff-ice-decided}\%} of the 100 questions run (\R{lmeoff-ice-decided-ci}, \Setup{M3}), and \R{lmeoff-ice2k-decided}\% at a 2K budget on
+\R{lmeoff-ice2k-tok} prompt tokens. The GPT-4o-mini rows published for other systems run from 55.4 to 72.4 (\cref{tab:lme-published}). ICE had withheld memory on 8 of
+the 100 questions, retrieved and then judged not relevant enough; shown it, the score is \R{lmeoff-ice}\% (\Setup{M2}) and \R{lmeoff-ice2k}\% at 2K. With Muse Spark
+1.2 reading, under the same judge, ICE scores \R{lmemuse-decided}\% as it runs (\Setup{M5}) and \R{lmemuse-shown}\% with that memory shown (\Setup{M4}); this study's own
+judge is stricter on the same answers (\R{lme-ice}\%, \Setup{M1}). In that frame plain vector search, whose pieces carry no dates, scores \R{lme-vector}\%, the full history
+\R{lme-fullctx}\% and the oracle, given only the evidence sessions, \R{lme-oracle}\%.
 
 \paragraph{LoCoMo.} Under Mem0's protocol, every system answered by Muse Spark 1.2 under one prompt and judged by Mem0's prompt run by Muse
 Spark 1.3 (\Setup{L1})~\citep{maharana2024locomo}, ICE scores \textbf{\R{locomo-j-ice}} J, the share the judge calls correct (\R{locomo-tok-ice} prompt tokens), and
@@ -294,27 +296,27 @@ published F1 on three of its four categories and below it on open-domain, the 96
 not print their answer prompts, and the prompt alone moves LoCoMo by several points~\citep{jha2026locomoscore}: the tables place ICE in a
 range. Under Mem0's plain-retrieval prompt (\Setup{L2}) F1 is \R{lsf1-rag-ice}, because its answers to time questions are relative (``yesterday'').
 
-\paragraph{LoCoMo J with the field's judge.} Those GPT-4o-mini answers, judged by Mem0's prompt run by
-GPT-4o-mini (\Setup{L5}), score \textbf{\R{lj-4omini-ice}} J with
-\R{lj-4omini-ice-tok} prompt tokens and \R{lj-4omini-ice2k} with \R{lj-4omini-ice2k-tok}: the number to set beside
-published GPT-4o-mini results, where \Setup{L1} has a stronger answering model, ICE's own prompt and another judge. The 2K budget costs nothing here.
-Answered and judged by GPT-4.1-mini instead (\Setup{L6}), the 2K budget scores \textbf{\R{lj-41mini-ice2k}} J on \R{lj-41mini-ice2k-tok} prompt tokens.
+\paragraph{LoCoMo under Mem0's protocol.} Answered and judged by GPT-4o-mini, the pair most papers use (\Setup{L5}), ICE scores \textbf{\R{lj-4omini-ice}} J on
+\R{lj-4omini-ice-tok} prompt tokens and \textbf{\R{lj-4omini-ice2k}} on \R{lj-4omini-ice2k-tok}: the 2K budget costs nothing here. Answered and judged by GPT-4.1-mini (\Setup{L6}),
+the 2K budget scores \textbf{\R{lj-41mini-ice2k}} J on \R{lj-41mini-ice2k-tok}. \Cref{tab:locomo-j-published} sets both beside published scores: ICE is above the whole conversation, Mem0 and
+Zep, beside ENGRAM and Mem++, and below T-Mem, EverMemOS and MemMachine. \Setup{L1}'s \R{locomo-j-ice}, with a stronger answering model, ICE's own prompt and another
+judge, is not comparable with these.
 % Revision 28 (L7) adds a sentence here when it finishes.
 The companion paper measures how far the answering model, the prompt and the judge each move such scores~\citep{sonar2026answerkey}.
 
 \begin{table}[t]\centering\small
-\Fit{\input{generated/tables/locomo_4omini.tex}}
-\caption{LoCoMo F1 with GPT-4o-mini answering. \textbf{Source:} ICE's rows run in this study (set-up \Setup{L4}:
-Mem0's memory-system prompt and F1 code, retrieved memory only); the other rows as printed in each paper. ICE (this
-study) beside the F1 each paper publishes for its system with the same answering model. Answer prompts
-differ or are unstated; a range, not a ranking.}\label{tab:locomo-4omini}
+\Fit{\input{generated/tables/lme_published.tex}}
+\caption{\textbf{LongMemEval-S under the official judge, beside published scores.} \textbf{Source:} ICE's rows run in this study (\Setup{M3} at both
+budgets, \Setup{M5}), with ICE withholding memory where it decides to, on 100 of the 500 questions drawn by type, 95\% Wilson interval; the other
+rows as each paper prints them, on 470 or 500. Tokens: ICE's whole prompt, others as printed. Reader prompts differ (ICE's is LongMemEval's own
+step-by-step prompt), and so does the judge where shown.}\label{tab:lme-published}
 \end{table}
 
 \begin{table}[t]\centering\small
-\Fit{\input{generated/tables/locomo_published.tex}}
-\caption{LoCoMo F1 by category. \textbf{Source:} ICE's rows run in this study (Muse Spark 1.2: set-up \Setup{L3};
-GPT-4o-mini: \Setup{L4}; Mem0's memory-system prompt and F1 code, retrieved memory only), beside the F1 published in Mem0's Table 1~\citep{chhikara2025mem0}, with the model that paper names for each
-row and what it names it for. A reference point, not a matched comparison.}\label{tab:locomo-published}
+\Fit{\input{generated/tables/locomo_j_published.tex}}
+\caption{\textbf{LoCoMo J, categories 1--4, by answering model, beside published scores.} \textbf{Source:} ICE's rows run in this study (\Setup{L5}, and
+\Setup{L6} for GPT-4.1-mini, which judged its own answers), given the retrieved memory alone under Mem0's prompts; the other rows as printed. Answer
+prompts differ. ICE's F1 beside published F1 is in \cref{app:tables}.}\label{tab:locomo-j-published}
 \end{table}
 
 Retrieval at 5 against each benchmark's own
@@ -510,6 +512,21 @@ The oracle is given only the sessions that hold the answer.}\end{table}
 \caption{LoCoMo J (\%) by category. \textbf{Source:} every system run in this study, set-up \Setup{L1}: one answer prompt for
 all, Muse Spark 1.2 answering, Mem0's judge prompt run by Muse Spark 1.3. Not comparable with J values judged or answered by other
 models (\cref{tab:ledger}).}\end{table}
+\begin{table}[H]\centering\footnotesize
+\Fit{\input{generated/tables/locomo_4omini.tex}}
+\caption{LoCoMo F1 with GPT-4o-mini answering. \textbf{Source:} ICE's rows run in this study (set-up \Setup{L4}:
+Mem0's memory-system prompt and F1 code, retrieved memory only); the other rows as printed in each paper. ICE (this
+study) beside the F1 each paper publishes for its system with the same answering model. Answer prompts
+differ or are unstated; a range, not a ranking.}\label{tab:locomo-4omini}
+\end{table}
+
+\begin{table}[H]\centering\footnotesize
+\Fit{\input{generated/tables/locomo_published.tex}}
+\caption{LoCoMo F1 by category. \textbf{Source:} ICE's rows run in this study (Muse Spark 1.2: set-up \Setup{L3};
+GPT-4o-mini: \Setup{L4}; Mem0's memory-system prompt and F1 code, retrieved memory only), beside the F1 published in Mem0's Table 1~\citep{chhikara2025mem0}, with the model that paper names for each
+row and what it names it for. A reference point, not a matched comparison.}\label{tab:locomo-published}
+\end{table}
+
 \begin{table}[H]\centering\footnotesize\Fit{\input{generated/tables/app_beam.tex}}
 \caption{BEAM by ability, BEAM's own score (0--1), its 100K and 500K tiers; the best of each tier bold. \textbf{Source:} run in this study,
 Muse Spark 1.2 answering, BEAM's own judge prompts run by Muse Spark 1.3.}\end{table}

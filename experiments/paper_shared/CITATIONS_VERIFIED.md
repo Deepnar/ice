@@ -73,3 +73,16 @@ All categories 1-4 / 1,540 questions unless noted. "answerer" = the model that w
 | HanumemAI, MemFabric | no source found by search (2026-12-02) | — | — | — | — |
 
 Not yet verified (inherited from paper 1; verify before citing): every other paper-1 entry.
+
+### LongMemEval-S — published scores with reader, judge and tokens (arXiv HTML tables, read 2026-12-03)
+
+| paper | scores as printed | reader | judge |
+|---|---|---|---|
+| Zep 2501.13956 (Table 2) | full context 55.4, Zep 63.8 (gpt-4o-mini); 60.2, 71.2 (gpt-4o); 115k / 1.6k tokens | as labelled | "GPT-4o with the question-specific prompts" |
+| Nemori 2508.03341 (Table 8) | full context 55.0, Nemori 64.2 (gpt-4o-mini); 65.6, 74.6 (gpt-4.1-mini); 3.7-4.8K tokens | as labelled | gpt-4o-mini judge, prompts adapted, following Zep |
+| ENGRAM 2511.12960 (Table 3) | full context 56.20, ENGRAM 71.40; 1.0K-1.2K tokens | gpt-4o-mini | GPT-4o-mini |
+| Mem++ 2610.02002 (Table 3, 5) | gpt-4o-mini: Zep 68.0, Nemori 64.2, Mem++ 72.2, Mem^g++ 72.4; gpt-4.1-mini: 69.4, 74.6, 74.7, 75.3; 470 questions | as labelled | gpt-4o-mini |
+| EverMemOS 2601.02163 (Table 2, A.1) | MemU 38.4, Zep 63.8, Mem0 66.4, MemOS 77.8 (from the MemOS leaderboard), EverMemOS 83.00; 2.8k tokens | GPT-4.1-mini for EverMemOS | GPT-4o-mini and two auxiliary judges, averaged |
+| MemMachine 2604.04853 (Table 12) | 16 configurations, 0.855-0.930; best C15, GPT-5-mini, k=100; GPT-5 best 0.914 (C17) | GPT-5 / GPT-5-mini | "LLM Score" (judge not read here) |
+
+Not matched with ICE's: its 100 of the 500 questions, LongMemEval's own step-by-step reader prompt, official GPT-4o judge.

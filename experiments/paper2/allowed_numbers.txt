@@ -15,3 +15,5 @@
 5,200   # rounded from tok-priv-graphiti / tok-syn-graphiti (the memory systems smallest prompts)
 36,200  # rounded from tok-priv-amem (the memory systems largest prompts)
 4.1     # a model name (GPT-4.1-mini)
+55.4    # external, cited (rasmussen2025zep Table 2): full context, GPT-4o-mini
+72.4    # external, cited (yehia2026mempp Table 3): Mem^g++, GPT-4o-mini

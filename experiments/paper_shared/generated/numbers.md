@@ -1342,6 +1342,10 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-03, commit 
 | `miss-missed-priv-graphiti` | 191 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].graphiti['memory missed'] |
 | `miss-misread-priv-graphiti` | 94 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].graphiti['misread'] |
 | `miss-nocite-priv-graphiti` | 0 | failure_taxonomy['private (A, SW, LAP, ICE2, B)'].graphiti['no citation'] |
+| `lmeoff-ice-decided-ci` | [75.6, 89.9] | lmeoff-ice-decided (Wilson 95% interval, 100 questions) |
+| `lmeoff-ice2k-decided-ci` | [67.8, 84.2] | lmeoff-ice2k-decided (Wilson 95% interval, 100 questions) |
+| `lmeoff-ice-ci` | [77.9, 91.5] | lmeoff-ice (Wilson 95% interval, 100 questions) |
+| `lmemuse-decided-ci` | [83.8, 95.2] | lmemuse-decided (Wilson 95% interval, 100 questions) |
 | `families-syn` | 645 | reader_checks.suites['synthetic (S1–S7, S9)'].families |
 | `accpart-syn-ice` | 90.7 | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.rates.full_default.lenient |
 | `graded-syn-ice` | 1,041 | reader_checks.suites['synthetic (S1–S7, S9)'].partial_credit.rates.full_default.n |

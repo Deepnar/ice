@@ -497,6 +497,13 @@ def build(j):
                 n.int(f"miss-{s}-{k}", x["misses"], f"failure_taxonomy['{suite}'].{cond}.misses")
                 for c, short in cause_key.items():
                     n.int(f"miss-{short}-{s}-{k}", x[c], f"failure_taxonomy['{suite}'].{cond}['{c}']")
+    def wilson(x, m, z=1.959964):
+        c, r = (x + z * z / (2 * m)) / (1 + z * z / m), z * math.sqrt(x * (1 - x) / m + z * z / (4 * m * m)) / (1 + z * z / m)
+        return [c - r, c + r]
+    for key in ("lmeoff-ice-decided", "lmeoff-ice2k-decided", "lmeoff-ice", "lmemuse-decided"):
+        val = next((plain for k, _, plain, _ in n.rows if k == key), None)
+        if val:
+            n.rate_interval(f"{key}-ci", wilson(float(val) / 100, 100), f"{key} (Wilson 95% interval, 100 questions)")
     rc = j.get("reader_checks")                                  # revision 31: questions readers raised (Part G)
     for s, suite in SUITE.items():
         x, src = rc["suites"][suite], f"reader_checks.suites['{suite}']"
@@ -642,6 +649,64 @@ LOCOMO_2026_4OMINI = {
     r"Membox, trace~\citep{tao2026membox}": ("55.28", "61.18", "41.19", "59.63", "30.36"),
     r"Mem++~\citep{yehia2026mempp}": ("53.1", "59.7", "39.0", "56.9", "24.2"),
 }
+
+
+# LoCoMo J (LLM judge, categories 1-4) as each paper prints it, by answering model (CITATIONS_VERIFIED.md, read
+# 2026-12-02 and 2026-12-03): (GPT-4o-mini answering, GPT-4.1-mini answering, judge).
+LOCOMO_J_PUBLISHED = {
+    r"MemMachine~\citep{wang2026memmachine}": ("88.12", "91.69", "GPT-4o-mini"),
+    r"EverMemOS~\citep{hu2026evermemos}": ("86.76", "93.05", "GPT-4o-mini and two more, averaged"),
+    r"T-Mem~\citep{guo2026tmem}": ("80.26", "--", "GPT-4o-mini"),
+    r"ENGRAM~\citep{patel2025engram}": ("77.55", "--", "GPT-4o-mini"),
+    r"Mem++~\citep{yehia2026mempp}": ("77.4", "81.5", "GPT-4o-mini"),
+    r"Nemori~\citep{ma2025nemori}": ("73.0", "80.8", "GPT-4o-mini"),
+    r"Whole conversation~\citep{yehia2026mempp}": ("72.3", "80.6", "GPT-4o-mini"),
+    r"Mem0~\citep{chhikara2025mem0}": ("66.88", "--", "not named"),
+    r"Zep~\citep{chhikara2025mem0}": ("65.99", "--", "not named"),
+}
+# LongMemEval-S, average over question types as each paper prints it (read from the arXiv HTML tables 2026-12-03):
+# (reader, judge, memory tokens, score, questions).
+LME_PUBLISHED = [
+    (r"Mem$^g$++~\citep{yehia2026mempp}", "GPT-4o-mini", "GPT-4o-mini", "--", "72.4", "470"),
+    (r"ENGRAM~\citep{patel2025engram}", "GPT-4o-mini", "GPT-4o-mini", "1.0--1.2K", "71.4", "500"),
+    (r"Nemori~\citep{ma2025nemori}", "GPT-4o-mini", "GPT-4o-mini", "3.7--4.8K", "64.2", "500"),
+    (r"Zep~\citep{rasmussen2025zep}", "GPT-4o-mini", "GPT-4o", "1.6K", "63.8", "500"),
+    (r"Full history~\citep{rasmussen2025zep}", "GPT-4o-mini", "GPT-4o", "115K", "55.4", "500"),
+    None,
+    (r"EverMemOS~\citep{hu2026evermemos}", "GPT-4.1-mini", "three, averaged", "2.8K", "83.0", "500"),
+    (r"Nemori~\citep{ma2025nemori}", "GPT-4.1-mini", "GPT-4o-mini", "3.7--4.8K", "74.6", "500"),
+    (r"Zep~\citep{rasmussen2025zep}", "GPT-4o", "GPT-4o", "1.6K", "71.2", "500"),
+    (r"MemMachine, best configuration~\citep{wang2026memmachine}", "GPT-5-mini", "--", "--", "93.0", "500"),
+]
+
+
+def locomo_j_published_table(n):
+    """ICE's LoCoMo J beside published J, by answering model — a reference: prompts differ, and so does ICE's GPT-4.1-mini judge."""
+    have = {k for k, *_ in n.rows}
+    R = lambda k: f"\\R{{{k}}}" if k in have else "--"
+    ice = [f"ICE (this study) & {R('lj-4omini-ice')} & -- & GPT-4o-mini \\\\",
+           f"ICE, 2K budget (this study) & {R('lj-4omini-ice2k')} & {R('lj-41mini-ice2k')} & GPT-4o-mini; GPT-4.1-mini \\\\"]
+    rows = [f"{k} & {a} & {b} & {j} \\\\" for k, (a, b, j) in LOCOMO_J_PUBLISHED.items()]
+    return "\n".join([r"\begin{tabular}{lrrl}", r"\toprule", r"System & GPT-4o-mini & GPT-4.1-mini & Judge \\", r"\midrule",
+                      *ice, r"\midrule", *rows, r"\bottomrule", r"\end{tabular}"])
+
+
+def lme_published_table(n):
+    """ICE on LongMemEval-S (100 of the 500 questions) beside published scores, by reader model."""
+    have = {k for k, *_ in n.rows}
+    R = lambda k: f"\\R{{{k}}}" if k in have else "--"
+    ice = [f"ICE, as it runs (this study) & GPT-4o-mini & GPT-4o, official & {R('lmeoff-ice-tok')} & {R('lmeoff-ice-decided')} {R('lmeoff-ice-decided-ci')} & 100 \\\\",
+           f"ICE, 2K budget (this study) & GPT-4o-mini & GPT-4o, official & {R('lmeoff-ice2k-tok')} & {R('lmeoff-ice2k-decided')} {R('lmeoff-ice2k-decided-ci')} & 100 \\\\"]
+    muse = f"ICE, as it runs (this study) & Muse Spark 1.2 & GPT-4o, official & {R('lmetok-ice')} & {R('lmemuse-decided')} {R('lmemuse-decided-ci')} & 100 \\\\"
+    rows, other = [], False
+    for r in LME_PUBLISHED:
+        if r is None:
+            rows += [r"\midrule", muse]
+            continue
+        rows.append(" & ".join(r) + r" \\")
+    return "\n".join([r"\begin{tabular}{lllrlr}", r"\toprule",
+                      r"System & Reader & Judge & Tokens & Score & Questions \\", r"\midrule",
+                      *ice, *rows, r"\bottomrule", r"\end{tabular}"])
 
 
 def locomo_4omini_table(n):
@@ -929,6 +994,7 @@ MARKS = {
     "app_acc_history": ("row", "max", (), {}), 
     "app_costs": ("row", None, (), {}),
     "locomo_published": ("col", {}, (), {}), "locomo_4omini": ("col", {}, (), {}),
+    "locomo_j_published": ("col", {}, (), {}), "lme_published": ("col", {}, (), {}),
 }
 
 
@@ -1010,7 +1076,7 @@ def main():
     SHARED.mkdir(parents=True, exist_ok=True)
     (SHARED / "numbers.md").write_text("\n".join(md) + "\n")
     tabs = {**tables(n), **appendix_tables(j), "locomo_published": locomo_published_table(n),
-            "locomo_4omini": locomo_4omini_table(n), "bench_ledger": bench_ledger_table(n), "fig_distance": distance_figure(j)}
+            "locomo_4omini": locomo_4omini_table(n), "bench_ledger": bench_ledger_table(n), "locomo_j_published": locomo_j_published_table(n), "lme_published": lme_published_table(n), "fig_distance": distance_figure(j)}
     if cloud_2k_table(n):
         tabs["cloud_2k"], tabs["app_cloud_2k"] = cloud_2k_table(n), cloud_2k_history_table(j)
     plain = {k: pl for k, _, pl, _ in n.rows}
