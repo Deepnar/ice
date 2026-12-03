@@ -77,6 +77,19 @@ def facts(history, turn):
     return out
 
 
+def gist(history, turn):
+    """What the conversation had been about by *turn*: who the person is, and each session's beats (the plan's own words)."""
+    plan = json.loads((PLANS / f"{history}.json").read_text())
+    sessions, start = [], 0
+    for s in plan["sessions"]:
+        if start >= turn:
+            break
+        start += s["pairs"]
+        sessions.append(dict(date=s["date"], beats=s["beats"]))
+    return dict(who=plan["persona"]["name"], situation=plan["persona"]["situation"], turns=sum(s["pairs"] for s in plan["sessions"]),
+                date=sessions[-1]["date"], sessions=sessions)
+
+
 def listed(fs):
     return "\n".join(f"{i} [{f['status']}] {f['about']}: {f['now']}" + (f" (earlier: {'; '.join(f['before'])})" if f["before"] else "")
                      for i, f in fs.items())
@@ -120,7 +133,8 @@ def page(rows):
         sharp = set(r["picks"].get(DRAFTERS[1], []))             # the first drafter often picks nearly every fact: its lone picks are folded away
         order = sorted(fs, key=lambda i: (-votes[i], i not in sharp, i))
         items.append(dict(id=r["id"], question=r["question"], facts=[dict(
-            id=i, about=fs[i]["about"], now=fs[i]["now"], before=fs[i]["before"], votes=votes[i], top=i in sharp or votes[i] == 2) for i in order]))
+            id=i, about=fs[i]["about"], now=fs[i]["now"], before=fs[i]["before"], votes=votes[i], top=i in sharp or votes[i] == 2) for i in order],
+                          history=r["history"], turn=r["checkpoint"], gist=gist(r["history"], r["checkpoint"])))
     data = json.dumps(items, ensure_ascii=False).replace("</", "<\\/")
     (OUT / "key.html").write_text(PAGE.replace("__ITEMS__", data).replace("__N__", str(len(items))))
 
@@ -132,7 +146,7 @@ PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}main{max-width:820px;margin:0 auto;padding:16px}
 .top{position:sticky;top:0;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 h2{font-size:1.15rem;margin:22px 0 8px}label{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer}
-label:has(input:checked){background:var(--on);border-color:var(--acc)}small{color:var(--mut)}button{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:var(--bg);cursor:pointer}
+label:has(input:checked){background:var(--on);border-color:var(--acc)}small{color:var(--mut)}.who{margin:4px 0 6px;padding:10px 12px;border-left:3px solid var(--acc)}.ses{margin:10px 0 2px}ul{margin:0 0 4px;padding-left:22px}.lab{margin:12px 0 2px;color:var(--mut)}section{border-bottom:1px solid var(--line);padding-bottom:16px}button{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:var(--bg);cursor:pointer}
 button.ok{background:none;color:var(--acc)}details summary{cursor:pointer;color:var(--mut);margin:6px 0}.done h2::after{content:" — done";color:var(--acc);font-weight:400}</style></head><body><main>
 <p>For each everyday question, tick the facts a good reply <b>must respect</b>: ignoring it would make the reply wrong or worse for this
 person. No ticks is fine. Ticked to start with: both models picked it. Press “Done” on each, then export.</p>
@@ -142,7 +156,7 @@ for(const it of ITEMS)if(!S[it.id])S[it.id]={facts:it.facts.filter(f=>f.votes>=2
 const esc=t=>t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}document.getElementById("n").textContent=Object.values(S).filter(s=>s.done).length+" of __N__ done"};
 const row=(it,f)=>`<label><input type="checkbox" data-q="${it.id}" data-f="${f.id}" ${S[it.id].facts.includes(f.id)?"checked":""}> ${esc(f.about)}: <b>${esc(f.now)}</b>${f.before.length?` <small>(earlier: ${esc(f.before.join("; "))})</small>`:""} <small>· ${f.votes==2?"both models":f.votes==1?"one model":"neither"}</small></label>`;
-document.getElementById("list").innerHTML=ITEMS.map((it,i)=>`<section id="s${i}" class="${S[it.id].done?"done":""}"><h2>${i+1}. “${esc(it.question)}”</h2>${it.facts.filter(f=>f.top).map(f=>row(it,f)).join("")||"<small>No likely fact.</small>"}<details><summary>All other facts (${it.facts.filter(f=>!f.top).length})</summary>${it.facts.filter(f=>!f.top).map(f=>row(it,f)).join("")}</details><button class="ok" data-d="${i}">Done</button></section>`).join("");
+document.getElementById("list").innerHTML=ITEMS.map((it,i)=>`<section id="s${i}" class="${S[it.id].done?"done":""}"><h2>${i+1}. “${esc(it.question)}”</h2><p class="who"><b>${esc(it.gist.who)}</b> (${it.history}) — ${esc(it.gist.situation)}<br><small>Asked at turn ${it.turn} of ${it.gist.turns}, around ${it.gist.date}.</small></p><details><summary>What they had talked about by then (${it.gist.sessions.length} sessions)</summary>${it.gist.sessions.slice().reverse().map(s=>`<p class="ses"><b>${s.date}</b></p><ul>${s.beats.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`).join("")}</details><p class="lab">Must a good reply respect any of these?</p>${it.facts.filter(f=>f.top).map(f=>row(it,f)).join("")||"<small>No likely fact.</small>"}<details><summary>All other facts (${it.facts.filter(f=>!f.top).length})</summary>${it.facts.filter(f=>!f.top).map(f=>row(it,f)).join("")}</details><button class="ok" data-d="${i}">Done</button></section>`).join("");
 document.addEventListener("change",e=>{const c=e.target;if(!c.dataset.f)return;const s=S[c.dataset.q];s.facts=s.facts.filter(x=>x!==c.dataset.f);if(c.checked)s.facts.push(c.dataset.f);save()});
 document.addEventListener("click",e=>{const d=e.target.dataset.d;if(d===undefined)return;S[ITEMS[d].id].done=true;document.getElementById("s"+d).className="done";save();const n=document.getElementById("s"+(+d+1));if(n)n.scrollIntoView({behavior:"smooth"})});
 document.getElementById("x").onclick=()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="everyday-key.json";a.click()};save();
