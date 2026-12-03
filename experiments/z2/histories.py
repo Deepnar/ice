@@ -110,9 +110,24 @@ def _locomo():
     return out
 
 
+# Six other real people (pre-registration revision 36): WildChat, built by experiments/real_people/build.py into
+# logs/final-real/<key>/ (source clock: each turn's own date). Their ledger, changes and asks come from the private chain.
+def _real():
+    import json
+    manifest = ROOT / "experiments/real_people/MANIFEST.json"
+    if not manifest.exists():
+        return {}
+    d = "logs/final-questions"
+    return {k: History(k, f"real{k.lower()}", f"logs/final-real/{k}/originals.json", h["pairs"], True, 60, 1.5, 60,
+                       ledger=f"{d}/{k}/ledger.json", changes=f"{d}/{k}/changes.json", asks=f"{d}/{k}/asks.json")
+            for k, h in json.loads(manifest.read_text())["histories"].items()}
+
+
 SYNTHETIC = _synthetic()
+REAL = _real()
 BEAM = _beam()
 LOCOMO = _locomo()
 HISTORIES.update(SYNTHETIC)
 HISTORIES.update(BEAM)
 HISTORIES.update(LOCOMO)
+HISTORIES.update(REAL)

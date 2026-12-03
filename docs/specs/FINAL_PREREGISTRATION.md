@@ -563,6 +563,29 @@ absent from the cited turn; 21 of 25 LongMemEval ones). Official on LongMemEval-
 vector at full budget and at 2,000 tokens, each with and without the stamp. Official on LoCoMo (Mem0's prompt, GPT-4o-mini answers and J): vector at 2,000 tokens, with and
 without. The LSREP part of revision 33 stays with Muse (its answering model of record; private text does not go to OpenAI). Reported whatever it shows.
 
+**Revision 36 — DECIDED by the maintainer 2026-12-03, BEFORE any system has read these conversations: an add-on to LSREP, six other real
+people** (`experiments/real_people/build.py`, its docstring is the building rule, `MANIFEST.json` the hashes). Why: the private histories are one person's, and that
+person built ICE. FINAL is not re-run; nothing in ICE changes (src as frozen). An addition, reported beside FINAL, never pooled into its registered tests.
+Who: STORY (invented universe), NOVEL (science fiction), VIDEO (a story-to-video tool), CIRCUIT (circuit design by learning), STUDENT (thesis, computer build, videos),
+DEMAND (a company's demand forecasts): 4,319 pairs, 489K to 897K tokens each, all past the 256K window; WildChat-1M and -4.8M (ODC-BY), a person = one hashed IP address from one country.
+How chosen: 1M and 4.8M users grouped by topic, then read in date order for a project that goes on and changes; kinds and densities like the private ones (B, A: STORY, NOVEL;
+ICE2: CIRCUIT, VIDEO; LAP: STUDENT; SW: DEMAND). Three automatic change scores were tried and dropped: each failed to order the private histories by their confirmed
+changes. Left out: people whose text held access keys, sexual or medical content, third parties' names; homework and one-off requests. A seventh (trading, the densest) was
+dropped when its 800K tokens covered three days. Repeats: no text shared with the classifier's training rows, paper 1's data, LongMemEval, LoCoMo, BEAM, the synthetic or private
+histories (48-character pieces of every message; only error messages and stock phrases match). Known when decided: the messages read to choose; no ICE, vector or other read.
+Clock: the turns' own dates; a session is a run of turns without a six-hour gap, each session end a checkpoint (as for BEAM and LoCoMo). One person's separate chats are
+replayed as one conversation in date order.
+Swap rule: a history whose ledger confirms fewer than 40 changes, or whose questions the maintainer finds weak, is replaced BEFORE any answer by the next spare
+(hashed IPs c9bfef0a6b, f6dfe319f3), which is replayed the same way; a swap is recorded here.
+Questions (through FINAL's private chain: two writer models, code compares, the maintainer reviews; no answering- or judging-family model in the key): 40 families a history, at
+least 20 of them asked when every current evidence turn is older than the newest 256K tokens; REQUIRED holds only what the question asks (FINAL's loss audit found over-demanding keys); types by FINAL's
+shares. Plus 5 everyday questions a history scored by revision 34's three verdicts. Counts confirmed by the maintainer before the first question is written.
+Conditions, every piece dated (revision 33's stamp): ICE as it runs, ICE at 2,000 tokens, vector search at ICE's budget and at 2,000 tokens, long context (256K), recent
+turns only; Mem0, A-Mem and Graphiti last, if time allows, reported as run or not run. Muse 1.2 answers, Muse 1.3 grades; partial credit shown beside strict, as in FINAL.
+Tests, over the six histories together, per question, families resampled whole, 95% interval and sign-flip p over families: (1) ICE minus dated vector search at ICE's budget,
+(2) ICE minus dated long context; a win needs the interval above 0. Reported beside them whatever they show: the beyond-window questions alone, each history alone, questions whose
+answer changed, prompt tokens and tokens per correct answer, ICE minus vector at 2,000 tokens. People: the maintainer and the second grader each judge 60 of the answers blind.
+
 ## 1. The system and the data are frozen
 - ICE at the commit recorded at freeze (after Z2's fix pass and the D9 simplification pass).
 - Datasets (how they are reported: §3, revised 2026-10-28): LSREP private — A, SW, LAP, ICE2 (held out; ICE2 added in revision 4)

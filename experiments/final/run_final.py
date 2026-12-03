@@ -39,7 +39,7 @@ sys.path.insert(0, str(ROOT))
 
 from experiments.z2 import run_z2 as Z  # noqa: E402
 from experiments.z2.bg_audit import judge_workers  # noqa: E402
-from experiments.z2.histories import BEAM, HISTORIES, LOCOMO, SYNTHETIC  # noqa: E402
+from experiments.z2.histories import BEAM, HISTORIES, LOCOMO, REAL, SYNTHETIC  # noqa: E402
 
 PRIVATE = ["B", "A", "SW", "LAP", "ICE2"]  # D dropped 2026-10-28: the v3 hyper-parameter tuning history; ICE2 added 2026-10-31
 AUDITED = ("B", "S9")                       # fidelity audit (pre-registration r2 §4)
@@ -694,6 +694,16 @@ def dated_stages():
                       "answers", needs=("dated-seed",)),
                 Group(f"grade-dated-{tag}", f"dated baselines, {what}: grades by Muse 1.3 (cloud, Go)", grades, "calls",
                       needs=(f"dated-answers-{tag}",))]
+    return out
+
+
+def real_stages(limit=None):
+    """Six other real people (pre-registration revision 36): the same replay and reads as FINAL's histories. Replays
+    need no question: a checkpoint is a session end. Reads wait for the asks (the private question chain)."""
+    out = []
+    for k in REAL:
+        replay = FinalReplay(k, limit)
+        out += [replay, FinalRead(k, HISTORIES[k].path("asks"), replay, preset="final_main")]
     return out
 
 
@@ -1598,6 +1608,7 @@ def final_stages(limit=None):
     mini = locomo_41mini_stages()                # order agreed 2026-12-02: GPT-4.1-mini, LongMemEval's official
     cloud += lme_muse_stages()[:1] + mini[:2] + lme_muse_stages()[1:] + mini[2:]     # judge, then Muse's LoCoMo J
     cloud += cloud_2k_stages()
+    local += real_stages(limit)                   # revision 36: the add-on's six people
     cloud += dated_stages()                       # revision 33: run when the maintainer says
     cloud += everyday_stages()
     cloud += official_dated_stages()

@@ -1,0 +1,169 @@
+{
+ "sources": {
+  "1M": "wildchat",
+  "4.8M": "data"
+ },
+ "datasets": [
+  "allenai/WildChat-1M",
+  "allenai/WildChat-4.8M"
+ ],
+ "licence": "ODC-BY",
+ "histories": {
+  "STORY": {
+   "hashed_ip_prefix": "322e402a1e",
+   "what": "invents a story universe and a strategy game, over 67 days",
+   "pairs": 880,
+   "pairs_before_cut": 1789,
+   "cut": "session end",
+   "tokens": 874280,
+   "tokens_before_cut": 1728437,
+   "sessions": 25,
+   "days": 17,
+   "first": "2024-03-06T03:01:19+00:00",
+   "last": "2024-03-22T23:57:19+00:00",
+   "conversations_used": 407,
+   "left_out": {
+    "conversations": 1010,
+    "resume": 0,
+    "resume_pairs": 0,
+    "shared_messages": 230,
+    "unpaired": 5,
+    "pasted_file": 0,
+    "retried": 286,
+    "keys": 0,
+    "emails": 0
+   },
+   "sha256": "0da1e97295f1b9030875b669b639207d88142ae98c33288aff23d90aa7c66b34"
+  },
+  "NOVEL": {
+   "hashed_ip_prefix": "cc95192997",
+   "what": "writes a science-fiction novel",
+   "pairs": 821,
+   "pairs_before_cut": 821,
+   "cut": "whole",
+   "tokens": 489326,
+   "tokens_before_cut": 489326,
+   "sessions": 32,
+   "days": 30,
+   "first": "2023-07-25T01:50:40+00:00",
+   "last": "2023-09-07T22:56:04+00:00",
+   "conversations_used": 246,
+   "left_out": {
+    "conversations": 246,
+    "resume": 0,
+    "resume_pairs": 0,
+    "shared_messages": 0,
+    "unpaired": 1,
+    "pasted_file": 0,
+    "retried": 1,
+    "keys": 0,
+    "emails": 0
+   },
+   "sha256": "147ba97862ceb1cf4ed96d7a764bb319f1f76d59e88eb0b4df0b5c37c8cb1264"
+  },
+  "VIDEO": {
+   "hashed_ip_prefix": "fc43389069",
+   "what": "builds a tool that turns stories into videos",
+   "pairs": 575,
+   "pairs_before_cut": 594,
+   "cut": "session end",
+   "tokens": 888534,
+   "tokens_before_cut": 908650,
+   "sessions": 40,
+   "days": 41,
+   "first": "2024-01-25T03:37:15+00:00",
+   "last": "2025-02-26T09:48:26+00:00",
+   "conversations_used": 98,
+   "left_out": {
+    "conversations": 99,
+    "resume": 0,
+    "resume_pairs": 0,
+    "shared_messages": 48,
+    "unpaired": 0,
+    "pasted_file": 5,
+    "retried": 5,
+    "keys": 44,
+    "emails": 9
+   },
+   "sha256": "e3304ab1d9a4535f7a67f6ea689f111a1364e0eb125b7d0ed7aff541b09a9e24"
+  },
+  "CIRCUIT": {
+   "hashed_ip_prefix": "0f7606d3c2",
+   "what": "designs circuits with reinforcement learning and graph networks",
+   "pairs": 661,
+   "pairs_before_cut": 1173,
+   "cut": "session end",
+   "tokens": 897330,
+   "tokens_before_cut": 1765184,
+   "sessions": 43,
+   "days": 41,
+   "first": "2024-02-07T14:02:51+00:00",
+   "last": "2024-05-02T13:50:41+00:00",
+   "conversations_used": 82,
+   "left_out": {
+    "conversations": 216,
+    "resume": 0,
+    "resume_pairs": 0,
+    "shared_messages": 11,
+    "unpaired": 5,
+    "pasted_file": 0,
+    "retried": 17,
+    "keys": 1,
+    "emails": 0
+   },
+   "sha256": "b3ba2db802cf8631eb100617003d7529f1d80c8b179f627478199dbcf612ca4d"
+  },
+  "STUDENT": {
+   "hashed_ip_prefix": "9c4e0eb8cc",
+   "what": "a student: thesis, computer build, job applications, videos",
+   "pairs": 935,
+   "pairs_before_cut": 1567,
+   "cut": "session end",
+   "tokens": 735148,
+   "tokens_before_cut": 1744106,
+   "sessions": 75,
+   "days": 68,
+   "first": "2024-07-31T06:55:29+00:00",
+   "last": "2024-12-08T11:40:19+00:00",
+   "conversations_used": 128,
+   "left_out": {
+    "conversations": 181,
+    "resume": 2,
+    "resume_pairs": 1,
+    "shared_messages": 119,
+    "unpaired": 4,
+    "pasted_file": 2,
+    "retried": 78,
+    "keys": 0,
+    "emails": 1
+   },
+   "sha256": "002bc6bd56b13e86891537601934e4e4141ab978b75171c70af7e9772dd80dda"
+  },
+  "DEMAND": {
+   "hashed_ip_prefix": "59cc4f7671",
+   "what": "forecasts demand for a company",
+   "pairs": 447,
+   "pairs_before_cut": 447,
+   "cut": "whole",
+   "tokens": 621673,
+   "tokens_before_cut": 621673,
+   "sessions": 30,
+   "days": 24,
+   "first": "2024-02-18T03:34:05+00:00",
+   "last": "2024-05-10T03:31:11+00:00",
+   "conversations_used": 54,
+   "left_out": {
+    "conversations": 56,
+    "resume": 1,
+    "resume_pairs": 0,
+    "shared_messages": 0,
+    "unpaired": 4,
+    "pasted_file": 3,
+    "retried": 0,
+    "keys": 0,
+    "emails": 0
+   },
+   "sha256": "7f7799246fb072c8569d0be2517c344f3bacfde33e509c3dab68abad869bda03"
+  }
+ }
+}
