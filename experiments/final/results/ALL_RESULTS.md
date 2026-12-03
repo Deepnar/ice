@@ -1,6 +1,6 @@
 # ALL RESULTS — FINAL (LSREP, LongMemEval-S, LoCoMo, BEAM) and Z4 (Mem0, A-Mem, Graphiti)
 
-Generated 2026-12-03 at commit `e1a601b` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
+Generated 2026-12-03 at commit `cf69a36` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
 
 Grades: judge Muse 1.3, rubric grade-2 (correct / partial / incorrect / uncertain; ACC counts only 'correct'); synthetic grades re-graded with SOURCES filled (pre-registration revision 21). Second-model checks: GPT-6 Luna answers, Claude Haiku 5.5 judges (revision 20).
 
@@ -2000,6 +2000,17 @@ FINAL's 100-question slice. Answer prompt: LongMemEval's own recommended reader 
 
 FINAL's own prompt, memory shown, judged by Muse 1.3 as FINAL's were. Of the 8: 4 right with memory, 3 as ICE decided (2 turned right, 1 turned wrong). ICE over the 100: 89.0 with memory shown on all, 88.0 as ICE decided.
 
+## F8b. LongMemEval-S: Muse 1.2's answers (ICE's own prompt) under the official judge (revision 30)
+
+An unofficial reader under LongMemEval's official judge (gpt-4o-2024-08-06). 'Memory shown' = FINAL's 100 ICE answers with the 8 questions ICE's last check withheld re-answered by Muse 1.2 with that memory in FINAL's own prompt; 'as ICE decided' = FINAL's 100 as they are (judged by Muse 1.3 in FINAL: 88.0).
+
+| | official judge |
+|---|---|
+| memory shown | 92.0 |
+| as ICE decided | 91.0 |
+
+- the 8 withheld questions: 4 right with memory shown, 3 as ICE decided (official judge); Muse 1.3 on the 8 re-answers: 4 right
+
 ## F9. LoCoMo J, Mem0's judge (revisions 26-28; external reference points)
 
 Mem0's ACCURACY_PROMPT verbatim (JSON mode, temperature 0) over revision 23's short answers to Mem0's memory-system prompt (ICE's retrieved memory only — no recent turns, no ICE system prompt), categories 1–4, 1,540 questions per condition. Category labels by size (Mem0's paper does not map them). FINAL's own LoCoMo J (Muse answering ICE's own prompt, Muse judging) is in Part B.
@@ -2008,6 +2019,7 @@ Mem0's ACCURACY_PROMPT verbatim (JSON mode, temperature 0) over revision 23's sh
 |---|---|---|---|---|---|---|---|---|---|---|
 | GPT-4o-mini | gpt-4o-mini-2024-07-18 | ICE | 77.2 | 1540 | 0 | 15786 | 86.1 | 65.6 | 74.1 | 43.8 |
 | GPT-4o-mini | gpt-4o-mini-2024-07-18 | ICE, 2K budget | 77.7 | 1540 | 0 | 2043 | 85.5 | 68.8 | 75.4 | 42.7 |
+| GPT-4.1-mini | gpt-4.1-mini-2025-04-14 | ICE, 2K budget | 82.0 | 1540 | 0 | 2043 | 88.7 | 74.8 | 79.8 | 52.1 |
 
 # Part G — questions readers raised, answered from the saved grades (revision 31; exploratory)
 

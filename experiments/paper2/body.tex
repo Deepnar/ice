@@ -277,7 +277,7 @@ questions of its S setting, drawn in proportion to its question types before any
 tokens against \R{lmeoff-ice-tok}). In this study's frame (\Setup{M1}) ICE answers \R{lme-ice}\%, plain vector search \R{lme-vector}\%, the full history
 \R{lme-fullctx}\% and the benchmark's oracle, given only the evidence sessions, \R{lme-oracle}\%. ICE's last check withheld memory it had already retrieved
 on 8 questions; \Setup{M2} shows it, and withholding it as ICE decided gives \R{lmeoff-ice-decided}\% (\Setup{M3}). With Muse Spark 1.2 answering,
-showing it turned two of the eight right and one wrong, \R{lmeown-shown}\% overall (\Setup{M1b}).
+showing it turned two of the eight right and one wrong, \R{lmeown-shown}\% overall (\Setup{M1b}). Under the official judge the same Muse answers score \R{lmemuse-decided}\% as ICE decided (\Setup{M5}) and \textbf{\R{lmemuse-shown}\%} with that memory shown (\Setup{M4}).
 
 \paragraph{LoCoMo.} Under Mem0's protocol, every system answered by Muse Spark 1.2 under one prompt and judged by Mem0's prompt run by Muse
 Spark 1.3 (\Setup{L1})~\citep{maharana2024locomo}, ICE scores \textbf{\R{locomo-j-ice}} J, the share the judge calls correct (\R{locomo-tok-ice} prompt tokens), and
@@ -298,7 +298,8 @@ range. Under Mem0's plain-retrieval prompt (\Setup{L2}) F1 is \R{lsf1-rag-ice}, 
 GPT-4o-mini (\Setup{L5}), score \textbf{\R{lj-4omini-ice}} J with
 \R{lj-4omini-ice-tok} prompt tokens and \R{lj-4omini-ice2k} with \R{lj-4omini-ice2k-tok}: the number to set beside
 published GPT-4o-mini results, where \Setup{L1} has a stronger answering model, ICE's own prompt and another judge. The 2K budget costs nothing here.
-% Revision 27 (L6) and 28 (L7) add a sentence each here when they finish.
+Answered and judged by GPT-4.1-mini instead (\Setup{L6}), the 2K budget scores \textbf{\R{lj-41mini-ice2k}} J on \R{lj-41mini-ice2k-tok} prompt tokens.
+% Revision 28 (L7) adds a sentence here when it finishes.
 The companion paper measures how far the answering model, the prompt and the judge each move such scores~\citep{sonar2026answerkey}.
 
 \begin{table}[t]\centering\small

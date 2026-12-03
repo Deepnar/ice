@@ -610,7 +610,9 @@ different answering models, judges and prompts, or do not name them.
 and the benchmark's official judge (GPT-4o), ICE scores \R{lmeoff-ice} on the 100 LongMemEval questions this
 study ran, where this study's own frame (\Setup{M1} against \Setup{M2}: ICE's prompt, Muse Spark 1.2 answering, LongMemEval's judge prompts run by Muse
 Spark 1.3) scored \R{lme-ice}. Under Mem0's LoCoMo protocol with GPT-4o-mini answering and judging, ICE
-scores \R{lj-4omini-ice} J (\Setup{L5}), where this study's own frame scored \R{locomo-j-ice} (\Setup{L1}). The LoCoMo change bundles the
+scores \R{lj-4omini-ice} J (\Setup{L5}), where this study's own frame scored \R{locomo-j-ice} (\Setup{L1}). One change at a time shows how much each part moves: the same Muse answers to LongMemEval score \R{lme-ice} from this study's judge and
+\R{lmemuse-decided} from the official one, and LoCoMo at 2,000 tokens goes from \R{lj-4omini-ice2k} J to \R{lj-41mini-ice2k} (\Setup{L6}) when GPT-4.1-mini replaces GPT-4o-mini as
+answerer and judge. The LoCoMo change bundles the
 answering model, the prompt, the judge and the recent turns left out of the short-answer prompt; this study
 does not split it among them. A memory budget acts differently per benchmark too: at 2,000 tokens ICE's
 LoCoMo J is \R{lj-4omini-ice2k} and its LongMemEval accuracy \R{lmeoff-ice2k}.

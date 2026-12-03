@@ -9,11 +9,14 @@
 \SetupRow{L3} & F1 & Mem0's memory-system & memory only & Muse Spark 1.2 & Mem0's F1 code & \R{lsf1-zep-ice} & \R{lsf1-zep-ice2k} \\
 \SetupRow{L4} & F1 & as L3 & memory only & GPT-4o-mini & Mem0's F1 code & \R{lsf1-zep4omini-ice} & \R{lsf1-zep4omini-ice2k} \\
 \SetupRow{L5} & J & L4's answers & memory only & GPT-4o-mini & Mem0's judge, GPT-4o-mini & \R{lj-4omini-ice} & \R{lj-4omini-ice2k} \\
+\SetupRow{L6} & J & as L3 & memory only & GPT-4.1-mini & Mem0's judge, GPT-4.1-mini & -- & \R{lj-41mini-ice2k} \\
 \midrule
 \multicolumn{8}{@{}l}{\emph{LongMemEval}}\\
 \SetupRow{M1} & accuracy & this study's frame & as ICE decided: none on 8 & Muse Spark 1.2 & its judge prompts, Muse Spark 1.3 & \R{lme-ice} & -- \\
 \SetupRow{M1b} & accuracy & this study's frame & shown on all 100 & Muse Spark 1.2 & as M1 & \R{lmeown-shown} & -- \\
 \SetupRow{M2} & accuracy & LongMemEval's own & memory only; shown on all 100 & GPT-4o-mini & its official judge, GPT-4o & \R{lmeoff-ice} & \R{lmeoff-ice2k} \\
 \SetupRow{M3} & accuracy & LongMemEval's own & memory only; as ICE decided & GPT-4o-mini & its official judge, GPT-4o & \R{lmeoff-ice-decided} & \R{lmeoff-ice2k-decided} \\
+\SetupRow{M4} & accuracy & this study's frame & shown on all 100 & Muse Spark 1.2 & its official judge, GPT-4o & \R{lmemuse-shown} & -- \\
+\SetupRow{M5} & accuracy & M1's answers & as ICE decided & Muse Spark 1.2 & its official judge, GPT-4o & \R{lmemuse-decided} & -- \\
 \bottomrule
 \end{tabular}

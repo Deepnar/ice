@@ -14,3 +14,4 @@
 6,800   # rounded from c2k-priv-tok-ice2k
 5,200   # rounded from tok-priv-graphiti / tok-syn-graphiti (the memory systems smallest prompts)
 36,200  # rounded from tok-priv-amem (the memory systems largest prompts)
+4.1     # a model name (GPT-4.1-mini)

@@ -1,6 +1,6 @@
 # Papers 2 and 3 — every number (generated; do not edit)
 
-From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-03, commit `e1a601b`, v3). In the papers: `\R{key}`.
+From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-03, commit `cf69a36`, v3). In the papers: `\R{key}`.
 
 | key | value | source |
 |---|---|---|
@@ -685,6 +685,8 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-03, commit 
 | `lmeown-withheldrightdecided` | 3 | official_checks.lme_muse_own.withheld_right_decided |
 | `lmeown-turnedright` | 2 | official_checks.lme_muse_own.turned_right |
 | `lmeown-turnedwrong` | 1 | official_checks.lme_muse_own.turned_wrong |
+| `lmemuse-shown` | 92.0 | official_checks.lme_muse.report.forced.accuracy |
+| `lmemuse-decided` | 91.0 | official_checks.lme_muse.report.as_ice_decided.accuracy |
 | `c2k-syn-ice2k` | 85.5 | cloud_2k['synthetic (S1–S7, S9)'].acc.ice_2k |
 | `c2k-syn-vec2k` | 82.2 | cloud_2k['synthetic (S1–S7, S9)'].acc.vec_2k |
 | `c2k-syn-icefull` | 88.9 | cloud_2k['synthetic (S1–S7, S9)'].acc.ice_full |
@@ -755,6 +757,9 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-03, commit 
 | `lj-4omini-ice2k` | 77.7 | official_checks.locomo_j.4omini.report.by_condition.full_b2000.j |
 | `lj-4omini-ice2k-n` | 1,540 | official_checks.locomo_j.4omini.report.by_condition.full_b2000.judged |
 | `lj-4omini-ice2k-tok` | 2,043 | official_checks.locomo_j.4omini.answers.full_b2000.mean_prompt_tokens |
+| `lj-41mini-ice2k` | 82.0 | official_checks.locomo_j.41mini.report.by_condition.full_b2000.j |
+| `lj-41mini-ice2k-n` | 1,540 | official_checks.locomo_j.41mini.report.by_condition.full_b2000.judged |
+| `lj-41mini-ice2k-tok` | 2,043 | official_checks.locomo_j.41mini.answers.full_b2000.mean_prompt_tokens |
 | `locomo-answer-words` | 286 | locomo_answer_length.answer_median_words |
 | `locomo-gold-words` | 3 | locomo_answer_length.gold_median_words |
 | `gen-turns` | 4,900 | synthetic_generation (summed over S1-S9).turns |

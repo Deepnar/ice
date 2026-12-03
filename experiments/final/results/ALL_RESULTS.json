@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-03",
- "commit": "e1a601b",
+ "commit": "cf69a36",
  "version": "v3",
  "part_a": {
   "final-report": {
@@ -30923,11 +30923,11 @@
    "not_answered": 39,
    "no_verdict": 0,
    "by_history": {
-    "B": 4,
-    "ICE2": 2,
-    "A": 1,
     "LAP": 1,
-    "SW": 1
+    "ICE2": 2,
+    "B": 4,
+    "SW": 1,
+    "A": 1
    },
    "passages": 40,
    "entries": 16,
@@ -31901,6 +31901,117 @@
    "turned_right": 2,
    "turned_wrong": 1
   },
+  "lme_muse": {
+   "report": {
+    "policy": "ice-final-official-judges-1",
+    "forced": {
+     "n": 100,
+     "accuracy": 0.92,
+     "by_type": {
+      "abstention": {
+       "n": 6,
+       "accuracy": 0.6667
+      },
+      "knowledge-update": {
+       "n": 15,
+       "accuracy": 1.0
+      },
+      "multi-session": {
+       "n": 24,
+       "accuracy": 0.8333
+      },
+      "single-session-assistant": {
+       "n": 11,
+       "accuracy": 1.0
+      },
+      "single-session-preference": {
+       "n": 6,
+       "accuracy": 1.0
+      },
+      "single-session-user": {
+       "n": 13,
+       "accuracy": 1.0
+      },
+      "temporal-reasoning": {
+       "n": 25,
+       "accuracy": 0.92
+      }
+     }
+    },
+    "as_ice_decided": {
+     "n": 100,
+     "accuracy": 0.91,
+     "by_type": {
+      "abstention": {
+       "n": 6,
+       "accuracy": 0.8333
+      },
+      "knowledge-update": {
+       "n": 15,
+       "accuracy": 1.0
+      },
+      "multi-session": {
+       "n": 24,
+       "accuracy": 0.75
+      },
+      "single-session-assistant": {
+       "n": 11,
+       "accuracy": 1.0
+      },
+      "single-session-preference": {
+       "n": 6,
+       "accuracy": 1.0
+      },
+      "single-session-user": {
+       "n": 13,
+       "accuracy": 1.0
+      },
+      "temporal-reasoning": {
+       "n": 25,
+       "accuracy": 0.92
+      }
+     }
+    },
+    "withheld_forced": {
+     "gpt4_fe651585": false,
+     "gpt4_7abb270c": false,
+     "6d550036": false,
+     "2698e78f_abs": true,
+     "0862e8bf_abs": true,
+     "gpt4_fe651585_abs": false,
+     "eeda8a6d": true,
+     "d6062bb9": true
+    },
+    "withheld_as_decided": {
+     "gpt4_fe651585": false,
+     "gpt4_7abb270c": false,
+     "6d550036": false,
+     "2698e78f_abs": true,
+     "0862e8bf_abs": true,
+     "gpt4_fe651585_abs": true,
+     "eeda8a6d": false,
+     "d6062bb9": false
+    }
+   },
+   "judge": {
+    "calls": 108,
+    "prompt_tokens": 66533,
+    "completion_tokens": 199,
+    "served": [
+     "gpt-4o-2024-08-06"
+    ]
+   },
+   "muse_judged_forced": {
+    "gpt4_fe651585": false,
+    "2698e78f_abs": true,
+    "6d550036": false,
+    "gpt4_7abb270c": false,
+    "0862e8bf_abs": true,
+    "eeda8a6d": true,
+    "d6062bb9": true,
+    "gpt4_fe651585_abs": false
+   }
+  },
   "locomo_j": {
    "4omini": {
     "answerer": "GPT-4o-mini",
@@ -31980,6 +32091,59 @@
      "completion_tokens": 18483,
      "served": [
       "gpt-4o-mini-2024-07-18"
+     ]
+    }
+   },
+   "41mini": {
+    "answerer": "GPT-4.1-mini",
+    "report": {
+     "policy": "ice-final-official-judges-1",
+     "setup": "41mini",
+     "answers": "zep41mini",
+     "judge": "gpt41mini-json",
+     "judged": 1540,
+     "by_condition": {
+      "full_b2000": {
+       "judged": 1540,
+       "unlabelled": 0,
+       "j": 0.8201,
+       "by_category": {
+        "1": {
+         "n": 282,
+         "j": 0.7482
+        },
+        "2": {
+         "n": 321,
+         "j": 0.7975
+        },
+        "3": {
+         "n": 96,
+         "j": 0.5208
+        },
+        "4": {
+         "n": 841,
+         "j": 0.887
+        }
+       }
+      }
+     }
+    },
+    "answers": {
+     "full_b2000": {
+      "n": 1540,
+      "mean_prompt_tokens": 2043,
+      "completion_tokens": 8577,
+      "served": [
+       "gpt-4.1-mini-2025-04-14"
+      ]
+     }
+    },
+    "judge": {
+     "calls": 1540,
+     "prompt_tokens": 621304,
+     "completion_tokens": 10652,
+     "served": [
+      "gpt-4.1-mini-2025-04-14"
      ]
     }
    }
@@ -33240,5 +33404,7 @@
     }
    ]
   }
- }
+ },
+ "dated_baselines": {},
+ "everyday": {}
 }
