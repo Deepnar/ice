@@ -554,6 +554,13 @@ by hash before any reply is scored. Muse 1.3 judges each reply blind to its syst
 fits (answers, consistent, every key fact respected). Reported for every system whatever it shows; exploratory. Known when decided: who
 answered which of these questions with a decline, and a few replies read during the loss audit (S6, S9), none scored.
 
+**Revision 35 — DECIDED by the maintainer 2026-12-03, BEFORE any of its results: the vector baselines under the official readers and
+judges, with and without dates** (`experiments/final/official_dated.py`). Why: the published comparisons use GPT-4o-mini reading and an official judge, and
+both benchmarks' keys rest on session dates that FINAL's vector pieces did not show (checked 2026-12-03: 251 of LoCoMo's 321 temporal answers carry a date
+absent from the cited turn; 21 of 25 LongMemEval ones). Official on LongMemEval-S's 100 questions (LongMemEval's reader prompt, GPT-4o-mini; GPT-4o official judge):
+vector at full budget and at 2,000 tokens, each with and without the stamp. Official on LoCoMo (Mem0's prompt, GPT-4o-mini answers and J): vector at 2,000 tokens, with and
+without. The LSREP part of revision 33 stays with Muse (its answering model of record; private text does not go to OpenAI). Reported whatever it shows.
+
 ## 1. The system and the data are frozen
 - ICE at the commit recorded at freeze (after Z2's fix pass and the D9 simplification pass).
 - Datasets (how they are reported: §3, revised 2026-10-28): LSREP private — A, SW, LAP, ICE2 (held out; ICE2 added in revision 4)

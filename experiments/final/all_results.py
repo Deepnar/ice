@@ -48,7 +48,7 @@ SUITES = {"synthetic (S1–S7, S9)": ("S1", "S2", "S3", "S4", "S5", "S6", "S7", 
           "private (A, SW, LAP, ICE2, B)": PRIVATE}
 NAMES = {"full_default": "ICE", "full": "ICE, decay neutral", "bare_vector": "plain vector", "long_context": "long context",
          "recent_only": "recent only", "amem": "A-Mem", "mem0": "Mem0", "graphiti": "Graphiti",
-         "full_context": "full context", "all_evidence": "oracle (all evidence)", "full_b2000": "ICE, 2K budget",
+         "full_context": "full context", "all_evidence": "oracle (all evidence)", "full_b2000": "ICE, 2K budget", "bare_b2000": "plain vector, 2K budget",
          "instr_relevance": "ICE + memory sentence"}
 ID = re.compile(r"^(.*)@(\d+)#(\d+)$")
 RESAMPLES, SEED = 2000, 0
@@ -1021,13 +1021,19 @@ def claim_rerun_estimate():
 def datasets():
     """Each LSREP history's size: turns, estimated tokens (characters / 4, the harness's estimate) and the
     scored questions — the papers' dataset table (no conversation text)."""
+    from experiments.z2 import clock
     from experiments.z2.ledger import load_history
+    from src.memory import tokens
     out = {}
     for h in SYNTHETIC + PRIVATE:
         rows = load_history(h)
+        scored = per_question(FINAL / f"grade-{h}")
+        span = clock.table(h, rows)
         out[h] = dict(turns=len(rows), tokens_est=round(sum(len((r.get("prompt") or "") + (r.get("response") or ""))
                                                              for r in rows) / 4),
-                      questions=len(per_question(FINAL / f"grade-{h}")))
+                      tokens=sum(tokens.count((r.get("prompt") or "") + (r.get("response") or "")) for r in rows),
+                      questions=len(scored), checkpoints=len({k.split("@")[-1].split("#")[0] for k in scored}),
+                      days=round(span["span_days"]), clock=span["basis"])
     return out
 
 
@@ -1612,11 +1618,13 @@ def main():
     from experiments.final.everyday import results as everyday_results
     everyday = everyday_results()
     body += reader_checks.dated_markdown(me, dated) + reader_checks.everyday_markdown(me, everyday)
+    prog, perc = reader_checks.token_progress(me), reader_checks.tokens_per_correct(me, c2)
+    body += reader_checks.token_markdown(me, prog, perc)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "ALL_RESULTS.md").write_text("\n".join(body) + "\n")
     (OUT / "ALL_RESULTS.json").write_text(json.dumps(dict(
         generated=date.today().isoformat(), commit=commit, version="v3",
-        part_a={n: j for n, (_, j) in reports.items()}, part_b=b, part_c=c, part_d=d, datasets=datasets(), synthetic_generation=gen, memory_system_runs=runs, locomo_answer_length=la, local_answerer=loc, locomo_short=ls, locomo_short_zep=lz, locomo_short_zep4omini=lo, official_checks=oc, local_2k=l2, cloud_2k=c2, reader_checks=rc, classifier_overlap=overlap, dated_baselines=dated, everyday=everyday), indent=1, ensure_ascii=False) + "\n")
+        part_a={n: j for n, (_, j) in reports.items()}, part_b=b, part_c=c, part_d=d, datasets=datasets(), synthetic_generation=gen, memory_system_runs=runs, locomo_answer_length=la, local_answerer=loc, locomo_short=ls, locomo_short_zep=lz, locomo_short_zep4omini=lo, official_checks=oc, local_2k=l2, cloud_2k=c2, reader_checks=rc, classifier_overlap=overlap, dated_baselines=dated, everyday=everyday, token_progress=prog, tokens_per_correct=perc), indent=1, ensure_ascii=False) + "\n")
     print(OUT / "ALL_RESULTS.md")
 
 

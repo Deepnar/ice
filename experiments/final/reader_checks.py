@@ -262,3 +262,131 @@ def everyday_markdown(A, x):
         ["system", "replies", "answers", "consistent", "fits", "with a key fact", "fits, of those"],
         [[A.name(c), v["n"], A.pct(v["answers"]), A.pct(v["consistent"]), A.pct(v["fits"]), v["with_key"], A.pct(v["fits_with_key"])]
          for c, v in x["conditions"].items()]) + [""]
+
+
+# ── G10: exact prompt tokens through each history (billed by the answering model's provider) ──────────────
+
+def billed(folder):
+    """{"cond|ask": input tokens the provider counted} of one answers folder."""
+    index = json.loads((folder / "index.json").read_text())["index"]
+    used = {}
+    for line in (folder / "answers.jsonl").read_text().splitlines():
+        r = json.loads(line)
+        used[r["prompt_sha256"]] = (r.get("usage") or {}).get("input_tokens")
+    sha = lambda v: v if isinstance(v, str) else v.get("prompt_sha256")
+    return {k: used[sha(v)] for k, v in index.items() if used.get(sha(v))}
+
+
+def token_progress(A):
+    """Prompt tokens by position (quarter of the history's turns), each system and history, and ICE minus each, paired by
+    question, families resampled whole. Tokens are the provider's own count, one tokenizer for every system."""
+    from experiments.z2.ledger import load_history
+    out = {}
+    for suite, hs in A.SUITES.items():
+        _, facts = A.outcomes(hs)
+        rows = {}                                                  # (h, quarter) -> {cond: [(family, ask, tokens)]}
+        used = {}
+        for h in hs:
+            n = len(load_history(h))
+            used[h] = billed(A.FINAL / f"cloud-answers-{h}")
+            for s in A.SYSTEMS:
+                used[h].update({k: v for k, v in billed(A.Z4 / f"cloud-answers-z4-{s}-{h}").items() if k.startswith(s + "|")})
+            for k, q in facts.items():
+                if k.startswith(h + "|"):
+                    ask = k.split("|", 1)[1]
+                    quarter = min(3, int(4 * (int(ask.split("@")[-1].split("#")[0]) - 1) / n))
+                    rows.setdefault((h, quarter), []).append((q["family"], ask))
+        cond = (*A.MAIN, *A.SYSTEMS)
+        mean = lambda xs: round(sum(xs) / len(xs)) if xs else None
+        quarters = {}
+        for quarter in range(4):
+            got = {c: [used[h][f"{c}|{a}"] for (h, qq), asks in rows.items() if qq == quarter for _, a in asks
+                       if f"{c}|{a}" in used[h]] for c in cond}
+            quarters[quarter] = {c: mean(v) for c, v in got.items()}
+        history = {}
+        for h in hs:
+            history[h] = {}
+            for name, quarter in (("first", 0), ("last", 3)):
+                asks = rows.get((h, quarter)) or []
+                cell = dict(questions=len(asks), tokens={c: mean([used[h][f"{c}|{a}"] for _, a in asks if f"{c}|{a}" in used[h]]) for c in cond})
+                for b in ("bare_vector", "long_context"):
+                    fam, less = collections.defaultdict(list), []
+                    for f, a in asks:
+                        x, y = used[h].get(f"full_default|{a}"), used[h].get(f"{b}|{a}")
+                        if x and y:
+                            fam[f].append(x - y)
+                            less.append(x < y)
+                    cell[b] = dict(pairs=len(less), diff=round(sum(map(sum, fam.values())) / len(less)), ci95=_token_interval(fam),
+                                   cheaper=round(sum(less) / len(less), 4)) if less else None
+                history[h][name] = cell
+        out[suite] = dict(quarters=quarters, histories=history)
+    return out
+
+
+def _token_interval(per_family, resamples=10_000, seed=20261203):
+    import random
+    fams = [(sum(v), len(v)) for v in per_family.values()]
+    if len(fams) < 2:
+        return None
+    rng, vals = random.Random(seed), []
+    for _ in range(resamples):
+        pick = rng.choices(fams, k=len(fams))
+        vals.append(sum(a for a, _ in pick) / sum(b for _, b in pick))
+    vals.sort()
+    return [round(vals[int(0.025 * resamples)]), round(vals[int(0.975 * resamples) - 1])]
+
+
+def tokens_per_correct(A, cloud_2k, progress=None):
+    """Prompt tokens spent per fully correct answer: each system's mean billed tokens over its ACC, same questions; ICE and
+    plain vector search also at the 2,000-token memory budget (revision 29's own measure of tokens)."""
+    out = {}
+    for suite, hs in A.SUITES.items():
+        outcomes, facts = A.outcomes(hs)
+        used = {}
+        for h in hs:
+            used[h] = billed(A.FINAL / f"cloud-answers-{h}")
+            for s in A.SYSTEMS:
+                used[h].update({k: v for k, v in billed(A.Z4 / f"cloud-answers-z4-{s}-{h}").items() if k.startswith(s + "|")})
+        rows = {}
+        for c in (*A.MAIN, *A.SYSTEMS):
+            got = [(used[k.split("|", 1)[0]].get(f"{c}|{k.split('|', 1)[1]}"), bool(outcomes[(c, k)]["m1"])) for k in facts
+                   if (c, k) in outcomes]
+            got = [(t, ok) for t, ok in got if t]
+            right = sum(ok for _, ok in got)
+            rows[c] = dict(questions=len(got), tokens=round(sum(t for t, _ in got) / len(got)), acc=round(right / len(got), 4),
+                           per_correct=round(sum(t for t, _ in got) / right))
+        if cloud_2k:                                             # revision 29's answers: billed the same way
+            for c, folder in (("full_b2000", "cloud-2k"), ("bare_b2000", "cloud-2kvec")):
+                spent, right = [], 0
+                for h in hs:
+                    use = billed(A.FINAL / f"{folder}-answers-{h}")
+                    for key, v in json.loads((A.FINAL / f"grade-{folder}-{h}/grades.json").read_text())["graded"].items():
+                        cond, ask = key.split("|", 1)
+                        if cond == c and v.get("status") == "graded" and f"{h}|{ask}" in facts and use.get(key):
+                            spent.append(use[key])
+                            right += v["grade"] == "correct"
+                rows[c] = dict(questions=len(spent), tokens=round(sum(spent) / len(spent)), acc=round(right / len(spent), 4),
+                               per_correct=round(sum(spent) / right))
+        out[suite] = rows
+    return out
+
+
+def token_markdown(A, prog, per):
+    md = ["## G10. Exact prompt tokens through each history (provider's count)", ""]
+    for suite, x in prog.items():
+        conds = [c for c in x["quarters"][0]]
+        md += [f"**{suite}** — mean prompt tokens by quarter of the history's turns", ""]
+        md += A.table(["quarter", *map(A.name, conds)], [[f"Q{q + 1}", *[x["quarters"][q][c] for c in conds]] for q in range(4)]) + [""]
+        md += ["ICE minus plain vector search, paired: first and last quarter", ""]
+        md += A.table(["history", "quarter", "pairs", "ICE minus vector [95%]", "ICE cheaper", "ICE minus long context [95%]", "ICE cheaper"],
+                      [[h, q, c["bare_vector"]["pairs"] if c["bare_vector"] else 0,
+                        *[(f"{c[b]['diff']:+,} [{c[b]['ci95']}]" if c[b] else "—") for b in ("bare_vector",)],
+                        A.pct(c["bare_vector"]["cheaper"]) if c["bare_vector"] else "—",
+                        f"{c['long_context']['diff']:+,}" if c["long_context"] else "—",
+                        A.pct(c["long_context"]["cheaper"]) if c["long_context"] else "—"]
+                       for h, qs in x["histories"].items() for q, c in qs.items()]) + [""]
+    md += ["**Tokens per fully correct answer**", ""]
+    for suite, rows in per.items():
+        md += [suite, ""] + A.table(["system", "tokens", "ACC", "tokens per correct"],
+                                    [[A.name(c), v["tokens"], A.pct(v["acc"]), v["per_correct"]] for c, v in rows.items()]) + [""]
+    return md

@@ -713,6 +713,34 @@ def everyday_stages():
                                  d / "verdicts.json", [d / "raw.jsonl"], lambda: 423)], "calls")]
 
 
+def official_dated_stages():
+    """The vector baselines on LongMemEval-S and LoCoMo under the official readers and judges, with and without dates (revision 35,
+    maintainer 2026-12-03; experiments/final/official_dated.py). OpenAI free allowance: run with ICE_OPENAI_PAID_USD=0 and
+    ICE_OPENAI_STOP_AT_CAP=1. Order: LongMemEval, LoCoMo at 2K with dates, LoCoMo at 2K without."""
+    script, run = "experiments/final/official_dated.py", ROOT / "logs/final-run-main"
+    call = lambda *a: (lambda: subprocess.run([sys.executable, script, *a], cwd=ROOT, check=True))
+    sids = [k.removeprefix("LOCOMO-") for k in LOCOMO]
+    lme_conds = ("bare_dated", "bare_dated_b2000", "bare_vector", "bare_b2000")
+    groups = [Group("official-dated-read", "official dated baselines: prompts (local)",
+                    [Once("prep-official-dated", "official dated prompts", [run / "official-dated-lme/build.json"], call("build"))], "files"),
+              Group("official-dated-lme", "LongMemEval: vector baselines, GPT-4o-mini reading, official GPT-4o judge (OpenAI)",
+                    [Z.Answers("official-dated-lme", key="cloud-official-dated-lme", title="answers LongMemEval vector baselines",
+                               units_key="official-dated-lme", needs=("prep-official-dated",), planned=400, answerer="gpt4omini-lme",
+                               conditions=lme_conds),
+                     Once("judge-official-dated-lme", "official judge, vector baselines", [run / "official-dated-judge-lme/report.json"],
+                          call("judge-lme"))], "steps", needs=("official-dated-read",))]
+    for cond, what in (("bare_dated_b2000", "with dates"), ("bare_b2000", "without dates")):
+        tag = "dated" if "dated" in cond else "undated"
+        groups.append(Group(f"official-{tag}-locomo", f"LoCoMo 2K vector {what}: GPT-4o-mini answers and J (OpenAI)",
+                            [Z.Answers(f"official-{tag}-{s}", key=f"cloud-official-dated-LOCOMO-{cond}-{s}", title=f"answers LoCoMo vector {what} {s}",
+                                       units_key=f"official-dated-LOCOMO-{s}", needs=("prep-official-dated",), planned=154, answerer="gpt4omini",
+                                       conditions=(cond,)) for s in sids]
+                            + [Once(f"judge-official-{tag}-locomo", f"LoCoMo J, vector {what}",
+                                    [run / f"official-dated-judge-locomo-{cond}/report.json"], call("judge-locomo", cond))],
+                            "steps", needs=("official-dated-lme",) if tag == "dated" else ("official-dated-locomo",)))
+    return groups
+
+
 def lme_muse_stages():
     """LongMemEval-S with Muse 1.2 (revision 30, maintainer 2026-12-02): the 8 questions ICE's last check withheld in
     FINAL answered again in FINAL's own prompt with that memory shown, judged by Muse 1.3 as FINAL's were; then
@@ -1572,6 +1600,7 @@ def final_stages(limit=None):
     cloud += cloud_2k_stages()
     cloud += dated_stages()                       # revision 33: run when the maintainer says
     cloud += everyday_stages()
+    cloud += official_dated_stages()
     return out + local + cloud
 
 
