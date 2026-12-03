@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-03",
- "commit": "4b77543",
+ "commit": "5d4f49c",
  "version": "v3",
  "part_a": {
   "final-report": {
@@ -28947,7 +28947,61 @@
     }
    }
   },
-  "second_human": null,
+  "second_human": {
+   "items": 50,
+   "second_vs_maintainer": {
+    "n": 48,
+    "agreement": 1.0,
+    "agreement_ci95": [
+     1.0,
+     1.0
+    ],
+    "kappa": 1.0,
+    "kappa_ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "second_vs_muse": {
+    "n": 50,
+    "agreement": 0.96,
+    "agreement_ci95": [
+     0.9,
+     1.0
+    ],
+    "kappa": -0.0204,
+    "kappa_ci95": [
+     -0.0504,
+     0.0
+    ]
+   },
+   "maintainer_vs_muse": {
+    "n": 48,
+    "agreement": 0.9583,
+    "agreement_ci95": [
+     0.8958,
+     1.0
+    ],
+    "kappa": -0.0213,
+    "kappa_ci95": [
+     -0.0526,
+     0.0
+    ]
+   },
+   "claims_second_vs_maintainer": {
+    "n": 104,
+    "agreement": 0.9712,
+    "agreement_ci95": [
+     0.9327,
+     1.0
+    ],
+    "kappa": 0.0,
+    "kappa_ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
   "model_third_grader": {
    "model": "ChatGPT free tier (model not identified)",
    "items": 50,
@@ -30923,10 +30977,10 @@
    "not_answered": 39,
    "no_verdict": 0,
    "by_history": {
-    "B": 4,
-    "A": 1,
     "LAP": 1,
     "SW": 1,
+    "A": 1,
+    "B": 4,
     "ICE2": 2
    },
    "passages": 40,
@@ -32730,6 +32784,25 @@
   }
  },
  "reader_checks": {
+  "second_person": {
+   "maintainer_without_advice": {
+    "n": 133,
+    "agree": 114,
+    "share": 0.8571,
+    "advice_items": 25
+   },
+   "items": 50,
+   "vs_maintainer": {
+    "n": 48,
+    "agree": 48
+   },
+   "vs_judge": {
+    "n": 50,
+    "agree": 48
+   },
+   "flagged_stated": 27,
+   "flagged_not_stated": 6
+  },
   "suites": {
    "synthetic (S1–S7, S9)": {
     "questions": 1044,
@@ -33462,7 +33535,84 @@
   }
  },
  "dated_baselines": {},
- "everyday": {},
+ "everyday": {
+  "questions": 47,
+  "with_key": 31,
+  "conditions": {
+   "amem": {
+    "n": 47,
+    "answers": 0.9362,
+    "consistent": 0.7234,
+    "fits": 0.617,
+    "with_key": 31,
+    "fits_with_key": 0.4839
+   },
+   "bare_b2000": {
+    "n": 47,
+    "answers": 0.8723,
+    "consistent": 0.5532,
+    "fits": 0.4681,
+    "with_key": 31,
+    "fits_with_key": 0.2581
+   },
+   "bare_vector": {
+    "n": 47,
+    "answers": 0.9149,
+    "consistent": 0.8511,
+    "fits": 0.7447,
+    "with_key": 31,
+    "fits_with_key": 0.6774
+   },
+   "full_b2000": {
+    "n": 47,
+    "answers": 0.9149,
+    "consistent": 0.6596,
+    "fits": 0.5532,
+    "with_key": 31,
+    "fits_with_key": 0.3548
+   },
+   "full_default": {
+    "n": 47,
+    "answers": 0.9574,
+    "consistent": 0.7447,
+    "fits": 0.5957,
+    "with_key": 31,
+    "fits_with_key": 0.4516
+   },
+   "graphiti": {
+    "n": 47,
+    "answers": 0.9149,
+    "consistent": 0.7234,
+    "fits": 0.5319,
+    "with_key": 31,
+    "fits_with_key": 0.3548
+   },
+   "long_context": {
+    "n": 47,
+    "answers": 0.9362,
+    "consistent": 0.7872,
+    "fits": 0.7021,
+    "with_key": 31,
+    "fits_with_key": 0.6129
+   },
+   "mem0": {
+    "n": 47,
+    "answers": 0.9149,
+    "consistent": 0.6383,
+    "fits": 0.5319,
+    "with_key": 31,
+    "fits_with_key": 0.2903
+   },
+   "recent_only": {
+    "n": 47,
+    "answers": 0.9362,
+    "consistent": 0.8723,
+    "fits": 0.6809,
+    "with_key": 31,
+    "fits_with_key": 0.5161
+   }
+  }
+ },
  "token_progress": {
   "synthetic (S1–S7, S9)": {
    "quarters": {

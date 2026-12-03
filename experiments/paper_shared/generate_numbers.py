@@ -572,6 +572,17 @@ def build(j):
     n.int("hs-partial-correct", g["partial"].get("correct", 0), "reader_checks.human.human_given_judge.partial.correct")
     n.int("hs-notcorrect-up", g["partial"].get("correct", 0) + g["incorrect"].get("correct", 0), "reader_checks.human (derived)")
     n.int("hs-correct-down", sum(v for k, v in g["correct"].items() if k != "correct"), "reader_checks.human (derived)")
+    sp = rc["second_person"]
+    m = sp["maintainer_without_advice"]
+    n.int("hp-n", m["n"], "reader_checks.second_person.maintainer_without_advice.n")
+    n.pct("hp-agree", m["share"], "reader_checks.second_person.maintainer_without_advice.share")
+    n.int("hp-advice", m["advice_items"], "reader_checks.second_person.maintainer_without_advice.advice_items")
+    for k, who in (("h2-maint", "vs_maintainer"), ("h2-judge", "vs_judge")):
+        n.int(f"{k}-n", sp[who]["n"], f"reader_checks.second_person.{who}.n")
+        n.int(f"{k}-agree", sp[who]["agree"], f"reader_checks.second_person.{who}.agree")
+    n.int("h2-items", sp["items"], "reader_checks.second_person.items")
+    n.int("h2-flagged-stated", sp["flagged_stated"], "reader_checks.second_person.flagged_stated")
+    n.int("h2-flagged-decided", sp["flagged_stated"] + sp["flagged_not_stated"], "reader_checks.second_person (derived)")
     n.score("human-kappa3", j["part_d"]["judge_vs_human"]["three_grades"]["kappa"], "part_d.judge_vs_human.three_grades.kappa", 2)
     n.pct("human-agree3", j["part_d"]["judge_vs_human"]["three_grades"]["agreement"], "part_d.judge_vs_human.three_grades.agreement")
     co = j.get("classifier_overlap")                             # revision 32 (Part G7)

@@ -1,6 +1,6 @@
 # ALL RESULTS — FINAL (LSREP, LongMemEval-S, LoCoMo, BEAM) and Z4 (Mem0, A-Mem, Graphiti)
 
-Generated 2026-12-03 at commit `4b77543` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
+Generated 2026-12-03 at commit `5d4f49c` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
 
 Grades: judge Muse 1.3, rubric grade-2 (correct / partial / incorrect / uncertain; ACC counts only 'correct'); synthetic grades re-graded with SOURCES filled (pre-registration revision 21). Second-model checks: GPT-6 Luna answers, Claude Haiku 5.5 judges (revision 20).
 
@@ -1543,6 +1543,14 @@ Most of the three-grade gap is the never-said advice questions (D4): the judge s
 
 Muse, the judge of record, agrees with the maintainer more than Haiku does (all answers 88.0% vs 82.3%; the gap is the never-said answers), and the two judges agree with each other on 91.8% — the choice of judge moves few verdicts.
 
+**A second human grader** (`human_sample.py build-second`): 50 of the sampled answers, synthetic histories only, same page and rubric. Correct vs not correct:
+
+| pair | answers | agreement | κ |
+|---|---|---|---|
+| second_vs_maintainer | 48 | 100.0 | 1.0 |
+| second_vs_muse | 50 | 96.0 | -0.0204 |
+| maintainer_vs_muse | 48 | 95.8 | -0.0213 |
+
 **A third grader — a model, not a person** (ChatGPT's free tier, model not identified; given the second grader's page, 50 synthetic answers). It graded 40, all 'correct', agreeing with the maintainer on 40 of them (and with Muse) — no disagreement case, so no κ. It called 10 'uncertain', and they are exactly the flawed questions this check found: 6 advice-type never-said questions (D4), 3 wrong references (D5), and 1 whose answer key contradicts its own source (item-036). Its claim labels are not usable: it never answered 'not stated'. Reported as an outside model's corroboration of D4/D5, never as a second human.
 
 ## D2. The claim checker — its 'invented' flags against the maintainer
@@ -2106,6 +2114,11 @@ One history left out, ICE minus: plain vector −A +10.2 −SW +12.1 −LAP +10.
 
 **G5. Asked after a change:** 31 of 346. ACC: ICE 51.6, plain vector 58.1, long context 67.7, recent only 3.2, A-Mem 54.8, Mem0 22.6, Graphiti 9.7.
 
+## G6b. The second human grader
+
+Maintainer against the judge, advice questions out: {'n': 133, 'agree': 114, 'share': 0.8571, 'advice_items': 25}.
+Second person, 50 answers: against the maintainer {'n': 48, 'agree': 48}, against the judge {'n': 50, 'agree': 48}; claims the check called invented, stated in the conversation by the second person: 27 of 33 decided.
+
 ## G6. The blind human sample by suite
 
 | suite | system | answers | judge correct | human correct |
@@ -2137,6 +2150,22 @@ Retrained without every row of the 6 test conversations (2,789 rows), two seeds,
 | turns, without the test conversations | 1969 | 224 | 1043 | 62 | — |
 | turns, retraining noise | 1969 | 93 | 489 | 22 | — |
 | turns, retraining noise | 1969 | 96 | 560 | 20 | — |
+
+## G9. Everyday questions (revision 34; exploratory)
+
+47 questions, 31 with a fact a good reply must respect.
+
+| system | replies | answers | consistent | fits | with a key fact | fits, of those |
+|---|---|---|---|---|---|---|
+| A-Mem | 47 | 93.6 | 72.3 | 61.7 | 31 | 48.4 |
+| plain vector, 2K budget | 47 | 87.2 | 55.3 | 46.8 | 31 | 25.8 |
+| plain vector | 47 | 91.5 | 85.1 | 74.5 | 31 | 67.7 |
+| ICE, 2K budget | 47 | 91.5 | 66.0 | 55.3 | 31 | 35.5 |
+| ICE | 47 | 95.7 | 74.5 | 59.6 | 31 | 45.2 |
+| Graphiti | 47 | 91.5 | 72.3 | 53.2 | 31 | 35.5 |
+| long context | 47 | 93.6 | 78.7 | 70.2 | 31 | 61.3 |
+| Mem0 | 47 | 91.5 | 63.8 | 53.2 | 31 | 29.0 |
+| recent only | 47 | 93.6 | 87.2 | 68.1 | 31 | 51.6 |
 
 ## G10. Exact prompt tokens through each history (provider's count)
 

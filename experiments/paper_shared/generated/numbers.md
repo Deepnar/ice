@@ -1,6 +1,6 @@
 # Papers 2 and 3 — every number (generated; do not edit)
 
-From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-03, commit `4b77543`, v3). In the papers: `\R{key}`.
+From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-03, commit `5d4f49c`, v3). In the papers: `\R{key}`.
 
 | key | value | source |
 |---|---|---|
@@ -1675,6 +1675,16 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-03, commit 
 | `hs-partial-correct` | 12 | reader_checks.human.human_given_judge.partial.correct |
 | `hs-notcorrect-up` | 18 | reader_checks.human (derived) |
 | `hs-correct-down` | 1 | reader_checks.human (derived) |
+| `hp-n` | 133 | reader_checks.second_person.maintainer_without_advice.n |
+| `hp-agree` | 85.7 | reader_checks.second_person.maintainer_without_advice.share |
+| `hp-advice` | 25 | reader_checks.second_person.maintainer_without_advice.advice_items |
+| `h2-maint-n` | 48 | reader_checks.second_person.vs_maintainer.n |
+| `h2-maint-agree` | 48 | reader_checks.second_person.vs_maintainer.agree |
+| `h2-judge-n` | 50 | reader_checks.second_person.vs_judge.n |
+| `h2-judge-agree` | 48 | reader_checks.second_person.vs_judge.agree |
+| `h2-items` | 50 | reader_checks.second_person.items |
+| `h2-flagged-stated` | 27 | reader_checks.second_person.flagged_stated |
+| `h2-flagged-decided` | 33 | reader_checks.second_person (derived) |
 | `human-kappa3` | 0.31 | part_d.judge_vs_human.three_grades.kappa |
 | `human-agree3` | 72.2 | part_d.judge_vs_human.three_grades.agreement |
 | `cl-rows` | 23,756 | classifier_overlap.training_rows |

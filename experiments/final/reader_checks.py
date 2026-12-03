@@ -127,8 +127,37 @@ def human_by_suite(A):
     return dict(cells={k: dict(v) for k, v in cell.items()}, human_given_judge={k: dict(v) for k, v in given.items()})
 
 
+def second_person(A):
+    """The second human grader (2026-12-03: 50 synthetic answers, advice questions out) beside the maintainer and the judge of record;
+    and the maintainer against the judge over the sample without its advice questions."""
+    from experiments.final.human_sample import advice_item
+    key = json.loads((A.HUMAN / "key.json").read_text())
+    first = json.loads((A.HUMAN / "verdicts.json").read_text())
+    first = first.get("verdicts", first)
+    path, out = A.HUMAN / "second/human2-verdicts-v2.json", {}
+    ok = lambda g: None if g not in ("correct", "partial", "incorrect") else g == "correct"
+    n = hit = 0
+    for i, k in key.items():
+        a, j = ok((first.get(i) or {}).get("grade")), ok(k["judge_grade"])
+        if a is not None and j is not None and not advice_item(k):
+            n, hit = n + 1, hit + (a == j)
+    out["maintainer_without_advice"] = dict(n=n, agree=hit, share=round(hit / n, 4), advice_items=sum(map(advice_item, key.values())))
+    if path.exists():
+        second, ids = json.loads(path.read_text()), json.loads((A.HUMAN / "second/items-v2.json").read_text())
+        rows = [(ok(second[i]["grade"]), ok((first.get(i) or {}).get("grade")), ok(key[i]["judge_grade"])) for i in ids]
+        pair = lambda x, y: (lambda v: dict(n=len(v), agree=sum(a == b for a, b in v)))([(r[x], r[y]) for r in rows if r[x] is not None and r[y] is not None])
+        flagged = collections.Counter()
+        for i in ids:
+            for m, v in enumerate(key[i]["claim_verdicts"]):
+                said = (second[i].get("claims") or {}).get(str(m))
+                if v == "confirmed_invented" and said in ("stated", "not_stated"):
+                    flagged[said] += 1
+        out.update(items=len(ids), vs_maintainer=pair(0, 1), vs_judge=pair(0, 2), flagged_stated=flagged["stated"], flagged_not_stated=flagged["not_stated"])
+    return out
+
+
 def compute(A):
-    return dict(suites={s: suite_checks(A, hs) for s, hs in A.SUITES.items()}, human=human_by_suite(A))
+    return dict(second_person=second_person(A), suites={s: suite_checks(A, hs) for s, hs in A.SUITES.items()}, human=human_by_suite(A))
 
 
 def markdown(A, x):
@@ -155,6 +184,11 @@ def markdown(A, x):
         md += A.table(["group", "questions", *map(name, conds)], [[g, v["questions"], *[v["declined"][c] for c in conds]] for g, v in r["never_said"].items()]) + [""]
         m = r["moving"]
         md += [f"**G5. Asked after a change:** {m['after_a_change']} of {m['of']}. ACC: " + ", ".join(f"{name(c)} {p(v)}" for c, v in m["acc"].items()) + ".", ""]
+    sp = x["second_person"]
+    md += ["## G6b. The second human grader", "", f"Maintainer against the judge, advice questions out: {sp['maintainer_without_advice']}.",
+           f"Second person, {sp.get('items')} answers: against the maintainer {sp.get('vs_maintainer')}, against the judge {sp.get('vs_judge')}; "
+           f"claims the check called invented, stated in the conversation by the second person: {sp.get('flagged_stated')} of "
+           f"{(sp.get('flagged_stated') or 0) + (sp.get('flagged_not_stated') or 0)} decided.", ""]
     h = x["human"]
     md += ["## G6. The blind human sample by suite", ""]
     md += A.table(["suite | system", "answers", "judge correct", "human correct"],
