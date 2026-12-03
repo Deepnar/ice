@@ -10,7 +10,7 @@ plain vector search at the same token budget, a 256K long-context reader and thr
 synthetic suite ICE answers \R{acc-syn-ice}\% of \R{q-syn} questions correctly against long context's \R{acc-syn-long}\%, a win at a quarter of
 the prompt tokens, with no detectable difference from vector search (\R{acc-syn-vector}\%). On real conversations it answers \R{acc-priv-ice}\% against
 \R{acc-priv-vector}\% for vector search, a win, and \R{acc-priv-long}\% for long context. It is above Mem0, A-Mem and Graphiti on
-both. With retrieved memory cut to 2,000 tokens for both, its lead over vector search on real conversations grows to \RA{c2k-priv-main-diff} points. On LongMemEval under the official judge, with GPT-4o-mini reading, ICE answers \R{lmeoff-ice-decided}\% of 100 questions, and on LoCoMo under Mem0's protocol it scores \R{lj-4omini-ice2k} J on
+both. With retrieved memory cut to 2,000 tokens for both, its lead over vector search on real conversations grows to \RA{c2k-priv-main-diff} points. On LongMemEval under the official judge ICE answers \R{lmemuse-decided}\% of 100 questions with the study's own reader and \R{lmeoff-ice-decided}\% with GPT-4o-mini reading, and on LoCoMo under Mem0's protocol it scores \R{lj-4omini-ice2k} J on
 \R{lj-4omini-ice2k-tok} prompt tokens. On
 BEAM, vector search is ahead at 100K and 500K tokens (\R{beam500k-vector} against ICE's \R{beam500k-ice} at 500K), where the 256K long-context
 reader scores \R{beam500k-long}. On real conversations ICE admits not knowing less often than the baselines, and its answers depend more on wording;
@@ -185,8 +185,9 @@ a decline when the thing was never said. Primary tests compare ICE with long con
 search on each suite, on all questions and on questions whose evidence lies beyond the window, by McNemar's
 exact test~\citep{mcnemar1947} with Holm correction~\citep{holm1979} and a bootstrap interval over question families; a win needs
 both, and anything else short of a loss is \emph{no detectable difference}. Hallucination rates are tested for non-inferiority
-against plain vector search. The claim check behind SCA flags many claims that are in the
-conversation~\citep[\S5]{sonar2026answerkey}, so ACC is the headline here and SCA is in \cref{app:tables}.
+against plain vector search. The claim check behind SCA is strict in one direction~\citep[\S5]{sonar2026answerkey}: of the claims it accepted, people found
+\R{accepted-stated} of \R{accepted-decided} stated in the conversation, and of those it called invented \R{flags-stated} of \R{flags-decided} were stated too.
+SCA as judged is therefore a lower bound, whose passes are sound; ACC is the headline here and SCA, with its band, is in \cref{app:tables}.
 Sections \ref{sec:small}, \ref{sec:local} and the short-answer and official-judge rows of \ref{sec:public} were run after the results were opened and are
 exploratory. In the results tables ICE's rows are shaded and the best value of a column
 is bold, whichever system holds it (the lowest where an arrow points down); tables beside other papers' published numbers are not bolded.
@@ -228,12 +229,17 @@ private suite it is \R{ni-priv-invented} for invented claims (\R{ni-priv-invente
 \subsection{Beyond the window}\label{sec:beyond}
 \textbf{On the private histories, beyond 512K tokens ICE answers
 \R{accd-priv-ice-gt512k}\%} of \R{accd-priv-ice-gt512k-n} questions, plain vector search
-\R{accd-priv-vector-gt512k}\% and the 256K long-context reader \R{accd-priv-long-gt512k}\%. This is a description: the registered test of questions
+\R{accd-priv-vector-gt512k}\% and the 256K long-context reader \R{accd-priv-long-gt512k}\%. With families resampled whole, ICE is above long context by
+\textbf{\R{iv-priv-gt512k-long-diff}} points \R{iv-priv-gt512k-long-ci} and above vector search by \R{iv-priv-gt512k-vector-diff} \R{iv-priv-gt512k-vector-ci}; with evidence
+128K to 512K tokens back it is above vector search by \textbf{\R{iv-priv-128to512k-vector-diff}} \R{iv-priv-128to512k-vector-ci} and
+not detectably different from long context (\R{iv-priv-128to512k-long-diff}, \R{iv-priv-128to512k-long-ci}). These are exploratory: the registered test of questions
 beyond the window needed 100 pairs, and the suites have \R{pt-syn-p1-long-n} and \R{pt-priv-p1-long-n}.
 
-On BEAM~\citep{tavakoli2026beam}, on its own 0--1 scale, the three are close at 100K tokens, where everything fits: plain vector search \R{beam100k-vector}, long context
-\R{beam100k-long}, ICE \R{beam100k-ice}. At 500K the history outgrows the reader's 256K window and it falls to \textbf{\R{beam500k-long}}; plain vector
-search scores \textbf{\R{beam500k-vector}} and ICE \textbf{\R{beam500k-ice}}. Given the whole 500K history, which its million-token
+On BEAM~\citep{tavakoli2026beam}, on its own 0--1 scale, at 100K tokens, where everything fits, ICE is last: plain vector search \R{beam100k-vector}, long context
+\R{beam100k-long}, ICE \R{beam100k-ice} (ICE minus vector search \R{iv-beam100k-vector-diff} \R{iv-beam100k-vector-ci}, minus long context \R{iv-beam100k-long-diff}
+\R{iv-beam100k-long-ci}, conversations resampled whole). At 500K the history outgrows the reader's 256K window and it falls to \textbf{\R{beam500k-long}}; plain vector
+search scores \textbf{\R{beam500k-vector}} and ICE \textbf{\R{beam500k-ice}} (\R{iv-beam500k-vector-diff} \R{iv-beam500k-vector-ci} and \R{iv-beam500k-long-diff}
+\R{iv-beam500k-long-ci}, \R{iv-beam500k-convs} conversations). Given the whole 500K history, which its million-token
 window holds, the answering model scores \R{beam500k-fullhistory}: ICE matches it (\R{beam500k-ice-full-diff}, \R{beam500k-ice-full-ci}) on
 \R{beamtok500k-ice} tokens against \R{beamtok500k-fullhistory}.
 
@@ -264,7 +270,10 @@ Spark 1.2 answering; the 2K rows are revision 29's. A system that answers little
 \paragraph{The baseline's budget is ICE's.} Plain vector search has no notion of the window it will be read in. ICE sizes its memory from the window the model server
 allocates: three quarters of it, between 4{,}000 and 40{,}000 tokens, capped by the conversation's length. The vector baseline borrows that budget, so it is a stronger
 baseline than one deployed with a fixed number of pieces: at a fixed 40{,}000-token budget it would not fit a model served with a 30{,}000-token window, and at a fixed small
-one it would waste a large window. Sizing the prompt to the model is part of the memory, not of the retriever.
+one it would waste a large window. Sizing the prompt to the model is part of the memory, not of the retriever. The same holds at the small budget:
+in \cref{sec:small} both get the same 2{,}000 tokens. The memory systems are run as their authors ship them and set their own sizes, which this study did
+not change: Mem0 and Graphiti hand the model about 5{,}000 tokens and A-Mem \R{tok-syn-amem} on the synthetic suite and \R{tok-priv-amem} on the private one, more than
+ICE. They are compared at those sizes, beside ICE at full budget and at 2K, never at a matched one. Long context is given its whole window.
 
 \subsection{At the same small memory budget}\label{sec:small}
 \begin{table}[t]\centering\small
@@ -301,7 +310,11 @@ questions of its S setting, drawn in proportion to its question types before any
 \emph{2K}: at most 2,000 tokens of retrieved memory. Compare rows only where they differ in one column.}\label{tab:ledger}
 \end{table*}
 
-\paragraph{LongMemEval.} Under the benchmark's own answer prompt and official judge, with GPT-4o-mini reading~\citep{wu2025longmemeval}, ICE as it runs answers
+\paragraph{What is official.} LongMemEval prescribes its judge (GPT-4o, gpt-4o-2024-08-06) and no reader: its authors report several~\citep{wu2025longmemeval}. LoCoMo prescribes
+neither; its own score is F1~\citep{maharana2024locomo}, and J is Mem0's protocol, which the field adopted. The model of record, Muse Spark 1.2, is the reader of this
+study's own results; the tables beside published systems keep the reader those systems used, GPT-4o-mini. Both are given.
+
+\paragraph{LongMemEval.} Under the benchmark's own answer prompt and official judge, with GPT-4o-mini reading, ICE as it runs answers
 \textbf{\R{lmeoff-ice-decided}\%} of the 100 questions run (\R{lmeoff-ice-decided-ci}, \Setup{M3}), and \R{lmeoff-ice2k-decided}\% at a 2K budget on
 \R{lmeoff-ice2k-tok} prompt tokens. The GPT-4o-mini rows published for other systems run from 55.4 to 72.4 (\cref{tab:lme-published}). ICE had withheld memory on 8 of
 the 100 questions, retrieved and then judged not relevant enough; shown it, the score is \R{lmeoff-ice}\% (\Setup{M2}) and \R{lmeoff-ice2k}\% at 2K. With Muse Spark
@@ -462,6 +475,9 @@ Five weaknesses are ICE's own.
 \end{itemize}
 
 \section{Limitations}\label{sec:limits}
+\textbf{Registered and not yet reported:} the baselines with the dates ICE's pieces carry, official readers and judges for every row of
+\cref{tab:ledger}, and six other real people's histories (revisions 33 and 35--37 of the companion paper's table). The comparisons with long context and vector search that rest on questions about time are provisional until the first of these.
+
 The private suite is one person's conversations, open to anyone who agrees to keep them confidential~\citep[\S8]{sonar2026answerkey}, and the instrument's limits (two people's checks of the judge, one answering model and judge of record, single
 runs) are set out in the companion paper~\citep[\S7]{sonar2026answerkey}. Part of ICE's classifier training overlaps with the private histories' turns, not
 their questions; \cref{app:ice} measures what that changes. The other memory systems ran on LSREP and LoCoMo with a small local model

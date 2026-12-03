@@ -101,9 +101,10 @@ list of answers and does nothing when it is unsure (12 hours); most also run whe
 \begin{table}[H]\centering\small
 \begin{tabular}{@{}L{6.2cm}L{8.9cm}@{}}\toprule
 Switched off in the evaluated system & Why\\\midrule
-Turn summaries in place of turns & reading them lowered accuracy in development; they are still written\\
-Learned procedures & about a quarter unfaithful to their source in development, no measurable gain\\
-Conversation notes & about a third out of date in development, no consistent gain\\
+Turn summaries in place of turns & reading the turns instead raised accuracy in development by 7.0 points (95\% interval 0.0 to 13.9) on one history and
+2.7 on another at equal tokens; summaries are still written, and reading them again on S9 in the evaluation changes ACC by \R{loo-addback-summaries-acc-diff} (\cref{sec:parts})\\
+Learned procedures & about a quarter unfaithful to their source in development; 0 to $\pm1.7$ points\\
+Conversation notes & about a third out of date in development; $+1.1$ and $-1.3$ points on two histories for about 560 tokens a prompt\\
 Batch summaries & never ran in the development test after a fault; left out rather than tested late\\
 Automatic scoping to topic clusters & cut 19 of 108 turns that held the answer\\
 Coverage-based early stopping & not used once the reranker orders the pieces\\

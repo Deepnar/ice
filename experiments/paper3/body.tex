@@ -369,7 +369,7 @@ evidence 128K to 512K tokens back, long context answers \R{accd-priv-long-128to5
 (\R{accd-priv-long-128to512k-n} questions); beyond 512K, \R{accd-priv-long-gt512k}\%
 (\R{accd-priv-long-gt512k-n} questions). Over the same two ranges plain vector search answers
 \R{accd-priv-vector-128to512k}\% and \R{accd-priv-vector-gt512k}\%, and ICE \R{accd-priv-ice-128to512k}\% and
-\R{accd-priv-ice-gt512k}\%. No synthetic history reaches 512K; between 128K and 512K, long context answers
+\R{accd-priv-ice-gt512k}\%: beyond 512K ICE is above long context by \R{iv-priv-gt512k-long-diff} points \R{iv-priv-gt512k-long-ci}, families resampled whole. No synthetic history reaches 512K; between 128K and 512K, long context answers
 \R{accd-syn-long-128to512k}\% (\R{accd-syn-long-128to512k-n} questions). The registered test of questions beyond the window needed
 100 pairs; the suites have \R{pt-syn-p1-long-n} and \R{pt-priv-p1-long-n}, so the cliff is reported as a description.
 
@@ -450,7 +450,7 @@ Nobody asks an assistant ``birthday gift ideas for sols dad'' to test its memory
 already knows about them. \R{ev-q} of the synthetic never-said questions are of this kind (\cref{sec:inst-questions}); they leave abstention and are scored on what they ask.
 The facts a good reply must respect were picked from the plan by two local models and the author before any reply was scored, and locked. The judge scored every saved reply; two people judged \R{ev-check-n} of
 them, the second person blind. They agree with the judge on \R{ev-agree-h2}\% and \R{ev-agree-author}\% of verdicts ($\kappa$ \R{ev-kappa-h2} and \R{ev-kappa-author}) and with each other on
-\R{ev-agree-people}\% ($\kappa$ \R{ev-kappa-people}): the judge is as reliable as two people are with each other. (The author had seen some of the judge's reasons for one system's replies first.)
+\R{ev-agree-people}\% ($\kappa$ \R{ev-kappa-people}): the judge is as reliable as two people are with each other. (Some of the judge's reasons for one system's replies had been reported to the author before this check; the author did not recall them while judging, and the second person had seen none.)
 
 \Cref{tab:everyday} gives the result. ICE helps most often (\R{ev-answers-ice}\%) and plain vector search fits most often (\R{ev-fits-vector}\% against ICE's \R{ev-fits-ice}\%, \R{ev-win-vector} questions
 against \R{ev-loss-vector}, $p$ \R{ev-p-vector}); no difference is firm on \R{ev-q} questions. \textbf{Memory can hurt an everyday reply in a way a recall question never shows}: the recent turns
@@ -653,6 +653,9 @@ Each recommendation follows from a finding above.
 \end{enumerate}
 
 \section{Limitations}\label{sec:limits}
+\textbf{Registered and not yet reported:} the baselines with dates (revision 33), the official readers and judges (35, 37) and six other real people's
+histories (36). The last addresses the points on people and reach below.
+
 % Each limit stated as a design fact: what was done, what it rules out. Sources: FINAL_PREREGISTRATION §1,
 % §4, revisions 12, 20; ALL_RESULTS A1, C1, D1; Z4 §1; MODELS.md (23.5 GB VRAM ceiling).
 \textbf{People.} One person's conversations make the private suite and the author checked the judge on 162 answers of three
@@ -686,7 +689,7 @@ system re-run on it. History B, the author's original creative work, is in neith
 \section{The pre-registration's revisions}\label{app:revisions}
 {\small
 \begin{longtable}{@{}rL{14.2cm}@{}}
-\caption{Every change to the pre-registered protocol after it was frozen, in order (revisions 1--2 preceded the freeze). Revisions 25--30 were each written down
+\caption{Every change to the pre-registered protocol after it was frozen, in order (revisions 1--2 preceded the freeze). Revisions 25--30 and 33--37 were each written down
 before their own results existed; 31 and 32 re-examine results already open.}\label{tab:revisions}\\
 \toprule Rev. & What changed, and why\\\midrule\endfirsthead
 \toprule Rev. & What changed, and why\\\midrule\endhead
@@ -723,6 +726,11 @@ before their own results existed; 31 and 32 re-examine results already open.}\la
 30 & exploratory: the model of record's LongMemEval answers under the official judge\\
 31 & exploratory: checks on the saved grades---partial credit, families as the unit, first and last asks (no new answers)\\
 32 & exploratory: what ICE's classifier was trained on, and the decisions that change without it (no new answers)\\
+33 & exploratory: plain vector search and long context with the dates ICE's pieces carry; registered, running (\cref{sec:limits})\\
+34 & exploratory: the synthetic never-said questions that ask for help, scored as everyday questions on saved replies\\
+35 & exploratory: the vector baselines under the official readers and judges of LongMemEval and LoCoMo, with and without dates; registered, not yet run\\
+36 & an addition: six other real people's long conversations, every baseline dated, graded in full; registered, replay running\\
+37 & exploratory: every saved answer of the model of record on LongMemEval and LoCoMo under the official or the field's judge; registered, not yet run\\
 \end{longtable}}
 
 \section{How the synthetic suite was written}\label{app:synthbuild}

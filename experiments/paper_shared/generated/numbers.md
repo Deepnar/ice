@@ -475,6 +475,38 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-03, commit 
 | `accd-priv-recent-gt512k-n` | 40 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].recent_only['>512K'].graded |
 | `accd-priv-recent-nocite` | 58.3 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].recent_only['no cited turn'].m1 |
 | `accd-priv-recent-nocite-n` | 24 | part_b.sca_by_distance['LSREP private — real-world check, not releasable (A, SW, LAP, ICE2 held out; B tested in Z2, its questions sealed)'].recent_only['no cited turn'].graded |
+| `iv-beam100k-vector-diff` | -0.032 | intervals.beam['100K'].ice_minus.bare_vector.diff |
+| `iv-beam100k-vector-ci` | [-0.048, -0.015] | intervals.beam['100K'].ice_minus.bare_vector.ci95 |
+| `iv-beam100k-long-diff` | -0.025 | intervals.beam['100K'].ice_minus.long_context.diff |
+| `iv-beam100k-long-ci` | [-0.046, -0.002] | intervals.beam['100K'].ice_minus.long_context.ci95 |
+| `iv-beam100k-convs` | 20 | intervals.beam['100K'] |
+| `iv-beam500k-vector-diff` | -0.020 | intervals.beam['500K'].ice_minus.bare_vector.diff |
+| `iv-beam500k-vector-ci` | [-0.050, +0.012] | intervals.beam['500K'].ice_minus.bare_vector.ci95 |
+| `iv-beam500k-long-diff` | +0.250 | intervals.beam['500K'].ice_minus.long_context.diff |
+| `iv-beam500k-long-ci` | [+0.153, +0.328] | intervals.beam['500K'].ice_minus.long_context.ci95 |
+| `iv-beam500k-convs` | 5 | intervals.beam['500K'] |
+| `iv-syn-128to512k-vector-diff` | -6.8 | intervals.distance['synthetic (S1–S7, S9)']['128K-512K'].ice_minus.bare_vector.diff |
+| `iv-syn-128to512k-vector-ci` | [-13.9, +0.0] | intervals.distance['synthetic (S1–S7, S9)']['128K-512K'].ice_minus.bare_vector.ci95 |
+| `iv-syn-128to512k-vector-p` | 0.126 | intervals.distance['synthetic (S1–S7, S9)']['128K-512K'].ice_minus.bare_vector.p_sign_flip |
+| `iv-syn-128to512k-long-diff` | +15.1 | intervals.distance['synthetic (S1–S7, S9)']['128K-512K'].ice_minus.long_context.diff |
+| `iv-syn-128to512k-long-ci` | [+4.3, +25.3] | intervals.distance['synthetic (S1–S7, S9)']['128K-512K'].ice_minus.long_context.ci95 |
+| `iv-syn-128to512k-long-p` | 0.013 | intervals.distance['synthetic (S1–S7, S9)']['128K-512K'].ice_minus.long_context.p_sign_flip |
+| `iv-syn-128to512k-n` | 75 | intervals.distance['synthetic (S1–S7, S9)']['128K-512K'].questions |
+| `iv-syn-gt512k-n` | 0 | intervals.distance['synthetic (S1–S7, S9)']['>512K'].questions |
+| `iv-priv-128to512k-vector-diff` | +23.3 | intervals.distance['private (A, SW, LAP, ICE2, B)']['128K-512K'].ice_minus.bare_vector.diff |
+| `iv-priv-128to512k-vector-ci` | [+14.5, +32.5] | intervals.distance['private (A, SW, LAP, ICE2, B)']['128K-512K'].ice_minus.bare_vector.ci95 |
+| `iv-priv-128to512k-vector-p` | 1.0e-4 | intervals.distance['private (A, SW, LAP, ICE2, B)']['128K-512K'].ice_minus.bare_vector.p_sign_flip |
+| `iv-priv-128to512k-long-diff` | +5.8 | intervals.distance['private (A, SW, LAP, ICE2, B)']['128K-512K'].ice_minus.long_context.diff |
+| `iv-priv-128to512k-long-ci` | [-2.5, +14.4] | intervals.distance['private (A, SW, LAP, ICE2, B)']['128K-512K'].ice_minus.long_context.ci95 |
+| `iv-priv-128to512k-long-p` | 0.267 | intervals.distance['private (A, SW, LAP, ICE2, B)']['128K-512K'].ice_minus.long_context.p_sign_flip |
+| `iv-priv-128to512k-n` | 121 | intervals.distance['private (A, SW, LAP, ICE2, B)']['128K-512K'].questions |
+| `iv-priv-gt512k-vector-diff` | +15.4 | intervals.distance['private (A, SW, LAP, ICE2, B)']['>512K'].ice_minus.bare_vector.diff |
+| `iv-priv-gt512k-vector-ci` | [-2.6, +34.2] | intervals.distance['private (A, SW, LAP, ICE2, B)']['>512K'].ice_minus.bare_vector.ci95 |
+| `iv-priv-gt512k-vector-p` | 0.183 | intervals.distance['private (A, SW, LAP, ICE2, B)']['>512K'].ice_minus.bare_vector.p_sign_flip |
+| `iv-priv-gt512k-long-diff` | +43.6 | intervals.distance['private (A, SW, LAP, ICE2, B)']['>512K'].ice_minus.long_context.diff |
+| `iv-priv-gt512k-long-ci` | [+23.7, +63.4] | intervals.distance['private (A, SW, LAP, ICE2, B)']['>512K'].ice_minus.long_context.ci95 |
+| `iv-priv-gt512k-long-p` | 2.0e-4 | intervals.distance['private (A, SW, LAP, ICE2, B)']['>512K'].ice_minus.long_context.p_sign_flip |
+| `iv-priv-gt512k-n` | 40 | intervals.distance['private (A, SW, LAP, ICE2, B)']['>512K'].questions |
 | `acctype-syn-ice-update` | 92.0 | part_b.by_type['synthetic (S1–S7, S9)'].full_default.update.m1 |
 | `acctype-syn-ice-update-n` | 288 | part_b.by_type['synthetic (S1–S7, S9)'].full_default.update.graded |
 | `acctype-syn-ice-temporal` | 79.4 | part_b.by_type['synthetic (S1–S7, S9)'].full_default.temporal.m1 |

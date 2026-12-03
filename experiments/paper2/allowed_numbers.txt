@@ -19,3 +19,5 @@
 72.4    # external, cited (yehia2026mempp Table 3): Mem^g++, GPT-4o-mini
 30,000  # illustrative window size in an argument, not a result
 7%     # ratio of the harness's token counter to the provider's (docs/PROVENANCE 2026-12-03), measured 1.02-1.07
+5,000   # rounded from tok-syn-mem0 / tok-syn-graphiti and their private counterparts
+2,000   # revision 29's memory cap, a design constant

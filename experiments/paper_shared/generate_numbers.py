@@ -183,6 +183,24 @@ def build(j):
                     src = f"part_b.sca_by_distance['{suite}'].{cond}['{bin_}']"
                     n.pct(f"accd-{s}-{k}-{tag}", x["m1"], src + ".m1")
                     n.int(f"accd-{s}-{k}-{tag}-n", x["graded"], src + ".graded")
+    iv = j["intervals"]                                  # G11: intervals readers missed
+    for tier in ("100K", "500K"):
+        t, w = iv["beam"][tier], tier.lower()
+        for k in ("bare_vector", "long_context"):
+            x, src = t["ice_minus"][k], f"intervals.beam['{tier}'].ice_minus.{k}"
+            n.score_diff(f"iv-beam{w}-{'vector' if k == 'bare_vector' else 'long'}-diff", x["diff"], src + ".diff")
+            n.score_interval(f"iv-beam{w}-{'vector' if k == 'bare_vector' else 'long'}-ci", x["ci95"], src + ".ci95")
+        n.int(f"iv-beam{w}-convs", t["conditions"]["full_default"]["conversations"], f"intervals.beam['{tier}']")
+    for s, suite in SUITE.items():
+        for bin_, tag in (("128K-512K", "128to512k"), (">512K", "gt512k")):
+            for k, cond in (("vector", "bare_vector"), ("long", "long_context")):
+                x = iv["distance"][suite][bin_]["ice_minus"].get(cond)
+                if x:
+                    src = f"intervals.distance['{suite}']['{bin_}'].ice_minus.{cond}"
+                    n.diff(f"iv-{s}-{tag}-{k}-diff", x["diff"], src + ".diff")
+                    n.interval(f"iv-{s}-{tag}-{k}-ci", x["ci95"], src + ".ci95")
+                    n.p(f"iv-{s}-{tag}-{k}-p", x["p_sign_flip"], src + ".p_sign_flip")
+            n.int(f"iv-{s}-{tag}-n", iv["distance"][suite][bin_]["questions"], f"intervals.distance['{suite}']['{bin_}'].questions")
     bt = b["by_type"]
     for s, suite in SUITE.items():
         for k, cond in SYS.items():
