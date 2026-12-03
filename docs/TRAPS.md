@@ -3263,3 +3263,13 @@ the temporal category. It was registered that way, noticed at 2K (paper 2 §5.4)
 
 **Rule.** A baseline gets every field of metadata the system's pieces show. When one question type explains one comparison, recompute EVERY
 comparison without that type before writing any of them up.
+
+### 173. A similarity score called re-pasted text continuity
+
+**What happened (2026-12-03).** Six people from a public chat log were proposed for a memory test because their later sessions were close, by
+embedding, to sessions ten or more back (0.56–0.84). The top score (0.84) pasted the same code into every session and asked for a fix; a 0.71
+pasted the same novel passages (12% of its user words are new). Each request carried its own context, so nothing depended on memory. Counting
+the user's NEW words (no 8-word run seen before in that person's history) and reading every third session left two of the six.
+
+**Rule.** Before a conversation is called a memory test, count new text and READ it in order: the score must drop for a history that repeats
+itself. Similarity finds sameness; a memory test needs facts stated once, used later, and changed.
