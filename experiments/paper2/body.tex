@@ -445,7 +445,7 @@ suite (\cref{tab:fail-priv}), of \R{miss-priv-ice} misses, \R{miss-misread-priv-
 \R{miss-outdated-priv-ice} gave an outdated value. On both suites \textbf{more of ICE's misses had the evidence in
 the prompt and answered wrongly than lacked it}.
 
-Four weaknesses are ICE's own.
+Five weaknesses are ICE's own.
 \begin{itemize}[nosep]
 \item \textbf{Not knowing.} Of the \R{nsleft-priv-n} private never-said questions the conversation does not answer, ICE declines
   \R{nsleft-priv-ice}, plain vector search \R{nsleft-priv-vector} and the recent-only floor \R{nsleft-priv-recent}.
@@ -455,6 +455,8 @@ Four weaknesses are ICE's own.
 \item \textbf{Wording.} Written formally instead of casually, S1's questions flip between right
   and wrong for ICE on \R{flip-ice}\% of pairs (\R{flip-ci-ice}), above its replay floor of
   \R{flipfloor-ice}\%; plain vector search and long context stay within theirs~\citep[\S4]{sonar2026answerkey}.
+\item \textbf{Everyday requests.} On \R{ev-q} questions asked in passing, ICE helps most often (\R{ev-answers-ice}\%) but its reply fits the person on \R{ev-fits-ice}\%, plain vector search's on
+  \R{ev-fits-vector}\% ($p$ \R{ev-p-vector}), mostly because it gives an earlier value as current or misses a standing rule~\citep[\S4]{sonar2026answerkey}.
 \item \textbf{Unneeded memory.} On prompts that need none, ICE's fetched memory makes the reply worse more often than either
   baseline's (\cref{sec:decision}).
 \end{itemize}

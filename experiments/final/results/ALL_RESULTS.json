@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-03",
- "commit": "5d4f49c",
+ "commit": "164c66a",
  "version": "v3",
  "part_a": {
   "final-report": {
@@ -30977,11 +30977,11 @@
    "not_answered": 39,
    "no_verdict": 0,
    "by_history": {
-    "LAP": 1,
-    "SW": 1,
-    "A": 1,
     "B": 4,
-    "ICE2": 2
+    "ICE2": 2,
+    "LAP": 1,
+    "A": 1,
+    "SW": 1
    },
    "passages": 40,
    "entries": 16,
@@ -33610,6 +33610,167 @@
     "fits": 0.6809,
     "with_key": 31,
     "fits_with_key": 0.5161
+   }
+  },
+  "ice_vs": {
+   "amem": {
+    "ice_only": 5,
+    "other_only": 6,
+    "p": 1.0
+   },
+   "bare_b2000": {
+    "ice_only": 9,
+    "other_only": 3,
+    "p": 0.146
+   },
+   "bare_vector": {
+    "ice_only": 2,
+    "other_only": 9,
+    "p": 0.0654
+   },
+   "full_b2000": {
+    "ice_only": 7,
+    "other_only": 5,
+    "p": 0.7744
+   },
+   "graphiti": {
+    "ice_only": 7,
+    "other_only": 4,
+    "p": 0.5488
+   },
+   "long_context": {
+    "ice_only": 5,
+    "other_only": 10,
+    "p": 0.3018
+   },
+   "mem0": {
+    "ice_only": 11,
+    "other_only": 8,
+    "p": 0.6476
+   },
+   "recent_only": {
+    "ice_only": 5,
+    "other_only": 9,
+    "p": 0.424
+   }
+  },
+  "check": {
+   "person 1 vs judge, answers": {
+    "n": 36,
+    "agreement": 0.9722,
+    "agreement_ci95": [
+     0.9167,
+     1.0
+    ],
+    "kappa": 0.7857,
+    "kappa_ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "person 1 vs judge, consistent": {
+    "n": 36,
+    "agreement": 0.9167,
+    "agreement_ci95": [
+     0.8056,
+     1.0
+    ],
+    "kappa": 0.7857,
+    "kappa_ci95": [
+     0.5,
+     1.0
+    ]
+   },
+   "person 1 vs judge, fits": {
+    "n": 36,
+    "agreement": 0.8611,
+    "agreement_ci95": [
+     0.75,
+     0.9722
+    ],
+    "kappa": 0.717,
+    "kappa_ci95": [
+     0.4578,
+     0.9362
+    ]
+   },
+   "person 2 vs judge, answers": {
+    "n": 36,
+    "agreement": 0.9444,
+    "agreement_ci95": [
+     0.8611,
+     1.0
+    ],
+    "kappa": 0.0,
+    "kappa_ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "person 2 vs judge, consistent": {
+    "n": 36,
+    "agreement": 0.8333,
+    "agreement_ci95": [
+     0.6944,
+     0.9444
+    ],
+    "kappa": 0.6087,
+    "kappa_ci95": [
+     0.2857,
+     0.8696
+    ]
+   },
+   "person 2 vs judge, fits": {
+    "n": 36,
+    "agreement": 0.8333,
+    "agreement_ci95": [
+     0.6944,
+     0.9444
+    ],
+    "kappa": 0.6697,
+    "kappa_ci95": [
+     0.4098,
+     0.8879
+    ]
+   },
+   "person 1 vs person 2, answers": {
+    "n": 36,
+    "agreement": 0.9167,
+    "agreement_ci95": [
+     0.8056,
+     1.0
+    ],
+    "kappa": 0.0,
+    "kappa_ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "person 1 vs person 2, consistent": {
+    "n": 36,
+    "agreement": 0.8611,
+    "agreement_ci95": [
+     0.75,
+     0.9722
+    ],
+    "kappa": 0.6667,
+    "kappa_ci95": [
+     0.3662,
+     0.9159
+    ]
+   },
+   "person 1 vs person 2, fits": {
+    "n": 36,
+    "agreement": 0.8056,
+    "agreement_ci95": [
+     0.6667,
+     0.9167
+    ],
+    "kappa": 0.6135,
+    "kappa_ci95": [
+     0.3333,
+     0.8344
+    ]
    }
   }
  },

@@ -1,6 +1,6 @@
 # Papers 2 and 3 — every number (generated; do not edit)
 
-From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-03, commit `5d4f49c`, v3). In the papers: `\R{key}`.
+From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-03, commit `164c66a`, v3). In the papers: `\R{key}`.
 
 | key | value | source |
 |---|---|---|
@@ -1675,6 +1675,45 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-03, commit 
 | `hs-partial-correct` | 12 | reader_checks.human.human_given_judge.partial.correct |
 | `hs-notcorrect-up` | 18 | reader_checks.human (derived) |
 | `hs-correct-down` | 1 | reader_checks.human (derived) |
+| `ev-q` | 47 | everyday.questions |
+| `ev-key` | 31 | everyday.with_key |
+| `ev-answers-ice` | 95.7 | everyday.conditions.full_default.answers |
+| `ev-consistent-ice` | 74.5 | everyday.conditions.full_default.consistent |
+| `ev-fits-ice` | 59.6 | everyday.conditions.full_default.fits |
+| `ev-answers-vector` | 91.5 | everyday.conditions.bare_vector.answers |
+| `ev-consistent-vector` | 85.1 | everyday.conditions.bare_vector.consistent |
+| `ev-fits-vector` | 74.5 | everyday.conditions.bare_vector.fits |
+| `ev-answers-long` | 93.6 | everyday.conditions.long_context.answers |
+| `ev-consistent-long` | 78.7 | everyday.conditions.long_context.consistent |
+| `ev-fits-long` | 70.2 | everyday.conditions.long_context.fits |
+| `ev-answers-recent` | 93.6 | everyday.conditions.recent_only.answers |
+| `ev-consistent-recent` | 87.2 | everyday.conditions.recent_only.consistent |
+| `ev-fits-recent` | 68.1 | everyday.conditions.recent_only.fits |
+| `ev-answers-mem0` | 91.5 | everyday.conditions.mem0.answers |
+| `ev-consistent-mem0` | 63.8 | everyday.conditions.mem0.consistent |
+| `ev-fits-mem0` | 53.2 | everyday.conditions.mem0.fits |
+| `ev-answers-amem` | 93.6 | everyday.conditions.amem.answers |
+| `ev-consistent-amem` | 72.3 | everyday.conditions.amem.consistent |
+| `ev-fits-amem` | 61.7 | everyday.conditions.amem.fits |
+| `ev-answers-graphiti` | 91.5 | everyday.conditions.graphiti.answers |
+| `ev-consistent-graphiti` | 72.3 | everyday.conditions.graphiti.consistent |
+| `ev-fits-graphiti` | 53.2 | everyday.conditions.graphiti.fits |
+| `ev-answers-ice2k` | 91.5 | everyday.conditions.full_b2000.answers |
+| `ev-consistent-ice2k` | 66.0 | everyday.conditions.full_b2000.consistent |
+| `ev-fits-ice2k` | 55.3 | everyday.conditions.full_b2000.fits |
+| `ev-answers-vector2k` | 87.2 | everyday.conditions.bare_b2000.answers |
+| `ev-consistent-vector2k` | 55.3 | everyday.conditions.bare_b2000.consistent |
+| `ev-fits-vector2k` | 46.8 | everyday.conditions.bare_b2000.fits |
+| `ev-p-vector` | 0.065 | everyday.ice_vs.bare_vector.p |
+| `ev-win-vector` | 2 | everyday.ice_vs.bare_vector.ice_only |
+| `ev-loss-vector` | 9 | everyday.ice_vs.bare_vector.other_only |
+| `ev-agree-h2` | 86.1 | everyday.check['person 1 vs judge, fits'].agreement |
+| `ev-kappa-h2` | 0.72 | everyday.check['person 1 vs judge, fits'].kappa |
+| `ev-agree-author` | 83.3 | everyday.check['person 2 vs judge, fits'].agreement |
+| `ev-kappa-author` | 0.67 | everyday.check['person 2 vs judge, fits'].kappa |
+| `ev-agree-people` | 80.6 | everyday.check['person 1 vs person 2, fits'].agreement |
+| `ev-kappa-people` | 0.61 | everyday.check['person 1 vs person 2, fits'].kappa |
+| `ev-check-n` | 36 | everyday.check n |
 | `hp-n` | 133 | reader_checks.second_person.maintainer_without_advice.n |
 | `hp-agree` | 85.7 | reader_checks.second_person.maintainer_without_advice.share |
 | `hp-advice` | 25 | reader_checks.second_person.maintainer_without_advice.advice_items |

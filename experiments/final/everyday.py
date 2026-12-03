@@ -307,7 +307,17 @@ def results():
         keyed = [s for i, s in rows.items() if key[i]]
         out[c] = dict(n=len(rows), answers=rate(list(rows.values()), 0), consistent=rate(list(rows.values()), 1),
                       fits=rate(list(rows.values()), 2), with_key=len(keyed), fits_with_key=rate(keyed, 2))
-    return dict(questions=len(key), with_key=sum(map(bool, key.values())), conditions=out)
+    agree = OUT / "check-agreement.json"                       # two people, human 2 first (blind), then the maintainer
+    paired = {}
+    from experiments.z2.scoring import mcnemar
+    for c in by:
+        if c != "full_default":
+            same = [i for i in by["full_default"] if i in by[c]]
+            x = sum(by["full_default"][i][2] and not by[c][i][2] for i in same)
+            y = sum(by[c][i][2] and not by["full_default"][i][2] for i in same)
+            paired[c] = dict(ice_only=x, other_only=y, p=round(mcnemar(x, y), 4))
+    return dict(questions=len(key), with_key=sum(map(bool, key.values())), conditions=out, ice_vs=paired,
+                check=json.loads(agree.read_text()) if agree.exists() else {})
 
 
 CHECK_PER_CONDITION, CHECK_SEED = 4, 0

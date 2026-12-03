@@ -572,6 +572,21 @@ def build(j):
     n.int("hs-partial-correct", g["partial"].get("correct", 0), "reader_checks.human.human_given_judge.partial.correct")
     n.int("hs-notcorrect-up", g["partial"].get("correct", 0) + g["incorrect"].get("correct", 0), "reader_checks.human (derived)")
     n.int("hs-correct-down", sum(v for k, v in g["correct"].items() if k != "correct"), "reader_checks.human (derived)")
+    ev = j.get("everyday") or {}                                 # revision 34
+    if ev:
+        n.int("ev-q", ev["questions"], "everyday.questions")
+        n.int("ev-key", ev["with_key"], "everyday.with_key")
+        for k, cond in {**SYS, "ice2k": "full_b2000", "vector2k": "bare_b2000"}.items():
+            for m in ("answers", "consistent", "fits"):
+                n.pct(f"ev-{m}-{k}", ev["conditions"][cond][m], f"everyday.conditions.{cond}.{m}")
+        n.p("ev-p-vector", ev["ice_vs"]["bare_vector"]["p"], "everyday.ice_vs.bare_vector.p")
+        n.int("ev-win-vector", ev["ice_vs"]["bare_vector"]["ice_only"], "everyday.ice_vs.bare_vector.ice_only")
+        n.int("ev-loss-vector", ev["ice_vs"]["bare_vector"]["other_only"], "everyday.ice_vs.bare_vector.other_only")
+        ck = ev["check"]
+        for k, tag in (("person 1 vs judge, fits", "h2"), ("person 2 vs judge, fits", "author"), ("person 1 vs person 2, fits", "people")):
+            n.pct(f"ev-agree-{tag}", ck[k]["agreement"], f"everyday.check['{k}'].agreement")
+            n.score(f"ev-kappa-{tag}", ck[k]["kappa"], f"everyday.check['{k}'].kappa", 2)
+        n.int("ev-check-n", ck["person 1 vs judge, fits"]["n"], "everyday.check n")
     sp = rc["second_person"]
     m = sp["maintainer_without_advice"]
     n.int("hp-n", m["n"], "reader_checks.second_person.maintainer_without_advice.n")
@@ -960,6 +975,15 @@ def token_figure(j):
     return "\n".join(out + [r"\end{groupplot}\end{tikzpicture}"])
 
 
+def everyday_table(n):
+    """The everyday questions: what share of saved replies answer, stay consistent, and fit (revision 34)."""
+    R = lambda k: f"\\R{{{k}}}"
+    rows = [(r"\OursRow " if k.startswith("ice") else "") + f"{name} & {R(f'ev-answers-{k}')} & {R(f'ev-consistent-{k}')} & {R(f'ev-fits-{k}')} \\\\" for k, name in (
+        ("vector", "Plain vector"), ("long", "Long context"), ("recent", "Recent only"), ("amem", "A-Mem"), ("ice", "ICE"), ("ice2k", "ICE, 2K budget"),
+        ("mem0", "Mem0"), ("graphiti", "Graphiti"), ("vector2k", "Plain vector, 2K budget"))]
+    return "\n".join([r"\begin{tabular}{lrrr}", r"\toprule", r"System & Answers & Consistent & Fits \\", r"\midrule", *rows, r"\bottomrule", r"\end{tabular}"])
+
+
 def bench_ledger_table(n):
     """Every LoCoMo and LongMemEval number ICE has, and what produced it — one row per set-up, so two values for one
     benchmark are never mistaken for an inconsistency. A row appears once its run has finished."""
@@ -1182,11 +1206,11 @@ def main():
     (SHARED / "numbers.md").write_text("\n".join(md) + "\n")
     tabs = {**tables(n), **appendix_tables(j), "locomo_published": locomo_published_table(n),
             "locomo_4omini": locomo_4omini_table(n), "bench_ledger": bench_ledger_table(n), "locomo_j_published": locomo_j_published_table(n), "lme_published": lme_published_table(n), "fig_distance": distance_figure(j),
-            "histories": histories_table(j), "token_efficiency": token_efficiency_table(n), "app_token_position": token_position_table(j), "fig_tokens": token_figure(j)}
+            "histories": histories_table(j), "token_efficiency": token_efficiency_table(n), "everyday": everyday_table(n), "app_token_position": token_position_table(j), "fig_tokens": token_figure(j)}
     if cloud_2k_table(n):
         tabs["cloud_2k"], tabs["app_cloud_2k"] = cloud_2k_table(n), cloud_2k_history_table(j)
     plain = {k: pl for k, _, pl, _ in n.rows}
-    unknown = set(tabs) - set(MARKS) - {"app_decision", "app_decay", "bench_ledger", "cloud_2k", "app_cloud_2k", "app_beam", "fig_distance", "histories", "app_token_position", "fig_tokens", "token_efficiency"}   # ICE only, or marked where built
+    unknown = set(tabs) - set(MARKS) - {"app_decision", "app_decay", "bench_ledger", "cloud_2k", "app_cloud_2k", "app_beam", "fig_distance", "histories", "app_token_position", "fig_tokens", "token_efficiency", "everyday"}   # ICE only, or marked where built
     if unknown:
         raise ValueError(f"tables without a marking rule: {sorted(unknown)}")
     tabs = {k: mark_table(k, b, plain) if k in MARKS else b for k, b in tabs.items()}

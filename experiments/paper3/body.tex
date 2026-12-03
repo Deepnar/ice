@@ -432,13 +432,29 @@ decision: ICE, the only gated system run, fetched memory for \R{ctrl-syn-ice-fet
 controls. A benchmark made only of memory questions cannot see this cost.
 
 \subsection{Things never said}\label{sec:sees-never}
-Of \R{nsnever-syn-n} synthetic questions about things never in the conversation, \R{advice-q} turned out to ask for advice, which an assistant should
-give; on the rest, which ask for a fact, every system declines nearly always (ICE \R{declines-recall-ice}\%,
+Of \R{nsnever-syn-n} synthetic questions about things never in the conversation, \R{advice-q} ask for help instead (\cref{sec:sees-everyday}); on the
+rest, which ask for a fact, every system declines nearly always (ICE \R{declines-recall-ice}\%,
 \cref{sec:inst-questions}). Two other kinds are harder. Of the \R{nsearly-syn-n} questions asked before their fact is said, the recent-only
 floor declines \R{nsearly-syn-recent} and every system with memory \R{nsearly-syn-mem0} or \R{nsearly-syn-ice}: related
 memory invites an answer. On the private suite, with the questions the conversation does answer removed (\R{nsleft-priv-n} remain), the floor and
 Graphiti decline \R{nsleft-priv-recent} and \R{nsleft-priv-graphiti}, A-Mem \R{nsleft-priv-amem}, Mem0 and plain vector search \R{nsleft-priv-vector}, long context
 \R{nsleft-priv-long} and ICE \R{nsleft-priv-ice}. On these questions the order is close to the reverse of the accuracy order: \textbf{the systems that recall most decline least.}
+
+\subsection{Asked in passing}\label{sec:sees-everyday}
+\begin{table}[t]\centering\small
+\input{generated/tables/everyday.tex}
+\caption{\R{ev-q} everyday questions (\R{ev-key} with a fact a good reply must respect), one reply per system, scored by the judge of record blind to the system. \emph{Answers}:
+gives the help asked for. \emph{Consistent}: contradicts nothing known. \emph{Fits}: answers, is consistent and respects every key fact. Exploratory.}\label{tab:everyday}
+\end{table}
+Nobody asks an assistant ``birthday gift ideas for sols dad'' to test its memory. They ask it while talking, and a good reply helps \emph{and} fits what the assistant
+already knows about them. \R{ev-q} of the synthetic never-said questions are of this kind (\cref{sec:inst-questions}); they leave abstention and are scored on what they ask.
+The facts a good reply must respect were picked from the plan by two local models and the author before any reply was scored, and locked. The judge scored every saved reply; two people judged \R{ev-check-n} of
+them, the second person blind. They agree with the judge on \R{ev-agree-h2}\% and \R{ev-agree-author}\% of verdicts ($\kappa$ \R{ev-kappa-h2} and \R{ev-kappa-author}) and with each other on
+\R{ev-agree-people}\% ($\kappa$ \R{ev-kappa-people}): the judge is as reliable as two people are with each other. (The author had seen some of the judge's reasons for one system's replies first.)
+
+\Cref{tab:everyday} gives the result. ICE helps most often (\R{ev-answers-ice}\%) and plain vector search fits most often (\R{ev-fits-vector}\% against ICE's \R{ev-fits-ice}\%, \R{ev-win-vector} questions
+against \R{ev-loss-vector}, $p$ \R{ev-p-vector}); no difference is firm on \R{ev-q} questions. \textbf{Memory can hurt an everyday reply in a way a recall question never shows}: the recent turns
+alone fit \R{ev-fits-recent}\%, and ICE's misses are mostly an earlier value given as current or a standing rule, such as how to format replies, that its memory decision never looked up.
 
 \section{Examining the instrument}\label{sec:instrument}
 % Sources: ALL_RESULTS A1 (run-to-run, cross-family judge, second answerer), D1-D5b; FINAL_PREREGISTRATION
@@ -535,15 +551,11 @@ context, so the band is firmest for those three.
 \subsection{Faults in the questions}\label{sec:inst-questions}
 The human check also found faults in the questions themselves, each then measured on the whole suite.
 
-\paragraph{Never-said questions that ask for advice.} Of the \R{negatives-syn} synthetic never-said questions,
-\R{advice-q} ask for general advice rather than a remembered fact---for example \emph{``how do i make a vegan
-lasagne for six people?''}. The rubric counts any answer that does not decline as wrong, so a helpful answer
-scores zero. Every system answers most of them helpfully (ACC on them, which credits only a decline, runs from
-\R{advice-acc-long}\% for long context to \R{advice-acc-amem}\% for A-Mem) and declines nearly every never-said question that asks for a
-fact (ICE \R{declines-recall-ice}\%). Leaving the advice questions out raises every system's ACC by a similar
-amount---ICE's from \R{acc-syn-ice} to \R{acc-noadvice-ice}---and changes no comparison. A second sort by a
-local model agrees with the first on \R{advice2-agree} of the \R{negatives-syn} questions ($\kappa$
-\R{advice2-kappa}).
+\paragraph{Never-said questions that ask for advice.} Of the \R{negatives-syn} synthetic never-said questions, \R{advice-q} ask for help rather than a remembered fact. The rubric counts any
+reply that does not decline as wrong, so a helpful reply scores zero: a fault of the rubric, not of the systems. They are scored as everyday questions instead (\cref{sec:sees-everyday}); on the
+others, which ask for a fact, every system declines nearly always (ICE \R{declines-recall-ice}\%). Leaving the advice questions out of ACC raises every system by a similar
+amount (ICE's from \R{acc-syn-ice} to \R{acc-noadvice-ice}) and changes no comparison. A second sort by a local model agrees with the first on \R{advice2-agree} of the
+\R{negatives-syn} ($\kappa$ \R{advice2-kappa}).
 
 \paragraph{Wrong references.} In the 162 sampled answers the author found \R{refs-nsanswered} private
 never-said questions that the conversation does answer, \R{refs-drift} synthetic questions asking a detail
@@ -631,7 +643,7 @@ Each recommendation follows from a finding above.
   judge is strict and held up; the claim check did not, and a re-check built to fix it failed its own validation
   (\cref{sec:inst-claims}). Print partial credit beside strict accuracy.
 \item \textbf{Check generated questions against the conversation.} Sort never-said questions into recall
-  and advice, and re-check them against more of the history than their writer saw
+  and everyday requests, score the second on fit (\cref{sec:sees-everyday}), and re-check the first against more of the history than their writer saw
   (\cref{sec:inst-questions}).
 \item \textbf{Name the answering model, the prompt and the judge with every score, and change one at a
   time.} Each alone moves a score by several points; together they span tens of points for one system
