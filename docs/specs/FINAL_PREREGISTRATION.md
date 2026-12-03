@@ -600,6 +600,40 @@ every row of its table; the table beside published systems keeps the reader they
 (LongMemEval: its own prompt and the official GPT-4o judge; LoCoMo: Mem0's prompt, F1 and J). The model of record's public-benchmark numbers stay in an appendix, not compared. Revision 33's
 Muse dated answers for LongMemEval and LoCoMo are not run either; revision 35's GPT-4o-mini dated and undated vector rows are.
 
+**Revision 38 — DECIDED by the maintainer 2026-12-04: every question asked again at four points of the history, as LSREP's first paper asked every
+question at every later checkpoint; and a vector baseline with a fixed budget.** Decided AFTER FINAL's results are known for the private and synthetic
+histories (reported there as an addition beside FINAL, never replacing or pooled into its registered tests), and BEFORE any question of the six people
+(revision 36) is written, whose asks follow it from the start.
+Why: LSREP's first paper asks a question at every later checkpoint once it is introduced. Z2 D4 (2026-10-15), which FINAL ran, asks a fact-like family first, once
+>= 150 turns later, and about 30% a third time; a changing family once before and once after its change; never-said questions once. 142 of 233 private and 367 of 645 synthetic
+families (S8 not counted) were asked once. FINAL's scores stand: each ask was graded against the key of its own checkpoint, the same asks for every system.
+Points: the session end nearest to 25%, 50%, 75% and 100% of the history's turns (a checkpoint is a session end, so the share is not exact):
+A 75/150/225/290, SW 25/75/100/128, LAP 25/50/75/101, ICE2 75/175/250/331, B 275/550/850/1119, S1 and S8 100/200/300/400, S2 and S6 75/150/225/300,
+S3 50/100/150/200, S4 300/600/900/1200, S5 125/250/375/500, S7 150/300/450/600, S9 250/500/750/1000; STORY 187/434/705/880, NOVEL 202/403/624/821,
+VIDEO 170/288/422/575, CIRCUIT 160/333/509/661, STUDENT 233/485/701/935, DEMAND 111/214/331/447.
+What is asked: at each point every family introduced (first asked) by then, changed facts included, in the words of its FIRST ask (the synthetic asks of one family are
+worded differently each time in FINAL; the private ones never are). An ask already made at that exact checkpoint in those words, or a first ask at most 5% of
+the history before the point, stands for the point and is not asked again. New asks: 417 private, 1,494 synthetic (none asked by this rule yet).
+Key: computed as of the point, as FINAL's are (ledger or plan); a family whose fact has ended by the point is not asked there. Before any answer: every private key at a new
+point goes through the forward walk (walk_audit.py: a third-family verifier reads the turns between the evidence and the point) and a family it disagrees on is
+reviewed or dropped at that point; never-said questions are searched again up to each new point. Checked already, without a model: every saved key
+reproduced (private 322 of 322, synthetic 1,007 of 1,007); all citations of the 392 new private keys resolve; every turn of S1-S9 passed its writer's
+verification (4,900 of 4,900); no synthetic value is said early enough to change a key at any checkpoint.
+Conditions: ICE as it runs, vector search at ICE's budget, **vector search at a fixed 30,000 tokens** (dated whole messages, cosine, the same embedder and recent turns; the budget does
+not depend on ICE or the history's length), long context (256K), Mem0, A-Mem, Graphiti. Vector and long context dated (revision 33). ICE at 2,000, vector at 2,000 and
+recent turns only are not asked at the four points; recent turns only answers the no-memory controls, which MDM and NMH need. This replaces
+revision 36's condition list for the six. The 30,000 vector also answers FINAL's own private and synthetic asks, so it has the same asks as the others.
+Budgets stated: FINAL's plain vector search has ICE's own ceiling at each question (about 11,750 tokens at turn 25, 19,500 at turn 100, 28,500 at turn 400,
+34,300 from about turn 600) whether or not ICE fills it; ICE at its running budget has the same ceiling.
+Memory systems at past points: Z4 kept one store per system and history. Mem0's stores hold only additions (all 14 histories); Graphiti's facts carry the time they were
+made and ended; A-Mem's log holds every model decision it made. Each is rebuilt as of a point from these, with no model call, and used only if it returns FINAL's saved
+searches: Mem0 16,980 of 16,980 saved hits are in the final store unchanged and created by their checkpoint; Graphiti 15,615 of 15,644 saved facts are rebuilt with
+the same text; A-Mem's rebuild returns the saved searches exactly on the histories finished so far (LAP, SW: 44 of 44). Mem0's and Graphiti's own searches are repeated on
+their rebuilt stores (they need the embedder) before any of this is used; a system that does not match keeps its FINAL asks only. From now on every store is kept at every checkpoint.
+Grading: in full, as FINAL's private histories (the registered judge, verdicts, M1, the claim check, outdated values, never-said, repeated asks). Reported: accuracy at each of the
+four points, the share of right answers kept, lost and regained between points, by tokens since the evidence, and by type; ICE minus each
+baseline per point with family-resampled 95% intervals. Order: the six people; the 30,000 vector; the private histories; the synthetic histories; the memory systems last, on all of them.
+
 ## 1. The system and the data are frozen
 - ICE at the commit recorded at freeze (after Z2's fix pass and the D9 simplification pass).
 - Datasets (how they are reported: §3, revised 2026-10-28): LSREP private — A, SW, LAP, ICE2 (held out; ICE2 added in revision 4)

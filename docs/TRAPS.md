@@ -3273,3 +3273,13 @@ the user's NEW words (no 8-word run seen before in that person's history) and re
 
 **Rule.** Before a conversation is called a memory test, count new text and READ it in order: the score must drop for a history that repeats
 itself. Similarity finds sameness; a memory test needs facts stated once, used later, and changed.
+
+### 174. A protocol's rule was shortened in a spec and the word for it stayed the same
+
+LSREP's first paper asks every question again at every later checkpoint. Z2 D4 wrote "at least twice" instead, every later note said "asked again", and a
+direct question about it was answered yes ("123 of 179 were asked again") although most questions had one repeat and 142 of 233 private ones none. The same shape
+twice more: the memory systems' harness kept ONE overwritten store while ICE's own replay saves every checkpoint, and the vector baseline's
+"same budget" was ICE's growing ceiling.
+
+**Rule.** Before building a piece, find how the repo or the earlier paper does that job, copy it, and list every difference to the maintainer with a count before it runs. Answer "is it as before?" with the exact
+rule and the numbers. Save every intermediate store. (What saved this one: A-Mem printed every model decision, Graphiti stamps every fact, Mem0 only adds.)

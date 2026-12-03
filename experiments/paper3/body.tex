@@ -50,8 +50,8 @@ the question once.}\label{fig:example}
 \end{figure}
 
 LSREP, a longitudinal state-replay evaluation protocol~\citep{sonar2026lsrep}, was built for these cases. It
-replays a history turn by turn through a memory system, stops at checkpoints, asks the same questions
-again at each, and scores them against references that change when the conversation revises a fact.
+replays a history turn by turn through a memory system, stops at checkpoints, asks questions, asks them again
+at later checkpoints, and scores every ask against references that change when the conversation revises a fact.
 \citet{sonar2026lsrep} introduced it on two private histories of one person. This paper adds a released synthetic suite whose keys are
 computed from plans, three more private histories, three published memory systems under the same checkpoints, repeated asks
 against moving references, no-memory controls, and an audit of the judge and the claim check. The conditions are a memory layer
@@ -188,8 +188,8 @@ changes~\citep{sonar2026ice}.
 \subsection{Questions and the moving answer key}\label{sec:questions}
 \paragraph{Synthetic questions} are computed from the plan. A family is first asked once its supporting turn
 has left the recent turns every prompt shows; a fact that changes is asked both before and after the change, so the right
-answer differs between the two; every fact-like family is asked again at least 150 turns later, and some a
-third time after the longest gap; S4 asks at roughly 100, 300, 600 and 1,000 turns after planting. In \R{nsearly-syn-n}
+answer differs between the two; where the history leaves room, a fact-like family is asked again at least 150 turns later, and some a
+third time after the longest gap (\citet{sonar2026lsrep} asked every question again at every later checkpoint); S4 asks at roughly 100, 300, 600 and 1,000 turns after planting. In \R{nsearly-syn-n}
 occurrences the question comes before the fact is said, and the right answer is that it has not been mentioned.
 Each history also gets eight to twelve \emph{never-said} questions about things the plan never mentions,
 asked at the last checkpoint. A fast model phrases every question in that history's own writing style
@@ -386,7 +386,7 @@ itself---gaps, order, relative dates---separate the systems most: from
 synthetic questions.
 
 \subsection{Asked again later}\label{sec:sees-repeat}
-LSREP asks every fact-like question again at least 150 turns after its first ask, and some a third time
+Where the history leaves room, a fact-like question is asked again at least 150 turns after its first ask, and some a third time
 (\cref{sec:questions}): \R{repfam-syn} synthetic and \R{repfam-priv} private families are asked more than
 once. \textbf{A system that answers a question correctly once can still answer it wrongly later,} after its store
 has grown, been summarised or been rewritten. The last two columns of \cref{tab:two} count how often that
@@ -731,6 +731,7 @@ before their own results existed; 31 and 32 re-examine results already open.}\la
 35 & exploratory: the vector baselines under the official readers and judges of LongMemEval and LoCoMo, with and without dates; registered, not yet run\\
 36 & an addition: six other real people's long conversations, every baseline dated, graded in full; registered, replay running\\
 37 & withdrawn before any call: every saved answer of the model of record under the official judges; GPT-4o-mini, the reader most papers report, leads instead\\
+38 & an addition after FINAL's results: every question asked again at 25, 50, 75 and 100\% of each history, and a vector baseline with a fixed 30,000-token budget; not yet run\\
 \end{longtable}}
 
 \section{How the synthetic suite was written}\label{app:synthbuild}
