@@ -287,6 +287,88 @@ def dated_markdown(A, x):
     return md
 
 
+def intervals(A):
+    """G11: 95% intervals readers missed (whole conversations, or whole question families, resampled): BEAM per tier and
+    ACC by how far back the evidence is. Saved grades, no model call."""
+    beam = {}
+    for tier in ("100K", "500K"):
+        cells = {}
+        for store in sorted(A.FINAL.glob(f"grade-BEAM-{tier}-*/beam-grades.jsonl")):
+            for line in store.read_text().splitlines():
+                r = json.loads(line) if line.strip() else None
+                if r and r["status"] == "graded" and r.get("beam_score") is not None:
+                    cells[(r["condition"], r["key"].split("|", 1)[1])] = r["beam_score"]
+        conv = lambda q: q.split(":")[1]
+        conds = sorted({c for c, _ in cells})
+        mean = lambda xs: round(sum(xs) / len(xs), 4)
+        rows = {}
+        for c in conds:
+            fam = collections.defaultdict(list)
+            for (cc, q), v in cells.items():
+                if cc == c:
+                    fam[conv(q)].append(v)
+            rows[c] = dict(n=sum(map(len, fam.values())), conversations=len(fam), mean=mean([v for f in fam.values() for v in f]),
+                           ci95=A.cluster_interval(fam))
+        diffs = {}
+        for b in conds:
+            if b == "full_default":
+                continue
+            fam = collections.defaultdict(list)
+            for (c, q), v in cells.items():
+                if c == "full_default" and (b, q) in cells:
+                    fam[conv(q)].append(v - cells[(b, q)])
+            if fam:
+                diffs[b] = dict(n=sum(map(len, fam.values())), diff=mean([v for f in fam.values() for v in f]), ci95=A.cluster_interval(fam))
+        beam[tier] = dict(conditions=rows, ice_minus=diffs)
+    distance = {}
+    for name, histories in (("synthetic (S1\u2013S7, S9)", A.SYNTHETIC), ("private (A, SW, LAP, ICE2, B)", A.PRIVATE)):
+        out, facts = A.outcomes(histories)
+        distance[name] = {}
+        for b in ("<32K", "32K-128K", "128K-512K", ">512K"):
+            keys = [k for k, q in facts.items() if q["bin"] == b]
+            cell = dict(questions=len(keys), families=len({facts[k]["family"] for k in keys}), acc={}, ice_minus={})
+            for c in A.MAIN:
+                fam = collections.defaultdict(list)
+                for k in keys:
+                    if (c, k) in out:
+                        fam[facts[k]["family"]].append(int(bool(out[(c, k)]["m1"])))
+                if fam:
+                    v = [x for f in fam.values() for x in f]
+                    cell["acc"][c] = dict(n=len(v), acc=round(sum(v) / len(v), 4), ci95=A.cluster_interval(fam))
+            for c in ("bare_vector", "long_context"):
+                fam = collections.defaultdict(list)
+                for k in keys:
+                    if ("full_default", k) in out and (c, k) in out:
+                        fam[facts[k]["family"]].append(int(bool(out[("full_default", k)]["m1"])) - int(bool(out[(c, k)]["m1"])))
+                if fam:
+                    v = [x for f in fam.values() for x in f]
+                    cell["ice_minus"][c] = dict(n=len(v), diff=round(sum(v) / len(v), 4), ci95=A.cluster_interval(fam),
+                                                p_sign_flip=max(round(sign_flip_p(list(fam.values()), True), 4), 0.0001))
+            distance[name][b] = cell
+    return dict(beam=beam, distance=distance)
+
+
+def intervals_markdown(A, x):
+    pct = lambda v: f"{100 * v:.1f}"
+    ci = lambda c, f=pct: f"{f(c[0])} \u2026 {f(c[1])}" if c else "\u2014"
+    three = lambda v: f"{v:.3f}"
+    md = ["## G11. Intervals readers missed (2026-12-03; exploratory)", "",
+          "BEAM: conversations resampled whole. Distance: question families resampled whole. 95%.", ""]
+    for tier, t in x["beam"].items():
+        md += [f"**BEAM {tier}**", ""] + A.table(["condition", "questions", "conversations", "score", "95%"],
+            [[A.name(c), v["n"], v["conversations"], three(v["mean"]), ci(v["ci95"], three)] for c, v in t["conditions"].items()]) + [""]
+        md += A.table(["ICE minus", "questions", "difference", "95%"],
+                      [[A.name(b), v["n"], f"{v['diff']:+.3f}", ci(v["ci95"], lambda z: f"{z:+.3f}")] for b, v in t["ice_minus"].items()]) + [""]
+    for suite, bins in x["distance"].items():
+        md += [f"**ACC by distance \u2014 {suite}**", ""]
+        md += A.table(["evidence", "questions (families)", "ICE", "vector", "long context", "ICE \u2212 vector", "ICE \u2212 long context"],
+                      [[b, f"{c['questions']} ({c['families']})"] + [f"{pct(c['acc'][k]['acc'])} [{ci(c['acc'][k]['ci95'])}]" if k in c["acc"] else "\u2014"
+                        for k in ("full_default", "bare_vector", "long_context")]
+                       + [f"{100 * c['ice_minus'][k]['diff']:+.1f} [{ci(c['ice_minus'][k]['ci95'])}], p {c['ice_minus'][k]['p_sign_flip']}" if k in c["ice_minus"] else "\u2014"
+                          for k in ("bare_vector", "long_context")] for b, c in bins.items()]) + [""]
+    return md
+
+
 def everyday_markdown(A, x):
     """G9: the 47 advice questions as everyday questions (revision 34)."""
     if not x:

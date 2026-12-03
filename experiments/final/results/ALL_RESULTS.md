@@ -1,6 +1,6 @@
 # ALL RESULTS — FINAL (LSREP, LongMemEval-S, LoCoMo, BEAM) and Z4 (Mem0, A-Mem, Graphiti)
 
-Generated 2026-12-03 at commit `164c66a` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
+Generated 2026-12-03 at commit `7147327` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
 
 Grades: judge Muse 1.3, rubric grade-2 (correct / partial / incorrect / uncertain; ACC counts only 'correct'); synthetic grades re-graded with SOURCES filled (pre-registration revision 21). Second-model checks: GPT-6 Luna answers, Claude Haiku 5.5 judges (revision 20).
 
@@ -2252,4 +2252,52 @@ private (A, SW, LAP, ICE2, B)
 | Graphiti | 5128 | 12.8 | 40211 |
 | ICE, 2K budget | 6659 | 50.6 | 13166 |
 | plain vector, 2K budget | 6710 | 33.5 | 20013 |
+
+## G11. Intervals readers missed (2026-12-03; exploratory)
+
+BEAM: conversations resampled whole. Distance: question families resampled whole. 95%.
+
+**BEAM 100K**
+
+| condition | questions | conversations | score | 95% |
+|---|---|---|---|---|
+| plain vector | 399 | 20 | 0.776 | 0.759 … 0.792 |
+| ICE | 399 | 20 | 0.744 | 0.725 … 0.763 |
+| long context | 400 | 20 | 0.770 | 0.752 … 0.787 |
+
+| ICE minus | questions | difference | 95% |
+|---|---|---|---|
+| plain vector | 399 | -0.032 | -0.048 … -0.015 |
+| long context | 399 | -0.025 | -0.046 … -0.002 |
+
+**BEAM 500K**
+
+| condition | questions | conversations | score | 95% |
+|---|---|---|---|---|
+| plain vector | 99 | 5 | 0.744 | 0.699 … 0.795 |
+| ICE | 100 | 5 | 0.726 | 0.701 … 0.752 |
+| long context | 99 | 5 | 0.480 | 0.405 … 0.559 |
+
+| ICE minus | questions | difference | 95% |
+|---|---|---|---|
+| plain vector | 99 | -0.020 | -0.050 … +0.012 |
+| long context | 99 | +0.250 | +0.153 … +0.328 |
+
+**ACC by distance — synthetic (S1–S7, S9)**
+
+| evidence | questions (families) | ICE | vector | long context | ICE − vector | ICE − long context |
+|---|---|---|---|---|---|---|
+| <32K | 601 (462) | 93.7 [91.5 … 95.6] | 89.7 [87.1 … 92.0] | 89.8 [87.3 … 92.1] | +4.0 [1.8 … 6.3], p 0.0009 | +3.9 [1.5 … 6.3], p 0.0032 |
+| 32K-128K | 373 (341) | 93.8 [91.3 … 96.2] | 94.3 [92.0 … 96.5] | 93.8 [91.1 … 96.2] | -0.5 [-2.9 … 1.9], p 0.8167 | +0.3 [-2.2 … 2.9], p 1.0 |
+| 128K-512K | 75 (69) | 85.3 [76.0 … 93.3] | 91.9 [84.2 … 98.6] | 71.2 [61.0 … 81.4] | -6.8 [-13.9 … 0.0], p 0.1258 | +15.1 [4.3 … 25.3], p 0.0131 |
+| >512K | 0 (0) | — | — | — | — | — |
+
+**ACC by distance — private (A, SW, LAP, ICE2, B)**
+
+| evidence | questions (families) | ICE | vector | long context | ICE − vector | ICE − long context |
+|---|---|---|---|---|---|---|
+| <32K | 12 (10) | 83.3 [63.6 … 100.0] | 100.0 [100.0 … 100.0] | 91.7 [76.9 … 100.0] | -16.7 [-36.4 … 0.0], p 0.5026 | -8.3 [-27.3 … 0.0], p 1.0 |
+| 32K-128K | 149 (140) | 67.3 [59.5 … 75.0] | 60.4 [52.4 … 68.2] | 68.9 [61.2 … 76.3] | +6.8 [-1.4 … 15.3], p 0.1526 | -1.4 [-9.0 … 6.9], p 0.8655 |
+| 128K-512K | 121 (103) | 66.1 [57.0 … 75.0] | 43.3 [34.2 … 52.5] | 60.3 [51.3 … 69.2] | +23.3 [14.5 … 32.5], p 0.0001 | +5.8 [-2.5 … 14.4], p 0.2673 |
+| >512K | 40 (33) | 51.3 [33.3 … 69.2] | 35.0 [18.4 … 52.8] | 7.5 [0.0 … 16.2] | +15.4 [-2.6 … 34.2], p 0.1833 | +43.6 [23.7 … 63.4], p 0.0002 |
 

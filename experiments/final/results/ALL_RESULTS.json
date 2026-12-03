@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-03",
- "commit": "164c66a",
+ "commit": "7147327",
  "version": "v3",
  "part_a": {
   "final-report": {
@@ -30977,11 +30977,11 @@
    "not_answered": 39,
    "no_verdict": 0,
    "by_history": {
+    "SW": 1,
     "B": 4,
     "ICE2": 2,
-    "LAP": 1,
     "A": 1,
-    "SW": 1
+    "LAP": 1
    },
    "passages": 40,
    "entries": 16,
@@ -34745,6 +34745,526 @@
     "tokens": 6710,
     "acc": 0.3353,
     "per_correct": 20013
+   }
+  }
+ },
+ "intervals": {
+  "beam": {
+   "100K": {
+    "conditions": {
+     "bare_vector": {
+      "n": 399,
+      "conversations": 20,
+      "mean": 0.776,
+      "ci95": [
+       0.7592,
+       0.7917
+      ]
+     },
+     "full_default": {
+      "n": 399,
+      "conversations": 20,
+      "mean": 0.7444,
+      "ci95": [
+       0.7246,
+       0.7634
+      ]
+     },
+     "long_context": {
+      "n": 400,
+      "conversations": 20,
+      "mean": 0.7697,
+      "ci95": [
+       0.7518,
+       0.7869
+      ]
+     }
+    },
+    "ice_minus": {
+     "bare_vector": {
+      "n": 399,
+      "diff": -0.0316,
+      "ci95": [
+       -0.048,
+       -0.0154
+      ]
+     },
+     "long_context": {
+      "n": 399,
+      "diff": -0.0247,
+      "ci95": [
+       -0.0456,
+       -0.0021
+      ]
+     }
+    }
+   },
+   "500K": {
+    "conditions": {
+     "bare_vector": {
+      "n": 99,
+      "conversations": 5,
+      "mean": 0.7437,
+      "ci95": [
+       0.6988,
+       0.7952
+      ]
+     },
+     "full_default": {
+      "n": 100,
+      "conversations": 5,
+      "mean": 0.7263,
+      "ci95": [
+       0.7011,
+       0.7519
+      ]
+     },
+     "long_context": {
+      "n": 99,
+      "conversations": 5,
+      "mean": 0.4805,
+      "ci95": [
+       0.4051,
+       0.559
+      ]
+     }
+    },
+    "ice_minus": {
+     "bare_vector": {
+      "n": 99,
+      "diff": -0.0201,
+      "ci95": [
+       -0.0504,
+       0.0118
+      ]
+     },
+     "long_context": {
+      "n": 99,
+      "diff": 0.2496,
+      "ci95": [
+       0.1533,
+       0.3283
+      ]
+     }
+    }
+   }
+  },
+  "distance": {
+   "synthetic (S1–S7, S9)": {
+    "<32K": {
+     "questions": 601,
+     "families": 462,
+     "acc": {
+      "full_default": {
+       "n": 598,
+       "acc": 0.9365,
+       "ci95": [
+        0.9152,
+        0.9557
+       ]
+      },
+      "bare_vector": {
+       "n": 600,
+       "acc": 0.8967,
+       "ci95": [
+        0.8711,
+        0.9203
+       ]
+      },
+      "long_context": {
+       "n": 597,
+       "acc": 0.8978,
+       "ci95": [
+        0.8729,
+        0.9213
+       ]
+      },
+      "recent_only": {
+       "n": 599,
+       "acc": 0.2972,
+       "ci95": [
+        0.2568,
+        0.3387
+       ]
+      }
+     },
+     "ice_minus": {
+      "bare_vector": {
+       "n": 597,
+       "diff": 0.0402,
+       "ci95": [
+        0.0176,
+        0.0634
+       ],
+       "p_sign_flip": 0.0009
+      },
+      "long_context": {
+       "n": 594,
+       "diff": 0.0387,
+       "ci95": [
+        0.0146,
+        0.0635
+       ],
+       "p_sign_flip": 0.0032
+      }
+     }
+    },
+    "32K-128K": {
+     "questions": 373,
+     "families": 341,
+     "acc": {
+      "full_default": {
+       "n": 373,
+       "acc": 0.9383,
+       "ci95": [
+        0.913,
+        0.9617
+       ]
+      },
+      "bare_vector": {
+       "n": 372,
+       "acc": 0.9435,
+       "ci95": [
+        0.9197,
+        0.9653
+       ]
+      },
+      "long_context": {
+       "n": 370,
+       "acc": 0.9378,
+       "ci95": [
+        0.9112,
+        0.9624
+       ]
+      },
+      "recent_only": {
+       "n": 373,
+       "acc": 0.1367,
+       "ci95": [
+        0.1029,
+        0.172
+       ]
+      }
+     },
+     "ice_minus": {
+      "bare_vector": {
+       "n": 372,
+       "diff": -0.0054,
+       "ci95": [
+        -0.0295,
+        0.0187
+       ],
+       "p_sign_flip": 0.8167
+      },
+      "long_context": {
+       "n": 370,
+       "diff": 0.0027,
+       "ci95": [
+        -0.0219,
+        0.0293
+       ],
+       "p_sign_flip": 1.0
+      }
+     }
+    },
+    "128K-512K": {
+     "questions": 75,
+     "families": 69,
+     "acc": {
+      "full_default": {
+       "n": 75,
+       "acc": 0.8533,
+       "ci95": [
+        0.76,
+        0.9333
+       ]
+      },
+      "bare_vector": {
+       "n": 74,
+       "acc": 0.9189,
+       "ci95": [
+        0.8421,
+        0.9861
+       ]
+      },
+      "long_context": {
+       "n": 73,
+       "acc": 0.7123,
+       "ci95": [
+        0.6104,
+        0.8143
+       ]
+      },
+      "recent_only": {
+       "n": 75,
+       "acc": 0.0133,
+       "ci95": [
+        0.0,
+        0.0417
+       ]
+      }
+     },
+     "ice_minus": {
+      "bare_vector": {
+       "n": 74,
+       "diff": -0.0676,
+       "ci95": [
+        -0.1389,
+        0.0
+       ],
+       "p_sign_flip": 0.1258
+      },
+      "long_context": {
+       "n": 73,
+       "diff": 0.1507,
+       "ci95": [
+        0.0435,
+        0.2533
+       ],
+       "p_sign_flip": 0.0131
+      }
+     }
+    },
+    ">512K": {
+     "questions": 0,
+     "families": 0,
+     "acc": {},
+     "ice_minus": {}
+    }
+   },
+   "private (A, SW, LAP, ICE2, B)": {
+    "<32K": {
+     "questions": 12,
+     "families": 10,
+     "acc": {
+      "full_default": {
+       "n": 12,
+       "acc": 0.8333,
+       "ci95": [
+        0.6364,
+        1.0
+       ]
+      },
+      "bare_vector": {
+       "n": 12,
+       "acc": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ]
+      },
+      "long_context": {
+       "n": 12,
+       "acc": 0.9167,
+       "ci95": [
+        0.7692,
+        1.0
+       ]
+      },
+      "recent_only": {
+       "n": 12,
+       "acc": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "ice_minus": {
+      "bare_vector": {
+       "n": 12,
+       "diff": -0.1667,
+       "ci95": [
+        -0.3636,
+        0.0
+       ],
+       "p_sign_flip": 0.5026
+      },
+      "long_context": {
+       "n": 12,
+       "diff": -0.0833,
+       "ci95": [
+        -0.2727,
+        0.0
+       ],
+       "p_sign_flip": 1.0
+      }
+     }
+    },
+    "32K-128K": {
+     "questions": 149,
+     "families": 140,
+     "acc": {
+      "full_default": {
+       "n": 147,
+       "acc": 0.6735,
+       "ci95": [
+        0.5946,
+        0.75
+       ]
+      },
+      "bare_vector": {
+       "n": 149,
+       "acc": 0.604,
+       "ci95": [
+        0.5238,
+        0.6824
+       ]
+      },
+      "long_context": {
+       "n": 148,
+       "acc": 0.6892,
+       "ci95": [
+        0.6122,
+        0.7635
+       ]
+      },
+      "recent_only": {
+       "n": 149,
+       "acc": 0.047,
+       "ci95": [
+        0.0137,
+        0.0822
+       ]
+      }
+     },
+     "ice_minus": {
+      "bare_vector": {
+       "n": 147,
+       "diff": 0.068,
+       "ci95": [
+        -0.014,
+        0.1528
+       ],
+       "p_sign_flip": 0.1526
+      },
+      "long_context": {
+       "n": 146,
+       "diff": -0.0137,
+       "ci95": [
+        -0.0903,
+        0.0685
+       ],
+       "p_sign_flip": 0.8655
+      }
+     }
+    },
+    "128K-512K": {
+     "questions": 121,
+     "families": 103,
+     "acc": {
+      "full_default": {
+       "n": 121,
+       "acc": 0.6612,
+       "ci95": [
+        0.5702,
+        0.75
+       ]
+      },
+      "bare_vector": {
+       "n": 120,
+       "acc": 0.4333,
+       "ci95": [
+        0.3417,
+        0.5254
+       ]
+      },
+      "long_context": {
+       "n": 121,
+       "acc": 0.6033,
+       "ci95": [
+        0.5126,
+        0.6917
+       ]
+      },
+      "recent_only": {
+       "n": 121,
+       "acc": 0.0331,
+       "ci95": [
+        0.0079,
+        0.0678
+       ]
+      }
+     },
+     "ice_minus": {
+      "bare_vector": {
+       "n": 120,
+       "diff": 0.2333,
+       "ci95": [
+        0.1452,
+        0.3248
+       ],
+       "p_sign_flip": 0.0001
+      },
+      "long_context": {
+       "n": 121,
+       "diff": 0.0579,
+       "ci95": [
+        -0.0254,
+        0.1441
+       ],
+       "p_sign_flip": 0.2673
+      }
+     }
+    },
+    ">512K": {
+     "questions": 40,
+     "families": 33,
+     "acc": {
+      "full_default": {
+       "n": 39,
+       "acc": 0.5128,
+       "ci95": [
+        0.3333,
+        0.6923
+       ]
+      },
+      "bare_vector": {
+       "n": 40,
+       "acc": 0.35,
+       "ci95": [
+        0.1842,
+        0.5278
+       ]
+      },
+      "long_context": {
+       "n": 40,
+       "acc": 0.075,
+       "ci95": [
+        0.0,
+        0.1622
+       ]
+      },
+      "recent_only": {
+       "n": 40,
+       "acc": 0.025,
+       "ci95": [
+        0.0,
+        0.0811
+       ]
+      }
+     },
+     "ice_minus": {
+      "bare_vector": {
+       "n": 39,
+       "diff": 0.1538,
+       "ci95": [
+        -0.0256,
+        0.3421
+       ],
+       "p_sign_flip": 0.1833
+      },
+      "long_context": {
+       "n": 39,
+       "diff": 0.4359,
+       "ci95": [
+        0.2368,
+        0.6341
+       ],
+       "p_sign_flip": 0.0002
+      }
+     }
+    }
    }
   }
  }

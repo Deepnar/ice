@@ -1620,11 +1620,13 @@ def main():
     body += reader_checks.dated_markdown(me, dated) + reader_checks.everyday_markdown(me, everyday)
     prog, perc = reader_checks.token_progress(me), reader_checks.tokens_per_correct(me, c2)
     body += reader_checks.token_markdown(me, prog, perc)
+    missed = reader_checks.intervals(me)
+    body += reader_checks.intervals_markdown(me, missed)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "ALL_RESULTS.md").write_text("\n".join(body) + "\n")
     (OUT / "ALL_RESULTS.json").write_text(json.dumps(dict(
         generated=date.today().isoformat(), commit=commit, version="v3",
-        part_a={n: j for n, (_, j) in reports.items()}, part_b=b, part_c=c, part_d=d, datasets=datasets(), synthetic_generation=gen, memory_system_runs=runs, locomo_answer_length=la, local_answerer=loc, locomo_short=ls, locomo_short_zep=lz, locomo_short_zep4omini=lo, official_checks=oc, local_2k=l2, cloud_2k=c2, reader_checks=rc, classifier_overlap=overlap, dated_baselines=dated, everyday=everyday, token_progress=prog, tokens_per_correct=perc), indent=1, ensure_ascii=False) + "\n")
+        part_a={n: j for n, (_, j) in reports.items()}, part_b=b, part_c=c, part_d=d, datasets=datasets(), synthetic_generation=gen, memory_system_runs=runs, locomo_answer_length=la, local_answerer=loc, locomo_short=ls, locomo_short_zep=lz, locomo_short_zep4omini=lo, official_checks=oc, local_2k=l2, cloud_2k=c2, reader_checks=rc, classifier_overlap=overlap, dated_baselines=dated, everyday=everyday, token_progress=prog, tokens_per_correct=perc, intervals=missed), indent=1, ensure_ascii=False) + "\n")
     print(OUT / "ALL_RESULTS.md")
 
 
