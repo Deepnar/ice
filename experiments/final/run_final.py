@@ -634,8 +634,10 @@ def dated_stages():
     """Plain vector search and long context with the dates ICE's pieces carry (maintainer 2026-12-03; post-FINAL,
     exploratory; pre-registration revision 33; experiments/final/dated_baselines.py). Reads are local (no model); Muse
     1.2 answers; Muse 1.3 grades verdicts only, LoCoMo and LongMemEval by their own graders as in FINAL. LSREP first,
-    then LongMemEval, then LoCoMo. New folders only."""
+    then LongMemEval, then LoCoMo. New folders only. Revision 38: S8 too (its asks join the four-point union beside S1),
+    and LSREP's dated answers are graded in full, as every observation of the union is."""
     script, run = "experiments/final/dated_baselines.py", ROOT / "logs/final-run-main"
+    lsrep_h = (*LOCAL_RUN, "S8")
     locomo = tuple(f"LOCOMO-{sid}" for sid in ("conv-26", "conv-30", "conv-41", "conv-42", "conv-43", "conv-44", "conv-47",
                                                "conv-48", "conv-49", "conv-50"))
     folder = lambda h: "lme-dated" if h == "LME" else f"local-read-dated-{h}"
@@ -645,11 +647,11 @@ def dated_stages():
     planned = lambda h: max(1, len(list((run / folder(h) / "units").glob("*/*.json"))))
     reads = [Once(f"read-dated-{h}", f"dated prompts {h}", [run / folder(h) / "report.json"],
                   (lambda h=h: subprocess.run([sys.executable, script, "--history", h], cwd=ROOT, check=True)))
-             for h in (*LOCAL_RUN, "LME", *locomo)]
+             for h in (*lsrep_h, "LME", *locomo)]
     answers = lambda hs: [Z.Answers(h, key=f"cloud-dated-answers-{h}", title=f"dated baselines answered by Muse 1.2 {h}",
                                     units_key=folder(h), needs=("dated-read",), planned=planned(h), conditions=conds(h)) for h in hs]
     lsrep = [grade_stage(h, judge="muse", units=folder(h), answers_dir=f"cloud-dated-answers-{h}", key=f"grade-dated-{h}",
-                         verdicts_only=True, replay=False, needs=(f"cloud-dated-answers-{h}",)) for h in LOCAL_RUN]
+                         replay=False, needs=(f"cloud-dated-answers-{h}",)) for h in lsrep_h]
     lme = [FinalGrade("grade-dated-LME", "grade dated LongMemEval-S (Muse 1.3)",
                       lambda ctx, out: ["experiments/z2/oracle.py", "grade", "--dataset", "s",
                                         "--units", str(Z._rel(ctx.dir / "lme-dated")),
@@ -659,7 +661,7 @@ def dated_stages():
     for g, h in zip(loc, locomo):
         g.needs = (f"cloud-dated-answers-{h}",)
     out = [Group("dated-read", "dated baselines: FINAL's reads with ICE's stamps (local, no model)", reads, "files")]
-    every = (*LOCAL_RUN, "LME", *locomo)
+    every = (*lsrep_h, "LME", *locomo)
     local = lambda key, what, outputs, flag: [Once(f"{key}-{h}", f"{what} {h}", [outputs(h)], (lambda h=h: subprocess.run(
         [sys.executable, script, "--history", h, flag], cwd=ROOT, check=True))) for h in every]
     # time questions first (maintainer 2026-12-03): vector search only, a few dollars; the full run starts from these answers
@@ -669,7 +671,7 @@ def dated_stages():
            or json.loads((run / tfolder(h) / "report.json").read_text())["units"]]          # a history with no time question has nothing
     tneed = lambda h: (f"cloud-dated-time-answers-{h}",)
     tgrades = [grade_stage(h, judge="muse", units=tfolder(h), answers_dir=f"cloud-dated-time-answers-{h}", key=f"grade-dated-time-{h}",
-                           verdicts_only=True, replay=False, needs=tneed(h)) for h in has if h in LOCAL_RUN]
+                           verdicts_only=True, replay=False, needs=tneed(h)) for h in has if h in lsrep_h]
     tgrades += [FinalGrade("grade-dated-time-LME", "grade dated LongMemEval-S, time questions (Muse 1.3)",
                            lambda ctx, o: ["experiments/z2/oracle.py", "grade", "--dataset", "s", "--units",
                                            str(Z._rel(ctx.dir / tfolder("LME"))), "--answers",
@@ -688,7 +690,7 @@ def dated_stages():
                   needs=("dated-time-answers",)),
             Group("dated-seed", "dated baselines: the full run starts from the time questions' answers (local)",
                   local("dated-seed", "seed", lambda h: run / f"dated-seed-{h}.json", "--seed"), "files", needs=("dated-read",))]
-    for tag, what, hs, grades in (("lsrep", "LSREP", LOCAL_RUN, lsrep), ("lme", "LongMemEval-S", ("LME",), lme),
+    for tag, what, hs, grades in (("lsrep", "LSREP", lsrep_h, lsrep), ("lme", "LongMemEval-S", ("LME",), lme),
                                   ("locomo", "LoCoMo", locomo, loc)):
         out += [Group(f"dated-answers-{tag}", f"dated baselines, {what}: answers by Muse 1.2 (cloud, Go)", answers(hs),
                       "answers", needs=("dated-seed",)),
