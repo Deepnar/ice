@@ -785,7 +785,8 @@ def lsrep4p_stages():
                                replay=False, needs=(f"cloud-answers-v30k-{h}",))]
     return [Group("lsrep4p-prep", "four points: asks and keys (local, no model)", prep, "files"),
             Group("lsrep4p-check", "four points: private keys checked (cloud, Go)", check, "files", needs=("lsrep4p-prep",)),
-            Group("lsrep4p-read", "four points and vector 30K: reads (local, GPU)", local, "files", needs=("lsrep4p-prep",)),
+            Group("lsrep4p-read", "four points and vector 30K: reads (local, GPU)", local, "files",
+                  needs=("lsrep4p-prep", "lsrep4p-check")),
             Group("lsrep4p-answers", "four points: answers by Muse 1.2 (cloud, Go)", answers_4p, "answers", needs=("lsrep4p-read",)),
             Group("v30k-answers", "vector 30K on FINAL's asks: answers by Muse 1.2 (cloud, Go)", answers_30k, "answers",
                   needs=("lsrep4p-read",)),
@@ -802,7 +803,7 @@ def real_stages(limit=None):
     for k in REAL:
         replay = FinalReplay(k, limit)
         read = FinalRead(k, ROOT / f"logs/final-fourpoint/{k}/asks-union.json", replay, preset="final_main")
-        read.needs = (replay.key, f"check-4p-{k}")
+        read.needs = (replay.key, "real-prep")       # the six's four points made and their keys checked
         out += [replay, read]
     return out
 

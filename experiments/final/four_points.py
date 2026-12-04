@@ -24,6 +24,7 @@ An ask id is FINAL's form `family@checkpoint#P` with P the point (25, 50, 75, 10
 """
 import argparse
 import json
+import shutil
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -78,10 +79,11 @@ def schedule(asks, pts, n):
         for share, cp in pts.items():
             if cp < first:
                 continue
-            if any(c == cp and a["question"] == words for c, a in seen):
-                reused[share].append((fam, "asked there"))
+            there = [a for c, a in seen if c == cp and a["question"] == words]
+            if there:
+                reused[share].append((fam, "asked there", there[0]["id"]))
             elif cp - first <= NEAR * n:
-                reused[share].append((fam, "first asked just before"))
+                reused[share].append((fam, "first asked just before", seen[0][1]["id"]))
             else:
                 new.append((share, cp, fam))
     return new, reused
@@ -143,7 +145,12 @@ def check(history):
     fams, by_id, _ = private_keys(history)
     originals = L.load_history(history)
     d = ROOT / PRIVATE_QUESTIONS[history] / history
-    index = Q.passage_index(originals, cache=d / ("passages-index.npz" if (d / "passages-index.npz").exists() else "originals-index.npz"))
+    # the passage index in this folder, started from the grader's own copy (same passages, same encoder): FINAL's files
+    # are never written to
+    cache = OUT / history / "passages-index.npz"
+    if not cache.exists() and (RUN / f"grade-{history}" / "claim-passages.npz").exists():
+        shutil.copyfile(RUN / f"grade-{history}" / "claim-passages.npz", cache)
+    index = Q.passage_index(originals, cache=cache)
     models = {r: (generator(r).generate, metadata(r)) for r in ("mimo", "deepseek")}
     facts = [o for o in occ if not o.get("needs_search")]
     W.audit(history, list(fams.values()), facts, by_id, originals, index, OUT, models=models, verifier="mimo")
@@ -251,6 +258,11 @@ def build(history):
         (out / "occurrences-union.json").write_text(json.dumps(
             chain + [o for o in occurrences if f"{o['family']}@{o['checkpoint_turn']}#{o['repeat_index']}" in released_keys],
             ensure_ascii=False, indent=1) + "\n")
+    # which ask is each family's observation at each point: a FINAL ask that stands for it, or the new one
+    (out / "points-map.json").write_text(json.dumps(
+        {s: {**{fam: ask for fam, _, ask in reused.get(s, [])},
+             **{o["family"]: f"{o['family']}@{o['checkpoint_turn']}#{o['repeat_index']}" for o in occurrences if o["repeat_index"] == s}}
+         for s in SHARES}, indent=1) + "\n")
     report = dict(policy=POLICY, history=history, turns=n, points=pts, families=len(asks),
                   final_asks=sum(len(v) for v in asks.values()), new_asks=len(occurrences),
                   new_by_point={s: sum(1 for o in occurrences if o["repeat_index"] == s) for s in SHARES},
@@ -272,6 +284,9 @@ def main():
         parser.error("--history or --all")
     for h in (HISTORIES if args.all else (args.history,)):
         if args.command == "check" and h not in PRIVATE_QUESTIONS:
+            continue
+        if h in REAL and not (ROOT / PRIVATE_QUESTIONS[h] / h / "asks.json").exists():
+            print(json.dumps(dict(history=h, skipped="no reviewed questions yet (asks.json)")), flush=True)
             continue
         print(json.dumps(check(h) if args.command == "check" else build(h)), flush=True)
     return 0
