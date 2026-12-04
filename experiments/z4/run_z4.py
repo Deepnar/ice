@@ -49,7 +49,10 @@ CUT, REQUEST = re.compile(r"truncated = 1\b"), re.compile(r"slot\s+release:")
 
 
 def asks_path(history):
-    """The asks file FINAL read for the history (B's sealed FINAL asks; the rest as registered)."""
+    """The asks file FINAL read for the history (B's sealed FINAL asks; the rest as registered; the six people: both
+    question sets together, revision 38)."""
+    if history in F.REAL:
+        return ROOT / f"logs/final-fourpoint/{history}/asks-union.json"
     return ROOT / "logs/final-questions/B/asks.json" if history == "B" else HISTORIES[history].path("asks")
 
 
@@ -143,6 +146,8 @@ class Z4Search(F.Baseline):
             recorder.kill()
             raise RuntimeError(f"token recorder did not start (said {port!r})")
         os.environ["Z4_OLLAMA"] = f"http://127.0.0.1:{port}"     # lsrep.py points its system here
+        if self.history in F.REAL:                               # revision 38: every session end's store kept
+            os.environ["Z4_KEEP_CHECKPOINTS"] = "1"
         with open(log, "a") as sink:
             tail = subprocess.Popen(["journalctl", "-u", "ollama", "-f", "-o", "cat", "--since", "now"],
                                     stdout=sink, stderr=subprocess.STDOUT)
@@ -150,6 +155,7 @@ class Z4Search(F.Baseline):
                 return super().run(ctx)
             finally:
                 os.environ.pop("Z4_OLLAMA", None)
+                os.environ.pop("Z4_KEEP_CHECKPOINTS", None)
                 tail.terminate()
                 tail.wait(timeout=30)
                 recorder.terminate()
@@ -204,12 +210,15 @@ class Z4Wrap(F.Baseline):
                 "--ice-units", str(self.read())] + (["--limit", str(self.limit)] if self.limit else [])
 
 
-def grade(system, history, limit=None):
+def grade(system, history, limit=None, tag="", occurrences=None):
     """grade.py on a system's answers, with the history's own references — no ICE replay or audit.
-    A slice (*limit*) is the trial GRADE_CHECKED waits for, so it grades; the full run waits."""
+    A slice (*limit*) is the trial GRADE_CHECKED waits for, so it grades; the full run waits. *tag* "4p": the four
+    points' asks (revision 38), graded against their own keys (*occurrences*)."""
     rel = lambda path: str(Z._rel(path))
-    refs = F.references(history)
-    units, answers = f"local-z4-wrap-{system}-{history}", f"cloud-answers-z4-{system}-{history}"
+    refs = dict(F.references(history))
+    if occurrences:
+        refs["questions"] = ["--occurrences", rel(occurrences)]
+    units, answers = f"local-z4-wrap{tag}-{system}-{history}", f"cloud-answers-z4{tag}-{system}-{history}"
 
     def args(ctx, out):
         return ["experiments/z2/grade.py", "--history", history, "--units", rel(ctx.dir / units),
@@ -218,9 +227,119 @@ def grade(system, history, limit=None):
                 # the no-memory controls: compared with FINAL's recent-only replies, as ICE's are
                 "--baseline-units", rel(FINAL_RUN / f"local-read-{history}"),
                 "--baseline-answers", rel(FINAL_RUN / f"cloud-answers-{history}"), "--out", rel(out)]
-    return F.FinalGrade(f"grade-z4-{system}-{history}", f"grade Z4 {system} {history}", args, (answers,),
+    return F.FinalGrade(f"grade-z4{tag}-{system}-{history}", f"grade Z4{tag} {system} {history}", args, (answers,),
                         waits=lambda: [] if GRADE_CHECKED or limit else
                         ["GRADE_CHECKED in experiments/z4/run_z4.py — grade.py shown on a non-ICE condition by a slice trial"])
+
+
+# Revision 38: Mem0, A-Mem and Graphiti at the four points of the old histories, from stores rebuilt as they stood
+# there (experiments/final/baselines/points.py), used only where the rebuild returns FINAL's saved searches.
+POINTS_MATCH = 0.98                     # share of FINAL's saved pieces the rebuilt stores must return identically
+
+
+class Z4PointsVerify(F.Baseline):
+    """The rebuilt store at every FINAL checkpoint with saved searches: the same hits?"""
+
+    SCRIPT, phase = "points.py", "verify"
+
+    def __init__(self, system, history):
+        Z.Stage.__init__(self, key=f"local-z4-verify-{system}-{history}", title=f"Z4 {system} {history}: rebuilt stores checked",
+                         needs=(f"local-z4-search-{system}-{history}",), unit="files", estimate=60.0)
+        self.system, self.history = system, history
+
+    def total(self, ctx):
+        return 1
+
+    def done(self, ctx):
+        return int((self.out(ctx) / "verify.json").exists())
+
+    def complete(self, ctx):
+        return self.done(ctx) == 1
+
+    def args(self, ctx):
+        return ["--history", self.history]
+
+
+class Z4PointsSearch(F.Baseline):
+    """The four points' asks searched on the store rebuilt at each point."""
+
+    SCRIPT, phase = "points.py", "search"
+
+    def __init__(self, system, history):
+        Z.Stage.__init__(self, key=f"local-z4-search4p-{system}-{history}", title=f"Z4 {system} {history}: four points",
+                         needs=(f"local-z4-verify-{system}-{history}", f"prep-4p-{history}"), unit="questions", estimate=20.0)
+        self.system, self.history = system, history
+
+    def asks(self):
+        return ROOT / f"logs/final-fourpoint/{self.history}/asks.json"
+
+    def total(self, ctx):
+        return len(json.loads(self.asks().read_text())) if self.asks().exists() else 0
+
+    def done(self, ctx):
+        return len(list((self.out(ctx) / "instances" / self.history / "hits").glob("*.json")))
+
+    def complete(self, ctx):
+        return (self.out(ctx) / "instances" / self.history / "done.json").exists()
+
+    def missing(self, ctx):
+        v = ctx.dir / f"local-z4-verify-{self.system}-{self.history}" / "verify.json"
+        if not v.exists():
+            return [f"{Z._rel(v)} (the rebuild check)"]
+        r = json.loads(v.read_text())
+        share = r["identical_pieces"] / max(1, r["pieces"])
+        return [] if share >= POINTS_MATCH else [f"rebuilt {self.system} {self.history} returns {share:.3f} of FINAL's pieces (< {POINTS_MATCH}): not used"]
+
+    def args(self, ctx):
+        return ["--history", self.history, "--asks", str(self.asks())]
+
+
+class Z4PointsWrap(Z4Wrap):
+    """The four points' hits in FINAL's recent_only frame, from the four points' own read (local-read-4p-<h>)."""
+
+    def __init__(self, system, history):
+        Z.Stage.__init__(self, key=f"local-z4-wrap4p-{system}-{history}", title=f"Z4 {system} {history}: four points wrapped",
+                         needs=(f"local-z4-search4p-{system}-{history}", f"local-read-4p-{history}"), unit="questions", estimate=1.0)
+        self.system, self.history, self.limit = system, history, None
+
+    def read(self):
+        return FINAL_RUN / f"local-read-4p-{self.history}"
+
+    def asks(self):
+        return ROOT / f"logs/final-fourpoint/{self.history}/asks.json"
+
+    def total(self, ctx):
+        return len(json.loads(self.asks().read_text())) if self.asks().exists() else 0
+
+    def args(self, ctx):
+        return ["--history", self.history, "--asks", str(self.asks()),
+                "--search", str(ctx.dir / f"local-z4-search4p-{self.system}-{self.history}"), "--ice-units", str(self.read())]
+
+
+def z4_points_stages():
+    local, cloud = [], []
+    for system in SYSTEMS:
+        for h in F.FOURPOINT:
+            wrap = Z4PointsWrap(system, h)
+            local += [Z4PointsVerify(system, h), Z4PointsSearch(system, h), wrap]
+            cloud += [Z.Answers(f"z4-{system}-{h}", key=f"cloud-answers-z44p-{system}-{h}", title=f"answers Z4 four points {system} {h}",
+                                units_key=wrap.key, needs=(wrap.key,), planned=200),
+                      grade(system, h, tag="4p", occurrences=ROOT / f"logs/final-fourpoint/{h}/occurrences.json")]
+    return local + cloud
+
+
+def z4_real_stages():
+    """The six people (revisions 36 + 38) through each system from scratch, both question sets searched during the
+    ingest, every session end's store kept."""
+    local, cloud = [], []
+    for system in SYSTEMS:
+        for k in F.REAL:
+            search, wrap = Z4Search(system, k), Z4Wrap(system, k)
+            local += [search, wrap]
+            cloud += [Z.Answers(f"z4-{system}-{k}", key=f"cloud-answers-z4-{system}-{k}", title=f"answers Z4 {system} {k}",
+                                units_key=wrap.key, needs=(wrap.key,), planned=max(1, len(searched(k)))),
+                      grade(system, k, occurrences=ROOT / f"logs/final-fourpoint/{k}/occurrences-union.json")]
+    return local + cloud
 
 
 def z4_stages(limit=None):
@@ -235,7 +354,7 @@ def z4_stages(limit=None):
                                 title=f"answers Z4 {system} {h}", units_key=wrap.key, needs=(wrap.key,),
                                 planned=max(1, len(searched(h, limit)))),
                       grade(system, h, limit)]
-    return out + local + cloud
+    return out + local + cloud + z4_points_stages() + z4_real_stages()
 
 
 # Lanes (2026-11-22): each system's histories in two halves of near-equal turns (3,418 and 3,451 of

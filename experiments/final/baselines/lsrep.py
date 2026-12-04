@@ -275,6 +275,10 @@ def ollama_up():
         return False
 
 
+# Revision 38 (maintainer 2026-12-04): Z4 kept one store per history, overwritten at each session end, so a past
+# checkpoint could only be rebuilt (points.py). With Z4_KEEP_CHECKPOINTS=1 every session end's store is also copied
+# to <instance>/checkpoints/cp-<turn>/ and never overwritten. Off by default: a finished run is unchanged.
+KEEP_CHECKPOINTS = os.environ.get("Z4_KEEP_CHECKPOINTS") == "1"
 MARK = "z4-progress.json"                              # written LAST into a snapshot: present = complete
 
 
@@ -343,6 +347,11 @@ class Store:
         tmp.replace(snap)
         if old.exists():
             shutil.rmtree(old)
+        if KEEP_CHECKPOINTS:                       # revision 38: the store as it stood at every session end, kept
+            kept_copy = self.d / "checkpoints" / f"cp-{turn}"
+            if not kept_copy.exists():
+                shutil.copytree(snap, kept_copy.with_name(kept_copy.name + ".tmp"))
+                kept_copy.with_name(kept_copy.name + ".tmp").replace(kept_copy)
         if self.system not in IN_MEMORY:
             await self.open()
             self.carry(kept)

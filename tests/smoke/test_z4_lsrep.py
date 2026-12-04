@@ -233,8 +233,11 @@ def test_the_runner_and_the_loop_agree_on_model_and_window():
 def test_one_system_through_every_history_shortest_first_and_grading_waits_until_checked():
     Z4 = runner()
     stages = Z4.z4_stages()
-    searches = [s for s in stages if s.key.startswith("local-z4-search-")]
+    searches = [s for s in stages if s.key.startswith("local-z4-search-") and s.history in Z4.HISTORY_ORDER]
     assert [s.system for s in searches] == [s for s in Z4.SYSTEMS for _ in Z4.HISTORY_ORDER]
+    # revision 38: the six people come after FINAL's histories, each kept at every session end
+    real = [s for s in stages if s.key.startswith("local-z4-search-") and s.history in Z4.F.REAL]
+    assert len(real) == len(Z4.SYSTEMS) * len(Z4.F.REAL) and stages.index(searches[-1]) < stages.index(real[0])
     turns = [Z4.HISTORIES[h].turns for h in Z4.HISTORY_ORDER]
     assert turns == sorted(turns) and set(Z4.HISTORY_ORDER) == set(Z4.F.PRIVATE) | set(Z4.SYNTHETIC)
     assert all(s.SCRIPT == "lsrep.py" for s in stages if isinstance(s, (Z4.Z4Search, Z4.Z4Wrap)))
@@ -322,11 +325,12 @@ def test_z4s_local_and_cloud_parts_split_every_stage_once():
     every = [s.key for s in R.z4_stages()]
     local, cloud = P.keys("local"), P.keys("cloud")
     assert sorted(local + cloud) == sorted(every) and not set(local) & set(cloud)
-    assert all(k.startswith(("cloud-answers-z4-", "grade-z4-")) for k in cloud)
+    assert all(k.startswith(("cloud-answers-z4-", "grade-z4-", "cloud-answers-z44p-", "grade-z44p-")) for k in cloud)
+    assert any(k.startswith("local-z4-verify-") for k in local) and any(k.startswith("local-z4-search4p-") for k in local)
     assert "prep-z4-model" in local and any(k.startswith("local-z4-search-") for k in local)
 
 
-def test_a_memory_systems_controls_are_compared_with_finals_recent_only_replies(tmp_path):
+def test_a_memory_systems_controls_are_compared_with_finals_recent_only_replies(tmp_path, monkeypatch):
     # Z4: a system's folder holds only its own replies — without FINAL's recent-only control replies
     # the no-memory controls found nothing to compare and came out empty (found 2026-11-14)
     import json
@@ -345,6 +349,9 @@ def test_a_memory_systems_controls_are_compared_with_finals_recent_only_replies(
     final = folder(tmp_path / "final", "recent_only", "plain reply")
     (tmp_path / "occ.json").write_text("[]")
     occ = tmp_path / "occ.json"
+    # since e202ee4 the grader fills quotes from the history's own text; "X" has none (no question here needs it)
+    import experiments.z2.ledger as L
+    monkeypatch.setattr(L, "load_history", lambda history: [])
     contexts = G.load(*system, None, "X", occurrences=occ)
     base = G.baseline_controls(final, None, "X", occ)
     assert [c[0]["condition"] for c in base] == ["recent_only"]
