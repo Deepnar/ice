@@ -100,12 +100,14 @@ def vector_stages(recent, saved, question, stamp, count, *, undated_2k):
     return {c: stage_of(messages_of(recent, chosen, question), b, chosen, count) for c, (chosen, b) in made.items()}
 
 
-def build(history):
+def build(history, source=None):
+    """*source*: a read folder other than FINAL's own (revision 38's four points: local-read-4p-<history>)."""
     from experiments.z2 import read_passes as R
     from experiments.z2.ledger import load_history
     from src.memory import tokens
     count = functools.lru_cache(maxsize=200_000)(tokens.count)
-    src, out = RUN / f"local-read-{history}", RUN / f"local-read-dated-{history}"
+    src = RUN / (source or f"local-read-{history}")
+    out = RUN / src.name.replace("local-read-", "local-read-dated-", 1)
     originals = load_history(history)
     from experiments.z2 import clock
     clock_times = clock.table(history, originals)["turn_times"]
@@ -238,10 +240,11 @@ def main():
     parser.add_argument("--history", required=True)
     parser.add_argument("--time", action="store_true", help="copy the time questions' vector units apart")
     parser.add_argument("--seed", action="store_true", help="start the full run from the time questions' answers")
+    parser.add_argument("--source", help="a read folder other than FINAL's (revision 38: local-read-4p-<history>)")
     args = parser.parse_args()
     history = args.history
     print(json.dumps(time_only(history) if args.time else seed(history) if args.seed else
-                     build_lme() if history == "LME" else build(history)))
+                     build_lme() if history == "LME" else build(history, args.source)))
     return 0
 
 

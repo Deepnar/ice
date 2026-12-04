@@ -712,14 +712,155 @@ def muse_official_stages():
                         call("locomo-j", "--setup", "final"))], "files")]
 
 
+FOURPOINT = (*PRIVATE, "S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9")
+FOURPOINT_CONDITIONS = ("full_default", "bare_dated", "long_dated", "bare_dated_b30000")
+
+
+class FourPointRead(FinalRead):
+    """Revision 38: the four points' asks read from FINAL's own replay checkpoints, under FINAL's main conditions."""
+
+    def __init__(self, history, replay):
+        super().__init__(history, ROOT / f"logs/final-fourpoint/{history}/asks.json", replay, preset="final_main")
+        self.key, self.title = f"local-read-4p-{history}", f"read passes {history}, four points"
+        self.needs = (f"prep-4p-{history}",)
+
+
+def lsrep4p_assemble(history):
+    """One units folder per history for the four points: ICE's own read, the dated vector and long context
+    (dated_baselines over the four points' read) and the fixed-budget vector (vector_fixed), as answered and graded."""
+    run = ROOT / "logs/final-run-main"
+    parts = {"full_default": run / f"local-read-4p-{history}", "bare_dated": run / f"local-read-dated-4p-{history}",
+             "long_dated": run / f"local-read-dated-4p-{history}", "bare_dated_b30000": run / f"local-read-v30k-4p-{history}"}
+    out = run / f"local-read-lsrep4p-{history}"
+    n = 0
+    for cond, src in parts.items():
+        target = out / "units" / cond
+        target.mkdir(parents=True, exist_ok=True)
+        for p in sorted((src / "units" / cond).glob("*.json")):
+            (target / p.name).write_text(p.read_text())
+            n += 1
+    (out / "report.json").write_text(json.dumps(dict(history=history, units=n), indent=1) + "\n")
+
+
+def lsrep4p_stages():
+    """Revision 38 (maintainer 2026-12-04): every question again at the session end nearest 25/50/75/100% of each old
+    history (experiments/final/four_points.py), and plain vector search at a fixed 30,000 tokens, dated
+    (experiments/final/vector_fixed.py) — on the four points' asks and on FINAL's own asks. Reads are local (GPU,
+    FINAL's replay checkpoints); Muse 1.2 answers, Muse 1.3 grades in full. Private asks are released only after the
+    forward walk and the never-said search (`four_points.py check`, cloud)."""
+    run = ROOT / "logs/final-run-main"
+    py = lambda *a: (lambda: subprocess.run([sys.executable, *a], cwd=ROOT, check=True))
+    prep, check, local, answers_4p, answers_30k, grades = [], [], [], [], [], []
+    for h in FOURPOINT:
+        fp = ROOT / f"logs/final-fourpoint/{h}"
+        prep.append(Once(f"prep-4p-{h}", f"four points: asks and keys {h}", [fp / "report.json"],
+                         py("experiments/final/four_points.py", "--history", h)))
+        if h in PRIVATE:
+            check.append(Once(f"check-4p-{h}", f"four points: forward walk + never-said search {h} (cloud)",
+                              [fp / "walk-audit.json"], py("experiments/final/four_points.py", "check", "--history", h)))
+        read = FourPointRead(h, FinalReplay(h))
+        if h in PRIVATE:
+            read.needs = (f"check-4p-{h}",)
+        local += [read,
+                  Once(f"dated-4p-{h}", f"four points: dated vector and long context {h}",
+                       [run / f"local-read-dated-4p-{h}" / "report.json"],
+                       py("experiments/final/dated_baselines.py", "--history", h, "--source", f"local-read-4p-{h}")),
+                  Once(f"v30k-4p-{h}", f"four points: vector at 30,000 tokens {h}", [run / f"local-read-v30k-4p-{h}" / "report.json"],
+                       py("experiments/final/vector_fixed.py", "--history", h, "--source", f"local-read-4p-{h}")),
+                  Once(f"v30k-{h}", f"FINAL's asks: vector at 30,000 tokens {h}", [run / f"local-read-v30k-{h}" / "report.json"],
+                       py("experiments/final/vector_fixed.py", "--history", h)),
+                  Once(f"units-4p-{h}", f"four points: units assembled {h}", [run / f"local-read-lsrep4p-{h}" / "report.json"],
+                       lambda h=h: lsrep4p_assemble(h))]
+        answers_4p.append(Z.Answers(h, key=f"cloud-answers-4p-{h}", title=f"four points answered {h}",
+                                    units_key=f"local-read-lsrep4p-{h}", needs=(f"units-4p-{h}",), planned=400,
+                                    conditions=FOURPOINT_CONDITIONS))
+        answers_30k.append(Z.Answers(h, key=f"cloud-answers-v30k-{h}", title=f"vector 30K answered {h}",
+                                     units_key=f"local-read-v30k-{h}", needs=(f"v30k-{h}",), planned=150,
+                                     conditions=("bare_dated_b30000",)))
+        led = references(h)["ledger"]
+        grades += [grade_stage(h, units=f"local-read-lsrep4p-{h}", answers_dir=f"cloud-answers-4p-{h}", key=f"grade-4p-{h}",
+                               replay=False, needs=(f"cloud-answers-4p-{h}",),
+                               refs=dict(questions=["--occurrences", str(Z._rel(fp / "occurrences.json"))], ledger=led)),
+                   grade_stage(h, units=f"local-read-v30k-{h}", answers_dir=f"cloud-answers-v30k-{h}", key=f"grade-v30k-{h}",
+                               replay=False, needs=(f"cloud-answers-v30k-{h}",))]
+    return [Group("lsrep4p-prep", "four points: asks and keys (local, no model)", prep, "files"),
+            Group("lsrep4p-check", "four points: private keys checked (cloud, Go)", check, "files", needs=("lsrep4p-prep",)),
+            Group("lsrep4p-read", "four points and vector 30K: reads (local, GPU)", local, "files", needs=("lsrep4p-prep",)),
+            Group("lsrep4p-answers", "four points: answers by Muse 1.2 (cloud, Go)", answers_4p, "answers", needs=("lsrep4p-read",)),
+            Group("v30k-answers", "vector 30K on FINAL's asks: answers by Muse 1.2 (cloud, Go)", answers_30k, "answers",
+                  needs=("lsrep4p-read",)),
+            Group("lsrep4p-grade", "four points and vector 30K: graded in full by Muse 1.3 (cloud, Go)", grades, "calls",
+                  needs=("lsrep4p-answers", "v30k-answers"))]
+
+
 def real_stages(limit=None):
     """Six other real people (pre-registration revision 36): the same replay and reads as FINAL's histories. Replays
-    need no question: a checkpoint is a session end. Reads wait for the asks (the private question chain)."""
+    need no question: a checkpoint is a session end. Revision 38: one read over both question sets — the chain's
+    reviewed asks (Z2 D4's schedule, controls included) and the four points released after their checks
+    (logs/final-fourpoint/<key>/asks-union.json, four_points.py)."""
     out = []
     for k in REAL:
         replay = FinalReplay(k, limit)
-        out += [replay, FinalRead(k, HISTORIES[k].path("asks"), replay, preset="final_main")]
+        read = FinalRead(k, ROOT / f"logs/final-fourpoint/{k}/asks-union.json", replay, preset="final_main")
+        read.needs = (replay.key, f"check-4p-{k}")
+        out += [replay, read]
     return out
+
+
+REAL_CONDITIONS = ("full_default", "bare_dated", "long_dated", "bare_dated_b30000", "recent_only")
+
+
+def real_assemble(history):
+    """The six people's answered units: ICE, dated vector and long context, vector at 30,000 tokens on every
+    question; recent turns only on the no-memory controls (MDM and NMH compare against it); ICE on the controls too."""
+    run = ROOT / "logs/final-run-main"
+    read, dated, v30 = run / f"local-read-{history}", run / f"local-read-dated-{history}", run / f"local-read-v30k-{history}"
+    out, n = run / f"local-read-real-{history}", 0
+    for cond, src, only_controls in (("full_default", read, False), ("recent_only", read, True), ("bare_dated", dated, False),
+                                     ("long_dated", dated, False), ("bare_dated_b30000", v30, False)):
+        target = out / "units" / cond
+        target.mkdir(parents=True, exist_ok=True)
+        for p in sorted((src / "units" / cond).glob("*.json")):
+            if only_controls and json.loads(p.read_text())["ask"].get("kind") != "control":
+                continue
+            (target / p.name).write_text(p.read_text())
+            n += 1
+    (out / "report.json").write_text(json.dumps(dict(history=history, units=n), indent=1) + "\n")
+
+
+def real_cloud_stages():
+    """The six people after their reads (revision 36 + 38): asks and keys, the checks, dated and 30K builds (local),
+    then Muse 1.2 answers and Muse 1.3 grades in full against both question sets' keys. The question chain itself
+    (private_chain.sh, the maintainer's review, finalize-final) runs first and by hand: its counts are confirmed
+    before the first question is written."""
+    run = ROOT / "logs/final-run-main"
+    py = lambda *a: (lambda: subprocess.run([sys.executable, *a], cwd=ROOT, check=True))
+    prep, local, answers, grades = [], [], [], []
+    for k in REAL:
+        fp = ROOT / f"logs/final-fourpoint/{k}"
+        prep += [Once(f"prep-4p-{k}", f"four points: asks and keys {k}", [fp / "report.json"],
+                      py("experiments/final/four_points.py", "--history", k), inputs=[HISTORIES[k].path("asks")]),
+                 Once(f"check-4p-{k}", f"four points: forward walk + never-said search {k} (cloud)", [fp / "walk-audit.json"],
+                      py("experiments/final/four_points.py", "check", "--history", k), inputs=[HISTORIES[k].path("asks")])]
+        local += [Once(f"dated-{k}", f"dated vector and long context {k}", [run / f"local-read-dated-{k}" / "report.json"],
+                       py("experiments/final/dated_baselines.py", "--history", k)),
+                  Once(f"v30k-{k}", f"vector at 30,000 tokens {k}", [run / f"local-read-v30k-{k}" / "report.json"],
+                       py("experiments/final/vector_fixed.py", "--history", k)),
+                  Once(f"units-real-{k}", f"units assembled {k}", [run / f"local-read-real-{k}" / "report.json"],
+                       lambda k=k: real_assemble(k))]
+        answers.append(Z.Answers(k, key=f"cloud-answers-real-{k}", title=f"six people answered {k}",
+                                 units_key=f"local-read-real-{k}", needs=(f"units-real-{k}",), planned=900,
+                                 conditions=REAL_CONDITIONS))
+        grades.append(grade_stage(k, units=f"local-read-real-{k}", answers_dir=f"cloud-answers-real-{k}", key=f"grade-real-{k}",
+                                  replay=False, needs=(f"cloud-answers-real-{k}",),
+                                  refs=dict(questions=["--occurrences", str(Z._rel(fp / "occurrences-union.json"))],
+                                            ledger=["--ledger", f"logs/final-questions/{k}/ledger.json",
+                                                    "--changes", f"logs/final-questions/{k}/changes.json"])))
+    return [Group("real-prep", "six people: four points, asks and keys; checks (cloud)", prep, "files"),
+            Group("real-build", "six people: dated, 30K and units (local)", local, "files",
+                  needs=tuple(f"local-read-{k}" for k in REAL)),
+            Group("real-answers", "six people: answers by Muse 1.2 (cloud, Go)", answers, "answers", needs=("real-build",)),
+            Group("real-grade", "six people: graded in full by Muse 1.3 (cloud, Go)", grades, "calls", needs=("real-answers",))]
 
 
 class EverydayGrade(ClaimRecheck):
@@ -1226,12 +1367,12 @@ class SubsetStage(FinalGrade):
 
 
 def grade_stage(history, repeat="", judge="muse", *, units=None, answers_dir=None, key=None, verdicts_only=False,
-                needs=None, replay=True, waits=None, exclude=(), out_key=None):
+                needs=None, replay=True, waits=None, exclude=(), out_key=None, refs=None):
     """grade.py with the references and ledger each kind of history uses; the scoring report
     gets the replay's timings and, for B and S9, the background audit (fidelity)."""
     rel = lambda path: str(Z._rel(path))
     read, ans = units or f"local-read-{history}{repeat}", answers_dir or f"cloud-answers-{history}{repeat}"
-    refs = references(history)
+    refs = refs or references(history)
     audited = history in AUDITED and not repeat and not verdicts_only
 
     def args(ctx, out):
@@ -1627,6 +1768,8 @@ def final_stages(limit=None):
     cloud += dated_stages()                       # revision 33: run when the maintainer says
     cloud += everyday_stages()
     cloud += official_dated_stages() + muse_official_stages()
+    cloud += lsrep4p_stages()                     # revision 38: four points and vector 30K (built, not run)
+    cloud += real_cloud_stages()                  # revisions 36 + 38: the six people after their reads (built, not run)
     return out + local + cloud
 
 
