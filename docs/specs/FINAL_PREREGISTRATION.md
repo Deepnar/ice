@@ -648,7 +648,7 @@ Budgets stated: FINAL's plain vector search has ICE's own ceiling at each questi
 Memory systems at past points: Z4 kept one store per system and history. Mem0's stores hold only additions (all 14 histories); Graphiti's facts carry the time they were
 made and ended; A-Mem's log holds every model decision it made. Each is rebuilt as of a point from these, with no model call, and used only if it returns FINAL's saved
 searches: Mem0 16,980 of 16,980 saved hits are in the final store unchanged and created by their checkpoint; Graphiti 15,615 of 15,644 saved facts are rebuilt with
-the same text; A-Mem's rebuild returns the saved searches exactly on the histories finished so far (LAP, SW, A, ICE2: 254 of 254). Mem0's and Graphiti's own searches are repeated on
+the same text; A-Mem's rebuild returns the saved searches exactly on all 14 histories (1,698 of 1,698 searches, every piece and source the same). Mem0's and Graphiti's own searches are repeated on
 their rebuilt stores (they need the embedder) before any of this is used; a system that does not match keeps its FINAL asks only. From now on every store is kept at every checkpoint.
 Grading: in full, as FINAL's private histories (the registered judge, verdicts, M1, the claim check, outdated values, never-said, repeated asks). Reported: accuracy at each of the
 four points, the share of right answers kept, lost and regained between points, by tokens since the evidence, and by type; ICE minus each
