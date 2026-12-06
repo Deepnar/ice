@@ -654,6 +654,26 @@ Grading: in full, as FINAL's private histories (the registered judge, verdicts, 
 four points, the share of right answers kept, lost and regained between points, by tokens since the evidence, and by type; ICE minus each
 baseline per point with family-resampled 95% intervals. Order: the six people; the 30,000 vector; the private histories; the synthetic histories; the memory systems last, on all of them.
 
+**Revision 39 — DECIDED by the maintainer 2026-12-06, BEFORE any of its results: a question asked again checks what it now refers to.**
+Why: revision 38 asks a family again in the words of its first ask. The forward walk (walk_audit.py) checks whether anything between the key's evidence
+and the ask CHANGES the answer, and its temporal-anchor rule says a different, later event of the same kind is not a change. So a question whose words come
+to fit a newer event or item (a second trip, a second time someone left school) keeps the first one's key: an answer about the newer one is graded wrong and
+an answer stuck on the old one right, the opposite of what a memory test should reward. Not supersession (nothing was replaced): the question's referent moved.
+The check (experiments/z2/referent.py): for each ask after a family's first, the original messages between the first ask and this one most similar to the
+QUESTION alone (top 12), and a verifier of a family that writes no ground truth (MiMo, as the walk) answers: asked now, does it most naturally mean a newer
+thing of the same kind? Its quote is checked against the originals.
+- no: the key stands.
+- yes: the key becomes the newer thing (the ledger entry citing that message when one does; else the verifier's answer, its checked quote the citation). The
+  old key's values are kept as `earlier` and NOT as superseded, so the grader (unchanged) does not count naming both as an error; naming only the old one does
+  not satisfy the key. Marked `referent_moved`; the family keeps its type for the per-type tables, and moved asks are also reported in a row of their own.
+- ambiguous (the words fit both, nothing decides), or a quote not found: held at that point, logged, not graded.
+Where: every new private four-point ask, before release; the six people's own repeated asks (Z2 D4's schedule) and their four points, before their read, from
+the start; FINAL's private histories' repeated asks are MEASURED (referent-final.json) and not changed — FINAL's keys stay as graded, and the count says how
+often FINAL's own repeats were exposed. Synthetic keys come from the plan: no model; a plan check that no other planted fact or event fits a question better
+before its point replaces it.
+Proved first on A (the history most likely to have it: 100 four-point checks, 25 of FINAL's repeats) with LAP as the control (10 checks; few or none should
+move), before any other history. Judging is unchanged: the same grader, prompt and Muse 1.3, in full.
+
 ## 1. The system and the data are frozen
 - ICE at the commit recorded at freeze (after Z2's fix pass and the D9 simplification pass).
 - Datasets (how they are reported: §3, revised 2026-10-28): LSREP private — A, SW, LAP, ICE2 (held out; ICE2 added in revision 4)
