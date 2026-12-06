@@ -57,9 +57,11 @@ stay in the session file. Tick or write "n/a".
 
 ## docs/SESSION.md
 
-Gitignored, one session, emptied back to its skeleton at the end. Mined into the
-handoff first. It carries nothing between sessions — **if it matters tomorrow it
-belongs in a tracked doc.**
+Gitignored, one session. At the end: mined into the handoff first, then MOVED
+whole to `logs/session-notes/SESSION-<YYYY-MM-DD>.md` (the session's start date;
+add `-b`, `-c` for a second session that day) and `docs/SESSION.md` starts empty —
+never deleted (maintainer, 2026-12-06). The dated file is an archive, not working
+state — **if it matters tomorrow it belongs in a tracked doc.**
 
 ⚠ **A number that lives only in `docs/SESSION.md`, `logs/`, or
 `experiments/curation_files/` is LOST** — all three are gitignored, and `/tmp` is

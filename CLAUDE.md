@@ -56,7 +56,7 @@ needs the same gate as any other production change.
 | Read | What it is |
 |---|---|
 | [docs/HANDOFF.md](docs/HANDOFF.md) | **In full.** Where the last session left off, and what it was told to do. Rewritten every session. It is state, never a queue. |
-| [docs/SESSION.md](docs/SESSION.md) | **In full.** This session's live task list and findings. Gitignored, emptied at the end. Start one if it is absent. |
+| [docs/SESSION.md](docs/SESSION.md) | **In full.** This session's live task list and findings. Gitignored; at the end MOVED to `logs/session-notes/SESSION-<date>.md`. Start one if it is absent. |
 | [docs/TRAPS.md](docs/TRAPS.md) | **Titles first, never the whole file** (~2,800 lines): `grep -n '^### ' docs/TRAPS.md`, then read in full every entry whose title touches the subsystem or kind of work at hand, and re-check the titles before a long run or a commit. Mistakes this project has actually made — failure *shapes*, so you recognise one from inside it. Add to it the same session something bites. |
 
 **⚑ CONSULT, NEVER READ WHOLE.** These are reference works, not reading. Opening
@@ -224,10 +224,13 @@ Start `docs/SESSION.md` (gitignored) at the beginning of every session and updat
 it **as things happen** — a short task list plus findings recorded at the moment
 they land, including mistakes made. It grows and shrinks.
 
-**Cleared at the end**: mined for the handoff, then emptied, so it carries
-nothing between sessions. An item with no home in HANDOFF / ROADMAP / PROVENANCE
-/ TRAPS / FEATURE_INVENTORY / CLEANUP means **the propagation is unfinished**,
-not that it should stay there.
+**Moved at the end, never deleted** (maintainer, 2026-12-06): mined for the
+handoff, then moved whole to `logs/session-notes/SESSION-<YYYY-MM-DD>.md`
+(gitignored, dated by the session's start) and `docs/SESSION.md` starts empty, so
+it carries nothing between sessions as working state. The dated file is an
+archive to look things up in, not a queue and not a home: an item with no home in
+HANDOFF / ROADMAP / PROVENANCE / TRAPS / FEATURE_INVENTORY / CLEANUP means **the
+propagation is unfinished**, not that it should stay there.
 
 It is **not** HANDOFF.md and **not** the roadmap. It exists because long sessions
 outrun what either party can hold in their head — and because a finished
