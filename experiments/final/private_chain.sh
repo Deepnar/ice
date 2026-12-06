@@ -7,6 +7,8 @@
 #
 #   experiments/final/private_chain.sh            # A SW LAP ICE2, side by side (a finished one is skipped)
 #   experiments/final/private_chain.sh SW         # one history
+#   LEDGER_ONLY=1 experiments/final/private_chain.sh STORY NOVEL   # ledger + detail pass only (questions later:
+#                                                   # the same command without LEDGER_ONLY resumes from the cached calls)
 #
 # Per history, in order: ledger (both writers, merge) -> logs/final-ledger/<h>/; detail pass over
 # long replies -> logs/final-questions/<h>/ledger.json; question chain -> the review packet in
@@ -38,6 +40,10 @@ chain() {
   echo "[$h] detail pass start $(date +%T)"
   "$UV" run --no-sync python experiments/z2/ledger_detail.py --history "$h" --ledger "logs/final-ledger/$h" \
       --out "logs/final-questions/$h" --tie-breaker none
+  if [ -n "${LEDGER_ONLY:-}" ]; then           # the ledger needs no question counts; the questions wait for them
+    echo "[$h] DONE (ledger and detail pass only) $(date +%T)"
+    return
+  fi
   echo "[$h] questions start $(date +%T)"
   experiments/z2/run_questions.sh "$h" logs/final-questions logs/final-questions
   echo "[$h] DONE $(date +%T) — review packet in logs/final-questions/$h/"
