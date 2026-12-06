@@ -588,6 +588,18 @@ Tests, over the six histories together, per question, families resampled whole, 
 (2) ICE minus dated long context; a win needs the interval above 0. Reported beside them whatever they show: the beyond-window questions alone, each history alone, questions whose
 answer changed, prompt tokens and tokens per correct answer, ICE minus vector at 2,000 tokens. People: the maintainer and the second grader each judge 60 of the answers blind.
 
+**Revision 36's counts amended — DECIDED by the maintainer 2026-12-07, BEFORE any question of the six is written** (their ledgers not yet built).
+Why: 40 families a person is half of what FINAL's other histories hold, and FINAL's thin question types stay thin. Rule: as many as the average of FINAL's
+fourteen other histories (82 families: 69 memory questions + 13 controls), in the mix FINAL's private histories kept (the six are real chats like them;
+the synthetic-only types, attribution and hypothetical, do not apply), the thin types topped up within a cap and past it only where FINAL's totals are
+really low. Per person, out of 70 memory questions: fact recall 12, update 10, temporal 8, never-said 9, procedure advice 6, messy variant 6,
+cumulative 6, multi-hop 5, aggregation 5, preference 3 (FINAL in all: aggregation 8, multi-hop 15, cumulative 19 families); then +2 from fact recall
+toward what each conversation is about (DEMAND aggregation and cumulative; STORY and NOVEL temporal and multi-hop; CIRCUIT and STUDENT procedure
+advice; VIDEO preference). 95 families are planned so that about 70 survive the checks and the maintainer's review (A kept 64 of 87); a type whose
+candidates run short is not refilled. Controls as FINAL. Everyday questions: 8 a person (was 5). Beyond the window: at least half of the memory
+questions asked when every current evidence turn is older than the newest 256K tokens (was 20 of 40), measured when the questions are built and
+before the review. Code: `experiments/z2/questions.py` HISTORY_QUOTAS, `experiments/z2/histories.py` (target 143 asks = 95 families x 1.5).
+
 **Revision 37 — DECIDED by the maintainer 2026-12-03, BEFORE any of its results: every Muse answer FINAL saved on LongMemEval-S and LoCoMo under the
 official or the field's judge** (`official_judges.py lme-muse-baselines`, `locomo-j --setup final`). Why: revision 30 sent only ICE's LongMemEval answers to the official judge and
 revision 28 judges only ICE's, so the model of record's numbers have no baseline beside them. Checked at the sources: neither benchmark names an official reader;
