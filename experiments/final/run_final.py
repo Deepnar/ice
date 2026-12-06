@@ -713,7 +713,8 @@ def muse_official_stages():
 
 
 FOURPOINT = (*PRIVATE, "S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9")
-FOURPOINT_CONDITIONS = ("full_default", "bare_dated", "long_dated", "bare_dated_b30000")
+FOURPOINT_CONDITIONS = ("full_default", "bare_dated", "long_dated")
+V30K = "bare_dated_b30000"          # vector at 30,000 tokens: its own stages, run LAST (maintainer, 2026-12-06)
 
 
 class FourPointRead(FinalRead):
@@ -726,11 +727,12 @@ class FourPointRead(FinalRead):
 
 
 def lsrep4p_assemble(history):
-    """One units folder per history for the four points: ICE's own read, the dated vector and long context
-    (dated_baselines over the four points' read) and the fixed-budget vector (vector_fixed), as answered and graded."""
+    """One units folder per history for the four points: ICE's own read and the dated vector and long context
+    (dated_baselines over the four points' read), as answered and graded. The 30K vector is answered and graded from
+    its own folder by v30k_stages, last."""
     run = ROOT / "logs/final-run-main"
     parts = {"full_default": run / f"local-read-4p-{history}", "bare_dated": run / f"local-read-dated-4p-{history}",
-             "long_dated": run / f"local-read-dated-4p-{history}", "bare_dated_b30000": run / f"local-read-v30k-4p-{history}"}
+             "long_dated": run / f"local-read-dated-4p-{history}"}
     out = run / f"local-read-lsrep4p-{history}"
     n = 0
     for cond, src in parts.items():
@@ -750,7 +752,7 @@ def lsrep4p_stages():
     forward walk and the never-said search (`four_points.py check`, cloud)."""
     run = ROOT / "logs/final-run-main"
     py = lambda *a: (lambda: subprocess.run([sys.executable, *a], cwd=ROOT, check=True))
-    prep, check, local, answers_4p, answers_30k, grades = [], [], [], [], [], []
+    prep, check, reads, answers_4p, grades = [], [], [], [], []
     for h in FOURPOINT:
         fp = ROOT / f"logs/final-fourpoint/{h}"
         prep.append(Once(f"prep-4p-{h}", f"four points: asks and keys {h}", [fp / "report.json"],
@@ -759,39 +761,70 @@ def lsrep4p_stages():
             check.append(Once(f"check-4p-{h}", f"four points: forward walk + never-said search {h} (cloud)",
                               [fp / "walk-audit.json"], py("experiments/final/four_points.py", "check", "--history", h)))
         read = FourPointRead(h, FinalReplay(h))
-        if h in PRIVATE:
-            read.needs = (f"check-4p-{h}",)
-        local += [read,
+        # one group per history, so a synthetic history's read never waits on the private keys' cloud checks
+        reads.append(Group(f"lsrep4p-read-{h}", f"four points: read, dated vector and long context, units {h} (local, GPU)", [read,
                   Once(f"dated-4p-{h}", f"four points: dated vector and long context {h}",
                        [run / f"local-read-dated-4p-{h}" / "report.json"],
                        py("experiments/final/dated_baselines.py", "--history", h, "--source", f"local-read-4p-{h}")),
-                  Once(f"v30k-4p-{h}", f"four points: vector at 30,000 tokens {h}", [run / f"local-read-v30k-4p-{h}" / "report.json"],
-                       py("experiments/final/vector_fixed.py", "--history", h, "--source", f"local-read-4p-{h}")),
-                  Once(f"v30k-{h}", f"FINAL's asks: vector at 30,000 tokens {h}", [run / f"local-read-v30k-{h}" / "report.json"],
-                       py("experiments/final/vector_fixed.py", "--history", h)),
                   Once(f"units-4p-{h}", f"four points: units assembled {h}", [run / f"local-read-lsrep4p-{h}" / "report.json"],
-                       lambda h=h: lsrep4p_assemble(h))]
+                       lambda h=h: lsrep4p_assemble(h))], "files",
+            needs=("lsrep4p-prep", "lsrep4p-check") if h in PRIVATE else ("lsrep4p-prep",)))
         answers_4p.append(Z.Answers(h, key=f"cloud-answers-4p-{h}", title=f"four points answered {h}",
                                     units_key=f"local-read-lsrep4p-{h}", needs=(f"units-4p-{h}",), planned=400,
                                     conditions=FOURPOINT_CONDITIONS))
-        answers_30k.append(Z.Answers(h, key=f"cloud-answers-v30k-{h}", title=f"vector 30K answered {h}",
-                                     units_key=f"local-read-v30k-{h}", needs=(f"v30k-{h}",), planned=150,
-                                     conditions=("bare_dated_b30000",)))
         led = references(h)["ledger"]
         grades += [grade_stage(h, units=f"local-read-lsrep4p-{h}", answers_dir=f"cloud-answers-4p-{h}", key=f"grade-4p-{h}",
                                replay=False, needs=(f"cloud-answers-4p-{h}",),
-                               refs=dict(questions=["--occurrences", str(Z._rel(fp / "occurrences.json"))], ledger=led)),
-                   grade_stage(h, units=f"local-read-v30k-{h}", answers_dir=f"cloud-answers-v30k-{h}", key=f"grade-v30k-{h}",
-                               replay=False, needs=(f"cloud-answers-v30k-{h}",))]
+                               refs=dict(questions=["--occurrences", str(Z._rel(fp / "occurrences.json"))], ledger=led))]
     return [Group("lsrep4p-prep", "four points: asks and keys (local, no model)", prep, "files"),
             Group("lsrep4p-check", "four points: private keys checked (cloud, Go)", check, "files", needs=("lsrep4p-prep",)),
-            Group("lsrep4p-read", "four points and vector 30K: reads (local, GPU)", local, "files",
-                  needs=("lsrep4p-prep", "lsrep4p-check")),
-            Group("lsrep4p-answers", "four points: answers by Muse 1.2 (cloud, Go)", answers_4p, "answers", needs=("lsrep4p-read",)),
-            Group("v30k-answers", "vector 30K on FINAL's asks: answers by Muse 1.2 (cloud, Go)", answers_30k, "answers",
-                  needs=("lsrep4p-read",)),
-            Group("lsrep4p-grade", "four points and vector 30K: graded in full by Muse 1.3 (cloud, Go)", grades, "calls",
-                  needs=("lsrep4p-answers", "v30k-answers"))]
+            *reads,
+            Group("lsrep4p-answers", "four points: answers by Muse 1.2 (cloud, Go)", answers_4p, "answers",
+                  needs=tuple(g.key for g in reads)),
+            Group("lsrep4p-grade", "four points: graded in full by Muse 1.3 (cloud, Go)", grades, "calls",
+                  needs=("lsrep4p-answers",))]
+
+
+def v30k_stages():
+    """Plain vector search at a fixed 30,000 tokens, dated (experiments/final/vector_fixed.py, revision 38) — on the
+    four points' asks, on FINAL's own asks and on the six people's asks. Moved out of the four-point and six-people
+    paths and run LAST of everything (maintainer, 2026-12-06), so no other grade waits on it. Each build reads the
+    finished ICE read it extends."""
+    run = ROOT / "logs/final-run-main"
+    py = lambda *a: (lambda: subprocess.run([sys.executable, *a], cwd=ROOT, check=True))
+    local, answers, grades = [], [], []
+    for h in FOURPOINT:
+        fp = ROOT / f"logs/final-fourpoint/{h}"
+        local += [Once(f"v30k-4p-{h}", f"four points: vector at 30,000 tokens {h}", [run / f"local-read-v30k-4p-{h}" / "report.json"],
+                       py("experiments/final/vector_fixed.py", "--history", h, "--source", f"local-read-4p-{h}")),
+                  Once(f"v30k-{h}", f"FINAL's asks: vector at 30,000 tokens {h}", [run / f"local-read-v30k-{h}" / "report.json"],
+                       py("experiments/final/vector_fixed.py", "--history", h))]
+        answers += [Z.Answers(h, key=f"cloud-answers-v30k-4p-{h}", title=f"four points: vector 30K answered {h}",
+                              units_key=f"local-read-v30k-4p-{h}", needs=(f"v30k-4p-{h}",), planned=100, conditions=(V30K,)),
+                    Z.Answers(h, key=f"cloud-answers-v30k-{h}", title=f"vector 30K answered {h}",
+                              units_key=f"local-read-v30k-{h}", needs=(f"v30k-{h}",), planned=150, conditions=(V30K,))]
+        grades += [grade_stage(h, units=f"local-read-v30k-4p-{h}", answers_dir=f"cloud-answers-v30k-4p-{h}",
+                               key=f"grade-v30k-4p-{h}", replay=False, needs=(f"cloud-answers-v30k-4p-{h}",),
+                               refs=dict(questions=["--occurrences", str(Z._rel(fp / "occurrences.json"))],
+                                         ledger=references(h)["ledger"])),
+                   grade_stage(h, units=f"local-read-v30k-{h}", answers_dir=f"cloud-answers-v30k-{h}", key=f"grade-v30k-{h}",
+                               replay=False, needs=(f"cloud-answers-v30k-{h}",))]
+    for k in REAL:
+        fp = ROOT / f"logs/final-fourpoint/{k}"
+        local.append(Once(f"v30k-{k}", f"six people: vector at 30,000 tokens {k}", [run / f"local-read-v30k-{k}" / "report.json"],
+                          py("experiments/final/vector_fixed.py", "--history", k)))
+        answers.append(Z.Answers(k, key=f"cloud-answers-v30k-{k}", title=f"six people: vector 30K answered {k}",
+                                 units_key=f"local-read-v30k-{k}", needs=(f"v30k-{k}",), planned=900, conditions=(V30K,)))
+        grades.append(grade_stage(k, units=f"local-read-v30k-{k}", answers_dir=f"cloud-answers-v30k-{k}", key=f"grade-v30k-{k}",
+                                  replay=False, needs=(f"cloud-answers-v30k-{k}",),
+                                  refs=dict(questions=["--occurrences", str(Z._rel(fp / "occurrences-union.json"))],
+                                            ledger=["--ledger", f"logs/final-questions/{k}/ledger.json",
+                                                    "--changes", f"logs/final-questions/{k}/changes.json"])))
+    return [Group("v30k-read", "vector 30K: builds (local; LAST)", local, "files",
+                  needs=(*(f"lsrep4p-read-{h}" for h in FOURPOINT), "real-build")),
+            Group("v30k-answers", "vector 30K: answers by Muse 1.2 (cloud, Go; LAST)", answers, "answers", needs=("v30k-read",)),
+            Group("v30k-grade", "vector 30K: graded in full by Muse 1.3 (cloud, Go; LAST)", grades, "calls",
+                  needs=("v30k-answers",))]
 
 
 def real_stages(limit=None):
@@ -808,17 +841,17 @@ def real_stages(limit=None):
     return out
 
 
-REAL_CONDITIONS = ("full_default", "bare_dated", "long_dated", "bare_dated_b30000", "recent_only")
+REAL_CONDITIONS = ("full_default", "bare_dated", "long_dated", "recent_only")       # 30K: v30k_stages, last
 
 
 def real_assemble(history):
-    """The six people's answered units: ICE, dated vector and long context, vector at 30,000 tokens on every
-    question; recent turns only on the no-memory controls (MDM and NMH compare against it); ICE on the controls too."""
+    """The six people's answered units: ICE, dated vector and long context on every question; recent turns only on
+    the no-memory controls (MDM and NMH compare against it); ICE on the controls too. 30K: v30k_stages, last."""
     run = ROOT / "logs/final-run-main"
-    read, dated, v30 = run / f"local-read-{history}", run / f"local-read-dated-{history}", run / f"local-read-v30k-{history}"
+    read, dated = run / f"local-read-{history}", run / f"local-read-dated-{history}"
     out, n = run / f"local-read-real-{history}", 0
     for cond, src, only_controls in (("full_default", read, False), ("recent_only", read, True), ("bare_dated", dated, False),
-                                     ("long_dated", dated, False), ("bare_dated_b30000", v30, False)):
+                                     ("long_dated", dated, False)):
         target = out / "units" / cond
         target.mkdir(parents=True, exist_ok=True)
         for p in sorted((src / "units" / cond).glob("*.json")):
@@ -845,8 +878,6 @@ def real_cloud_stages():
                       py("experiments/final/four_points.py", "check", "--history", k), inputs=[HISTORIES[k].path("asks")])]
         local += [Once(f"dated-{k}", f"dated vector and long context {k}", [run / f"local-read-dated-{k}" / "report.json"],
                        py("experiments/final/dated_baselines.py", "--history", k)),
-                  Once(f"v30k-{k}", f"vector at 30,000 tokens {k}", [run / f"local-read-v30k-{k}" / "report.json"],
-                       py("experiments/final/vector_fixed.py", "--history", k)),
                   Once(f"units-real-{k}", f"units assembled {k}", [run / f"local-read-real-{k}" / "report.json"],
                        lambda k=k: real_assemble(k))]
         answers.append(Z.Answers(k, key=f"cloud-answers-real-{k}", title=f"six people answered {k}",
@@ -858,7 +889,7 @@ def real_cloud_stages():
                                             ledger=["--ledger", f"logs/final-questions/{k}/ledger.json",
                                                     "--changes", f"logs/final-questions/{k}/changes.json"])))
     return [Group("real-prep", "six people: four points, asks and keys; checks (cloud)", prep, "files"),
-            Group("real-build", "six people: dated, 30K and units (local)", local, "files",
+            Group("real-build", "six people: dated and units (local)", local, "files",
                   needs=tuple(f"local-read-{k}" for k in REAL)),
             Group("real-answers", "six people: answers by Muse 1.2 (cloud, Go)", answers, "answers", needs=("real-build",)),
             Group("real-grade", "six people: graded in full by Muse 1.3 (cloud, Go)", grades, "calls", needs=("real-answers",))]
@@ -1771,6 +1802,7 @@ def final_stages(limit=None):
     cloud += official_dated_stages() + muse_official_stages()
     cloud += lsrep4p_stages()                     # revision 38: four points and vector 30K (built, not run)
     cloud += real_cloud_stages()                  # revisions 36 + 38: the six people after their reads (built, not run)
+    cloud += v30k_stages()                        # vector 30K, every question set: LAST of everything (2026-12-06)
     return out + local + cloud
 
 

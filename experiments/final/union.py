@@ -10,7 +10,7 @@ not independent evidence; the number of families is shown beside the number of o
 Systems and where their grades are (logs/final-run-main, logs/z4-run-main), by the union's names:
   ICE          full_default   FINAL's grade-<h> · grade-4p-<h> · the six's grade-real-<k>
   vector       bare_dated     grade-dated-<h> · grade-4p-<h> · grade-real-<k>   (dated: revision 33)
-  vector 30K   bare_dated_b30000  grade-v30k-<h> · grade-4p-<h> · grade-real-<k>
+  vector 30K   bare_dated_b30000  grade-v30k-<h> · grade-v30k-4p-<h> · grade-v30k-<k>   (its own stages, run last)
   long context long_dated     grade-dated-<h> · grade-4p-<h> · grade-real-<k>
   Mem0/A-Mem/Graphiti         grade-z4-<s>-<h> · grade-z44p-<s>-<h> · grade-z4-<s>-<k>
 FINAL's undated baselines, ICE at 2,000 tokens and recent turns only are not in the union (revision 38).
@@ -57,11 +57,13 @@ def sources(h):
     """(folder, the conditions taken from it) for one history."""
     out = []
     if h in REAL:
-        out.append((FINAL / f"grade-real-{h}", ("full_default", "bare_dated", "bare_dated_b30000", "long_dated")))
+        out += [(FINAL / f"grade-real-{h}", ("full_default", "bare_dated", "long_dated")),
+                (FINAL / f"grade-v30k-{h}", ("bare_dated_b30000",))]
     else:
         out += [(FINAL / f"grade-{h}", ("full_default",)), (FINAL / f"grade-dated-{h}", ("bare_dated", "long_dated")),
                 (FINAL / f"grade-v30k-{h}", ("bare_dated_b30000",)),
-                (FINAL / f"grade-4p-{h}", ("full_default", "bare_dated", "bare_dated_b30000", "long_dated"))]
+                (FINAL / f"grade-4p-{h}", ("full_default", "bare_dated", "long_dated")),
+                (FINAL / f"grade-v30k-4p-{h}", ("bare_dated_b30000",))]
     for s in ("mem0", "amem", "graphiti"):
         out.append((Z4 / f"grade-z4-{s}-{h}", (s,)))
         if h not in REAL:
