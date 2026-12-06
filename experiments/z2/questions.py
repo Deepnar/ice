@@ -240,6 +240,18 @@ def with_changes(entries, changes):
 QUOTAS = {"fact_recall": .15, "update": .15, "temporal": .12, "cumulative": .10,
           "aggregation": .08, "procedure_advice": .10, "negative": .10, "preference": .05,
           "multi_hop": .05, "messy_variant": .10}
+# The six real people (revision 36, counts amended by the maintainer 2026-12-07, before any question): the average
+# of FINAL's other histories (82 families: 69 memory questions + 13 controls), shares as FINAL's private histories
+# kept them (real chats), the thin types topped up (aggregation 8, multi_hop 15 and cumulative 19 families in all of
+# FINAL; never-said), and a +2 tilt per person toward what that conversation is about, taken from fact_recall.
+# Counts out of 70; a type whose pool runs short is not refilled (select_families).
+REAL_BASE = dict(fact_recall=12, update=10, temporal=8, negative=9, procedure_advice=6, messy_variant=6, cumulative=6,
+                 multi_hop=5, aggregation=5, preference=3)
+REAL_TILT = {"DEMAND": dict(aggregation=1, cumulative=1), "STORY": dict(temporal=1, multi_hop=1),
+             "NOVEL": dict(temporal=1, multi_hop=1), "CIRCUIT": dict(procedure_advice=2),
+             "STUDENT": dict(procedure_advice=2), "VIDEO": dict(preference=2)}
+HISTORY_QUOTAS = {k: {t: (n + tilt.get(t, 0) - (2 if t == "fact_recall" else 0)) / 70 for t, n in REAL_BASE.items()}
+                  for k, tilt in REAL_TILT.items()}
 RECENT_TURNS, REPEAT_GAP = 40, 150
 # Per-history targets live in experiments/z2/histories.py (Z2 D13).
 from experiments.z2.histories import HISTORIES  # noqa: E402
@@ -414,7 +426,7 @@ def candidate_pools(history, ledger_root, out):
                 pools["temporal"].append(dict(entries=[a["id"], b["id"]], first=c))
     pools["negative"] = [dict(cluster=[entries[i]["id"] for i in cl][:3]) for cl in clusters]
     families = round(TARGET_OCCURRENCES.get(history, 0) / ASKS_PER_FAMILY.get(history, 2.3))
-    need = {k: round(v * families) for k, v in QUOTAS.items()}
+    need = {k: round(v * families) for k, v in HISTORY_QUOTAS.get(history, QUOTAS).items()}
     return pools, need
 
 

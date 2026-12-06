@@ -118,7 +118,9 @@ def _real():
     if not manifest.exists():
         return {}
     d = "logs/final-questions"
-    return {k: History(k, f"real{k.lower()}", f"logs/final-real/{k}/originals.json", h["pairs"], True, 60, 1.5, 60,
+    # 143 occurrences / 1.5 = 95 families planned, so ~70 memory questions survive review (A kept 64 of 87; counts
+    # amended by the maintainer 2026-12-07, before any question: was 60 = 40 families)
+    return {k: History(k, f"real{k.lower()}", f"logs/final-real/{k}/originals.json", h["pairs"], True, 143, 1.5, 143,
                        ledger=f"{d}/{k}/ledger.json", changes=f"{d}/{k}/changes.json", asks=f"{d}/{k}/asks.json")
             for k, h in json.loads(manifest.read_text())["histories"].items()}
 
