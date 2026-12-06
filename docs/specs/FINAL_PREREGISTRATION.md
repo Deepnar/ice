@@ -660,7 +660,7 @@ and the ask CHANGES the answer, and its temporal-anchor rule says a different, l
 to fit a newer event or item (a second trip, a second time someone left school) keeps the first one's key: an answer about the newer one is graded wrong and
 an answer stuck on the old one right, the opposite of what a memory test should reward. Not supersession (nothing was replaced): the question's referent moved.
 The check (experiments/z2/referent.py): for each ask after a family's first, the original messages between the first ask and this one most similar to the
-QUESTION alone (top 12), and a verifier of a family that writes no ground truth (MiMo, as the walk) answers: asked now, does it most naturally mean a newer
+QUESTION alone (the 12 nearest by meaning, plus up to 6 sharing its rarer words, each marked with the channel that found it), and a verifier of a family that writes no ground truth (MiMo, as the walk) answers: asked now, does it most naturally mean a newer
 thing of the same kind? Its quote is checked against the originals.
 - no: the key stands.
 - yes: the key becomes the newer thing (the ledger entry citing that message when one does; else the verifier's answer, its checked quote the citation). The

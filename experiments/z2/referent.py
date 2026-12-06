@@ -7,7 +7,9 @@ better than the one its key names (a second trip, a second time someone left sch
 the first one, so an answer about the newer one is graded wrong and an answer stuck on the old one is graded right.
 
 This check reads the question at the point it is asked again: the original messages between its first ask and this
-ask most similar to the QUESTION alone (not its answer, which would pull the same event back), and a verifier from a
+ask closest to the QUESTION alone (not its answer, which would pull the same event back) — the 12 nearest by meaning
+(the chain's embedder) and up to 6 more by its rarer words (names and other words few of those messages share; each
+shown message records which channel found it) — and a verifier from a
 family that writes no ground truth (FINAL: MiMo, as the walk) says whether a person asking it now would mean a newer
 thing of the same kind. Its quote is checked against the originals.
 
@@ -21,6 +23,8 @@ A `yes` whose quote is not found in that message is held too. Every decision is 
 """
 
 import json
+import math
+import re
 import sys
 import uuid
 from pathlib import Path
@@ -34,7 +38,37 @@ from experiments.z2 import questions as Q
 from experiments.z2.walk_audit import candidates
 
 POLICY = "ice-referent-check-1"
-TOP_K = 12
+TOP_K = 12                                        # by meaning
+KEYWORD_K = 6                                     # by the question's rarer words, beyond those
+STOP = frozenset("""a an and are as at be been but by did do does for from had has have he her him his how i if in into is
+it its me my of on or our she so that the their them then there they this to was we were what when where which who why
+will with would you your about after again all any can could just like more much not now one out over some still than
+very""".split())
+
+
+def words(text):
+    return {w for w in re.findall(r"[a-z0-9']+", text.lower()) if len(w) > 2 and w not in STOP}
+
+
+def gather(index, query_vector, question, start, end):
+    """[(turn, role, text, channel)]: the TOP_K messages in (start, end] nearest the question by meaning, then up to
+    KEYWORD_K more sharing its rarer words (each word weighted by how few messages in the interval hold it)."""
+    shown = [(t, r, text, "meaning") for t, r, text in candidates(index, query_vector, start, end, top_k=TOP_K)]
+    seen = {(t, r) for t, r, _, _ in shown}
+    rows = [(t, r, text) for t, r, text in index[0] if start < t <= end]
+    terms = words(question)
+    held = [words(text) & terms for _, _, text in rows]
+    df = {w: sum(w in h for h in held) for w in terms}
+    scored = sorted(((sum(math.log((1 + len(rows)) / (1 + df[w])) for w in h), i) for i, h in enumerate(held) if h),
+                    key=lambda x: (-x[0], x[1]))
+    for score, i in scored:
+        if len(shown) >= TOP_K + KEYWORD_K or score <= 0:
+            break
+        t, r, text = rows[i]
+        if (t, r) not in seen:
+            shown.append((t, r, text, "keyword"))
+            seen.add((t, r))
+    return sorted(shown, key=lambda x: (x[0], x[1]))
 REFERENT_SYSTEM = """A QUESTION about a long conversation between a user and an AI assistant was first asked at turn
 FIRST_ASKED, when its answer was ANSWER. It is now asked again, in the same words, at turn ASKED_NOW. LATER_TURNS are
 messages from the same conversation between those two turns (turn numbers given), the ones closest to the question.
@@ -67,13 +101,14 @@ def audit(history, occurrences, first_turn, originals, index, path, *, models, v
     decisions = {}
     for o, qv in zip(asked, Q.embed([o["question"] for o in asked]) if asked else []):
         start, end = first_turn[o["family"]], o["checkpoint_turn"]
-        shown = candidates(index, qv, start, end, top_k=TOP_K)
-        base = dict(family=o["family"], checkpoint=end, first=start, type=o.get("type"), shown=len(shown))
+        shown = gather(index, qv, o["question"], start, end)
+        base = dict(family=o["family"], checkpoint=end, first=start, type=o.get("type"), shown=len(shown),
+                    channels=[[t, r, c] for t, r, _, c in shown])
         if not shown:
             decisions[occurrence_id(o)] = dict(base, moved="no", note="no turns between the asks")
             continue
         prompt = json.dumps(dict(QUESTION=o["question"], ANSWER=o["reference"].get("required", []), FIRST_ASKED=start,
-                                 ASKED_NOW=end, LATER_TURNS=[dict(turn=t, role=r, text=text) for t, r, text in shown]),
+                                 ASKED_NOW=end, LATER_TURNS=[dict(turn=t, role=r, text=text) for t, r, text, _ in shown]),
                             ensure_ascii=False)
         try:
             reply = Q.ask_object(calls, verifier, models[verifier][1], models[verifier][0], REFERENT_SYSTEM, prompt,
@@ -87,6 +122,7 @@ def audit(history, occurrences, first_turn, originals, index, path, *, models, v
             turn, role = reply.get("turn"), reply.get("role")
             ok = isinstance(turn, int) and start < turn <= end and role in ("user", "assistant")
             row["citation"] = L.resolve(originals, turn, role, reply.get("quote") or "") if ok else None
+            row["found_by"] = next((c for t, r, _, c in shown if t == turn and r == role), "not shown")
         decisions[occurrence_id(o)] = row
     summary = summarize(history, decisions)
     path.write_text(json.dumps(dict(summary, decisions=decisions), ensure_ascii=False, indent=1, default=str) + "\n")
@@ -98,7 +134,8 @@ def summarize(history, decisions):
     return dict(policy=POLICY, history=history, checked=len(rows),
                 no=sum(r["moved"] == "no" for r in rows), yes=sum(r["moved"] == "yes" for r in rows),
                 yes_quote_unverified=sum(r["moved"] == "yes" and not r.get("citation") for r in rows),
-                ambiguous=sum(r["moved"] == "ambiguous" for r in rows), errors=sum(r["moved"] is None for r in rows))
+                ambiguous=sum(r["moved"] == "ambiguous" for r in rows), errors=sum(r["moved"] is None for r in rows),
+                yes_found_by_keyword_only=sum(r["moved"] == "yes" and r.get("found_by") == "keyword" for r in rows))
 
 
 def apply(occurrence, decision, entries=()):
