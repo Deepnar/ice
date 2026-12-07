@@ -779,10 +779,12 @@ def lsrep4p_stages():
     return [Group("lsrep4p-prep", "four points: asks and keys (local, no model)", prep, "files"),
             Group("lsrep4p-check", "four points: private keys checked (cloud, Go)", check, "files", needs=("lsrep4p-prep",)),
             *reads,
-            Group("lsrep4p-answers", "four points: answers by Muse 1.2 (cloud, Go)", answers_4p, "answers",
-                  needs=tuple(g.key for g in reads)),
-            Group("lsrep4p-grade", "four points: graded in full by Muse 1.3 (cloud, Go)", grades, "calls",
-                  needs=("lsrep4p-answers",))]
+            # one answers group and one grades group per history (maintainer 2026-12-07): a history read is answered
+            # and graded in the cloud while the next one reads on the GPU
+            *[Group(f"lsrep4p-answers-{h}", f"four points: answers by Muse 1.2, {h} (cloud, Go)", [a], "answers",
+                    needs=(f"lsrep4p-read-{h}",)) for h, a in zip(FOURPOINT, answers_4p)],
+            *[Group(f"lsrep4p-grade-{h}", f"four points: graded in full by Muse 1.3, {h} (cloud, Go)", [g], "calls",
+                    needs=(f"lsrep4p-answers-{h}",)) for h, g in zip(FOURPOINT, grades)]]
 
 
 def v30k_stages():
@@ -821,7 +823,7 @@ def v30k_stages():
                                             ledger=["--ledger", f"logs/final-questions/{k}/ledger.json",
                                                     "--changes", f"logs/final-questions/{k}/changes.json"])))
     return [Group("v30k-read", "vector 30K: builds (local; LAST)", local, "files",
-                  needs=(*(f"lsrep4p-read-{h}" for h in FOURPOINT), "real-build")),
+                  needs=(*(f"lsrep4p-read-{h}" for h in FOURPOINT), *(f"real-build-{k}" for k in REAL))),
             Group("v30k-answers", "vector 30K: answers by Muse 1.2 (cloud, Go; LAST)", answers, "answers", needs=("v30k-read",)),
             Group("v30k-grade", "vector 30K: graded in full by Muse 1.3 (cloud, Go; LAST)", grades, "calls",
                   needs=("v30k-answers",))]
@@ -836,7 +838,7 @@ def real_stages(limit=None):
     for k in REAL:
         replay = FinalReplay(k, limit)
         read = FinalRead(k, ROOT / f"logs/final-fourpoint/{k}/asks-union.json", replay, preset="final_main")
-        read.needs = (replay.key, "real-prep")       # the six's four points made and their keys checked
+        read.needs = (replay.key, f"real-prep-{k}")  # this person's four points made and their keys checked
         out += [replay, read]
     return out
 
@@ -888,11 +890,15 @@ def real_cloud_stages():
                                   refs=dict(questions=["--occurrences", str(Z._rel(fp / "occurrences-union.json"))],
                                             ledger=["--ledger", f"logs/final-questions/{k}/ledger.json",
                                                     "--changes", f"logs/final-questions/{k}/changes.json"])))
-    return [Group("real-prep", "six people: four points, asks and keys; checks (cloud)", prep, "files"),
-            Group("real-build", "six people: dated and units (local)", local, "files",
-                  needs=tuple(f"local-read-{k}" for k in REAL)),
-            Group("real-answers", "six people: answers by Muse 1.2 (cloud, Go)", answers, "answers", needs=("real-build",)),
-            Group("real-grade", "six people: graded in full by Muse 1.3 (cloud, Go)", grades, "calls", needs=("real-answers",))]
+    # one group of each kind per person (maintainer 2026-12-07): a person whose questions are reviewed goes through
+    # prep, read, build, answers and grades while the others are still in their question chain
+    per = lambda kind, title, stages, unit, needs: [
+        Group(f"real-{kind}-{k}", f"{title}, {k}", [s for s in stages if s.key.endswith(f"-{k}")], unit, needs=needs(k))
+        for k in REAL]
+    return [*per("prep", "six people: four points, asks and keys; checks (cloud)", prep, "files", lambda k: ()),
+            *per("build", "six people: dated and units (local)", local, "files", lambda k: (f"local-read-{k}",)),
+            *per("answers", "six people: answers by Muse 1.2 (cloud, Go)", answers, "answers", lambda k: (f"real-build-{k}",)),
+            *per("grade", "six people: graded in full by Muse 1.3 (cloud, Go)", grades, "calls", lambda k: (f"real-answers-{k}",))]
 
 
 class EverydayGrade(ClaimRecheck):

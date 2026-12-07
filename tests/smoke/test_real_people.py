@@ -64,4 +64,6 @@ def test_the_six_are_registered_and_their_replays_need_no_question():
     assert list(REAL) == ["STORY", "NOVEL", "VIDEO", "CIRCUIT", "STUDENT", "DEMAND"] == list(B.PEOPLE)
     assert all(HISTORIES[k].import_rows for k in REAL)
     stages = {s.key: s for s in F.real_stages()}
-    assert stages["local-replay-STORY"].needs == () and stages["local-read-STORY"].needs == ("local-replay-STORY",)
+    # revision 38: a person's read waits for their own replay and their own four-point prep (asks, keys, checks)
+    assert stages["local-replay-STORY"].needs == ()
+    assert stages["local-read-STORY"].needs == ("local-replay-STORY", "real-prep-STORY")
