@@ -109,7 +109,10 @@ def private_keys(history):
 
 def gates(history, occurrences, entries=()):
     """(occurrences with moved referents re-keyed, released, held: {reason: n}) — the walk, its review, the never-said
-    search and the referent check (experiments/z2/referent.py, revision 39) applied (private only)."""
+    search and the referent check (experiments/z2/referent.py, revision 39) applied (private only).
+    review-decisions.json (FINAL's review format): `keep` releases an ask the walk queued, with the ledger's key;
+    `drop` never releases an ask; `referent_reject` overrules a referent "yes", so the ask keeps the ledger's key;
+    `rekey` {ask: reference} releases the ask with a reviewed key (the ledger missed a change the walk found)."""
     if history not in PRIVATE_QUESTIONS:
         return occurrences, occurrences, {}
     from experiments.z2 import referent as R
@@ -118,10 +121,14 @@ def gates(history, occurrences, entries=()):
     walk, review, never = load("walk-audit.json", None), load("review-decisions.json", {}), load("never-said.json", {})
     moved = load("referent.json", None)
     queued = {(q["family"], int(q["checkpoint"])) for q in (walk or {}).get("queue", []) if "checkpoint" in q}
-    keep = set(review.get("keep", []))
+    keep, drop, reject = (set(review.get(k, [])) for k in ("keep", "drop", "referent_reject"))
     keyed, out, held = [], [], defaultdict(int)
     for o in occurrences:
         key = R.occurrence_id(o)
+        if key in drop:
+            keyed.append(o)
+            held["dropped in review"] += 1
+            continue
         if o.get("needs_search"):
             keyed.append(o)
             if never.get(key, {}).get("answered") is False:
@@ -129,7 +136,17 @@ def gates(history, occurrences, entries=()):
             else:
                 held["never-said: not searched yet" if key not in never else "never-said: answered by the conversation"] += 1
             continue
-        o, why = R.apply(o, None if moved is None else moved["decisions"].get(key), entries)
+        decision = None if moved is None else moved["decisions"].get(key)
+        if decision is not None and key in reject:
+            decision = dict(decision, moved="no")
+        o, why = R.apply(o, decision, entries)
+        if key in review.get("rekey", {}):
+            ref = review["rekey"][key]
+            o = dict({k: v for k, v in o.items() if k != "referent_moved"}, review_rekeyed=True,
+                     reference=dict(ref, earlier=list(o["reference"].get("earlier", o["reference"].get("required", [])))))
+            keyed.append(o)
+            out.append(o)
+            continue
         keyed.append(o)
         if walk is None:
             held["forward walk not run yet"] += 1
