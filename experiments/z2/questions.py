@@ -312,6 +312,72 @@ def topic_groups(found, entries, vectors, *, max_size=CLUSTER_MAX * 2):
 
 DUPLICATE_FLOOR = 0.95
 
+# The six real people's aggregation questions (maintainer 2026-12-07, after review dropped 12 of 13 from NOVEL and
+# DEMAND as counts of restatements): items must be distinct things — no two closer than AGG_DISTINCT_FLOOR, none from
+# the same turn — and the question asks to LIST them, never "how many". FINAL's histories keep the original path.
+AGGREGATION_POLICY = "ice-z2-aggregation-3"     # -3: the checker names one kind (or null); the writer asks for it
+AGG_DISTINCT_FLOOR = 0.85
+
+
+def _real_histories():
+    try:
+        from experiments.z2.histories import REAL
+        return set(REAL)
+    except Exception:                                   # no manifest: no real histories
+        return set()
+
+
+REAL_AGGREGATION = _real_histories()
+
+
+def distinct_items(es, similarity, floor=AGG_DISTINCT_FLOOR):
+    """*es* in order, keeping an entry only if it is no restatement of one kept (similarity below *floor*) and was told
+    in a turn no kept entry was told in."""
+    kept, turns = [], set()
+    for e in es:
+        if e["valid_from_turn"] in turns or any(similarity(e, k) >= floor for k in kept):
+            continue
+        kept.append(e)
+        turns.add(e["valid_from_turn"])
+    return kept
+
+
+DISTINCT_SYSTEM = """ITEMS were said in one conversation about one topic. Group together the items that are the SAME
+thing said again: a restatement, a new draft or version of the same passage, the same advice or fact repeated. Items
+that are different things of the same kind go in different groups. Then name the ONE kind of thing every group is an
+instance of (e.g. "ways to compute a row-wise median", "orders a court made in a case"), so that a person asked "list all the
+different <kind>" would answer with exactly one item per group. If the groups are not all instances of one such kind,
+give kind as null.
+Return only JSON: {"groups": [["I1", "I3"], ["I2"], ...], "kind": "..." or null}"""
+
+
+def distinct_check(history, cands, entries_by_id, out, *, models, checker="mimo"):
+    """The six's aggregation candidates (needs_distinct_check), reduced by the checker model to one item per distinct
+    thing (the earliest told); kept with >= 3 distinct things over >= 2 sessions. Durable calls (questions-raw)."""
+    import uuid
+    calls = M.Calls(out / history / "questions-raw.jsonl")
+    session = str(uuid.uuid5(uuid.NAMESPACE_URL, f"{AGGREGATION_POLICY}|{history}|{checker}"))
+    points = checkpoints(history)
+    kept = []
+    for c in cands:
+        if not c.get("needs_distinct_check"):
+            kept.append(c)
+            continue
+        es = [entries_by_id[x] for x in c["entries"] if x in entries_by_id]
+        labels = {f"I{n + 1}": e for n, e in enumerate(es)}
+        v = ask_object(calls, checker, models[checker][1], models[checker][0], DISTINCT_SYSTEM,
+                       json.dumps(dict(ITEMS={k: f"{e['subject']}: {e['value']}" for k, e in labels.items()}),
+                                  ensure_ascii=False), session) or {}
+        groups = [[labels[x] for x in g if x in labels] for g in (v.get("groups") or []) if isinstance(g, list)]
+        reps = [min(g, key=lambda e: (e["valid_from_turn"], e["id"])) for g in groups if g]
+        seen = {first_checkpoint_after(e["valid_from_turn"], points, gap=0) for e in reps}
+        if len(reps) >= 3 and len(seen) >= 2 and isinstance(v.get("kind"), str) and v["kind"].strip():
+            reps = sorted(reps, key=lambda e: (e["valid_from_turn"], e["id"]))
+            first = first_checkpoint_after(max(e["valid_from_turn"] for e in reps), points)
+            if first is not None:
+                kept.append(dict(entries=[e["id"] for e in reps], first=first, sessions=len(seen), kind=v.get("kind")))
+    return kept
+
 
 def duplicate_map(entries, vectors, changes=None, *, floor=DUPLICATE_FLOOR):
     """entry id -> canonical (earliest) id for entries that say the same thing:
@@ -405,8 +471,16 @@ def candidate_pools(history, ledger_root, out):
             continue
         if span >= MEGA_SPAN and len(es) >= 4:
             pools["cumulative"].append(dict(entries=[e["id"] for e in es], first=c, span=span))
-        if len(es) >= 3 and len(sessions) >= 2:
+        if len(es) >= 3 and len(sessions) >= 2 and history not in REAL_AGGREGATION:
             pools["aggregation"].append(dict(entries=[e["id"] for e in es], first=c, sessions=len(sessions)))
+        elif len(es) >= 3 and len(sessions) >= 2:
+            # the six (AGGREGATION_POLICY): a real chat's topic group is mostly versions of one thing (a redrafted
+            # passage, restated advice). Exact repeats go here; which items are the same thing is the checker's call
+            # (distinct_check), before any question is written
+            distinct = distinct_items(es, similarity, floor=DUPLICATE_FLOOR)
+            if len(distinct) >= 3:
+                pools["aggregation"].append(dict(entries=[e["id"] for e in distinct], first=c, sessions=len(sessions),
+                                                 needs_distinct_check=True))
         for a, b in zip(es, es[1:]):
             ok, c = eligible(a, b)
             if not ok:
@@ -458,6 +532,11 @@ TASKS = {
     "procedure_advice": "Ask what advice or steps the assistant gave about this.",
     "preference": "Ask about the user's own like, dislike or preference, in the first person (\"what do I prefer…\").",
     "multi_hop": "Ask one question whose answer needs both entries together.",
+}
+TASKS_REAL = {          # the six (AGGREGATION_POLICY): list the distinct things, never count them
+    "aggregation": ("Ask the assistant to list all the different things of the kind these facts are about, as they "
+                    "came up across the conversation. Name the kind of thing only; never name the items, never ask "
+                    "'how many' or 'how often', and never mention 'entries', 'facts' or 'memory'."),
 }
 VERIFY_Q_POLICY = "ice-z2-verify-question-3"
 VERIFY_Q_SYSTEM = """You check a memory question written for a test. Given the ENTRIES (the only
@@ -553,7 +632,10 @@ def phrase_and_verify(history, families, entries_by_id, originals, out, *, model
         ent = [dict(speaker=entries_by_id[x]["speaker"], text=entries_by_id[x]["value"])
                for x in fam["entries"]]
         writer = fam["writer"]
-        prompt = json.dumps(dict(TASK=TASKS[fam["type"]], STYLE=style_examples(originals, fam["first"]),
+        task = (TASKS_REAL if history in REAL_AGGREGATION else {}).get(fam["type"], TASKS[fam["type"]])
+        if fam["type"] == "aggregation" and fam.get("kind") and history in REAL_AGGREGATION:
+            task += f" The kind of thing to ask about: {fam['kind']}. Every entry is one of them."
+        prompt = json.dumps(dict(TASK=task, STYLE=style_examples(originals, fam["first"]),
                                  ENTRIES=ent), ensure_ascii=False)
         reply = ask_object(calls, writer, models[writer][1], models[writer][0], PHRASE_SYSTEM, prompt,
                            session(writer)) or {}
@@ -809,14 +891,16 @@ def control_asks(kept):
 # run, experiments/final/everyday.py). The six get theirs written on purpose: a help request the person might send
 # in passing, never handled in the chat, whose good reply depends on what is known of them. Graded by everyday.py
 # (answers / consistent / fits against a key the maintainer locks), never by the memory grader (kind "everyday").
-EVERYDAY_POLICY = "ice-z2-everyday-1"
+EVERYDAY_POLICY = "ice-z2-everyday-2"      # -2: no follow-ups to earlier turns (maintainer 2026-12-07, after NOVEL's first run)
 EVERYDAY_PER_POINT, EVERYDAY_SHARES, EVERYDAY_FACTS = 2, (25, 50, 75, 100), 40
 EVERYDAY_KINDS = ("fact", "preference", "decision", "plan", "event")     # what is known OF the person, not advice given
 EVERYDAY_SYSTEM = """You write one message the USER might send next in a long conversation with an AI assistant: an
 everyday request for help (a recommendation, a plan, a choice, a how-to, a draft) of the kind people ask in passing,
 not a question about the conversation itself. FACTS is what the assistant knows about this person at this moment.
 Write a request where knowing at least one of these facts changes what a good reply is, without the request saying
-that fact. It must not be something the conversation already helped with. Write it the way this user writes (STYLE).
+that fact. It must not be something the conversation already helped with, and it must be a NEW request that stands on
+its own: not a follow-up to earlier turns (no "expand on the point you made", no "them" or "that" pointing back at
+something said before). Write it the way this user writes (STYLE).
 Return only JSON: {"question": "...", "depends_on": ["F01", ...], "why": "..."}"""
 EVERYDAY_AVOID = """
 ALREADY_WRITTEN lists requests written for this same moment: write a different one, on another subject."""
@@ -1111,6 +1195,11 @@ def main() -> int:
     c.add_argument("--ledger", type=Path, required=True)
     c.add_argument("--out", type=Path, required=True)
     c.add_argument("--tie-breaker", default="muse", help="a role, or none (FINAL: disagreements are not changes)")
+    ag = sub.add_parser("aggregation", help="the six: rebuild aggregation families with distinct things only")
+    ag.add_argument("--history", required=True)
+    ag.add_argument("--ledger", type=Path, required=True)
+    ag.add_argument("--out", type=Path, required=True)
+    ag.add_argument("--name", default="families", help="families file stem")
     ev = sub.add_parser("everyday", help="S3h: the six's everyday requests (revision 36), into the families file")
     ev.add_argument("--history", required=True)
     ev.add_argument("--ledger", type=Path, required=True)
@@ -1154,12 +1243,15 @@ def main() -> int:
         pools, need = candidate_pools(args.history, args.ledger, args.out)
         if args.per_type:
             need = {k: min(v, args.per_type) for k, v in need.items()}
-        families = select_families(pools, need, args.history)
         entries = usable(args.history, args.ledger)
         changes = args.out / args.history / "changes.json"
         if changes.exists():
             entries = with_changes(entries, json.loads(changes.read_text()))
         models = {r: (generator(r).generate, metadata(r)) for r in WRITERS_CYCLE}
+        if args.history in REAL_AGGREGATION:          # distinct things only, before any is picked
+            pools["aggregation"] = distinct_check(args.history, pools["aggregation"], {e["id"]: e for e in entries},
+                                                  args.out, models=models)
+        families = select_families(pools, need, args.history)
         kept, rejected = phrase_and_verify(args.history, families, {e["id"]: e for e in entries},
                                            L.load_history(args.history), args.out, models=models)
         messy, messy_rejected = messy_variants(args.history, kept, need.get("messy_variant", 0),
@@ -1178,6 +1270,37 @@ def main() -> int:
             ensure_ascii=False, indent=1) + "\n")
         print(f"{args.history}: families {len(families)}, kept {len(kept)}, rejected {len(rejected)}, "
               f"controls {len(controls)} (rejected {len(controls_rejected)})")
+    elif args.command == "aggregation":
+        # the six whose `phrase` ran before AGGREGATION_POLICY: their aggregation families (and messy variants of
+        # them) are replaced, kept aside under aggregation_replaced; everything else in the families file is untouched
+        from experiments.lme.cloud_provider import load_selected_env
+        from experiments.z2.profiles import generator, metadata
+        if args.history not in REAL_AGGREGATION:
+            raise SystemExit(f"{args.history}: only the six real people's aggregation questions are rebuilt")
+        load_selected_env()
+        path = args.out / args.history / f"{args.name}.json"
+        built = json.loads(path.read_text())
+        pools, need = candidate_pools(args.history, args.ledger, args.out)
+        entries = usable(args.history, args.ledger)
+        changes = args.out / args.history / "changes.json"
+        if changes.exists():
+            entries = with_changes(entries, json.loads(changes.read_text()))
+        by_id = {e["id"]: e for e in entries}
+        models = {r: (generator(r).generate, metadata(r)) for r in WRITERS_CYCLE}
+        cands = distinct_check(args.history, pools["aggregation"], by_id, args.out, models=models)
+        fams = select_families({"aggregation": cands}, {"aggregation": need.get("aggregation", 0)}, args.history)
+        for i, f in enumerate(fams):
+            f["id"] = f"{args.history}:agg{i:03d}"
+        kept, rejected = phrase_and_verify(args.history, fams, by_id, L.load_history(args.history), args.out, models=models)
+        old = {f["id"] for f in built["kept"] if f["type"] == "aggregation"}
+        gone = [f for f in built["kept"] if f["id"] in old or f.get("base_family") in old]
+        built = json.loads(path.read_text())                       # re-read just before writing
+        built["kept"] = [f for f in built["kept"] if f["id"] not in old and f.get("base_family") not in old] + kept
+        built["rejected"] = built.get("rejected", []) + rejected
+        built.update(aggregation_policy=AGGREGATION_POLICY, aggregation_replaced=gone)
+        path.write_text(json.dumps(built, ensure_ascii=False, indent=1) + "\n")
+        print(f"{args.history}: aggregation {len(old)} replaced by {len(kept)} (candidates {len(cands)}, "
+              f"rejected {len(rejected)})")
     elif args.command == "everyday":
         from experiments.lme.cloud_provider import load_selected_env
         from experiments.z2.histories import REAL
