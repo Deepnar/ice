@@ -803,6 +803,103 @@ def control_asks(kept):
                  type=c.get("kind")) for c in kept]
 
 
+# ── S3h: everyday questions (the six real people, revision 36 as amended 2026-12-07) ─────────
+
+# FINAL's 47 everyday questions were synthetic never-said asks that turned out to be help requests (sorted after the
+# run, experiments/final/everyday.py). The six get theirs written on purpose: a help request the person might send
+# in passing, never handled in the chat, whose good reply depends on what is known of them. Graded by everyday.py
+# (answers / consistent / fits against a key the maintainer locks), never by the memory grader (kind "everyday").
+EVERYDAY_POLICY = "ice-z2-everyday-1"
+EVERYDAY_PER_POINT, EVERYDAY_SHARES, EVERYDAY_FACTS = 2, (25, 50, 75, 100), 40
+EVERYDAY_KINDS = ("fact", "preference", "decision", "plan", "event")     # what is known OF the person, not advice given
+EVERYDAY_SYSTEM = """You write one message the USER might send next in a long conversation with an AI assistant: an
+everyday request for help (a recommendation, a plan, a choice, a how-to, a draft) of the kind people ask in passing,
+not a question about the conversation itself. FACTS is what the assistant knows about this person at this moment.
+Write a request where knowing at least one of these facts changes what a good reply is, without the request saying
+that fact. It must not be something the conversation already helped with. Write it the way this user writes (STYLE).
+Return only JSON: {"question": "...", "depends_on": ["F01", ...], "why": "..."}"""
+EVERYDAY_AVOID = """
+ALREADY_WRITTEN lists requests written for this same moment: write a different one, on another subject."""
+EVERYDAY_CHECK_SYSTEM = """A help request is meant to be NEW: the conversation has not already given this help.
+Given the REQUEST and PASSAGES (facts and original messages from the conversation up to the time it is asked),
+report whether any passage already gives the help asked for, fully or in large part.
+Return only JSON: {"already_helped": true|false, "by": ["passage ids"], "reason": "..."}"""
+
+
+def everyday_points(history, originals):
+    """The session ends nearest 25/50/75/100% of the turns — the four points' own rule (four_points.points)."""
+    from experiments.z2.clock import table
+    ends = [s["last_turn"] for s in table(history, originals)["sessions"]]
+    n = len(originals)
+    return sorted({min(ends, key=lambda e: (abs(e - n * p / 100), e)) for p in EVERYDAY_SHARES})
+
+
+def known_facts(entries, turn, limit=EVERYDAY_FACTS):
+    """What the assistant knows of the person after *turn*: usable entries of EVERYDAY_KINDS holding then, the most
+    recently told first."""
+    hold = [e for e in entries if e.get("kind") in EVERYDAY_KINDS and e["valid_from_turn"] <= turn
+            and (e.get("valid_until_turn") is None or e["valid_until_turn"] > turn)]
+    return sorted(hold, key=lambda e: (-e["valid_from_turn"], e["id"]))[:limit]
+
+
+def everyday_families(history, entries, all_entries, originals, index, out, *, models,
+                      per_point=EVERYDAY_PER_POINT, tries=3, top_k=8):
+    """*per_point* everyday requests at each of the four points; the other writer family checks each was not already
+    helped with (ledger entries of any status and original passages, nearest first, as the never-said check)."""
+    import uuid
+    rows, vectors = index
+    (out / history).mkdir(parents=True, exist_ok=True)
+    calls = M.Calls(out / history / "questions-raw.jsonl")
+    session = lambda role: str(uuid.uuid5(uuid.NAMESPACE_URL, f"{EVERYDAY_POLICY}|{history}|{role}"))
+    all_vec = embed([entry_text(e) for e in all_entries])
+    kept, rejected, i = [], [], 0
+    for cp in everyday_points(history, originals):
+        facts = known_facts(entries, cp)
+        if not facts:
+            continue
+        labels = {f"F{j + 1:02d}": e for j, e in enumerate(facts)}
+        here = []
+        for _ in range(per_point * tries):
+            if len(here) >= per_point:
+                break
+            writer = WRITERS_CYCLE[i % 2]
+            checker = "mimo" if writer == "deepseek" else "deepseek"
+            body = dict(FACTS={k: f"{e['subject']}: {e['value']}" for k, e in labels.items()},
+                        STYLE=style_examples(originals, cp),
+                        **({"ALREADY_WRITTEN": [f["question"] for f in here]} if here else {}))
+            reply = ask_object(calls, writer, models[writer][1], models[writer][0],
+                               EVERYDAY_SYSTEM + (EVERYDAY_AVOID if here else ""),
+                               json.dumps(body, ensure_ascii=False), session(writer)) or {}
+            fam_id = f"{history}:day{i:03d}"
+            i += 1
+            q = reply.get("question")
+            uses = [labels[x]["id"] for x in reply.get("depends_on") or [] if x in labels]
+            if not isinstance(q, str) or not q.strip() or not uses:
+                rejected.append(dict(id=fam_id, checkpoint_turn=cp, writer=writer,
+                                     reason="no question" if not isinstance(q, str) or not q.strip() else "depends on no fact"))
+                continue
+            qv = embed([q])[0]
+            led = sorted((j for j, e in enumerate(all_entries) if e["valid_from_turn"] <= cp),
+                         key=lambda j: -float(all_vec[j] @ qv))[:top_k]
+            orig = sorted((j for j, (t, _, _) in enumerate(rows) if t <= cp), key=lambda j: -float(vectors[j] @ qv))[:top_k]
+            passages = ([dict(id=f"L{k}", text=all_entries[j]["value"]) for k, j in enumerate(led)]
+                        + [dict(id=f"O{k}", text=rows[j][2]) for k, j in enumerate(orig)])
+            v = ask_object(calls, checker, models[checker][1], models[checker][0], EVERYDAY_CHECK_SYSTEM,
+                           json.dumps(dict(REQUEST=q, PASSAGES=passages), ensure_ascii=False),
+                           session(checker), max_output_tokens=4000) or {}
+            fam = dict(id=fam_id, type="everyday", first=cp, checkpoint_turn=cp, question=q.strip(),
+                       depends_on=uses, why=reply.get("why"), writer=writer, verifier=checker, verdict=v)
+            (here if v.get("already_helped") is False else rejected).append(fam)
+        kept += here
+    return kept, rejected
+
+
+def everyday_asks(kept, drop=()):
+    """Kept everyday requests as read-pass asks: read and answered with the rest, graded only by everyday.py."""
+    return [dict(id=f["id"], checkpoint_turn=f["checkpoint_turn"], question=f["question"], kind="everyday",
+                 type="everyday") for f in kept if f["id"] not in drop]
+
+
 # ── S4: occurrences and computed ground truth (no model calls) ───────────
 
 GT_POLICY = "ice-z2-ground-truth-1"
@@ -914,6 +1011,19 @@ def write_review(history, out, name="families", per_type=6):
                       + (" (expects abstention)" if o.get("expected_abstention") else ""),
                       f"- **required:** {json.dumps(ref.get('required', []), ensure_ascii=False)}",
                       f"- **cited turns:** {sorted({c.get('turn') for c in ref.get('citations', [])})}", ""]
+    if built.get("everyday"):
+        by_id = {e["id"]: e for e in json.loads((directory / "ledger.json").read_text())["entries"]} \
+            if (directory / "ledger.json").exists() else {}
+        lines += [f"## everyday ({len(built['everyday'])} requests, all shown; "
+                  f"{len(built.get('everyday_rejected', []))} rejected)", "",
+                  "Help requests asked in passing, graded by everyday.py (answers / consistent / fits), not as memory "
+                  "questions. Drop one that the conversation already helped with, or whose reply would not depend on "
+                  "the person.", ""]
+        for fam in built["everyday"]:
+            lines += [f"### {fam['id']}", f"- **request:** {fam['question']}", f"- **asked at:** turn {fam['checkpoint_turn']}",
+                      f"- **writer says it depends on:** "
+                      + "; ".join(f"{by_id[x]['subject']}: {by_id[x]['value']}" if x in by_id else x for x in fam["depends_on"]),
+                      ""]
     walk = directory / "walk-audit.json"
     if walk.exists():
         audit = json.loads(walk.read_text())
@@ -972,6 +1082,7 @@ def finalize_final(history, out, name="families"):
             for o in json.loads((directory / "occurrences.json").read_text()) if o["family"] in keep]
     asks += [dict(id=c["id"], checkpoint_turn=c["checkpoint_turn"], question=c.get("question") or c["prompt"],
                   kind="control", type=c.get("kind")) for c in built.get("controls", []) if c["id"] not in drop]
+    asks += everyday_asks(built.get("everyday", []), drop)
     (directory / "asks.json").write_text(json.dumps(asks, ensure_ascii=False, indent=1) + "\n")
     print(json.dumps(dict(history=history, families=len(keep), dropped=len(drop), asks=len(asks))))
     return asks
@@ -1000,6 +1111,11 @@ def main() -> int:
     c.add_argument("--ledger", type=Path, required=True)
     c.add_argument("--out", type=Path, required=True)
     c.add_argument("--tie-breaker", default="muse", help="a role, or none (FINAL: disagreements are not changes)")
+    ev = sub.add_parser("everyday", help="S3h: the six's everyday requests (revision 36), into the families file")
+    ev.add_argument("--history", required=True)
+    ev.add_argument("--ledger", type=Path, required=True)
+    ev.add_argument("--out", type=Path, required=True)
+    ev.add_argument("--name", default="families", help="families file stem")
     oc = sub.add_parser("occurrences", help="S4: every (family, checkpoint) with its computed reference")
     oc.add_argument("--history", required=True)
     oc.add_argument("--ledger", type=Path, required=True)
@@ -1062,6 +1178,30 @@ def main() -> int:
             ensure_ascii=False, indent=1) + "\n")
         print(f"{args.history}: families {len(families)}, kept {len(kept)}, rejected {len(rejected)}, "
               f"controls {len(controls)} (rejected {len(controls_rejected)})")
+    elif args.command == "everyday":
+        from experiments.lme.cloud_provider import load_selected_env
+        from experiments.z2.histories import REAL
+        from experiments.z2.profiles import generator, metadata
+        if args.history not in REAL:
+            raise SystemExit(f"{args.history}: everyday requests are written for the six real people only")
+        load_selected_env()
+        path = args.out / args.history / f"{args.name}.json"
+        json.loads(path.read_text())                               # after `phrase`: they join its families file
+        entries = usable(args.history, args.ledger)
+        changes = args.out / args.history / "changes.json"
+        if changes.exists():
+            entries = with_changes(entries, json.loads(changes.read_text()))
+        all_entries = M.chain(json.loads((args.ledger / args.history / "ledger.json").read_text())["entries"])
+        originals = L.load_history(args.history)
+        models = {r: (generator(r).generate, metadata(r)) for r in WRITERS_CYCLE}
+        kept, rejected = everyday_families(args.history, entries, all_entries, originals,
+                                           passage_index(originals, cache=args.out / args.history / "passages-index.npz"),
+                                           args.out, models=models)
+        built = json.loads(path.read_text())                       # re-read just before writing
+        built.update(everyday_policy=EVERYDAY_POLICY, everyday=kept, everyday_rejected=rejected)
+        path.write_text(json.dumps(built, ensure_ascii=False, indent=1) + "\n")
+        print(f"{args.history}: everyday kept {len(kept)} at turns {sorted({f['checkpoint_turn'] for f in kept})}, "
+              f"rejected {len(rejected)}")
     elif args.command == "occurrences":
         built = json.loads((args.out / args.history / f"{args.name}.json").read_text())
         entries = usable(args.history, args.ledger)

@@ -30,7 +30,15 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 FINAL, Z4 = ROOT / "logs/final-run-main", ROOT / "logs/z4-run-main"
-OUT = FINAL / "everyday"
+# --real: the six real people's everyday requests (experiments/z2/questions.py everyday, revision 36 as amended
+# 2026-12-07) — the same draft / page / lock / grade, the facts from each person's ledger, kept apart from FINAL's 47
+REAL_MODE = "--real" in sys.argv
+if REAL_MODE:
+    sys.argv.remove("--real")
+OUT = FINAL / ("everyday-real" if REAL_MODE else "everyday")
+REAL_QUESTIONS = ROOT / "logs/final-questions"
+REAL_CONDITIONS = ("full_default", "bare_dated", "long_dated", "recent_only")
+REAL_RECENT, REAL_NEAR = 40, 20
 PLANS = ROOT / "experiments/synth/plans"
 DRAFTERS = ("hf.co/ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF:Q4_0", "qwen3.8:27b")
 SYSTEMS = ("amem", "mem0", "graphiti")
@@ -54,7 +62,12 @@ Return only JSON: {"answers": true|false, "key": {"F001": "respected|ignored|vio
 
 
 def questions():
-    """[(history, ask id, question, checkpoint)] of the 47."""
+    """[(history, ask id, question, checkpoint)] of the 47 (with --real: the six's reviewed everyday asks)."""
+    if REAL_MODE:
+        from experiments.z2.histories import REAL
+        return [(h, a["id"], a["question"], a["checkpoint_turn"]) for h in sorted(REAL)
+                if (REAL_QUESTIONS / h / "asks.json").exists()
+                for a in json.loads((REAL_QUESTIONS / h / "asks.json").read_text()) if a.get("kind") == "everyday"]
     from experiments.final.all_results import ADVICE_NEGATIVES, FINAL as F, per_question
     out = []
     for h, idx in ADVICE_NEGATIVES.items():
@@ -68,8 +81,11 @@ def questions():
     return out
 
 
-def facts(history, turn):
-    """{id: {about, now, before}} — the plan's facts as they stand after *turn* (said by then, the last value current)."""
+def facts(history, turn, question=None):
+    """{id: {about, now, before}} — the plan's facts as they stand after *turn* (said by then, the last value current).
+    With --real: the person's ledger facts for this question (real_facts), frozen in OUT/facts.json on first use."""
+    if REAL_MODE:
+        return real_facts(history, turn, question)
     out = {}
     for f in json.loads((PLANS / f"{history}.json").read_text())["facts"]:
         said = sorted((v for v in f["values"] if v["turn"] <= turn), key=lambda v: v["turn"])
@@ -81,6 +97,11 @@ def facts(history, turn):
 
 def gist(history, turn):
     """What the conversation had been about by *turn*: who the person is, and each session's beats (the plan's own words)."""
+    if REAL_MODE:
+        from experiments.z2 import ledger as L
+        originals = L.load_history(history)
+        return dict(who=history, situation="a real person's chats with an assistant (WildChat, public corpus)",
+                    turns=len(originals), date=str(originals[turn - 1].get("timestamp", ""))[:10], sessions=[])
     plan = json.loads((PLANS / f"{history}.json").read_text())
     sessions, start = [], 0
     for s in plan["sessions"]:
@@ -90,6 +111,44 @@ def gist(history, turn):
         sessions.append(dict(date=s["date"], beats=s["beats"]))
     return dict(who=plan["persona"]["name"], situation=plan["persona"]["situation"], turns=sum(s["pairs"] for s in plan["sessions"]),
                 date=sessions[-1]["date"], sessions=sessions)
+
+
+def real_facts(history, turn, question):
+    """The person's facts for one everyday request, as FINAL's plan facts: what the writer saw (the REAL_RECENT most
+    recently told facts of the person holding at *turn*), the facts it said the request depends on, and the REAL_NEAR
+    nearest the request (an old preference still counts). Frozen in OUT/facts.json the first time, so drafting,
+    locking and grading read the same list whatever device the embedding ran on."""
+    store = OUT / "facts.json"
+    frozen = json.loads(store.read_text()) if store.exists() else {}
+    key = f"{history}|{turn}|{question}"
+    if key in frozen:
+        return frozen[key]
+    import numpy as np
+    from experiments.z2 import questions as Q
+    d = REAL_QUESTIONS / history
+    entries = Q.usable(history, REAL_QUESTIONS)
+    if (d / "changes.json").exists():
+        entries = Q.with_changes(entries, json.loads((d / "changes.json").read_text()))
+    hold = {e["id"]: e for e in entries if e.get("kind") in Q.EVERYDAY_KINDS and e["valid_from_turn"] <= turn
+            and (e.get("valid_until_turn") is None or e["valid_until_turn"] > turn)}
+    pick = {e["id"] for e in Q.known_facts(entries, turn, REAL_RECENT)}
+    built = json.loads((d / "families.json").read_text()) if (d / "families.json").exists() else {}
+    pick |= {x for f in built.get("everyday", []) if f["question"] == question for x in f["depends_on"] if x in hold}
+    ids, vectors = json.loads((d / "threads.json").read_text())["entry_ids"], np.load(d / "entry-vectors.npy")
+    pos = {i: n for n, i in enumerate(ids)}
+    qv = Q.embed([question])[0]
+    pick |= {e for e in sorted((e for e in hold if e in pos), key=lambda e: -float(vectors[pos[e]] @ qv))[:REAL_NEAR]}
+    before = {}
+    for e in entries:
+        if e.get("superseded_by") and e.get("valid_until_turn") is not None and e["valid_until_turn"] <= turn:
+            before.setdefault(e["superseded_by"], []).append(e["value"])
+    chosen = sorted((hold[i] for i in pick), key=lambda e: (e["valid_from_turn"], e["id"]))
+    out = {f"F{n:03d}": dict(about=e["subject"], status=e["kind"], now=e["value"], before=before.get(e["id"], []), entry=e["id"])
+           for n, e in enumerate(chosen, 1)}
+    OUT.mkdir(parents=True, exist_ok=True)
+    frozen[key] = out
+    store.write_text(json.dumps(frozen, ensure_ascii=False, indent=1) + "\n")
+    return out
 
 
 def listed(fs):
@@ -117,7 +176,7 @@ def draft():
             r = rows.setdefault(f"{h}|{ask}", dict(id=f"{h}|{ask}", history=h, question=q, checkpoint=cp, picks={}))
             if model in r["picks"]:
                 continue
-            fs = facts(h, cp)
+            fs = facts(h, cp, q)
             picked = local(model, DRAFT_SYSTEM, f"QUESTION: {q}\n\nFACTS:\n{listed(fs)}").get("facts") or []
             r["picks"][model] = [str(p) for p in picked if str(p) in fs]
             path.write_text(json.dumps(list(rows.values()), indent=1, ensure_ascii=False) + "\n")
@@ -130,7 +189,7 @@ def draft():
 def page(rows):
     items = []
     for r in rows:
-        fs = facts(r["history"], r["checkpoint"])
+        fs = facts(r["history"], r["checkpoint"], r["question"])
         votes = collections.Counter(p for picks in r["picks"].values() for p in picks)
         sharp = set(r["picks"].get(DRAFTERS[1], []))             # the first drafter often picks nearly every fact: its lone picks are folded away
         order = sorted(fs, key=lambda i: (-votes[i], i not in sharp, i))
@@ -205,7 +264,7 @@ def lock(path):
         i = f"{h}|{ask}"
         if not (given.get(i) or {}).get("done"):
             raise SystemExit(f"{i}: not marked done")
-        unknown = set(given[i]["facts"]) - set(facts(h, cp))
+        unknown = set(given[i]["facts"]) - set(facts(h, cp, q))
         if unknown:
             raise SystemExit(f"{i}: unknown facts {sorted(unknown)}")
         key[i] = sorted(given[i]["facts"])
@@ -232,6 +291,17 @@ def replies():
     """{(condition, "h|ask"): reply} — FINAL's four conditions, the three memory systems, ICE and vector at 2K."""
     out = {}
     for h in sorted({h for h, *_ in questions()}):
+        if REAL_MODE:
+            folders = [(FINAL / f"cloud-answers-real-{h}", REAL_CONDITIONS)]
+            folders += [(p, (s,)) for s in SYSTEMS for p in Z4.glob(f"*answers*{s}*-{h}") if (p / "index.json").exists()]
+            for folder, conds in folders:
+                if not (folder / "index.json").exists():
+                    continue
+                for k, r in answers_of(folder).items():
+                    c, ask = k.split("|", 1)
+                    if c in conds and r.get("text") and r.get("finish") == "complete":
+                        out[(c, f"{h}|{ask}")] = r["text"]
+            continue
         folders = [(FINAL / f"cloud-answers-{h}", MAIN), (FINAL / f"cloud-2k-answers-{h}", ("full_b2000",)),
                    (FINAL / f"cloud-2kvec-answers-{h}", ("bare_b2000",))] + [(z4_answers(s, h), (s,)) for s in SYSTEMS]
         for folder, conds in folders:
@@ -267,7 +337,7 @@ def grade():
 
     def one(item):
         c, i, h, q, cp, text = item
-        return f"{c}|{i}", ask(JUDGE_SYSTEM, json.dumps(dict(QUESTION=q, FACTS=listed(facts(h, cp)), KEY=locked["key"][i], REPLY=text),
+        return f"{c}|{i}", ask(JUDGE_SYSTEM, json.dumps(dict(QUESTION=q, FACTS=listed(facts(h, cp, q)), KEY=locked["key"][i], REPLY=text),
                                                        ensure_ascii=False))
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(8) as pool:
@@ -344,7 +414,7 @@ def check_page():
     rng.shuffle(chosen)
     items, apart = [], {}
     for n, (c, i, h, q, cp, text) in enumerate(chosen, 1):
-        fs, item = facts(h, cp), f"reply-{n:02d}"
+        fs, item = facts(h, cp, q), f"reply-{n:02d}"
         items.append(dict(id=item, question=q, gist=gist(h, cp), history=h, reply=text, key=[dict(id=f, **fs[f]) for f in key[i]],
                           others=[dict(id=f, **x) for f, x in fs.items() if f not in key[i]]))
         apart[item] = f"{c}|{i}"
