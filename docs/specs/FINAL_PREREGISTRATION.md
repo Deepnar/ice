@@ -604,6 +604,14 @@ reported, not enforced** in selection. Why: the rule existed to reach P1's 100 o
 alone reach 294 (scorer's rule: ICE2 103, S4 87, B 64, S9 35, A 5), with FINAL's 79 beside them. Estimated from the six's
 ledgers before any question (pools only, no model): 52% (NOVEL), 63% (DEMAND), 79% (CIRCUIT) of memory candidates at the last
 checkpoint — cumulative and aggregation questions rarely qualify, because a running list keeps a recent piece.
+*Also 2026-12-07, before any question of the six is written — how the 8 everyday questions are made:* FINAL's 47 were
+synthetic never-said asks found after the run to be help requests; the six's are written on purpose (`questions.py
+everyday`): two at each of the four points (25/50/75/100%), a help request the person might send in passing, written by
+the chain's writers from what is known of the person then (ledger facts, decisions, preferences, plans and events
+holding at that turn — not advice given), kept only when the writer names a fact a good reply depends on and the other
+writer family finds no passage where the chat already gave that help. They are read and answered with the rest
+(`kind="everyday"`), reviewed by the maintainer with the six's questions, keyed and graded as FINAL's 47
+(`everyday.py --real`: draft, page, lock, grade — answers / consistent / fits), never by the memory grader.
 
 **Revision 37 — DECIDED by the maintainer 2026-12-03, BEFORE any of its results: every Muse answer FINAL saved on LongMemEval-S and LoCoMo under the
 official or the field's judge** (`official_judges.py lme-muse-baselines`, `locomo-j --setup final`). Why: revision 30 sent only ICE's LongMemEval answers to the official judge and
