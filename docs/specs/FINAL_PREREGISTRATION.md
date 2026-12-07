@@ -599,6 +599,11 @@ advice; VIDEO preference). 95 families are planned so that about 70 survive the 
 candidates run short is not refilled. Controls as FINAL. Everyday questions: 8 a person (was 5). Beyond the window: at least half of the memory
 questions asked when every current evidence turn is older than the newest 256K tokens (was 20 of 40), measured when the questions are built and
 before the review. Code: `experiments/z2/questions.py` HISTORY_QUOTAS, `experiments/z2/histories.py` (target 143 asks = 95 families x 1.5).
+*Amended 2026-12-07 by the maintainer, before any question of the six is written:* the beyond-window share is **measured and
+reported, not enforced** in selection. Why: the rule existed to reach P1's 100 out-of-window pairs, and revision 38's four points
+alone reach 294 (scorer's rule: ICE2 103, S4 87, B 64, S9 35, A 5), with FINAL's 79 beside them. Estimated from the six's
+ledgers before any question (pools only, no model): 52% (NOVEL), 63% (DEMAND), 79% (CIRCUIT) of memory candidates at the last
+checkpoint — cumulative and aggregation questions rarely qualify, because a running list keeps a recent piece.
 
 **Revision 37 — DECIDED by the maintainer 2026-12-03, BEFORE any of its results: every Muse answer FINAL saved on LongMemEval-S and LoCoMo under the
 official or the field's judge** (`official_judges.py lme-muse-baselines`, `locomo-j --setup final`). Why: revision 30 sent only ICE's LongMemEval answers to the official judge and
