@@ -32,3 +32,20 @@ def test_distinct_items_drops_restatements_and_same_turn():
     sim = lambda x, y: 0.9 if (x["id"], y["id"]) in close else 0.1
     # b restates a (dropped); c takes turn 2, so d (same turn) is dropped; e is new
     assert [e["id"] for e in Q.distinct_items(es, sim, floor=0.85)] == ["a", "c", "e"]
+
+
+def test_a_distinct_thing_told_then_redrafted_stays_in_the_key():
+    """The kept item is the EARLIEST telling of each thing, so a later redraft supersedes exactly it: the six's key holds
+    every thing told by the ask (VIDEO fam066 had 4 things, the current-only key 1). FINAL's aggregation is unchanged."""
+    cite = lambda t: [dict(turn=t)]
+    es = {"A": dict(id="A", value="one", valid_from_turn=5, valid_until_turn=30, citations=cite(5)),
+          "B": dict(id="B", value="two", valid_from_turn=12, citations=cite(12)),
+          "C": dict(id="C", value="three", valid_from_turn=20, valid_until_turn=25, citations=cite(20)),
+          "D": dict(id="D", value="four", valid_from_turn=50, citations=cite(50))}
+    six = dict(type="aggregation", kind="ways it was told", entries=list(es))
+    assert Q.ground_truth(six, es, 40)["required"] == ["one", "two", "three"]          # D not told yet
+    messy = dict(six, type="messy_variant", base_type="aggregation")
+    assert Q.ground_truth(messy, es, 40)["required"] == ["one", "two", "three"]
+    final = dict(type="aggregation", entries=list(es))                                 # no kind: FINAL's path
+    assert Q.ground_truth(final, es, 40)["required"] == ["two"]
+    assert Q.ground_truth(dict(final, type="cumulative"), es, 40)["required"] == ["two"]

@@ -1030,7 +1030,11 @@ def ground_truth(family, entries_by_id, checkpoint):
         return dict(required=[f"first: {ordered[0]['value']}", f"then: {ordered[-1]['value']}"],
                     order=[e["id"] for e in ordered], citations=[c for e in ordered for c in e["citations"]])
     if kind in ("cumulative", "aggregation"):
-        now = [e for e in es if current(e)]
+        # The six's aggregation (AGGREGATION_POLICY, a checker-named `kind`) lists distinct things, one entry each, the
+        # EARLIEST told: a later redraft replaces exactly those entries, and the question asks for every way it was
+        # told. So every one told by the ask is in the key; current-only dropped 1-3 of 3-4 (VIDEO fam066: 4 -> 1).
+        told = kind == "aggregation" and family.get("kind")
+        now = [e for e in es if (e["valid_from_turn"] <= checkpoint if told else current(e))]
         return dict(required=[e["value"] for e in now], count=len(now),
                     citations=[c for e in now for c in e["citations"]])
     now = [e for e in es if current(e)]
