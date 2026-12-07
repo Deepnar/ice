@@ -554,6 +554,65 @@ async def search(system, history, originals, asks, out, check_model=True, limit=
                                        last_part_seconds=round(time.time() - started, 1), stats=B.stats(store.memory)))
 
 
+async def search_kept(system, history, originals, asks, ingest_out, out, check_model=True):
+    """Each checkpoint's asks searched on the store KEPT at that session end by an ingest-only run (`search` with no
+    asks and Z4_KEEP_CHECKPOINTS=1; maintainer 2026-12-07: ingest once, read after). The kept store is copied into a
+    work folder first, so it is never changed. Hits as `search` writes them (`wrap` reads either)."""
+    d = out / "instances" / history
+    if (d / "done.json").exists():
+        return
+    if check_model and (why := ollama_ready()):
+        raise SystemExit(why)
+    B.LLM_MODEL = Z4_MODEL
+    B.GRAPHITI_TEMPERATURE = TEMPERATURE
+    if os.environ.get("Z4_OLLAMA"):
+        B.OLLAMA = os.environ["Z4_OLLAMA"]
+        os.environ["OLLAMA_API_BASE"] = B.OLLAMA
+    turns, ends = exchanges(history, originals)
+    at = by_checkpoint(asks, ends)
+    kept = ingest_out / "instances" / history / "checkpoints"
+    lacking = sorted(cp for cp in at if not (kept / f"cp-{cp}" / MARK).exists())
+    if lacking:
+        raise SystemExit(f"{system} {history}: no kept store at checkpoints {lacking[:8]} (ingest not done?)")
+    turn_at = {when.astimezone(timezone.utc).isoformat(): turn for turn, when, _ in turns}
+    (d / "hits").mkdir(parents=True, exist_ok=True)
+    hung = hangs(d)
+    for cp in sorted(at):
+        todo = [a for a in at[cp] if not (d / "hits" / f"{a['id']}.json").exists()]
+        if not todo:
+            continue
+        work = d / "work"
+        if work.exists():
+            shutil.rmtree(work)
+        store = Store(system, work, turn_at)
+        if system not in IN_MEMORY:
+            shutil.copytree(kept / f"cp-{cp}", store.live)
+            (store.live / MARK).unlink()
+        store.live.mkdir(parents=True, exist_ok=True)
+        beat(d, "open", cp)
+        await store.open()
+        if system in IN_MEMORY:
+            store.memory.load_state(kept / f"cp-{cp}")
+        for ask in todo:
+            beat(d, "search", ask["id"])
+            failed = hung_out(hung, "search", ask["id"])
+            if failed:
+                print(f"WARNING: search {ask['id']} saved empty: {failed}", file=sys.stderr, flush=True)
+            pieces = [] if failed else await store.memory.search(ask["question"])
+            B.write_json(d / "hits" / f"{ask['id']}.json", dict(policy=POLICY, history=history, system=system,
+                                                                  ask_id=ask["id"], checkpoint=cp, question=ask["question"],
+                                                                  memories=[p["text"] for p in pieces],
+                                                                  sources=[p["source_turns"] for p in pieces], kept=True,
+                                                                  **(dict(failed=failed) if failed else {})))
+        if system not in IN_MEMORY:
+            await store.memory.close()
+        shutil.rmtree(work)
+    searches_hung = sorted(p.stem for p in (d / "hits").glob("*.json") if "failed" in json.loads(p.read_text()))
+    B.write_json(d / "done.json", dict(policy=POLICY, system=system, history=history, model=Z4_MODEL, from_kept=True,
+                                       questions=sum(len(v) for v in at.values()), checkpoints=len(at),
+                                       searches_hung=searches_hung, hangs=sum(hangs(d).values())))
+
+
 def wrap(system, history, asks, search_out, ice_units, out):
     """The saved hits in FINAL's recent_only frame for the same ask (run_baseline.wrap's units), each
     piece also listed as `selected` with its source turns — what LSREP's grader judges for context
@@ -573,7 +632,7 @@ def wrap(system, history, asks, search_out, ice_units, out):
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = parser.add_subparsers(dest="phase", required=True)
-    for phase in ("search", "wrap"):
+    for phase in ("search", "wrap", "search-kept"):
         p = sub.add_parser(phase)
         p.add_argument("--system", choices=sorted(SYSTEMS), required=True)
         p.add_argument("--history", required=True, help="an LSREP history: S1-S9, B, A, SW, LAP, ICE2")
@@ -585,8 +644,10 @@ def main() -> int:
             p.add_argument("--ice-units", type=Path, required=True, help="FINAL's read folder (recent_only units)")
         else:
             p.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)   # set by supervise()
+        if phase == "search-kept":
+            p.add_argument("--ingest", type=Path, required=True, help="the ingest-only run's --out (its kept stores)")
     args = parser.parse_args()
-    if args.phase == "search" and not args.worker:
+    if args.phase in ("search", "search-kept") and not args.worker:
         return supervise(sys.argv[1:], args.out / "instances" / args.history)
     from experiments.z2.histories import HISTORIES
     asks = json.loads(args.asks.read_text())
@@ -594,6 +655,10 @@ def main() -> int:
         beat_on_replies(args.out / "instances" / args.history / BEAT)
         originals = json.loads(HISTORIES[args.history].path("originals").read_text())
         asyncio.run(search(args.system, args.history, originals, asks, args.out, limit=args.limit))
+    elif args.phase == "search-kept":
+        beat_on_replies(args.out / "instances" / args.history / BEAT)
+        originals = json.loads(HISTORIES[args.history].path("originals").read_text())
+        asyncio.run(search_kept(args.system, args.history, originals, sliced([], asks, args.limit)[1], args.ingest, args.out))
     else:
         wrap(args.system, args.history, sliced([], asks, args.limit)[1], args.search, args.ice_units, args.out)
     print(json.dumps(dict(history=args.history, system=args.system, phase=args.phase, done=True)), flush=True)

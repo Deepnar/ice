@@ -178,6 +178,65 @@ def count_cuts(log, out):
     return cuts
 
 
+class Z4Ingest(Z4Search):
+    """Ingest only, the store kept at EVERY session end (maintainer 2026-12-07: ingest once, then read): lsrep.py
+    `search` given no asks, with Z4_KEEP_CHECKPOINTS. Needs no question, so it starts before a history's questions."""
+
+    def __init__(self, system, history):
+        Z.Stage.__init__(self, key=f"local-z4-ingest-{system}-{history}", title=f"Z4 {system} {history} (ingest, every session kept)",
+                         needs=("prep-z4-model",) + (("prep-amem-vendor",) if system == "amem" else ()),
+                         unit="steps", estimate=30.0)
+        self.system, self.history, self.limit = system, history, None
+
+    def total(self, ctx):
+        return self.exchanges()
+
+    def missing(self, ctx):
+        p = HISTORIES[self.history].path("originals")
+        return [] if p.exists() else [str(Z._rel(p))]
+
+    def args(self, ctx):
+        empty = ctx.dir / "z4-no-asks.json"
+        if not empty.exists():
+            empty.parent.mkdir(parents=True, exist_ok=True)
+            empty.write_text("[]\n")
+        return ["--history", self.history, "--asks", str(empty)]
+
+    def run(self, ctx):
+        os.environ["Z4_KEEP_CHECKPOINTS"] = "1"         # Z4Search.run sets it for the six only; an ingest keeps always
+        return super().run(ctx)
+
+
+class Z4KeptSearch(F.Baseline):
+    """A history's asks searched on the stores Z4Ingest kept, each at its own checkpoint (lsrep.py search-kept)."""
+
+    SCRIPT, phase = "lsrep.py", "search-kept"
+
+    def __init__(self, system, history, key, asks, needs):
+        Z.Stage.__init__(self, key=key, title=f"Z4 {system} {history} (search the kept stores)", needs=needs,
+                         unit="questions", estimate=5.0)
+        self.system, self.history, self.asks = system, history, asks
+
+    def total(self, ctx):
+        return len(json.loads(self.asks.read_text())) if self.asks.exists() else 0
+
+    def done(self, ctx):
+        return len(list((self.out(ctx) / "instances" / self.history / "hits").glob("*.json")))
+
+    def complete(self, ctx):
+        return (self.out(ctx) / "instances" / self.history / "done.json").exists()
+
+    def missing(self, ctx):
+        # FINAL's prep stages belong to another runner (run_final.py), whose state this runner does not read: their
+        # files are the gate. The six: the asks AND the four points' key check (walk-audit.json) done.
+        need = [self.asks] + ([ROOT / f"logs/final-fourpoint/{self.history}/walk-audit.json"] if self.history in F.REAL else [])
+        return [str(Z._rel(p)) for p in need if not p.exists()]
+
+    def args(self, ctx):
+        return ["--history", self.history, "--asks", str(self.asks),
+                "--ingest", str(ctx.dir / f"local-z4-ingest-{self.system}-{self.history}")]
+
+
 class Z4Wrap(F.Baseline):
     """The saved hits in FINAL's recent_only frame for the same ask, as read units (minutes)."""
 
@@ -267,8 +326,8 @@ class Z4PointsSearch(F.Baseline):
 
     def __init__(self, system, history):
         Z.Stage.__init__(self, key=f"local-z4-search4p-{system}-{history}", title=f"Z4 {system} {history}: four points",
-                         needs=(f"local-z4-verify-{system}-{history}", f"prep-4p-{history}"), unit="questions", estimate=20.0)
-        self.system, self.history = system, history
+                         needs=(f"local-z4-verify-{system}-{history}",), unit="questions", estimate=20.0)
+        self.system, self.history = system, history      # FINAL's prep-4p-<h> (another runner): gated by asks.json
 
     def asks(self):
         return ROOT / f"logs/final-fourpoint/{self.history}/asks.json"
@@ -299,7 +358,8 @@ class Z4PointsWrap(Z4Wrap):
 
     def __init__(self, system, history):
         Z.Stage.__init__(self, key=f"local-z4-wrap4p-{system}-{history}", title=f"Z4 {system} {history}: four points wrapped",
-                         needs=(f"local-z4-search4p-{system}-{history}", f"local-read-4p-{history}"), unit="questions", estimate=1.0)
+                         needs=(f"local-z4-search4p-{system}-{history}",), unit="questions", estimate=1.0)
+        # FINAL's local-read-4p-<h> belongs to another runner: Z4Wrap.missing() gates on its recent_only units instead
         self.system, self.history, self.limit = system, history, None
 
     def read(self):
@@ -321,6 +381,15 @@ def z4_points_stages():
     for system in SYSTEMS:
         for h in F.FOURPOINT:
             wrap = Z4PointsWrap(system, h)
+            if system == "graphiti":
+                # Graphiti's past stores cannot be rebuilt from its final graph (it edits old facts as later episodes
+                # arrive; S3: 73.5% of pieces < 0.98). Kept at the END, if time allows (maintainer 2026-12-07): ingested
+                # again with every session's store kept, and the four points searched on those real stores.
+                ingest = Z4Ingest(system, h)
+                local += [Z4PointsVerify(system, h), ingest,
+                          Z4KeptSearch(system, h, f"local-z4-search4p-{system}-{h}", ROOT / f"logs/final-fourpoint/{h}/asks.json",
+                                       needs=(ingest.key,)), wrap]
+                continue
             local += [Z4PointsVerify(system, h), Z4PointsSearch(system, h), wrap]
             cloud += [Z.Answers(f"z4-{system}-{h}", key=f"cloud-answers-z44p-{system}-{h}", title=f"answers Z4 four points {system} {h}",
                                 units_key=wrap.key, needs=(wrap.key,), planned=200),
@@ -329,13 +398,15 @@ def z4_points_stages():
 
 
 def z4_real_stages():
-    """The six people (revisions 36 + 38) through each system from scratch, both question sets searched during the
-    ingest, every session end's store kept."""
+    """The six people (revisions 36 + 38) through each system from scratch: ingested once with every session end's
+    store kept (no question needed, so it starts at once), then both question sets searched on those kept stores
+    once the person's questions are reviewed and prepped (maintainer 2026-12-07: ingest once, then read)."""
     local, cloud = [], []
     for system in SYSTEMS:
         for k in F.REAL:
-            search, wrap = Z4Search(system, k), Z4Wrap(system, k)
-            local += [search, wrap]
+            ingest, wrap = Z4Ingest(system, k), Z4Wrap(system, k)
+            search = Z4KeptSearch(system, k, f"local-z4-search-{system}-{k}", asks_path(k), needs=(ingest.key,))
+            local += [ingest, search, wrap]
             cloud += [Z.Answers(f"z4-{system}-{k}", key=f"cloud-answers-z4-{system}-{k}", title=f"answers Z4 {system} {k}",
                                 units_key=wrap.key, needs=(wrap.key,), planned=max(1, len(searched(k)))),
                       grade(system, k, occurrences=ROOT / f"logs/final-fourpoint/{k}/occurrences-union.json")]
