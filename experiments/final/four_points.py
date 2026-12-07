@@ -327,12 +327,17 @@ def build(history):
         kept = {a["id"].split("@")[0] for a in own}
         first = {f: seen[0][0] for f, seen in asks.items()}
         fin = json.loads((out / "referent-final.json").read_text()) if (out / "referent-final.json").exists() else None
+        review = json.loads((out / "review-decisions.json").read_text()) if (out / "review-decisions.json").exists() else {}
+        reject = set(review.get("referent_reject", []))
         chain, dropped = [], set()
         for o in json.loads((d / "occurrences.json").read_text()):
             if o["family"] not in kept:
                 continue
             if not o.get("expected_abstention") and o["checkpoint_turn"] > first.get(o["family"], o["checkpoint_turn"]):
-                o, why = R.apply(o, None if fin is None else fin["decisions"].get(R.occurrence_id(o)), list(by_id.values()))
+                decision = None if fin is None else fin["decisions"].get(R.occurrence_id(o))
+                if decision is not None and R.occurrence_id(o) in reject:     # the review overrules a re-key here too
+                    decision = dict(decision, moved="no")
+                o, why = R.apply(o, decision, list(by_id.values()))
                 if why:
                     dropped.add(R.occurrence_id(o))
                     held[f"chain repeat: {why}"] += 1
