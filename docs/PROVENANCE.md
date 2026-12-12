@@ -9925,3 +9925,29 @@ heads were not saved; no memory was re-read and no answer re-made.
 | Revision 37 (WITHDRAWN 2026-12-03, before any call) | started by mistake from the runner: `lme-muse-baselines` finished (FINAL's saved Muse 1.2 answers for plain vector, full context and all evidence under LongMemEval's GPT-4o judge, 300 judged); `locomo-j-final` stopped itself at the free cap with 2,098 of 10,771 judged. Free allowance only, nothing paid (paid total unchanged at $0.849). Kept on the maintainer's word and labelled (ALL_RESULTS F12; run_final.py stages renamed "WITHDRAWN rev 37" and guarded by ICE_RUN_WITHDRAWN=1); not continued | `lme-official-judge-muse-baselines`, `locomo-j-final-gpt4omini` |
 
 Results: ALL_RESULTS F10 (LongMemEval vector), F11 (LoCoMo vector, J and F1).
+
+## 2026-12-08 — ICE at 2,000 tokens for the four points and the six people, REBUILT from the full reads (v3)
+
+**`experiments/final/ice_2k.py`, runner `run_final.py` lane `ice2k`, groups `ice2k-proof` → `ice2k-build`; no model, no GPU;
+the history stores `ice_final_main_<history>` read only.** No new read. Each saved full read (`local-read-4p-<h>`,
+`local-read-<person>`, condition `full_default`) is re-packed at 2,000 tokens by ICE's own code, called read-only from `src/`:
+`_enforce_token_budget` on the saved `ranked_candidates` (relevance order when the full read's packing was in rank order);
+CODEX_V4 D8 (`prompt_budget._fact_sources_in_prompt`) with each fact's source turns from `codex_fact_sources` (only the batches
+the read saw) and the whole-turn flag by ICE's complete_source rule against the stored `raw_text`; the memory message in packing
+order (`retrieval_evidence_order` = `relevance`; 843/843 reads checked keep packing order); everything else in the prompt is
+the full read's (identical in 1,390/1,390 FINAL full/2K pairs). Ledger and token counts recomputed with ICE's `ContextLedger` and
+`count_messages`; `gate.read_seconds` = null; each unit carries `rebuilt` (method, budget, pieces whose `source_turns` were
+computed from the store). A shown piece's `source_turns` is the full read's for the same piece; otherwise computed with the
+read-time rules (turns up to the checkpoint; none from a turn the read itself found in cold storage — the read's decay overlay
+held turns cold that today's store holds warm).
+
+| what | result | folders |
+|---|---|---|
+| proof against FINAL's real 2K reads (13 histories) | 1,390 asks: 1,379 equal in every field but read time; 11 had a different candidate list in FINAL's own 2K read (read-to-read; prompt still equal on 9); **0 failed**. A failing history writes `<h>.FAILED.json` and the stage fails. | `local-read-2kr-proof/` |
+| per-unit self-check, before each unit is written | the same rebuild at the read's OWN budget gives the saved packing, shown pieces and prompt byte for byte, or the ask is not written | (in each build report) |
+| build | **3,519 / 3,519** written: four points 14 histories 1,900, six people 1,619; mean memory 1,452–1,950 tokens; 13,206 shown pieces with `source_turns` from the store | `local-read-2kr-4p-<h>`, `local-read-2kr-<person>` |
+
+Found on the way (each a wrong first guess, settled by a query): `selected` ≠ `budgeted` is D8, not eviction; `conversation_order`
+does not run by default; cold-storage pieces are whole turns too; `source_turns` is added by `read_passes.annotate_turns` and must
+stop at the checkpoint and skip read-time cold turns. A first build made before the last two rules refused 330 asks and was set
+aside (moved, not deleted). Answers and grades: cloud, not run. Paper note: PAPERS_PENDING P29.

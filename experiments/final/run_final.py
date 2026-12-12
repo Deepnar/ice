@@ -887,6 +887,26 @@ def real_stages(limit=None):
 REAL_CONDITIONS = ("full_default", "bare_dated", "long_dated", "recent_only")       # 30K: v30k_stages, last
 
 
+def ice_2k_stages():
+    """ICE at a 2,000-token memory budget for the four points and the six people, rebuilt from their saved full reads
+    by ICE's own budget code instead of read again (experiments/final/ice_2k.py; maintainer 2026-12-08; post-FINAL,
+    exploratory). First the proof — FINAL's 13 histories rebuilt and compared field by field with FINAL's real 2K
+    reads — then the builds, into NEW folders (local-read-2kr-…). Local, no model; reads the stores read-only.
+    Answers and grades are cloud work and not built here."""
+    run = ROOT / "logs/final-run-main"
+    py = lambda *a: (lambda: subprocess.run([sys.executable, *a], cwd=ROOT, check=True))
+    proof = [Once(f"ice2k-proof-{h}", f"ICE 2K rebuild checked against FINAL's real 2K reads {h}",
+                  [run / "local-read-2kr-proof" / f"{h}.json"], py("experiments/final/ice_2k.py", "--prove", h))
+             for h in LOCAL_RUN]
+    build = [Once(f"ice2k-4p-{h}", f"four points: ICE at 2K rebuilt {h}", [run / f"local-read-2kr-4p-{h}" / "report.json"],
+                  py("experiments/final/ice_2k.py", "--source", f"local-read-4p-{h}", "--history", h)) for h in FOURPOINT]
+    build += [Once(f"ice2k-{k}", f"six people: ICE at 2K rebuilt {k}", [run / f"local-read-2kr-{k}" / "report.json"],
+                   py("experiments/final/ice_2k.py", "--source", f"local-read-{k}", "--history", k)) for k in REAL]
+    return [Group("ice2k-proof", "ICE 2K rebuild: proof against FINAL's real 2K reads (local, no model)", proof, "files"),
+            Group("ice2k-build", "ICE 2K rebuilt: four points and six people (local, no model)", build, "files",
+                  needs=("ice2k-proof",))]
+
+
 def real_assemble(history):
     """The six people's answered units: ICE, dated vector and long context on every question; recent turns only on
     the no-memory controls (MDM and NMH compare against it); ICE on the controls too. 30K: v30k_stages, last."""
@@ -1851,6 +1871,7 @@ def final_stages(limit=None):
     cloud += official_dated_stages() + muse_official_stages()
     cloud += lsrep4p_stages()                     # revision 38: four points and vector 30K (built, not run)
     cloud += real_cloud_stages()                  # revisions 36 + 38: the six people after their reads (built, not run)
+    cloud += ice_2k_stages()                      # ICE 2K for the four points and the six, rebuilt (2026-12-08)
     cloud += v30k_stages()                        # vector 30K, every question set: LAST of everything (2026-12-06)
     return out + local + cloud
 
