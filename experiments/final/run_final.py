@@ -925,6 +925,72 @@ def vector_control_stages():
             Group("vecctl-v30k", "six people: vector on controls + everyday asks, 30K (local, GPU ALONE)", v30k, "files")]
 
 
+def later_assemble(history, real):
+    """One units folder per history for the later cloud group (maintainer 2026-12-09/12): ICE at 2K rebuilt
+    (`full_b2000`, local-read-2kr-…) and plain vector dated at 2,000 tokens (`bare_dated_b2000`, the dated builds),
+    on the four points' asks (*real* False) or the six people's (*real* True). Files copied, never written over."""
+    run = ROOT / "logs/final-run-main"
+    tag = "" if real else "4p-"
+    parts = (("full_b2000", run / f"local-read-2kr-{tag}{history}"), ("bare_dated_b2000", run / f"local-read-dated-{tag}{history}"))
+    out, n = run / f"local-read-l2k-{tag}{history}", 0
+    for cond, src in parts:
+        files = sorted((src / "units" / cond).glob("*.json"))
+        if not files:
+            raise FileNotFoundError(f"no {cond} units in {src}")
+        target = out / "units" / cond
+        target.mkdir(parents=True, exist_ok=True)
+        for p in files:
+            (target / p.name).write_text(p.read_text())
+            n += 1
+    (out / "report.json").write_text(json.dumps(dict(history=history, units=n), indent=1) + "\n")
+
+
+def later_cloud_stages():
+    """The LATER cloud group (maintainer 2026-12-09, order 2026-12-12; post-FINAL, exploratory), after the important
+    group: first the 2K kinds — ICE at 2K rebuilt (PAPERS_PENDING P29) and plain vector dated at 2K, together, on the
+    four points of the 14 old histories and on the six people — then vector on the six's controls and everyday asks
+    (P30: dated at ICE's budget and at 2K). Muse 1.2 answers, Muse 1.3 grades in full. The six's controls compare with
+    FINAL's own recent-only replies of that person (cloud-answers-real-<k>), so their grades need those answers.
+    Everyday asks are answered here and scored by everyday.py with ICE's. Vector 30K: v30k_stages, and the 30K
+    controls are not built (decided when the later group reaches them)."""
+    run = ROOT / "logs/final-run-main"
+    l2k, ctl = [], []
+    for h in FOURPOINT:
+        fp = ROOT / f"logs/final-fourpoint/{h}"
+        unit = Once(f"units-l2k-4p-{h}", f"four points: 2K units assembled {h}", [run / f"local-read-l2k-4p-{h}" / "report.json"],
+                    lambda h=h: later_assemble(h, real=False))
+        ans = Z.Answers(h, key=f"cloud-answers-l2k-4p-{h}", title=f"four points: ICE 2K rebuilt + vector 2K dated answered {h}",
+                        units_key=f"local-read-l2k-4p-{h}", needs=(unit.key,), planned=300,
+                        conditions=("full_b2000", "bare_dated_b2000"))
+        gr = grade_stage(h, units=f"local-read-l2k-4p-{h}", answers_dir=ans.key, key=f"grade-l2k-4p-{h}", replay=False,
+                         needs=(ans.key,), refs=dict(questions=["--occurrences", str(Z._rel(fp / "occurrences.json"))],
+                                                    ledger=references(h)["ledger"]))
+        l2k.append(Group(f"later-2k-4p-{h}", f"LATER: ICE 2K rebuilt + vector 2K dated, four points {h} (cloud, Go)",
+                         [unit, ans, gr], "calls", needs=(f"ice2k-build", f"lsrep4p-read-{h}")))
+    for k in REAL:
+        fp = ROOT / f"logs/final-fourpoint/{k}"
+        refs = dict(questions=["--occurrences", str(Z._rel(fp / "occurrences-union.json"))],
+                    ledger=["--ledger", f"logs/final-questions/{k}/ledger.json", "--changes", f"logs/final-questions/{k}/changes.json"])
+        base = (f"local-read-real-{k}", f"cloud-answers-real-{k}")
+        unit = Once(f"units-l2k-{k}", f"six people: 2K units assembled {k}", [run / f"local-read-l2k-{k}" / "report.json"],
+                    lambda k=k: later_assemble(k, real=True))
+        ans = Z.Answers(k, key=f"cloud-answers-l2k-{k}", title=f"six people: ICE 2K rebuilt + vector 2K dated answered {k}",
+                        units_key=f"local-read-l2k-{k}", needs=(unit.key,), planned=600,
+                        conditions=("full_b2000", "bare_dated_b2000"))
+        gr = grade_stage(k, units=f"local-read-l2k-{k}", answers_dir=ans.key, key=f"grade-l2k-{k}", replay=False,
+                         needs=(ans.key,), refs=refs, baseline=base)
+        l2k.append(Group(f"later-2k-{k}", f"LATER: ICE 2K rebuilt + vector 2K dated, six people {k} (cloud, Go)",
+                         [unit, ans, gr], "calls", needs=("ice2k-build", f"real-build-{k}", f"real-answers-{k}")))
+        cans = Z.Answers(k, key=f"cloud-answers-vecctl-{k}", title=f"six people: vector on controls + everyday answered {k}",
+                         units_key=f"local-read-dated-ctl-{k}", needs=(f"vecctl-dated-{k}",), planned=80,
+                         conditions=("bare_dated", "bare_dated_b2000"))
+        cgr = grade_stage(k, units=f"local-read-dated-ctl-{k}", answers_dir=cans.key, key=f"grade-vecctl-{k}", replay=False,
+                          needs=(cans.key,), refs=refs, baseline=base)
+        ctl.append(Group(f"later-vecctl-{k}", f"LATER: vector on controls + everyday asks, six people {k} (cloud, Go)",
+                         [cans, cgr], "calls", needs=("vecctl-dated", f"real-answers-{k}")))
+    return l2k + ctl
+
+
 def real_assemble(history):
     """The six people's answered units: ICE, dated vector and long context on every question; recent turns only on
     the no-memory controls (MDM and NMH compare against it); ICE on the controls too. 30K: v30k_stages, last."""
@@ -1484,7 +1550,7 @@ class SubsetStage(FinalGrade):
 
 
 def grade_stage(history, repeat="", judge="muse", *, units=None, answers_dir=None, key=None, verdicts_only=False,
-                needs=None, replay=True, waits=None, exclude=(), out_key=None, refs=None):
+                needs=None, replay=True, waits=None, exclude=(), out_key=None, refs=None, baseline=None):
     """grade.py with the references and ledger each kind of history uses; the scoring report
     gets the replay's timings and, for B and S9, the background audit (fidelity)."""
     rel = lambda path: str(Z._rel(path))
@@ -1501,6 +1567,8 @@ def grade_stage(history, repeat="", judge="muse", *, units=None, answers_dir=Non
             extra += ["--verdicts-only"]
         if exclude:
             extra += ["--exclude-conditions", ",".join(exclude)]
+        if baseline:                             # (read folder, answers folder): the controls' recent-only replies
+            extra += ["--baseline-units", rel(ctx.dir / baseline[0]), "--baseline-answers", rel(ctx.dir / baseline[1])]
         return ["experiments/z2/grade.py", "--history", history, "--units", rel(ctx.dir / read),
                 "--answers", rel(ctx.dir / ans), *refs["questions"], *refs["ledger"], *extra, "--out", rel(out)]
     key = key or f"grade-{history}{repeat}"
@@ -1891,6 +1959,7 @@ def final_stages(limit=None):
     cloud += real_cloud_stages()                  # revisions 36 + 38: the six people after their reads (built, not run)
     cloud += ice_2k_stages()                      # ICE 2K for the four points and the six, rebuilt (2026-12-08)
     cloud += vector_control_stages()              # vector on the six's controls + everyday asks (2026-12-08)
+    cloud += later_cloud_stages()                 # the LATER cloud group: 2K kinds, then the controls (2026-12-12)
     cloud += v30k_stages()                        # vector 30K, every question set: LAST of everything (2026-12-06)
     return out + local + cloud
 

@@ -9981,3 +9981,21 @@ searched is unchanged. Validated: `tests/smoke/test_z4_lsrep.py` 46/46 (8 new: a
 crash; an exchange crashed twice is skipped with the reason; with every-exchange saving a crash replays nothing already stored
 and the kept copies are still cp-3/6/9 with the same hits); quick smoke 589 passed.
 
+## 2026-12-12 — cloud stages for the LATER group; the six's Z4 grades pointed at FINAL's six-people answers (v3, built, not run)
+
+`experiments/final/run_final.py` `later_cloud_stages()`: per history a units folder `local-read-l2k-[4p-]<h>` copied from
+`local-read-2kr-…` (`full_b2000`, ICE 2K rebuilt) and the dated builds (`bare_dated_b2000`), then Muse 1.2 answers
+(`cloud-answers-l2k-…`) and Muse 1.3 full grades (`grade-l2k-…`); groups `later-2k-4p-<h>` (14) and `later-2k-<k>` (6). Vector
+on the six's controls + everyday asks: `local-read-dated-ctl-<k>` answered (`bare_dated`, `bare_dated_b2000`) and graded,
+groups `later-vecctl-<k>`. Counts checked against the sources before any run: 3,519 ICE-2K + 3,295 vector-2K (the same
+question ids in every history) + 448 control/everyday = 7,262 answers. The six's grades compare their controls with FINAL's
+recent-only replies of that person (`grade_stage(baseline=…)` → grade.py `--baseline-units/--baseline-answers`
+`local-read-real-<k>` / `cloud-answers-real-<k>`). `experiments/z4/run_z4.py` `grade(real=True)`: the six's Z4 grades named
+`cloud-answers-<k>` as that baseline, a folder that exists for no one of the six (their FINAL answers are
+`cloud-answers-real-<k>`) — grade.py would have stopped on the missing `index.json`; they now point at the real folders and
+wait until those answers are `finished`. Scripts (gitignored): `logs/run-commands/cloud-all.sh` → `c1-six.sh` … `c6-z4-graphiti.sh`,
+`cloud-lib.sh`; every key named checked against the runners (160, none unknown, none CLOSED); watcher behaviour checked
+with a fake runner (done / waiting then retried / stuck / optional lane waiting / one lane failing while another runs /
+stop → 130 / a CLOSED key refused) and the limit/refused-key detection on sample log lines. Validated:
+`tests/smoke/test_z4_lsrep.py` 47/47; quick smoke 589 passed; research smoke 1,022 passed, 3 failed that this change does
+not touch (`grade-local-ice` out of tier order since 1 Dec; grade.py quote filling on history `X`; the frozen `cloud_adapter` bytes).

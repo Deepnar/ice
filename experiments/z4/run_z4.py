@@ -269,26 +269,36 @@ class Z4Wrap(F.Baseline):
                 "--ice-units", str(self.read())] + (["--limit", str(self.limit)] if self.limit else [])
 
 
-def grade(system, history, limit=None, tag="", occurrences=None):
+def grade(system, history, limit=None, tag="", occurrences=None, real=False):
     """grade.py on a system's answers, with the history's own references — no ICE replay or audit.
     A slice (*limit*) is the trial GRADE_CHECKED waits for, so it grades; the full run waits. *tag* "4p": the four
-    points' asks (revision 38), graded against their own keys (*occurrences*)."""
+    points' asks (revision 38), graded against their own keys (*occurrences*). *real*: one of the six people, whose
+    FINAL read and answers are `local-read-real-<k>` / `cloud-answers-real-<k>` (there is no `cloud-answers-<k>`): the
+    grade waits until those answers are finished, since its controls compare with their recent-only replies."""
     rel = lambda path: str(Z._rel(path))
     refs = dict(F.references(history))
     if occurrences:
         refs["questions"] = ["--occurrences", rel(occurrences)]
     units, answers = f"local-z4-wrap{tag}-{system}-{history}", f"cloud-answers-z4{tag}-{system}-{history}"
+    base = "real-" if real else ""
 
     def args(ctx, out):
         return ["experiments/z2/grade.py", "--history", history, "--units", rel(ctx.dir / units),
                 "--answers", rel(ctx.dir / answers), *refs["questions"], *refs["ledger"],
                 "--no-ranking", "--primary", system,
                 # the no-memory controls: compared with FINAL's recent-only replies, as ICE's are
-                "--baseline-units", rel(FINAL_RUN / f"local-read-{history}"),
-                "--baseline-answers", rel(FINAL_RUN / f"cloud-answers-{history}"), "--out", rel(out)]
+                "--baseline-units", rel(FINAL_RUN / f"local-read-{base}{history}"),
+                "--baseline-answers", rel(FINAL_RUN / f"cloud-answers-{base}{history}"), "--out", rel(out)]
+
+    def waits():
+        out = [] if GRADE_CHECKED or limit else \
+            ["GRADE_CHECKED in experiments/z4/run_z4.py — grade.py shown on a non-ICE condition by a slice trial"]
+        status = FINAL_RUN / f"cloud-answers-{base}{history}" / "status.json"
+        if real and not (status.exists() and json.loads(status.read_text()).get("finished")):
+            out.append(f"{rel(status)} finished (FINAL's six-people answers: the controls' recent-only replies)")
+        return out
     return F.FinalGrade(f"grade-z4{tag}-{system}-{history}", f"grade Z4{tag} {system} {history}", args, (answers,),
-                        waits=lambda: [] if GRADE_CHECKED or limit else
-                        ["GRADE_CHECKED in experiments/z4/run_z4.py — grade.py shown on a non-ICE condition by a slice trial"])
+                        waits=waits)
 
 
 # Revision 38: Mem0, A-Mem and Graphiti at the four points of the old histories, from stores rebuilt as they stood
@@ -413,7 +423,7 @@ def z4_real_stages():
             local += [ingest, search, wrap]
             cloud += [Z.Answers(f"z4-{system}-{k}", key=f"cloud-answers-z4-{system}-{k}", title=f"answers Z4 {system} {k}",
                                 units_key=wrap.key, needs=(wrap.key,), planned=max(1, len(searched(k)))),
-                      grade(system, k, occurrences=ROOT / f"logs/final-fourpoint/{k}/occurrences-union.json")]
+                      grade(system, k, occurrences=ROOT / f"logs/final-fourpoint/{k}/occurrences-union.json", real=True)]
     return local + cloud
 
 

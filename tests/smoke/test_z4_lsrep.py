@@ -241,10 +241,11 @@ def test_one_system_through_every_history_shortest_first_and_grading_waits_until
     turns = [Z4.HISTORIES[h].turns for h in Z4.HISTORY_ORDER]
     assert turns == sorted(turns) and set(Z4.HISTORY_ORDER) == set(Z4.F.PRIVATE) | set(Z4.SYNTHETIC)
     assert all(s.SCRIPT == "lsrep.py" for s in stages if isinstance(s, (Z4.Z4Search, Z4.Z4Wrap)))
-    grades = [s for s in stages if s.key.startswith("grade-z4-")]
+    # the six people's grades also wait for FINAL's six-people answers (test_the_six_peoples_z4_grades_...)
+    grades = [s for s in stages if s.key.startswith("grade-z4-") and s.key.rsplit("-", 1)[1] not in Z4.F.REAL]
     assert grades and Z4.GRADE_CHECKED and not any(g.missing(None) for g in grades)   # checked on the slice
     # a slice is the trial the gate waits for: its grades run
-    sliced = [s for s in Z4.z4_stages(limit=50) if s.key.startswith("grade-z4-")]
+    sliced = [s for s in Z4.z4_stages(limit=50) if s.key.startswith("grade-z4-") and s.key.rsplit("-", 1)[1] not in Z4.F.REAL]
     assert sliced and not any(g.missing(None) for g in sliced)
 
 
@@ -592,3 +593,24 @@ def test_saving_after_every_exchange_rewinds_a_crash_one_exchange_and_keeps_copi
     assert sorted(p.name for p in (d / "checkpoints").iterdir()) == ["cp-3", "cp-6", "cp-9"]
     assert hits(tmp_path) == {"ctl@6": [f"turn-{i}" for i in range(1, 7)], "f3@3#0": ["turn-1", "turn-2", "turn-3"],
                               "f6@6#0": [f"turn-{i}" for i in range(1, 7)], "f9@9#0": [f"turn-{i}" for i in range(1, 10)]}
+
+
+def test_the_six_peoples_z4_grades_compare_controls_with_finals_six_people_answers(tmp_path, monkeypatch):
+    """2026-12-12: the six's FINAL answers live in cloud-answers-real-<k> (there is no cloud-answers-<k>); a Z4 grade
+    on one of the six points there, and waits until those answers are finished. The 14 old histories are unchanged."""
+    from experiments.z4 import run_z4 as R
+    monkeypatch.setattr(R, "FINAL_RUN", tmp_path)
+    stages = {s.key: s for s in R.z4_stages()}
+    ctx = type("C", (), dict(dir=tmp_path))()
+    six, old = stages["grade-z4-mem0-STORY"], stages["grade-z44p-mem0-B"]
+    args = six.cmd_args(ctx, tmp_path / "out")
+    assert args[args.index("--baseline-units") + 1].endswith("local-read-real-STORY")
+    assert args[args.index("--baseline-answers") + 1].endswith("cloud-answers-real-STORY")
+    assert any("cloud-answers-real-STORY" in m for m in six.missing(ctx))          # not answered yet: waits
+    (tmp_path / "cloud-answers-real-STORY").mkdir()
+    (tmp_path / "cloud-answers-real-STORY/status.json").write_text('{"finished": false}')
+    assert six.missing(ctx)
+    (tmp_path / "cloud-answers-real-STORY/status.json").write_text('{"finished": true}')
+    assert six.missing(ctx) == []
+    old_args = old.cmd_args(ctx, tmp_path / "out")
+    assert old_args[old_args.index("--baseline-answers") + 1].endswith("cloud-answers-B") and old.missing(ctx) == []
