@@ -100,20 +100,25 @@ def vector_stages(recent, saved, question, stamp, count, *, undated_2k):
     return {c: stage_of(messages_of(recent, chosen, question), b, chosen, count) for c, (chosen, b) in made.items()}
 
 
-def build(history, source=None):
-    """*source*: a read folder other than FINAL's own (revision 38's four points: local-read-4p-<history>)."""
+def build(history, source=None, controls=False):
+    """*source*: a read folder other than FINAL's own (revision 38's four points: local-read-4p-<history>).
+    *controls* (maintainer 2026-12-08): the asks this build otherwise leaves out — the no-memory controls and the
+    everyday asks, which ICE was given and plain vector search was not — vector conditions only (no long context: not
+    asked for, and ~256K tokens a prompt), into local-read-dated-ctl-<history>. The stamps are the same ones (every turn's
+    from the replay clock, checked against ICE's prompts of the questions)."""
     from experiments.z2 import read_passes as R
     from experiments.z2.ledger import load_history
     from src.memory import tokens
     count = functools.lru_cache(maxsize=200_000)(tokens.count)
     src = RUN / (source or f"local-read-{history}")
-    out = RUN / src.name.replace("local-read-", "local-read-dated-", 1)
+    out = RUN / src.name.replace("local-read-", "local-read-dated-ctl-" if controls else "local-read-dated-", 1)
+    keep = ("control", "everyday") if controls else ("question",)
     originals = load_history(history)
     from experiments.z2 import clock
     clock_times = clock.table(history, originals)["turn_times"]
-    units = lambda cond: [u for u in (json.loads(p.read_text()) for p in sorted((src / "units" / cond).glob("*.json")))
-                          if u["ask"].get("kind", "question") == "question"]
-    ice = ("\n".join(m["content"] for m in u["stage"]["prompt_messages"]) for u in units("full_default"))
+    units = lambda cond, kinds=keep: [u for u in (json.loads(p.read_text()) for p in sorted((src / "units" / cond).glob("*.json")))
+                                      if u["ask"].get("kind", "question") in kinds]
+    ice = ("\n".join(m["content"] for m in u["stage"]["prompt_messages"]) for u in units("full_default", ("question",)))
     stamp = stamps(clock_times, ice)
     recents = {u["ask"]["id"]: u for u in units("recent_only")}
     tallies, locomo = collections.defaultdict(list), history.startswith("LOCOMO")
@@ -129,6 +134,8 @@ def build(history, source=None):
         for condition, stage in vector_stages(recent, u["stage"], u["ask"]["question"], stamp, count, undated_2k=locomo).items():
             write(condition, u, stage)
 
+    if controls:
+        return finish(out, history, tallies, stamps_checked=len(stamp))
     from experiments.v3_repair import bare_vector as B
     plain = B.chunk_turns
     dated = lambda turns, words: [Stamped(c.turn, c.role, c.start, c.end, c.text, stamp[c.turn]) for c in plain(turns, words)]
@@ -241,10 +248,12 @@ def main():
     parser.add_argument("--time", action="store_true", help="copy the time questions' vector units apart")
     parser.add_argument("--seed", action="store_true", help="start the full run from the time questions' answers")
     parser.add_argument("--source", help="a read folder other than FINAL's (revision 38: local-read-4p-<history>)")
+    parser.add_argument("--controls", action="store_true",
+                        help="the control and everyday asks, vector only -> local-read-dated-ctl-<history>")
     args = parser.parse_args()
     history = args.history
     print(json.dumps(time_only(history) if args.time else seed(history) if args.seed else
-                     build_lme() if history == "LME" else build(history, args.source)))
+                     build_lme() if history == "LME" else build(history, args.source, args.controls)))
     return 0
 
 

@@ -38,7 +38,9 @@ def overlap(a, b):
     return len(a & b) / len(a | b) if a | b else 1.0
 
 
-def build(history, source=None, budget=BUDGET):
+def build(history, source=None, budget=BUDGET, controls=False):
+    """*controls* (maintainer 2026-12-08): the no-memory controls and everyday asks instead of the questions, into
+    local-read-v30k-ctl-<...>; the stamps still checked against ICE's prompts of the questions."""
     from experiments.final.dated_baselines import Stamped, stamps
     from experiments.final.vector_2k import messages_of
     from experiments.v3_repair.bare_vector import Index, chunk_turns, select
@@ -50,12 +52,13 @@ def build(history, source=None, budget=BUDGET):
     count = functools.lru_cache(maxsize=200_000)(tokens.count)
     source = source or f"local-read-{history}"
     src = RUN / source
-    out = RUN / source.replace("local-read-", "local-read-v30k-", 1)
+    out = RUN / source.replace("local-read-", "local-read-v30k-ctl-" if controls else "local-read-v30k-", 1)
+    keep = ("control", "everyday") if controls else ("question",)
     originals = load_history(history)
-    units = lambda cond: [u for u in (json.loads(p.read_text()) for p in sorted((src / "units" / cond).glob("*.json")))
-                          if u["ask"].get("kind", "question") == "question"]
+    units = lambda cond, kinds=keep: [u for u in (json.loads(p.read_text()) for p in sorted((src / "units" / cond).glob("*.json")))
+                                      if u["ask"].get("kind", "question") in kinds]
     stamp = stamps(clock.table(history, originals)["turn_times"],
-                   ("\n".join(m["content"] for m in u["stage"]["prompt_messages"]) for u in units("full_default")))
+                   ("\n".join(m["content"] for m in u["stage"]["prompt_messages"]) for u in units("full_default", ("question",))))
     recents = {u["ask"]["id"]: u for u in units("recent_only")}
     embedder = get_embedder()
     index = Index(lambda texts: R.encode_backing_off(embedder, texts))
@@ -98,8 +101,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--history", required=True)
     parser.add_argument("--source", help="read folder under logs/final-run-main (default local-read-<history>)")
+    parser.add_argument("--controls", action="store_true",
+                        help="the control and everyday asks -> local-read-v30k-ctl-<...>")
     args = parser.parse_args()
-    print(json.dumps(build(args.history, args.source)))
+    print(json.dumps(build(args.history, args.source, controls=args.controls)))
     return 0
 
 

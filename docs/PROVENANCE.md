@@ -9951,3 +9951,14 @@ Found on the way (each a wrong first guess, settled by a query): `selected` ≠ 
 does not run by default; cold-storage pieces are whole turns too; `source_turns` is added by `read_passes.annotate_turns` and must
 stop at the checkpoint and skip read-time cold turns. A first build made before the last two rules refused 330 asks and was set
 aside (moved, not deleted). Answers and grades: cloud, not run. Paper note: PAPERS_PENDING P29.
+
+## 2026-12-08 — plain vector on the six people's control and everyday asks (v3)
+
+`dated_baselines.py --controls` and `vector_fixed.py --controls` (new flag; the default builds unchanged — STORY's dated
+folder rebuilt with the edited script is identical file for file). Runner `run_final.py`: `vecctl-dated` (lane `vecctl`, run
+8 Dec 18:56–18:57) and `vecctl-v30k` (not run: the embedder needs the GPU alone). Asks: `kind` control or everyday from the
+six people's full reads `local-read-<person>` — 224 (STORY 26, NOVEL 34, VIDEO 31, CIRCUIT 39, STUDENT 65, DEMAND 29). Each
+unit only after FINAL's own vector prompt for that ask is rebuilt byte for byte from its saved pieces; the stamps are the
+replay clock's for every turn, checked against ICE's prompts of the questions (880 on STORY). Conditions `bare_dated` (ICE's
+budget for that ask, mean prompt 24,800–31,800 tokens) and `bare_dated_b2000` (4,200–6,000). Long context not built for these
+asks. Folders `local-read-dated-ctl-<person>`. Answers and grades: cloud, not run. Paper note: PAPERS_PENDING P30.

@@ -907,6 +907,24 @@ def ice_2k_stages():
                   needs=("ice2k-proof",))]
 
 
+def vector_control_stages():
+    """Plain vector search on the six people's asks that the vector builds left out — the no-memory controls and the
+    everyday asks, which ICE was given (maintainer 2026-12-08; post-FINAL, exploratory): dated at ICE's budget and at
+    2,000 tokens (dated_baselines.py --controls; no model, minutes) and at 30,000 (vector_fixed.py --controls; the
+    embedder needs the GPU to ITSELF, ~23 GB on these histories — run when nothing else holds it). Vector only, NEW
+    folders (-ctl-). Answers and grades are cloud work and not built here."""
+    run = ROOT / "logs/final-run-main"
+    py = lambda *a: (lambda: subprocess.run([sys.executable, *a], cwd=ROOT, check=True))
+    dated = [Once(f"vecctl-dated-{k}", f"six people: vector on the controls and everyday asks, dated + 2K {k}",
+                  [run / f"local-read-dated-ctl-{k}" / "report.json"],
+                  py("experiments/final/dated_baselines.py", "--history", k, "--controls")) for k in REAL]
+    v30k = [Once(f"vecctl-v30k-{k}", f"six people: vector on the controls and everyday asks, 30,000 tokens {k}",
+                 [run / f"local-read-v30k-ctl-{k}" / "report.json"],
+                 py("experiments/final/vector_fixed.py", "--history", k, "--controls")) for k in REAL]
+    return [Group("vecctl-dated", "six people: vector on controls + everyday asks, dated and 2K (local, no model)", dated, "files"),
+            Group("vecctl-v30k", "six people: vector on controls + everyday asks, 30K (local, GPU ALONE)", v30k, "files")]
+
+
 def real_assemble(history):
     """The six people's answered units: ICE, dated vector and long context on every question; recent turns only on
     the no-memory controls (MDM and NMH compare against it); ICE on the controls too. 30K: v30k_stages, last."""
@@ -1872,6 +1890,7 @@ def final_stages(limit=None):
     cloud += lsrep4p_stages()                     # revision 38: four points and vector 30K (built, not run)
     cloud += real_cloud_stages()                  # revisions 36 + 38: the six people after their reads (built, not run)
     cloud += ice_2k_stages()                      # ICE 2K for the four points and the six, rebuilt (2026-12-08)
+    cloud += vector_control_stages()              # vector on the six's controls + everyday asks (2026-12-08)
     cloud += v30k_stages()                        # vector 30K, every question set: LAST of everything (2026-12-06)
     return out + local + cloud
 
