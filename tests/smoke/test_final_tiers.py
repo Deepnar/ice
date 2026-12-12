@@ -43,8 +43,10 @@ def test_the_beam_and_locomo_graders_leave_excluded_conditions_for_the_later_pas
         assert {u["condition"] for u, _ in grader.contexts(src, ans, ("long_context",))} == {"full_default"}
 
 
-def test_grade_py_leaves_excluded_conditions_for_the_later_pass(tmp_path):
+def test_grade_py_leaves_excluded_conditions_for_the_later_pass(tmp_path, monkeypatch):
     from experiments.z2 import grade as G
+    from experiments.z2 import ledger as L
+    monkeypatch.setattr(L, "load_history", lambda history: [])     # 'X' is no history; no key here cites a turn
     src, ans = _answered(tmp_path)
     occ = tmp_path / "occ.json"
     occ.write_text("[]")
@@ -82,10 +84,15 @@ def test_a_later_grading_pass_counts_only_its_own_mark(tmp_path):
 
 def test_the_cloud_order_is_main_then_special_then_second_model():
     keys = [s.key for s in F.final_stages() if CT.tier_of(s.key)]
-    order = [CT.TIERS.index(CT.tier_of(k)) for k in keys]
+    # revision 15's plan ends at the last second-model stage; the stages added after FINAL (grade-local-ice on
+    # 2026-12-01 onward) are listed after it, each block with its own order, and are outside revision 15's tiers
+    end = max(i for i, k in enumerate(keys) if CT.tier_of(k) == "second-model")
+    plan = keys[:end + 1]
+    order = [CT.TIERS.index(CT.tier_of(k)) for k in plan]
     assert order == sorted(order)                      # main answers, main grades, special, second model
-    assert "cloud-answers-LOCOMO-special" in keys and "grade-lmes-special" in keys and "grade-B-special" in keys
-    assert keys[-1].startswith("crossjudge-") and "subset" in keys
+    assert "cloud-answers-LOCOMO-special" in plan and "grade-lmes-special" in plan and "grade-B-special" in plan
+    assert plan[-1].startswith("crossjudge-") and "subset" in plan
+    assert keys[end + 1] == "grade-local-ice"          # the first stage after the plan: a new one starts no earlier
 
 
 def stage(key, needs=(), done=False):
