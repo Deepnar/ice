@@ -26,6 +26,12 @@ gate" (docs/PUBLISHING.md).
 12. Sentences that argue instead of report.
 13. Scope found by the reader instead of stated by the author.
 
+## What the Trust4RSI-Agent @ AAAI-27 reviewers asked (6 / 6, area chair 5 "borderline accept"; not accepted, 2026-12-10)
+14. Counts behind every claim: how many questions revised, and what each system answered on the first
+    ask after a revision (the new value, the old one, or something else).
+15. How far the judge agrees with human scores.
+16. More than one person's histories; other memory systems; a token-capped baseline.
+
 ## The rules (each traced to a point above)
 - **R1 (1, 6) Every claim carries its evidence** — a number via \R{}, or a citation verified at its
   source (CITATIONS_VERIFIED.md). No claim about the field without a citation; no claim about other
@@ -57,3 +63,24 @@ gate" (docs/PUBLISHING.md).
   everything else to the appendix.
 - **R11 (maintainer)** Titles never mention pre-registration; the pre-registration is reported as
   rigour in the method section, not featured.
+- **R12 (9, 13, 14, 15) A cold reader before anyone else** — before arXiv v1, a fresh model with no
+  repository, notes or chat history gets only the compiled PDF and this prompt. Every item it lists is
+  fixed or answered in the text before a person reads the paper:
+
+  > You are a strict, skeptical reviewer at [venue] seeing this work for the first time. Read ONLY this
+  > PDF. List:
+  > 1. every undefined term, abrupt transition, or unexplained number;
+  > 2. every paragraph you had to re-read to understand;
+  > 3. every contradiction between a claim and a table or figure;
+  > 4. every place a reader would ask "what was the exact n?", "how often did that sub-case happen?" or
+  >    "what is the breakdown?" — a count or split the saved data could answer without new experiments;
+  > 5. every number that looks off — too good, too precise, out of line with the rest, or with no
+  >    denominator — and every claim stated more strongly than its number supports;
+  > 6. whether the paper's direction holds up: is the central question clear and worth asking, do the
+  >    conclusions follow from the results, and would you frame the contribution differently;
+  > 7. anything confusing about what was actually done — data, systems, setup, grading — that would make
+  >    you distrust a result;
+  > 8. the top 3 reasons you would reject this paper.
+
+  The same questions, in plain words, are what researchers are asked for after v1 — framing and
+  direction, numbers that look off, what is confusing, missing breakdowns — never "proofreading".

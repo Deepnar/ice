@@ -81,6 +81,7 @@ data/archive/
 # private publishing strategy (third-party emails, endorsement code, rejection history)
 docs/PUBLISHING.md
 experiments/paper/notes/REVISION_PLAN_v2.md
+experiments/paper_shared/WRITING_PLAN.md
 
 # submission bundles (regenerable from source)
 experiments/paper/**/*_source.zip
