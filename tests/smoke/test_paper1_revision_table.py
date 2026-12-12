@@ -1,0 +1,84 @@
+"""Paper 1's revision table (experiments/mature/revision_table.py): changes found by the lexical rule, replaced vs
+added and new vs superseded read by a judge — here a fake judge, no model, no GPU."""
+import importlib.util
+import json
+import re
+from pathlib import Path
+
+spec = importlib.util.spec_from_file_location("revision_table", Path("experiments/mature/revision_table.py"))
+RT = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(RT)
+
+CID = "633e26f8-0000"                                 # dataset A by its prefix
+
+
+def obs(pid, turn, ref, answers, scores=None):
+    return dict(conversation_id=CID, probe_id=pid, checkpoint_id=f"T{turn}", turn_index=turn, question=f"q {pid}",
+                ground_truth=ref, absolute_scores={c: dict(score=v) for c, v in (scores or {}).items()}), dict(conversation_id=CID, probe_id=pid, checkpoint_id=f"T{turn}",
+                                        conditions={c: dict(answer=a) for c, a in answers.items()})
+
+
+def corpus():
+    rows = [
+        # P1: Tuesday -> Thursday (replaced); ICE says Thursday, vector Tuesday, the moe pair has no answer / an error
+        obs("P1", 10, "meeting Tuesday", {}),
+        obs("P1", 20, "meeting Thursday (previously: Tuesday)", {"full_ice_generalist": "It is on Thursday.",
+            "vector_rag_baseline_generalist": "It is on Tuesday.", "full_ice_moe": "", "vector_rag_moe": "ERROR: x"},
+        {"full_ice_generalist": 5, "vector_rag_baseline_generalist": 3}),
+        obs("P1", 30, "meeting Thursday (previously: Tuesday)", {}),          # unchanged: no item
+        # P2: an added detail
+        obs("P2", 10, "Sam has a dog", {}),
+        obs("P2", 20, "Sam has a dog and a cat", {}),
+        # P3: asked once
+        obs("P3", 10, "only once", {}),
+    ]
+    return [r for r, _ in rows], [m for _, m in rows]
+
+
+def fake_post(prompt):
+    """Pass 1: 'previously' or a planted control's replaced wording -> replaced. Pass 2: by the value the answer names."""
+    if prompt.startswith("You compare"):
+        new = prompt.split("NEW REFERENCE:")[1]
+        replaced = re.search(r"previously|no longer|switched", new)
+        return json.dumps(dict(kind="replaced" if replaced else "added", old_value="Tuesday", new_value="Thursday"))
+    answer = prompt.split("ANSWER TO CLASSIFY:")[1]
+    label = "new" if "Thursday" in answer else "superseded" if "Tuesday" in answer else "neither"
+    return f"Sure: {json.dumps(dict(label=label, why='x'))}"
+
+
+def test_counts_labels_controls_and_resume(tmp_path):
+    raw, master = corpus()
+    calls = []
+    judge = RT.Judge(cache=tmp_path / "labels.jsonl", post=lambda p: calls.append(p) or fake_post(p))
+    rep = RT.run(judge, raw, master, say=lambda *_: None)
+    assert rep["questions"]["all"] == 3 and rep["asked_once"] == 1
+    assert rep["changes"]["all"] == 2 and rep["replaced"]["all"] == 1 and rep["questions_with_replacement"]["A"] == 1
+    first = rep["first_ask_after_replacement"]["all"]
+    assert first["full_ice_generalist"] == {"new": 1} and first["vector_rag_baseline_generalist"] == {"superseded": 1}
+    assert first["full_ice_moe"] == {"no_answer": 1} and first["vector_rag_moe"] == {"no_answer": 1}   # never judged
+    assert rep["controls"] == dict(pass1=dict(right=6, of=6), pass2=dict(right=2, of=2)) and rep["ok"]
+    rub = rep["first_ask_by_paper1_rubric"]["all"]
+    assert rub["full_ice_generalist"] == {"current_4_5": 1} and rub["vector_rag_baseline_generalist"] == {"outdated_or_incomplete_3": 1}
+    assert rub["vector_rag_moe"] == {"unscored": 1}
+    assert rep["judge_label_vs_rubric"]["vector_rag_baseline_generalist"] == {"superseded|outdated_or_incomplete_3": 1}
+    n = len(calls)
+    RT.run(RT.Judge(cache=tmp_path / "labels.jsonl", post=lambda p: calls.append(p) or fake_post(p)), raw, master,
+           say=lambda *_: None)
+    assert len(calls) == n                            # every reply came from the cache
+
+
+def test_a_judge_that_fails_the_planted_controls_is_reported_not_trusted(tmp_path):
+    raw, master = corpus()
+    always_added = lambda p: json.dumps(dict(kind="added")) if p.startswith("You compare") else json.dumps(dict(label="new"))
+    rep = RT.run(RT.Judge(cache=tmp_path / "l.jsonl", post=always_added), raw, master, say=lambda *_: None)
+    assert not rep["ok"] and rep["note"].startswith("CONTROLS BELOW")
+
+
+def test_a_malformed_reply_is_asked_again_then_recorded_unparsed(tmp_path):
+    raw, master = corpus()
+    replies = iter(["no json here"] * 1000)
+    judge = RT.Judge(cache=tmp_path / "l.jsonl", post=lambda p: next(replies))
+    rep = RT.run(judge, raw, master, say=lambda *_: None)
+    assert rep["pass1_unparsed"] == 2 and rep["replaced"]["all"] == 0
+    rows = [json.loads(x) for x in (tmp_path / "l.jsonl").read_text().splitlines()]
+    assert all(r["parsed"] is None for r in rows)

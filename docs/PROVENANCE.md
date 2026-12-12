@@ -9999,3 +9999,31 @@ with a fake runner (done / waiting then retried / stuck / optional lane waiting 
 stop → 130 / a CLOSED key refused) and the limit/refused-key detection on sample log lines. Validated:
 `tests/smoke/test_z4_lsrep.py` 47/47; quick smoke 589 passed; research smoke 1,022 passed, 3 failed that this change does
 not touch (`grade-local-ice` out of tier order since 1 Dec; grade.py quote filling on history `X`; the frozen `cloud_adapter` bytes).
+
+## 2026-12-12 — paper 1 (v2): the revision table, read by paper 1's own judge (built, not run)
+
+The Trust4RSI reviews of paper 1 asked how many of the 219 questions tracked a fact that changed and, on the first ask
+after a change, whether each system gave the new or the superseded value. `experiments/mature/revision_table.py` reads
+paper 1's SAVED references (`intermediates/evaluation_raw.json`) and answers (`master_results.json`); nothing is re-run.
+A change = a reference that differs from the same question's previous checkpoint (`correct_ground_truths.py` keeps the
+text byte for byte unless its judge found a change): 128 of 219 questions, 424 changes, 80 questions asked at one
+checkpoint only. Which changes REPLACED a fact (vs added detail) and which value each answer gives (new / superseded /
+both unordered / neither) is read by paper 1's judge — `mattbucci/gemma-4-12B-AWQ`, temperature 0, served from the Docker
+image paper 1 used (`lmsysorg/sglang:dev-gemma-4-12B`; the repo venv's sglang 0.3.6 has no Gemma 4) with the later paper-1
+flags (150K context, fp8 KV cache, 4 requests). Beside it, the same first asks by paper 1's saved 1–5 scores (4–5 current;
+3 joins "outdated" with "incomplete"; 1–2 wrong), crossed with the judge's labels. Planted controls (6 hand-written pairs;
+each replacement's new and old reference given as the answer) must reach 0.9, else the report is written to
+`revision_table.CONTROLS_FAILED.json` and the stage stays unfinished. Stage `paper1-revisions` (run_final.py; script
+`logs/run-commands/7-paper1-judge.sh`), after Graphiti: refused while a Z4 run is alive; unloads Ollama's models; stops the
+container at the end. Output `experiments/mature/results/revision_table.json` (counts only). Validated:
+`tests/smoke/test_paper1_revision_table.py` 3/3 (fake judge: counts, both readings, controls, cache resume, malformed
+replies); the real script refused while Graphiti ran, touching neither Ollama nor Docker.
+
+Also from saved data (no model call): judge–human agreement on paper 1's 72 hand-scored records, 276 score pairs —
+exact 36.6%, within one point 79.3%, quadratic-weighted kappa 0.44 (ICE's headline condition 0.04); hand minus judge
++0.10 for ICE, −0.53 for vector. Share of scores at 5: ICE 61.0%, vector 54.8% (vector 11.9% unscored).
+
+The three research-smoke failures of the entry above fixed in the tests (no code changed): the tier-order test checks
+revision 15's plan only (stages added from 1 Dec follow it); the exclude test stubs the made-up history `X`; the
+`cloud_adapter` pin is Z1's record of the bytes its answers were made with (9 Oct, `b94f131`) and is never re-pinned —
+the test now requires it to be a committed version of the file. Non-database smoke: 1,617 passed, 1 skipped.

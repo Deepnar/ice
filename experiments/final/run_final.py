@@ -945,6 +945,20 @@ def later_assemble(history, real):
     (out / "report.json").write_text(json.dumps(dict(history=history, units=n), indent=1) + "\n")
 
 
+def paper1_stages():
+    """Paper 1 (ICE v2, the Trust4RSI reviews, 2026-12-12): the revision table — which reference changes replaced a
+    fact, and whether each system's first answer after one gave the new or the superseded value — read by paper 1's
+    own judge (local gemma-4-12B-AWQ, Docker SGLang) over paper 1's SAVED references and answers; nothing re-run
+    (experiments/mature/revision_table.py). Needs the GPU to itself: refused while a Z4 run is alive. Resumes from
+    its label cache; planted controls below 0.9 leave it unfinished (revision_table.CONTROLS_FAILED.json)."""
+    out = ROOT / "experiments/mature/results/revision_table.json"
+    return [Once("paper1-revisions", "paper 1: revision table read by paper 1's judge (local GPU, after Graphiti)",
+                 [out], lambda: subprocess.run([sys.executable, "experiments/mature/revision_table.py"], cwd=ROOT,
+                                               check=True),
+                 inputs=[ROOT / "experiments/mature/intermediates/evaluation_raw.json",
+                         ROOT / "experiments/mature/intermediates/master_results.json"])]
+
+
 def later_cloud_stages():
     """The LATER cloud group (maintainer 2026-12-09, order 2026-12-12; post-FINAL, exploratory), after the important
     group: first the 2K kinds — ICE at 2K rebuilt (PAPERS_PENDING P29) and plain vector dated at 2K, together, on the
@@ -1961,7 +1975,7 @@ def final_stages(limit=None):
     cloud += vector_control_stages()              # vector on the six's controls + everyday asks (2026-12-08)
     cloud += later_cloud_stages()                 # the LATER cloud group: 2K kinds, then the controls (2026-12-12)
     cloud += v30k_stages()                        # vector 30K, every question set: LAST of everything (2026-12-06)
-    return out + local + cloud
+    return out + local + cloud + paper1_stages()  # paper 1's revision table: local GPU, after Graphiti (2026-12-12)
 
 
 if __name__ == "__main__":
