@@ -3283,3 +3283,14 @@ twice more: the memory systems' harness kept ONE overwritten store while ICE's o
 
 **Rule.** Before building a piece, find how the repo or the earlier paper does that job, copy it, and list every difference to the maintainer with a count before it runs. Answer "is it as before?" with the exact
 rule and the numbers. Save every intermediate store. (What saved this one: A-Mem printed every model decision, Graphiti stamps every fact, Mem0 only adds.)
+
+### 175. A crash recorded nowhere replays forever
+
+**What happened (2026-12-10/12).** Z4's Graphiti worker skipped an exchange after three caught errors and after two hangs, but when
+Kuzu's `unordered_map::at` took the whole process down (SIGSEGV / SIGABRT) nothing wrote down which exchange it died in. The runner
+restarted the stage, the store rewound to the last session end, and the worker walked back into the same exchange: one history
+resumed at the same turn ten times, ~16 h lost, and the meter only showed "restarts".
+
+**Rule.** Every way a step can end — error, hang, **death by signal** — must leave a record keyed by the step before anything
+restarts it, and the retry limit must count all three. A resume point should be as close to the failure as is cheap to save
+(measure the save; here 0.4 s against 60–160 s a step).

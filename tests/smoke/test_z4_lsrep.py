@@ -502,3 +502,93 @@ def test_the_supervisor_kills_a_spinning_worker_records_the_step_and_restarts(tm
     assert got == code
     assert len(hung) == hangs_before and all((h["phase"], h["key"]) == ("ingest", 7) for h in hung)
     assert int((tmp_path / "runs").read_text()) == hangs_before + (code == 0)
+
+
+CRASHER = '''
+import json, os, sys
+from pathlib import Path
+d = Path(sys.argv[1]); runs = d / "runs"
+n = int(runs.read_text()) + 1 if runs.exists() else 1
+runs.write_text(str(n))
+(d / "heartbeat.json").write_text(json.dumps(dict(phase="ingest", key=7, pid=0)))
+if n <= int(sys.argv[2]):
+    os.abort()                                   # dies by SIGABRT, as Kuzu did after `unordered_map::at`
+print("worker done", flush=True)
+'''
+
+
+@pytest.mark.parametrize("crashes,code", [(0, 0), (1, 0), (2, 0), (3, 3)])
+def test_the_supervisor_records_a_crashed_step_and_restarts_the_worker_itself(tmp_path, monkeypatch, crashes, code):
+    """2026-12-12: a worker killed by a signal is restarted by the supervisor with its step recorded like a hang,
+    never handed back to the runner unrecorded (which replayed the same exchange from the session end)."""
+    import signal
+    script = tmp_path / "worker.py"
+    script.write_text(CRASHER)
+    monkeypatch.setattr(L, "__file__", str(script))
+    monkeypatch.setattr(L, "POLL_SECONDS", 0.05)
+    before = signal.getsignal(signal.SIGTERM)
+    try:
+        got = L.supervise([str(tmp_path), str(crashes)], tmp_path)
+    finally:
+        signal.signal(signal.SIGTERM, before)
+    rec = [json.loads(x) for x in (tmp_path / L.HUNG).read_text().splitlines()] if crashes else []
+    assert got == code
+    assert len(rec) == crashes and all((r["phase"], r["key"], r["crashed"]) == ("ingest", 7, -6) for r in rec)
+    assert int((tmp_path / "runs").read_text()) == crashes + (code == 0)
+
+
+def test_a_worker_that_fails_loudly_is_not_counted_as_a_crash(tmp_path, monkeypatch):
+    import signal
+    script = tmp_path / "worker.py"
+    script.write_text("import sys; sys.exit(1)\n")
+    monkeypatch.setattr(L, "__file__", str(script))
+    monkeypatch.setattr(L, "POLL_SECONDS", 0.05)
+    before = signal.getsignal(signal.SIGTERM)
+    try:
+        assert L.supervise([str(tmp_path)], tmp_path) == 1
+    finally:
+        signal.signal(signal.SIGTERM, before)
+    assert not (tmp_path / L.HUNG).exists()
+
+
+def test_an_exchange_that_crashed_twice_is_skipped_with_the_reason(tmp_path, fakes):
+    rows, asks = history()
+    d = tmp_path / "instances/H"
+    d.mkdir(parents=True)
+    (d / L.HUNG).write_text("".join(json.dumps(dict(phase="ingest", key=5, crashed=-6, at="t")) + "\n"
+                                    for _ in range(L.HANG_TRIES)))
+    run("fakedisk", tmp_path, rows, asks)
+    skipped = [json.loads(x) for x in (d / "skipped.jsonl").read_text().splitlines()]
+    assert [s["turn"] for s in skipped] == [5] and "crashed" in skipped[0]["reason"]
+    assert held("fakedisk", tmp_path) == [f"turn-{i}" for i in range(1, 10) if i != 5]
+    assert json.loads((d / "done.json").read_text())["crashes"] == L.HANG_TRIES
+
+
+class Counting(FakeDisk):
+    """FakeDisk that also counts every add it was asked for, across restarts."""
+    calls = []
+
+    async def add(self, when, sid, msgs):
+        Counting.calls.append(sid)
+        await super().add(when, sid, msgs)
+
+
+@pytest.mark.parametrize("every", [False, True])
+def test_saving_after_every_exchange_rewinds_a_crash_one_exchange_and_keeps_copies_at_session_ends(
+        tmp_path, fakes, monkeypatch, every):
+    monkeypatch.setitem(L.SYSTEMS, "counting", Counting)
+    monkeypatch.setattr(L, "EVERY_EXCHANGE", {"counting"} if every else set())
+    monkeypatch.setattr(L, "KEEP_CHECKPOINTS", True)
+    Counting.calls = []
+    rows, asks = history()
+    FAIL["turn-5"] = "stop"                      # killed while adding 5 (session 4-6)
+    with pytest.raises(Stop):
+        asyncio.run(L.search("counting", "H", rows, asks, tmp_path, check_model=False))
+    asyncio.run(L.search("counting", "H", rows, asks, tmp_path, check_model=False))
+    d = tmp_path / "instances/H"
+    assert json.loads((d / "store/log.json").read_text()) == [f"turn-{i}" for i in range(1, 10)]   # each once
+    replayed = Counting.calls.count("turn-4")    # 4 was in the store before the crash
+    assert replayed == (1 if every else 2)       # every exchange saved: 4 is never redone
+    assert sorted(p.name for p in (d / "checkpoints").iterdir()) == ["cp-3", "cp-6", "cp-9"]
+    assert hits(tmp_path) == {"ctl@6": [f"turn-{i}" for i in range(1, 7)], "f3@3#0": ["turn-1", "turn-2", "turn-3"],
+                              "f6@6#0": [f"turn-{i}" for i in range(1, 7)], "f9@9#0": [f"turn-{i}" for i in range(1, 10)]}

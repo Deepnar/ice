@@ -78,7 +78,15 @@ SKIP_RUN = 5                                           # this many skipped in a 
 # Healthy Graphiti lanes went at most ~10 min between model replies (all Z4 token logs, 2026-11-28;
 # 99.9% of gaps under 2 min), so 20 min with no reply and no step finished is a hang, never a slow step.
 STALL_MINUTES = 20
-HANG_TRIES = 2                                         # a step hung this often is skipped, not tried again
+HANG_TRIES = 2                                         # a step hung (or crashed) this often is skipped, not tried again
+# A crash (2026-12-10/12, Graphiti on STUDENT, B, STORY, CIRCUIT): Kuzu threw `unordered_map::at`, then the worker
+# died by a signal (SIGSEGV / SIGABRT). Nothing recorded the step, so each restart rewound to the last session end
+# and replayed into the same exchange (STUDENT resumed at 512 ten times). A crash is now recorded like a hang.
+CRASH_SIGNALS = (-11, -6, -7, -4, -8)                  # SIGSEGV, SIGABRT, SIGBUS, SIGILL, SIGFPE as Popen reports them
+# Saved after EVERY exchange, not only at session ends, so a crash rewinds one exchange, not a session (maintainer
+# 2026-12-12). Kept copies (Z4_KEEP_CHECKPOINTS) stay at session ends only. Graphiti's store: 0.4 s a save (608 MB,
+# B's final graph) against 60-160 s an exchange.
+EVERY_EXCHANGE = {"graphiti"}
 POLL_SECONDS = 15
 BEAT, HUNG = "heartbeat.json", "hung.jsonl"
 
@@ -329,8 +337,9 @@ class Store:
         if stats and stats.get("repairs") and hasattr(self.memory, "g"):
             self.memory.g.llm_client.repairs.update(stats["repairs"])
 
-    async def save(self, turn):
-        """Close, copy whole, mark, reopen. The copy replaces the old one only once marked complete."""
+    async def save(self, turn, keep=True):
+        """Close, copy whole, mark, reopen. The copy replaces the old one only once marked complete.
+        keep=False (a save between session ends): no kept checkpoint copy."""
         snap, tmp, old = self.snapshots()
         for p in (tmp, old):
             if p.exists():
@@ -347,7 +356,7 @@ class Store:
         tmp.replace(snap)
         if old.exists():
             shutil.rmtree(old)
-        if KEEP_CHECKPOINTS:                       # revision 38: the store as it stood at every session end, kept
+        if KEEP_CHECKPOINTS and keep:              # revision 38: the store as it stood at every session end, kept
             kept_copy = self.d / "checkpoints" / f"cp-{turn}"
             if not kept_copy.exists():
                 shutil.copytree(snap, kept_copy.with_name(kept_copy.name + ".tmp"))
@@ -437,7 +446,8 @@ def hangs(d):
 def hung_out(hung, phase, key):
     """None, or why this step is not tried again."""
     n = hung.get((phase, str(key)), 0)
-    return f"hung: no model reply for {STALL_MINUTES} min, {n} times" if n >= HANG_TRIES else None
+    return (f"hung or crashed {n} times (no model reply for {STALL_MINUTES} min, or the process died by a signal)"
+            if n >= HANG_TRIES else None)
 
 
 def supervise(argv, d):
@@ -470,7 +480,18 @@ def supervise(argv, d):
                     return 3
                 break
             else:
-                return worker.returncode
+                if worker.returncode not in CRASH_SIGNALS:
+                    return worker.returncode
+                step = json.loads(path.read_text())         # the step it died in: recorded like a hang
+                with open(d / HUNG, "a") as f:
+                    f.write(json.dumps(dict(phase=step["phase"], key=step["key"], crashed=worker.returncode,
+                                            at=time.strftime("%Y-%m-%d %H:%M:%S"))) + "\n")
+                print(f"WARNING: {step['phase']} {step['key']} crashed (signal {-worker.returncode}); "
+                      "restarting from the last snapshot", file=sys.stderr, flush=True)
+                if hangs(d)[(step["phase"], str(step["key"]))] > HANG_TRIES:
+                    print(f"ERROR: {step['phase']} {step['key']} hung or crashed {HANG_TRIES + 1} times; stopping",
+                          file=sys.stderr, flush=True)
+                    return 3
         finally:
             if worker.poll() is None:
                 worker.kill()
@@ -524,6 +545,11 @@ async def search(system, history, originals, asks, out, check_model=True, limit=
             raise RuntimeError(f"{SKIP_RUN} exchanges skipped in a row (last: {reason}); stopping — an outage, not a result")
         B.write_json(d / "ingest-progress.json", dict(turn=turn, of=len(turns)))      # the runner's meter
         if turn not in ends:
+            if system in EVERY_EXCHANGE:               # a crash then rewinds this one exchange, not the session
+                beat(d, "save", turn)
+                if why := hung_out(hung, "save", turn):
+                    raise RuntimeError(f"saving the snapshot at {turn} {why}; stopping")
+                await store.save(turn, keep=False)
             continue
         for ask in at.get(turn, []):
             path = d / "hits" / f"{ask['id']}.json"
@@ -550,6 +576,8 @@ async def search(system, history, originals, asks, out, check_model=True, limit=
     B.write_json(d / "done.json", dict(policy=POLICY, system=system, history=history, model=Z4_MODEL, window=WINDOW,
                                        exchanges=len(turns), limit=limit, skipped=len(skipped), searches_hung=searches_hung,
                                        hangs=sum(hangs(d).values()), over_window_estimate=over_window,
+                                       crashes=sum("crashed" in line for line in
+                                                   ((d / HUNG).read_text().splitlines() if (d / HUNG).exists() else [])),
                                        questions=sum(len(v) for v in at.values()), checkpoints=len(at),
                                        last_part_seconds=round(time.time() - started, 1), stats=B.stats(store.memory)))
 

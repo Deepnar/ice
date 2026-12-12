@@ -9962,3 +9962,22 @@ unit only after FINAL's own vector prompt for that ask is rebuilt byte for byte 
 replay clock's for every turn, checked against ICE's prompts of the questions (880 on STORY). Conditions `bare_dated` (ICE's
 budget for that ask, mean prompt 24,800–31,800 tokens) and `bare_dated_b2000` (4,200–6,000). Long context not built for these
 asks. Folders `local-read-dated-ctl-<person>`. Answers and grades: cloud, not run. Paper note: PAPERS_PENDING P30.
+
+## 2026-12-12 — Z4 Graphiti: a crashed exchange is recorded and skipped; the store saved after every exchange (v3)
+
+`experiments/final/baselines/lsrep.py`. Run 5 (Graphiti, the six people) was stopped at 11:45 on 12 Dec to take the change;
+done before it, unchanged: every Graphiti stage on the 14 old histories and CIRCUIT. In progress, resumed under the new code from
+their last session-end snapshot: STUDENT (774/935), STORY (717/880), NOVEL (257/821); not started: DEMAND, VIDEO (VIDEO moved
+from lane z5b to the idle z5d). Cause measured in `logs/z4-run-main/runner.log` since 9 Dec: Kuzu raised `unordered_map::at`
+(132 times on STUDENT), then the worker died by SIGSEGV/SIGABRT (rc 245/250 in the lane log); the supervisor handed the death to
+the runner unrecorded, the restart rewound to the session end and replayed into the same exchange (STUDENT resumed at 512 ten
+times, 760 six times; 15 restarts; B, STORY, CIRCUIT 3 each). Now: (a) `supervise` records a worker death by a signal
+(`CRASH_SIGNALS`) in `hung.jsonl` with `crashed=<rc>` and restarts the worker itself; an exchange hung or crashed `HANG_TRIES`
+(2) times is skipped "without a try" into `skipped.jsonl` (Graphiti's own failure, counted in `done.json` `crashes`); a step that
+dies a third time stops the stage. (b) `EVERY_EXCHANGE = {"graphiti"}`: the rolling snapshot is saved after every exchange
+(`Store.save(turn, keep=False)`; 0.37–0.40 s a save measured on a scratch copy of B's 608 MB final store, against 60–160 s an
+exchange), so a crash rewinds one exchange; the kept copies `checkpoints/cp-<turn>` stay at session ends only, so what is
+searched is unchanged. Validated: `tests/smoke/test_z4_lsrep.py` 46/46 (8 new: a SIGABRT worker 0–3 times; a loud exit is not a
+crash; an exchange crashed twice is skipped with the reason; with every-exchange saving a crash replays nothing already stored
+and the kept copies are still cp-3/6/9 with the same hits); quick smoke 589 passed.
+
