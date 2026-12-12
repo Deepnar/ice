@@ -1341,6 +1341,35 @@ def _judge_usage(store):
                 served=sorted({r.get("served_model") for r in rows if r.get("served_model")}))
 
 
+def locomo_vector_f1(cond):
+    """F1 / BLEU-1 (Mem0's code, as locomo_short.score) of the plain-vector answers of revisions 34-35 (GPT-4o-mini,
+    Mem0's memory-system prompt, as ICE's F7 row), categories 1-4, pooled over the ten conversations. No model call."""
+    import statistics
+    from experiments.locomo.grade import bleu1, contexts, f1, load_nltk
+    load_nltk()
+    rows = []
+    for units in sorted(FINAL.glob("official-dated-LOCOMO-conv-*")):
+        sid = units.name.removeprefix("official-dated-LOCOMO-")
+        answers = FINAL / f"cloud-official-dated-LOCOMO-{cond}-{sid}"
+        if not (answers / "index.json").exists():
+            continue
+        occ = {f"{o['family']}@{o['checkpoint_turn']}#{o['repeat_index']}": o
+               for o in json.loads((ROOT / f"logs/final-locomo/{sid}/occurrences.json").read_text())}
+        for unit, answer in contexts(units, answers):
+            o = occ.get(unit["ask"]["id"])
+            if unit["condition"] != cond or o is None or o.get("category") not in (1, 2, 3, 4):
+                continue
+            if answer.get("finish") != "complete":
+                rows.append(None)
+                continue
+            gold = str(o["reference"]["answer"])
+            rows.append((f1(answer["text"], gold), bleu1(answer["text"], gold)))
+    graded = [r for r in rows if r]
+    return dict(graded=len(graded), ungraded=len(rows) - len(graded),
+                f1=round(statistics.fmean(a for a, _ in graded), 4) if graded else None,
+                bleu1=round(statistics.fmean(b for _, b in graded), 4) if graded else None)
+
+
 def official_checks():
     """Revisions 26-28 (post-FINAL, ICE only, external reference points): LongMemEval-S's official reader and
     judge on FINAL's 100-question slice; Mem0's LoCoMo J with GPT-4o-mini / GPT-4.1-mini judges."""
@@ -1375,6 +1404,23 @@ def official_checks():
             out["locomo_j"][setup] = dict(answerer=answerer, report=json.loads(rp.read_text()),
                                           answers=_answer_usage(FINAL / answers),
                                           judge=_judge_usage(FINAL / folder / "j.jsonl"))
+    # revisions 33-35: plain vector, dated and undated, GPT-4o-mini answering, official judges
+    lme_vec = FINAL / "official-dated-judge-lme" / "report.json"
+    if lme_vec.exists():
+        out["lme_vector"] = json.loads(lme_vec.read_text())["conditions"]
+    out["locomo_vector"] = {}
+    for cond in ("bare_dated_b2000", "bare_b2000"):
+        rp = FINAL / f"official-dated-judge-locomo-{cond}" / "report.json"
+        if rp.exists():
+            out["locomo_vector"][cond] = json.loads(rp.read_text())["conditions"][cond]
+            out["locomo_vector"][cond]["f1"] = locomo_vector_f1(cond)
+    # revision 37 — WITHDRAWN 2026-12-03, run by mistake 2026-12-08; kept on the maintainer's word, labelled as such
+    rp = FINAL / "lme-official-judge-muse-baselines" / "report.json"
+    if rp.exists():
+        out["withdrawn_lme_muse_baselines"] = json.loads(rp.read_text())["by_condition"]
+    jl = FINAL / "locomo-j-final-gpt4omini" / "j.jsonl"
+    if jl.exists():
+        out["withdrawn_locomo_j_final"] = dict(judged=sum(1 for _ in jl.open()), of=10771)
     return out
 
 
@@ -1544,6 +1590,39 @@ def part_f_official(oc):
                           f"{x['answers'].get(cond, {}).get('mean_prompt_tokens')} | "
                           + " | ".join(f"{100 * bc[k]['j']:.1f}" if k in bc else "—" for k in ("4", "1", "2", "3")) + " |")
         md.append("")
+    names = {"bare_dated": "plain vector, dated", "bare_dated_b2000": "plain vector, dated, 2K", "bare_vector": "plain vector",
+             "bare_b2000": "plain vector, 2K", "full_context": "full context", "all_evidence": "all evidence sessions"}
+    if oc.get("lme_vector"):
+        md += ["## F10. LongMemEval-S: plain vector with and without dates (revision 33; GPT-4o-mini reads, official GPT-4o judge)", "",
+               "FINAL's 100-question slice, LongMemEval's own reader prompt; ICE on the same frame is F8 (lme).", "",
+               "| condition | questions | official judge |", "|---|---|---|"]
+        md += [f"| {names.get(c, c)} | {v['n']} | {100 * v['accuracy']:.1f} |" for c, v in oc["lme_vector"].items()]
+        md.append("")
+    if oc.get("locomo_vector"):
+        md += ["## F11. LoCoMo: plain vector at 2,000 tokens with and without dates (revisions 34-35; GPT-4o-mini answers, Mem0's J)", "",
+               "Mem0's memory-system prompt and judge as F9; ICE's rows there (ICE, ICE at 2K) are the comparison.", "",
+               "| condition | J | judged | F1 (Mem0's code) | BLEU-1 | " + " | ".join(LOCOMO_CATEGORY[k] for k in ("4", "1", "2", "3")) + " (J) |",
+               "|---|---|---|---|---|---|---|---|---|"]
+        for c, v in oc["locomo_vector"].items():
+            f = v.get("f1") or {}
+            score = (f"{100 * f['f1']:.1f} | {100 * f['bleu1']:.1f}" if f.get("f1") is not None else "— | —")
+            md.append(f"| {names.get(c, c)} | {100 * v['all']['j']:.1f} | {v['all']['n']} | {score} | "
+                      + " | ".join(f"{100 * v[k]['j']:.1f}" if k in v else "—" for k in ("4", "1", "2", "3")) + " |")
+        md.append("")
+    if oc.get("withdrawn_lme_muse_baselines") or oc.get("withdrawn_locomo_j_final"):
+        md += ["## F12. WITHDRAWN revision 37, run by mistake (kept, not a result of the study)", "",
+               "Revision 37 (FINAL's saved Muse 1.2 answers re-judged by the public benchmarks' own judges) was withdrawn "
+               "by the maintainer on 2026-12-03 before any call, and started by mistake on 2026-12-08 (free allowance only, "
+               "nothing paid; docs/PROVENANCE.md 2026-12-08). Kept as it stands; not continued, not compared, not in the papers.", ""]
+        if oc.get("withdrawn_lme_muse_baselines"):
+            md += ["LongMemEval-S, official GPT-4o judge over FINAL's Muse 1.2 baseline answers (complete):", "",
+                   "| condition | questions | official judge |", "|---|---|---|"]
+            md += [f"| {names.get(c, c)} | {v['n']} | {100 * v['accuracy']:.1f} |" for c, v in oc["withdrawn_lme_muse_baselines"].items()]
+            md.append("")
+        if oc.get("withdrawn_locomo_j_final"):
+            x = oc["withdrawn_locomo_j_final"]
+            md += [f"LoCoMo, Mem0's J (GPT-4o-mini) over FINAL's Muse 1.2 answers: PARTIAL, {x['judged']} of {x['of']:,} judged "
+                   "when it stopped at the free cap; no score is computed from a partial run.", ""]
     return md
 
 

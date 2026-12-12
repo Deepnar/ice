@@ -1,6 +1,6 @@
 # ALL RESULTS — FINAL (LSREP, LongMemEval-S, LoCoMo, BEAM) and Z4 (Mem0, A-Mem, Graphiti)
 
-Generated 2026-12-03 at commit `7147327` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
+Generated 2026-12-08 at commit `1c4b234` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
 
 Grades: judge Muse 1.3, rubric grade-2 (correct / partial / incorrect / uncertain; ACC counts only 'correct'); synthetic grades re-graded with SOURCES filled (pre-registration revision 21). Second-model checks: GPT-6 Luna answers, Claude Haiku 5.5 judges (revision 20).
 
@@ -1827,10 +1827,10 @@ Private ACC as registered and with the answered questions dropped (sensitivity; 
 |  | calls | list cost (OpenCode Go) | wall time at 32 calls in flight |
 |---|---|---|---|
 | validate first: the 162-answer human sample's flagged answers | 99 | $0.33 | 2 min |
-| targeted: answers with an invented flag | 9,944 | $14–33 | 3.6 h |
-| full: every answer with claims, 12 passages a claim | 14,539 | $73 | 5.3 h |
+| targeted: answers with an invented flag | 16,815 | $24–56 | 6.2 h |
+| full: every answer with claims, 12 passages a claim | 24,640 | $126 | 9.1 h |
 
-Measured on the 25,392 LSREP claim-check calls already made (FINAL + Z4, retries included): $53.22, 8,248 input and 6,432 output tokens a call on average, 42 s median; fitted list price $0.10 / $0.20 per million input / output tokens. A targeted re-run checks only the 9,944 answers with an invented flag (21,841 claims) — the human labels found accepted claims stated 250 times of 251, so the others need no second look. Its range: each claim shown 12 passages and today's output per claim (low) to 24 passages and today's whole output per call (high). OpenCode Go allowance: ~$30 a week, ~$60 a month.
+Measured on the 35,319 LSREP claim-check calls already made (FINAL + Z4, retries included): $75.36, 8,450 input and 6,523 output tokens a call on average, 42 s median; fitted list price $0.10 / $0.20 per million input / output tokens. A targeted re-run checks only the 16,815 answers with an invented flag (36,480 claims) — the human labels found accepted claims stated 250 times of 251, so the others need no second look. Its range: each claim shown 12 passages and today's output per claim (low) to 24 passages and today's whole output per call (high). OpenCode Go allowance: ~$30 a week, ~$60 a month.
 
 - **Private never-said check** — the same top-8 limit wrote never-said questions the conversation answers (D5); re-check them with whole-conversation search.
 - **S9 codex and SCA** — removing the codex raises SCA against `full` (C3), not against `full_default`, and adding it in the build-up ladder leaves SCA unchanged: unconfirmed until the claim checker is fixed.
@@ -2028,6 +2028,42 @@ Mem0's ACCURACY_PROMPT verbatim (JSON mode, temperature 0) over revision 23's sh
 | GPT-4o-mini | gpt-4o-mini-2024-07-18 | ICE | 77.2 | 1540 | 0 | 15786 | 86.1 | 65.6 | 74.1 | 43.8 |
 | GPT-4o-mini | gpt-4o-mini-2024-07-18 | ICE, 2K budget | 77.7 | 1540 | 0 | 2043 | 85.5 | 68.8 | 75.4 | 42.7 |
 | GPT-4.1-mini | gpt-4.1-mini-2025-04-14 | ICE, 2K budget | 82.0 | 1540 | 0 | 2043 | 88.7 | 74.8 | 79.8 | 52.1 |
+| Muse Spark 1.2 | gpt-4o-mini-2024-07-18 | ICE, 2K budget | 83.3 | 1540 | 0 | 0 | 88.7 | 77.3 | 84.1 | 51.0 |
+| Muse Spark 1.2 | gpt-4o-mini-2024-07-18 | ICE | 86.0 | 1538 | 0 | 0 | 91.1 | 81.6 | 85.0 | 57.3 |
+
+## F10. LongMemEval-S: plain vector with and without dates (revision 33; GPT-4o-mini reads, official GPT-4o judge)
+
+FINAL's 100-question slice, LongMemEval's own reader prompt; ICE on the same frame is F8 (lme).
+
+| condition | questions | official judge |
+|---|---|---|
+| plain vector, 2K | 100 | 79.0 |
+| plain vector, dated | 100 | 90.0 |
+| plain vector, dated, 2K | 99 | 87.9 |
+| plain vector | 100 | 76.0 |
+
+## F11. LoCoMo: plain vector at 2,000 tokens with and without dates (revisions 34-35; GPT-4o-mini answers, Mem0's J)
+
+Mem0's memory-system prompt and judge as F9; ICE's rows there (ICE, ICE at 2K) are the comparison.
+
+| condition | J | judged | F1 (Mem0's code) | BLEU-1 | single-hop | multi-hop | temporal | open-domain (J) |
+|---|---|---|---|---|---|---|---|---|
+| plain vector, dated, 2K | 71.9 | 1540 | 48.8 | 38.5 | 78.6 | 62.4 | 71.0 | 43.8 |
+| plain vector, 2K | 64.3 | 1540 | 41.4 | 32.3 | 77.4 | 64.5 | 35.2 | 45.8 |
+
+## F12. WITHDRAWN revision 37, run by mistake (kept, not a result of the study)
+
+Revision 37 (FINAL's saved Muse 1.2 answers re-judged by the public benchmarks' own judges) was withdrawn by the maintainer on 2026-12-03 before any call, and started by mistake on 2026-12-08 (free allowance only, nothing paid; docs/PROVENANCE.md 2026-12-08). Kept as it stands; not continued, not compared, not in the papers.
+
+LongMemEval-S, official GPT-4o judge over FINAL's Muse 1.2 baseline answers (complete):
+
+| condition | questions | official judge |
+|---|---|---|
+| plain vector | 100 | 82.0 |
+| full context | 100 | 95.0 |
+| all evidence sessions | 100 | 98.0 |
+
+LoCoMo, Mem0's J (GPT-4o-mini) over FINAL's Muse 1.2 answers: PARTIAL, 2098 of 10,771 judged when it stopped at the free cap; no score is computed from a partial run.
 
 # Part G — questions readers raised, answered from the saved grades (revision 31; exploratory)
 
@@ -2150,6 +2186,74 @@ Retrained without every row of the 6 test conversations (2,789 rows), two seeds,
 | turns, without the test conversations | 1969 | 224 | 1043 | 62 | — |
 | turns, retraining noise | 1969 | 93 | 489 | 22 | — |
 | turns, retraining noise | 1969 | 96 | 560 | 20 | — |
+
+## G8. The baselines with dates (revision 33; exploratory)
+
+Same retrieved pieces, ICE's own stamp in front of each, counted in the same budget. First minus second.
+
+**synthetic (S1–S7, S9)**
+
+| comparison | questions | first | second | difference [95%] | p (families) | view |
+|---|---|---|---|---|---|---|
+| ICE vs vector, dated | 1038 | 88.9 | 90.3 | -1.4 [-2.8 … +0.1] | 0.0823 | all |
+| ICE vs long context, dated | 1034 | 89.0 | 88.9 | +0.1 [-1.6 … +1.8] | 1.0000 | all |
+| ICE vs vector at 2K, dated | 1041 | 85.6 | 84.3 | +1.2 [-1.0 … +3.4] | 0.3147 | all |
+| ICE vs vector | 1038 | 88.9 | 87.6 | +1.4 [-0.4 … +3.1] | 0.1460 | all |
+| ICE vs long context | 1032 | 89.0 | 85.2 | +3.9 [+1.9 … +5.8] | 0.0001 | all |
+| ICE vs vector at 2K | 1040 | 85.6 | 82.2 | +3.4 [+1.1 … +5.6] | 0.0044 | all |
+| what dates add, vector | 1038 | 90.3 | 87.6 | +2.7 [+1.1 … +4.3] | 0.0008 | all |
+| what dates add, long context | 1028 | 88.9 | 85.2 | +3.7 [+2.2 … +5.3] | 0.0000 | all |
+| what dates add, vector at 2K | 1042 | 84.3 | 82.2 | +2.1 [+0.4 … +3.9] | 0.0247 | all |
+| ICE vs vector, dated | 63 | 79.4 | 81.0 | -1.6 [-7.9 … +3.2] | 1.0000 | time |
+| ICE vs long context, dated | 63 | 79.4 | 76.2 | +3.2 [-4.8 … +12.7] | 0.7233 | time |
+| ICE vs vector at 2K, dated | 63 | 77.8 | 77.8 | +0.0 [-6.3 … +6.3] | 1.0000 | time |
+| ICE vs vector | 63 | 79.4 | 39.7 | +39.7 [+27.0 … +52.4] | 0.0000 | time |
+| ICE vs long context | 62 | 79.0 | 37.1 | +41.9 [+29.0 … +54.8] | 0.0000 | time |
+| ICE vs vector at 2K | 63 | 77.8 | 36.5 | +41.3 [+28.6 … +54.0] | 0.0000 | time |
+| what dates add, vector | 63 | 81.0 | 39.7 | +41.3 [+28.6 … +54.0] | 0.0000 | time |
+| what dates add, long context | 62 | 75.8 | 37.1 | +38.7 [+25.8 … +51.6] | 0.0000 | time |
+| what dates add, vector at 2K | 63 | 77.8 | 36.5 | +41.3 [+28.6 … +54.0] | 0.0000 | time |
+| ICE vs vector, dated | 975 | 89.5 | 90.9 | -1.3 [-2.8 … +0.1] | 0.1009 | without time |
+| ICE vs long context, dated | 971 | 89.6 | 89.7 | -0.1 [-1.9 … +1.6] | 1.0000 | without time |
+| ICE vs vector at 2K, dated | 978 | 86.1 | 84.8 | +1.3 [-1.0 … +3.6] | 0.3084 | without time |
+| ICE vs vector | 975 | 89.5 | 90.7 | -1.1 [-2.6 … +0.3] | 0.1751 | without time |
+| ICE vs long context | 970 | 89.7 | 88.2 | +1.4 [-0.3 … +3.2] | 0.1334 | without time |
+| ICE vs vector at 2K | 977 | 86.1 | 85.2 | +0.9 [-1.2 … +3.1] | 0.4714 | without time |
+| what dates add, vector | 975 | 90.9 | 90.7 | +0.2 [-1.1 … +1.5] | 0.8715 | without time |
+| what dates add, long context | 966 | 89.8 | 88.3 | +1.5 [+0.2 … +2.8] | 0.0391 | without time |
+| what dates add, vector at 2K | 979 | 84.7 | 85.1 | -0.4 [-2.0 … +1.1] | 0.7042 | without time |
+
+**private (A, SW, LAP, ICE2, B)**
+
+| comparison | questions | first | second | difference [95%] | p (families) | view |
+|---|---|---|---|---|---|---|
+| ICE vs vector, dated | 343 | 63.0 | 50.7 | +12.2 [+6.2 … +18.3] | 0.0003 | all |
+| ICE vs long context, dated | 340 | 62.6 | 57.1 | +5.6 [+0.3 … +10.9] | 0.0582 | all |
+| ICE vs vector at 2K, dated | 346 | 50.6 | 30.3 | +20.2 [+12.8 … +27.6] | 0.0000 | all |
+| ICE vs vector | 342 | 63.2 | 52.0 | +11.1 [+5.3 … +16.9] | 0.0004 | all |
+| ICE vs long context | 342 | 62.9 | 57.0 | +5.9 [+0.3 … +11.6] | 0.0603 | all |
+| ICE vs vector at 2K | 346 | 50.6 | 33.5 | +17.1 [+9.2 … +24.5] | 0.0001 | all |
+| what dates add, vector | 344 | 50.9 | 52.0 | -1.2 [-4.8 … +2.4] | 0.6346 | all |
+| what dates add, long context | 342 | 57.0 | 57.3 | -0.3 [-3.9 … +3.4] | 1.0000 | all |
+| what dates add, vector at 2K | 346 | 30.3 | 33.5 | -3.2 [-6.4 … -0.3] | 0.0682 | all |
+| ICE vs vector, dated | 61 | 55.7 | 44.3 | +11.5 [-3.3 … +27.0] | 0.2327 | time |
+| ICE vs long context, dated | 60 | 55.0 | 55.0 | +0.0 [-15.6 … +16.1] | 1.0000 | time |
+| ICE vs vector at 2K, dated | 61 | 31.1 | 31.1 | +0.0 [-15.2 … +14.8] | 1.0000 | time |
+| ICE vs vector | 60 | 56.7 | 53.3 | +3.3 [-9.4 … +16.4] | 0.8089 | time |
+| ICE vs long context | 61 | 55.7 | 52.5 | +3.3 [-13.3 … +20.3] | 0.8590 | time |
+| ICE vs vector at 2K | 61 | 31.1 | 34.4 | -3.3 [-17.5 … +10.7] | 0.8248 | time |
+| what dates add, vector | 60 | 45.0 | 53.3 | -8.3 [-19.1 … +1.8] | 0.2272 | time |
+| what dates add, long context | 60 | 55.0 | 53.3 | +1.7 [-3.5 … +7.6] | 1.0000 | time |
+| what dates add, vector at 2K | 61 | 31.1 | 34.4 | -3.3 [-11.7 … +4.6] | 0.6923 | time |
+| ICE vs vector, dated | 282 | 64.5 | 52.1 | +12.4 [+5.9 … +19.1] | 0.0004 | without time |
+| ICE vs long context, dated | 280 | 64.3 | 57.5 | +6.8 [+1.4 … +12.2] | 0.0254 | without time |
+| ICE vs vector at 2K, dated | 285 | 54.7 | 30.2 | +24.6 [+16.2 … +32.9] | 0.0000 | without time |
+| ICE vs vector | 282 | 64.5 | 51.8 | +12.8 [+6.3 … +19.4] | 0.0003 | without time |
+| ICE vs long context | 281 | 64.4 | 58.0 | +6.4 [+0.4 … +12.3] | 0.0484 | without time |
+| ICE vs vector at 2K | 285 | 54.7 | 33.3 | +21.4 [+12.6 … +30.4] | 0.0000 | without time |
+| what dates add, vector | 284 | 52.1 | 51.8 | +0.4 [-3.5 … +4.1] | 1.0000 | without time |
+| what dates add, long context | 282 | 57.5 | 58.2 | -0.7 [-4.9 … +3.6] | 0.8726 | without time |
+| what dates add, vector at 2K | 285 | 30.2 | 33.3 | -3.2 [-6.7 … +0.0] | 0.1039 | without time |
 
 ## G9. Everyday questions (revision 34; exploratory)
 

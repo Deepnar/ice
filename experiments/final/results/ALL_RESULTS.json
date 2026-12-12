@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-03",
- "commit": "7147327",
+ "generated": "2026-12-08",
+ "commit": "1c4b234",
  "version": "v3",
  "part_a": {
   "final-report": {
@@ -30978,9 +30978,9 @@
    "no_verdict": 0,
    "by_history": {
     "SW": 1,
+    "A": 1,
     "B": 4,
     "ICE2": 2,
-    "A": 1,
     "LAP": 1
    },
    "passages": 40,
@@ -31128,16 +31128,16 @@
    }
   },
   "claim_rerun_estimate": {
-   "measured_calls": 25392,
-   "measured_cost": 53.22,
-   "in_tokens": 8248.39075299307,
-   "out_tokens": 6431.51031821046,
-   "median_seconds": 41.7,
-   "price_in": 0.09932104469687296,
-   "price_out": 0.19837437329812088,
-   "flagged_answers": 9944,
-   "flagged_claims": 21841,
-   "answers_with_claims": 14539,
+   "measured_calls": 35319,
+   "measured_cost": 75.36,
+   "in_tokens": 8450.445227781081,
+   "out_tokens": 6523.0220561171045,
+   "median_seconds": 42.46,
+   "price_in": 0.0991946197659681,
+   "price_out": 0.1984211461208784,
+   "flagged_answers": 16815,
+   "flagged_claims": 36480,
+   "answers_with_claims": 24640,
    "rows": [
     {
      "what": "validate first: the 162-answer human sample's flagged answers",
@@ -31147,15 +31147,15 @@
     },
     {
      "what": "targeted: answers with an invented flag",
-     "calls": 9944,
-     "cost": "$14–33",
-     "hours": "3.6 h"
+     "calls": 16815,
+     "cost": "$24–56",
+     "hours": "6.2 h"
     },
     {
      "what": "full: every answer with claims, 12 passages a claim",
-     "calls": 14539,
-     "cost": "$73",
-     "hours": "5.3 h"
+     "calls": 24640,
+     "cost": "$126",
+     "hours": "9.1 h"
     }
    ]
   },
@@ -32256,7 +32256,391 @@
       "gpt-4.1-mini-2025-04-14"
      ]
     }
+   },
+   "muse": {
+    "answerer": "Muse Spark 1.2",
+    "report": {
+     "policy": "ice-final-official-judges-1",
+     "setup": "muse",
+     "answers": "zep",
+     "judge": "gpt4omini-json",
+     "judged": 3078,
+     "by_condition": {
+      "full_b2000": {
+       "judged": 1540,
+       "unlabelled": 0,
+       "j": 0.8331,
+       "by_category": {
+        "1": {
+         "n": 282,
+         "j": 0.773
+        },
+        "2": {
+         "n": 321,
+         "j": 0.8411
+        },
+        "3": {
+         "n": 96,
+         "j": 0.5104
+        },
+        "4": {
+         "n": 841,
+         "j": 0.887
+        }
+       }
+      },
+      "full_default": {
+       "judged": 1538,
+       "unlabelled": 0,
+       "j": 0.8596,
+       "by_category": {
+        "1": {
+         "n": 282,
+         "j": 0.8156
+        },
+        "2": {
+         "n": 321,
+         "j": 0.8505
+        },
+        "3": {
+         "n": 96,
+         "j": 0.5729
+        },
+        "4": {
+         "n": 839,
+         "j": 0.9106
+        }
+       }
+      }
+     }
+    },
+    "answers": {
+     "full_b2000": {
+      "n": 1540,
+      "mean_prompt_tokens": 0,
+      "completion_tokens": 0,
+      "served": []
+     },
+     "full_default": {
+      "n": 1540,
+      "mean_prompt_tokens": 0,
+      "completion_tokens": 0,
+      "served": []
+     }
+    },
+    "judge": {
+     "calls": 3078,
+     "prompt_tokens": 1240747,
+     "completion_tokens": 18470,
+     "served": [
+      "gpt-4o-mini-2024-07-18"
+     ]
+    }
    }
+  },
+  "lme_vector": {
+   "bare_b2000": {
+    "n": 100,
+    "accuracy": 0.79,
+    "by_type": {
+     "abstention": {
+      "n": 6,
+      "accuracy": 1.0
+     },
+     "knowledge-update": {
+      "n": 15,
+      "accuracy": 0.8
+     },
+     "multi-session": {
+      "n": 24,
+      "accuracy": 0.8333
+     },
+     "single-session-assistant": {
+      "n": 11,
+      "accuracy": 1.0
+     },
+     "single-session-preference": {
+      "n": 6,
+      "accuracy": 0.8333
+     },
+     "single-session-user": {
+      "n": 13,
+      "accuracy": 0.9231
+     },
+     "temporal-reasoning": {
+      "n": 25,
+      "accuracy": 0.52
+     }
+    }
+   },
+   "bare_dated": {
+    "n": 100,
+    "accuracy": 0.9,
+    "by_type": {
+     "abstention": {
+      "n": 6,
+      "accuracy": 0.8333
+     },
+     "knowledge-update": {
+      "n": 15,
+      "accuracy": 0.8667
+     },
+     "multi-session": {
+      "n": 24,
+      "accuracy": 0.875
+     },
+     "single-session-assistant": {
+      "n": 11,
+      "accuracy": 1.0
+     },
+     "single-session-preference": {
+      "n": 6,
+      "accuracy": 0.8333
+     },
+     "single-session-user": {
+      "n": 13,
+      "accuracy": 0.9231
+     },
+     "temporal-reasoning": {
+      "n": 25,
+      "accuracy": 0.92
+     }
+    }
+   },
+   "bare_dated_b2000": {
+    "n": 99,
+    "accuracy": 0.8788,
+    "by_type": {
+     "abstention": {
+      "n": 6,
+      "accuracy": 0.6667
+     },
+     "knowledge-update": {
+      "n": 15,
+      "accuracy": 0.9333
+     },
+     "multi-session": {
+      "n": 23,
+      "accuracy": 0.8261
+     },
+     "single-session-assistant": {
+      "n": 11,
+      "accuracy": 0.9091
+     },
+     "single-session-preference": {
+      "n": 6,
+      "accuracy": 1.0
+     },
+     "single-session-user": {
+      "n": 13,
+      "accuracy": 0.9231
+     },
+     "temporal-reasoning": {
+      "n": 25,
+      "accuracy": 0.88
+     }
+    }
+   },
+   "bare_vector": {
+    "n": 100,
+    "accuracy": 0.76,
+    "by_type": {
+     "abstention": {
+      "n": 6,
+      "accuracy": 0.8333
+     },
+     "knowledge-update": {
+      "n": 15,
+      "accuracy": 0.8
+     },
+     "multi-session": {
+      "n": 24,
+      "accuracy": 0.8333
+     },
+     "single-session-assistant": {
+      "n": 11,
+      "accuracy": 1.0
+     },
+     "single-session-preference": {
+      "n": 6,
+      "accuracy": 0.5
+     },
+     "single-session-user": {
+      "n": 13,
+      "accuracy": 0.9231
+     },
+     "temporal-reasoning": {
+      "n": 25,
+      "accuracy": 0.52
+     }
+    }
+   }
+  },
+  "locomo_vector": {
+   "bare_dated_b2000": {
+    "all": {
+     "n": 1540,
+     "j": 0.7188
+    },
+    "1": {
+     "n": 282,
+     "j": 0.6241
+    },
+    "2": {
+     "n": 321,
+     "j": 0.7103
+    },
+    "3": {
+     "n": 96,
+     "j": 0.4375
+    },
+    "4": {
+     "n": 841,
+     "j": 0.786
+    },
+    "f1": {
+     "graded": 1540,
+     "ungraded": 0,
+     "f1": 0.4883,
+     "bleu1": 0.385
+    }
+   },
+   "bare_b2000": {
+    "all": {
+     "n": 1540,
+     "j": 0.6429
+    },
+    "1": {
+     "n": 282,
+     "j": 0.6454
+    },
+    "2": {
+     "n": 321,
+     "j": 0.352
+    },
+    "3": {
+     "n": 96,
+     "j": 0.4583
+    },
+    "4": {
+     "n": 841,
+     "j": 0.7741
+    },
+    "f1": {
+     "graded": 1540,
+     "ungraded": 0,
+     "f1": 0.4144,
+     "bleu1": 0.3231
+    }
+   }
+  },
+  "withdrawn_lme_muse_baselines": {
+   "bare_vector": {
+    "n": 100,
+    "accuracy": 0.82,
+    "by_type": {
+     "abstention": {
+      "n": 6,
+      "accuracy": 0.6667
+     },
+     "knowledge-update": {
+      "n": 15,
+      "accuracy": 1.0
+     },
+     "multi-session": {
+      "n": 24,
+      "accuracy": 0.875
+     },
+     "single-session-assistant": {
+      "n": 11,
+      "accuracy": 1.0
+     },
+     "single-session-preference": {
+      "n": 6,
+      "accuracy": 1.0
+     },
+     "single-session-user": {
+      "n": 13,
+      "accuracy": 1.0
+     },
+     "temporal-reasoning": {
+      "n": 25,
+      "accuracy": 0.48
+     }
+    }
+   },
+   "full_context": {
+    "n": 100,
+    "accuracy": 0.95,
+    "by_type": {
+     "abstention": {
+      "n": 6,
+      "accuracy": 0.6667
+     },
+     "knowledge-update": {
+      "n": 15,
+      "accuracy": 1.0
+     },
+     "multi-session": {
+      "n": 24,
+      "accuracy": 0.9167
+     },
+     "single-session-assistant": {
+      "n": 11,
+      "accuracy": 1.0
+     },
+     "single-session-preference": {
+      "n": 6,
+      "accuracy": 1.0
+     },
+     "single-session-user": {
+      "n": 13,
+      "accuracy": 0.9231
+     },
+     "temporal-reasoning": {
+      "n": 25,
+      "accuracy": 1.0
+     }
+    }
+   },
+   "all_evidence": {
+    "n": 100,
+    "accuracy": 0.98,
+    "by_type": {
+     "abstention": {
+      "n": 6,
+      "accuracy": 0.8333
+     },
+     "knowledge-update": {
+      "n": 15,
+      "accuracy": 1.0
+     },
+     "multi-session": {
+      "n": 24,
+      "accuracy": 0.9583
+     },
+     "single-session-assistant": {
+      "n": 11,
+      "accuracy": 1.0
+     },
+     "single-session-preference": {
+      "n": 6,
+      "accuracy": 1.0
+     },
+     "single-session-user": {
+      "n": 13,
+      "accuracy": 1.0
+     },
+     "temporal-reasoning": {
+      "n": 25,
+      "accuracy": 1.0
+     }
+    }
+   }
+  },
+  "withdrawn_locomo_j_final": {
+   "judged": 2098,
+   "of": 10771
   }
  },
  "local_2k": {
@@ -33534,7 +33918,726 @@
    ]
   }
  },
- "dated_baselines": {},
+ "dated_baselines": {
+  "synthetic (S1–S7, S9)": {
+   "all": {
+    "ICE vs vector, dated": {
+     "questions": 1038,
+     "acc": [
+      0.8892,
+      0.9027
+     ],
+     "diff": -0.0135,
+     "ci95": [
+      -0.0279,
+      0.0009
+     ],
+     "p": 0.08229588520573972
+    },
+    "ICE vs long context, dated": {
+     "questions": 1034,
+     "acc": [
+      0.8897,
+      0.8888
+     ],
+     "diff": 0.001,
+     "ci95": [
+      -0.0164,
+      0.0178
+     ],
+     "p": 1.0
+    },
+    "ICE vs vector at 2K, dated": {
+     "questions": 1041,
+     "acc": [
+      0.8559,
+      0.8434
+     ],
+     "diff": 0.0125,
+     "ci95": [
+      -0.0098,
+      0.0344
+     ],
+     "p": 0.31468426578671066
+    },
+    "ICE vs vector": {
+     "questions": 1038,
+     "acc": [
+      0.8892,
+      0.8757
+     ],
+     "diff": 0.0135,
+     "ci95": [
+      -0.0037,
+      0.0308
+     ],
+     "p": 0.14604269786510674
+    },
+    "ICE vs long context": {
+     "questions": 1032,
+     "acc": [
+      0.8905,
+      0.8517
+     ],
+     "diff": 0.0388,
+     "ci95": [
+      0.0195,
+      0.0581
+     ],
+     "p": 9.99950002499875e-05
+    },
+    "ICE vs vector at 2K": {
+     "questions": 1040,
+     "acc": [
+      0.8558,
+      0.8221
+     ],
+     "diff": 0.0337,
+     "ci95": [
+      0.0107,
+      0.0561
+     ],
+     "p": 0.00439978001099945
+    },
+    "what dates add, vector": {
+     "questions": 1038,
+     "acc": [
+      0.9027,
+      0.8757
+     ],
+     "diff": 0.027,
+     "ci95": [
+      0.0114,
+      0.0429
+     ],
+     "p": 0.0007999600019999
+    },
+    "what dates add, long context": {
+     "questions": 1028,
+     "acc": [
+      0.8891,
+      0.8521
+     ],
+     "diff": 0.037,
+     "ci95": [
+      0.022,
+      0.0526
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "what dates add, vector at 2K": {
+     "questions": 1042,
+     "acc": [
+      0.8426,
+      0.8215
+     ],
+     "diff": 0.0211,
+     "ci95": [
+      0.0038,
+      0.0387
+     ],
+     "p": 0.024748762561871907
+    }
+   },
+   "time": {
+    "ICE vs vector, dated": {
+     "questions": 63,
+     "acc": [
+      0.7937,
+      0.8095
+     ],
+     "diff": -0.0159,
+     "ci95": [
+      -0.0794,
+      0.0317
+     ],
+     "p": 1.0
+    },
+    "ICE vs long context, dated": {
+     "questions": 63,
+     "acc": [
+      0.7937,
+      0.7619
+     ],
+     "diff": 0.0317,
+     "ci95": [
+      -0.0476,
+      0.127
+     ],
+     "p": 0.7233138343082846
+    },
+    "ICE vs vector at 2K, dated": {
+     "questions": 63,
+     "acc": [
+      0.7778,
+      0.7778
+     ],
+     "diff": 0.0,
+     "ci95": [
+      -0.0635,
+      0.0635
+     ],
+     "p": 1.0
+    },
+    "ICE vs vector": {
+     "questions": 63,
+     "acc": [
+      0.7937,
+      0.3968
+     ],
+     "diff": 0.3968,
+     "ci95": [
+      0.2698,
+      0.5238
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "ICE vs long context": {
+     "questions": 62,
+     "acc": [
+      0.7903,
+      0.371
+     ],
+     "diff": 0.4194,
+     "ci95": [
+      0.2903,
+      0.5484
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "ICE vs vector at 2K": {
+     "questions": 63,
+     "acc": [
+      0.7778,
+      0.3651
+     ],
+     "diff": 0.4127,
+     "ci95": [
+      0.2857,
+      0.5397
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "what dates add, vector": {
+     "questions": 63,
+     "acc": [
+      0.8095,
+      0.3968
+     ],
+     "diff": 0.4127,
+     "ci95": [
+      0.2857,
+      0.5397
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "what dates add, long context": {
+     "questions": 62,
+     "acc": [
+      0.7581,
+      0.371
+     ],
+     "diff": 0.3871,
+     "ci95": [
+      0.2581,
+      0.5161
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "what dates add, vector at 2K": {
+     "questions": 63,
+     "acc": [
+      0.7778,
+      0.3651
+     ],
+     "diff": 0.4127,
+     "ci95": [
+      0.2857,
+      0.5397
+     ],
+     "p": 4.999750012499375e-05
+    }
+   },
+   "without time": {
+    "ICE vs vector, dated": {
+     "questions": 975,
+     "acc": [
+      0.8954,
+      0.9087
+     ],
+     "diff": -0.0133,
+     "ci95": [
+      -0.0283,
+      0.001
+     ],
+     "p": 0.10094495275236239
+    },
+    "ICE vs long context, dated": {
+     "questions": 971,
+     "acc": [
+      0.896,
+      0.897
+     ],
+     "diff": -0.001,
+     "ci95": [
+      -0.0186,
+      0.0163
+     ],
+     "p": 1.0
+    },
+    "ICE vs vector at 2K, dated": {
+     "questions": 978,
+     "acc": [
+      0.8609,
+      0.8476
+     ],
+     "diff": 0.0133,
+     "ci95": [
+      -0.0099,
+      0.0362
+     ],
+     "p": 0.3083845807709614
+    },
+    "ICE vs vector": {
+     "questions": 975,
+     "acc": [
+      0.8954,
+      0.9067
+     ],
+     "diff": -0.0113,
+     "ci95": [
+      -0.026,
+      0.0031
+     ],
+     "p": 0.1751412429378531
+    },
+    "ICE vs long context": {
+     "questions": 970,
+     "acc": [
+      0.8969,
+      0.8825
+     ],
+     "diff": 0.0144,
+     "ci95": [
+      -0.0031,
+      0.0319
+     ],
+     "p": 0.13339333033348333
+    },
+    "ICE vs vector at 2K": {
+     "questions": 977,
+     "acc": [
+      0.8608,
+      0.8516
+     ],
+     "diff": 0.0092,
+     "ci95": [
+      -0.0122,
+      0.0309
+     ],
+     "p": 0.4713764311784411
+    },
+    "what dates add, vector": {
+     "questions": 975,
+     "acc": [
+      0.9087,
+      0.9067
+     ],
+     "diff": 0.0021,
+     "ci95": [
+      -0.0106,
+      0.0145
+     ],
+     "p": 0.871456427178641
+    },
+    "what dates add, long context": {
+     "questions": 966,
+     "acc": [
+      0.8975,
+      0.883
+     ],
+     "diff": 0.0145,
+     "ci95": [
+      0.0021,
+      0.0275
+     ],
+     "p": 0.03914804259787011
+    },
+    "what dates add, vector at 2K": {
+     "questions": 979,
+     "acc": [
+      0.8468,
+      0.8509
+     ],
+     "diff": -0.0041,
+     "ci95": [
+      -0.0197,
+      0.0113
+     ],
+     "p": 0.7042147892605369
+    }
+   }
+  },
+  "private (A, SW, LAP, ICE2, B)": {
+   "all": {
+    "ICE vs vector, dated": {
+     "questions": 343,
+     "acc": [
+      0.6297,
+      0.5073
+     ],
+     "diff": 0.1224,
+     "ci95": [
+      0.0623,
+      0.1831
+     ],
+     "p": 0.0002999850007499625
+    },
+    "ICE vs long context, dated": {
+     "questions": 340,
+     "acc": [
+      0.6265,
+      0.5706
+     ],
+     "diff": 0.0559,
+     "ci95": [
+      0.003,
+      0.1092
+     ],
+     "p": 0.05819709014549272
+    },
+    "ICE vs vector at 2K, dated": {
+     "questions": 346,
+     "acc": [
+      0.5058,
+      0.3035
+     ],
+     "diff": 0.2023,
+     "ci95": [
+      0.1275,
+      0.2759
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "ICE vs vector": {
+     "questions": 342,
+     "acc": [
+      0.6316,
+      0.5205
+     ],
+     "diff": 0.1111,
+     "ci95": [
+      0.0535,
+      0.1691
+     ],
+     "p": 0.00039998000099995
+    },
+    "ICE vs long context": {
+     "questions": 342,
+     "acc": [
+      0.6287,
+      0.5702
+     ],
+     "diff": 0.0585,
+     "ci95": [
+      0.0029,
+      0.1156
+     ],
+     "p": 0.06034698265086746
+    },
+    "ICE vs vector at 2K": {
+     "questions": 346,
+     "acc": [
+      0.5058,
+      0.3353
+     ],
+     "diff": 0.1705,
+     "ci95": [
+      0.0925,
+      0.2453
+     ],
+     "p": 9.99950002499875e-05
+    },
+    "what dates add, vector": {
+     "questions": 344,
+     "acc": [
+      0.5087,
+      0.5203
+     ],
+     "diff": -0.0116,
+     "ci95": [
+      -0.0479,
+      0.0235
+     ],
+     "p": 0.6345682715864207
+    },
+    "what dates add, long context": {
+     "questions": 342,
+     "acc": [
+      0.5702,
+      0.5731
+     ],
+     "diff": -0.0029,
+     "ci95": [
+      -0.0393,
+      0.0344
+     ],
+     "p": 1.0
+    },
+    "what dates add, vector at 2K": {
+     "questions": 346,
+     "acc": [
+      0.3035,
+      0.3353
+     ],
+     "diff": -0.0318,
+     "ci95": [
+      -0.0636,
+      -0.0028
+     ],
+     "p": 0.06824658767061646
+    }
+   },
+   "time": {
+    "ICE vs vector, dated": {
+     "questions": 61,
+     "acc": [
+      0.5574,
+      0.4426
+     ],
+     "diff": 0.1148,
+     "ci95": [
+      -0.0333,
+      0.2698
+     ],
+     "p": 0.2326883655817209
+    },
+    "ICE vs long context, dated": {
+     "questions": 60,
+     "acc": [
+      0.55,
+      0.55
+     ],
+     "diff": 0.0,
+     "ci95": [
+      -0.1562,
+      0.1607
+     ],
+     "p": 1.0
+    },
+    "ICE vs vector at 2K, dated": {
+     "questions": 61,
+     "acc": [
+      0.3115,
+      0.3115
+     ],
+     "diff": 0.0,
+     "ci95": [
+      -0.1525,
+      0.1475
+     ],
+     "p": 1.0
+    },
+    "ICE vs vector": {
+     "questions": 60,
+     "acc": [
+      0.5667,
+      0.5333
+     ],
+     "diff": 0.0333,
+     "ci95": [
+      -0.0938,
+      0.1639
+     ],
+     "p": 0.8089095545222739
+    },
+    "ICE vs long context": {
+     "questions": 61,
+     "acc": [
+      0.5574,
+      0.5246
+     ],
+     "diff": 0.0328,
+     "ci95": [
+      -0.1333,
+      0.2031
+     ],
+     "p": 0.8589570521473926
+    },
+    "ICE vs vector at 2K": {
+     "questions": 61,
+     "acc": [
+      0.3115,
+      0.3443
+     ],
+     "diff": -0.0328,
+     "ci95": [
+      -0.1746,
+      0.1071
+     ],
+     "p": 0.8248087595620219
+    },
+    "what dates add, vector": {
+     "questions": 60,
+     "acc": [
+      0.45,
+      0.5333
+     ],
+     "diff": -0.0833,
+     "ci95": [
+      -0.1905,
+      0.0175
+     ],
+     "p": 0.2272386380680966
+    },
+    "what dates add, long context": {
+     "questions": 60,
+     "acc": [
+      0.55,
+      0.5333
+     ],
+     "diff": 0.0167,
+     "ci95": [
+      -0.0351,
+      0.0758
+     ],
+     "p": 1.0
+    },
+    "what dates add, vector at 2K": {
+     "questions": 61,
+     "acc": [
+      0.3115,
+      0.3443
+     ],
+     "diff": -0.0328,
+     "ci95": [
+      -0.1167,
+      0.0462
+     ],
+     "p": 0.6923153842307884
+    }
+   },
+   "without time": {
+    "ICE vs vector, dated": {
+     "questions": 282,
+     "acc": [
+      0.6454,
+      0.5213
+     ],
+     "diff": 0.1241,
+     "ci95": [
+      0.0594,
+      0.1915
+     ],
+     "p": 0.00044997750112494374
+    },
+    "ICE vs long context, dated": {
+     "questions": 280,
+     "acc": [
+      0.6429,
+      0.575
+     ],
+     "diff": 0.0679,
+     "ci95": [
+      0.0141,
+      0.1223
+     ],
+     "p": 0.02544872756362182
+    },
+    "ICE vs vector at 2K, dated": {
+     "questions": 285,
+     "acc": [
+      0.5474,
+      0.3018
+     ],
+     "diff": 0.2456,
+     "ci95": [
+      0.1624,
+      0.3286
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "ICE vs vector": {
+     "questions": 282,
+     "acc": [
+      0.6454,
+      0.5177
+     ],
+     "diff": 0.1277,
+     "ci95": [
+      0.0627,
+      0.1937
+     ],
+     "p": 0.00034998250087495624
+    },
+    "ICE vs long context": {
+     "questions": 281,
+     "acc": [
+      0.6441,
+      0.5801
+     ],
+     "diff": 0.0641,
+     "ci95": [
+      0.0037,
+      0.1232
+     ],
+     "p": 0.048397580120993954
+    },
+    "ICE vs vector at 2K": {
+     "questions": 285,
+     "acc": [
+      0.5474,
+      0.3333
+     ],
+     "diff": 0.214,
+     "ci95": [
+      0.1264,
+      0.3036
+     ],
+     "p": 4.999750012499375e-05
+    },
+    "what dates add, vector": {
+     "questions": 284,
+     "acc": [
+      0.5211,
+      0.5176
+     ],
+     "diff": 0.0035,
+     "ci95": [
+      -0.0347,
+      0.041
+     ],
+     "p": 1.0
+    },
+    "what dates add, long context": {
+     "questions": 282,
+     "acc": [
+      0.5745,
+      0.5816
+     ],
+     "diff": -0.0071,
+     "ci95": [
+      -0.0486,
+      0.0357
+     ],
+     "p": 0.872606369681516
+    },
+    "what dates add, vector at 2K": {
+     "questions": 285,
+     "acc": [
+      0.3018,
+      0.3333
+     ],
+     "diff": -0.0316,
+     "ci95": [
+      -0.0671,
+      0.0
+     ],
+     "p": 0.10394480275986201
+    }
+   }
+  }
+ },
  "everyday": {
   "questions": 47,
   "with_key": 31,

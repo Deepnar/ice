@@ -9916,3 +9916,12 @@ never-said split, human sample by suite. No registered verdict changes.
 `ice_classifier_v4_schema2.pt`; training rows `data/labeled/v2/train.jsonl` and their cached embeddings; recipe of
 `scripts/classifier/pipeline/train.py` (seeds 42 and 7). Saved tags reproduced on 344 of 346 questions (bar 97%). The retrained
 heads were not saved; no memory was re-read and no answer re-made.
+
+## 2026-12-08 — public benchmarks: dated LoCoMo vector F1; withdrawn revision 37 run by mistake (v3)
+
+| run | what | folders |
+|---|---|---|
+| LoCoMo vector 2K, dated and undated (rev 34–35) | GPT-4o-mini answers (Mem0's memory-system prompt) and Mem0's J finished 6 Dec (dated) and 8 Dec (undated, after two days at the free cap). F1 / BLEU-1 now scored on those saved answers with Mem0's code (`all_results.locomo_vector_f1`, no model call): dated 48.8 / 38.5, undated 41.4 / 32.3 (ICE 51.1 / 39.4) | `official-dated-LOCOMO-*`, `cloud-official-dated-LOCOMO-{bare_dated_b2000,bare_b2000}-*`, `official-dated-judge-locomo-*` |
+| Revision 37 (WITHDRAWN 2026-12-03, before any call) | started by mistake from the runner: `lme-muse-baselines` finished (FINAL's saved Muse 1.2 answers for plain vector, full context and all evidence under LongMemEval's GPT-4o judge, 300 judged); `locomo-j-final` stopped itself at the free cap with 2,098 of 10,771 judged. Free allowance only, nothing paid (paid total unchanged at $0.849). Kept on the maintainer's word and labelled (ALL_RESULTS F12; run_final.py stages renamed "WITHDRAWN rev 37" and guarded by ICE_RUN_WITHDRAWN=1); not continued | `lme-official-judge-muse-baselines`, `locomo-j-final-gpt4omini` |
+
+Results: ALL_RESULTS F10 (LongMemEval vector), F11 (LoCoMo vector, J and F1).
