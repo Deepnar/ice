@@ -62,6 +62,25 @@ class Stop(Exception):
     pass
 
 
+def interrupt_unmanaged_children(managed=None):
+    """SIGINT every direct child but *managed* (run_child's own, which _stop_child stops).
+
+    A stage that runs its command in-process (run_final's Once: subprocess.run) never sees the
+    stop flag, and a stop sent to the runner's PID alone does not reach it — on 2026-12-08 the
+    vector 30K lane kept starting builds for twelve minutes after "stop requested"."""
+    kids = set()
+    for task in Path(f"/proc/{os.getpid()}/task").glob("*/children"):
+        try:
+            kids.update(int(x) for x in task.read_text().split())
+        except OSError:
+            pass
+    for pid in kids - {managed}:
+        try:
+            os.kill(pid, signal.SIGINT)
+        except ProcessLookupError:
+            pass
+
+
 GPU_STAGES = {"s7-B", "s7-C", "s9-B", "s9-C", "s12"}     # never in a second lane
 
 
@@ -691,6 +710,9 @@ def drive(ctx, selected):
     """Run *selected* stages in order; returns the per-stage outcome."""
     outcomes = {}
     for stage in selected:
+        if ctx.stopping:                             # a stop lands between stages too, never only inside one
+            ctx.log("run stopped", before=stage.key)
+            return outcomes
         st = ctx.stage_state(stage.key)
         if st["status"] == "done" and stage.built and stage.complete(ctx):
             outcomes[stage.key] = "done"
@@ -733,6 +755,12 @@ def drive(ctx, selected):
             outcomes[stage.key] = "stopped"
             return outcomes
         except Exception as exc:                      # a bug in the driver/stage setup
+            if ctx.stopping:                          # the in-process command died of the stop itself
+                st["status"] = "stopped"
+                ctx.save()
+                ctx.log("run stopped", stage=stage.key, error=f"{type(exc).__name__}: {exc}")
+                outcomes[stage.key] = "stopped"
+                return outcomes
             result = "stuck"
             st["failures"] = (st["failures"] + [dict(at=time.time(), detail=f"{type(exc).__name__}: {exc}")])[-20:]
             ctx.log("stage raised", stage=stage.key, error=f"{type(exc).__name__}: {exc}")
@@ -978,6 +1006,7 @@ def main(stages_fn=None, run_dir=None, prog="run_z2.py", description=None, runs=
         ctx.stopping = True
         ctx.log("stop requested", signal=signal.Signals(signum).name)
         print("\nStopping cleanly — the stage finishes its safe point; the same command resumes.", flush=True)
+        interrupt_unmanaged_children(ctx.child.pid if ctx.child else None)
 
     for sig in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
         signal.signal(sig, request_stop)

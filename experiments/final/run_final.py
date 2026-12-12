@@ -333,6 +333,8 @@ class Group(Z.Stage):
         for m in self.members:
             if m.complete(ctx):
                 continue
+            if ctx.stopping:
+                raise Z.Stop()
             outcome = m.run(ctx)
             if outcome != "done":
                 return outcome
@@ -359,7 +361,14 @@ class Once(Z.Stage):
         return [str(Z._rel(i)) for i in self.inputs if not i.exists()]
 
     def run(self, ctx):
-        self.action()
+        try:
+            self.action()
+        except Exception:
+            if ctx.stopping:                     # the stop interrupted the command: stopped, not stuck
+                raise Z.Stop() from None
+            raise
+        if ctx.stopping and not self.complete(ctx):
+            raise Z.Stop()
         return "done" if self.complete(ctx) else "stuck"
 
 
