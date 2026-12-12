@@ -705,18 +705,44 @@ def dated_stages():
                       "answers", needs=("dated-seed",)),
                 Group(f"grade-dated-{tag}", f"dated baselines, {what}: grades by Muse 1.3 (cloud, Go)", grades, "calls",
                       needs=(f"dated-answers-{tag}",))]
-    return out
+    public = ("decided 3 Dec: LongMemEval and LoCoMo are dated through their OFFICIAL reader + judge "
+              "(GPT-4o-mini; official-dated-* stages, done 8 Dec); a Muse version is only PAPERS_PENDING P21, undecided")
+    why = {"dated-answers-lme": public, "grade-dated-lme": public, "dated-answers-locomo": public, "grade-dated-locomo": public,
+           # the LSREP time questions are inside the finished dated LSREP run (dated-seed started it from them); what this
+           # group has left is LongMemEval's and LoCoMo's time questions, closed with the rest of their Muse dated run
+           "dated-time-answers": public + "; the LSREP time questions are inside the finished dated LSREP run",
+           "grade-dated-time": public + "; the LSREP time questions are inside the finished dated LSREP run"}
+    return [closed(g, why[g.key]) if g.key in why else g for g in out]
+
+
+def closed(stage, why):
+    """A stage the maintainer CLOSED: listed with its reason, never started — it waits on an input that only
+    ICE_RUN_WITHDRAWN=1 (on the maintainer's word) supplies, the same guard as revision 37's stages."""
+    stage.title = f"CLOSED — {stage.title}"
+    inner = stage.missing
+    stage.missing = lambda ctx: inner(ctx) + ([] if os.environ.get("ICE_RUN_WITHDRAWN") == "1" else
+                                              [f"nothing: CLOSED ({why}); ICE_RUN_WITHDRAWN=1 only on the maintainer's word"])
+    return stage
 
 
 def muse_official_stages():
     """Every Muse 1.2 answer FINAL saved on LongMemEval-S and LoCoMo, baselines and memory systems included, under the official
-    (LongMemEval, GPT-4o) and the field's (Mem0's J, GPT-4o-mini) judge (revision 37; OpenAI free allowance)."""
+    (LongMemEval, GPT-4o) and the field's (Mem0's J, GPT-4o-mini) judge (revision 37; OpenAI free allowance).
+    WITHDRAWN 2026-12-03 (maintainer, docs/RESULTS_MAP.md "NOT RUN, ON PURPOSE"); run by mistake 2026-12-08 (LongMemEval
+    finished, LoCoMo 2,098 of 10,771). Kept on the maintainer's word, not to be continued: a run refuses to start
+    unless ICE_RUN_WITHDRAWN=1 is set for it."""
     script, run = "experiments/final/official_judges.py", ROOT / "logs/final-run-main"
-    call = lambda *a: (lambda: subprocess.run([sys.executable, script, *a], cwd=ROOT, check=True))
-    return [Group("lme-muse-baselines", "LongMemEval: Muse 1.2's baseline answers under the official GPT-4o judge (OpenAI)",
+
+    def call(*a):
+        def go():
+            if os.environ.get("ICE_RUN_WITHDRAWN") != "1":
+                raise RuntimeError("revision 37 is WITHDRAWN (docs/RESULTS_MAP.md); set ICE_RUN_WITHDRAWN=1 only on the maintainer's word")
+            subprocess.run([sys.executable, script, *a], cwd=ROOT, check=True)
+        return go
+    return [Group("lme-muse-baselines", "WITHDRAWN rev 37, kept (run by mistake 8 Dec): LongMemEval re-judge of Muse 1.2 baselines, GPT-4o (OpenAI)",
                   [Once("lme-official-judge-muse-baselines", "official judge over Muse's baselines",
                         [run / "lme-official-judge-muse-baselines" / "report.json"], call("lme-muse-baselines"))], "files"),
-            Group("locomo-j-final", "LoCoMo J (GPT-4o-mini) over FINAL's Muse 1.2 answers, every condition and memory system (OpenAI)",
+            Group("locomo-j-final", "WITHDRAWN rev 37, kept, partial (run by mistake 8 Dec): LoCoMo re-judge of Muse 1.2 answers, GPT-4o-mini (OpenAI)",
                   [Once("locomo-j-final-run", "LoCoMo J over FINAL's answers", [run / "locomo-j-final-gpt4omini" / "report.json"],
                         call("locomo-j", "--setup", "final"))], "files")]
 
@@ -1013,7 +1039,7 @@ def recheck_stages():
                          lambda: sum(c() for c in counts))
     whole.outputs = [d / "claims-recheck.json" for _, d in dirs]
     whole.needs = ("recheck-claims-sample",)
-    out.append(whole)
+    out.append(closed(whole, "1 Dec: the validation failed, 18 of 94 stated flags cleared; SCA is reported as a band instead"))
     return out
 
 
@@ -1814,6 +1840,8 @@ def final_stages(limit=None):
     local += real_stages(limit)                   # revision 36: the add-on's six people
     cloud += dated_stages()                       # revision 33: run when the maintainer says
     cloud += everyday_stages()
+    # muse_official_stages(): revision 37, WITHDRAWN 2026-12-03, run by mistake 2026-12-08; kept and labelled, and
+    # guarded (ICE_RUN_WITHDRAWN=1) so it cannot start by accident again
     cloud += official_dated_stages() + muse_official_stages()
     cloud += lsrep4p_stages()                     # revision 38: four points and vector 30K (built, not run)
     cloud += real_cloud_stages()                  # revisions 36 + 38: the six people after their reads (built, not run)
