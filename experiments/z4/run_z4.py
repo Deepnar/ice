@@ -294,6 +294,8 @@ def grade(system, history, limit=None, tag="", occurrences=None):
 # Revision 38: Mem0, A-Mem and Graphiti at the four points of the old histories, from stores rebuilt as they stood
 # there (experiments/final/baselines/points.py), used only where the rebuild returns FINAL's saved searches.
 POINTS_MATCH = 0.98                     # share of FINAL's saved pieces the rebuilt stores must return identically
+# Accepted under the bar by the maintainer (2026-12-08): Mem0 S5 returns 0.975 (1209 of 1240 pieces), 0.5 points short.
+POINTS_ACCEPTED = {("mem0", "S5")}
 
 
 class Z4PointsVerify(F.Baseline):
@@ -347,6 +349,8 @@ class Z4PointsSearch(F.Baseline):
             return [f"{Z._rel(v)} (the rebuild check)"]
         r = json.loads(v.read_text())
         share = r["identical_pieces"] / max(1, r["pieces"])
+        if (self.system, self.history) in POINTS_ACCEPTED:
+            return []
         return [] if share >= POINTS_MATCH else [f"rebuilt {self.system} {self.history} returns {share:.3f} of FINAL's pieces (< {POINTS_MATCH}): not used"]
 
     def args(self, ctx):
