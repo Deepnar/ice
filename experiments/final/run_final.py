@@ -829,7 +829,7 @@ def v30k_stages():
     finished ICE read it extends."""
     run = ROOT / "logs/final-run-main"
     py = lambda *a: (lambda: subprocess.run([sys.executable, *a], cwd=ROOT, check=True))
-    local, answers, grades = [], [], []
+    local, answers, grades, six = [], [], [], {}
     for h in FOURPOINT:
         fp = ROOT / f"logs/final-fourpoint/{h}"
         local += [Once(f"v30k-4p-{h}", f"four points: vector at 30,000 tokens {h}", [run / f"local-read-v30k-4p-{h}" / "report.json"],
@@ -848,8 +848,8 @@ def v30k_stages():
                                replay=False, needs=(f"cloud-answers-v30k-{h}",))]
     for k in REAL:
         fp = ROOT / f"logs/final-fourpoint/{k}"
-        local.append(Once(f"v30k-{k}", f"six people: vector at 30,000 tokens {k}", [run / f"local-read-v30k-{k}" / "report.json"],
-                          py("experiments/final/vector_fixed.py", "--history", k)))
+        six[k] = Once(f"v30k-{k}", f"six people: vector at 30,000 tokens {k}", [run / f"local-read-v30k-{k}" / "report.json"],
+                      py("experiments/final/vector_fixed.py", "--history", k))
         answers.append(Z.Answers(k, key=f"cloud-answers-v30k-{k}", title=f"six people: vector 30K answered {k}",
                                  units_key=f"local-read-v30k-{k}", needs=(f"v30k-{k}",), planned=900, conditions=(V30K,)))
         grades.append(grade_stage(k, units=f"local-read-v30k-{k}", answers_dir=f"cloud-answers-v30k-{k}", key=f"grade-v30k-{k}",
@@ -857,9 +857,15 @@ def v30k_stages():
                                   refs=dict(questions=["--occurrences", str(Z._rel(fp / "occurrences-union.json"))],
                                             ledger=["--ledger", f"logs/final-questions/{k}/ledger.json",
                                                     "--changes", f"logs/final-questions/{k}/changes.json"])))
-    return [Group("v30k-read", "vector 30K: builds (local; LAST)", local, "files",
-                  needs=(*(f"lsrep4p-read-{h}" for h in FOURPOINT), *(f"real-build-{k}" for k in REAL))),
-            Group("v30k-answers", "vector 30K: answers by Muse 1.2 (cloud, Go; LAST)", answers, "answers", needs=("v30k-read",)),
+    # builds split by what each waits for (maintainer 2026-12-08: the old histories' builds start without waiting for
+    # the six's reads); the answers still wait for every build
+    builds = [Group("v30k-read", "vector 30K: builds, the 14 histories (local)", local, "files",
+                    needs=tuple(f"lsrep4p-read-{h}" for h in FOURPOINT)),
+              *[Group(f"v30k-read-{k}", f"vector 30K: build, {k} (local)", [six[k]], "files", needs=(f"real-build-{k}",))
+                for k in REAL]]
+    return [*builds,
+            Group("v30k-answers", "vector 30K: answers by Muse 1.2 (cloud, Go; LAST)", answers, "answers",
+                  needs=tuple(g.key for g in builds)),
             Group("v30k-grade", "vector 30K: graded in full by Muse 1.3 (cloud, Go; LAST)", grades, "calls",
                   needs=("v30k-answers",))]
 
