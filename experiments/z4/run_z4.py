@@ -393,8 +393,8 @@ def z4_points_stages():
                 local += [Z4PointsVerify(system, h), ingest,
                           Z4KeptSearch(system, h, f"local-z4-search4p-{system}-{h}", ROOT / f"logs/final-fourpoint/{h}/asks.json",
                                        needs=(ingest.key,)), wrap]
-                continue
-            local += [Z4PointsVerify(system, h), Z4PointsSearch(system, h), wrap]
+            else:
+                local += [Z4PointsVerify(system, h), Z4PointsSearch(system, h), wrap]
             cloud += [Z.Answers(f"z4-{system}-{h}", key=f"cloud-answers-z44p-{system}-{h}", title=f"answers Z4 four points {system} {h}",
                                 units_key=wrap.key, needs=(wrap.key,), planned=200),
                       grade(system, h, tag="4p", occurrences=ROOT / f"logs/final-fourpoint/{h}/occurrences.json")]
