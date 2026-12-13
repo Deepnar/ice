@@ -209,6 +209,29 @@ class Ollama:
                     generate_s=usage.get("generate_s"), answer=text)
 
 
+COOL_C = 60          # a backend starts only below this GPU temperature (13 Dec: SGLang ran at 500 of 3,090 MHz, 89 C)
+
+
+def gpu_state():
+    """Temperature, SM clock and active throttle reasons now — recorded with every answer, so a slow answer can be
+    put down to the backend or to heat (the laptop throttles: MODELS.md, laptop-restore notes)."""
+    q = "temperature.gpu,clocks.sm,clocks_throttle_reasons.active,power.draw"
+    try:
+        out = subprocess.run(["nvidia-smi", f"--query-gpu={q}", "--format=csv,noheader,nounits"],
+                             capture_output=True, text=True, timeout=20).stdout.strip().split(", ")
+        return dict(gpu_c=round(float(out[0]), 1), sm_mhz=int(float(out[1])), throttle=out[2], watts=float(out[3]))
+    except Exception:                                  # noqa: BLE001 — a reading is a note, never a stop
+        return {}
+
+
+def cool_down(limit=COOL_C, longest=1800):
+    """Wait (up to 30 min) until the GPU is below *limit* C, so every backend starts from the same state."""
+    t = time.time()
+    while (gpu_state().get("gpu_c") or 0) >= limit and time.time() - t < longest:
+        time.sleep(15)
+    print(f"GPU at {gpu_state().get('gpu_c')} C after {int(time.time() - t)} s cooling", flush=True)
+
+
 def free_the_gpu():
     busy = subprocess.run(["pgrep", "-f", "experiments/z4/run_z4.py run"], capture_output=True, text=True)
     if busy.stdout.split():
@@ -315,17 +338,18 @@ def main():
     backend = (Ollama() if args.backend == "ollama" else VLLM() if args.backend == "vllm"
                else SGLang(mtp=args.backend == "sglang-mtp"))
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+    cool_down()
     backend.start()
     try:
         with (out_dir / f"{args.backend}.jsonl").open("a") as f:
             for i, u in enumerate(todo, 1):
                 row = backend.answer(u["messages"])
                 row.update(sha=u["sha"], history=u["history"], condition=u["condition"], ask=u["ask"],
-                           chars=u["chars"], backend=args.backend)
+                           chars=u["chars"], backend=args.backend, gpu_after=gpu_state())
                 f.write(json.dumps(row, ensure_ascii=False) + "\n")
                 f.flush()
                 print(f"[{i}/{len(todo)}] {u['history']} {u['condition']} {row['ended']} "
-                      f"{row.get('wall_s')} s, {row.get('output_tokens')} out", flush=True)
+                      f"{row.get('wall_s')} s, {row.get('output_tokens')} out, GPU {row['gpu_after']}", flush=True)
     finally:
         backend.stop()
     print(json.dumps(summary(args.backend, out_dir)))
