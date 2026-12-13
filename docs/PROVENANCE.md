@@ -10112,9 +10112,14 @@ fp8 KV cache, no prefill CUDA graph, overlap off and the `no_buffer` mamba cache
   7.3.6 → 7.3.8, all at once; `logs/run-commands/11-…`, `12-…`). Every Ollama run so far — FINAL's local answers
   included — used a q4_0 KV cache and `OLLAMA_NUM_PARALLEL=4` (systemd override), not Ollama's defaults.
   - `ollama-0.40`: `qwen3.8:27b` unchanged, re-measured: 20/20 stop, 1,071 s (median 47 s), writing ~66 tok/s vs ~40
-    on 0.32.13 at the same 937 MHz throttle — the update alone, not a draft model (none loaded). Answers are not
-    byte-identical across Ollama versions (pick 1: 352 → 579 tokens), so P20 must record the Ollama version and not
-    update mid-run. Thinking is 71% of what it writes.
+    on 0.32.13 at the same 937 MHz throttle. The cause is MTP: 0.40.22 runs `qwen3.8`'s own multi-token-prediction
+    head (`draft-mtp`, n_max 4, ~3.7 tokens accepted per step; file metadata `draft_num_predict 4`, `nextn` layer 64)
+    by default, which 0.32.13 did not — so FINAL's local answers had no MTP and P20 on 0.40.22 would. MTP output is not
+    bit-identical to plain greedy decoding (pick 1: 352 → 579 tokens); hand grade-2 is unchanged (12/4/4 both). P20
+    must record the Ollama version and MTP setting and not update mid-run; `draft_num_predict 0` turns MTP off.
+    Thinking is 71% of what it writes. Prompt reading does not depend on `num_batch` (512 / 1,024 / 2,048 alternated
+    twice on the two largest picks: ~1,450 tok/s at ~1,900 MHz, ~1,200–1,300 hot) — it follows the GPU clock, and
+    the full runs read at ~750 tok/s only because they sit throttled at 937 MHz.
   - `ollama-inkling` / `-nothink`: `inkling-2-mini:26b-a5b` (26B MoE, 8 of 128 experts, layers 6–18 looped 3×, built-in
     draft model), thinking on (= its default "high") and off. FINAL's 49,152 window fits 100% GPU (largest pick 35,982
     of its tokens, 23.15 GB); 65,536 runs out of memory. ON: 17/20 stop, 1,504 s; OFF: 18/20, 1,181 s — the
