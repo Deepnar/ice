@@ -43,7 +43,16 @@ NUM_CTX = 49_152
 MAX_OUTPUT = 16_000
 SERVER = [str(JUDGE_PY), "-m", "sglang.launch_server", "--model-path", INT4, "--port", str(PORT),
           "--host", "127.0.0.1", "--context-length", str(NUM_CTX), "--mem-fraction-static", "0.88",
-          "--max-running-requests", "1", "--reasoning-parser", "qwen3"]
+          "--max-running-requests", "1", "--reasoning-parser", "qwen3",
+          # 24 GB: the INT4 weights take 17.65 GB. At 0.88 with a 16-bit KV cache the pool held 44,697 tokens
+          # (< the window) and the first request ran out of memory in the prefill CUDA graph (13 Dec): fp8 KV and
+          # no prefill graph (decode keeps its graphs); 0.84 starved the linear-attention state cache.
+          "--kv-cache-dtype", "fp8_e4m3", "--disable-prefill-cuda-graph",
+          # the hybrid model splits memory between linear-attention state and the KV pool; the state's prefix-cache
+          # buffers (7 slots, 1.1 GB) left the pool at 44,697 tokens, under the window. One request at a time, no
+          # shared prefixes: no state buffering, 3 slots (the minimum no_buffer takes for one request), the rest to the pool.
+          "--mamba-radix-cache-strategy", "no_buffer", "--max-mamba-cache-size", "3",
+          "--disable-overlap-schedule"]              # no_buffer requires it; nothing to overlap at one request
 MTP = ["--speculative-algorithm", "NEXTN", "--speculative-num-steps", "3", "--speculative-eagle-topk", "1",
        "--speculative-num-draft-tokens", "4"]
 
