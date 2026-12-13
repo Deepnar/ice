@@ -10121,3 +10121,8 @@ fp8 KV cache, no prefill CUDA graph, overlap off and the `no_buffer` mamba cache
     unfinished ones loop to the cap or the window with no answer (#17 and #19 in both). Hand grade-2: ON 12/2/6, OFF
     11/3/6 vs `qwen3.8` 12/4/4; 0 superseded values; no answer pair identical, the verdict differs on 1 of 20.
     Rejected for P20 (MODELS.md).
+  - `ollama-0.40-nothink`: `qwen3.8:27b`, think=false (a departure from FINAL's answerer, measured not adopted).
+    20/20 stop, 730 s vs 1,071 s thinking (−32%; 217 vs 982 tokens written an answer); prompt reading is then 87% of
+    the time. Hand grade-2 10/5/5 vs 12/4/4 thinking (the thinking rerun matches the old-Ollama build exactly); 1 of
+    20 answers identical, the verdict worse on 3 (an event order, a plan not given, a preference only in gist).
+    P20 at these rates: ~94 GPU h thinking, ~64 off.
