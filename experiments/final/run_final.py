@@ -952,11 +952,35 @@ def paper1_stages():
     (experiments/mature/revision_table.py). Needs the GPU to itself: refused while a Z4 run is alive. Resumes from
     its label cache; planted controls below 0.9 leave it unfinished (revision_table.CONTROLS_FAILED.json)."""
     out = ROOT / "experiments/mature/results/revision_table.json"
-    return [Once("paper1-revisions", "paper 1: revision table read by paper 1's judge (local GPU, after Graphiti)",
+    return [JudgeOnce("paper1-revisions", "paper 1: revision table read by paper 1's judge (local GPU, after Graphiti)",
                  [out], lambda: subprocess.run([sys.executable, "experiments/mature/revision_table.py"], cwd=ROOT,
                                                check=True),
                  inputs=[ROOT / "experiments/mature/intermediates/evaluation_raw.json",
                          ROOT / "experiments/mature/intermediates/master_results.json"])]
+
+
+class JudgeOnce(Once):
+    """Once, metered by judge calls: every reply is one line of the label cache, so the screen shows calls
+    written against the planned calls (pass 1: 424 changes + 6 controls; pass 2: 6 per replacement, ~60 on the
+    first run) instead of 0/1 files until the very end."""
+    CACHE = ROOT / "experiments/mature/intermediates/revision_labels.jsonl"
+    PLANNED = 430 + 6 * 60
+
+    def __init__(self, *a, **kw):
+        super().__init__(*a, **kw)
+        self.unit = "calls"
+
+    def done(self, ctx):
+        if not self.CACHE.exists():
+            return 0
+        with self.CACHE.open() as f:
+            return sum(1 for line in f if line.strip())
+
+    def total(self, ctx):
+        return max(self.PLANNED, self.done(ctx))
+
+    def complete(self, ctx):
+        return all(o.exists() for o in self.outputs)
 
 
 def later_cloud_stages():
