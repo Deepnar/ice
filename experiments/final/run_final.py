@@ -996,6 +996,42 @@ class JudgeOnce(Once):
             raise
 
 
+class LocalSpeed(Z.Stage):
+    """Timetable 8b(a) / P20: the 20-question local speed test for one backend (experiments/final/local_speed.py),
+    metered by the answers it has written. Needs the GPU to itself (refused while a Z4 run is alive)."""
+
+    def __init__(self, backend):
+        super().__init__(key=f"local-speed-{backend}", title=f"P20 speed test: {backend} (20 prompts, local GPU)",
+                         unit="answers")
+        self.backend = backend
+        self.path = ROOT / "logs/final-run-main/local-speed" / f"{backend}.jsonl"
+
+    def total(self, ctx):
+        return 20
+
+    def done(self, ctx):
+        if not self.path.exists():
+            return 0
+        return len({json.loads(x)["sha"] for x in self.path.read_text().splitlines() if x.strip()})
+
+    def complete(self, ctx):
+        return self.done(ctx) >= 20
+
+    def run(self, ctx):
+        try:
+            subprocess.run([sys.executable, "experiments/final/local_speed.py", "--backend", self.backend],
+                           cwd=ROOT, check=True)
+        except Exception:
+            if ctx.stopping:
+                raise Z.Stop() from None
+            raise
+
+
+def local_speed_stages():
+    """Run one at a time (each takes the whole GPU): ollama, then sglang, then sglang-mtp."""
+    return [LocalSpeed(b) for b in ("ollama", "sglang", "sglang-mtp")]
+
+
 def later_cloud_stages():
     """The LATER cloud group (maintainer 2026-12-09, order 2026-12-12; post-FINAL, exploratory), after the important
     group: first the 2K kinds — ICE at 2K rebuilt (PAPERS_PENDING P29) and plain vector dated at 2K, together, on the
@@ -2012,7 +2048,8 @@ def final_stages(limit=None):
     cloud += vector_control_stages()              # vector on the six's controls + everyday asks (2026-12-08)
     cloud += later_cloud_stages()                 # the LATER cloud group: 2K kinds, then the controls (2026-12-12)
     cloud += v30k_stages()                        # vector 30K, every question set: LAST of everything (2026-12-06)
-    return out + local + cloud + paper1_stages()  # paper 1's revision table: local GPU, after Graphiti (2026-12-12)
+    return (out + local + cloud + paper1_stages()  # paper 1's revision table: local GPU, after Graphiti (2026-12-12)
+            + local_speed_stages())               # P20's backend: the 20-question speed test (2026-12-13)
 
 
 if __name__ == "__main__":

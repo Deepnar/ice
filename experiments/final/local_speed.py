@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+"""Timetable row 8b(a) / PAPERS_PENDING P20: which local server answers P20's ~7,000 questions — the 20-question
+speed test. The same 20 saved FINAL prompts (ICE `full_default` and vector `bare_vector`, the two conditions P20
+answers) go through each backend with D6c's settings: Qwen3.8 27B, thinking on, temperature 0, seed 0, a 49,152-token
+window, and an output cap of whatever the window leaves after the prompt (16,000 down to 8,000).
+
+Backends
+  ollama       `qwen3.8:27b` (Q4_K_M) through experiments/z2/answers.LocalAnswerer, unchanged — FINAL's own path
+  sglang       `RedHatAI/Qwen3.8-27B-INT4` on SGLang 1.0.0 (~/Programs/sglang-judge), one request at a time
+  sglang-mtp   the same build with its MTP layer as a speculative draft (SGLang NEXTN)
+
+Each backend writes logs/final-run-main/local-speed/<backend>.jsonl, one row per prompt (wall seconds, prompt and
+output tokens, thinking length, how it ended), and resumes from it. The answers are kept so their quality can be
+graded later; this test measures speed and whether answers finish, not quality. The GPU must be free: refused while a
+Z4 run is alive; Ollama's models are unloaded before an SGLang backend starts, and its server is stopped at the end.
+
+    uv run --no-sync python experiments/final/local_speed.py --backend ollama     # via run_final.py local-speed-*
+"""
+import argparse
+import hashlib
+import json
+import os
+import signal
+import subprocess
+import sys
+import time
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+OUT_DIR = ROOT / "logs" / "final-run-main" / "local-speed"
+UNITS = ROOT / "logs" / "final-run-main"
+CONDITIONS = ("full_default", "bare_vector")
+HISTORIES = ("S1", "S3", "S5", "S7", "S9", "A", "B", "LAP", "ICE2", "SW")   # synthetic and private, mixed
+N = 20
+BACKENDS = ("ollama", "sglang", "sglang-mtp")
+INT4 = "RedHatAI/Qwen3.8-27B-INT4"
+JUDGE_PY = Path(os.environ.get("SGLANG_PY", Path.home() / "Programs/sglang-judge/bin/python"))
+PORT = 8006
+NUM_CTX = 49_152
+MAX_OUTPUT = 16_000
+SERVER = [str(JUDGE_PY), "-m", "sglang.launch_server", "--model-path", INT4, "--port", str(PORT),
+          "--host", "127.0.0.1", "--context-length", str(NUM_CTX), "--mem-fraction-static", "0.88",
+          "--max-running-requests", "1", "--reasoning-parser", "qwen3"]
+MTP = ["--speculative-algorithm", "NEXTN", "--speculative-num-steps", "3", "--speculative-eagle-topk", "1",
+       "--speculative-num-draft-tokens", "4"]
+
+
+def pick_units(n=N, out_dir=None):
+    """The fixed prompts, chosen once and cached in <out>/picks.json (private text: logs/ is gitignored), so every
+    backend answers exactly the same ones. n prompts, half ICE and half vector, spread from short to long: every unit of the chosen histories that
+    fits the window, sorted by prompt size, then n evenly spaced picks (fixed — the same 20 for every backend)."""
+    cache = (out_dir or OUT_DIR) / "picks.json"
+    if cache.exists():
+        return json.loads(cache.read_text())
+    from experiments.z2.answers import load_units
+    pool = []
+    for h in HISTORIES:
+        d = UNITS / f"local-read-{h}"
+        if not d.exists():
+            continue
+        for cond, ask, messages, _ in load_units(d, conditions=list(CONDITIONS)):
+            size = sum(len(m["content"]) for m in messages)
+            if size < NUM_CTX * 3:                    # ~3 chars a token: leaves room for 8,000 output
+                key = hashlib.sha256(json.dumps(messages, sort_keys=True).encode()).hexdigest()
+                pool.append(dict(history=h, condition=cond, ask=ask, chars=size, sha=key, messages=messages))
+    # FINAL's own rule decides what fits: the window must leave 8,000 output tokens after the estimated prompt
+    # (prompts under 90,000 characters always do; the larger ones are measured with its tokenizer)
+    from experiments.z2.answers import LocalAnswerer
+    counter = LocalAnswerer()
+    pool = [u for u in pool if u["chars"] < 90_000
+            or counter.estimate_tokens(u["messages"]) * 1.05 + 8_000 <= NUM_CTX]
+    picks = []
+    for cond in CONDITIONS:
+        side = sorted((u for u in pool if u["condition"] == cond), key=lambda u: (u["chars"], u["sha"]))
+        step = max(1, len(side) // (n // 2))
+        picks += side[step // 2::step][: n // 2]
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    cache.write_text(json.dumps(picks, ensure_ascii=False))
+    return picks
+
+
+class SGLang:
+    def __init__(self, mtp=False):
+        self.mtp, self.proc = mtp, None
+        from experiments.z2.answers import LocalAnswerer
+        self.counter = LocalAnswerer()                # its token estimate and window rule, unchanged
+
+    def up(self):
+        try:
+            with urllib.request.urlopen(f"http://127.0.0.1:{PORT}/v1/models", timeout=5) as r:
+                return INT4 in r.read().decode()
+        except Exception:                             # noqa: BLE001 — not up yet
+            return False
+
+    def start(self):
+        free_the_gpu()
+        log = OUT_DIR / ("sglang-mtp-server.log" if self.mtp else "sglang-server.log")
+        print(f"starting SGLang ({INT4}{' + MTP' if self.mtp else ''}) on :{PORT}; log: {log}", flush=True)
+        with log.open("w") as f:
+            self.proc = subprocess.Popen(SERVER + (MTP if self.mtp else []), stdout=f, stderr=subprocess.STDOUT,
+                                         start_new_session=True)
+        for _ in range(240):                          # up to 20 min (first start compiles)
+            if self.proc.poll() is not None:
+                raise SystemExit(f"the SGLang server exited (code {self.proc.returncode}); last lines:\n"
+                                 + "\n".join(log.read_text(errors="replace").splitlines()[-25:]))
+            if self.up():
+                print("server ready", flush=True)
+                return
+            time.sleep(5)
+        self.stop()
+        raise SystemExit("the SGLang server did not answer in 20 min")
+
+    def stop(self):
+        if self.proc is not None and self.proc.poll() is None:
+            os.killpg(self.proc.pid, signal.SIGTERM)
+            try:
+                self.proc.wait(60)
+            except subprocess.TimeoutExpired:
+                os.killpg(self.proc.pid, signal.SIGKILL)
+            print("server stopped", flush=True)
+
+    def answer(self, messages):
+        estimate = self.counter.estimate_tokens(messages)
+        cap = min(MAX_OUTPUT, NUM_CTX - int(estimate * 1.05))
+        if cap < 8_000:
+            return dict(ended="too_long", prompt_estimate=estimate)
+        body = dict(model=INT4, messages=messages, temperature=0, seed=0, max_tokens=cap,
+                    chat_template_kwargs=dict(enable_thinking=True), separate_reasoning=True)
+        req = urllib.request.Request(f"http://127.0.0.1:{PORT}/v1/chat/completions", json.dumps(body).encode(),
+                                     {"Content-Type": "application/json"})
+        t = time.time()
+        with urllib.request.urlopen(req, timeout=3600) as r:
+            out = json.load(r)
+        wall = time.time() - t
+        choice, usage = out["choices"][0], out.get("usage") or {}
+        msg = choice.get("message") or {}
+        return dict(ended=choice.get("finish_reason"), wall_s=round(wall, 2), output_cap=cap,
+                    prompt_tokens=usage.get("prompt_tokens"), output_tokens=usage.get("completion_tokens"),
+                    thinking_chars=len(msg.get("reasoning_content") or ""), answer=(msg.get("content") or "").strip())
+
+
+class Ollama:
+    def __init__(self):
+        from experiments.z2.answers import LocalAnswerer
+        self.a = LocalAnswerer()
+
+    def start(self):
+        busy = subprocess.run(["pgrep", "-f", "experiments/z4/run_z4.py run"], capture_output=True, text=True)
+        if busy.stdout.split():
+            raise SystemExit("a Z4 run is still going — this needs the GPU; run it again after.")
+
+    def stop(self):
+        self.a.close()
+
+    def answer(self, messages):
+        from experiments.z2.answers import Incomplete, TooLong
+        t = time.time()
+        try:
+            r = self.a.generate(messages, temperature=0, max_output_tokens=MAX_OUTPUT)
+            ended, text, usage = "stop", r.text, r.usage
+        except TooLong as e:
+            return dict(ended="too_long", detail=str(e)[:200])
+        except Incomplete as e:
+            return dict(ended="length", wall_s=round(time.time() - t, 2), detail=str(e)[:300])
+        return dict(ended=ended, wall_s=round(time.time() - t, 2), output_cap=usage.get("output_cap"),
+                    prompt_tokens=usage.get("prompt_tokens"), output_tokens=usage.get("output_tokens"),
+                    thinking_chars=usage.get("thinking_chars"), prefill_s=usage.get("prefill_s"),
+                    generate_s=usage.get("generate_s"), answer=text)
+
+
+def free_the_gpu():
+    busy = subprocess.run(["pgrep", "-f", "experiments/z4/run_z4.py run"], capture_output=True, text=True)
+    if busy.stdout.split():
+        raise SystemExit("a Z4 run is still going — this needs the GPU; run it again after.")
+    for line in subprocess.run(["ollama", "ps"], capture_output=True, text=True).stdout.splitlines()[1:]:
+        if line.split():
+            subprocess.run(["ollama", "stop", line.split()[0]], capture_output=True)
+            print(f"unloaded {line.split()[0]} from Ollama", flush=True)
+    time.sleep(5)
+
+
+def done(backend, out_dir=None):
+    path = (out_dir or OUT_DIR) / f"{backend}.jsonl"
+    if not path.exists():
+        return {}
+    return {r["sha"]: r for r in map(json.loads, filter(str.strip, path.read_text().splitlines()))}
+
+
+def summary(backend, out_dir=None):
+    rows = [r for r in done(backend, out_dir).values() if r.get("wall_s")]
+    fin = [r for r in rows if r["ended"] == "stop"]
+    tps = [r["output_tokens"] / r["wall_s"] for r in fin if r.get("output_tokens") and r["wall_s"]]
+    walls = sorted(r["wall_s"] for r in rows)
+    return dict(backend=backend, answered=len(rows), finished=len(fin),
+                median_wall_s=walls[len(walls) // 2] if walls else None, total_wall_s=round(sum(walls), 1),
+                mean_output_tok_s=round(sum(tps) / len(tps), 1) if tps else None)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--backend", choices=BACKENDS, required=True)
+    ap.add_argument("--summary", action="store_true", help="print every backend's summary and stop")
+    ap.add_argument("--limit", type=int, help="answer only this many (a smoke test; use with --out)")
+    ap.add_argument("--out", type=Path, default=OUT_DIR, help="output directory (default: the run's)")
+    args = ap.parse_args()
+    out_dir = args.out
+    out_dir.mkdir(parents=True, exist_ok=True)
+    if args.summary:
+        for b in BACKENDS:
+            print(json.dumps(summary(b)))
+        return 0
+    units, have = pick_units(out_dir=OUT_DIR), done(args.backend, out_dir)
+    todo = [u for u in units if u["sha"] not in have]
+    print(f"{args.backend}: {len(units)} prompts, {len(units) - len(todo)} done", flush=True)
+    todo = todo[: args.limit]
+    if not todo:
+        print(json.dumps(summary(args.backend)))
+        return 0
+    backend = Ollama() if args.backend == "ollama" else SGLang(mtp=args.backend == "sglang-mtp")
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+    backend.start()
+    try:
+        with (out_dir / f"{args.backend}.jsonl").open("a") as f:
+            for i, u in enumerate(todo, 1):
+                row = backend.answer(u["messages"])
+                row.update(sha=u["sha"], history=u["history"], condition=u["condition"], ask=u["ask"],
+                           chars=u["chars"], backend=args.backend)
+                f.write(json.dumps(row, ensure_ascii=False) + "\n")
+                f.flush()
+                print(f"[{i}/{len(todo)}] {u['history']} {u['condition']} {row['ended']} "
+                      f"{row.get('wall_s')} s, {row.get('output_tokens')} out", flush=True)
+    finally:
+        backend.stop()
+    print(json.dumps(summary(args.backend, out_dir)))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
