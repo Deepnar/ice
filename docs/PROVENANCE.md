@@ -10108,3 +10108,16 @@ fp8 KV cache, no prefill CUDA graph, overlap off and the `no_buffer` mamba cache
   18.4 s; ~2,100 tok/s prompt reading, ~55 tok/s writing). Hand grade-2: 8 correct / 4 partial / 8 incorrect, with a
   superseded value given as current 3 times (every `qwen3.8:27b` build: 0) and two event orders backwards. Not usable
   for P20; MODELS.md lists it under rejected.
+- **13 Dec, after an Ollama 0.32.13 → 0.40.22 update** (with NVIDIA 620.73 → 620.85, CUDA 13.5.0 → 13.5.1, kernel
+  7.3.6 → 7.3.8, all at once; `logs/run-commands/11-…`, `12-…`). Every Ollama run so far — FINAL's local answers
+  included — used a q4_0 KV cache and `OLLAMA_NUM_PARALLEL=4` (systemd override), not Ollama's defaults.
+  - `ollama-0.40`: `qwen3.8:27b` unchanged, re-measured: 20/20 stop, 1,071 s (median 47 s), writing ~66 tok/s vs ~40
+    on 0.32.13 at the same 937 MHz throttle — the update alone, not a draft model (none loaded). Answers are not
+    byte-identical across Ollama versions (pick 1: 352 → 579 tokens), so P20 must record the Ollama version and not
+    update mid-run. Thinking is 71% of what it writes.
+  - `ollama-inkling` / `-nothink`: `inkling-2-mini:26b-a5b` (26B MoE, 8 of 128 experts, layers 6–18 looped 3×, built-in
+    draft model), thinking on (= its default "high") and off. FINAL's 49,152 window fits 100% GPU (largest pick 35,982
+    of its tokens, 23.15 GB); 65,536 runs out of memory. ON: 17/20 stop, 1,504 s; OFF: 18/20, 1,181 s — the
+    unfinished ones loop to the cap or the window with no answer (#17 and #19 in both). Hand grade-2: ON 12/2/6, OFF
+    11/3/6 vs `qwen3.8` 12/4/4; 0 superseded values; no answer pair identical, the verdict differs on 1 of 20.
+    Rejected for P20 (MODELS.md).

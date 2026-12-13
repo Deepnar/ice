@@ -218,6 +218,7 @@ and predates it. Corrected 2026-08-17.
 | model | verdict |
 |---|---|
 | `qwen3-coder:30b-a3b-q4_K_M` (Ollama, MoE 3B active) | **too weak for LSREP answering** (P20 speed test, 13 Dec): no thinking mode (Ollama refuses think=true). Fast — 40,960 window fits the GPU whole, median 18 s an answer vs `qwen3.8:27b`'s ~60 — but hand grade-2 on the 20 FINAL prompts 8 correct / 4 partial / 8 incorrect vs `qwen3.8:27b` 12/4/4: gives a superseded value as current 3 times (the `qwen3.8` builds 0), gets two event orders backwards, one answer loops to the output cap, one pastes a whole chapter |
+| `inkling-2-mini:26b-a5b` (Ollama ≥ 0.40.18, MoE 5.4B active, looped layers) | **loops on LSREP answers** (P20 speed test, 13 Dec): 3 of 20 (thinking on) / 2 of 20 (off) write to the output cap or fill the window with no answer; the same two questions loop either way. Slower than `qwen3.8:27b` overall at the same heat (1,504 s / 1,181 s vs 1,071 s for 20) though it reads prompts ~45% faster. Hand grade-2 12/2/6 (on), 11/3/6 (off) vs 12/4/4; never gives a superseded value. FINAL's 49,152 window fits the GPU; 65,536 does not |
 | `mattbucci/Qwen3.6-27B-AWQ` | **will not load** — "input size is not aligned with the quantized weight shape" on `visual.blocks.*`; misquantized vision tower |
 | `jeffcookio/Mistral-Small-3.2-24B-Instruct-2506-awq-sym` | loads and serves, emits **token soup behind schema-valid JSON** (18/18 rows). The reason `label.is_degenerate` and its abort gate exist |
 | `cyankiwi/Qwen3.6-35B-A3B-AWQ-4bit` | 25.0 GB > 23.5 GB VRAM |
