@@ -7,7 +7,9 @@ window, and an output cap of whatever the window leaves after the prompt (16,000
 Backends
   ollama       `qwen3.8:27b` (Q4_K_M) through experiments/z2/answers.LocalAnswerer, unchanged — FINAL's own path
   sglang       `RedHatAI/Qwen3.8-27B-INT4` on SGLang 1.0.0 (~/Programs/sglang-judge), one request at a time
-  sglang-mtp   the same build with its MTP layer as a speculative draft (SGLang NEXTN)
+  sglang-mtp   the same build with its MTP layer as a speculative draft (SGLang NEXTN). DOES NOT FIT 24 GB: the draft
+               builds its own unquantized vocabulary layer (2.37 GB) beside the 17.65 GB of weights, leaving no room
+               for the window (out of memory at start, 13 Dec) — kept for a larger GPU, not in the runner
 
 Each backend writes logs/final-run-main/local-speed/<backend>.jsonl, one row per prompt (wall seconds, prompt and
 output tokens, thinking length, how it ended), and resumes from it. The answers are kept so their quality can be

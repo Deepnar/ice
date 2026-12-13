@@ -207,6 +207,12 @@ and predates it. Corrected 2026-08-17.
 | `cyankiwi/gemma-4-26B-A4B-it-AWQ-4bit` | `0ef577a5…` | **2.34 rows/s** | cleanest: 0.01% degenerate, 116 failures / 39,289 |
 | `openai/gpt-oss-20b` | `6cee5e81…` | 1.20 rows/s | MXFP4, MARLIN MoE kernel; needs the largest token budget of the three |
 
+**SGLang (1.0.0, `~/Programs/sglang-judge`) — tested 2026-12-13 for P20's local answerer:**
+
+| model | verdict |
+|---|---|
+| `RedHatAI/Qwen3.8-27B-INT4` (W4A16, compressed-tensors) | **loads and answers**, thinking on: 17.65 GB weights. A 49,152-token window fits only with fp8 KV, no prefill CUDA graph, and the linear-attention state cache unbuffered at 3 slots (pool 63,489 tokens; flags and the three failed starts: `experiments/final/local_speed.py`). One prompt: 19.7 s vs Ollama Q4_K_M 29.4 s. **MTP draft does not fit**: it adds an unquantized 2.37 GB vocabulary layer → out of memory at start. |
+
 **Rejected — do not re-pick:**
 
 | model | verdict |

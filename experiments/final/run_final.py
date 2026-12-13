@@ -1028,8 +1028,9 @@ class LocalSpeed(Z.Stage):
 
 
 def local_speed_stages():
-    """Run one at a time (each takes the whole GPU): ollama, then sglang, then sglang-mtp."""
-    return [LocalSpeed(b) for b in ("ollama", "sglang", "sglang-mtp")]
+    """Run one at a time (each takes the whole GPU): ollama, then sglang. (sglang-mtp does not fit 24 GB:
+    local_speed.py.)"""
+    return [LocalSpeed(b) for b in ("ollama", "sglang")]
 
 
 def later_cloud_stages():
