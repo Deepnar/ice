@@ -26,8 +26,8 @@ correct_ground_truths.py and evaluate_probes.py) — a new pass over saved refer
 Inputs   intermediates/evaluation_raw.json (references per observation), master_results.json (answers)
 Output   intermediates/revision_labels.jsonl (every judge call, keyed by its prompt hash: resume; private text)
          results/revision_table.json (aggregates only)
-The judge server is started here if nothing answers on :8003 — refused while a Z4 run is alive, Ollama's models are
-unloaded first — and stopped at the end, also on Ctrl-C.
+The judge server (SGLang in ~/Programs/sglang-judge, outside the repo venv) is started here if nothing answers on :8003 —
+refused while a Z4 run is alive, Ollama's models are unloaded first — and stopped at the end, also on Ctrl-C.
 
     uv run --no-sync python experiments/mature/revision_table.py            # via run_final.py stage paper1-revisions
 """
@@ -35,7 +35,9 @@ import argparse
 import collections
 import hashlib
 import json
+import os
 import re
+import signal
 import subprocess
 import sys
 import time
@@ -50,15 +52,24 @@ LABELS, OUT = INTER / "revision_labels.jsonl", RESULTS / "revision_table.json"
 PORT = 8003
 URL = f"http://127.0.0.1:{PORT}/v1"
 MODEL = "mattbucci/gemma-4-12B-AWQ"
-# Paper 1's judge server: the SGLang build in the Docker image paper 1 served it from (the repo venv's sglang 0.3.6
-# has no Gemma 4), with the flags of the later paper-1 launches (shell history; MODELS.md "Paper era").
-IMAGE, CONTAINER = "lmsysorg/sglang:dev-gemma-4-12B", "ice-paper1-judge"
-SERVER = ["docker", "run", "--rm", "-d", "--name", CONTAINER, "--gpus", "all", "--ipc=host", "--shm-size", "32g",
-          "-v", f"{Path.home()}/.cache/huggingface:/root/.cache/huggingface", "-p", f"127.0.0.1:{PORT}:{PORT}", IMAGE,
-          "python", "-m", "sglang.launch_server", "--model-path", MODEL, "--port", str(PORT), "--host", "0.0.0.0",
+# Paper 1's judge server. Paper 1 ran SGLang NATIVELY (built from source, Transformers >= 5.10, which first reads this
+# checkpoint's `gemma4_unified` config) in a venv a later `uv sync` reverted; its exact commit is not recoverable. The
+# repo venv's sglang 0.3.6 has no Gemma 4, and the Docker image lmsysorg/sglang:dev-gemma-4-12B ships Transformers 5.5,
+# which cannot read the checkpoint (2026-12-13). So: a separate venv outside the repo holding sglang 1.0.0 (Transformers
+# 5.19), with the flags of the later paper-1 launches (shell history; MODELS.md "Paper era").
+JUDGE_PY = Path(os.environ.get("SGLANG_JUDGE_PY", Path.home() / "Programs/sglang-judge/bin/python"))
+SERVER_LOG = ROOT / "logs" / "final-run-main" / "paper1-judge-server.log"
+# sglang 1.0.0 (and its main branch, 2026-12-13) registers `gemma4_unified` as plain Gemma4Config, so the vision and audio
+# sub-configs get plain Gemma 4's classes: a missing field, then an audio projection of the wrong size, and no start.
+# These are the four fields that differ from Transformers' own Gemma4UnifiedConfig on this checkpoint (diffed field by
+# field); the TEXT config, and every top-level field, is identical under both — the part that reads and answers.
+CONFIG_FIX = {"vision_config": {"model_patch_size": 48},
+              "audio_config": {"audio_samples_per_token": 640, "hidden_size": 640, "output_proj_dims": 640}}
+SERVER = [str(JUDGE_PY), "-m", "sglang.launch_server", "--model-path", MODEL, "--port", str(PORT), "--host", "127.0.0.1",
           "--context-length", "150000", "--mem-fraction-static", "0.85", "--max-running-requests", "4",
           "--chunked-prefill-size", "8192", "--attention-backend", "triton", "--kv-cache-dtype", "fp8_e4m3",
-          "--max-total-tokens", "160000"]
+          "--max-total-tokens", "160000", "--json-model-override-args", json.dumps(CONFIG_FIX)]
+SERVER_PROC = None
 WORKERS = 4
 MAX_TOKENS = 512
 CONTROL_BAR = 0.9
@@ -343,39 +354,47 @@ def free_the_gpu():
 
 
 def stop_server():
-    subprocess.run(["docker", "stop", CONTAINER], capture_output=True)
+    if SERVER_PROC is not None and SERVER_PROC.poll() is None:
+        os.killpg(SERVER_PROC.pid, signal.SIGTERM)
+        try:
+            SERVER_PROC.wait(60)
+        except subprocess.TimeoutExpired:
+            os.killpg(SERVER_PROC.pid, signal.SIGKILL)
     print("judge server stopped", flush=True)
 
 
+def server_log_tail(n=30):
+    return "\n".join(SERVER_LOG.read_text(errors="replace").splitlines()[-n:]) if SERVER_LOG.exists() else "(no log)"
+
+
 def start_server():
+    global SERVER_PROC
+    if not JUDGE_PY.exists():
+        raise SystemExit(f"no judge venv at {JUDGE_PY} — create it: uv venv ~/Programs/sglang-judge --python 3.12 && "
+                         "uv pip install --python ~/Programs/sglang-judge/bin/python sglang==1.0.0")
     free_the_gpu()
-    subprocess.run(["docker", "rm", "-f", CONTAINER], capture_output=True)      # a leftover from a killed run
-    print(f"starting paper 1's judge ({MODEL}, {IMAGE}) on :{PORT}; log: docker logs {CONTAINER}", flush=True)
-    run = subprocess.run(SERVER, capture_output=True, text=True)
-    if run.returncode != 0:                          # docker refused before the container ran: say why
-        hint = (" — Docker has no GPU access: install nvidia-container-toolkit, then "
-                "`nvidia-ctk runtime configure --runtime=docker` and restart docker"
-                if "GPU" in run.stderr or "gpu" in run.stderr else "")
-        raise SystemExit(f"docker run failed (exit {run.returncode}): {run.stderr.strip()}{hint}")
+    SERVER_LOG.parent.mkdir(parents=True, exist_ok=True)
+    print(f"starting paper 1's judge ({MODEL}, sglang in {JUDGE_PY.parent.parent}) on :{PORT}; log: {SERVER_LOG}",
+          flush=True)
+    with SERVER_LOG.open("w") as log:                # own process group: stopped as a whole, also on Ctrl-C
+        SERVER_PROC = subprocess.Popen(SERVER, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
     for _ in range(180):                             # up to 15 min (first start loads and compiles)
-        state = subprocess.run(["docker", "inspect", "-f", "{{.State.Running}}", CONTAINER],
-                               capture_output=True, text=True).stdout.strip()
-        if state != "true":
-            raise SystemExit(f"the judge container exited — its log went with it (--rm); run `{' '.join(SERVER[:3])} "
-                             "...` without -d to see it")
+        if SERVER_PROC.poll() is not None:
+            raise SystemExit(f"the judge server exited (code {SERVER_PROC.returncode}); its last lines:\n"
+                             f"{server_log_tail()}")
         if server_up():
             print("judge server ready", flush=True)
             return True
         time.sleep(5)
-    log = subprocess.run(["docker", "logs", "--tail", "30", CONTAINER], capture_output=True, text=True)
     stop_server()
-    raise SystemExit(f"the judge server did not answer in 15 min; its last lines:\n{log.stdout}{log.stderr}")
+    raise SystemExit(f"the judge server did not answer in 15 min; its last lines:\n{server_log_tail()}")
 
 
 def main():
     argparse.ArgumentParser(description=__doc__.split("\n\n")[0]).parse_args()
     raw = json.loads((INTER / "evaluation_raw.json").read_text())
     master = json.loads((INTER / "master_results.json").read_text())["evaluation_run_results"]
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))   # a stop by SIGTERM still runs the finally below
     started = False if server_up() else start_server()
     try:
         report = run(Judge(), raw, master)

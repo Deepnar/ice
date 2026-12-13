@@ -10008,14 +10008,22 @@ paper 1's SAVED references (`intermediates/evaluation_raw.json`) and answers (`m
 A change = a reference that differs from the same question's previous checkpoint (`correct_ground_truths.py` keeps the
 text byte for byte unless its judge found a change): 128 of 219 questions, 424 changes, 80 questions asked at one
 checkpoint only. Which changes REPLACED a fact (vs added detail) and which value each answer gives (new / superseded /
-both unordered / neither) is read by paper 1's judge — `mattbucci/gemma-4-12B-AWQ`, temperature 0, served from the Docker
-image paper 1 used (`lmsysorg/sglang:dev-gemma-4-12B`; the repo venv's sglang 0.3.6 has no Gemma 4) with the later paper-1
-flags (150K context, fp8 KV cache, 4 requests). Beside it, the same first asks by paper 1's saved 1–5 scores (4–5 current;
+both unordered / neither) is read by paper 1's judge — `mattbucci/gemma-4-12B-AWQ`, temperature 0, with the later paper-1
+flags (150K context, fp8 KV cache, 4 requests). **Served by sglang 1.0.0 (Transformers 5.19) in a separate venv,
+`~/Programs/sglang-judge`, not paper 1's own build** (corrected 2026-12-13): paper 1 ran SGLang natively in the repo venv,
+built from source with Transformers ≥ 5.10 (shell history; the maintainer's notes) — a later `uv sync` reverted it and the
+commit is not recoverable. This entry first said "the Docker image paper 1 used" (`lmsysorg/sglang:dev-gemma-4-12B`): paper 1
+never used it, and its Transformers 5.5 cannot read the checkpoint's `gemma4_unified` config — the first start died on it
+(after a first failure on a missing nvidia-container-toolkit). Same weights (HF snapshot `c4a82ee`, 17 Jun); a different
+serving build, so labels are not byte-reproductions of what paper 1's server would have said — the planted controls carry
+the quality bar. sglang 1.0.0 maps `gemma4_unified` onto plain Gemma 4's config, so four vision/audio fields are overridden
+at launch to Transformers' own values (`--json-model-override-args`; the text config is identical either way, diffed field
+by field). Smoke start 13 Dec: ready in 294 s, 21 GB, temperature 0 answered `REPLACE` (Monday → Friday) and `Paris`. Beside it, the same first asks by paper 1's saved 1–5 scores (4–5 current;
 3 joins "outdated" with "incomplete"; 1–2 wrong), crossed with the judge's labels. Planted controls (6 hand-written pairs;
 each replacement's new and old reference given as the answer) must reach 0.9, else the report is written to
 `revision_table.CONTROLS_FAILED.json` and the stage stays unfinished. Stage `paper1-revisions` (run_final.py; script
 `logs/run-commands/7-paper1-judge.sh`), after Graphiti: refused while a Z4 run is alive; unloads Ollama's models; stops the
-container at the end. Output `experiments/mature/results/revision_table.json` (counts only). Validated:
+server at the end (log `logs/final-run-main/paper1-judge-server.log`). Output `experiments/mature/results/revision_table.json` (counts only). Validated:
 `tests/smoke/test_paper1_revision_table.py` 3/3 (fake judge: counts, both readings, controls, cache resume, malformed
 replies); the real script refused while Graphiti ran, touching neither Ollama nor Docker.
 
