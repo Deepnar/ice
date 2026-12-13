@@ -10131,3 +10131,10 @@ fp8 KV cache, no prefill CUDA graph, overlap off and the `no_buffer` mamba cache
     the time. Hand grade-2 10/5/5 vs 12/4/4 thinking (the thinking rerun matches the old-Ollama build exactly); 1 of
     20 answers identical, the verdict worse on 3 (an event order, a plan not given, a preference only in gist).
     P20 at these rates: ~94 GPU h thinking, ~64 off.
+  - `ollama-qwen36` ×4: `hf.co/unsloth/Qwen3.6-35B-A3B-GGUF:UD-IQ4_XS` (qwen35moe, 256 experts / 8 active, 17.73 GB;
+    the library Q4_K_M is 22 GB and cannot hold the window), 100% GPU at 19.8 GB, prompt reading ~2,230 tok/s at the
+    922 MHz throttle (3× `qwen3.8`). Thinking on / 4-lane on / off / 4-lane off: 725 / 444 / 213 / 205 s for the 20;
+    thinking on loops once (S1:F025, 16,000 tokens of re-checking — temperature 0 in thinking mode). Graded for
+    FAITHFULNESS TO THE PAYLOAD, not the reference (the answerer is P20's instrument): faithful/partly/unfaithful
+    16/3/0 (+1 no answer), 15/4/1, 15/4/1, 14/4/2 vs `qwen3.8` thinking 16/4/0 and off 13/6/1 — per-question table
+    in `logs/final-run-main/local-speed/READ.md`. Its one recurring miss is date arithmetic (#10).
