@@ -27,6 +27,7 @@ same phases.
     uv run --no-sync python experiments/final/run_final.py status --watch         # the meter
 """
 
+import importlib.util
 import json
 import os
 import re
@@ -960,27 +961,40 @@ def paper1_stages():
 
 
 class JudgeOnce(Once):
-    """Once, metered by judge calls: every reply is one line of the label cache, so the screen shows calls
-    written against the planned calls (pass 1: 424 changes + 6 controls; pass 2: 6 per replacement, ~60 on the
-    first run) instead of 0/1 files until the very end."""
-    CACHE = ROOT / "experiments/mature/intermediates/revision_labels.jsonl"
-    PLANNED = 430 + 6 * 60
+    """Once, metered by judge calls: the screen shows the distinct prompts answered for the current pass-2 version
+    (revision_table.calls) against the planned ones, counted on the first run's cache (2026-12-13): pass 1, 424 changes
+    + 6 controls = 430; pass 2, 360 = the 60 replacements' non-empty answers (235), their new-reference controls (60),
+    the old-reference controls that are fair (45 of 60) and 20 hand-written controls. A run whose planted controls
+    fail (exit 3) says so instead of a bare error."""
+    PLANNED = 430 + 360
 
     def __init__(self, *a, **kw):
         super().__init__(*a, **kw)
         self.unit = "calls"
 
+    def _rt(self):
+        spec = importlib.util.spec_from_file_location("revision_table", ROOT / "experiments/mature/revision_table.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
     def done(self, ctx):
-        if not self.CACHE.exists():
-            return 0
-        with self.CACHE.open() as f:
-            return sum(1 for line in f if line.strip())
+        return self._rt().calls()
 
     def total(self, ctx):
         return max(self.PLANNED, self.done(ctx))
 
     def complete(self, ctx):
         return all(o.exists() for o in self.outputs)
+
+    def run(self, ctx):
+        try:
+            super().run(ctx)
+        except subprocess.CalledProcessError as exc:
+            if exc.returncode == 3:
+                raise RuntimeError("the judge finished, but its planted controls are below 0.9 — not a crash; the "
+                                   "report is experiments/mature/results/revision_table.CONTROLS_FAILED.json") from None
+            raise
 
 
 def later_cloud_stages():

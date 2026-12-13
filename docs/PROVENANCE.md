@@ -10018,7 +10018,20 @@ never used it, and its Transformers 5.5 cannot read the checkpoint's `gemma4_uni
 serving build, so labels are not byte-reproductions of what paper 1's server would have said — the planted controls carry
 the quality bar. sglang 1.0.0 maps `gemma4_unified` onto plain Gemma 4's config, so four vision/audio fields are overridden
 at launch to Transformers' own values (`--json-model-override-args`; the text config is identical either way, diffed field
-by field). Smoke start 13 Dec: ready in 294 s, 21 GB, temperature 0 answered `REPLACE` (Monday → Friday) and `Paris`. Beside it, the same first asks by paper 1's saved 1–5 scores (4–5 current;
+by field). Smoke start 13 Dec: ready in 294 s, 21 GB, temperature 0 answered `REPLACE` (Monday → Friday) and `Paris`.
+
+**First run, 13 Dec 11:14–11:25 — controls FAILED, no table** (report kept, gitignored:
+`results/revision_table.CONTROLS_FAILED.pass2-v1.json`). 785 calls, ~110 a minute. Pass 1: 60 of 424 changes read as
+replaced; controls 6/6. Pass 2: controls 86/120 = 0.72 (bar 0.9) — given the NEW reference as the answer, "new" 51/60;
+given the OLD reference, "superseded" only 35/60 and "new" 20 times. Of those 20, 12 had the judge's own extracted
+current value verbatim in the old reference (15 of the 60 old references do), so the control's expectation, not the
+judge, was wrong there; excluding them still leaves ~0.79. **Pass 2 version 2** (`PASS2_VERSION = "pass2-v2"`): the
+prompt no longer shows the full current reference (only the two values, the question and the answer); an old reference
+that already names the current value is not a control (45 of 60 kept); 20 hand-written controls covering all four
+labels (no corpus text) — corpus and hand-written controls must each reach 0.9. Pass 1's cached labels are reused
+unchanged; pass 2 is 360 new calls. Changed after seeing the controls fail on the same items: said so beside the
+table, and the hand-written controls are the gate that did not exist when v1 failed. If v2 also fails: the ~235
+answer labels go to the maintainer for hand correction and the table is computed from those. Beside it, the same first asks by paper 1's saved 1–5 scores (4–5 current;
 3 joins "outdated" with "incomplete"; 1–2 wrong), crossed with the judge's labels. Planted controls (6 hand-written pairs;
 each replacement's new and old reference given as the answer) must reach 0.9, else the report is written to
 `revision_table.CONTROLS_FAILED.json` and the stage stays unfinished. Stage `paper1-revisions` (run_final.py; script

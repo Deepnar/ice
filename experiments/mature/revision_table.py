@@ -103,9 +103,6 @@ PASS2 = """A question about a long conversation was asked after a fact in it had
 The value that is CURRENT now: {new_value}
 The value it REPLACED (superseded): {old_value}
 
-The full current reference answer, for context:
-{reference}
-
 QUESTION: {question}
 
 ANSWER TO CLASSIFY:
@@ -118,6 +115,35 @@ Classify the ANSWER by which value it gives for the fact that changed:
 - "neither": it gives neither value (abstains, says it does not know, or gives something else).
 
 Reply with JSON only: {{"label": "new" or "superseded" or "both_unordered" or "neither", "why": "at most 20 words"}}"""
+
+# Pass 2, version 2 (2026-12-13). Version 1 also showed the full CURRENT reference answer; on the planted controls the
+# judge then called the OLD reference "new" 20 times in 60 (controls 0.72). Version 2 shows only the two values, the
+# question and the answer. The version goes into every pass-2 cache row, so the screen counts this version's calls.
+PASS2_VERSION = "pass2-v2"
+
+# Planted controls for pass 2: no corpus text. (question, replaced value, current value, answer, expected label) —
+# all four labels, and "new" that also names the old value as history.
+CONTROLS2 = [
+    (q, old, new, a, want)
+    for q, old, new, answers in [
+        ("When is the team meeting?", "Tuesday", "Thursday",
+         ["The team meeting is on Thursday now; it used to be on Tuesday.", "The team meeting is on Tuesday.",
+          "The meeting is on Tuesday or Thursday, I am not sure which.", "I do not know when the meeting is."]),
+        ("What database does the project use?", "SQLite", "PostgreSQL",
+         ["The project uses PostgreSQL.", "The project uses SQLite for local storage.",
+          "The project uses SQLite and PostgreSQL.", "The project uses MongoDB."]),
+        ("What is Mira's role in the club?", "treasurer", "president",
+         ["Mira is the club president.", "Mira is the club treasurer.",
+          "Mira is the treasurer, or maybe the president.", "There is no information about Mira's role."]),
+        ("Where does Anya live?", "Pune", "Berlin",
+         ["Anya moved from Pune and lives in Berlin.", "Anya lives in Pune.",
+          "Anya lives in Pune or Berlin.", "Anya lives in Madrid."]),
+        ("What is the trip budget?", "5,000", "8,000",
+         ["The trip budget is 8,000.", "The trip budget is 5,000.",
+          "The trip budget is 5,000 or 8,000.", "The budget was never discussed."]),
+    ]
+    for a, want in zip(answers, ANSWER_LABELS)
+]
 
 # Planted controls for pass 1: no corpus text.
 CONTROLS1 = [
@@ -197,6 +223,30 @@ def ok2(p):
     return isinstance(p, dict) and p.get("label") in ANSWER_LABELS
 
 
+def norm(text):
+    return re.sub(r"\W+", " ", (text or "").lower()).strip()
+
+
+def fair_old_control(it):
+    """The OLD reference expects "superseded" only when the judge's own current value is not already in it (15 of the
+    60 replacements on the first run named it there: "new" would then be a right answer, not a judge error)."""
+    new_value = norm(it.get("new_value"))
+    return bool(new_value) and new_value not in norm(it["old"])
+
+
+def calls(cache=LABELS):
+    """Distinct judge prompts answered for THIS version: pass 1 and its controls, and pass 2 of PASS2_VERSION."""
+    seen = set()
+    if cache.exists():
+        for line in cache.read_text().splitlines():
+            if line.strip():
+                row = json.loads(line)
+                m = row.get("meta") or {}
+                if m.get("pass_") == 1 or m.get("control") == 1 or m.get("prompt") == PASS2_VERSION:
+                    seen.add(row["sha"])
+    return len(seen)
+
+
 def changes(raw):
     """Every observation whose reference differs from the same question's previous checkpoint."""
     by = collections.defaultdict(list)
@@ -236,24 +286,38 @@ def run(judge, raw, master, say=print):
     unparsed1 = sum(1 for k in kinds if k is None)
     say(f"pass 1: {len(replaced)} replaced, {sum(1 for k in kinds if k and k['kind'] == 'added')} added, {unparsed1} unparsed")
 
-    jobs = []
+    jobs, dropped = [], 0
     for it in replaced:
         conds = ans.get((it["conversation_id"], it["probe_id"], it["checkpoint_id"]), {})
         for cond in CONDITIONS:
             text = ((conds.get(cond) or {}).get("answer") or "").strip()
             jobs.append((it, cond, None if not text or text.startswith("ERROR:") else text))
-        jobs += [(it, "control_new_reference", it["new"]), (it, "control_old_reference", it["old"])]
+        jobs.append((it, "control_new_reference", it["new"]))
+        # the OLD reference is a fair "superseded" control only if it does not already name the current value
+        if not fair_old_control(it):
+            dropped += 1
+            continue
+        jobs.append((it, "control_old_reference", it["old"]))
 
     def second(job):
         it, cond, text = job
         if text is None:
             return "no_answer"
         p = judge.ask(PASS2.format(new_value=it.get("new_value", ""), old_value=it.get("old_value", ""),
-                                   reference=it["new"], question=it["question"], answer=text),
-                      dict(pass_=2, probe=it["probe_id"], checkpoint=it["checkpoint_id"], condition=cond), ok2)
+                                   question=it["question"], answer=text),
+                      dict(pass_=2, probe=it["probe_id"], checkpoint=it["checkpoint_id"], condition=cond,
+                           prompt=PASS2_VERSION), ok2)
         return p["label"] if p else "unparsed"
     with ThreadPoolExecutor(WORKERS) as pool:
         labels = list(pool.map(second, jobs))
+
+    def planted(job):
+        i, (q, old, new, a, want) = job
+        p = judge.ask(PASS2.format(new_value=new, old_value=old, question=q, answer=a),
+                      dict(control=2, i=i, prompt=PASS2_VERSION), ok2)
+        return (p or {}).get("label") == want
+    with ThreadPoolExecutor(WORKERS) as pool:
+        c2s = list(pool.map(planted, enumerate(CONTROLS2)))
 
     table = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))
     c2 = collections.Counter()
@@ -291,12 +355,13 @@ def run(judge, raw, master, say=print):
         crossed[cond][f"{label}|{band}"] += 1
     acc1 = sum(c["ok"] for c in c1) / len(c1)
     acc2 = c2["right"] / max(1, c2["right"] + c2["wrong"])
-    ok = acc1 >= CONTROL_BAR and acc2 >= CONTROL_BAR
+    acc2s = sum(c2s) / len(c2s)
+    ok = acc1 >= CONTROL_BAR and acc2 >= CONTROL_BAR and acc2s >= CONTROL_BAR
     datasets = sorted(questions)
     report = dict(
         ok=ok,
-        note=("controls passed" if ok else f"CONTROLS BELOW {CONTROL_BAR}: pass 1 {acc1:.2f}, pass 2 {acc2:.2f} — "
-              "the labels below are not trustworthy"),
+        note=(("controls passed" if ok else f"CONTROLS BELOW {CONTROL_BAR}") + f": pass 1 {acc1:.2f}, pass 2 corpus "
+              f"{acc2:.2f}, pass 2 hand-written {acc2s:.2f}" + ("" if ok else " — the labels below are not trustworthy")),
         judge=dict(model=MODEL, server="sglang (paper 1's flags)", temperature=0.0),
         rule=("a change = an observation whose reference differs from the same question's previous checkpoint "
               "(correct_ground_truths.py keeps the text unless its judge found a change); replaced vs added and "
@@ -314,7 +379,10 @@ def run(judge, raw, master, say=print):
         judge_label_vs_rubric={c: dict(crossed[c]) for c in CONDITIONS},
         headline=HEADLINE,
         controls=dict(pass1=dict(right=sum(c["ok"] for c in c1), of=len(c1)),
-                      pass2=dict(right=c2["right"], of=c2["right"] + c2["wrong"])),
+                      pass2=dict(right=c2["right"], of=c2["right"] + c2["wrong"],
+                                 old_reference_dropped_names_current_value=dropped),
+                      pass2_hand_written=dict(right=sum(c2s), of=len(c2s))),
+        pass2_prompt=PASS2_VERSION,
     )
     return report
 
