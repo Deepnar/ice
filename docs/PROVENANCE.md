@@ -10042,7 +10042,18 @@ each item shows the question, a word diff, both references and pass 1's guess; C
 value changes, 3 unsure, 47 not) and the maintainer decides every item (`YOUR_DECISION`, `checked: true`). The script
 then sends only the hand-confirmed real changes to pass 2, with the hand values (`replacements_source` in the report);
 it refuses to start while any item is unchecked. Pass 1's 364 "added" calls were screened by word diff (122 with small
-swaps — typos, renames, rewording; the 6 likeliest read in context: additions or reorders), so they stand. Beside it, the same first asks by paper 1's saved 1–5 scores (4–5 current;
+swaps — typos, renames, rewording; the 6 likeliest read in context: additions or reorders), so they stand.
+
+**Third run, 13 Dec 12:23–12:24 — CONTROLS PASSED; the table** (`results/revision_table.json`, counts only,
+gitignored like the rest of results/). Pass 1 frozen to its cache (5 of 424 replies unparsed and left so); the hand
+check (61 candidates, 11 real) feeds pass 2; 66 new calls. Controls: pass 1 6/6, pass 2 corpus 21/22 = 0.95,
+hand-written 20/20. Of 219 questions, 80 were asked once; 128 saw their reference change (424 changes), but only
+**11 changes on 9 questions replaced a fact** (A 0, B 7, C 2, D 2) — the rest refined or corrected the reference.
+First ask after a replacement, judge labels (new / superseded / neither / not answered): ICE generalist 5 / 4 / 2 / 0;
+vector generalist 4 / 4 / 1 / 2; ICE MoE 4 / 6 / 1 / 0; vector MoE 4 / 6 / 0 / 0 (+1 unparsed). n = 11: no
+difference between systems can be claimed; every condition gives the superseded value on roughly half. Paper 1's
+saved rubric on the same answers credits 4–5 to an answer the judge reads as superseded once per condition (twice for
+vector generalist). Beside it, the same first asks by paper 1's saved 1–5 scores (4–5 current;
 3 joins "outdated" with "incomplete"; 1–2 wrong), crossed with the judge's labels. Planted controls (6 hand-written pairs;
 each replacement's new and old reference given as the answer) must reach 0.9, else the report is written to
 `revision_table.CONTROLS_FAILED.json` and the stage stays unfinished. Stage `paper1-revisions` (run_final.py; script
