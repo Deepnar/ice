@@ -211,12 +211,13 @@ and predates it. Corrected 2026-08-17.
 
 | model | verdict |
 |---|---|
-| `RedHatAI/Qwen3.8-27B-INT4` (W4A16, compressed-tensors) | **loads and answers**, thinking on: 17.65 GB weights. A 49,152-token window fits only with fp8 KV, no prefill CUDA graph, and the linear-attention state cache unbuffered at 3 slots (pool 63,489 tokens; flags and the three failed starts: `experiments/final/local_speed.py`). One prompt: 19.7 s vs Ollama Q4_K_M 29.4 s. **MTP draft does not fit**: it adds an unquantized 2.37 GB vocabulary layer → out of memory at start. |
+| `RedHatAI/Qwen3.8-27B-INT4` (W4A16, compressed-tensors) | **loads and answers**, thinking on: 17.65 GB weights. A 49,152-token window fits only with fp8 KV, no prefill CUDA graph, and the linear-attention state cache unbuffered at 3 slots (pool 63,489 tokens; flags and the three failed starts: `experiments/final/local_speed.py`). One prompt: 19.7 s vs Ollama Q4_K_M 29.4 s. **MTP draft does not fit**: it adds an unquantized 2.37 GB vocabulary layer → out of memory at start. | Full 20-prompt test (runmode, 87 °C): writes ~29 tok/s vs Ollama Q4_K_M ~40 and ~37% more tokens → 1,594 s vs ~1,240 s; quality equal (hand grade-2 12/4/4). Not chosen. |
 
 **Rejected — do not re-pick:**
 
 | model | verdict |
 |---|---|
+| `qwen3-coder:30b-a3b-q4_K_M` (Ollama, MoE 3B active) | **too weak for LSREP answering** (P20 speed test, 13 Dec): no thinking mode (Ollama refuses think=true). Fast — 40,960 window fits the GPU whole, median 18 s an answer vs `qwen3.8:27b`'s ~60 — but hand grade-2 on the 20 FINAL prompts 8 correct / 4 partial / 8 incorrect vs `qwen3.8:27b` 12/4/4: gives a superseded value as current 3 times (the `qwen3.8` builds 0), gets two event orders backwards, one answer loops to the output cap, one pastes a whole chapter |
 | `mattbucci/Qwen3.6-27B-AWQ` | **will not load** — "input size is not aligned with the quantized weight shape" on `visual.blocks.*`; misquantized vision tower |
 | `jeffcookio/Mistral-Small-3.2-24B-Instruct-2506-awq-sym` | loads and serves, emits **token soup behind schema-valid JSON** (18/18 rows). The reason `label.is_degenerate` and its abort gate exist |
 | `cyankiwi/Qwen3.6-35B-A3B-AWQ-4bit` | 25.0 GB > 23.5 GB VRAM |

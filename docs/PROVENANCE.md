@@ -10101,3 +10101,10 @@ fp8 KV cache, no prefill CUDA graph, overlap off and the `no_buffer` mamba cache
   `S1:F025@150#1` — contested: the conversation calls the £1,150 ceiling Bishopston-only after a move to Southville.
   `S5:E18@225#0` — not a reference error: `bare_vector` prints a retrieved turn without its date, so "last saturday"
   cannot be resolved; all four answerers fail alike.
+- **Fifth backend, 13 Dec: `qwen3-coder:30b-a3b-q4_K_M` on Ollama** (`ollama-coder`, stage `local-speed-ollama-coder`,
+  `logs/run-commands/10-coder-speed.sh`). No thinking mode (Ollama refuses `think=true`), so `think` is left unset;
+  window 40,960 from the measured prompt sizes (largest of the 20: 35,837 Qwen3 tokens), which fits the GPU whole
+  (49,152 spilled 3% onto the CPU). 19 of 20 stop, 1 loops to its output cap with no answer; 599 s for 20 (median
+  18.4 s; ~2,100 tok/s prompt reading, ~55 tok/s writing). Hand grade-2: 8 correct / 4 partial / 8 incorrect, with a
+  superseded value given as current 3 times (every `qwen3.8:27b` build: 0) and two event orders backwards. Not usable
+  for P20; MODELS.md lists it under rejected.
