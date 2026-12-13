@@ -193,10 +193,12 @@ class Judge:
         with urllib.request.urlopen(req, timeout=600) as resp:
             return json.loads(resp.read())["choices"][0]["message"]["content"]
 
-    def ask(self, prompt, meta, valid):
+    def ask(self, prompt, meta, valid, cached_only=False):
         key = sha(prompt)
         if key in self.cache and valid(self.cache[key]["parsed"]):
             return self.cache[key]["parsed"]
+        if cached_only:                             # frozen: an unparsed or missing reply stays unparsed
+            return None
         parsed, raw = None, ""
         for attempt in range(3):                    # a malformed reply is asked again, then recorded as unparsed
             try:
@@ -311,12 +313,17 @@ def run(judge, raw, master, say=print, hand=None):
     ans = answers_of(master)
     say(f"{sum(questions.values())} questions, {single} asked at one checkpoint; {len(items)} changes to read")
 
-    c1 = [dict(ok=(judge.ask(PASS1.format(question=q, old=o, new=n), dict(control=1, i=i), ok1) or {}).get("kind") == k)
+    # With a hand check, pass 1 is FROZEN to the cached replies the sheet was built from: an unparsed reply is not
+    # asked again, so the candidate set cannot grow under a finished sheet (13 Dec: a re-asked reply turned an
+    # unparsed change into a 61st candidate and stopped the run).
+    frozen = hand is not None
+    c1 = [dict(ok=(judge.ask(PASS1.format(question=q, old=o, new=n), dict(control=1, i=i), ok1, frozen)
+                   or {}).get("kind") == k)
           for i, (q, o, n, k) in enumerate(CONTROLS1)]
 
     def first(item):
         return judge.ask(PASS1.format(question=item["question"], old=item["old"], new=item["new"]),
-                         dict(pass_=1, probe=item["probe_id"], checkpoint=item["checkpoint_id"]), ok1)
+                         dict(pass_=1, probe=item["probe_id"], checkpoint=item["checkpoint_id"]), ok1, frozen)
     with ThreadPoolExecutor(WORKERS) as pool:
         kinds = list(pool.map(first, items))
     replaced = [dict(it, **k) for it, k in zip(items, kinds) if k and k["kind"] == "replaced"]

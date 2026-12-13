@@ -120,19 +120,21 @@ def test_the_hand_check_decides_replacements_and_their_values(tmp_path):
     raw, master = corpus()
     seen = []
     post = lambda p: seen.append(p) or fake_post(p)
-    hand = hand_sheet(tmp_path / "h.json", {"P1@T20": (True, True, "Tuesday", "Thursday")})
+    RT.run(RT.Judge(cache=tmp_path / "l.jsonl", post=fake_post), raw, master, say=lambda *_: None)   # pass 1 cached
+    hand = hand_sheet(tmp_path / "h.json", {"P1@T20": (True, True, "TUESDAY", "THURSDAY")})    # the hand's own values
     rep = RT.run(RT.Judge(cache=tmp_path / "l.jsonl", post=post), raw, master, say=lambda *_: None, hand=hand)
     assert rep["replaced"]["all"] == 1 and rep["replacements_source"].startswith("hand-checked: 1 real of the judge's 1")
     assert rep["first_ask_after_replacement"]["all"]["full_ice_generalist"] == {"new": 1}
-    assert any("CURRENT now: Thursday" in p for p in seen)
+    assert any("CURRENT now: THURSDAY" in p for p in seen) and not any(p.startswith("You compare") for p in seen)
     # marked not real: no replacement, nothing judged in pass 2 but the hand-written controls
     hand = hand_sheet(tmp_path / "h2.json", {"P1@T20": (True, False, None, None)})
-    rep = RT.run(RT.Judge(cache=tmp_path / "l2.jsonl", post=fake_post), raw, master, say=lambda *_: None, hand=hand)
+    rep = RT.run(RT.Judge(cache=tmp_path / "l.jsonl", post=fake_post), raw, master, say=lambda *_: None, hand=hand)
     assert rep["replaced"]["all"] == 0 and rep["controls"]["pass2"]["of"] == 0
 
 
 def test_an_unfinished_or_invalid_hand_check_stops_the_run(tmp_path):
     raw, master = corpus()
+    RT.run(RT.Judge(cache=tmp_path / "l.jsonl", post=fake_post), raw, master, say=lambda *_: None)   # pass 1 cached
     hand = hand_sheet(tmp_path / "h.json", {"P1@T20": (False, True, "Tuesday", "Thursday")})     # not checked
     try:
         RT.run(RT.Judge(cache=tmp_path / "l.jsonl", post=fake_post), raw, master, say=lambda *_: None, hand=hand)
@@ -146,3 +148,16 @@ def test_an_unfinished_or_invalid_hand_check_stops_the_run(tmp_path):
         except SystemExit:
             pass
     assert RT.load_hand(tmp_path / "missing.json") is None
+
+
+def test_with_a_hand_check_pass_1_is_frozen_to_its_cache(tmp_path):
+    raw, master = corpus()
+    cache = tmp_path / "l.jsonl"
+    garbled = lambda p: "no json" if p.startswith("You compare") and "Sam" in p else fake_post(p)
+    RT.run(RT.Judge(cache=cache, post=garbled), raw, master, say=lambda *_: None)          # P2 stays unparsed
+    hand = hand_sheet(tmp_path / "h.json", {"P1@T20": (True, True, "Tuesday", "Thursday")})
+    asked = []
+    post = lambda p: asked.append(p) or fake_post(p)
+    rep = RT.run(RT.Judge(cache=cache, post=post), raw, master, say=lambda *_: None, hand=hand)
+    assert not any(p.startswith("You compare") for p in asked)     # nothing in pass 1 asked again
+    assert rep["pass1_unparsed"] == 1 and rep["replaced"]["all"] == 1
