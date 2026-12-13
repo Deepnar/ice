@@ -351,7 +351,12 @@ def start_server():
     free_the_gpu()
     subprocess.run(["docker", "rm", "-f", CONTAINER], capture_output=True)      # a leftover from a killed run
     print(f"starting paper 1's judge ({MODEL}, {IMAGE}) on :{PORT}; log: docker logs {CONTAINER}", flush=True)
-    subprocess.run(SERVER, check=True, capture_output=True)
+    run = subprocess.run(SERVER, capture_output=True, text=True)
+    if run.returncode != 0:                          # docker refused before the container ran: say why
+        hint = (" — Docker has no GPU access: install nvidia-container-toolkit, then "
+                "`nvidia-ctk runtime configure --runtime=docker` and restart docker"
+                if "GPU" in run.stderr or "gpu" in run.stderr else "")
+        raise SystemExit(f"docker run failed (exit {run.returncode}): {run.stderr.strip()}{hint}")
     for _ in range(180):                             # up to 15 min (first start loads and compiles)
         state = subprocess.run(["docker", "inspect", "-f", "{{.State.Running}}", CONTAINER],
                                capture_output=True, text=True).stdout.strip()
