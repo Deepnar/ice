@@ -10070,3 +10070,34 @@ The three research-smoke failures of the entry above fixed in the tests (no code
 revision 15's plan only (stages added from 1 Dec follow it); the exclude test stubs the made-up history `X`; the
 `cloud_adapter` pin is Z1's record of the bytes its answers were made with (9 Oct, `b94f131`) and is never re-pinned —
 the test now requires it to be a committed version of the file. Non-database smoke: 1,617 passed, 1 skipped.
+
+## 2026-12-13 — P20 local backend speed test: Ollama vs SGLang vs vLLM, 20 FINAL asks each (v3)
+
+P20 is the second-model check: ~7,000 local answers by `qwen3.8:27b` (ICE and plain vector, the 14 old histories
+and the six people), graded later by Muse 1.3. Its backend is chosen by this test. `experiments/final/local_speed.py`
+(runner stages `local-speed-{ollama,sglang,vllm}`, script `logs/run-commands/8-local-speed.sh`) answers 20 fixed
+FINAL prompts (`pick_units`: 10 `full_default` + 10 `bare_vector`, 14.4K–36.1K tokens, cached
+`logs/final-run-main/local-speed/picks.json`) on each backend: thinking on, temperature 0, seed 0, window 49,152,
+output cap 16,000, one request at a time. Builds: Ollama `qwen3.8:27b` Q4_K_M (FINAL's D6c local path); SGLang
+1.0.0 (`~/Programs/sglang-judge`) and vLLM 0.22.0 (repo venv), both `RedHatAI/Qwen3.8-27B-INT4` (W4A16). SGLang needs
+fp8 KV cache, no prefill CUDA graph, overlap off and the `no_buffer` mamba cache to fit the window; MTP does not fit.
+
+- **All 60 answers finished on `stop`.** The machine was in run mode (fans fixed high, turbo off) and the GPU sat at
+  its 87 °C limit near 967 MHz for every backend: a throttled comparison, the same for all three.
+- **Speed at the same heat.** Prompt reading ~700 tok/s on all three (compute-bound, clock-limited); writing Ollama
+  ~40 tok/s, SGLang ~29, vLLM ~28 (engine logs; Ollama from the laptop heat check that answered the same picks).
+  The INT4 build also writes ~37% more tokens on the same prompts (25.8K / 25.3K vs 18.7K). Twenty answers: Ollama
+  ~1,240 s, SGLang 1,594 s, vLLM 1,670 s. Ollama's own 1,911 s in this run predates a reboot and carries no machine
+  readings; its answers are deterministic (the heat check reproduced every token count), so the heat-check timings
+  are the same answers at the same heat. vLLM's logged 3,000+ tok/s prompt throughput is a 10-second-window artefact.
+- **No batching gain on 24 GB:** the 49,152-token window leaves room for one request (vLLM KV pool 50,556 tokens).
+- **Quality, read by hand under grade-2 (not a Muse verdict):** correct / partial / incorrect = Ollama 12/4/4,
+  SGLang 12/4/4, vLLM 12/4/4; FINAL's cloud answers on the same asks 13/3/4 by Muse. No superseded value used as
+  current. Per-answer read: `logs/final-run-main/local-speed/READ.md` (gitignored), sheet `compare.md`.
+- **Reference problems found while reading** (add to the 2026-12-01 hand pass's wrong-reference count):
+  `S9:E20@600#0` — REQUIRED 2026-05-06 (a Wednesday) against a source saying "last friday" on Thursday 2026-05-14
+  (→ 2026-05-08, which SGLang and vLLM answered). `S7:F018@50#0` — a never-said probe about the database PROVIDER
+  worded "where's the database hosted", which the hosting REGION stated at turn 36 answers; all four answerers give it.
+  `S1:F025@150#1` — contested: the conversation calls the £1,150 ceiling Bishopston-only after a move to Southville.
+  `S5:E18@225#0` — not a reference error: `bare_vector` prints a retrieved turn without its date, so "last saturday"
+  cannot be resolved; all four answerers fail alike.
