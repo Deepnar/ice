@@ -67,9 +67,11 @@ gets the real link only at camera-ready.
 ## 2. arXiv v2 — replace 2609.16730
 
 1. Build the upload (already built 13 Dec; rebuild if anything changed):
-   ```bash
-   bash experiments/paper/build.sh arxiv-zip
-   ```
+
+```bash
+bash experiments/paper/build.sh arxiv-zip
+```
+
    → `experiments/paper/arxiv_upload.zip` (checked: compiles from scratch to 44 pages, no undefined references,
    without bibtex). The zip writes the `\GenDir` / `\PaperBib` paths out literally and carries the `.bbl`: arXiv's
    scanner cannot expand those macros and otherwise proposes deleting `generated/` and the bibliography.
@@ -79,14 +81,18 @@ gets the real link only at camera-ready.
 4. Metadata: **title, authors and abstract stay exactly as they are.** v1's abstract is still accurate (the same
    numbers), and the PDF's longer abstract (2,520 characters) would not fit arXiv's 1,920-character limit.
 5. **Comments** — replace v1's with:
-   ```text
+
+```text
 v2: 44 pages. Adds judge-human agreement on the hand-scored subset, a count of reference revisions with a first-ask-after-replacement table, the declared retrieval-reinforcement policy, and a data availability statement. Code and evaluation artifacts: https://github.com/Deepnar/ice. The exact system snapshot used for the reported results is preserved in the "v2-paper-eval" tagged release.
-   ```
+```
+
 6. Licence cannot change on a replacement; leave it. Preview → Submit. v2 is announced the next working day.
 7. After v2 is announced (this needs a push, so ask then):
-   ```bash
-   bash experiments/paper/build.sh publish
-   ```
+
+```bash
+bash experiments/paper/build.sh publish
+```
+
    copies the PDF to `experiments/paper/ICE_paper_v2.pdf`, the file the README links.
 
 ## Checked before upload (13 Dec 2026)
