@@ -10109,12 +10109,13 @@ fp8 KV cache, no prefill CUDA graph, overlap off and the `no_buffer` mamba cache
   superseded value given as current 3 times (every `qwen3.8:27b` build: 0) and two event orders backwards. Not usable
   for P20; MODELS.md lists it under rejected.
 - **13 Dec, after an Ollama 0.32.13 → 0.40.22 update** (with NVIDIA 620.73 → 620.85, CUDA 13.5.0 → 13.5.1, kernel
-  7.3.6 → 7.3.8, all at once; `logs/run-commands/11-…`, `12-…`). Every Ollama run so far — FINAL's local answers
-  included — used a q4_0 KV cache and `OLLAMA_NUM_PARALLEL=4` (systemd override), not Ollama's defaults.
+  7.3.6 → 7.3.8, all at once; `logs/run-commands/11-…`, `12-…`). This Ollama serves every model with a q4_0 KV
+  cache and `OLLAMA_NUM_PARALLEL=4` (systemd override), not Ollama's defaults — the Nemotron local answers and ICE's
+  own background model included (FINAL's answers themselves were cloud, Muse 1.2: Z3 D13).
   - `ollama-0.40`: `qwen3.8:27b` unchanged, re-measured: 20/20 stop, 1,071 s (median 47 s), writing ~66 tok/s vs ~40
     on 0.32.13 at the same 937 MHz throttle. The cause is MTP: 0.40.22 runs `qwen3.8`'s own multi-token-prediction
     head (`draft-mtp`, n_max 4, ~3.7 tokens accepted per step; file metadata `draft_num_predict 4`, `nextn` layer 64)
-    by default, which 0.32.13 did not — so FINAL's local answers had no MTP and P20 on 0.40.22 would. MTP output is not
+    by default, which 0.32.13 did not — so the Nemotron local answers had no MTP and P20 on 0.40.22 would. MTP output is not
     bit-identical to plain greedy decoding (pick 1: 352 → 579 tokens); hand grade-2 is unchanged (12/4/4 both). P20
     must record the Ollama version and MTP setting and not update mid-run; `draft_num_predict 0` turns MTP off.
     Thinking is 71% of what it writes. Prompt reading does not depend on `num_batch` (512 / 1,024 / 2,048 alternated
@@ -10126,7 +10127,7 @@ fp8 KV cache, no prefill CUDA graph, overlap off and the `no_buffer` mamba cache
     unfinished ones loop to the cap or the window with no answer (#17 and #19 in both). Hand grade-2: ON 12/2/6, OFF
     11/3/6 vs `qwen3.8` 12/4/4; 0 superseded values; no answer pair identical, the verdict differs on 1 of 20.
     Rejected for P20 (MODELS.md).
-  - `ollama-0.40-nothink`: `qwen3.8:27b`, think=false (a departure from FINAL's answerer, measured not adopted).
+  - `ollama-0.40-nothink`: `qwen3.8:27b`, think=false (a departure from D6c's thinking-on setting, measured not adopted).
     20/20 stop, 730 s vs 1,071 s thinking (−32%; 217 vs 982 tokens written an answer); prompt reading is then 87% of
     the time. Hand grade-2 10/5/5 vs 12/4/4 thinking (the thinking rerun matches the old-Ollama build exactly); 1 of
     20 answers identical, the verdict worse on 3 (an event order, a plan not given, a preference only in gist).

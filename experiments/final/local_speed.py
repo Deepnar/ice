@@ -22,7 +22,7 @@ Backends
                100% GPU at 23.15 of 24.0 GB; 65,536 ran out of memory (Ollama cannot size the draft model). Ollama >= 0.40.18
   ollama-inkling-nothink  the same with thinking OFF (think=false), everything else identical (maintainer, 13 Dec)
   ollama-0.40-nothink  qwen3.8:27b with thinking OFF (think=false); otherwise FINAL's settings (maintainer, 13 Dec).
-               A DEPARTURE from FINAL's answerer, which thinks — measured here, not adopted
+               a departure from D6c's thinking-on setting — measured here, not adopted
   ollama-qwen36  `hf.co/unsloth/Qwen3.6-35B-A3B-GGUF:UD-IQ4_XS` (Qwen3.6 35B MoE, 3B active, 17.73 GB — the
                Ollama library's Q4_K_M is 22 GB and cannot hold the window on 24 GB), thinking on, FINAL's settings
   ollama-qwen36-4lane  the same, four questions at a time (Ollama already holds 4 slots, OLLAMA_NUM_PARALLEL=4):

@@ -458,9 +458,10 @@ def p20_answer_stages():
     this machine — the 13 histories the Nemotron run answered (LOCAL_RUN, no S8) plus the six people: 1,555 + 1,619
     prompts per condition. Answerer chosen by the 13 Dec speed test (PROVENANCE 2026-12-13): Qwen3.6 35B-A3B IQ4_XS,
     thinking off, temperature 0, seed 0, FINAL's 49,152 window and 16,000 output cap, on Ollama 0.40.22 (q4_0 KV).
-    Keys p20-answers-<history>. Run with ICE_ANSWER_WORKERS=2 on the command (two answers in flight; every answer's metadata records its lanes).
-    Departures from FINAL's local answerer (D6c qwen3.8:27b, thinking on): the model and thinking — the Nemotron run
-    above also answered with thinking off. Grading (Muse 1.3) is a separate, later cloud step."""
+    Keys p20-answers-<history>; ICE_ANSWER_WORKERS on the command sets the answers in flight (every answer's
+    metadata records its lanes). FINAL itself answered on the cloud (Muse 1.2, Z3 D13, reasoning on); the local
+    qwen3.8:27b of D6c was superseded before FINAL ran. P20 is a second, non-Meta answerer over the same prompts.
+    Grading (Muse 1.3) is a separate, later cloud step."""
     import glob
     count = lambda h: sum(len(glob.glob(str(ROOT / f"logs/final-run-main/local-read-{h}/units/{c}/*.json")))
                           for c in ("full_default", "bare_vector"))
