@@ -23,6 +23,12 @@ Backends
   ollama-inkling-nothink  the same with thinking OFF (think=false), everything else identical (maintainer, 13 Dec)
   ollama-0.40-nothink  qwen3.8:27b with thinking OFF (think=false); otherwise FINAL's settings (maintainer, 13 Dec).
                A DEPARTURE from FINAL's answerer, which thinks — measured here, not adopted
+  ollama-qwen36  `hf.co/unsloth/Qwen3.6-35B-A3B-GGUF:UD-IQ4_XS` (Qwen3.6 35B MoE, 3B active, 17.73 GB — the
+               Ollama library's Q4_K_M is 22 GB and cannot hold the window on 24 GB), thinking on, FINAL's settings
+  ollama-qwen36-4lane  the same, four questions at a time (Ollama already holds 4 slots, OLLAMA_NUM_PARALLEL=4):
+               measures whether parallel lanes raise throughput. Per-answer seconds overlap, so compare `elapsed_s`
+               (first start to last finish) — every row records started_at/finished_at (maintainer, 13 Dec)
+  ollama-qwen36-nothink / ollama-qwen36-4lane-nothink  the same two with thinking OFF (maintainer, 13 Dec)
   ollama-0.40  `qwen3.8:27b` again, unchanged settings, on Ollama 0.40.22 + NVIDIA 620.85.02 (13 Dec update) — the
                `ollama` row ran on Ollama 0.32.13 + 620.73.04, so a new model is compared on the same stack
 
@@ -40,8 +46,10 @@ import os
 import signal
 import subprocess
 import sys
+import threading
 import time
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -52,13 +60,15 @@ UNITS = ROOT / "logs" / "final-run-main"
 CONDITIONS = ("full_default", "bare_vector")
 HISTORIES = ("S1", "S3", "S5", "S7", "S9", "A", "B", "LAP", "ICE2", "SW")   # synthetic and private, mixed
 N = 20
-BACKENDS = ("ollama", "sglang", "sglang-mtp", "vllm", "ollama-coder", "ollama-inkling", "ollama-0.40", "ollama-inkling-nothink", "ollama-0.40-nothink")
+BACKENDS = ("ollama", "sglang", "sglang-mtp", "vllm", "ollama-coder", "ollama-inkling", "ollama-0.40", "ollama-inkling-nothink", "ollama-0.40-nothink",
+            "ollama-qwen36", "ollama-qwen36-4lane", "ollama-qwen36-nothink", "ollama-qwen36-4lane-nothink")
 CODER = "qwen3-coder:30b-a3b-q4_K_M"
 # The coder's window from MEASURED token counts, not 49,152: the 20 prompts' largest is 35,837 tokens in its own
 # (Qwen3) tokenizer, and with no thinking its answers are short — 40,960 leaves ~3,300 for the largest answer and
 # fits the GPU whole (100% GPU, 22.6 GB; at 49,152 Ollama spilled 3% onto the CPU), 13 Dec.
 CODER_CTX, CODER_MIN_OUTPUT = 40_960, 2_048
 INKLING = "inkling-2-mini:26b-a5b"
+QWEN36 = "hf.co/unsloth/Qwen3.6-35B-A3B-GGUF:UD-IQ4_XS"
 # backend → LocalAnswerer arguments (model, think, window, output floor); absent keys keep FINAL's defaults
 OLLAMA_RUNS = {
     "ollama": {},
@@ -67,7 +77,12 @@ OLLAMA_RUNS = {
     "ollama-inkling": dict(model=INKLING, think=True),
     "ollama-inkling-nothink": dict(model=INKLING, think=False),
     "ollama-0.40-nothink": dict(think=False),
+    "ollama-qwen36": dict(model=QWEN36, think=True),
+    "ollama-qwen36-4lane": dict(model=QWEN36, think=True),
+    "ollama-qwen36-nothink": dict(model=QWEN36, think=False),
+    "ollama-qwen36-4lane-nothink": dict(model=QWEN36, think=False),
 }
+LANES = {"ollama-qwen36-4lane": 4, "ollama-qwen36-4lane-nothink": 4}      # questions in flight at once; absent = 1
 INT4 = "RedHatAI/Qwen3.8-27B-INT4"
 JUDGE_PY = Path(os.environ.get("SGLANG_PY", Path.home() / "Programs/sglang-judge/bin/python"))
 PORT = 8006
@@ -315,9 +330,12 @@ def summary(backend, out_dir=None):
     fin = [r for r in rows if r["ended"] == "stop"]
     tps = [r["output_tokens"] / r["wall_s"] for r in fin if r.get("output_tokens") and r["wall_s"]]
     walls = sorted(r["wall_s"] for r in rows)
+    timed = [r for r in done(backend, out_dir).values() if r.get("started_at") and r.get("finished_at")]
     return dict(backend=backend, answered=len(rows), finished=len(fin),
                 median_wall_s=walls[len(walls) // 2] if walls else None, total_wall_s=round(sum(walls), 1),
-                mean_output_tok_s=round(sum(tps) / len(tps), 1) if tps else None)
+                mean_output_tok_s=round(sum(tps) / len(tps), 1) if tps else None,
+                elapsed_s=round(max(r["finished_at"] for r in timed) - min(r["started_at"] for r in timed), 1)
+                if timed else None)
 
 
 def sheet(out_dir):
@@ -400,18 +418,28 @@ def main():
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
     cool_down()
     backend.start()
+    lanes, lock, count = LANES.get(args.backend, 1), threading.Lock(), iter(range(1, len(todo) + 1))
+    if isinstance(backend, Ollama):
+        backend.a.estimate_tokens(todo[0]["messages"])       # load the tokenizer once, before any lanes share it
+
+    def one(u, f):
+        started = time.time()
+        row = backend.answer(u["messages"])
+        row.update(sha=u["sha"], history=u["history"], condition=u["condition"], ask=u["ask"], chars=u["chars"],
+                   backend=args.backend, lanes=lanes, started_at=round(started, 2), finished_at=round(time.time(), 2),
+                   gpu_after=machine_state())
+        if isinstance(backend, Ollama):
+            row["ollama_split"] = ollama_split()
+        with lock:
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+            f.flush()
+            print(f"[{next(count)}/{len(todo)}] {u['history']} {u['condition']} {row['ended']} "
+                  f"{row.get('wall_s')} s, {row.get('output_tokens')} out, GPU {row['gpu_after']}", flush=True)
+
     try:
-        with (out_dir / f"{args.backend}.jsonl").open("a") as f:
-            for i, u in enumerate(todo, 1):
-                row = backend.answer(u["messages"])
-                row.update(sha=u["sha"], history=u["history"], condition=u["condition"], ask=u["ask"],
-                           chars=u["chars"], backend=args.backend, gpu_after=machine_state())
-                if isinstance(backend, Ollama):
-                    row["ollama_split"] = ollama_split()
-                f.write(json.dumps(row, ensure_ascii=False) + "\n")
-                f.flush()
-                print(f"[{i}/{len(todo)}] {u['history']} {u['condition']} {row['ended']} "
-                      f"{row.get('wall_s')} s, {row.get('output_tokens')} out, GPU {row['gpu_after']}", flush=True)
+        with (out_dir / f"{args.backend}.jsonl").open("a") as f, ThreadPoolExecutor(lanes) as pool:
+            for fut in [pool.submit(one, u, f) for u in todo]:
+                fut.result()
     finally:
         backend.stop()
     print(json.dumps(summary(args.backend, out_dir)))
