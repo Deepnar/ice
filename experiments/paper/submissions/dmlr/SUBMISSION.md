@@ -9,7 +9,7 @@ are public since 13 Dec (pushed alone, commit c5be479; everything else stays und
 
 ## 1. DMLR — the OpenReview form, top to bottom
 
-**SUBMITTED 13 Dec 2026 — DMLR paper #351.**
+**SUBMITTED 13 Dec 2026 — DMLR paper #351**, https://openreview.net/forum?id=Jz5w0lxjzd
 
 Submit at https://openreview.net/group?id=DMLR → "DMLR Submission". Every box below is in the form's order.
 
@@ -65,6 +65,8 @@ After submitting: put the OpenReview forum link in `docs/PUBLISHING.md`. The tem
 gets the real link only at camera-ready.
 
 ## 2. arXiv v2 — replace 2609.16730
+
+**SUBMITTED 13 Dec 2026 (replacement submit/8520992); announced Tue 15 Dec 2026, 01:00 GMT.** Step 7 is what is left.
 
 1. Build the upload (already built 13 Dec; rebuild if anything changed):
 
