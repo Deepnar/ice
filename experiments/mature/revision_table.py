@@ -49,6 +49,7 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 INTER, RESULTS = HERE / "intermediates", HERE / "results"
 LABELS, OUT = INTER / "revision_labels.jsonl", RESULTS / "revision_table.json"
+HAND = INTER / "revision_hand_check.json"           # pass 1's replacements checked by hand (corpus text: gitignored)
 PORT = 8003
 URL = f"http://127.0.0.1:{PORT}/v1"
 MODEL = "mattbucci/gemma-4-12B-AWQ"
@@ -234,17 +235,53 @@ def fair_old_control(it):
     return bool(new_value) and new_value not in norm(it["old"])
 
 
-def calls(cache=LABELS):
-    """Distinct judge prompts answered for THIS version: pass 1 and its controls, and pass 2 of PASS2_VERSION."""
+def load_hand(path=HAND):
+    """The hand check of pass 1's replacements, {id: decision} for checked items; None when there is no sheet.
+    id = probe_id@checkpoint_id. A decision: real_change true/false, and for true the old and new value."""
+    if not path.exists():
+        return None
+    out = {}
+    for item in json.loads(path.read_text())["items"]:
+        d = item["YOUR_DECISION"]
+        if not d.get("checked"):
+            continue
+        if d.get("real_change") not in (True, False):
+            raise SystemExit(f"{path.name}: {item['id']} is checked but real_change is {d.get('real_change')!r}")
+        if d["real_change"] and not (str(d.get("old_value") or "").strip() and str(d.get("new_value") or "").strip()):
+            raise SystemExit(f"{path.name}: {item['id']} is a real change but its old_value or new_value is empty")
+        out[item["id"]] = d
+    return out
+
+
+def item_id(it):
+    return f'{it["probe_id"]}@{it["checkpoint_id"]}'
+
+
+def pass2_tag(hand):
+    return PASS2_VERSION + ("+hand" if hand is not None else "")
+
+
+def calls(cache=LABELS, hand_path=HAND):
+    """Distinct judge prompts answered for the current setup: pass 1 and its controls, the hand-written pass-2
+    controls, and pass 2 under the current tag (with or without the hand check)."""
+    tag = pass2_tag(load_hand(hand_path))
     seen = set()
     if cache.exists():
         for line in cache.read_text().splitlines():
             if line.strip():
                 row = json.loads(line)
                 m = row.get("meta") or {}
-                if m.get("pass_") == 1 or m.get("control") == 1 or m.get("prompt") == PASS2_VERSION:
+                if m.get("pass_") == 1 or m.get("control") in (1, 2) or m.get("prompt") == tag:
                     seen.add(row["sha"])
     return len(seen)
+
+
+def planned(hand_path=HAND):
+    """Calls the run makes at most: pass 1 (424 + 6) and 20 hand-written controls, then per replacement four answers
+    and two reference controls (fewer when an answer is empty or a control is not fair)."""
+    hand = load_hand(hand_path)
+    n = sum(1 for d in hand.values() if d["real_change"]) if hand else 60
+    return 430 + 20 + 6 * n
 
 
 def changes(raw):
@@ -269,7 +306,7 @@ def answers_of(master):
     return {(r["conversation_id"], r["probe_id"], r["checkpoint_id"]): r["conditions"] for r in master}
 
 
-def run(judge, raw, master, say=print):
+def run(judge, raw, master, say=print, hand=None):
     items, questions, single = changes(raw)
     ans = answers_of(master)
     say(f"{sum(questions.values())} questions, {single} asked at one checkpoint; {len(items)} changes to read")
@@ -283,6 +320,14 @@ def run(judge, raw, master, say=print):
     with ThreadPoolExecutor(WORKERS) as pool:
         kinds = list(pool.map(first, items))
     replaced = [dict(it, **k) for it, k in zip(items, kinds) if k and k["kind"] == "replaced"]
+    candidates = len(replaced)
+    if hand is not None:        # the hand check decides which candidates are real changes, and their two values
+        unchecked = [item_id(it) for it in replaced if item_id(it) not in hand]
+        if unchecked:
+            raise SystemExit(f"{HAND.name}: {len(unchecked)} of {len(replaced)} items are not checked yet "
+                             f"(checked: true), e.g. {unchecked[0]}")
+        replaced = [dict(it, old_value=hand[item_id(it)]["old_value"], new_value=hand[item_id(it)]["new_value"])
+                    for it in replaced if hand[item_id(it)]["real_change"]]
     unparsed1 = sum(1 for k in kinds if k is None)
     say(f"pass 1: {len(replaced)} replaced, {sum(1 for k in kinds if k and k['kind'] == 'added')} added, {unparsed1} unparsed")
 
@@ -306,7 +351,7 @@ def run(judge, raw, master, say=print):
         p = judge.ask(PASS2.format(new_value=it.get("new_value", ""), old_value=it.get("old_value", ""),
                                    question=it["question"], answer=text),
                       dict(pass_=2, probe=it["probe_id"], checkpoint=it["checkpoint_id"], condition=cond,
-                           prompt=PASS2_VERSION), ok2)
+                           prompt=pass2_tag(hand)), ok2)
         return p["label"] if p else "unparsed"
     with ThreadPoolExecutor(WORKERS) as pool:
         labels = list(pool.map(second, jobs))
@@ -383,6 +428,8 @@ def run(judge, raw, master, say=print):
                                  old_reference_dropped_names_current_value=dropped),
                       pass2_hand_written=dict(right=sum(c2s), of=len(c2s))),
         pass2_prompt=PASS2_VERSION,
+        replacements_source=(f"hand-checked: {len(replaced)} real of the judge's {candidates} candidates"
+                             if hand is not None else f"judge (pass 1): {candidates}"),
     )
     return report
 
@@ -463,9 +510,15 @@ def main():
     raw = json.loads((INTER / "evaluation_raw.json").read_text())
     master = json.loads((INTER / "master_results.json").read_text())["evaluation_run_results"]
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))   # a stop by SIGTERM still runs the finally below
+    hand = load_hand()
+    if hand is not None:        # an unfinished hand check stops here, before the server takes 5 minutes to start
+        left = len(json.loads(HAND.read_text())["items"]) - len(hand)
+        if left:
+            raise SystemExit(f"{HAND.name}: {left} items are not checked yet (checked: true) — finish it, then run again")
+        print(f"hand check: {sum(1 for d in hand.values() if d['real_change'])} real changes of {len(hand)}", flush=True)
     started = False if server_up() else start_server()
     try:
-        report = run(Judge(), raw, master)
+        report = run(Judge(), raw, master, hand=hand)
     finally:
         if started:
             stop_server()

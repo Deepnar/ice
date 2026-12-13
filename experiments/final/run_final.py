@@ -961,12 +961,11 @@ def paper1_stages():
 
 
 class JudgeOnce(Once):
-    """Once, metered by judge calls: the screen shows the distinct prompts answered for the current pass-2 version
-    (revision_table.calls) against the planned ones, counted on the first run's cache (2026-12-13): pass 1, 424 changes
-    + 6 controls = 430; pass 2, 360 = the 60 replacements' non-empty answers (235), their new-reference controls (60),
-    the old-reference controls that are fair (45 of 60) and 20 hand-written controls. A run whose planted controls
-    fail (exit 3) says so instead of a bare error."""
-    PLANNED = 430 + 360
+    """Once, metered by judge calls: the distinct prompts answered for the current setup (revision_table.calls)
+    against revision_table.planned() — pass 1 (424 changes + 6 controls), 20 hand-written pass-2 controls, and per
+    replacement four answers + two reference controls (60 judge candidates, or the real changes of the hand check
+    in experiments/mature/intermediates/revision_hand_check.json). Empty answers and unfair controls are not asked,
+    so the count ends a little under the plan. A run whose planted controls fail (exit 3) says so."""
 
     def __init__(self, *a, **kw):
         super().__init__(*a, **kw)
@@ -982,7 +981,7 @@ class JudgeOnce(Once):
         return self._rt().calls()
 
     def total(self, ctx):
-        return max(self.PLANNED, self.done(ctx))
+        return max(self._rt().planned(), self.done(ctx))
 
     def complete(self, ctx):
         return all(o.exists() for o in self.outputs)

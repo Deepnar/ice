@@ -10031,7 +10031,18 @@ that already names the current value is not a control (45 of 60 kept); 20 hand-w
 labels (no corpus text) — corpus and hand-written controls must each reach 0.9. Pass 1's cached labels are reused
 unchanged; pass 2 is 360 new calls. Changed after seeing the controls fail on the same items: said so beside the
 table, and the hand-written controls are the gate that did not exist when v1 failed. If v2 also fails: the ~235
-answer labels go to the maintainer for hand correction and the table is computed from those. Beside it, the same first asks by paper 1's saved 1–5 scores (4–5 current;
+answer labels go to the maintainer for hand correction and the table is computed from those.
+
+**Second run (pass 2 v2), 13 Dec 11:52–11:56 — controls FAILED again, no table.** Hand-written controls 20/20; corpus
+controls 75/105 = 0.71 (new reference → "new" 48/60; old reference → "superseded" 27/45). The judge reads clean value
+swaps correctly; the corpus controls fail because **most of pass 1's 60 "replacements" replace no value** — references
+trimmed, rewritten or re-focused by paper 1's correction walk (its extracted "new value" reads e.g. "the reference was
+updated to remove …"). **Hand check of the 60** (`intermediates/revision_hand_check.json`, gitignored: corpus text):
+each item shows the question, a word diff, both references and pass 1's guess; Claude pre-filled a reading (10 real
+value changes, 3 unsure, 47 not) and the maintainer decides every item (`YOUR_DECISION`, `checked: true`). The script
+then sends only the hand-confirmed real changes to pass 2, with the hand values (`replacements_source` in the report);
+it refuses to start while any item is unchecked. Pass 1's 364 "added" calls were screened by word diff (122 with small
+swaps — typos, renames, rewording; the 6 likeliest read in context: additions or reorders), so they stand. Beside it, the same first asks by paper 1's saved 1–5 scores (4–5 current;
 3 joins "outdated" with "incomplete"; 1–2 wrong), crossed with the judge's labels. Planted controls (6 hand-written pairs;
 each replacement's new and old reference given as the answer) must reach 0.9, else the report is written to
 `revision_table.CONTROLS_FAILED.json` and the stage stays unfinished. Stage `paper1-revisions` (run_final.py; script

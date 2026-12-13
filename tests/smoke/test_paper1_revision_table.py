@@ -106,4 +106,43 @@ def test_the_meter_counts_this_versions_calls_only(tmp_path):
     cache.write_text(json.dumps(dict(sha="old", meta=dict(pass_=2), raw="", parsed=None)) + "\n")   # a v1 row
     RT.run(RT.Judge(cache=cache, post=fake_post), raw, master, say=lambda *_: None)
     # pass 1: 2 changes + 6 controls; pass 2: 2 answers judged (2 not asked) + 2 reference controls + 20 hand-written
-    assert RT.calls(cache) == 8 + 2 + 2 + 20
+    assert RT.calls(cache, hand_path=tmp_path / "no-sheet.json") == 8 + 2 + 2 + 20
+
+
+def hand_sheet(path, decisions):
+    items = [dict(id=i, YOUR_DECISION=dict(checked=c, real_change=r, old_value=o, new_value=n, note=""))
+             for i, (c, r, o, n) in decisions.items()]
+    path.write_text(json.dumps(dict(_READ_ME_FIRST=[], items=items)))
+    return RT.load_hand(path)
+
+
+def test_the_hand_check_decides_replacements_and_their_values(tmp_path):
+    raw, master = corpus()
+    seen = []
+    post = lambda p: seen.append(p) or fake_post(p)
+    hand = hand_sheet(tmp_path / "h.json", {"P1@T20": (True, True, "Tuesday", "Thursday")})
+    rep = RT.run(RT.Judge(cache=tmp_path / "l.jsonl", post=post), raw, master, say=lambda *_: None, hand=hand)
+    assert rep["replaced"]["all"] == 1 and rep["replacements_source"].startswith("hand-checked: 1 real of the judge's 1")
+    assert rep["first_ask_after_replacement"]["all"]["full_ice_generalist"] == {"new": 1}
+    assert any("CURRENT now: Thursday" in p for p in seen)
+    # marked not real: no replacement, nothing judged in pass 2 but the hand-written controls
+    hand = hand_sheet(tmp_path / "h2.json", {"P1@T20": (True, False, None, None)})
+    rep = RT.run(RT.Judge(cache=tmp_path / "l2.jsonl", post=fake_post), raw, master, say=lambda *_: None, hand=hand)
+    assert rep["replaced"]["all"] == 0 and rep["controls"]["pass2"]["of"] == 0
+
+
+def test_an_unfinished_or_invalid_hand_check_stops_the_run(tmp_path):
+    raw, master = corpus()
+    hand = hand_sheet(tmp_path / "h.json", {"P1@T20": (False, True, "Tuesday", "Thursday")})     # not checked
+    try:
+        RT.run(RT.Judge(cache=tmp_path / "l.jsonl", post=fake_post), raw, master, say=lambda *_: None, hand=hand)
+        raise AssertionError("an unchecked item must stop the run")
+    except SystemExit as e:
+        assert "not checked yet" in str(e)
+    for bad in [(True, None, None, None), (True, True, "", "Thursday")]:          # unsure left as null; empty value
+        try:
+            hand_sheet(tmp_path / "bad.json", {"P1@T20": bad})
+            raise AssertionError("an invalid decision must stop the run")
+        except SystemExit:
+            pass
+    assert RT.load_hand(tmp_path / "missing.json") is None
