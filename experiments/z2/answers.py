@@ -448,6 +448,9 @@ def main() -> int:
         kind, _, model = args.answerer.partition(":")
         answerer = LocalAnswerer(model=model, think=kind != "local-nothink") if model else LocalAnswerer()
         workers = worker_override(WORKERS["local"])
+        # load the prompt tokenizer once, before the workers share it: two workers importing transformers at the same
+        # moment raised "cannot import name 'AutoTokenizer'" (P20 S3, 13 Dec — 1 of 148, retried by the runner)
+        answerer.estimate_tokens([{"role": "user", "content": "warm-up"}])
         try:
             status = run(args.units, args.out, generate=answerer.generate,
                          meta=dict(answerer.metadata(), output_tokens=OUTPUT_TOKENS["local"], lanes=workers),
