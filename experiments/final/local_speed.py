@@ -29,6 +29,7 @@ Backends
                measures whether parallel lanes raise throughput. Per-answer seconds overlap, so compare `elapsed_s`
                (first start to last finish) — every row records started_at/finished_at (maintainer, 13 Dec)
   ollama-qwen36-nothink / ollama-qwen36-4lane-nothink  the same two with thinking OFF (maintainer, 13 Dec)
+  ollama-qwen36-2lane-nothink  thinking off, two at once — the lane count between (maintainer, 13 Dec)
   ollama-0.40  `qwen3.8:27b` again, unchanged settings, on Ollama 0.40.22 + NVIDIA 620.85.02 (13 Dec update) — the
                `ollama` row ran on Ollama 0.32.13 + 620.73.04, so a new model is compared on the same stack
 
@@ -61,7 +62,8 @@ CONDITIONS = ("full_default", "bare_vector")
 HISTORIES = ("S1", "S3", "S5", "S7", "S9", "A", "B", "LAP", "ICE2", "SW")   # synthetic and private, mixed
 N = 20
 BACKENDS = ("ollama", "sglang", "sglang-mtp", "vllm", "ollama-coder", "ollama-inkling", "ollama-0.40", "ollama-inkling-nothink", "ollama-0.40-nothink",
-            "ollama-qwen36", "ollama-qwen36-4lane", "ollama-qwen36-nothink", "ollama-qwen36-4lane-nothink")
+            "ollama-qwen36", "ollama-qwen36-4lane", "ollama-qwen36-nothink", "ollama-qwen36-4lane-nothink",
+            "ollama-qwen36-2lane-nothink")
 CODER = "qwen3-coder:30b-a3b-q4_K_M"
 # The coder's window from MEASURED token counts, not 49,152: the 20 prompts' largest is 35,837 tokens in its own
 # (Qwen3) tokenizer, and with no thinking its answers are short — 40,960 leaves ~3,300 for the largest answer and
@@ -81,8 +83,9 @@ OLLAMA_RUNS = {
     "ollama-qwen36-4lane": dict(model=QWEN36, think=True),
     "ollama-qwen36-nothink": dict(model=QWEN36, think=False),
     "ollama-qwen36-4lane-nothink": dict(model=QWEN36, think=False),
+    "ollama-qwen36-2lane-nothink": dict(model=QWEN36, think=False),
 }
-LANES = {"ollama-qwen36-4lane": 4, "ollama-qwen36-4lane-nothink": 4}      # questions in flight at once; absent = 1
+LANES = {"ollama-qwen36-4lane": 4, "ollama-qwen36-4lane-nothink": 4, "ollama-qwen36-2lane-nothink": 2}      # questions in flight at once; absent = 1
 INT4 = "RedHatAI/Qwen3.8-27B-INT4"
 JUDGE_PY = Path(os.environ.get("SGLANG_PY", Path.home() / "Programs/sglang-judge/bin/python"))
 PORT = 8006

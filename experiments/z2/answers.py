@@ -401,6 +401,17 @@ def progress(units_dir, out, conditions=None):
     return len(prompts & done), len(prompts) or None
 
 
+def worker_override(default):
+    """ICE_ANSWER_WORKERS (1-16), a lane's override of the answerer's worker count — e.g. one cloud key with twice the
+    workers, or P20's local answers two at a time."""
+    raw = os.environ.get("ICE_ANSWER_WORKERS", "").strip()
+    if not raw:
+        return default
+    if not raw.isdigit() or not 1 <= int(raw) <= 16:
+        raise ValueError(f"ICE_ANSWER_WORKERS={raw}: one of 1-16")
+    return int(raw)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--units", type=Path, required=True, help="an S9 output directory")
@@ -422,12 +433,7 @@ def main() -> int:
         from experiments.z2.profiles import metadata
         role = args.answerer.split(":", 1)[1] if args.answerer.startswith("cloud:") else args.answerer
         answerer = Answerer(role)
-        cap, workers = OUTPUT_TOKENS.get(role, OUTPUT_TOKENS["muse12"]), WORKERS.get(role, WORKERS["muse12"])
-        raw = os.environ.get("ICE_ANSWER_WORKERS", "").strip()      # a lane's override (1-16), e.g. one key, twice the workers
-        if raw:
-            if not raw.isdigit() or not 1 <= int(raw) <= 16:
-                raise ValueError(f"ICE_ANSWER_WORKERS={raw}: one of 1-16")
-            workers = int(raw)
+        cap, workers = OUTPUT_TOKENS.get(role, OUTPUT_TOKENS["muse12"]), worker_override(WORKERS.get(role, WORKERS["muse12"]))
         status = run(args.units, args.out, generate=answerer.generate, meta=dict(metadata(role), output_tokens=cap),
                      reload_env=answerer.refresh, workers=workers, pace=role == "luna", output_tokens=cap,
                      conditions=args.conditions.split(",") if args.conditions else None,
@@ -437,12 +443,15 @@ def main() -> int:
         # --conditions applies here too (it used to be dropped on the local path: every condition was answered)
         # local-nothink:<model> — thinking off (2026-12-01: Nemotron at temperature 0 looped in its thinking
         # until the window filled on 2 of 8 answers)
+        # ICE_ANSWER_WORKERS applies here too (P20, 13 Dec: Ollama holds 4 slots, so 2 answers in flight is a
+        # measured choice, not a default) — recorded in the answers' metadata, since lanes change the arithmetic
         kind, _, model = args.answerer.partition(":")
         answerer = LocalAnswerer(model=model, think=kind != "local-nothink") if model else LocalAnswerer()
+        workers = worker_override(WORKERS["local"])
         try:
             status = run(args.units, args.out, generate=answerer.generate,
-                         meta=dict(answerer.metadata(), output_tokens=OUTPUT_TOKENS["local"]),
-                         workers=WORKERS["local"], output_tokens=OUTPUT_TOKENS["local"],
+                         meta=dict(answerer.metadata(), output_tokens=OUTPUT_TOKENS["local"], lanes=workers),
+                         workers=workers, output_tokens=OUTPUT_TOKENS["local"],
                          conditions=args.conditions.split(",") if args.conditions else None,
                          checkpoints=set(args.checkpoints.split(",")) if args.checkpoints else None)
         finally:

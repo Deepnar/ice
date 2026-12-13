@@ -26,7 +26,7 @@ def test_stage_list_is_consistent():
     after = {"local-ice-answers", "prep-locomo-short", "prep-locomo-zep", "prep-locomo-zep4omini", "local-read-2k", "local-2k-answers",
              "local-speed-ollama", "local-speed-sglang", "local-speed-vllm", "local-speed-ollama-coder", "local-speed-ollama-0.40", "local-speed-ollama-inkling", "local-speed-ollama-inkling-nothink", "local-speed-ollama-0.40-nothink", "local-speed-ollama-qwen36",
                 "local-speed-ollama-qwen36-4lane", "local-speed-ollama-qwen36-nothink",
-                "local-speed-ollama-qwen36-4lane-nothink",
+                "local-speed-ollama-qwen36-4lane-nothink", "local-speed-ollama-qwen36-2lane-nothink",
              "laptop-thermal-runmode", "laptop-thermal-everyday"}      # P20's speed test, post-FINAL
     last_local = max(i for i, k in enumerate(keys) if k.startswith(("prep-", "local-")) and k not in after)   # post-FINAL groups follow
     first_cloud = min(i for i, k in enumerate(keys) if not k.startswith(("prep-", "local-")))

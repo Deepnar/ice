@@ -449,6 +449,27 @@ def local_answer_stages():
                   needs=("local-ice-answers",))]
 
 
+P20_ANSWERER = "local-nothink:hf.co/unsloth/Qwen3.6-35B-A3B-GGUF:UD-IQ4_XS"   # thinking off (maintainer, 13 Dec)
+P20_RUN = LOCAL_RUN + tuple(REAL)
+
+
+def p20_answer_stages():
+    """P20 (PAPERS_PENDING): ICE (full_default) and plain vector (bare_vector), FINAL's own saved prompts, answered on
+    this machine — the 13 histories the Nemotron run answered (LOCAL_RUN, no S8) plus the six people: 1,555 + 1,619
+    prompts per condition. Answerer chosen by the 13 Dec speed test (PROVENANCE 2026-12-13): Qwen3.6 35B-A3B IQ4_XS,
+    thinking off, temperature 0, seed 0, FINAL's 49,152 window and 16,000 output cap, on Ollama 0.40.22 (q4_0 KV).
+    Keys p20-answers-<history>. Run with ICE_ANSWER_WORKERS=2 on the command (two answers in flight; every answer's metadata records its lanes).
+    Departures from FINAL's local answerer (D6c qwen3.8:27b, thinking on): the model and thinking — the Nemotron run
+    above also answered with thinking off. Grading (Muse 1.3) is a separate, later cloud step."""
+    import glob
+    count = lambda h: sum(len(glob.glob(str(ROOT / f"logs/final-run-main/local-read-{h}/units/{c}/*.json")))
+                          for c in ("full_default", "bare_vector"))
+    answers = [Z.Answers(h, key=f"p20-answers-{h}", title=f"P20 ICE + vector answered locally {h} (Qwen3.6)",
+                         units_key=f"local-read-{h}", needs=(f"local-read-{h}",), planned=count(h),
+                         answerer=P20_ANSWERER, conditions=("full_default", "bare_vector")) for h in P20_RUN]
+    return answers              # one stage per history, not a Group: --only p20-answers-<h> runs one history
+
+
 def local_2k_stages(replays, asks_of):
     """ICE at a 2K memory budget, answered locally (maintainer 2026-12-02; post-FINAL, exploratory; pre-
     registration revision 25; ROADMAP local-2k): every LSREP history read again at `full_b2000` (ICE as it
@@ -1061,10 +1082,11 @@ def local_speed_stages():
     no thinking mode; maintainer 13 Dec), then ollama-0.40 (qwen3.8 rerun on Ollama 0.40.22 and the new driver) and
     ollama-inkling (inkling-2-mini, thinking on) and ollama-inkling-nothink (thinking off); ollama-0.40-nothink
     (qwen3.8, thinking off); ollama-qwen36 and ollama-qwen36-4lane (Qwen3.6 35B MoE, one question at a time and four
-    at once), then both with thinking off. (sglang-mtp does not fit 24 GB: local_speed.py.)"""
+    at once), then both with thinking off, then thinking off two at once. (sglang-mtp does not fit 24 GB: local_speed.py.)"""
     return [LocalSpeed(b) for b in ("ollama", "sglang", "vllm", "ollama-coder", "ollama-0.40", "ollama-inkling",
                                     "ollama-inkling-nothink", "ollama-0.40-nothink", "ollama-qwen36",
-                                    "ollama-qwen36-4lane", "ollama-qwen36-nothink", "ollama-qwen36-4lane-nothink")]
+                                    "ollama-qwen36-4lane", "ollama-qwen36-nothink", "ollama-qwen36-4lane-nothink",
+                                    "ollama-qwen36-2lane-nothink")]
 
 
 def later_cloud_stages():
@@ -2085,6 +2107,7 @@ def final_stages(limit=None):
     cloud += v30k_stages()                        # vector 30K, every question set: LAST of everything (2026-12-06)
     return (out + local + cloud + paper1_stages()  # paper 1's revision table: local GPU, after Graphiti (2026-12-12)
             + local_speed_stages()                # P20's backend: the 20-question speed test (2026-12-13)
+            + p20_answer_stages()                 # P20's answers, after the speed test chose the answerer
             + [ThermalCheck(m) for m in ("runmode", "everyday")])   # the laptop heat check (2026-12-13)
 
 
