@@ -10139,3 +10139,13 @@ fp8 KV cache, no prefill CUDA graph, overlap off and the `no_buffer` mamba cache
     FAITHFULNESS TO THE PAYLOAD, not the reference (the answerer is P20's instrument): faithful/partly/unfaithful
     16/3/0 (+1 no answer), 15/4/1, 15/4/1, 14/4/2 vs `qwen3.8` thinking 16/4/0 and off 13/6/1 — per-question table
     in `logs/final-run-main/local-speed/READ.md`. Its one recurring miss is date arithmetic (#10).
+  - Lanes, thinking off, same 20: 1 lane 213 s, **2 lanes 171 s**, 4 lanes 205 s (2 lanes also ran the coolest,
+    ~1,800 vs ~1,450 / ~1,200 MHz — part of its lead may be heat). DECIDED (maintainer, 13 Dec): P20 answers with
+    Qwen3.6 35B-A3B IQ4_XS, thinking off, two in flight (`p20_answer_stages`, `ICE_ANSWER_WORKERS=2`).
+  - **P20 first history, S3** (`p20-answers-S3`, 148 answers = 74 questions × ICE + vector, 13 Dec 21:57–22:32):
+    148/148 complete, none cut off or too long, longest 1,139 tokens, ~13.6 s an answer at two in flight (prompts
+    median 22,769 tokens). One answer failed on the first pass — both workers imported the tokenizer at once
+    ("cannot import name 'AutoTokenizer'") — and the runner's retry answered it; the tokenizer now loads before the
+    workers start (2dd3fb0). Hand check of 16 (8 ICE, 8 vector) against their own payloads: every specific faithful
+    (pool size 30 superseding 20, HLX utf-8 → utf-8-sig between checkpoints, the 12-carrier rule word for word),
+    never-said questions abstained. Full run: `logs/run-commands/17-p20-full.sh`, ~23 GPU h for the remaining 6,200.
