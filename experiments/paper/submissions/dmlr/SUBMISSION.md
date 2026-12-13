@@ -9,6 +9,8 @@ are public since 13 Dec (pushed alone, commit c5be479; everything else stays und
 
 ## 1. DMLR — the OpenReview form, top to bottom
 
+**SUBMITTED 13 Dec 2026 — DMLR paper #351.**
+
 Submit at https://openreview.net/group?id=DMLR → "DMLR Submission". Every box below is in the form's order.
 
 **Title \***
@@ -68,7 +70,9 @@ gets the real link only at camera-ready.
    ```bash
    bash experiments/paper/build.sh arxiv-zip
    ```
-   → `experiments/paper/arxiv_upload.zip` (checked: compiles from scratch to 44 pages, no undefined references).
+   → `experiments/paper/arxiv_upload.zip` (checked: compiles from scratch to 44 pages, no undefined references,
+   without bibtex). The zip writes the `\GenDir` / `\PaperBib` paths out literally and carries the `.bbl`: arXiv's
+   scanner cannot expand those macros and otherwise proposes deleting `generated/` and the bibliography.
 2. arxiv.org → your user page → "Articles You Own" → row 2609.16730 → the **Replace** icon (first icon under Actions).
 3. Upload: remove the old files the form carries over, upload `arxiv_upload.zip`, process. Open the generated PDF and
    check it is the 44-page version with the section "How Much Revision the References Exercised".
