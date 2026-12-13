@@ -1027,6 +1027,35 @@ class LocalSpeed(Z.Stage):
             raise
 
 
+class ThermalCheck(Z.Stage):
+    """The laptop heat check (experiments/final/thermal_check.py; PUBLISHING.md §1 laptop changes log): 15 min of
+    P20's real load through Ollama in one laptop setting, sampled every 5 s. Done when its summary exists."""
+
+    def __init__(self, mode):
+        super().__init__(key=f"laptop-thermal-{mode}", title=f"laptop heat check: {mode} (15 min, local GPU)",
+                         unit="summary")
+        self.mode = mode
+        self.path = ROOT / "logs/final-run-main/thermal" / f"{mode}.summary.json"
+
+    def total(self, ctx):
+        return 1
+
+    def done(self, ctx):
+        return int(self.path.exists())
+
+    def complete(self, ctx):
+        return self.path.exists()
+
+    def run(self, ctx):
+        try:
+            subprocess.run([sys.executable, "experiments/final/thermal_check.py", "--mode", self.mode],
+                           cwd=ROOT, check=True)
+        except Exception:
+            if ctx.stopping:
+                raise Z.Stop() from None
+            raise
+
+
 def local_speed_stages():
     """Run one at a time (each takes the whole GPU): ollama, sglang, vllm. (sglang-mtp does not fit 24 GB:
     local_speed.py.)"""
@@ -2050,7 +2079,8 @@ def final_stages(limit=None):
     cloud += later_cloud_stages()                 # the LATER cloud group: 2K kinds, then the controls (2026-12-12)
     cloud += v30k_stages()                        # vector 30K, every question set: LAST of everything (2026-12-06)
     return (out + local + cloud + paper1_stages()  # paper 1's revision table: local GPU, after Graphiti (2026-12-12)
-            + local_speed_stages())               # P20's backend: the 20-question speed test (2026-12-13)
+            + local_speed_stages()                # P20's backend: the 20-question speed test (2026-12-13)
+            + [ThermalCheck(m) for m in ("runmode", "everyday")])   # the laptop heat check (2026-12-13)
 
 
 if __name__ == "__main__":

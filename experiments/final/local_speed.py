@@ -224,6 +224,26 @@ def gpu_state():
         return {}
 
 
+def machine_state():
+    """gpu_state() plus the CPU (package temperature, average clock, turbo) and the three fans — the CPU schedules
+    every generated token, so its clock can slow a backend too (13 Dec: SGLang's scheduler held one core at 99%)."""
+    from pathlib import Path as P
+    row = gpu_state()
+    try:
+        for d in P("/sys/class/hwmon").glob("hwmon*"):
+            name = (d / "name").read_text().strip()
+            if name == "coretemp":
+                row["cpu_c"] = int((d / "temp1_input").read_text()) / 1000
+            elif name == "lenovo_wmi_other":
+                row["fans_rpm"] = [int((d / f"{f}_input").read_text()) for f in ("fan1", "fan2", "fan4")]
+        mhz = [float(x.split(":")[1]) for x in P("/proc/cpuinfo").read_text().splitlines() if x.startswith("cpu MHz")]
+        row["cpu_mhz"] = round(sum(mhz) / len(mhz)) if mhz else None
+        row["no_turbo"] = int(P("/sys/devices/system/cpu/intel_pstate/no_turbo").read_text())
+    except Exception:                                  # noqa: BLE001 — a reading is a note, never a stop
+        pass
+    return row
+
+
 def cool_down(limit=COOL_C, longest=1800):
     """Wait (up to 30 min) until the GPU is below *limit* C, so every backend starts from the same state."""
     t = time.time()
@@ -345,7 +365,7 @@ def main():
             for i, u in enumerate(todo, 1):
                 row = backend.answer(u["messages"])
                 row.update(sha=u["sha"], history=u["history"], condition=u["condition"], ask=u["ask"],
-                           chars=u["chars"], backend=args.backend, gpu_after=gpu_state())
+                           chars=u["chars"], backend=args.backend, gpu_after=machine_state())
                 f.write(json.dumps(row, ensure_ascii=False) + "\n")
                 f.flush()
                 print(f"[{i}/{len(todo)}] {u['history']} {u['condition']} {row['ended']} "
