@@ -156,9 +156,12 @@ class LocalAnswerer:
     explicit num_ctx and keep_alive (ICE manages model memory itself, not the host
     default), released by `close()`."""
 
-    def __init__(self, model=LOCAL_MODEL, num_ctx=LOCAL_NUM_CTX, host=None, post=None, think=True):
+    def __init__(self, model=LOCAL_MODEL, num_ctx=LOCAL_NUM_CTX, host=None, post=None, think=True,
+                 min_output=LOCAL_MIN_OUTPUT):
+        # think=None leaves `think` to the model's default (a model with no thinking mode refuses true AND false
+        # is meaningless); min_output is the smallest output room a prompt must leave (8,000 for thinking models)
         from src.api.config import settings
-        self.model, self.num_ctx, self.think = model, num_ctx, think
+        self.model, self.num_ctx, self.think, self.min_output = model, num_ctx, think, min_output
         self.host = (host or settings.ollama_base_url).rstrip("/")
         self._post, self._tok = post or self._http_post, None
 
@@ -183,8 +186,8 @@ class LocalAnswerer:
         # window leaves after the prompt, up to max_output_tokens, never below 8,000.
         estimate = self.estimate_tokens(messages)
         cap = min(max_output_tokens, self.num_ctx - int(estimate * FIT_MARGIN))
-        if cap < LOCAL_MIN_OUTPUT:
-            raise TooLong(f"~{estimate} prompt tokens leave {cap} < {LOCAL_MIN_OUTPUT} output in num_ctx {self.num_ctx}")
+        if cap < self.min_output:
+            raise TooLong(f"~{estimate} prompt tokens leave {cap} < {self.min_output} output in num_ctx {self.num_ctx}")
         out = self._post("/api/chat", dict(
             model=self.model, messages=messages, stream=False, think=self.think, keep_alive=LOCAL_KEEP_ALIVE,
             options=dict(num_ctx=self.num_ctx, temperature=temperature, seed=LOCAL_SEED,

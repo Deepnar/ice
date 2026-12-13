@@ -12,6 +12,10 @@ Backends
                for the window (out of memory at start, 13 Dec) — kept for a larger GPU, not in the runner
   vllm         the same INT4 build on vLLM 0.22.0 (the repo's own .venv) — P20's decided candidate (PAPERS_PENDING).
                Fits the window with a 16-bit KV cache (50,556 tokens at 0.92), so no fp8 as SGLang needs (13 Dec)
+  ollama-coder `qwen3-coder:30b-a3b-q4_K_M` (MoE, 3B active) through the same LocalAnswerer, a different model on
+               FINAL's settings. It has NO thinking mode (Ollama refuses think=true: "does not support thinking"), so
+               `think` is left unset — the model's default (maintainer, 13 Dec). Window 40,960 from the measured
+               prompt sizes (CODER_CTX), which fits the GPU whole; every row records Ollama's CPU/GPU split
 
 Each backend writes logs/final-run-main/local-speed/<backend>.jsonl, one row per prompt (wall seconds, prompt and
 output tokens, thinking length, how it ended), and resumes from it. The answers are kept so their quality can be
@@ -39,7 +43,12 @@ UNITS = ROOT / "logs" / "final-run-main"
 CONDITIONS = ("full_default", "bare_vector")
 HISTORIES = ("S1", "S3", "S5", "S7", "S9", "A", "B", "LAP", "ICE2", "SW")   # synthetic and private, mixed
 N = 20
-BACKENDS = ("ollama", "sglang", "sglang-mtp", "vllm")
+BACKENDS = ("ollama", "sglang", "sglang-mtp", "vllm", "ollama-coder")
+CODER = "qwen3-coder:30b-a3b-q4_K_M"
+# The coder's window from MEASURED token counts, not 49,152: the 20 prompts' largest is 35,837 tokens in its own
+# (Qwen3) tokenizer, and with no thinking its answers are short — 40,960 leaves ~3,300 for the largest answer and
+# fits the GPU whole (100% GPU, 22.6 GB; at 49,152 Ollama spilled 3% onto the CPU), 13 Dec.
+CODER_CTX, CODER_MIN_OUTPUT = 40_960, 2_048
 INT4 = "RedHatAI/Qwen3.8-27B-INT4"
 JUDGE_PY = Path(os.environ.get("SGLANG_PY", Path.home() / "Programs/sglang-judge/bin/python"))
 PORT = 8006
@@ -181,9 +190,9 @@ class VLLM(SGLang):
 
 
 class Ollama:
-    def __init__(self):
+    def __init__(self, model=None, think=True, **window):
         from experiments.z2.answers import LocalAnswerer
-        self.a = LocalAnswerer()
+        self.a = LocalAnswerer(**(dict(model=model) if model else {}), think=think, **window)
 
     def start(self):
         busy = subprocess.run(["pgrep", "-f", "experiments/z4/run_z4.py run"], capture_output=True, text=True)
@@ -261,6 +270,18 @@ def free_the_gpu():
             subprocess.run(["ollama", "stop", line.split()[0]], capture_output=True)
             print(f"unloaded {line.split()[0]} from Ollama", flush=True)
     time.sleep(5)
+
+
+def ollama_split():
+    """Ollama's PROCESSOR column for the loaded model ("100% GPU", "3%/97% CPU/GPU") — a model that spills onto the
+    CPU is slower for that reason, not the model's."""
+    try:
+        lines = subprocess.run(["ollama", "ps"], capture_output=True, text=True, timeout=20).stdout.splitlines()
+        head, row = lines[0], lines[1]
+        start = head.index("PROCESSOR")
+        return row[start:head.index("CONTEXT")].strip() if "CONTEXT" in head else row[start:].split("  ")[0].strip()
+    except Exception:                                  # noqa: BLE001 — a reading is a note, never a stop
+        return None
 
 
 def done(backend, out_dir=None):
@@ -355,7 +376,8 @@ def main():
     if not todo:
         print(json.dumps(summary(args.backend)))
         return 0
-    backend = (Ollama() if args.backend == "ollama" else VLLM() if args.backend == "vllm"
+    backend = (Ollama() if args.backend == "ollama" else Ollama(model=CODER, think=None, num_ctx=CODER_CTX, min_output=CODER_MIN_OUTPUT)
+               if args.backend == "ollama-coder" else VLLM() if args.backend == "vllm"
                else SGLang(mtp=args.backend == "sglang-mtp"))
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
     cool_down()
@@ -366,6 +388,8 @@ def main():
                 row = backend.answer(u["messages"])
                 row.update(sha=u["sha"], history=u["history"], condition=u["condition"], ask=u["ask"],
                            chars=u["chars"], backend=args.backend, gpu_after=machine_state())
+                if isinstance(backend, Ollama):
+                    row["ollama_split"] = ollama_split()
                 f.write(json.dumps(row, ensure_ascii=False) + "\n")
                 f.flush()
                 print(f"[{i}/{len(todo)}] {u['history']} {u['condition']} {row['ended']} "

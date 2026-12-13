@@ -1057,9 +1057,9 @@ class ThermalCheck(Z.Stage):
 
 
 def local_speed_stages():
-    """Run one at a time (each takes the whole GPU): ollama, sglang, vllm. (sglang-mtp does not fit 24 GB:
-    local_speed.py.)"""
-    return [LocalSpeed(b) for b in ("ollama", "sglang", "vllm")]
+    """Run one at a time (each takes the whole GPU): ollama, sglang, vllm, then ollama-coder (Qwen3-Coder 30B-A3B,
+    no thinking mode; maintainer 13 Dec). (sglang-mtp does not fit 24 GB: local_speed.py.)"""
+    return [LocalSpeed(b) for b in ("ollama", "sglang", "vllm", "ollama-coder")]
 
 
 def later_cloud_stages():
