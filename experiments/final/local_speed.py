@@ -16,6 +16,12 @@ Backends
                FINAL's settings. It has NO thinking mode (Ollama refuses think=true: "does not support thinking"), so
                `think` is left unset — the model's default (maintainer, 13 Dec). Window 40,960 from the measured
                prompt sizes (CODER_CTX), which fits the GPU whole; every row records Ollama's CPU/GPU split
+  ollama-inkling `inkling-2-mini:26b-a5b` (Thinking Machines, 26B MoE, 5.4B active, looped layers, IQ4_NL, built-in
+               draft model), thinking on — identical to its default level "high" (unset/true/"high" gave the same
+               output, 13 Dec). FINAL's 49,152 window, measured: the largest of the 20 is 35,982 of its tokens and fits
+               100% GPU at 23.15 of 24.0 GB; 65,536 ran out of memory (Ollama cannot size the draft model). Ollama >= 0.40.18
+  ollama-0.40  `qwen3.8:27b` again, unchanged settings, on Ollama 0.40.22 + NVIDIA 620.85.02 (13 Dec update) — the
+               `ollama` row ran on Ollama 0.32.13 + 620.73.04, so a new model is compared on the same stack
 
 Each backend writes logs/final-run-main/local-speed/<backend>.jsonl, one row per prompt (wall seconds, prompt and
 output tokens, thinking length, how it ended), and resumes from it. The answers are kept so their quality can be
@@ -43,12 +49,20 @@ UNITS = ROOT / "logs" / "final-run-main"
 CONDITIONS = ("full_default", "bare_vector")
 HISTORIES = ("S1", "S3", "S5", "S7", "S9", "A", "B", "LAP", "ICE2", "SW")   # synthetic and private, mixed
 N = 20
-BACKENDS = ("ollama", "sglang", "sglang-mtp", "vllm", "ollama-coder")
+BACKENDS = ("ollama", "sglang", "sglang-mtp", "vllm", "ollama-coder", "ollama-inkling", "ollama-0.40")
 CODER = "qwen3-coder:30b-a3b-q4_K_M"
 # The coder's window from MEASURED token counts, not 49,152: the 20 prompts' largest is 35,837 tokens in its own
 # (Qwen3) tokenizer, and with no thinking its answers are short — 40,960 leaves ~3,300 for the largest answer and
 # fits the GPU whole (100% GPU, 22.6 GB; at 49,152 Ollama spilled 3% onto the CPU), 13 Dec.
 CODER_CTX, CODER_MIN_OUTPUT = 40_960, 2_048
+INKLING = "inkling-2-mini:26b-a5b"
+# backend → LocalAnswerer arguments (model, think, window, output floor); absent keys keep FINAL's defaults
+OLLAMA_RUNS = {
+    "ollama": {},
+    "ollama-0.40": {},
+    "ollama-coder": dict(model=CODER, think=None, num_ctx=CODER_CTX, min_output=CODER_MIN_OUTPUT),
+    "ollama-inkling": dict(model=INKLING, think=True),
+}
 INT4 = "RedHatAI/Qwen3.8-27B-INT4"
 JUDGE_PY = Path(os.environ.get("SGLANG_PY", Path.home() / "Programs/sglang-judge/bin/python"))
 PORT = 8006
@@ -376,8 +390,7 @@ def main():
     if not todo:
         print(json.dumps(summary(args.backend)))
         return 0
-    backend = (Ollama() if args.backend == "ollama" else Ollama(model=CODER, think=None, num_ctx=CODER_CTX, min_output=CODER_MIN_OUTPUT)
-               if args.backend == "ollama-coder" else VLLM() if args.backend == "vllm"
+    backend = (Ollama(**OLLAMA_RUNS[args.backend]) if args.backend in OLLAMA_RUNS else VLLM() if args.backend == "vllm"
                else SGLang(mtp=args.backend == "sglang-mtp"))
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
     cool_down()
