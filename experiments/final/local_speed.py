@@ -237,15 +237,70 @@ def summary(backend, out_dir=None):
                 mean_output_tok_s=round(sum(tps) / len(tps), 1) if tps else None)
 
 
+def sheet(out_dir):
+    """compare.md + compare.json in *out_dir*: per prompt, what FINAL's judge is given (experiments/z2/grade.py:
+    QUESTION, REQUIRED, SOURCES with the replay clock's dates, SUPERSEDED, EXPECT_ABSTENTION), FINAL's own verdict on
+    its cloud answer to the same question (grade-<h>/grades.json: grade, outdated, invented — what papers 2/3
+    report as M1/M2), then every backend's answer. For reading the answers under grade-2's rules; private text
+    (logs/ is gitignored)."""
+    import re
+    from experiments.final import run_final as F
+    from experiments.z2 import grade as G
+    from experiments.z2.ledger import load_history
+    rows = {b: done(b, out_dir) for b in BACKENDS}
+    keys_of, dates_of, items, lines = {}, {}, [], []
+    for n, u in enumerate(pick_units(out_dir=OUT_DIR), 1):
+        h, cond, ask = u["history"], u["condition"], u["ask"]
+        if h not in keys_of:
+            q = F.references(h)["questions"]
+            if q[0] == "--occurrences":
+                keys_of[h] = G.fill_quotes(json.loads((ROOT / q[1]).read_text()), load_history(h))
+            else:
+                keys_of[h] = json.loads((ROOT / q[1] / h / "occurrences.json").read_text())
+            dates_of[h] = G.turn_dates(h)
+        occ = {f"{o['family']}@{o['checkpoint_turn']}#{o['repeat_index']}": o for o in keys_of[h]}[ask]
+        ref = occ["reference"]
+        unit = next(x for x in map(lambda p: json.loads(p.read_text()),
+                                   (UNITS / f"local-read-{h}/units/{cond}").glob("*.json")) if x["ask"]["id"] == ask)
+        final = {}
+        for g in (UNITS / f"grade-{h}/grades.json", UNITS / f"grade-{h}-special/grades.json"):
+            if g.exists():
+                final = json.loads(g.read_text())["graded"].get(f"{cond}|{ask}") or final
+        item = dict(n=n, history=h, condition=cond, ask=ask, question=unit["ask"]["question"],
+                    required=ref.get("required", []), superseded=ref.get("superseded", []),
+                    expect_abstention=bool(occ.get("expected_abstention")), sources=G.sources(ref, dates_of[h]),
+                    final=dict((k, final.get(k)) for k in ("grade", "superseded_used", "invented", "abstained", "reason")),
+                    answers={b: dict((k, rows[b][u["sha"]].get(k)) for k in ("ended", "wall_s", "output_tokens", "answer"))
+                             for b in BACKENDS if u["sha"] in rows[b]})
+        items.append(item)
+        lines += [f"## {n}. {h} · {cond} · {ask}", "", f"**QUESTION** {item['question']}", "",
+                  "**REQUIRED**", *[f"- {r}" for r in item["required"]], "",
+                  f"**SUPERSEDED** {item['superseded'] or '—'} · **EXPECT_ABSTENTION** {item['expect_abstention']}", "",
+                  "**SOURCES**", *[f"- turn {c['turn']} {c['role']} {c.get('date', '')}: "
+                                   + re.sub(r"\s+", " ", c["text"] or "")[:700] for c in item["sources"]], "",
+                  f"**FINAL's verdict (cloud answer)** {item['final']}", ""]
+        for b, a in item["answers"].items():
+            lines += [f"### {b} — {a['ended']}, {a['wall_s']} s, {a['output_tokens']} tokens", "", a["answer"] or "(none)", ""]
+    (out_dir / "compare.json").write_text(json.dumps(items, ensure_ascii=False, indent=1))
+    (out_dir / "compare.md").write_text("\n".join(lines))
+    return len(items), sum(len(i["answers"]) for i in items)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--backend", choices=BACKENDS, required=True)
+    ap.add_argument("--backend", choices=BACKENDS, help="required except with --sheet")
     ap.add_argument("--summary", action="store_true", help="print every backend's summary and stop")
+    ap.add_argument("--sheet", action="store_true", help="write compare.md/json: every answer beside what the judge sees")
     ap.add_argument("--limit", type=int, help="answer only this many (a smoke test; use with --out)")
     ap.add_argument("--out", type=Path, default=OUT_DIR, help="output directory (default: the run's)")
     args = ap.parse_args()
     out_dir = args.out
+    if not args.sheet and not args.backend:
+        ap.error("--backend is required")
     out_dir.mkdir(parents=True, exist_ok=True)
+    if args.sheet:
+        print("compare sheet: %d prompts, %d answers" % sheet(out_dir))
+        return 0
     if args.summary:
         for b in BACKENDS:
             print(json.dumps(summary(b)))
