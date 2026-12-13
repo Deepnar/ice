@@ -21,6 +21,8 @@ Backends
                output, 13 Dec). FINAL's 49,152 window, measured: the largest of the 20 is 35,982 of its tokens and fits
                100% GPU at 23.15 of 24.0 GB; 65,536 ran out of memory (Ollama cannot size the draft model). Ollama >= 0.40.18
   ollama-inkling-nothink  the same with thinking OFF (think=false), everything else identical (maintainer, 13 Dec)
+  ollama-0.40-nothink  qwen3.8:27b with thinking OFF (think=false); otherwise FINAL's settings (maintainer, 13 Dec).
+               A DEPARTURE from FINAL's answerer, which thinks — measured here, not adopted
   ollama-0.40  `qwen3.8:27b` again, unchanged settings, on Ollama 0.40.22 + NVIDIA 620.85.02 (13 Dec update) — the
                `ollama` row ran on Ollama 0.32.13 + 620.73.04, so a new model is compared on the same stack
 
@@ -50,7 +52,7 @@ UNITS = ROOT / "logs" / "final-run-main"
 CONDITIONS = ("full_default", "bare_vector")
 HISTORIES = ("S1", "S3", "S5", "S7", "S9", "A", "B", "LAP", "ICE2", "SW")   # synthetic and private, mixed
 N = 20
-BACKENDS = ("ollama", "sglang", "sglang-mtp", "vllm", "ollama-coder", "ollama-inkling", "ollama-0.40", "ollama-inkling-nothink")
+BACKENDS = ("ollama", "sglang", "sglang-mtp", "vllm", "ollama-coder", "ollama-inkling", "ollama-0.40", "ollama-inkling-nothink", "ollama-0.40-nothink")
 CODER = "qwen3-coder:30b-a3b-q4_K_M"
 # The coder's window from MEASURED token counts, not 49,152: the 20 prompts' largest is 35,837 tokens in its own
 # (Qwen3) tokenizer, and with no thinking its answers are short — 40,960 leaves ~3,300 for the largest answer and
@@ -64,6 +66,7 @@ OLLAMA_RUNS = {
     "ollama-coder": dict(model=CODER, think=None, num_ctx=CODER_CTX, min_output=CODER_MIN_OUTPUT),
     "ollama-inkling": dict(model=INKLING, think=True),
     "ollama-inkling-nothink": dict(model=INKLING, think=False),
+    "ollama-0.40-nothink": dict(think=False),
 }
 INT4 = "RedHatAI/Qwen3.8-27B-INT4"
 JUDGE_PY = Path(os.environ.get("SGLANG_PY", Path.home() / "Programs/sglang-judge/bin/python"))
