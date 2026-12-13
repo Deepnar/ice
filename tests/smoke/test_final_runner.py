@@ -24,7 +24,7 @@ def test_stage_list_is_consistent():
     grades = [s for s in stages if s.key.startswith("grade-")]
     assert {"grade-B", "grade-S9", "grade-S1-repeat", "grade-BEAM500K", "grade-lmes"} <= {g.key for g in grades}
     after = {"local-ice-answers", "prep-locomo-short", "prep-locomo-zep", "prep-locomo-zep4omini", "local-read-2k", "local-2k-answers",
-             "local-speed-ollama", "local-speed-sglang"}      # P20's speed test, post-FINAL
+             "local-speed-ollama", "local-speed-sglang", "local-speed-vllm"}      # P20's speed test, post-FINAL
     last_local = max(i for i, k in enumerate(keys) if k.startswith(("prep-", "local-")) and k not in after)   # post-FINAL groups follow
     first_cloud = min(i for i, k in enumerate(keys) if not k.startswith(("prep-", "local-")))
     assert last_local < first_cloud                                          # all local, then all cloud (Z3 D13)

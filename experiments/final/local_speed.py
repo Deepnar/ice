@@ -10,6 +10,8 @@ Backends
   sglang-mtp   the same build with its MTP layer as a speculative draft (SGLang NEXTN). DOES NOT FIT 24 GB: the draft
                builds its own unquantized vocabulary layer (2.37 GB) beside the 17.65 GB of weights, leaving no room
                for the window (out of memory at start, 13 Dec) — kept for a larger GPU, not in the runner
+  vllm         the same INT4 build on vLLM 0.22.0 (the repo's own .venv) — P20's decided candidate (PAPERS_PENDING).
+               Fits the window with a 16-bit KV cache (50,556 tokens at 0.92), so no fp8 as SGLang needs (13 Dec)
 
 Each backend writes logs/final-run-main/local-speed/<backend>.jsonl, one row per prompt (wall seconds, prompt and
 output tokens, thinking length, how it ended), and resumes from it. The answers are kept so their quality can be
@@ -37,7 +39,7 @@ UNITS = ROOT / "logs" / "final-run-main"
 CONDITIONS = ("full_default", "bare_vector")
 HISTORIES = ("S1", "S3", "S5", "S7", "S9", "A", "B", "LAP", "ICE2", "SW")   # synthetic and private, mixed
 N = 20
-BACKENDS = ("ollama", "sglang", "sglang-mtp")
+BACKENDS = ("ollama", "sglang", "sglang-mtp", "vllm")
 INT4 = "RedHatAI/Qwen3.8-27B-INT4"
 JUDGE_PY = Path(os.environ.get("SGLANG_PY", Path.home() / "Programs/sglang-judge/bin/python"))
 PORT = 8006
@@ -57,6 +59,12 @@ SERVER = [str(JUDGE_PY), "-m", "sglang.launch_server", "--model-path", INT4, "--
           "--disable-overlap-schedule"]              # no_buffer requires it; nothing to overlap at one request
 MTP = ["--speculative-algorithm", "NEXTN", "--speculative-num-steps", "3", "--speculative-eagle-topk", "1",
        "--speculative-num-draft-tokens", "4"]
+
+
+VLLM_SERVER = [str(ROOT / ".venv/bin/python"), "-m", "vllm.entrypoints.openai.api_server", "--model", INT4,
+        "--port", str(PORT), "--host", "127.0.0.1", "--max-model-len", str(NUM_CTX), "--gpu-memory-utilization", "0.92",
+        "--max-num-seqs", "1", "--reasoning-parser", "qwen3", "--seed", "0",
+        "--limit-mm-per-prompt", json.dumps({"image": 0, "video": 0})]          # text only: no vision memory
 
 
 def pick_units(n=N, out_dir=None):
@@ -94,6 +102,14 @@ def pick_units(n=N, out_dir=None):
 
 
 class SGLang:
+    name, log_name = "SGLang", "sglang-server.log"
+
+    def command(self):
+        return SERVER + (MTP if self.mtp else [])
+
+    def body_extra(self):
+        return dict(separate_reasoning=True)
+
     def __init__(self, mtp=False):
         self.mtp, self.proc = mtp, None
         from experiments.z2.answers import LocalAnswerer
@@ -108,21 +124,21 @@ class SGLang:
 
     def start(self):
         free_the_gpu()
-        log = OUT_DIR / ("sglang-mtp-server.log" if self.mtp else "sglang-server.log")
-        print(f"starting SGLang ({INT4}{' + MTP' if self.mtp else ''}) on :{PORT}; log: {log}", flush=True)
+        log = OUT_DIR / ("sglang-mtp-server.log" if self.mtp else self.log_name)
+        print(f"starting {self.name} ({INT4}{' + MTP' if self.mtp else ''}) on :{PORT}; log: {log}", flush=True)
         with log.open("w") as f:
-            self.proc = subprocess.Popen(SERVER + (MTP if self.mtp else []), stdout=f, stderr=subprocess.STDOUT,
+            self.proc = subprocess.Popen(self.command(), stdout=f, stderr=subprocess.STDOUT,
                                          start_new_session=True)
         for _ in range(240):                          # up to 20 min (first start compiles)
             if self.proc.poll() is not None:
-                raise SystemExit(f"the SGLang server exited (code {self.proc.returncode}); last lines:\n"
+                raise SystemExit(f"the {self.name} server exited (code {self.proc.returncode}); last lines:\n"
                                  + "\n".join(log.read_text(errors="replace").splitlines()[-25:]))
             if self.up():
                 print("server ready", flush=True)
                 return
             time.sleep(5)
         self.stop()
-        raise SystemExit("the SGLang server did not answer in 20 min")
+        raise SystemExit(f"the {self.name} server did not answer in 20 min")
 
     def stop(self):
         if self.proc is not None and self.proc.poll() is None:
@@ -139,7 +155,7 @@ class SGLang:
         if cap < 8_000:
             return dict(ended="too_long", prompt_estimate=estimate)
         body = dict(model=INT4, messages=messages, temperature=0, seed=0, max_tokens=cap,
-                    chat_template_kwargs=dict(enable_thinking=True), separate_reasoning=True)
+                    chat_template_kwargs=dict(enable_thinking=True), **self.body_extra())
         req = urllib.request.Request(f"http://127.0.0.1:{PORT}/v1/chat/completions", json.dumps(body).encode(),
                                      {"Content-Type": "application/json"})
         t = time.time()
@@ -150,7 +166,18 @@ class SGLang:
         msg = choice.get("message") or {}
         return dict(ended=choice.get("finish_reason"), wall_s=round(wall, 2), output_cap=cap,
                     prompt_tokens=usage.get("prompt_tokens"), output_tokens=usage.get("completion_tokens"),
-                    thinking_chars=len(msg.get("reasoning_content") or ""), answer=(msg.get("content") or "").strip())
+                    thinking_chars=len(msg.get("reasoning_content") or msg.get("reasoning") or ""), answer=(msg.get("content") or "").strip())
+
+
+class VLLM(SGLang):
+    """The same server handling; vLLM's command, and its reasoning parser separates thinking by itself."""
+    name, log_name = "vLLM", "vllm-server.log"
+
+    def command(self):
+        return VLLM_SERVER
+
+    def body_extra(self):
+        return {}
 
 
 class Ollama:
@@ -230,7 +257,8 @@ def main():
     if not todo:
         print(json.dumps(summary(args.backend)))
         return 0
-    backend = Ollama() if args.backend == "ollama" else SGLang(mtp=args.backend == "sglang-mtp")
+    backend = (Ollama() if args.backend == "ollama" else VLLM() if args.backend == "vllm"
+               else SGLang(mtp=args.backend == "sglang-mtp"))
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
     backend.start()
     try:
