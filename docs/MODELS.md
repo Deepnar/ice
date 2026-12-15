@@ -213,6 +213,12 @@ and predates it. Corrected 2026-08-17.
 |---|---|
 | `RedHatAI/Qwen3.8-27B-INT4` (W4A16, compressed-tensors) | **loads and answers**, thinking on: 17.65 GB weights. A 49,152-token window fits only with fp8 KV, no prefill CUDA graph, and the linear-attention state cache unbuffered at 3 slots (pool 63,489 tokens; flags and the three failed starts: `experiments/final/local_speed.py`). One prompt: 19.7 s vs Ollama Q4_K_M 29.4 s. **MTP draft does not fit**: it adds an unquantized 2.37 GB vocabulary layer → out of memory at start. | Full 20-prompt test (runmode, 87 °C): writes ~29 tok/s vs Ollama Q4_K_M ~40 and ~37% more tokens → 1,594 s vs ~1,240 s; quality equal (hand grade-2 12/4/4). Not chosen. |
 
+**Ollama (0.40.22) — P20's local answerer, chosen 2026-12-13:**
+
+| model | verdict |
+|---|---|
+| `hf.co/unsloth/Qwen3.6-35B-A3B-GGUF:UD-IQ4_XS` (MoE, thinking off) | **in use: P20** (ICE + plain vector, 19 histories). 20 prompts in 213 s one at a time, 171 s with two in flight, against 730 s for `qwen3.8:27b` with thinking off; faithful to its payload 15 / partly 4 / not 1 of 20. Needs most of the GPU at a 49,152 window. |
+
 **Rejected — do not re-pick:**
 
 | model | verdict |

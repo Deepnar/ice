@@ -10149,3 +10149,16 @@ fp8 KV cache, no prefill CUDA graph, overlap off and the `no_buffer` mamba cache
     workers start (2dd3fb0). Hand check of 16 (8 ICE, 8 vector) against their own payloads: every specific faithful
     (pool size 30 superseding 20, HLX utf-8 → utf-8-sig between checkpoints, the 12-carrier rule word for word),
     never-said questions abstained. Full run: `logs/run-commands/17-p20-full.sh`, ~23 GPU h for the remaining 6,200.
+
+## 2026-12-15 — P20 answered: ICE and plain vector through a local Qwen3.6 35B-A3B, 19 histories (v3)
+
+The full run of the answerer chosen on 13 Dec (entry above): `hf.co/unsloth/Qwen3.6-35B-A3B-GGUF:UD-IQ4_XS`, thinking
+off, temperature 0, seed 0, window 49,152, output cap 16,000, two answers in flight, Ollama 0.40.22 (q4_0 KV cache).
+FINAL's own saved prompts, `full_default` + `bare_vector`: the 13 `LOCAL_RUN` histories and the six people. Runner
+stages `p20-answers-<history>`, 13 Dec 21:58 → 15 Dec 10:52.
+
+- **6,337 distinct prompts: 6,276 complete, 52 refused as too long, 9 runaways** that reached the output cap.
+- **The window does not hold every prompt** with 8,000 tokens kept for the answer (an earlier note said it did; that came
+  from the ICE-only Nemotron run). Refused: STUDENT 27, S9 13, CIRCUIT 6, STORY 4, S4 1, NOVEL 1; each leaves ≥ 6,344.
+- **Still to run:** the 52 asked again with a 6,000 floor (`p20-refit`; P20's answers: median 224 tokens, p99 2,260; the
+  answer's metadata records `min_output`), then Muse 1.3 verdicts only (`p20-grade`). No score exists yet.
