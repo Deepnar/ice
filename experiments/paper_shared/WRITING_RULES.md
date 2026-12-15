@@ -84,3 +84,7 @@ gate" (docs/PUBLISHING.md).
 
   The same questions, in plain words, are what researchers are asked for after v1 — framing and
   direction, numbers that look off, what is confusing, missing breakdowns — never "proofreading".
+- **R13 (maintainer, 2026-12-15) A full rewrite, not an update.** When the results behind a paper change, refreshing the number
+  fields and adding tables is not enough: a field can fill in correctly inside a sentence that is no longer true. Every sentence,
+  table, caption, citation and appendix of both papers is checked against the current results and marked keep, rewrite or cut;
+  the abstract, introduction, results, limitations and conclusion are written fresh. A paper is done when every section is marked.
