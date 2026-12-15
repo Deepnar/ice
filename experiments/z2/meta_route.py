@@ -45,6 +45,7 @@ INR_PER_USD = 92.3          # 15 Dec 2026
 STOP_AT = dt.datetime(2026, 12, 16, 15, 55, tzinfo=dt.timezone.utc)      # 21:25 India time
 RPM = {"meta": (140, 140), "openrouter": (120, 600)}      # (start, most) a minute per model; Meta allows 150
 WAITS = (5, 10, 20, 40, 60)
+EMPTY_TRIES = 4             # an empty reply without a token count is asked again this often, then kept as it came
 
 
 def route():
@@ -191,7 +192,7 @@ def guarded(real, model, *, ledger=None, sleep=time.sleep, now=lambda: dt.dateti
     def generate(messages, **kwargs):
         chars = sum(len(str(m.get("content") or "")) for m in messages)
         worst = ((chars + 500) * PRICES[model][0] + int(kwargs["max_output_tokens"]) * PRICES[model][1]) / 1e6
-        refused = 0
+        refused = empty = 0
         while True:
             answered = None
             if now() >= STOP_AT:
@@ -211,7 +212,12 @@ def guarded(real, model, *, ledger=None, sleep=time.sleep, now=lambda: dt.dateti
                 served = (result.usage or {}).get("served_model")
                 if served and "contributor" not in served:
                     ledger.stop(f"Meta served {served}, not {model}: it may cost more")
-                return result
+                if (result.text or "").strip() or result.usage or empty == EMPTY_TRIES:
+                    return result
+                empty += 1                                # "completed" with no text and no tokens: nothing was answered
+                pause = 5 * empty
+                print(f"WARNING: {model} sent an empty reply without tokens (try {empty}); asking again",
+                      file=sys.stderr, flush=True)
             except CloudCompletionError as exc:
                 known = cost(model, (exc.receipt or {}).get("usage"))
                 paid = worst if known is None else known

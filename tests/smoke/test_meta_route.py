@@ -172,6 +172,13 @@ def test_the_pace_rises_with_answers_to_its_ceiling(tmp_path, monkeypatch):
         assert book.read()["rpm"][MODEL] == top
 
 
+def test_an_empty_reply_without_tokens_is_asked_again(tmp_path):
+    replies = [SimpleNamespace(text="", usage=None), reply(), SimpleNamespace(text="", usage=dict(input_tokens=1, output_tokens=1))]
+    book, generate = call(lambda m, **k: replies.pop(0), tmp_path)
+    assert generate(ASK, max_output_tokens=10).text == "ok" and book.read()["calls"] == 2
+    assert generate(ASK, max_output_tokens=10).text == "" and not replies         # the model's own empty answer stands
+
+
 def test_the_memory_systems_verdicts_are_their_own_stages(tmp_path):
     from experiments.z4 import run_z4
     stages = {s.key: s for s in run_z4.z4_verdict_stages()}
