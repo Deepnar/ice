@@ -471,6 +471,73 @@ def p20_answer_stages():
     return answers              # one stage per history, not a Group: --only p20-answers-<h> runs one history
 
 
+P20_LONG = ("S4", "NOVEL", "STORY", "CIRCUIT", "S9", "STUDENT")      # the histories with prompts refused as too long
+P20_FLOOR = 6_000
+
+
+class P20Refit(Z.Answers):
+    """P20's 52 prompts refused because fewer than 8,000 output tokens were left, asked again with a 6,000 floor into
+    the same answers folder (maintainer, 15 Dec: "at the end"). Each leaves at least 6,344; P20's answers: p99 2,260
+    tokens. Whole prompts, same model and settings; the new row replaces the refusal."""
+
+    def __init__(self, history):
+        super().__init__(history, key=f"p20-refit-{history}", title=f"P20 too-long prompts asked again {history} (local GPU)",
+                         units_key=f"local-read-{history}", needs=(f"p20-answers-{history}",), planned=0,
+                         answerer=P20_ANSWERER, conditions=("full_default", "bare_vector"))
+
+    def out(self, ctx):
+        return ctx.dir / f"p20-answers-{self.history}"
+
+    def asked(self, ctx):
+        """(prompts ever refused under the larger floor, those still refused)."""
+        path, ever, last = self.out(ctx) / "answers.jsonl", set(), {}
+        for line in path.read_text().splitlines() if path.exists() else []:
+            row = json.loads(line)
+            last[row["prompt_sha256"]] = old = row["finish"] == "too_long" and \
+                (row["answerer"].get("min_output") or 8_000) > P20_FLOOR
+            if old:
+                ever.add(row["prompt_sha256"])
+        return len(ever), sum(last.values())
+
+    def total(self, ctx):
+        return self.asked(ctx)[0]
+
+    def done(self, ctx):
+        ever, left = self.asked(ctx)
+        return ever - left
+
+    def complete(self, ctx):
+        ever, left = self.asked(ctx)
+        return ever > 0 and not left
+
+    def run(self, ctx):
+        log_path = ctx.dir / f"{self.key}.log"
+
+        def attempt():
+            rc = ctx.run_child([sys.executable, "experiments/z2/answers.py", "--units", str(Z._rel(self.units(ctx))),
+                                "--out", str(Z._rel(self.out(ctx))), "--answerer", self.answerer,
+                                "--conditions", ",".join(self.conditions), "--min-output", str(P20_FLOOR)], log_path)
+            return rc, Z._tail(log_path)
+        return Z.run_with_retries(ctx, self.key, attempt, lambda: self.done(ctx), lambda: self.complete(ctx))
+
+
+def p20_grade_stages():
+    """P20 graded: Muse 1.3, verdicts only (right or wrong per question; ~$4), as ICE's Nemotron answers were
+    (grade-local-ice). After the too-long prompts are asked again, before vector 30K (maintainer, 15 Dec). The six
+    people are graded against FINAL's keys for them (occurrences-union), as their cloud answers were."""
+    def refs(h):
+        if h not in REAL:
+            return None
+        return dict(questions=["--occurrences", str(Z._rel(ROOT / f"logs/final-fourpoint/{h}/occurrences-union.json"))],
+                    ledger=["--ledger", f"logs/final-questions/{h}/ledger.json", "--changes", f"logs/final-questions/{h}/changes.json"])
+    refit = Group("p20-refit", "P20: prompts refused as too long, asked again (local GPU, Qwen3.6)",
+                  [P20Refit(h) for h in P20_LONG], "answers", needs=tuple(f"p20-answers-{h}" for h in P20_LONG))
+    grades = [grade_stage(h, answers_dir=f"p20-answers-{h}", key=f"grade-p20-{h}", verdicts_only=True, replay=False,
+                          needs=(f"p20-answers-{h}",), refs=refs(h)) for h in P20_RUN]
+    return [refit, Group("p20-grade", "LATER: P20 (ICE + vector, local answers) graded by Muse 1.3, verdicts only (cloud, Go)",
+                         grades, "calls", needs=("p20-refit", *(f"p20-answers-{h}" for h in P20_RUN)))]
+
+
 def local_2k_stages(replays, asks_of):
     """ICE at a 2K memory budget, answered locally (maintainer 2026-12-02; post-FINAL, exploratory; pre-
     registration revision 25; ROADMAP local-2k): every LSREP history read again at `full_b2000` (ICE as it
@@ -2109,6 +2176,7 @@ def final_stages(limit=None):
     return (out + local + cloud + paper1_stages()  # paper 1's revision table: local GPU, after Graphiti (2026-12-12)
             + local_speed_stages()                # P20's backend: the 20-question speed test (2026-12-13)
             + p20_answer_stages()                 # P20's answers, after the speed test chose the answerer
+            + p20_grade_stages()                  # P20's too-long prompts again (local), then its grades (cloud, LATER)
             + [ThermalCheck(m) for m in ("runmode", "everyday")])   # the laptop heat check (2026-12-13)
 
 

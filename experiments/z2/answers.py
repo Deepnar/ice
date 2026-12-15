@@ -103,8 +103,10 @@ class MixedAnswerers(Exception):
 class Store:
     """answers.jsonl: one row per prompt; thread-safe appends."""
 
-    def __init__(self, path):
-        self.path, self.rows, self.lock = path, {}, threading.Lock()
+    def __init__(self, path, refit=None):
+        # refit: prompts refused as too long under a larger output floor than this are asked again (P20's 52, 15 Dec);
+        # the new row follows the old one and, being the later, is the prompt's answer for every reader
+        self.path, self.rows, self.lock, self.refit = path, {}, threading.Lock(), refit
         if path.exists():
             from experiments.z2.ledger_merge import complete_lines
             for line in complete_lines(path):           # a last line cut by a stop is skipped, answered again
@@ -113,7 +115,14 @@ class Store:
         self.errors_path = path.with_name("answer-errors.json")
         self.errors = json.loads(self.errors_path.read_text()) if self.errors_path.exists() else {}
 
+    def reopened(self, sha):
+        row = self.rows.get(sha) or {}
+        return self.refit is not None and row.get("finish") == "too_long" \
+            and ((row.get("answerer") or {}).get("min_output") or LOCAL_MIN_OUTPUT) > self.refit
+
     def settled(self, sha):
+        if self.reopened(sha):
+            return self.errors.get(sha, {}).get("n", 0) >= MAX_ERRORS
         return sha in self.rows or self.errors.get(sha, {}).get("n", 0) >= MAX_ERRORS
 
     def add(self, row):
@@ -291,10 +300,10 @@ def answer_one(generate, messages, sha, *, say=print, sleep=time.sleep, reload_e
 
 
 def run(units_dir, out, *, generate, meta, say=print, reload_env=None, workers=1, pace=False,
-        output_tokens=OUTPUT_TOKENS["local"], conditions=None, checkpoints=None, reuse=()):
+        output_tokens=OUTPUT_TOKENS["local"], conditions=None, checkpoints=None, reuse=(), refit=None):
     from concurrent.futures import ThreadPoolExecutor
     out.mkdir(parents=True, exist_ok=True)
-    store = Store(out / "answers.jsonl")
+    store = Store(out / "answers.jsonl", refit=refit)
     saved = {(r.get("answerer") or {}).get("model") for r in store.rows.values()}
     if saved - {meta.get("model")}:
         raise MixedAnswerers(f"{out / 'answers.jsonl'} holds answers from {sorted(map(str, saved))}; "
@@ -424,6 +433,9 @@ def main() -> int:
                         help="muse12 (D6d, default) | local | local:<ollama model> | local-nothink:<ollama model> "
                              "| luna | cloud:<role> "
                              "(FINAL's cloud-answerer subset)")
+    parser.add_argument("--min-output", type=int,
+                        help="local answerers: the smallest output room a prompt must leave (default 8,000); prompts already "
+                             "refused as too long under a larger one are asked again")
     args = parser.parse_args()
     if not args.out.resolve().is_relative_to((ROOT / "logs").resolve()):
         raise ValueError("answers are private: keep them under logs/")
@@ -446,15 +458,16 @@ def main() -> int:
         # ICE_ANSWER_WORKERS applies here too (P20, 13 Dec: Ollama holds 4 slots, so 2 answers in flight is a
         # measured choice, not a default) — recorded in the answers' metadata, since lanes change the arithmetic
         kind, _, model = args.answerer.partition(":")
-        answerer = LocalAnswerer(model=model, think=kind != "local-nothink") if model else LocalAnswerer()
+        floor = dict(min_output=args.min_output) if args.min_output else {}
+        answerer = LocalAnswerer(model=model, think=kind != "local-nothink", **floor) if model else LocalAnswerer(**floor)
         workers = worker_override(WORKERS["local"])
         # load the prompt tokenizer once, before the workers share it: two workers importing transformers at the same
         # moment raised "cannot import name 'AutoTokenizer'" (P20 S3, 13 Dec — 1 of 148, retried by the runner)
         answerer.estimate_tokens([{"role": "user", "content": "warm-up"}])
         try:
             status = run(args.units, args.out, generate=answerer.generate,
-                         meta=dict(answerer.metadata(), output_tokens=OUTPUT_TOKENS["local"], lanes=workers),
-                         workers=workers, output_tokens=OUTPUT_TOKENS["local"],
+                         meta=dict(answerer.metadata(), output_tokens=OUTPUT_TOKENS["local"], lanes=workers, **floor),
+                         refit=args.min_output, workers=workers, output_tokens=OUTPUT_TOKENS["local"],
                          conditions=args.conditions.split(",") if args.conditions else None,
                          checkpoints=set(args.checkpoints.split(",")) if args.checkpoints else None)
         finally:

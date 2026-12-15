@@ -1,6 +1,8 @@
 """FINAL runner: every stage key is unique, every prerequisite is a real top-level stage,
 each dataset reads under its preset, and BEAM groups chain replay -> read -> answers."""
 
+import json
+
 from experiments.final import run_final as F
 
 
@@ -243,3 +245,19 @@ def test_local_lanes_draw_one_meter_and_keep_the_lanes_output_in_files(tmp_path,
     assert "stage local-replay-B" in last and "stage local-replay-S1" in last and "lanes finished" in last
     assert last.count("[       done]") == 2                       # both lanes' stages, merged
     assert json.loads((run / "state.json").read_text())["stages"]["local-replay-B"]["status"] == "pending"  # never written
+
+
+def test_p20_is_graded_after_its_too_long_prompts_are_asked_again(tmp_path):
+    stages = {s.key: s for s in F.final_stages()}
+    refit, grade = stages["p20-refit"], stages["p20-grade"]
+    assert "p20-refit" in grade.needs and [m.key for m in grade.members] == [f"grade-p20-{h}" for h in F.P20_RUN]
+    ctx = type("C", (), {"dir": tmp_path})()
+    stage = next(m for m in refit.members if m.history == "S4")
+    folder = tmp_path / "p20-answers-S4"
+    folder.mkdir()
+    row = lambda sha, finish, **a: json.dumps(dict(prompt_sha256=sha, finish=finish, answerer=a)) + "\n"
+    (folder / "answers.jsonl").write_text(row("a", "complete") + row("b", "too_long"))
+    assert (stage.total(ctx), stage.done(ctx), stage.complete(ctx)) == (1, 0, False)
+    with (folder / "answers.jsonl").open("a") as f:
+        f.write(row("b", "complete", min_output=F.P20_FLOOR))
+    assert (stage.total(ctx), stage.done(ctx), stage.complete(ctx)) == (1, 1, True)

@@ -203,3 +203,19 @@ def test_identical_prompts_already_answered_by_the_same_answerer_are_reused(tmp_
     A.run(src, tmp_path / "other-cap", generate=gen, meta=dict(meta, output_tokens=4000), say=lambda *_: None,
           reuse=[tmp_path / "z2-answers"])
     assert len(calls) == 2                                              # a different cap is never reused
+
+
+def test_a_prompt_refused_as_too_long_is_asked_again_only_under_a_smaller_floor(tmp_path):
+    """P20's 52 (15 Dec 2026): the refusal is final for the run that made it, reopened by --min-output, then settled."""
+    path = tmp_path / "answers.jsonl"
+    rows = [dict(prompt_sha256="long", finish="too_long", answerer=dict(model="m")),
+            dict(prompt_sha256="short", finish="complete", answerer=dict(model="m"))]
+    path.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    assert A.Store(path).settled("long")
+    store = A.Store(path, refit=6_000)
+    assert not store.settled("long") and store.settled("short")
+    store.add(dict(prompt_sha256="long", finish="complete", text="x", answerer=dict(model="m", min_output=6_000)))
+    assert store.settled("long") and A.Store(path, refit=6_000).rows["long"]["finish"] == "complete"
+    again = A.Store(path, refit=6_000)                        # refused under the smaller floor too: final
+    again.add(dict(prompt_sha256="long", finish="too_long", answerer=dict(model="m", min_output=6_000)))
+    assert again.settled("long")
