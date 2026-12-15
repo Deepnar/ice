@@ -10193,8 +10193,8 @@ private 233 / 106, synthetic 143 / 98). ACC: ICE 60.6, dated vector 50.8 (+9.5 [
 
 **Four points, the six (families introduced by then; ICE / vector / long context):** 25% 67.1 / 60.0 / 69.7 · 50% 66.7 / 54.0 /
 53.0 · 75% 60.1 / 47.9 / 37.4 · 100% 55.9 / 47.7 / 32.1. The families introduced by 25%, followed: ICE 67.1 → 74.3 → 72.5 →
-67.2, vector 60.0 → 57.1 → 56.5 → 58.2, long context 69.7 → 48.6 → 21.7 → 20.9. From 75% to 100% ICE loses 32 right answers
-and regains 22 (vector 10 and 16); families introduced by 50% end at 58.3 against vector's 55.6 (+2.8 [−4.9, +11.1]).
+67.2, vector 60.0 → 58.0 → 57.4 → 59.1, long context 69.7 → 48.6 → 21.7 → 20.9. From 75% to 100% ICE loses 32 right answers
+and regains 22 (vector 10 and 16); families introduced by 50% end at 58.0 against vector's 55.2 (paired: +2.8 [−4.9, +11.1]).
 
 **P1 (registered: strict score M2 = right with nothing invented, at least 100 out-of-window pairs; FINAL had 20 synthetic and
 59 private, so it was not tested).** With the added asks it can be read, as an addition made after FINAL's results: all 19
