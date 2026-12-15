@@ -53,7 +53,7 @@ POLICY = "ice-z2-runner-1"
 BACKOFF = (60, 120, 300)            # seconds between resumes of a failed stage process
 STRIKES = 3                         # failures in a row without progress → stuck
 MIN_FREE_GB = 10
-TTY_REFRESH, LOG_REFRESH = 10, 300  # meter refresh: terminal / non-terminal (seconds)
+TTY_REFRESH, LOG_REFRESH = 10, int(os.environ.get("ICE_METER_SECONDS", "300"))  # meter refresh: terminal / log (s)
 
 
 # ── run context ─────────────────────────────────────────────────────────────
