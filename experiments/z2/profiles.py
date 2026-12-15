@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from experiments.lme.cloud_provider import PROFILES, ProviderProfile
+from experiments.z2 import meta_route
 
 
 def _go(name, model):
@@ -99,6 +100,8 @@ def profile(role):
         model = role.split(":", 1)[1]
         return ProviderProfile(name=f"ollama-{model}", endpoint="chat_completions", model=model,
                                base_url=os.environ.get("OLLAMA_OPENAI_BASE", "http://localhost:11434/v1"))
+    if role in meta_route.MODELS and meta_route.on():      # ICE_MUSE_ROUTE=meta: the same model, from Meta directly
+        return meta_route.profile(role)
     return Z2_PROFILES[role]
 
 
@@ -225,6 +228,8 @@ def _key_lines(path):
 def cloud_key_count(path=None):
     """How many cloud keys .env holds now (at least 1: a run with none fails on its first call)."""
     from experiments.lme.cloud_provider import MAIN_ENV
+    if path is None and meta_route.on():
+        return 1                                  # Meta's limits are per account, not per key
     return max(1, len(_key_lines(path or MAIN_ENV)))
 
 
@@ -460,7 +465,9 @@ def _free_guard(gen, role):
 def generator(role):
     from experiments.lme.cloud_provider import load_selected_env
     load_selected_env()
-    if profile(role).api_key_env == "PROBE_API_KEY":
+    if role in meta_route.MODELS and meta_route.on():
+        gen = meta_route.generator(role)
+    elif profile(role).api_key_env == "PROBE_API_KEY":
         gen = _Pooled(role, key_pool(), lambda key: _text_generator(role, key))
     else:
         gen = _text_generator(role)     # a local model: no key, no pool
