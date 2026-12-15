@@ -21,6 +21,11 @@ those introduced by the 25% point, and by the 50% point — at every later point
 regained from one point to the next; (d) prompt tokens at each point beside the history's own length there; (e) ACC at
 each point by question type, shown where a point has at least MIN_CELL families.
 
+Beside the suite tables (added 2026-12-15, with the six people's grades): ICE minus vector and long context with the
+families' interval and a sign-flip p over families — per suite, per history, per question type, and by whether the
+evidence lies inside or beyond the 256K window, the last also over all 19 histories. ACC = right; SCA = right, current
+and nothing invented (the judge's raw claim flags: the mechanical claim rule of ALL_RESULTS D3b is not applied here).
+
     union.py            writes experiments/final/results/UNION.{json,md}; a system or history not graded yet is left out and listed
 """
 import json
@@ -128,6 +133,75 @@ def suite_table(obs, keys):
     return rows
 
 
+def sign_flip(sums, flips=10_000):
+    """Two-sided p: how often families with random signs differ from 0 at least as much as seen."""
+    rng, total = random.Random(SEED), abs(sum(sums))
+    hits = sum(abs(sum(s if rng.random() < 0.5 else -s for s in sums)) >= total - 1e-9 for _ in range(flips))
+    return round((1 + hits) / (flips + 1), 4)
+
+
+def versus(obs, keys, base, measure="m1"):
+    """ICE minus *base* on the observations both answered: {pairs, families, diff, ci95, p}."""
+    pairs = defaultdict(list)
+    for k in keys:
+        if ("ICE", k) in obs and (base, k) in obs:
+            pairs[family(k)].append(obs[("ICE", k)][measure] - obs[(base, k)][measure])
+    if len(pairs) < 2:
+        return None
+    diff = lambda g: sum(sum(v) for v in g) / sum(len(v) for v in g)
+    return dict(pairs=sum(map(len, pairs.values())), families=len(pairs), diff=round(diff(list(pairs.values())), 4),
+                ci95=boot(pairs, diff), p=sign_flip([sum(v) for v in pairs.values()]))
+
+
+LED = ("ICE", "vector", "long context")
+
+
+def cut(obs, keys, measure="m1"):
+    """One row of a cut: the three systems' scores on *keys*, and ICE against the other two."""
+    score = {}
+    for s in LED:
+        v = [obs[(s, k)][measure] for k in keys if (s, k) in obs]
+        score[s] = round(sum(v) / len(v), 4) if v else None
+    return dict(observations=len(keys), families=len({family(k) for k in keys}), **score,
+                vs_vector=versus(obs, keys, "vector", measure), vs_long=versus(obs, keys, "long context", measure))
+
+
+def cuts(obs, facts, histories):
+    keys = list(facts)
+    where = lambda f: [k for k in keys if f(k)]
+    out = {"all": cut(obs, keys), "all, strict (SCA)": cut(obs, keys, "m2")}
+    for w, name in (("in", "evidence inside 256K"), ("out", "evidence beyond 256K")):
+        mine = where(lambda k: facts[k].get("window") == w)
+        if mine:
+            out[name] = cut(obs, mine)
+            out[name + ", strict (SCA)"] = cut(obs, mine, "m2")
+    out["changed facts"] = cut(obs, where(lambda k: facts[k].get("updated")))
+    out["never said"] = cut(obs, where(lambda k: facts[k].get("never_said")))
+    by_history = {h: cut(obs, where(lambda k: k.startswith(h + "|"))) for h in histories}
+    by_type = {t: cut(obs, where(lambda k: facts[k].get("type") == t))
+               for t in sorted({str(facts[k].get("type")) for k in keys})}
+    changed = where(lambda k: facts[k].get("updated"))
+    rates = {}
+    for s in LED:
+        mine, old = [obs[(s, k)] for k in keys if (s, k) in obs], [obs[(s, k)] for k in changed if (s, k) in obs]
+        if mine:
+            rates[s] = dict(invented=round(sum(bool(o["invented"]) for o in mine) / len(mine), 4),
+                            outdated_on_changed=round(sum(bool(o["outdated"]) for o in old) / len(old), 4) if old else None,
+                            tokens_per_right=round(sum(o.get("prompt_tokens") or 0 for o in mine) / max(1, sum(o["m1"] for o in mine))))
+    return dict(cuts=out, by_history=by_history, by_type=by_type, rates=rates)
+
+
+def cut_md(rows, first):
+    pc = lambda x: "—" if x is None else f"{100 * x:.1f}"
+    def d(t):
+        return "—" if not t or not t["ci95"] else \
+            f"{100 * t['diff']:+.1f} [{100 * t['ci95'][0]:+.1f}, {100 * t['ci95'][1]:+.1f}] p {t['p']:.4f}"
+    return [f"| {first} | observations | families | ICE | vector | long context | ICE − vector | ICE − long context |",
+            "|---|---|---|---|---|---|---|---|"] + \
+        [f"| {n} | {r['observations']} | {r['families']} | {pc(r['ICE'])} | {pc(r['vector'])} | {pc(r['long context'])} | "
+         f"{d(r['vs_vector'])} | {d(r['vs_long'])} |" for n, r in rows.items() if r["observations"]] + [""]
+
+
 def four_point_table(obs, histories):
     """Over the four points only: (a) ACC per point, (b) the cohorts followed, (c) kept/lost/regained, (d) tokens, (e) types."""
     out = {}
@@ -176,7 +250,9 @@ def four_point_table(obs, histories):
 
 
 def main():
-    result, md, missing = {}, ["# Full LSREP — every observation counted (revision 38)", ""], []
+    result, md, missing = {}, ["# Full LSREP — every observation counted (revision 38)", "",
+                               "Written by `experiments/final/union.py`; do not edit by hand. The combined findings are still to be written (ROADMAP, combined-findings).", ""], []
+    everything, every_fact = {}, {}
     for suite, hs in SUITES.items():
         obs, facts, miss = observations(hs)
         missing += miss
@@ -184,24 +260,49 @@ def main():
             for s in SYSTEMS:
                 if (s, key) in obs:
                     obs[(s, key)] = dict(obs[(s, key)], type=facts[key].get("type"))
-        result[suite] = dict(table=suite_table(obs, list(facts)), four_points=four_point_table(obs, hs))
+        more = cuts(obs, facts, hs)
+        result[suite] = dict(table=suite_table(obs, list(facts)), four_points=four_point_table(obs, hs), **more)
+        if not suite.startswith("S8"):
+            everything.update(obs)
+            every_fact.update(facts)
         md += [f"## {suite}", "", "| system | observations | families | ACC | 95% (families) | SCA | prompt tokens | ICE − system |",
                "|---|---|---|---|---|---|---|---|"]
         for s, r in result[suite]["table"].items():
             ci = r["acc_ci95"]
             d = r.get("ice_minus")
             interval = "—" if not ci else f"{100 * ci[0]:.1f} … {100 * ci[1]:.1f}"
-            versus = "—" if not d else f"{100 * d['diff']:+.1f} ({d['pairs']} pairs)"
+            versus_ice = "—" if not d else f"{100 * d['diff']:+.1f} ({d['pairs']} pairs)"
             md.append(f"| {s} | {r['observations']} | {r['families']} | {100 * r['acc']:.1f} | {interval} | "
-                      f"{100 * r['sca']:.1f} | {r['prompt_tokens']} | {versus} |")
+                      f"{100 * r['sca']:.1f} | {r['prompt_tokens']} | {versus_ice} |")
         md.append("")
+        md += cut_md(more["cuts"], "questions") + cut_md(more["by_history"], "history") + cut_md(more["by_type"], "question type")
+        md += ["| system | answers with something unsupported (raw flags) | outdated value on changed facts | prompt tokens per right answer |",
+               "|---|---|---|---|"]
+        md += [f"| {s} | {100 * r['invented']:.1f} | " + ("—" if r["outdated_on_changed"] is None else f"{100 * r['outdated_on_changed']:.1f}")
+               + f" | {r['tokens_per_right']} |" for s, r in more["rates"].items()]
+        md += ["", "| ACC at each point (families introduced by then) | 25% | 50% | 75% | 100% |", "|---|---|---|---|---|"]
+        for s, r in result[suite]["four_points"].items():
+            md.append(f"| {s} | " + " | ".join(f"{100 * r['acc'][p]['acc']:.1f} ({r['acc'][p]['families']})" if r["acc"][p]["acc"] is not None
+                                               else "—" for p in SHARES) + " |")
+            first = r["cohorts"]["25"]
+            md.append(f"| {s}, only the families introduced by 25% | " + " | ".join(
+                "—" if first.get(p) is None else f"{100 * first[p]:.1f}" for p in SHARES) + " |")
+        md.append("")
+    sets = {"all 19 histories": tuple(h for suite, hs in SUITES.items() if not suite.startswith("S8") for h in hs),
+            "real people (six + private)": REAL + PRIVATE}
+    result["pooled"] = {}
+    md += ["## Suites together (S8 left out)", ""]
+    for name, hs in sets.items():
+        mine = {k: f for k, f in every_fact.items() if k.split("|")[0] in hs}
+        result["pooled"][name] = cuts(everything, mine, ())["cuts"]
+        md += [f"### {name}", ""] + cut_md(result["pooled"][name], "questions")
     result["not_graded_yet"] = sorted(set(missing))
     md += ["Not graded yet (left out above):", ""] + [f"- {m}" for m in result["not_graded_yet"]]
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "UNION.json").write_text(json.dumps(result, indent=1) + "\n")
     (OUT / "UNION.md").write_text("\n".join(md) + "\n")
     print(json.dumps({k: {s: (v["observations"], v["acc"]) for s, v in r["table"].items()} for k, r in result.items()
-                      if k != "not_graded_yet"}))
+                      if k not in ("not_graded_yet", "pooled")}))
 
 
 if __name__ == "__main__":
