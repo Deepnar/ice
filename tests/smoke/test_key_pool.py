@@ -115,7 +115,7 @@ def test_a_closed_key_reopens_after_the_wait(env):
     pool, _ = pool_for(env, clock=clock)
     pool.close("PROBE_API_KEY", "key-a", "hit a usage limit")
     assert {pool.acquire()[0] for _ in range(2)} == {"PROBE_API_KEY_2"}
-    clock.t += profiles.QUOTA_WAIT
+    clock.t += profiles.KEY_PAUSE
     assert pool.acquire()[0] == "PROBE_API_KEY"
 
 
@@ -156,26 +156,39 @@ def test_identity_never_holds_a_key(env, monkeypatch):
         assert "key-a" not in repr(profiles.metadata(role))
 
 
-def test_a_key_refused_again_waits_twice_as_long_each_time(env):
+def test_a_rate_limited_key_waits_30_s_more_each_time_until_a_success(env):
     clock = Clock()
     pool, said = pool_for(env, clock=clock)
+    for wait in (30, 60, 90, 120):
+        pool.close("PROBE_API_KEY", "key-a", "hit a usage limit")
+        clock.t += wait - 1
+        assert pool.acquire()[0] == "PROBE_API_KEY_2"        # still resting
+        pool.release("PROBE_API_KEY_2")
+        clock.t += 1
+        assert pool.acquire()[0] == "PROBE_API_KEY"          # reopened: one probe call, which bounces too
+        pool.release("PROBE_API_KEY")
+        assert any(f"closed for {wait} s" in m for m in said)
+    pool.ok("PROBE_API_KEY")
     pool.close("PROBE_API_KEY", "key-a", "hit a usage limit")
-    clock.t += profiles.QUOTA_WAIT
-    assert pool.acquire()[0] == "PROBE_API_KEY"              # reopened: one probe call
-    pool.release("PROBE_API_KEY")
-    pool.close("PROBE_API_KEY", "key-a", "hit a usage limit")   # the probe bounced too
-    clock.t += profiles.QUOTA_WAIT
-    assert pool.acquire()[0] == "PROBE_API_KEY_2"            # still closed: 2x the wait this time
-    clock.t += profiles.QUOTA_WAIT
-    assert pool.acquire()[0] == "PROBE_API_KEY"
-    assert any("closed for 1200 s" in m for m in said)
+    assert "closed for 30 s" in said[-1]                     # a success starts the waits over
+
+
+def test_a_rejected_key_still_waits_ten_minutes_doubling(env):
+    clock = Clock()
+    pool, said = pool_for(env, clock=clock)
+    for wait in (600, 1200):
+        pool.close("PROBE_API_KEY", "key-a", "was rejected", rejected=True)
+        assert f"closed for {wait} s" in said[-1]
+        clock.t += wait
+        assert pool.acquire()[0] == "PROBE_API_KEY"
+        pool.release("PROBE_API_KEY")
 
 
 def test_a_reopened_key_gets_one_call_until_one_succeeds(env):
     clock = Clock()
     pool, _ = pool_for(env, per_key=3, clock=clock)
     pool.close("PROBE_API_KEY", "key-a", "hit a usage limit")
-    clock.t += profiles.QUOTA_WAIT
+    clock.t += profiles.KEY_PAUSE
     lines = [pool.acquire()[0] for _ in range(4)]
     assert lines.count("PROBE_API_KEY") == 1                 # one probe, the rest on the other key
     pool.ok("PROBE_API_KEY")
@@ -188,5 +201,5 @@ def test_calls_in_flight_bouncing_count_as_one_refusal(env):
     pool, _ = pool_for(env, clock=clock)
     for _ in range(5):                                       # every in-flight call of the key comes back 429
         pool.close("PROBE_API_KEY", "key-a", "hit a usage limit")
-    clock.t += profiles.QUOTA_WAIT
+    clock.t += profiles.KEY_PAUSE
     assert pool.acquire()[0] == "PROBE_API_KEY"              # one strike: reopens after the first wait

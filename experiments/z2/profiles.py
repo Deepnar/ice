@@ -138,7 +138,9 @@ def transient(exc) -> bool:
 
 
 QUOTA_WAIT = 600
-QUOTA_WAIT_MAX = 6 * 3600     # a key refused again and again waits twice as long each time, up to this
+QUOTA_WAIT_MAX = 6 * 3600     # the longest wait of a key refused again and again
+KEY_PAUSE = 30                # a key answered 429 rests 30 s, then 60, 90, 120 ... until a call succeeds (2026-12-15: most
+                              # are Muse's brief rate limits, and each cost its key 10 min; a spent plan still backs off)
 
 
 def retrying(generate, role, *, waits=RETRY_WAITS, sleep=None):
@@ -175,7 +177,7 @@ def retrying(generate, role, *, waits=RETRY_WAITS, sleep=None):
 # ── Cloud keys (2026-11-21) ──────────────────────────────────────────────────────────────────
 # Every cloud key lives in .env, one per line below; a blank or commented line is no key. Each key
 # gets its own PER_KEY call slots, so two keys carry twice the calls in flight, side by side. A key
-# its provider refuses (usage limit, or rejected) has its slots closed for QUOTA_WAIT and the calls go
+# its provider refuses (usage limit, or rejected) has its slots closed for a while (KEY_PAUSE; rejected: QUOTA_WAIT) and the calls go
 # through the other key; with every key closed the call waits, warning each time. .env is re-read
 # whenever it is saved, so a replaced key is used by the next call, without a restart. A key never
 # enters a call's identity (ProviderProfile.metadata cannot hold one), so no saved call changes.
@@ -238,8 +240,8 @@ class KeyPool:
         self.keys, self.stamp = {}, None
         self.busy, self.closed = {}, {}       # line -> calls in flight; line -> (reopens at, key it closed)
         # line -> refusals since its last success. A key out of its weekly or monthly allowance answers
-        # every call 429 — and the error does not say which limit — so each refusal in a row doubles its
-        # wait (QUOTA_WAIT … QUOTA_WAIT_MAX), and a reopened key gets ONE call until one succeeds, never a
+        # every call 429 — and the error does not say which limit — so each refusal in a row lengthens its
+        # wait (429: KEY_PAUSE more each time; rejected: doubled), and a reopened key gets ONE call until one succeeds, never a
         # burst of per_key calls that all bounce (maintainer, 2026-12-01: stop trying a finished key).
         self.strikes, self.probing = {}, set()
 
@@ -283,7 +285,7 @@ class KeyPool:
                     warned = self.stamp
                     lines = ", ".join(KEY_LINES)
                     self.say(f"WARNING: no usable cloud key in .env ({lines} all blank, at a usage limit or "
-                             f"rejected); calls wait — retried every {QUOTA_WAIT} s and whenever .env is saved")
+                             f"rejected); calls wait — each key is retried after its pause and whenever .env is saved")
                 reopen = min((u for u, _ in self.closed.values()), default=now + 5)
                 self.cond.wait(timeout=max(0.05, min(5.0, reopen - now)))
 
@@ -299,13 +301,14 @@ class KeyPool:
                 self.probing.discard(line)
                 self.cond.notify_all()
 
-    def close(self, line, key, reason, seconds=None):
+    def close(self, line, key, reason, seconds=None, rejected=False):
         with self.cond:
             if line in self.closed and self.closed[line][1] == key:
                 return                               # calls already in flight bouncing: one strike, not 32
             self.strikes[line] = self.strikes.get(line, 0) + 1
             if seconds is None:
-                seconds = min(QUOTA_WAIT * 2 ** (self.strikes[line] - 1), QUOTA_WAIT_MAX)
+                n = self.strikes[line]
+                seconds = min(QUOTA_WAIT * 2 ** (n - 1) if rejected else KEY_PAUSE * n, QUOTA_WAIT_MAX)
             self.probing.discard(line)
             self.closed[line] = (self.clock() + seconds, key)
             others = [n for n in self.keys if n not in self.closed]
@@ -353,7 +356,8 @@ class _Pooled:
                 if transient(exc):
                     raise                       # the provider's load, retried by `retrying`
                 what = "was rejected" if exc.kind == "authentication" else "hit a usage limit"
-                self.pool.close(line, key, f"{what} ({exc.status_code}) on {self.role}")
+                self.pool.close(line, key, f"{what} ({exc.status_code}) on {self.role}",
+                                rejected=exc.kind == "authentication")
             finally:
                 self.pool.release(line)
 
