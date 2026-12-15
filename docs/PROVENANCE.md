@@ -10162,3 +10162,26 @@ stages `p20-answers-<history>`, 13 Dec 21:58 → 15 Dec 10:52.
   from the ICE-only Nemotron run). Refused: STUDENT 27, S9 13, CIRCUIT 6, STORY 4, S4 1, NOVEL 1; each leaves ≥ 6,344.
 - **Still to run:** the 52 asked again with a 6,000 floor (`p20-refit`; P20's answers: median 224 tokens, p99 2,260; the
   answer's metadata records `min_output`), then Muse 1.3 verdicts only (`p20-grade`). No score exists yet.
+
+## 2026-12-15 — The six people scored: ICE against dated vector and long context (v3, revisions 36 + 38)
+
+`union.py` over `grade-real-{STORY,NOVEL,VIDEO,CIRCUIT,STUDENT,DEMAND}` (Muse 1.2 answers, Muse 1.3 full grading, all six
+finished): 442 families, 1,387 / 1,388 / 1,388 observations. Intervals resample families; p is a sign-flip over families.
+
+| system | ACC | 95% | SCA | prompt tokens |
+|---|---|---|---|---|
+| ICE | 61.1 | 56.8 … 65.4 | 18.8 | 30,931 |
+| vector (dated, ICE's budget) | 50.7 | 46.1 … 55.3 | 14.9 | 32,060 |
+| long context (256K, dated) | 44.9 | 41.4 … 48.6 | 10.2 | 239,516 |
+
+- **Both registered tests are wins:** ICE − vector +10.2 [+5.9, +14.2], p 0.0001; ICE − long context +16.0 [+12.5, +19.7],
+  p 0.0001. ICE − vector stays +7.5 to +12.6 with any one person left out (interval above 0 each time).
+- **Per person, ICE − vector:** STORY +21.5, STUDENT +14.5, DEMAND +12.7, VIDEO +9.4, NOVEL +4.9, CIRCUIT −0.4; the
+  interval is above 0 for STORY, STUDENT and DEMAND (DEMAND's p 0.06).
+- **Where the evidence is still inside the 256K window, long context is not beaten:** 68.2 against ICE's 65.1
+  (−3.3 [−7.5, +0.8]); outside it, 15.1 against 58.2.
+- **Not better than vector:** never-said questions 54.5 against 58.4 (−3.9 [−9.6, +1.3]) and preferences −3.8
+  [−13.9, +6.9]. Changed facts: +5.7 [−4.1, +16.5], and ICE gives an outdated value more often (37.7% against 27.9%).
+- SCA uses the judge's raw claim flags; the mechanical claim rule (D3b) is not applied to the six yet. Not run: Mem0, A-Mem,
+  Graphiti and vector 30K on the six; the second judge and the hand-graded sample.
+- Hand read: 20 answers where ICE and vector disagree (not a sample for a rate); a few verdicts are debatable, in both directions.

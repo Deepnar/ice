@@ -26,6 +26,9 @@
 
 | system | observations | families | ACC | 95% (families) | SCA | prompt tokens | ICE − system |
 |---|---|---|---|---|---|---|---|
+| ICE | 1387 | 442 | 61.1 | 56.8 … 65.4 | 18.8 | 30931 | — |
+| vector | 1388 | 442 | 50.7 | 46.1 … 55.3 | 14.9 | 32060 | +10.2 (1385 pairs) |
+| long context | 1388 | 442 | 44.9 | 41.4 … 48.6 | 10.2 | 239516 | +16.0 (1385 pairs) |
 
 ## S8 (S1's style twin)
 
@@ -40,12 +43,6 @@
 
 Not graded yet (left out above):
 
-- logs/final-run-main/grade-real-CIRCUIT
-- logs/final-run-main/grade-real-DEMAND
-- logs/final-run-main/grade-real-NOVEL
-- logs/final-run-main/grade-real-STORY
-- logs/final-run-main/grade-real-STUDENT
-- logs/final-run-main/grade-real-VIDEO
 - logs/final-run-main/grade-v30k-4p-A
 - logs/final-run-main/grade-v30k-4p-B
 - logs/final-run-main/grade-v30k-4p-ICE2
