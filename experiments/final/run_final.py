@@ -38,6 +38,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
+from experiments.z2 import meta_route  # noqa: E402
 from experiments.z2 import run_z2 as Z  # noqa: E402
 from experiments.z2.bg_audit import judge_workers  # noqa: E402
 from experiments.z2.histories import BEAM, HISTORIES, LOCOMO, REAL, SYNTHETIC  # noqa: E402
@@ -535,7 +536,9 @@ def p20_grade_stages():
     grades = [grade_stage(h, answers_dir=f"p20-answers-{h}", key=f"grade-p20-{h}", verdicts_only=True, replay=False,
                           needs=(f"p20-answers-{h}",), refs=refs(h)) for h in P20_RUN]
     return [refit, Group("p20-grade", "LATER: P20 (ICE + vector, local answers) graded by Muse 1.3, verdicts only (cloud, Go)",
-                         grades, "calls", needs=("p20-refit", *(f"p20-answers-{h}" for h in P20_RUN)))]
+                         grades, "calls",
+                         # from Meta the price ends on 16 Dec: graded without waiting for the 52 asked again (revision 40)
+                         needs=(*(() if meta_route.on() else ("p20-refit",)), *(f"p20-answers-{h}" for h in P20_RUN)))]
 
 
 def local_2k_stages(replays, asks_of):

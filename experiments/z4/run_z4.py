@@ -269,12 +269,13 @@ class Z4Wrap(F.Baseline):
                 "--ice-units", str(self.read())] + (["--limit", str(self.limit)] if self.limit else [])
 
 
-def grade(system, history, limit=None, tag="", occurrences=None, real=False):
+def grade(system, history, limit=None, tag="", occurrences=None, real=False, verdicts=False):
     """grade.py on a system's answers, with the history's own references — no ICE replay or audit.
     A slice (*limit*) is the trial GRADE_CHECKED waits for, so it grades; the full run waits. *tag* "4p": the four
     points' asks (revision 38), graded against their own keys (*occurrences*). *real*: one of the six people, whose
     FINAL read and answers are `local-read-real-<k>` / `cloud-answers-real-<k>` (there is no `cloud-answers-<k>`): the
-    grade waits until those answers are finished, since its controls compare with their recent-only replies."""
+    grade waits until those answers are finished, since its controls compare with their recent-only replies.
+    *verdicts*: right or wrong only, no claim check and no controls, into its own folder (revision 40)."""
     rel = lambda path: str(Z._rel(path))
     refs = dict(F.references(history))
     if occurrences:
@@ -285,7 +286,7 @@ def grade(system, history, limit=None, tag="", occurrences=None, real=False):
     def args(ctx, out):
         return ["experiments/z2/grade.py", "--history", history, "--units", rel(ctx.dir / units),
                 "--answers", rel(ctx.dir / answers), *refs["questions"], *refs["ledger"],
-                "--no-ranking", "--primary", system,
+                "--no-ranking", "--primary", system, *(["--verdicts-only"] if verdicts else []),
                 # the no-memory controls: compared with FINAL's recent-only replies, as ICE's are
                 "--baseline-units", rel(FINAL_RUN / f"local-read-{base}{history}"),
                 "--baseline-answers", rel(FINAL_RUN / f"cloud-answers-{base}{history}"), "--out", rel(out)]
@@ -297,8 +298,19 @@ def grade(system, history, limit=None, tag="", occurrences=None, real=False):
         if real and not (status.exists() and json.loads(status.read_text()).get("finished")):
             out.append(f"{rel(status)} finished (FINAL's six-people answers: the controls' recent-only replies)")
         return out
-    return F.FinalGrade(f"grade-z4{tag}-{system}-{history}", f"grade Z4{tag} {system} {history}", args, (answers,),
+    kind = "verdict" if verdicts else "grade"
+    return F.FinalGrade(f"{kind}-z4{tag}-{system}-{history}", f"{kind} Z4{tag} {system} {history}", args, (answers,),
                         waits=waits)
+
+
+def z4_verdict_stages():
+    """Revision 40: the memory systems at the four points and on the six people graded right or wrong only (the same
+    judge prompt as the full grade, without its claim check). Mem0's six histories already graded in full are left out."""
+    six = [grade(s, k, occurrences=ROOT / f"logs/final-fourpoint/{k}/occurrences-union.json", real=True, verdicts=True)
+           for s in SYSTEMS for k in F.REAL]
+    points = [grade(s, h, tag="4p", occurrences=ROOT / f"logs/final-fourpoint/{h}/occurrences.json", verdicts=True)
+              for s in SYSTEMS for h in F.FOURPOINT if (s, h) not in POINTS_FULLY_GRADED]
+    return six + points
 
 
 # Revision 38: Mem0, A-Mem and Graphiti at the four points of the old histories, from stores rebuilt as they stood
@@ -306,6 +318,7 @@ def grade(system, history, limit=None, tag="", occurrences=None, real=False):
 POINTS_MATCH = 0.98                     # share of FINAL's saved pieces the rebuilt stores must return identically
 # Accepted under the bar by the maintainer (2026-12-08): Mem0 S5 returns 0.975 (1209 of 1240 pieces), 0.5 points short.
 POINTS_ACCEPTED = {("mem0", "S5")}
+POINTS_FULLY_GRADED = {("mem0", h) for h in ("A", "B", "ICE2", "LAP", "S1", "SW")}      # before the provider changed, 16 Dec
 
 
 class Z4PointsVerify(F.Baseline):
@@ -439,7 +452,7 @@ def z4_stages(limit=None):
                                 title=f"answers Z4 {system} {h}", units_key=wrap.key, needs=(wrap.key,),
                                 planned=max(1, len(searched(h, limit)))),
                       grade(system, h, limit)]
-    return out + local + cloud + z4_points_stages() + z4_real_stages()
+    return out + local + cloud + z4_points_stages() + z4_real_stages() + z4_verdict_stages()
 
 
 # Lanes (2026-11-22): each system's histories in two halves of near-equal turns (3,418 and 3,451 of

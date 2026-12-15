@@ -699,6 +699,17 @@ before its point replaces it.
 Proved first on A (the history most likely to have it: 100 four-point checks, 25 of FINAL's repeats) with LAP as the control (10 checks; few or none should
 move), before any other history. Judging is unchanged: the same grader, prompt and Muse 1.3, in full.
 
+**Revision 40 — DECIDED by the maintainer 2026-12-16, BEFORE any of its results: the memory systems' remaining answers graded right or wrong only, bought
+from Meta directly.** Why: the provider used until then (OpenCode Go) stopped being available to the study on 16 December, with Mem0 graded at six of the fourteen histories' four points, and Meta ends the
+low price of both models the same day. What changes: (1) the provider: the same two models under the same names (`muse-spark-1.2-contributor` answers,
+`muse-spark-1.3-contributor` judges), same prompts, temperature and output caps, now at `api.meta.ai` (`experiments/z2/meta_route.py`); each answer's row
+records its provider. (2) The grade: the judge's verdict alone, by the same prompt as the full grade, so ACC compares with every other LSREP number. No claim
+check, so **no SCA, invented or controls figures** for: Mem0, A-Mem and Graphiti on the six people; A-Mem and Graphiti at the four points; Mem0 at the four
+points of S2–S9 (A, B, ICE2, LAP, S1 and SW have the full grade); P20's local answers, as planned. (3) P20 is graded without waiting for its 52 prompts
+refused as too long; they stay ungraded unless answered first. Order: the six people and P20, then the four points. The run stops at a spending limit
+(Rs 2,500) or at 21:25 India time. If it stops early, a system's history whose answers are not all graded is reported as not run, never as a partial score.
+Tests: none added; these are comparisons beside the registered ones. Reported whatever they show.
+
 ## 1. The system and the data are frozen
 - ICE at the commit recorded at freeze (after Z2's fix pass and the D9 simplification pass).
 - Datasets (how they are reported: §3, revised 2026-10-28): LSREP private — A, SW, LAP, ICE2 (held out; ICE2 added in revision 4)
