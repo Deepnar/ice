@@ -295,7 +295,7 @@ def check_claims(results, contexts, ledger, originals, index, ask, out, dates=No
     ({turn: 'YYYY-MM-DD HH:MM UTC'}, turn_dates) label each passage, and a claim naming a turn's
     time is shown that turn."""
     import numpy as np
-    from experiments.z2.questions import embed
+    from experiments.z2.questions import embed, release
     errors = Errors(out / "claims-errors.json")
     checkpoint = {f"{u['condition']}|{u['ask']['id']}": u["checkpoint"] for u, _, _ in contexts}
     rows, vectors = index
@@ -307,6 +307,7 @@ def check_claims(results, contexts, ledger, originals, index, ask, out, dates=No
                      for k, r in results.items() if r.get("status") == "graded" and r["unsupported_claims"]})
     texts =sorted({c for _, claims in groups for c in claims})
     vec = dict(zip(texts, claim_vectors(out, texts, embed))) if texts else {}
+    release()                                      # all embedding is done: the rest is cloud calls
     lock = threading.Lock()
 
     row_words = [_words(text) for _, _, text in rows]

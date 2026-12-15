@@ -417,3 +417,20 @@ def test_the_claim_judges_require_every_detail_to_match():
     detail changed ("11 layers" for 4, "10 potential problems" for 3) through an entry on the same topic."""
     for system in (G.CLAIMS_SYSTEM, G.DATED_CLAIM_SYSTEM):
         assert "numbers" in system and "names" in system and "who said or did it" in system
+
+
+def test_the_encoder_is_unloaded_once_the_claims_are_embedded(monkeypatch, tmp_path):
+    """Grading held the encoder's GPU memory through hours of cloud calls (2026-12-15)."""
+    from experiments.z2 import questions as Q
+    class Encoder:
+        def encode(self, texts, **_):
+            return np.ones((len(texts), 4))
+    monkeypatch.setattr(Q, "_MODELS", {"cpu": Encoder()})
+    assert Q.embed(["a"], device="cpu").shape == (1, 4) and Q._MODELS
+    Q.release()
+    assert not Q._MODELS
+    Q.release()                                    # nothing loaded: nothing to do
+    called = []
+    monkeypatch.setattr(Q, "release", lambda: called.append(1))
+    G.check_claims({}, [], LEDGER, None, ([(1, "user", "message")], np.eye(1)), None, tmp_path)
+    assert called == [1]

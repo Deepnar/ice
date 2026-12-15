@@ -67,6 +67,19 @@ def embed(texts, device=None, batch_size=32):
     return np.asarray(vectors, dtype="float32")
 
 
+def release():
+    """Unload the encoder and hand its GPU memory back; the next embed() loads it again (seconds). Grading embeds
+    for about a minute per history, then waits on cloud calls for up to hours: it held 9.3 GB idle (2026-12-15)."""
+    import gc
+    if not _MODELS:
+        return
+    import torch
+    _MODELS.clear()
+    gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+
+
 def entry_text(e):
     return f"{e['subject']}: {e['value']}"
 
