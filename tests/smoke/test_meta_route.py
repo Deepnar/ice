@@ -128,6 +128,19 @@ def test_only_the_two_muse_roles_move_and_only_when_asked(monkeypatch):
     assert profiles.profile("deepseek").api_key_env == "PROBE_API_KEY" and profiles.cloud_key_count() == 1
 
 
+def test_openrouter_is_pinned_to_meta_at_todays_price(monkeypatch):
+    monkeypatch.setenv("ICE_MUSE_ROUTE", "openrouter")
+    meta = profiles.metadata("muse12")
+    assert (meta["model"], meta["base_url"]) == ("muse-spark-1.2-contributor", "https://openrouter.ai/api/v1")
+    seen = {}
+    inner = SimpleNamespace(responses=SimpleNamespace(create=lambda **k: seen.update(k)))
+    R._ThroughOpenRouter(inner).responses.create(model=MODEL, input=[], max_output_tokens=5)
+    assert seen["model"] == "meta/" + MODEL and seen["max_output_tokens"] == 5
+    assert seen["extra_body"]["provider"] == dict(only=["meta"], allow_fallbacks=False,
+                                                  max_price=dict(prompt=0.10, completion=0.20))
+    assert R.cost(MODEL, dict(input_tokens=1000, output_tokens=0, cost=0.5)) == 0.5      # the dearer of the two counts
+
+
 def test_the_memory_systems_verdicts_are_their_own_stages(tmp_path):
     from experiments.z4 import run_z4
     stages = {s.key: s for s in run_z4.z4_verdict_stages()}

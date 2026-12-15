@@ -3,8 +3,9 @@
 OpenCode Go stopped being available to this study on 16 Dec. Meta sells the same two models under the same names
 (`muse-spark-1.2-contributor`, `muse-spark-1.3-contributor`, $0.10 / $0.20 per 1M tokens) until
 2026-12-16 08:00 PT; afterwards only at 12-21x that price. `ICE_MUSE_ROUTE=meta` on a command sends the
-roles `muse12` and `muse` there. The key is META_API_KEY in `.env.meta` (apart from `.env`: ICE's Settings
-reject unknown lines there). Meta has no spending cap of its own, so this file is the cap:
+roles `muse12` and `muse` there; `ICE_MUSE_ROUTE=openrouter` sends them through OpenRouter, which passes each call to
+Meta (pinned: no other provider) at the same price, from credits paid beforehand. The key is META_API_KEY or
+OPENROUTER_API_KEY in `.env.meta` (apart from `.env`: ICE's Settings reject unknown lines there). The spending stop:
 
 - one ledger for every process (logs/meta-spend.json, locked): a call reserves the most it can cost
   before it is sent, and is settled to its real tokens after; a call whose cost is unknown (timeout, a killed
@@ -31,6 +32,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 BASE_URL = "https://api.meta.ai/v1"
+ROUTES = {"meta": (BASE_URL, "META_API_KEY"), "openrouter": ("https://openrouter.ai/api/v1", "OPENROUTER_API_KEY")}
 ENV_FILE = ROOT / ".env.meta"
 LEDGER = ROOT / "logs" / "meta-spend.json"
 MODELS = {"muse12": "muse-spark-1.2-contributor", "muse": "muse-spark-1.3-contributor"}
@@ -42,11 +44,15 @@ RPM = 140                   # Meta allows 150 a minute per model
 WAITS = (5, 10, 20, 40, 60)
 
 
+def route():
+    name = os.environ.get("ICE_MUSE_ROUTE", "").strip()
+    if name and name not in ROUTES:
+        raise ValueError(f"ICE_MUSE_ROUTE={name}: one of {', '.join(ROUTES)} (or unset: OpenCode Go)")
+    return name
+
+
 def on():
-    route = os.environ.get("ICE_MUSE_ROUTE", "").strip()
-    if route not in ("", "meta"):
-        raise ValueError(f"ICE_MUSE_ROUTE={route}: only 'meta' (or unset: OpenCode Go)")
-    return route == "meta"
+    return bool(route())
 
 
 def cap_usd():
@@ -55,11 +61,12 @@ def cap_usd():
 
 
 def key():
+    wanted = ROUTES[route() or "meta"][1]
     for raw in ENV_FILE.read_text().splitlines() if ENV_FILE.is_file() else []:
         name, sep, value = raw.strip().partition("=")
-        if sep and name.strip() == "META_API_KEY" and value.strip().strip("\"'"):
+        if sep and name.strip() == wanted and value.strip().strip("\"'"):
             return value.strip().strip("\"'")
-    raise SystemExit(f"META STOP: no key. Put it after META_API_KEY= in {ENV_FILE}")
+    raise SystemExit(f"META STOP: no key. Put it after {wanted}= in {ENV_FILE}")
 
 
 class Ledger:
@@ -131,7 +138,9 @@ def cost(model, usage):
     n_in, n_out = usage.get("input_tokens"), usage.get("output_tokens")
     if not isinstance(n_in, int) or not isinstance(n_out, int):
         return None
-    return (n_in * PRICES[model][0] + n_out * PRICES[model][1]) / 1e6
+    ours = (n_in * PRICES[model][0] + n_out * PRICES[model][1]) / 1e6
+    theirs = usage.get("cost")                    # OpenRouter's own charge for the call, when it says one
+    return max(ours, theirs) if isinstance(theirs, (int, float)) else ours
 
 
 def guarded(real, model, *, ledger=None, sleep=time.sleep, now=lambda: dt.datetime.now(dt.timezone.utc)):
@@ -167,15 +176,17 @@ def guarded(real, model, *, ledger=None, sleep=time.sleep, now=lambda: dt.dateti
                 raise
             except ProviderAccessError as exc:
                 paid = 0.0                                # refused before any token
+                if exc.status_code == 403 and any(w in str(exc).lower() for w in ("moderation", "flagged")):
+                    raise RuntimeError(f"prompt refused by moderation: {str(exc)[:200]}") from exc      # this prompt only
                 if exc.status_code == 429 and not any(w in str(exc).lower() for w in ("billing", "credit", "payment")):
                     refused += 1
                     pause = WAITS[min(refused, len(WAITS)) - 1] * (1 + random.random() / 4)
                     print(f"WARNING: Meta 429 on {model} (try {refused}); waiting {pause:.0f} s", file=sys.stderr, flush=True)
                 else:
-                    ledger.stop(f"Meta refused the key or the payment ({exc.status_code}): {str(exc)[:200]}")
+                    ledger.stop(f"{route() or 'meta'} refused the key or the payment ({exc.status_code}): {str(exc)[:200]}")
             except openai.NotFoundError as exc:
                 paid = 0.0
-                ledger.stop(f"Meta no longer serves {model}: {str(exc)[:200]}")
+                ledger.stop(f"{route() or 'meta'} has no {model} for this account at this price: {str(exc)[:200]}")
             except openai.APIStatusError:
                 paid = 0.0                                # an error reply carries no tokens
                 raise
@@ -187,22 +198,38 @@ def guarded(real, model, *, ledger=None, sleep=time.sleep, now=lambda: dt.dateti
 
 def profile(role):
     from experiments.lme.cloud_provider import ProviderProfile
-    return ProviderProfile(name=f"meta-{role}", endpoint="responses", model=MODELS[role], base_url=BASE_URL,
-                           api_key_env="META_API_KEY")
+    name = route() or "meta"
+    url, key_name = ROUTES[name]
+    return ProviderProfile(name=f"{name}-{role}", endpoint="responses", model=MODELS[role], base_url=url, api_key_env=key_name)
+
+
+class _ThroughOpenRouter:
+    """The same request under OpenRouter's name for the model, served by Meta only and never above today's price.
+    The saved rows keep the model's own name, so they join the answers Meta's model already gave."""
+
+    def __init__(self, client):
+        self._client, self.responses = client, self
+
+    def create(self, **request):
+        model = request["model"]
+        limits = dict(prompt=PRICES[model][0], completion=PRICES[model][1])
+        pinned = dict(provider=dict(only=["meta"], allow_fallbacks=False, max_price=limits))
+        return self._client.responses.create(**{**request, "model": f"meta/{model}", "extra_body": pinned})
 
 
 def generator(role):
     from openai import OpenAI
     from experiments.lme.cloud_provider import TextGenerator
     prof = profile(role)
-    gen = TextGenerator(prof, client=OpenAI(base_url=BASE_URL, api_key=key(), timeout=prof.timeout_seconds, max_retries=0))
+    client = OpenAI(base_url=prof.base_url, api_key=key(), timeout=prof.timeout_seconds, max_retries=0)
+    gen = TextGenerator(prof, client=_ThroughOpenRouter(client) if route() == "openrouter" else client)
     gen.generate = guarded(gen.generate, prof.model)
     return gen
 
 
 def status_line():
     d, cap = Ledger().read(), cap_usd() * INR_PER_USD
-    line = (f"Meta: Rs {d['spent_usd'] * INR_PER_USD:,.0f} spent of {cap:,.0f}"
+    line = (f"Muse: Rs {d['spent_usd'] * INR_PER_USD:,.0f} spent of {cap:,.0f}"
             f" (Rs {d['held_usd'] * INR_PER_USD:,.0f} held for calls in flight), {d['calls']:,} calls")
     return line + (f"\nSTOPPED: {d['stopped']}" if d["stopped"] else "")
 
