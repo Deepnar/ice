@@ -141,6 +141,37 @@ def test_openrouter_is_pinned_to_meta_at_todays_price(monkeypatch):
     assert R.cost(MODEL, dict(input_tokens=1000, output_tokens=0, cost=0.5)) == 0.5      # the dearer of the two counts
 
 
+def test_too_many_calls_at_once_waits_but_an_empty_balance_stops(tmp_path, monkeypatch):
+    monkeypatch.setenv("ICE_MUSE_ROUTE", "openrouter")
+    replies = [ProviderAccessError("o", "quota", 402, "{'metadata': {'reason': 'in_flight_budget_exhausted'}}"),
+               ProviderAccessError("o", "quota", 429, "new accounts are limited to 60 requests until credits settle"),
+               reply(), ProviderAccessError("o", "quota", 402, "Insufficient credits")]
+
+    def real(m, **k):
+        out = replies.pop(0)
+        if isinstance(out, Exception):
+            raise out
+        return out
+    book, generate = call(real, tmp_path, sleeps=[])
+    assert generate(ASK, max_output_tokens=16_000).text == "ok"
+    d = book.read()
+    assert d["rpm"][MODEL] <= 57 and d["most"][MODEL] == 57 and not d["stopped"]
+    with pytest.raises(SystemExit):
+        generate(ASK, max_output_tokens=16_000)
+    assert "credit is used up" in book.read()["stopped"]
+
+
+def test_the_pace_rises_with_answers_to_its_ceiling(tmp_path, monkeypatch):
+    for name, top in (("openrouter", 600), ("meta", 140)):
+        monkeypatch.setenv("ICE_MUSE_ROUTE", name)
+        book, generate = call(lambda m, **k: reply(1, 1), tmp_path / name)
+        generate(ASK, max_output_tokens=10)
+        assert book.read()["rpm"][MODEL] == (120.5 if name == "openrouter" else 140)
+        book._edit(lambda d: d["rpm"].update({MODEL: top}))
+        generate(ASK, max_output_tokens=10)
+        assert book.read()["rpm"][MODEL] == top
+
+
 def test_the_memory_systems_verdicts_are_their_own_stages(tmp_path):
     from experiments.z4 import run_z4
     stages = {s.key: s for s in run_z4.z4_verdict_stages()}
