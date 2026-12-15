@@ -10185,3 +10185,18 @@ finished): 442 families, 1,387 / 1,388 / 1,388 observations. Intervals resample 
 - SCA uses the judge's raw claim flags; the mechanical claim rule (D3b) is not applied to the six yet. Not run: Mem0, A-Mem,
   Graphiti and vector 30K on the six; the second judge and the hand-graded sample.
 - Hand read: 20 answers where ICE and vector disagree (not a sample for a rate); a few verdicts are debatable, in both directions.
+
+**Beyond the 256K window, all 19 histories (same day, same scorer):** 947 observations, 468 families (six people 571 / 264,
+private 233 / 106, synthetic 143 / 98). ACC: ICE 60.6, dated vector 50.8 (+9.5 [+5.1, +14.2]), long context 12.9 (+47.5
+[+43.0, +52.0]). Real people alone (804): 57.1 / 44.7 / 13.8. Synthetic alone: vector is ahead, 85.3 to 79.7 (−5.6
+[−12.8, +2.0]). Inside the window (3,263): 83.6 / 80.3 / 84.5, long context level with ICE (−0.9 [−2.4, +0.5]).
+
+**Four points, the six (families introduced by then; ICE / vector / long context):** 25% 67.1 / 60.0 / 69.7 · 50% 66.7 / 54.0 /
+53.0 · 75% 60.1 / 47.9 / 37.4 · 100% 55.9 / 47.7 / 32.1. The families introduced by 25%, followed: ICE 67.1 → 74.3 → 72.5 →
+67.2, vector 60.0 → 57.1 → 56.5 → 58.2, long context 69.7 → 48.6 → 21.7 → 20.9. From 75% to 100% ICE loses 32 right answers
+and regains 22 (vector 10 and 16); families introduced by 50% end at 58.3 against vector's 55.6 (+2.8 [−4.9, +11.1]).
+
+**P1 (registered: strict score M2 = right with nothing invented, at least 100 out-of-window pairs; FINAL had 20 synthetic and
+59 private, so it was not tested).** With the added asks it can be read, as an addition made after FINAL's results: all 19
+histories ICE 19.8, vector 17.5 (+2.2 [−1.1, +5.7], not a win), long context 1.7 (+18.0 [+14.9, +21.1]); the six alone 16.9 /
+14.0 / 1.9. Raw claim flags throughout; the mechanical claim rule is still owed for these grades.
