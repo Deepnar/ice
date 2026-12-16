@@ -563,6 +563,43 @@ SECOND_SUITES = (("syn", "synthetic", ("S1", "S2", "S3", "S4", "S5", "S6", "S7",
                  ("six", "six people", tuple(REAL)))           # the order the maintainer set: each suite reported when complete
 
 
+class SearchUnit(Z.Stage):
+    """Would plain vector search close the gap with whole exchanges, windows or a reranker? (search_unit.py; evidence only, local GPU, 2026-12-16)"""
+
+    def __init__(self, history, rerank):
+        super().__init__(key=f"search-{'rerank' if rerank else 'unit'}-{history}", unit="pairs" if rerank else "searches",
+                         title=f"plain search, {'the 100 nearest reranked' if rerank else 'three kinds of piece'}, {history}",
+                         needs=(f"search-unit-{history}",) if rerank else ())
+        self.history, self.rerank = history, rerank
+
+    def _read(self, ctx, suffix):
+        path = ctx.dir / "search-unit" / f"{self.history}{suffix}.json"
+        return json.loads(path.read_text()) if path.exists() else None
+
+    def total(self, ctx):
+        return (self._read(ctx, "-pairs") or 0) if self.rerank else 1
+
+    def done(self, ctx):
+        return min(len(self._read(ctx, "-scores") or {}), self.total(ctx)) if self.rerank else int(self.complete(ctx))
+
+    def complete(self, ctx):
+        rows, last = self._read(ctx, "") or {}, "message, reranked, 2K" if self.rerank else "window, cosine, 2K"
+        return bool(rows) and self._read(ctx, "-pairs") is not None and all(last in r for r in rows.values())
+
+    def run(self, ctx):
+        log = ctx.dir / f"{self.key}.log"
+
+        def attempt():
+            rc = ctx.run_child([sys.executable, "experiments/final/search_unit.py", "--only", self.history, *(["--rerank"] if self.rerank else [])], log)
+            return rc, Z._tail(log)
+        return Z.run_with_retries(ctx, self.key, attempt, lambda: self.done(ctx), lambda: self.complete(ctx))
+
+
+def search_unit_stages():
+    from experiments.final import union as U
+    return [SearchUnit(h, False) for h in (*U.REAL, *U.PRIVATE, *U.SYNTHETIC)] + [SearchUnit(h, True) for h in (*U.REAL, *U.PRIVATE)]
+
+
 def second_model_stages():
     """Revisions 41 to 43: ICE and vector search on all 19 LSREP histories, every answer graded right or wrong by the one small OpenAI
     judge the human test chose (MINI_JUDGE.json). Saved answers only: Qwen3.6's first (P20), then Muse 1.2's under the same judge. Run with
@@ -2238,6 +2275,7 @@ def final_stages(limit=None):
             + local_speed_stages()                # P20's backend: the 20-question speed test (2026-12-13)
             + p20_answer_stages()                 # P20's answers, after the speed test chose the answerer
             + mini_judge_test_stages()            # revision 41: which mini judge grades P20 (2026-12-16)
+            + search_unit_stages()                # reviewers' question: exchanges, windows, a reranker (2026-12-16)
             + second_model_stages()               # revisions 41-43: two answering models under one judge (2026-12-16)
             + p20_grade_stages()                  # P20's too-long prompts again (local), then its grades (cloud, LATER)
             + [ThermalCheck(m) for m in ("runmode", "everyday")])   # the laptop heat check (2026-12-13)
