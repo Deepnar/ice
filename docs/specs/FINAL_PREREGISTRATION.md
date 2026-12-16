@@ -727,6 +727,15 @@ of both covered subsets only. Does ICE's lead hold when neither the answers nor 
 - **Provider.** OpenAI's free daily allowance, which shares the text with OpenAI; the maintainer allows their own histories to be sent there for this run (16 December).
 No registered test changes. Reported whatever it shows.
 
+**Revision 42 — 2026-12-16, AFTER revision 41's judge test and BEFORE any grade of the run itself: a second round of judge candidates.** Round 1: neither passed. Over
+220 answers with 327 human verdicts Muse 1.3 agrees with the people on 90.5%, GPT-4o-mini on 80.7% and GPT-4.1-mini on 78.3%. Both misread never-said questions
+(GPT-4.1-mini accepts answers that make something up), and both were more generous to vector search than to ICE. Neither grades anything.
+- **Round 2:** the newer small models in the same free allowance: GPT-5.4-mini (`gpt-5.4-mini-2026-03-17`), GPT-5.6-luna and GPT-5.6-terra, thinking at the provider's
+  default, on the same answers with the same prompt.
+- **Rule:** the same margin (at most 5 points below Muse 1.3's agreement with the people), and no detectable tilt: the judge's generosity against the people, ICE minus vector
+  search, must have a 95% interval that includes zero. Of those that pass, the one that agrees best with the people. If none passes, the run is not graded.
+- Three candidates are tried on one sample, so the winner's agreement is slightly flattered; the papers report all five. Everything else in revision 41 stands.
+
 ## 1. The system and the data are frozen
 - ICE at the commit recorded at freeze (after Z2's fix pass and the D9 simplification pass).
 - Datasets (how they are reported: §3, revised 2026-10-28): LSREP private — A, SW, LAP, ICE2 (held out; ICE2 added in revision 4)

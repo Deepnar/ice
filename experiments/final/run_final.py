@@ -541,6 +541,24 @@ def p20_grade_stages():
                          needs=(*(() if meta_route.on() else ("p20-refit",)), *(f"p20-answers-{h}" for h in P20_RUN)))]
 
 
+MINI_RESULT = ROOT / "experiments/final/results/MINI_JUDGE.json"
+
+
+def mini_judge_test_stages():
+    """Revisions 41 and 42: small OpenAI models grade every answer people have graded; the rules pick the judge
+    (experiments/final/mini_judge.py; OpenAI free allowance only, a few hundred short calls a round)."""
+    class Round(Once):
+        def done(self, ctx):
+            return int(MINI_RESULT.exists() and str(self.number) in json.loads(MINI_RESULT.read_text()).get("rounds", {}))
+    out = []
+    for n, what in ((1, "GPT-4o-mini, GPT-4.1-mini"), (2, "GPT-5.4-mini, GPT-5.6-luna, GPT-5.6-terra")):
+        stage = Round(f"mini-judge-test-{n}", f"judge test {n}: {what} against the people's grades (OpenAI, free)", [MINI_RESULT],
+                      lambda n=n: subprocess.run([sys.executable, "experiments/final/mini_judge.py", str(n)], cwd=ROOT, check=True))
+        stage.number = n
+        out.append(stage)
+    return out
+
+
 def local_2k_stages(replays, asks_of):
     """ICE at a 2K memory budget, answered locally (maintainer 2026-12-02; post-FINAL, exploratory; pre-
     registration revision 25; ROADMAP local-2k): every LSREP history read again at `full_b2000` (ICE as it
@@ -2179,6 +2197,7 @@ def final_stages(limit=None):
     return (out + local + cloud + paper1_stages()  # paper 1's revision table: local GPU, after Graphiti (2026-12-12)
             + local_speed_stages()                # P20's backend: the 20-question speed test (2026-12-13)
             + p20_answer_stages()                 # P20's answers, after the speed test chose the answerer
+            + mini_judge_test_stages()            # revision 41: which mini judge grades P20 (2026-12-16)
             + p20_grade_stages()                  # P20's too-long prompts again (local), then its grades (cloud, LATER)
             + [ThermalCheck(m) for m in ("runmode", "everyday")])   # the laptop heat check (2026-12-13)
 

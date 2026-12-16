@@ -59,6 +59,18 @@ def test_free_guard_counts_real_usage_and_pauses_before_the_quota(tmp_path, monk
     assert len(calls2) == 1
 
 
+def test_free_guard_counts_the_responses_api_too_and_refuses_an_uncounted_reply(tmp_path, monkeypatch):
+    monkeypatch.setattr(P, "FREE_LEDGER", tmp_path / "ledger.json")
+    reply = SimpleNamespace(text="{}", usage=dict(input_tokens=700, output_tokens=50))
+    P._free_guard(SimpleNamespace(generate=lambda m, **k: reply), "gpt56luna").generate([{"role": "user", "content": "x"}], max_output_tokens=10)
+    assert list(json.loads((tmp_path / "ledger.json").read_text()).values())[0] == {"mini": 750}
+    silent = SimpleNamespace(generate=lambda m, **k: SimpleNamespace(text="{}", usage=None))
+    with pytest.raises(RuntimeError, match="no token count"):
+        P._free_guard(silent, "gpt54mini").generate([{"role": "user", "content": "x"}], max_output_tokens=10)
+    assert {P.free_group(P.profile(r).model) for r in ("gpt54mini", "gpt56luna", "gpt56terra")} == {"mini"}
+    assert {P.free_group(m) for m in ("gpt-6-luna", "gpt-5.4-2026-03-05")} == {"large"}
+
+
 def test_guard_wraps_only_openai_roles(monkeypatch):
     seen = []
     monkeypatch.setattr(P, "_free_guard", lambda gen, role: seen.append(role) or gen)

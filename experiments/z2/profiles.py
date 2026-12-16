@@ -45,6 +45,11 @@ Z2_PROFILES = {
     "gpt4o-judge": PROFILES["openai-gpt-4o-2024-08-06"],  # LongMemEval's official judge
     "gpt41mini": PROFILES["openai-gpt-4.1-mini-2025-04-14"],       # revision 27: LoCoMo answers
     "gpt41mini-json": PROFILES["openai-gpt-4.1-mini-2025-04-14"],  # revision 27: Mem0's J, judged by GPT-4.1-mini
+    # Revision 42's candidates for grading the second answering model: the newer small models of the free allowance's
+    # 2.5M group (OpenAI's help page, read 2026-12-16). Responses API, thinking at the provider's default, no temperature.
+    **{role: ProviderProfile(name=f"openai-{model}", endpoint="responses", model=model, base_url="https://api.openai.com/v1",
+                             api_key_env="OPENAI_API_KEY", timeout_seconds=180.0, supports_temperature=False)
+       for role, model in (("gpt54mini", "gpt-5.4-mini-2026-03-17"), ("gpt56luna", "gpt-5.6-luna"), ("gpt56terra", "gpt-5.6-terra"))},
     "haiku": ProviderProfile(name="opencode-haiku55", endpoint="chat_completions", model="claude-haiku-5-5",
                              base_url_env="PROBE_API_BASE_URL", api_key_env="PROBE_API_KEY",
                              supports_temperature=False),
@@ -405,7 +410,7 @@ PRICES = {"gpt-4.1-mini-2025-04-14": (0.40, 1.60), "gpt-4o-mini": (0.15, 0.60), 
 
 
 def free_group(model):
-    return "mini" if "mini" in model or "nano" in model else "large"
+    return "mini" if "mini" in model or "nano" in model or model in ("gpt-5.6-luna", "gpt-5.6-terra") else "large"
 
 
 def paid_budget():
@@ -455,7 +460,11 @@ def _free_guard(gen, role):
             raise ProviderAccessError(prof.name, "usage", None, f"{why}; pausing until 00:00 UTC")
         result = real(messages, **kwargs)
         usage = result.usage if isinstance(result.usage, dict) else {}
-        n_in, n_out = usage.get("prompt_tokens") or 0, usage.get("completion_tokens") or 0
+        # chat completions and the Responses API name the same counts differently; a call counted as 0 would lift the cap
+        n_in = usage.get("prompt_tokens") or usage.get("input_tokens") or 0
+        n_out = usage.get("completion_tokens") or usage.get("output_tokens") or 0
+        if not n_in:
+            raise RuntimeError(f"{prof.name}: the reply carries no token count; stopping before the free allowance is passed unseen")
         ledger(n_in + n_out, (n_in * price[0] + n_out * price[1]) / 1e6 if paid else None)
         return result
     gen.generate = generate
