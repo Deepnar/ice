@@ -229,6 +229,23 @@ Written by `experiments/final/union.py`; do not edit by hand. The combined findi
 
 ### all 19 histories
 
+| system | observations | families | ACC | 95% (families) | SCA | prompt tokens | each history counted once |
+|---|---|---|---|---|---|---|---|
+| ICE | 4524 | 1319 | 76.5 | 74.5 … 78.6 | 27.6 | 29398 | 76.0 |
+| vector | 4528 | 1319 | 72.3 | 69.9 … 74.7 | 26.4 | 31224 | 70.5 |
+| long context | 4511 | 1320 | 67.3 | 65.2 … 69.4 | 18.7 | 188045 | 67.3 |
+
+ICE is ahead of vector in 10 of 19 histories and of long context in 12.
+
+| ACC at each point (families introduced by then) | 25% | 50% | 75% | 100% |
+|---|---|---|---|---|
+| ICE | 84.1 (276) | 81.2 (590) | 76.1 (923) | 71.8 (1285) |
+| ICE, only the families introduced by 25% | 84.1 | 81.7 | 83.2 | 83.1 |
+| vector | 82.1 (274) | 76.6 (593) | 71.9 (922) | 67.6 (1287) |
+| vector, only the families introduced by 25% | 82.1 | 80.5 | 80.2 | 81.1 |
+| long context | 84.6 (273) | 76.2 (589) | 62.5 (921) | 54.6 (1281) |
+| long context, only the families introduced by 25% | 84.6 | 74.2 | 56.8 | 50.8 |
+
 | questions | observations | families | ICE | vector | long context | ICE − vector | ICE − long context |
 |---|---|---|---|---|---|---|---|
 | all | 4539 | 1320 | 76.5 | 72.3 | 67.3 | +4.1 [+2.4, +5.8] p 0.0001 | +9.1 [+7.5, +10.7] p 0.0001 |
@@ -241,6 +258,23 @@ Written by `experiments/final/union.py`; do not edit by hand. The combined findi
 | never said | 329 | 197 | 51.7 | 54.6 | 53.4 | -3.0 [-6.9, +0.9] p 0.1722 | -1.8 [-6.5, +2.9] p 0.5303 |
 
 ### real people (six + private)
+
+| system | observations | families | ACC | 95% (families) | SCA | prompt tokens | each history counted once |
+|---|---|---|---|---|---|---|---|
+| ICE | 2135 | 675 | 61.3 | 57.9 … 64.7 | 20.0 | 30159 | 65.0 |
+| vector | 2137 | 675 | 50.4 | 46.6 … 54.1 | 14.5 | 30988 | 54.2 |
+| long context | 2136 | 675 | 46.5 | 43.6 … 49.5 | 10.5 | 232533 | 51.9 |
+
+ICE is ahead of vector in 9 of 11 histories and of long context in 9.
+
+| ACC at each point (families introduced by then) | 25% | 50% | 75% | 100% |
+|---|---|---|---|---|
+| ICE | 68.2 (110) | 64.8 (244) | 61.3 (452) | 57.1 (643) |
+| ICE, only the families introduced by 25% | 68.2 | 70.9 | 68.6 | 64.0 |
+| vector | 62.0 (108) | 51.8 (245) | 49.2 (453) | 47.7 (644) |
+| vector, only the families introduced by 25% | 62.0 | 58.4 | 57.6 | 58.2 |
+| long context | 68.2 (110) | 50.4 (244) | 41.5 (453) | 34.8 (643) |
+| long context, only the families introduced by 25% | 68.2 | 41.8 | 25.5 | 21.0 |
 
 | questions | observations | families | ICE | vector | long context | ICE − vector | ICE − long context |
 |---|---|---|---|---|---|---|---|

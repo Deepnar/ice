@@ -269,6 +269,25 @@ def four_point_table(obs, histories):
     return out
 
 
+def each_history_once(by_history):
+    """The mean over histories of each system's ACC there: long histories with many questions do not outweigh short ones."""
+    rows = [r for r in by_history.values() if all(r[s] is not None for s in LED)]
+    mean = {s: round(sum(r[s] for r in rows) / len(rows), 4) for s in LED}
+    ahead = {b: sum(r["ICE"] > r[b] for r in rows) for b in LED[1:]}
+    return dict(histories=len(rows), **mean, ice_ahead_in=ahead)
+
+
+def points_md(table):
+    md = ["| ACC at each point (families introduced by then) | 25% | 50% | 75% | 100% |", "|---|---|---|---|---|"]
+    for s, r in table.items():
+        md.append(f"| {s} | " + " | ".join(f"{100 * r['acc'][p]['acc']:.1f} ({r['acc'][p]['families']})" if r["acc"][p]["acc"] is not None
+                                           else "—" for p in SHARES) + " |")
+        first = r["cohorts"]["25"]
+        md.append(f"| {s}, only the families introduced by 25% | " + " | ".join(
+            "—" if first.get(p) is None else f"{100 * first[p]:.1f}" for p in SHARES) + " |")
+    return md + [""]
+
+
 def main():
     result, md, missing = {}, ["# Full LSREP — every observation counted (revision 38)", "",
                                "Written by `experiments/final/union.py`; do not edit by hand. The combined findings are still to be written (ROADMAP, combined-findings).", ""], []
@@ -300,29 +319,33 @@ def main():
                "|---|---|---|---|"]
         md += [f"| {s} | {100 * r['invented']:.1f} | " + ("—" if r["outdated_on_changed"] is None else f"{100 * r['outdated_on_changed']:.1f}")
                + f" | {r['tokens_per_right']} |" for s, r in more["rates"].items()]
-        md += ["", "| ACC at each point (families introduced by then) | 25% | 50% | 75% | 100% |", "|---|---|---|---|---|"]
-        for s, r in result[suite]["four_points"].items():
-            md.append(f"| {s} | " + " | ".join(f"{100 * r['acc'][p]['acc']:.1f} ({r['acc'][p]['families']})" if r["acc"][p]["acc"] is not None
-                                               else "—" for p in SHARES) + " |")
-            first = r["cohorts"]["25"]
-            md.append(f"| {s}, only the families introduced by 25% | " + " | ".join(
-                "—" if first.get(p) is None else f"{100 * first[p]:.1f}" for p in SHARES) + " |")
-        md.append("")
+        md += [""] + points_md(result[suite]["four_points"])
     sets = {"all 19 histories": tuple(h for suite, hs in SUITES.items() if not suite.startswith("S8") for h in hs),
             "real people (six + private)": REAL + PRIVATE}
     result["pooled"] = {}
     md += ["## Suites together (S8 left out)", ""]
+    led = {k: o for k, o in everything.items() if k[0] in LED}      # the systems asked every question of every suite
+    result["cumulative"] = {}
     for name, hs in sets.items():
         mine = {k: f for k, f in every_fact.items() if k.split("|")[0] in hs}
         result["pooled"][name] = cuts(everything, mine, ())["cuts"]
-        md += [f"### {name}", ""] + cut_md(result["pooled"][name], "questions")
+        once = each_history_once({h: r for suite in SUITES for h, r in result[suite]["by_history"].items() if h in hs})
+        total = dict(table=suite_table(led, list(mine)), four_points=four_point_table(led, hs), each_history_once=once)
+        result["cumulative"][name] = total
+        md += [f"### {name}", "", "| system | observations | families | ACC | 95% (families) | SCA | prompt tokens | each history counted once |",
+               "|---|---|---|---|---|---|---|---|"]
+        md += [f"| {s} | {r['observations']} | {r['families']} | {100 * r['acc']:.1f} | {100 * r['acc_ci95'][0]:.1f} … {100 * r['acc_ci95'][1]:.1f} | "
+               f"{100 * r['sca']:.1f} | {r['prompt_tokens']} | {100 * once[s]:.1f} |" for s, r in total["table"].items()]
+        md += ["", f"ICE is ahead of vector in {once['ice_ahead_in']['vector']} of {once['histories']} histories and of long context in "
+               f"{once['ice_ahead_in']['long context']}.", ""] + points_md(total["four_points"])
+        md += cut_md(result["pooled"][name], "questions")
     result["not_graded_yet"] = sorted(set(missing))
     md += ["Not graded yet (left out above):", ""] + [f"- {m}" for m in result["not_graded_yet"]]
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "UNION.json").write_text(json.dumps(result, indent=1) + "\n")
     (OUT / "UNION.md").write_text("\n".join(md) + "\n")
     print(json.dumps({k: {s: (v["observations"], v["acc"]) for s, v in r["table"].items()} for k, r in result.items()
-                      if k not in ("not_graded_yet", "pooled")}))
+                      if k not in ("not_graded_yet", "pooled", "cumulative")}))
 
 
 if __name__ == "__main__":
