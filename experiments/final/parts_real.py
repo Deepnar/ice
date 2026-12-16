@@ -40,7 +40,7 @@ NAMES = {WHOLE: "ICE, whole", "warm_vector": "meaning alone", "add_1_bm25": "mea
 
 
 def out_dir(h):
-    return U.FINAL / f"local-read-parts-{h}"
+    return U.FINAL / f"parts-real-{h}"
 
 
 def asks_path(h):

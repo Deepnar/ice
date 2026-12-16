@@ -606,7 +606,7 @@ class PartsRead(FinalRead):
     def __init__(self, history):
         from experiments.final import parts_real as P
         super().__init__(history, P.asks_path(history), FinalReplay(history), preset=",".join(P.VERSIONS))
-        self.key, self.title, self.needs = f"local-read-parts-{history}", f"ICE's parts on {history}, four versions", ()      # the stores were made in December
+        self.key, self.title, self.needs = f"parts-real-{history}", f"ICE's parts on {history}, four versions", ()      # the stores were made in December
 
     def run(self, ctx):
         from experiments.final import parts_real as P
