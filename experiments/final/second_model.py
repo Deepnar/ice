@@ -1,7 +1,8 @@
-"""Revisions 41 and 42, read-out: does ICE's lead over vector search with dates hold when another model answers? Qwen3.6 35B-A3B (this
-machine) and Muse Spark 1.2, the same questions, the same small OpenAI judge for both. No model call.
+"""Revisions 41 to 43, read-out: does ICE's lead over vector search hold when another model answers? Qwen3.6 35B-A3B (this machine) and
+Muse Spark 1.2, the same small OpenAI judge for both; on all questions and without those about time, because vector search has no dates
+here (Muse's on the six people has). No model call.
 
-    uv run --no-sync python experiments/final/second_model.py      # any time: a suite shows once ALL its grades are in
+    uv run --no-sync python experiments/final/second_model.py      # any time: a model's suite shows once ALL its grades are in
 writes experiments/final/results/SECOND_MODEL.json and .md (counts and percentages only).
 """
 import json
@@ -14,7 +15,8 @@ RESULTS = ROOT / "experiments" / "final" / "results"
 SUITES = {"syn": ("S1", "S2", "S3", "S4", "S5", "S6", "S7", "S9"), "priv": ("A", "SW", "LAP", "ICE2", "B"),
           "six": ("STORY", "NOVEL", "VIDEO", "CIRCUIT", "STUDENT", "DEMAND")}
 NAMES = {"syn": "Synthetic (8)", "priv": "The author's (5)", "six": "Six people (6)", "real": "Real conversations (11)"}
-CELLS = ("qwen-ice", "qwen-vec", "muse-ice", "muse-vec")
+MODELS = ("qwen", "muse")
+CELLS = ("qwen-ice", "qwen-vector", "muse-ice", "muse-vector")
 DRAWS = 10_000
 
 
@@ -30,57 +32,71 @@ def graded(cell, history):
     return {k.split("|", 1)[1]: v["grade"] == "correct" for k, v in rows.items() if v.get("status") == "graded"}
 
 
-def questions(histories, load=graded):
-    """[(family, {cell: right?})] over the questions all four cells have a grade for; None if a history is not finished."""
+def about_time(history):
+    """The ask ids of the questions about time (the key's own type), from the file the grader read."""
+    path = (ROOT / f"experiments/synth/plans/{history}.final-occurrences.json" if history in SUITES["syn"] else
+            ROOT / f"logs/final-fourpoint/{history}/occurrences-union.json" if history in SUITES["six"] else
+            ROOT / f"logs/{'z2-questions-final' if history == 'B' else 'final-questions'}/{history}/occurrences.json")
+    return {f"{o['family']}@{o['checkpoint_turn']}#{o['repeat_index']}" for o in json.loads(path.read_text()) if o["type"] == "temporal"}
+
+
+def questions(histories, cells, load=graded, time=None):
+    """[(family, {cell: right?})] over the questions every one of *cells* has a grade for; None if a history is not finished.
+    *time*: history -> the ask ids to leave out."""
     out = []
     for h in histories:
-        cells = {c: load(c, h) for c in CELLS}
-        if any(v is None for v in cells.values()):
+        got = {c: load(c, h) for c in cells}
+        if any(v is None for v in got.values()):
             return None
-        for ask in sorted(set.intersection(*(set(v) for v in cells.values()))):
-            out.append(((h, ask.split("@")[0]), {c: cells[c][ask] for c in CELLS}))
+        for ask in sorted(set.intersection(*(set(v) for v in got.values())) - (time(h) if time else set())):
+            out.append(((h, ask.split("@")[0]), {c: got[c][ask] for c in cells}))
     return out
 
 
 def measure(rows, seed=1, draws=DRAWS):
-    """Accuracy of each cell, ICE minus vector under each answering model, and how far that moves; whole families resampled."""
+    """Accuracy of each cell, ICE minus vector under each answering model, and (with both) how far that moves; whole families resampled."""
+    cells = tuple(rows[0][1])
     families = {}
     for fam, right in rows:
-        s = families.setdefault(fam, [0] * (len(CELLS) + 1))
-        for i, c in enumerate(CELLS):
+        s = families.setdefault(fam, [0] * (len(cells) + 1))
+        for i, c in enumerate(cells):
             s[i] += right[c]
         s[-1] += 1
 
     def stats(groups):
         t = [sum(x) for x in zip(*groups)]
-        qi, qv, mi, mv = (100 * x / t[-1] for x in t[:-1])
-        return dict(qwen_gap=qi - qv, muse_gap=mi - mv, change=(qi - qv) - (mi - mv))
+        acc = {c: 100 * x / t[-1] for c, x in zip(cells, t)}
+        gaps = {f"{m}_gap": acc[f"{m}-ice"] - acc[f"{m}-vector"] for m in MODELS if f"{m}-ice" in acc}
+        return gaps if len(gaps) == 1 else dict(gaps, change=gaps["qwen_gap"] - gaps["muse_gap"])
     groups, rng = list(families.values()), random.Random(seed)
     boots = [stats(rng.choices(groups, k=len(groups))) for _ in range(draws)]
     ci = lambda k: [round(sorted(b[k] for b in boots)[int(q * draws)], 1) for q in (0.025, 0.975)]
-    return dict(questions=len(rows), families=len(groups), acc={c: round(100 * sum(r[c] for _, r in rows) / len(rows), 1) for c in CELLS},
+    return dict(questions=len(rows), families=len(groups), acc={c: round(100 * sum(r[c] for _, r in rows) / len(rows), 1) for c in cells},
                 **{k: dict(points=round(v, 1), ci95=ci(k)) for k, v in stats(groups).items()})
 
 
 def main():
     judge = json.loads((RESULTS / "MINI_JUDGE.json").read_text())["chosen"]
-    res = {}
-    for tag, hs in (*SUITES.items(), ("real", SUITES["priv"] + SUITES["six"])):
-        rows = questions(hs)
-        res[tag] = measure(rows) if rows else dict(finished=False)
-    (RESULTS / "SECOND_MODEL.json").write_text(json.dumps(dict(judge=judge, suites=res), indent=1) + "\n")
+    res, lines = {}, [f"# ICE against vector search, two answering models (judge for all: {judge})", "",
+                      "ACC (%); differences in points with a 95% interval over families. Vector search has no dates, except Muse's on the six people.", ""]
     gap = lambda g: f"{g['points']:+.1f} [{g['ci95'][0]:+.1f}, {g['ci95'][1]:+.1f}]"
-    lines = [f"# ICE against vector search with dates, two answering models (judge for all: {judge})", "",
-             "ACC (%) on the questions graded in all four cells; differences in points, 95% interval over families.", "",
-             "| histories | questions | Qwen: ICE | Qwen: vector | difference | Muse: ICE | Muse: vector | difference | change |", "|---|---|---|---|---|---|---|---|---|"]
-    for tag, r in res.items():
-        if "acc" not in r:
-            lines.append(f"| {NAMES[tag]} | not finished | | | | | | | |")
-            continue
-        a = r["acc"]
-        lines.append(f"| {NAMES[tag]} | {r['questions']} | {a['qwen-ice']} | {a['qwen-vec']} | {gap(r['qwen_gap'])} | {a['muse-ice']} | {a['muse-vec']} "
-                     f"| {gap(r['muse_gap'])} | {gap(r['change'])} |")
-    (RESULTS / "SECOND_MODEL.md").write_text("\n".join(lines) + "\n")
+    for title, models in (("Qwen3.6 alone", ("qwen",)), ("Both models, the same questions", MODELS)):
+        cells = tuple(c for c in CELLS if c.split("-")[0] in models)
+        lines += [f"## {title}", "", "| histories | questions | " + " | ".join(f"{m}: ICE | {m}: vector | difference" for m in models) + (" | change |" if len(models) > 1 else " |"),
+                  "|---" * (2 + 3 * len(models) + (len(models) > 1)) + "|"]
+        for tag, hs in (*SUITES.items(), ("real", SUITES["priv"] + SUITES["six"])):
+            for label, time in (("", None), (", without questions about time", about_time)):
+                rows = questions(hs, cells, time=time)
+                r = measure(rows) if rows else None
+                res.setdefault("+".join(models), {})[tag + ("-notime" if time else "")] = r or dict(finished=False)
+                if r:
+                    lines.append(f"| {NAMES[tag]}{label} | {r['questions']} | " + " | ".join(
+                        f"{r['acc'][m + '-ice']} | {r['acc'][m + '-vector']} | {gap(r[m + '_gap'])}" for m in models) + (f" | {gap(r['change'])} |" if "change" in r else " |"))
+                elif not time:
+                    lines.append(f"| {NAMES[tag]} | not finished |" + " |" * (3 * len(models) + (len(models) > 1)))
+        lines.append("")
+    (RESULTS / "SECOND_MODEL.json").write_text(json.dumps(dict(judge=judge, results=res), indent=1) + "\n")
+    (RESULTS / "SECOND_MODEL.md").write_text("\n".join(lines))
     print("\n".join(lines))
 
 

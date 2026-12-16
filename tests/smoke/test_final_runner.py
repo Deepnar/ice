@@ -266,16 +266,14 @@ def test_p20_is_graded_after_its_too_long_prompts_are_asked_again(tmp_path):
 def test_second_model_run_grades_one_system_at_a_time_and_only_with_a_judge_that_passed(tmp_path, monkeypatch):
     result = tmp_path / "judge.json"
     monkeypatch.setattr(F, "MINI_RESULT", result)
-    keys = lambda: [s.key for s in F.second_model_stages()]
-    assert keys() == ["second-answers-syn", "second-answers-priv", "second-answers-six"]      # no judge: nothing is graded
-    result.write_text(json.dumps(dict(chosen="gpt56luna")))
-    stages = {s.key: s for s in F.second_model_stages()}
-    assert [k for k in keys() if "grade" in k] == [f"second-grade-{v}{t}" for t in ("syn", "priv", "six") for v in ("", "vec-")]
+    assert F.second_model_stages() == []                                     # no judge passed: nothing is graded
+    result.write_text(json.dumps(dict(chosen="gpt56terra")))
+    stages = F.second_model_stages()
+    assert [s.key for s in stages] == [f"second-{m}-{t}" for m in ("qwen", "muse") for t in ("syn", "priv", "six")]
     ctx = type("C", (), {"dir": F.ROOT / "logs/final-run-main"})()
-    for group in (s for k, s in stages.items() if "grade" in k):
+    for group in stages:
         for m in group.members:
             args = m.cmd_args(ctx, F.ROOT / "logs/x")
             left_out = args[args.index("--exclude-conditions") + 1].split(",") if "--exclude-conditions" in args else []
-            wanted = "full_default" if "-ice-" in m.key else "bare_dated"
-            assert m.judge == "gpt56luna" and "--verdicts-only" in args and wanted not in left_out
-    assert {m.conditions for k in ("syn", "priv", "six") for m in stages[f"second-answers-{k}"].members} == {("bare_dated",)}
+            wanted = "full_default" if "-ice-" in m.key else "bare_dated" if group.key == "second-muse-six" else "bare_vector"
+            assert m.judge == "gpt56terra" and "--verdicts-only" in args and wanted not in left_out

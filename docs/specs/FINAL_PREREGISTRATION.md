@@ -736,6 +736,15 @@ No registered test changes. Reported whatever it shows.
   search, must have a 95% interval that includes zero. Of those that pass, the one that agrees best with the people. If none passes, the run is not graded.
 - Three candidates are tried on one sample, so the winner's agreement is slightly flattered; the papers report all five. Everything else in revision 41 stands.
 
+**Revision 43 — DECIDED by the maintainer 2026-12-17 (night of the 16th), BEFORE any vector answer of the run was graded: no new local answers.** 182 grades existed, all of ICE's answers on
+S1 from a trial of the command. The maintainer will not answer vector search's prompts again on the laptop, so revisions 41 and 42 change as follows:
+- **Qwen's vector search is the one without dates** (`bare_vector`, answered in December), on all 19 histories. Muse's is also without dates on the 13 older histories (the registered answers)
+  and with dates on the six people, where no other exists.
+- **What dates are worth there is known for Muse:** +2.7 points [+1.1, +4.3] on the synthetic suite, -1.2 [-4.8, +2.4] on the author's. They help on questions about time, so every comparison is
+  read twice: on all questions, and without the questions of type `temporal`. For the six people the second is the one to quote.
+- A vector prompt too long for the local window (48 questions) has no answer; its question is left out for both systems.
+- **Order:** Qwen's answers first (ICE and vector search; synthetic, the author's, the six people), then Muse's under the same judge. Qwen's part is reported alone when it is complete.
+
 ## 1. The system and the data are frozen
 - ICE at the commit recorded at freeze (after Z2's fix pass and the D9 simplification pass).
 - Datasets (how they are reported: §3, revised 2026-10-28): LSREP private — A, SW, LAP, ICE2 (held out; ICE2 added in revision 4)
