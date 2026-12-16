@@ -3550,3 +3550,135 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `lmep-only-vector` | 10 | ALL_RESULTS.official_checks.lme_vector_paired |
 | `lmep-p` | 0.18 | ALL_RESULTS.official_checks.lme_vector_paired |
 | `lcv-diff` | +7.6 | ALL_RESULTS.official_checks.locomo_vector |
+| `su-six-ice-judged` | 18.8 | SCA_UNION |
+| `su-six-ice-safe` | 25.8 | SCA_UNION |
+| `su-six-ice-estimate` | 51.6 | SCA_UNION |
+| `su-six-ice-core` | 61.1 | SCA_UNION |
+| `su-six-vector-judged` | 14.9 | SCA_UNION |
+| `su-six-vector-safe` | 21.2 | SCA_UNION |
+| `su-six-vector-estimate` | 42.5 | SCA_UNION |
+| `su-six-vector-core` | 50.7 | SCA_UNION |
+| `su-six-vector-judged-gap` | +3.9 | SCA_UNION |
+| `su-six-vector-judged-gapci` | [+0.9, +6.9] | SCA_UNION |
+| `su-six-vector-estimate-gap` | +9.0 | SCA_UNION |
+| `su-six-vector-estimate-gapci` | [+5.1, +12.8] | SCA_UNION |
+| `su-six-long-judged` | 10.2 | SCA_UNION |
+| `su-six-long-safe` | 14.2 | SCA_UNION |
+| `su-six-long-estimate` | 35.5 | SCA_UNION |
+| `su-six-long-core` | 44.9 | SCA_UNION |
+| `su-six-long-judged-gap` | +8.5 | SCA_UNION |
+| `su-six-long-judged-gapci` | [+6.0, +11.0] | SCA_UNION |
+| `su-six-long-estimate-gap` | +15.9 | SCA_UNION |
+| `su-six-long-estimate-gapci` | [+12.9, +18.9] | SCA_UNION |
+| `su-priv-ice-judged` | 22.1 | SCA_UNION |
+| `su-priv-ice-safe` | 31.7 | SCA_UNION |
+| `su-priv-ice-estimate` | 54.2 | SCA_UNION |
+| `su-priv-ice-core` | 61.8 | SCA_UNION |
+| `su-priv-vector-judged` | 13.8 | SCA_UNION |
+| `su-priv-vector-safe` | 21.6 | SCA_UNION |
+| `su-priv-vector-estimate` | 42.2 | SCA_UNION |
+| `su-priv-vector-core` | 49.8 | SCA_UNION |
+| `su-priv-vector-judged-gap` | +8.2 | SCA_UNION |
+| `su-priv-vector-judged-gapci` | [+3.9, +12.6] | SCA_UNION |
+| `su-priv-vector-estimate-gap` | +12.0 | SCA_UNION |
+| `su-priv-vector-estimate-gapci` | [+7.2, +16.9] | SCA_UNION |
+| `su-priv-long-judged` | 11.2 | SCA_UNION |
+| `su-priv-long-safe` | 18.3 | SCA_UNION |
+| `su-priv-long-estimate` | 40.0 | SCA_UNION |
+| `su-priv-long-core` | 49.6 | SCA_UNION |
+| `su-priv-long-judged-gap` | +10.9 | SCA_UNION |
+| `su-priv-long-judged-gapci` | [+7.1, +14.6] | SCA_UNION |
+| `su-priv-long-estimate-gap` | +14.2 | SCA_UNION |
+| `su-priv-long-estimate-gapci` | [+9.7, +18.5] | SCA_UNION |
+| `su-priv-mem0-judged` | 6.4 | SCA_UNION |
+| `su-priv-mem0-safe` | 8.5 | SCA_UNION |
+| `su-priv-mem0-estimate` | 17.9 | SCA_UNION |
+| `su-priv-mem0-core` | 20.7 | SCA_UNION |
+| `su-priv-mem0-judged-gap` | +15.6 | SCA_UNION |
+| `su-priv-mem0-judged-gapci` | [+10.7, +20.2] | SCA_UNION |
+| `su-priv-mem0-estimate-gap` | +36.2 | SCA_UNION |
+| `su-priv-mem0-estimate-gapci` | [+30.1, +42.4] | SCA_UNION |
+| `su-priv-amem-judged` | 11.6 | SCA_UNION |
+| `su-priv-amem-safe` | 16.5 | SCA_UNION |
+| `su-priv-amem-estimate` | 33.9 | SCA_UNION |
+| `su-priv-amem-core` | 41.3 | SCA_UNION |
+| `su-priv-graphiti-judged` | 3.8 | SCA_UNION |
+| `su-priv-graphiti-safe` | 4.6 | SCA_UNION |
+| `su-priv-graphiti-estimate` | 10.6 | SCA_UNION |
+| `su-priv-graphiti-core` | 12.8 | SCA_UNION |
+| `su-syn-ice-judged` | 34.4 | SCA_UNION |
+| `su-syn-ice-safe` | 50.1 | SCA_UNION |
+| `su-syn-ice-estimate` | 80.2 | SCA_UNION |
+| `su-syn-ice-core` | 90.1 | SCA_UNION |
+| `su-syn-vector-judged` | 37.0 | SCA_UNION |
+| `su-syn-vector-safe` | 52.8 | SCA_UNION |
+| `su-syn-vector-estimate` | 82.2 | SCA_UNION |
+| `su-syn-vector-core` | 91.9 | SCA_UNION |
+| `su-syn-vector-judged-gap` | -2.5 | SCA_UNION |
+| `su-syn-vector-judged-gapci` | [-4.9, +0.0] | SCA_UNION |
+| `su-syn-vector-estimate-gap` | -2.1 | SCA_UNION |
+| `su-syn-vector-estimate-gapci` | [-3.2, -0.9] | SCA_UNION |
+| `su-syn-long-judged` | 26.0 | SCA_UNION |
+| `su-syn-long-safe` | 42.9 | SCA_UNION |
+| `su-syn-long-estimate` | 74.8 | SCA_UNION |
+| `su-syn-long-core` | 86.0 | SCA_UNION |
+| `su-syn-long-judged-gap` | +8.5 | SCA_UNION |
+| `su-syn-long-judged-gapci` | [+5.9, +11.0] | SCA_UNION |
+| `su-syn-long-estimate-gap` | +5.4 | SCA_UNION |
+| `su-syn-long-estimate-gapci` | [+4.0, +7.0] | SCA_UNION |
+| `su-syn-mem0-judged` | 31.8 | SCA_UNION |
+| `su-syn-mem0-safe` | 44.2 | SCA_UNION |
+| `su-syn-mem0-estimate` | 68.6 | SCA_UNION |
+| `su-syn-mem0-core` | 76.1 | SCA_UNION |
+| `su-syn-mem0-judged-gap` | +3.2 | SCA_UNION |
+| `su-syn-mem0-judged-gapci` | [-0.7, +6.9] | SCA_UNION |
+| `su-syn-mem0-estimate-gap` | +10.8 | SCA_UNION |
+| `su-syn-mem0-estimate-gapci` | [+8.2, +13.3] | SCA_UNION |
+| `su-syn-amem-judged` | 35.0 | SCA_UNION |
+| `su-syn-amem-safe` | 46.7 | SCA_UNION |
+| `su-syn-amem-estimate` | 72.7 | SCA_UNION |
+| `su-syn-amem-core` | 80.9 | SCA_UNION |
+| `su-syn-graphiti-judged` | 20.7 | SCA_UNION |
+| `su-syn-graphiti-safe` | 28.2 | SCA_UNION |
+| `su-syn-graphiti-estimate` | 54.2 | SCA_UNION |
+| `su-syn-graphiti-core` | 63.9 | SCA_UNION |
+| `su-real-ice-judged` | 20.0 | SCA_UNION |
+| `su-real-ice-safe` | 27.9 | SCA_UNION |
+| `su-real-ice-estimate` | 52.5 | SCA_UNION |
+| `su-real-ice-core` | 61.3 | SCA_UNION |
+| `su-real-vector-judged` | 14.5 | SCA_UNION |
+| `su-real-vector-safe` | 21.3 | SCA_UNION |
+| `su-real-vector-estimate` | 42.4 | SCA_UNION |
+| `su-real-vector-core` | 50.4 | SCA_UNION |
+| `su-real-vector-judged-gap` | +5.4 | SCA_UNION |
+| `su-real-vector-judged-gapci` | [+3.0, +7.9] | SCA_UNION |
+| `su-real-vector-estimate-gap` | +10.0 | SCA_UNION |
+| `su-real-vector-estimate-gapci` | [+6.9, +13.1] | SCA_UNION |
+| `su-real-long-judged` | 10.5 | SCA_UNION |
+| `su-real-long-safe` | 15.6 | SCA_UNION |
+| `su-real-long-estimate` | 37.1 | SCA_UNION |
+| `su-real-long-core` | 46.5 | SCA_UNION |
+| `su-real-long-judged-gap` | +9.3 | SCA_UNION |
+| `su-real-long-judged-gapci` | [+7.3, +11.4] | SCA_UNION |
+| `su-real-long-estimate-gap` | +15.3 | SCA_UNION |
+| `su-real-long-estimate-gapci` | [+12.8, +17.8] | SCA_UNION |
+| `su-all-ice-judged` | 27.6 | SCA_UNION |
+| `su-all-ice-safe` | 39.6 | SCA_UNION |
+| `su-all-ice-estimate` | 67.1 | SCA_UNION |
+| `su-all-ice-core` | 76.5 | SCA_UNION |
+| `su-all-vector-judged` | 26.4 | SCA_UNION |
+| `su-all-vector-safe` | 38.0 | SCA_UNION |
+| `su-all-vector-estimate` | 63.4 | SCA_UNION |
+| `su-all-vector-core` | 72.3 | SCA_UNION |
+| `su-all-vector-judged-gap` | +1.2 | SCA_UNION |
+| `su-all-vector-judged-gapci` | [-0.6, +2.9] | SCA_UNION |
+| `su-all-vector-estimate-gap` | +3.6 | SCA_UNION |
+| `su-all-vector-estimate-gapci` | [+2.1, +5.2] | SCA_UNION |
+| `su-all-long-judged` | 18.7 | SCA_UNION |
+| `su-all-long-safe` | 30.0 | SCA_UNION |
+| `su-all-long-estimate` | 56.9 | SCA_UNION |
+| `su-all-long-core` | 67.3 | SCA_UNION |
+| `su-all-long-judged-gap` | +8.9 | SCA_UNION |
+| `su-all-long-judged-gapci` | [+7.2, +10.5] | SCA_UNION |
+| `su-all-long-estimate-gap` | +10.1 | SCA_UNION |
+| `su-all-long-estimate-gapci` | [+8.6, +11.6] | SCA_UNION |
