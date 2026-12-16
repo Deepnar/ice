@@ -221,9 +221,12 @@ def report():
                 text = B.words(" \n ".join(p.get("text") or "" for p in sel))
                 rows[k][name] = dict(turn=len(ev & got) / len(ev), pieces=len(sel), tokens=sum(p.get("tokens") or 0 for p in sel),
                                      **({"words": sum(q in text for q in quotes) / len(quotes)} if quotes else {}))
-    names = sorted({n for r in rows.values() for n in r}, key=lambda n: (n.endswith("2K"), not n.startswith("ICE"), n))
     out = {}
     for s, hs in suites.items():
+        mine = [r for k, r in rows.items() if k.split("|")[0] in hs]
+        # only the searches this suite has (the synthetic histories were not reranked), so a missing search never empties a suite
+        names = sorted((n for n in {n for r in mine for n in r} if sum(n in r for r in mine) >= 0.98 * len(mine)),
+                       key=lambda n: (n.endswith("2K"), not n.startswith("ICE"), n))
         for part in ("all", "user", "assistant"):
             keys = [k for k in rows if k.split("|")[0] in hs and (part == "all" or sides[k] == part) and all(n in rows[k] for n in names)]
             if not keys:
@@ -244,8 +247,9 @@ def report():
                         avg = lambda g: sum(map(sum, g)) / sum(map(len, g))
                         r[f"ICE minus it, {m}"] = dict(diff=round(avg(list(fams.values())), 4), ci95=U.boot(fams, avg))
                 r["whole"] = round(sum(rows[k][n]["turn"] == 1 for k in keys) / len(keys), 4)
-                r["pieces"] = sorted(rows[k][n]["pieces"] for k in keys)[len(keys) // 2]
-                r["tokens"] = round(sum(rows[k][n]["tokens"] for k in keys) / len(keys))
+                if all("pieces" in rows[k][n] for k in keys):                 # the saved baseline's row holds its evidence only
+                    r["pieces"] = sorted(rows[k][n]["pieces"] for k in keys)[len(keys) // 2]
+                    r["tokens"] = round(sum(rows[k][n]["tokens"] for k in keys) / len(keys))
                 cell[n] = r
     (U.OUT / "SEARCH_UNIT.json").write_text(json.dumps(out, indent=1) + "\n")
     pc = lambda x: "—" if x is None else f"{100 * x:.1f}"
@@ -257,7 +261,7 @@ def report():
             for n, r in cell.items():
                 if n != "questions":
                     d = r.get("ICE minus it, words")
-                    md.append(f"| {n} | {pc(r['turn'])} | {pc(r.get('message'))} | {pc(r.get('words'))} | {pc(r['whole'])} | {r['pieces']} | {r['tokens']:,} | "
+                    md.append(f"| {n} | {pc(r['turn'])} | {pc(r.get('message'))} | {pc(r.get('words'))} | {pc(r['whole'])} | {r.get('pieces', '—')} | {format(r['tokens'], ',') if 'tokens' in r else '—'} | "
                               + (f"{100 * d['diff']:+.1f} [{100 * d['ci95'][0]:+.1f}, {100 * d['ci95'][1]:+.1f}]" if d else "—") + " |")
             md.append("")
     (U.OUT / "SEARCH_UNIT.md").write_text("\n".join(md) + "\n")
