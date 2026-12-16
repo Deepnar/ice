@@ -23,7 +23,7 @@ each point by question type, shown where a point has at least MIN_CELL families.
 
 Beside the suite tables (added 2026-12-15, with the six people's grades): ICE minus vector and long context with the
 families' interval and a sign-flip p over families — per suite, per history, per question type, and by whether the
-evidence lies inside or beyond the 256K window, the last also over all 19 histories. ACC = right; SCA = right, current
+evidence lies inside or beyond the 256K window (by the turns long context's saved prompt holds, long_window.py), the last also over all 19 histories. ACC = right; SCA = right, current
 and nothing invented (the judge's raw claim flags: the mechanical claim rule of ALL_RESULTS D3b is not applied here).
 
 A memory system's four-point grades enter a suite only when every history of the suite has them (2026-12-16: the cloud
@@ -47,6 +47,7 @@ from experiments.final.key_dates import wrong_month_keys  # noqa: E402
 FINAL, Z4 = ROOT / "logs/final-run-main", ROOT / "logs/z4-run-main"
 FP = ROOT / "logs/final-fourpoint"
 OUT = ROOT / "experiments/final/results"
+LONG_WINDOW = OUT / "LONG_WINDOW.json"                                # long_window.py: what long context's saved prompts really held
 PRIVATE = ("A", "SW", "LAP", "ICE2", "B")
 SYNTHETIC = ("S1", "S2", "S3", "S4", "S5", "S6", "S7", "S9")          # S8 beside S1, outside the totals (as in FINAL)
 REAL = ("STORY", "NOVEL", "VIDEO", "CIRCUIT", "STUDENT", "DEMAND")
@@ -95,6 +96,7 @@ def four_points_done(histories):
 def observations(histories):
     """{(system, "h|ask"): outcome}, {"h|ask": question facts}, [folders not graded yet]."""
     obs, facts, missing, whole = {}, {}, [], four_points_done(histories)
+    held = json.loads(LONG_WINDOW.read_text())
     for h in histories:
         for folder, conds in sources(h):
             if folder.name.startswith("grade-z44p-") and OWN[conds[0]] not in whole:
@@ -106,7 +108,7 @@ def observations(histories):
                 missing.append(str(folder.relative_to(ROOT)))
             for ask, q in pq.items():
                 key = f"{h}|{ask}"
-                facts.setdefault(key, {k: v for k, v in q.items() if k != "outcomes"})
+                facts.setdefault(key, {**{k: v for k, v in q.items() if k != "outcomes"}, "window": held[key][1] if key in held else q.get("window")})
                 for c in conds:
                     o = q["outcomes"].get(c)
                     if o and o.get("m1") is not None:

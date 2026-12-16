@@ -3332,3 +3332,17 @@ had read the text for how natural it sounded; nobody had compared its lengths wi
 three lists of decisions and the model had only settled the disputed ones.
 
 **Rule.** A label on a file says how someone summed up the work, not who did it. Before the paper says who did what, read the exchange, and ask the person.
+
+### 181. A rule about the window was right for one prompt format and wrong for the next
+
+**What happened (2026-12-16).** "Inside the window" meant "at most 256K tokens of conversation back". Adding a printed date to every message made the turns longer, so the same 256K prompt reached less far back, and 82 questions whose evidence the prompt did not hold were scored as if it did. The error ran in our own system's favour: "ICE and the long prompt
+do not differ firmly inside the window" became a firm 2.4 points for the long prompt. It was found only because another analysis read the saved prompts and its column did not match.
+
+**Rule.** When the saved prompt can say whether a text was there, read the prompt; never infer it from a distance. After any change to what is printed around a message, recheck every split that counts tokens.
+
+### 182. A measure called "evidence found" counted the wrong half of the evidence
+
+**What happened (2026-12-16).** Keys cite a turn, a turn is two messages, and vector search stores each alone. Returning the user's half of a turn counted as finding it, so 68 % "found" hid that only 35 % of the cited replies had come back, and the accuracy gap on short replies looked unexplained.
+
+**Rule.** Count what was found in the unit the answer needs, and check a coverage measure once by the quoted words themselves.
+

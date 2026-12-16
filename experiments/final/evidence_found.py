@@ -63,6 +63,7 @@ def score(pieces, evidence):
 def collect(h):
     """({(system, "h|ask"): scores}, {"h|ask": window}, counts) for one history."""
     out, window, n = {}, {}, defaultdict(int)
+    held = json.loads(U.LONG_WINDOW.read_text())
     occ, where = keys(h), selections(h)
     asks = {}
     for folder, conds in U.sources(h):
@@ -82,7 +83,7 @@ def collect(h):
                 n[f"no selection: {s}"] += 1
             else:
                 out[(s, f"{h}|{ask}")] = score(p, ev)
-        window[f"{h}|{ask}"] = q.get("window")
+        window[f"{h}|{ask}"] = held.get(f"{h}|{ask}", (None, q.get("window")))[1]
     return out, window, dict(n)
 
 

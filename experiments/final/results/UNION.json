@@ -770,109 +770,109 @@
     }
    },
    "evidence inside 256K": {
-    "observations": 455,
-    "families": 187,
-    "ICE": 0.6954,
-    "vector": 0.5673,
-    "long context": 0.7042,
+    "observations": 446,
+    "families": 185,
+    "ICE": 0.7005,
+    "vector": 0.5676,
+    "long context": 0.7162,
     "vs_vector": {
-     "pairs": 451,
-     "families": 187,
-     "diff": 0.1286,
+     "pairs": 442,
+     "families": 185,
+     "diff": 0.1335,
      "ci95": [
-      0.06,
-      0.1947
+      0.0658,
+      0.2
      ],
-     "p": 0.0003
+     "p": 0.0004
     },
     "vs_long": {
-     "pairs": 451,
-     "families": 187,
-     "diff": -0.0089,
+     "pairs": 442,
+     "families": 185,
+     "diff": -0.0158,
      "ci95": [
-      -0.0624,
-      0.0459
+      -0.073,
+      0.0374
      ],
-     "p": 0.8132
+     "p": 0.631
     }
    },
    "evidence inside 256K, strict (SCA)": {
-    "observations": 455,
-    "families": 187,
-    "ICE": 0.2804,
-    "vector": 0.1611,
-    "long context": 0.1656,
+    "observations": 446,
+    "families": 185,
+    "ICE": 0.2793,
+    "vector": 0.1577,
+    "long context": 0.1689,
     "vs_vector": {
-     "pairs": 451,
-     "families": 187,
-     "diff": 0.1175,
+     "pairs": 442,
+     "families": 185,
+     "diff": 0.1199,
      "ci95": [
-      0.0632,
-      0.1721
+      0.0649,
+      0.1756
      ],
      "p": 0.0001
     },
     "vs_long": {
-     "pairs": 451,
-     "families": 187,
-     "diff": 0.1153,
+     "pairs": 442,
+     "families": 185,
+     "diff": 0.1109,
      "ci95": [
-      0.0664,
-      0.1655
+      0.0561,
+      0.1617
      ],
      "p": 0.0001
     }
    },
    "evidence beyond 256K": {
-    "observations": 233,
-    "families": 106,
-    "ICE": 0.5455,
-    "vector": 0.3836,
-    "long context": 0.1082,
+    "observations": 242,
+    "families": 109,
+    "ICE": 0.5417,
+    "vector": 0.39,
+    "long context": 0.1083,
     "vs_vector": {
-     "pairs": 231,
-     "families": 106,
-     "diff": 0.1602,
+     "pairs": 240,
+     "families": 109,
+     "diff": 0.15,
      "ci95": [
-      0.0651,
-      0.2583
+      0.052,
+      0.2614
      ],
-     "p": 0.0026
+     "p": 0.0043
     },
     "vs_long": {
-     "pairs": 229,
-     "families": 106,
-     "diff": 0.4367,
+     "pairs": 238,
+     "families": 109,
+     "diff": 0.4328,
      "ci95": [
-      0.3488,
-      0.5321
+      0.3466,
+      0.5276
      ],
      "p": 0.0001
     }
    },
    "evidence beyond 256K, strict (SCA)": {
-    "observations": 233,
-    "families": 106,
-    "ICE": 0.1385,
-    "vector": 0.1034,
-    "long context": 0.0173,
+    "observations": 242,
+    "families": 109,
+    "ICE": 0.1458,
+    "vector": 0.112,
+    "long context": 0.0167,
     "vs_vector": {
-     "pairs": 231,
-     "families": 106,
-     "diff": 0.0346,
+     "pairs": 240,
+     "families": 109,
+     "diff": 0.0333,
      "ci95": [
-      -0.0312,
-      0.1034
+      -0.0287,
+      0.0992
      ],
-     "p": 0.3911
+     "p": 0.3935
     },
     "vs_long": {
-     "pairs": 229,
-     "families": 106,
-     "diff": 0.1223,
+     "pairs": 238,
+     "families": 109,
+     "diff": 0.1303,
      "ci95": [
-      0.0736,
-      0.177
+      0.0804,
+      0.1867
      ],
      "p": 0.0001
     }
@@ -1360,11 +1360,11 @@
   },
   "asked": 752,
   "beyond_window": {
-   "A": 6,
+   "A": 8,
    "SW": 0,
    "LAP": 0,
-   "ICE2": 151,
-   "B": 76
+   "ICE2": 153,
+   "B": 81
   },
   "after_change": {
    "every question": {
@@ -2112,109 +2112,109 @@
     }
    },
    "evidence inside 256K": {
-    "observations": 2143,
+    "observations": 2092,
     "families": 554,
-    "ICE": 0.9241,
-    "vector": 0.9415,
-    "long context": 0.9261,
+    "ICE": 0.928,
+    "vector": 0.9435,
+    "long context": 0.9455,
     "vs_vector": {
-     "pairs": 2131,
+     "pairs": 2080,
+     "families": 553,
+     "diff": -0.0154,
+     "ci95": [
+      -0.0254,
+      -0.0059
+     ],
+     "p": 0.0026
+    },
+    "vs_long": {
+     "pairs": 2066,
      "families": 553,
      "diff": -0.0174,
      "ci95": [
-      -0.0272,
-      -0.008
+      -0.0292,
+      -0.0058
      ],
-     "p": 0.0005
-    },
-    "vs_long": {
-     "pairs": 2117,
-     "families": 553,
-     "diff": -0.0019,
-     "ci95": [
-      -0.0147,
-      0.0109
-     ],
-     "p": 0.824
+     "p": 0.005
     }
    },
    "evidence inside 256K, strict (SCA)": {
-    "observations": 2143,
+    "observations": 2092,
     "families": 554,
-    "ICE": 0.3452,
-    "vector": 0.3704,
-    "long context": 0.2795,
+    "ICE": 0.3431,
+    "vector": 0.367,
+    "long context": 0.285,
     "vs_vector": {
-     "pairs": 2131,
+     "pairs": 2080,
      "families": 553,
-     "diff": -0.0249,
+     "diff": -0.0236,
      "ci95": [
-      -0.051,
-      0.0005
+      -0.0496,
+      0.0024
      ],
-     "p": 0.068
+     "p": 0.0901
     },
     "vs_long": {
-     "pairs": 2117,
+     "pairs": 2066,
      "families": 553,
-     "diff": 0.0666,
+     "diff": 0.0591,
      "ci95": [
-      0.0398,
-      0.0936
+      0.0316,
+      0.0862
      ],
-     "p": 0.0001
+     "p": 0.0002
     }
    },
    "evidence beyond 256K": {
-    "observations": 143,
-    "families": 98,
-    "ICE": 0.7972,
-    "vector": 0.8531,
-    "long context": 0.078,
+    "observations": 194,
+    "families": 119,
+    "ICE": 0.7887,
+    "vector": 0.8557,
+    "long context": 0.0938,
     "vs_vector": {
-     "pairs": 143,
-     "families": 98,
-     "diff": -0.0559,
+     "pairs": 194,
+     "families": 119,
+     "diff": -0.067,
      "ci95": [
-      -0.1275,
-      0.0199
+      -0.1343,
+      -0.0053
      ],
-     "p": 0.2003
+     "p": 0.0694
     },
     "vs_long": {
-     "pairs": 141,
-     "families": 97,
-     "diff": 0.7163,
+     "pairs": 192,
+     "families": 119,
+     "diff": 0.6927,
      "ci95": [
-      0.626,
-      0.7972
+      0.6103,
+      0.7653
      ],
      "p": 0.0001
     }
    },
    "evidence beyond 256K, strict (SCA)": {
-    "observations": 143,
-    "families": 98,
-    "ICE": 0.4126,
-    "vector": 0.4336,
-    "long context": 0.0071,
+    "observations": 194,
+    "families": 119,
+    "ICE": 0.4175,
+    "vector": 0.4536,
+    "long context": 0.0208,
     "vs_vector": {
-     "pairs": 143,
-     "families": 98,
-     "diff": -0.021,
+     "pairs": 194,
+     "families": 119,
+     "diff": -0.0361,
      "ci95": [
-      -0.1172,
-      0.0709
+      -0.1223,
+      0.0493
      ],
-     "p": 0.785
+     "p": 0.4667
     },
     "vs_long": {
-     "pairs": 141,
-     "families": 97,
-     "diff": 0.3972,
+     "pairs": 192,
+     "families": 119,
+     "diff": 0.3906,
      "ci95": [
-      0.306,
-      0.4889
+      0.3125,
+      0.4697
      ],
      "p": 0.0001
     }
@@ -2705,11 +2705,11 @@
    "S1": 0,
    "S2": 0,
    "S3": 0,
-   "S4": 108,
+   "S4": 137,
    "S5": 0,
    "S6": 0,
    "S7": 0,
-   "S9": 35
+   "S9": 57
   },
   "after_change": {
    "every question": {
@@ -3526,109 +3526,109 @@
     }
    },
    "evidence inside 256K": {
-    "observations": 665,
-    "families": 334,
-    "ICE": 0.6506,
-    "vector": 0.5189,
-    "long context": 0.6822,
+    "observations": 643,
+    "families": 332,
+    "ICE": 0.6511,
+    "vector": 0.5242,
+    "long context": 0.6978,
     "vs_vector": {
-     "pairs": 662,
-     "families": 334,
-     "diff": 0.1299,
+     "pairs": 640,
+     "families": 332,
+     "diff": 0.125,
      "ci95": [
-      0.0815,
-      0.1812
+      0.0714,
+      0.1763
      ],
      "p": 0.0001
     },
     "vs_long": {
-     "pairs": 663,
-     "families": 334,
-     "diff": -0.0332,
+     "pairs": 641,
+     "families": 331,
+     "diff": -0.0484,
      "ci95": [
-      -0.0754,
-      0.0076
+      -0.0913,
+      -0.0061
      ],
-     "p": 0.1365
+     "p": 0.0315
     }
    },
    "evidence inside 256K, strict (SCA)": {
-    "observations": 665,
-    "families": 334,
-    "ICE": 0.2244,
-    "vector": 0.1584,
-    "long context": 0.1837,
+    "observations": 643,
+    "families": 332,
+    "ICE": 0.2227,
+    "vector": 0.1591,
+    "long context": 0.1885,
     "vs_vector": {
-     "pairs": 662,
-     "families": 334,
-     "diff": 0.0665,
+     "pairs": 640,
+     "families": 332,
+     "diff": 0.0641,
      "ci95": [
-      0.0272,
-      0.1077
+      0.0236,
+      0.1039
      ],
-     "p": 0.0025
+     "p": 0.0021
     },
     "vs_long": {
-     "pairs": 663,
-     "families": 334,
-     "diff": 0.0392,
+     "pairs": 641,
+     "families": 331,
+     "diff": 0.0328,
      "ci95": [
-      -0.0015,
-      0.0781
+      -0.0077,
+      0.0741
      ],
-     "p": 0.0693
+     "p": 0.1367
     }
    },
    "evidence beyond 256K": {
-    "observations": 571,
-    "families": 264,
-    "ICE": 0.5817,
-    "vector": 0.4729,
-    "long context": 0.1506,
+    "observations": 593,
+    "families": 269,
+    "ICE": 0.5838,
+    "vector": 0.4688,
+    "long context": 0.1535,
     "vs_vector": {
-     "pairs": 569,
-     "families": 264,
-     "diff": 0.1072,
+     "pairs": 591,
+     "families": 269,
+     "diff": 0.1134,
      "ci95": [
-      0.0502,
-      0.1658
+      0.0557,
+      0.1709
      ],
-     "p": 0.0005
+     "p": 0.0004
     },
     "vs_long": {
-     "pairs": 569,
-     "families": 264,
-     "diff": 0.4306,
+     "pairs": 591,
+     "families": 269,
+     "diff": 0.4298,
      "ci95": [
-      0.3739,
-      0.4859
+      0.3727,
+      0.4902
      ],
      "p": 0.0001
     }
    },
    "evidence beyond 256K, strict (SCA)": {
-    "observations": 571,
-    "families": 264,
-    "ICE": 0.1687,
-    "vector": 0.1401,
-    "long context": 0.0193,
+    "observations": 593,
+    "families": 269,
+    "ICE": 0.1726,
+    "vector": 0.14,
+    "long context": 0.0202,
     "vs_vector": {
-     "pairs": 569,
-     "families": 264,
-     "diff": 0.0281,
+     "pairs": 591,
+     "families": 269,
+     "diff": 0.0321,
      "ci95": [
-      -0.0156,
-      0.0716
+      -0.0114,
+      0.0735
      ],
-     "p": 0.245
+     "p": 0.1823
     },
     "vs_long": {
-     "pairs": 569,
-     "families": 264,
-     "diff": 0.1494,
+     "pairs": 591,
+     "families": 269,
+     "diff": 0.1523,
      "ci95": [
-      0.1123,
-      0.1906
+      0.1155,
+      0.1912
      ],
      "p": 0.0001
     }
@@ -4143,12 +4143,12 @@
   },
   "asked": 1390,
   "beyond_window": {
-   "STORY": 120,
-   "NOVEL": 68,
-   "VIDEO": 108,
-   "CIRCUIT": 123,
-   "STUDENT": 67,
-   "DEMAND": 85
+   "STORY": 124,
+   "NOVEL": 74,
+   "VIDEO": 109,
+   "CIRCUIT": 125,
+   "STUDENT": 69,
+   "DEMAND": 92
   },
   "after_change": {
    "every question": {
@@ -5038,109 +5038,109 @@
     }
    },
    "evidence inside 256K": {
-    "observations": 3263,
-    "families": 1075,
-    "ICE": 0.8364,
-    "vector": 0.8033,
-    "long context": 0.8452,
+    "observations": 3181,
+    "families": 1071,
+    "ICE": 0.8401,
+    "vector": 0.8061,
+    "long context": 0.863,
     "vs_vector": {
-     "pairs": 3244,
-     "families": 1074,
-     "diff": 0.033,
+     "pairs": 3162,
+     "families": 1070,
+     "diff": 0.0338,
      "ci95": [
-      0.0175,
-      0.0493
+      0.0178,
+      0.0503
      ],
-     "p": 0.0002
+     "p": 0.0001
     },
     "vs_long": {
-     "pairs": 3231,
-     "families": 1074,
-     "diff": -0.0093,
+     "pairs": 3149,
+     "families": 1069,
+     "diff": -0.0235,
      "ci95": [
-      -0.0234,
-      0.0044
+      -0.0375,
+      -0.0103
      ],
-     "p": 0.2196
+     "p": 0.0009
     }
    },
    "evidence inside 256K, strict (SCA)": {
-    "observations": 3263,
-    "families": 1075,
-    "ICE": 0.3115,
-    "vector": 0.2981,
-    "long context": 0.244,
+    "observations": 3181,
+    "families": 1071,
+    "ICE": 0.3098,
+    "vector": 0.2957,
+    "long context": 0.2491,
     "vs_vector": {
-     "pairs": 3244,
-     "families": 1074,
-     "diff": 0.0136,
+     "pairs": 3162,
+     "families": 1070,
+     "diff": 0.0142,
      "ci95": [
-      -0.0065,
-      0.0346
+      -0.0066,
+      0.036
      ],
-     "p": 0.2119
+     "p": 0.1915
     },
     "vs_long": {
-     "pairs": 3231,
-     "families": 1074,
-     "diff": 0.0678,
+     "pairs": 3149,
+     "families": 1069,
+     "diff": 0.061,
      "ci95": [
-      0.0456,
-      0.0896
+      0.0397,
+      0.0821
      ],
      "p": 0.0001
     }
    },
    "evidence beyond 256K": {
-    "observations": 947,
-    "families": 468,
-    "ICE": 0.6055,
-    "vector": 0.5085,
-    "long context": 0.1294,
+    "observations": 1029,
+    "families": 497,
+    "ICE": 0.6127,
+    "vector": 0.5233,
+    "long context": 0.1317,
     "vs_vector": {
-     "pairs": 943,
-     "families": 468,
-     "diff": 0.0954,
+     "pairs": 1025,
+     "families": 497,
+     "diff": 0.0878,
      "ci95": [
-      0.0509,
-      0.1407
+      0.0435,
+      0.1308
      ],
-     "p": 0.0001
+     "p": 0.0002
     },
     "vs_long": {
-     "pairs": 939,
-     "families": 467,
-     "diff": 0.475,
+     "pairs": 1021,
+     "families": 497,
+     "diff": 0.4799,
      "ci95": [
-      0.4308,
-      0.5185
+      0.4376,
+      0.5205
      ],
      "p": 0.0001
     }
    },
    "evidence beyond 256K, strict (SCA)": {
-    "observations": 947,
-    "families": 468,
-    "ICE": 0.1983,
-    "vector": 0.1755,
-    "long context": 0.017,
+    "observations": 1029,
+    "families": 497,
+    "ICE": 0.2127,
+    "vector": 0.1926,
+    "long context": 0.0195,
     "vs_vector": {
-     "pairs": 943,
-     "families": 468,
-     "diff": 0.0223,
+     "pairs": 1025,
+     "families": 497,
+     "diff": 0.0195,
      "ci95": [
-      -0.0129,
-      0.0573
+      -0.0142,
+      0.0525
      ],
-     "p": 0.2304
+     "p": 0.2777
     },
     "vs_long": {
-     "pairs": 939,
-     "families": 467,
-     "diff": 0.18,
+     "pairs": 1021,
+     "families": 497,
+     "diff": 0.192,
      "ci95": [
-      0.1487,
-      0.2116
+      0.1618,
+      0.2222
      ],
      "p": 0.0001
     }
@@ -5256,109 +5256,109 @@
     }
    },
    "evidence inside 256K": {
-    "observations": 1120,
-    "families": 521,
-    "ICE": 0.6688,
-    "vector": 0.5385,
-    "long context": 0.6911,
+    "observations": 1089,
+    "families": 517,
+    "ICE": 0.6713,
+    "vector": 0.5419,
+    "long context": 0.7053,
     "vs_vector": {
-     "pairs": 1113,
-     "families": 521,
-     "diff": 0.1294,
+     "pairs": 1082,
+     "families": 517,
+     "diff": 0.1285,
      "ci95": [
-      0.0889,
-      0.1702
+      0.0885,
+      0.1676
      ],
      "p": 0.0001
     },
     "vs_long": {
-     "pairs": 1114,
-     "families": 521,
-     "diff": -0.0233,
+     "pairs": 1083,
+     "families": 516,
+     "diff": -0.0351,
      "ci95": [
-      -0.0571,
-      0.0116
+      -0.0699,
+      -0.0009
      ],
-     "p": 0.1916
+     "p": 0.051
     }
    },
    "evidence inside 256K, strict (SCA)": {
-    "observations": 1120,
-    "families": 521,
-    "ICE": 0.2471,
-    "vector": 0.1595,
-    "long context": 0.1764,
+    "observations": 1089,
+    "families": 517,
+    "ICE": 0.2459,
+    "vector": 0.1585,
+    "long context": 0.1805,
     "vs_vector": {
-     "pairs": 1113,
-     "families": 521,
-     "diff": 0.0872,
+     "pairs": 1082,
+     "families": 517,
+     "diff": 0.0869,
      "ci95": [
-      0.0537,
-      0.1188
+      0.0553,
+      0.119
      ],
      "p": 0.0001
     },
     "vs_long": {
-     "pairs": 1114,
-     "families": 521,
-     "diff": 0.07,
+     "pairs": 1083,
+     "families": 516,
+     "diff": 0.0646,
      "ci95": [
-      0.0375,
-      0.1049
+      0.0319,
+      0.0969
      ],
-     "p": 0.0001
+     "p": 0.0004
     }
    },
    "evidence beyond 256K": {
-    "observations": 804,
-    "families": 370,
-    "ICE": 0.5713,
-    "vector": 0.4471,
-    "long context": 0.1384,
+    "observations": 835,
+    "families": 378,
+    "ICE": 0.5716,
+    "vector": 0.446,
+    "long context": 0.1405,
     "vs_vector": {
-     "pairs": 800,
-     "families": 370,
-     "diff": 0.1225,
+     "pairs": 831,
+     "families": 378,
+     "diff": 0.1239,
      "ci95": [
-      0.0717,
-      0.1722
+      0.0744,
+      0.1721
      ],
      "p": 0.0001
     },
     "vs_long": {
-     "pairs": 798,
-     "families": 370,
-     "diff": 0.4323,
+     "pairs": 829,
+     "families": 378,
+     "diff": 0.4306,
      "ci95": [
-      0.3843,
-      0.4823
+      0.3829,
+      0.4813
      ],
      "p": 0.0001
     }
    },
    "evidence beyond 256K, strict (SCA)": {
-    "observations": 804,
-    "families": 370,
-    "ICE": 0.16,
-    "vector": 0.1295,
-    "long context": 0.0187,
+    "observations": 835,
+    "families": 378,
+    "ICE": 0.1649,
+    "vector": 0.1319,
+    "long context": 0.0192,
     "vs_vector": {
-     "pairs": 800,
-     "families": 370,
-     "diff": 0.03,
+     "pairs": 831,
+     "families": 378,
+     "diff": 0.0325,
      "ci95": [
-      -0.0086,
-      0.0663
+      -0.0047,
+      0.0684
      ],
-     "p": 0.1272
+     "p": 0.0994
     },
     "vs_long": {
-     "pairs": 798,
-     "families": 370,
-     "diff": 0.1416,
+     "pairs": 829,
+     "families": 378,
+     "diff": 0.146,
      "ci95": [
-      0.1103,
-      0.1751
+      0.1157,
+      0.1774
      ],
      "p": 0.0001
     }
@@ -5474,109 +5474,109 @@
     }
    },
    "evidence inside 256K": {
-    "observations": 2143,
+    "observations": 2092,
     "families": 554,
-    "ICE": 0.9241,
-    "vector": 0.9415,
-    "long context": 0.9261,
+    "ICE": 0.928,
+    "vector": 0.9435,
+    "long context": 0.9455,
     "vs_vector": {
-     "pairs": 2131,
+     "pairs": 2080,
+     "families": 553,
+     "diff": -0.0154,
+     "ci95": [
+      -0.0254,
+      -0.0059
+     ],
+     "p": 0.0026
+    },
+    "vs_long": {
+     "pairs": 2066,
      "families": 553,
      "diff": -0.0174,
      "ci95": [
-      -0.0272,
-      -0.008
+      -0.0292,
+      -0.0058
      ],
-     "p": 0.0005
-    },
-    "vs_long": {
-     "pairs": 2117,
-     "families": 553,
-     "diff": -0.0019,
-     "ci95": [
-      -0.0147,
-      0.0109
-     ],
-     "p": 0.824
+     "p": 0.005
     }
    },
    "evidence inside 256K, strict (SCA)": {
-    "observations": 2143,
+    "observations": 2092,
     "families": 554,
-    "ICE": 0.3452,
-    "vector": 0.3704,
-    "long context": 0.2795,
+    "ICE": 0.3431,
+    "vector": 0.367,
+    "long context": 0.285,
     "vs_vector": {
-     "pairs": 2131,
+     "pairs": 2080,
      "families": 553,
-     "diff": -0.0249,
+     "diff": -0.0236,
      "ci95": [
-      -0.051,
-      0.0005
+      -0.0496,
+      0.0024
      ],
-     "p": 0.068
+     "p": 0.0901
     },
     "vs_long": {
-     "pairs": 2117,
+     "pairs": 2066,
      "families": 553,
-     "diff": 0.0666,
+     "diff": 0.0591,
      "ci95": [
-      0.0398,
-      0.0936
+      0.0316,
+      0.0862
      ],
-     "p": 0.0001
+     "p": 0.0002
     }
    },
    "evidence beyond 256K": {
-    "observations": 143,
-    "families": 98,
-    "ICE": 0.7972,
-    "vector": 0.8531,
-    "long context": 0.078,
+    "observations": 194,
+    "families": 119,
+    "ICE": 0.7887,
+    "vector": 0.8557,
+    "long context": 0.0938,
     "vs_vector": {
-     "pairs": 143,
-     "families": 98,
-     "diff": -0.0559,
+     "pairs": 194,
+     "families": 119,
+     "diff": -0.067,
      "ci95": [
-      -0.1275,
-      0.0199
+      -0.1343,
+      -0.0053
      ],
-     "p": 0.2003
+     "p": 0.0694
     },
     "vs_long": {
-     "pairs": 141,
-     "families": 97,
-     "diff": 0.7163,
+     "pairs": 192,
+     "families": 119,
+     "diff": 0.6927,
      "ci95": [
-      0.626,
-      0.7972
+      0.6103,
+      0.7653
      ],
      "p": 0.0001
     }
    },
    "evidence beyond 256K, strict (SCA)": {
-    "observations": 143,
-    "families": 98,
-    "ICE": 0.4126,
-    "vector": 0.4336,
-    "long context": 0.0071,
+    "observations": 194,
+    "families": 119,
+    "ICE": 0.4175,
+    "vector": 0.4536,
+    "long context": 0.0208,
     "vs_vector": {
-     "pairs": 143,
-     "families": 98,
-     "diff": -0.021,
+     "pairs": 194,
+     "families": 119,
+     "diff": -0.0361,
      "ci95": [
-      -0.1172,
-      0.0709
+      -0.1223,
+      0.0493
      ],
-     "p": 0.785
+     "p": 0.4667
     },
     "vs_long": {
-     "pairs": 141,
-     "families": 97,
-     "diff": 0.3972,
+     "pairs": 192,
+     "families": 119,
+     "diff": 0.3906,
      "ci95": [
-      0.306,
-      0.4889
+      0.3125,
+      0.4697
      ],
      "p": 0.0001
     }
