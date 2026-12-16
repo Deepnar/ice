@@ -247,9 +247,377 @@
     }
    },
    "pending": 0
+  },
+  "2": {
+   "near": [
+    "gpt56luna",
+    "gpt56terra"
+   ],
+   "level": [
+    "gpt54mini",
+    "gpt56luna",
+    "gpt56terra"
+   ],
+   "judges": {
+    "gpt54mini": {
+     "all": {
+      "answers": 216,
+      "verdicts": 321,
+      "agreement": 0.8411,
+      "muse_agreement": 0.9034,
+      "minus_muse": -0.0623,
+      "minus_muse_ci95": [
+       -0.1128,
+       -0.012
+      ],
+      "kappa": 0.5273,
+      "judge_stricter": 21,
+      "judge_looser": 30,
+      "with_muse": 0.8009
+     },
+     "synthetic": {
+      "answers": 120,
+      "verdicts": 167,
+      "agreement": 0.8922,
+      "muse_agreement": 0.9581,
+      "minus_muse": -0.0659,
+      "minus_muse_ci95": [
+       -0.1227,
+       -0.0117
+      ],
+      "kappa": 0.4895,
+      "judge_stricter": 7,
+      "judge_looser": 11,
+      "with_muse": 0.85
+     },
+     "author": {
+      "answers": 37,
+      "verdicts": 37,
+      "agreement": 0.7568,
+      "muse_agreement": 0.6216,
+      "minus_muse": 0.1351,
+      "minus_muse_ci95": [
+       -0.0541,
+       0.3243
+      ],
+      "kappa": 0.33,
+      "judge_stricter": 7,
+      "judge_looser": 2,
+      "with_muse": 0.6486
+     },
+     "six": {
+      "answers": 59,
+      "verdicts": 117,
+      "agreement": 0.7949,
+      "muse_agreement": 0.9145,
+      "minus_muse": -0.1197,
+      "minus_muse_ci95": [
+       -0.2203,
+       -0.0339
+      ],
+      "kappa": 0.5478,
+      "judge_stricter": 7,
+      "judge_looser": 17,
+      "with_muse": 0.7966
+     },
+     "by_system": {
+      "ice": {
+       "answers": 71,
+       "verdicts": 105,
+       "agreement": 0.8571,
+       "muse_agreement": 0.9143,
+       "minus_muse": -0.0571,
+       "minus_muse_ci95": [
+        -0.1495,
+        0.03
+       ],
+       "kappa": 0.4332,
+       "judge_stricter": 6,
+       "judge_looser": 9,
+       "with_muse": 0.7887
+      },
+      "vector": {
+       "answers": 71,
+       "verdicts": 108,
+       "agreement": 0.8519,
+       "muse_agreement": 0.8889,
+       "minus_muse": -0.037,
+       "minus_muse_ci95": [
+        -0.1226,
+        0.0476
+       ],
+       "kappa": 0.6309,
+       "judge_stricter": 7,
+       "judge_looser": 9,
+       "with_muse": 0.8451
+      },
+      "long": {
+       "answers": 74,
+       "verdicts": 108,
+       "agreement": 0.8148,
+       "muse_agreement": 0.9074,
+       "minus_muse": -0.0926,
+       "minus_muse_ci95": [
+        -0.1776,
+        -0.0096
+       ],
+       "kappa": 0.4487,
+       "judge_stricter": 8,
+       "judge_looser": 12,
+       "with_muse": 0.7703
+      }
+     },
+     "tilt": {
+      "ice": 3.5,
+      "vector": 0.7,
+      "ice_minus_vector": 2.8,
+      "ci95": [
+       -9.9,
+       15.5
+      ]
+     }
+    },
+    "gpt56luna": {
+     "all": {
+      "answers": 219,
+      "verdicts": 325,
+      "agreement": 0.8892,
+      "muse_agreement": 0.9046,
+      "minus_muse": -0.0154,
+      "minus_muse_ci95": [
+       -0.0452,
+       0.0124
+      ],
+      "kappa": 0.7211,
+      "judge_stricter": 29,
+      "judge_looser": 7,
+      "with_muse": 0.9498
+     },
+     "synthetic": {
+      "answers": 122,
+      "verdicts": 169,
+      "agreement": 0.9349,
+      "muse_agreement": 0.9586,
+      "minus_muse": -0.0237,
+      "minus_muse_ci95": [
+       -0.0592,
+       0.0059
+      ],
+      "kappa": 0.7543,
+      "judge_stricter": 8,
+      "judge_looser": 3,
+      "with_muse": 0.959
+     },
+     "author": {
+      "answers": 37,
+      "verdicts": 37,
+      "agreement": 0.6486,
+      "muse_agreement": 0.6216,
+      "minus_muse": 0.027,
+      "minus_muse_ci95": [
+       -0.0541,
+       0.1351
+      ],
+      "kappa": 0.3099,
+      "judge_stricter": 13,
+      "judge_looser": 0,
+      "with_muse": 0.9189
+     },
+     "six": {
+      "answers": 60,
+      "verdicts": 119,
+      "agreement": 0.8992,
+      "muse_agreement": 0.916,
+      "minus_muse": -0.0168,
+      "minus_muse_ci95": [
+       -0.0833,
+       0.0339
+      ],
+      "kappa": 0.7921,
+      "judge_stricter": 8,
+      "judge_looser": 4,
+      "with_muse": 0.95
+     },
+     "by_system": {
+      "ice": {
+       "answers": 72,
+       "verdicts": 107,
+       "agreement": 0.9065,
+       "muse_agreement": 0.9159,
+       "minus_muse": -0.0093,
+       "minus_muse_ci95": [
+        -0.0636,
+        0.0357
+       ],
+       "kappa": 0.7348,
+       "judge_stricter": 10,
+       "judge_looser": 0,
+       "with_muse": 0.9444
+      },
+      "vector": {
+       "answers": 73,
+       "verdicts": 110,
+       "agreement": 0.8727,
+       "muse_agreement": 0.8909,
+       "minus_muse": -0.0182,
+       "minus_muse_ci95": [
+        -0.0762,
+        0.0377
+       ],
+       "kappa": 0.7021,
+       "judge_stricter": 8,
+       "judge_looser": 6,
+       "with_muse": 0.9452
+      },
+      "long": {
+       "answers": 74,
+       "verdicts": 108,
+       "agreement": 0.8889,
+       "muse_agreement": 0.9074,
+       "minus_muse": -0.0185,
+       "minus_muse_ci95": [
+        -0.066,
+        0.0192
+       ],
+       "kappa": 0.726,
+       "judge_stricter": 11,
+       "judge_looser": 1,
+       "with_muse": 0.9595
+      }
+     },
+     "tilt": {
+      "ice": -11.8,
+      "vector": -3.4,
+      "ice_minus_vector": -8.4,
+      "ci95": [
+       -18.8,
+       2.0
+      ]
+     }
+    },
+    "gpt56terra": {
+     "all": {
+      "answers": 220,
+      "verdicts": 327,
+      "agreement": 0.9083,
+      "muse_agreement": 0.9052,
+      "minus_muse": 0.0031,
+      "minus_muse_ci95": [
+       -0.0183,
+       0.0246
+      ],
+      "kappa": 0.77,
+      "judge_stricter": 27,
+      "judge_looser": 3,
+      "with_muse": 0.9636
+     },
+     "synthetic": {
+      "answers": 123,
+      "verdicts": 171,
+      "agreement": 0.9766,
+      "muse_agreement": 0.9591,
+      "minus_muse": 0.0175,
+      "minus_muse_ci95": [
+       -0.0062,
+       0.0517
+      ],
+      "kappa": 0.9094,
+      "judge_stricter": 4,
+      "judge_looser": 0,
+      "with_muse": 0.9675
+     },
+     "author": {
+      "answers": 37,
+      "verdicts": 37,
+      "agreement": 0.6216,
+      "muse_agreement": 0.6216,
+      "minus_muse": 0.0,
+      "minus_muse_ci95": [
+       -0.0811,
+       0.0811
+      ],
+      "kappa": 0.2825,
+      "judge_stricter": 14,
+      "judge_looser": 0,
+      "with_muse": 0.9459
+     },
+     "six": {
+      "answers": 60,
+      "verdicts": 119,
+      "agreement": 0.8992,
+      "muse_agreement": 0.916,
+      "minus_muse": -0.0168,
+      "minus_muse_ci95": [
+       -0.0508,
+       0.0
+      ],
+      "kappa": 0.7936,
+      "judge_stricter": 9,
+      "judge_looser": 3,
+      "with_muse": 0.9667
+     },
+     "by_system": {
+      "ice": {
+       "answers": 72,
+       "verdicts": 107,
+       "agreement": 0.9252,
+       "muse_agreement": 0.9159,
+       "minus_muse": 0.0093,
+       "minus_muse_ci95": [
+        0.0,
+        0.0294
+       ],
+       "kappa": 0.7803,
+       "judge_stricter": 8,
+       "judge_looser": 0,
+       "with_muse": 0.9861
+      },
+      "vector": {
+       "answers": 74,
+       "verdicts": 112,
+       "agreement": 0.9107,
+       "muse_agreement": 0.8929,
+       "minus_muse": 0.0179,
+       "minus_muse_ci95": [
+        -0.0183,
+        0.0672
+       ],
+       "kappa": 0.7925,
+       "judge_stricter": 7,
+       "judge_looser": 3,
+       "with_muse": 0.9595
+      },
+      "long": {
+       "answers": 74,
+       "verdicts": 108,
+       "agreement": 0.8889,
+       "muse_agreement": 0.9074,
+       "minus_muse": -0.0185,
+       "minus_muse_ci95": [
+        -0.066,
+        0.0192
+       ],
+       "kappa": 0.7326,
+       "judge_stricter": 12,
+       "judge_looser": 0,
+       "with_muse": 0.9459
+      }
+     },
+     "tilt": {
+      "ice": -10.4,
+      "vector": -4.7,
+      "ice_minus_vector": -5.7,
+      "ci95": [
+       -14.8,
+       3.9
+      ]
+     }
+    }
+   },
+   "pending": 0
   }
  },
- "chosen": null,
+ "chosen": "gpt56terra",
  "muse": {
   "all": {
    "answers": 220,

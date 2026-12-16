@@ -559,6 +559,67 @@ def mini_judge_test_stages():
     return out
 
 
+SECOND_SUITES = (("syn", "synthetic", ("S1", "S2", "S3", "S4", "S5", "S6", "S7", "S9")), ("priv", "the author's", tuple(PRIVATE)),
+                 ("six", "six people", tuple(REAL)))           # the order the maintainer set: each suite reported when complete
+
+
+class DatedLocal(Z.Answers):
+    """Vector search WITH dates answered by P20's local model (revision 41): P20's December run had answered the prompts without.
+    Room kept for the answer: 6,000 tokens, P20's later floor (its answers: p99 2,260 tokens)."""
+
+    def __init__(self, history):
+        units = f"local-read-dated-{history}"
+        n = len(list((ROOT / f"logs/final-run-main/{units}/units/bare_dated").glob("*.json")))
+        super().__init__(history, key=f"p20-dated-{history}", title=f"dated vector answered locally {history} (Qwen3.6)", units_key=units,
+                         needs=(f"p20-answers-{history}",), planned=n, answerer=P20_ANSWERER, conditions=("bare_dated",))
+
+    def run(self, ctx):
+        log_path = ctx.dir / f"{self.key}.log"
+
+        def attempt():
+            (self.out(ctx) / "status.json").unlink(missing_ok=True)
+            rc = ctx.run_child([sys.executable, "experiments/z2/answers.py", "--units", str(Z._rel(self.units(ctx))), "--out",
+                                str(Z._rel(self.out(ctx))), "--answerer", self.answerer, "--conditions", ",".join(self.conditions),
+                                "--min-output", str(P20_FLOOR)], log_path)
+            return rc, Z._tail(log_path)
+        return Z.run_with_retries(ctx, self.key, attempt, lambda: self.done(ctx), lambda: self.complete(ctx))
+
+
+def second_model_stages():
+    """Revisions 41 and 42: ICE and dated vector search on all 19 LSREP histories, answered by Qwen3.6 here and by Muse 1.2 before, every
+    answer graded right or wrong by the one small OpenAI judge the human test chose (MINI_JUDGE.json). Suite by suite. Run with
+    ICE_OPENAI_PAID_USD=0: the free allowance only; at the day's cap the calls wait for 00:00 UTC (logs/run-commands/19-second-model.sh)."""
+    judge = (json.loads(MINI_RESULT.read_text()) if MINI_RESULT.exists() else {}).get("chosen")
+    out = [Group(f"second-answers-{tag}", f"second model: dated vector answered locally, {what} (local GPU, Qwen3.6)",
+                 [DatedLocal(h) for h in hs], "answers") for tag, what, hs in SECOND_SUITES]
+    if not judge:                                # no candidate passed the human test: nothing may be graded
+        return out
+    run = ROOT / "logs/final-run-main"
+
+    def part(name, h, units, ans, condition, refs):
+        """One system's answers by one model. Every other condition in the folder is left out (S9's holds the whole parts test)."""
+        others = tuple(sorted(d.name for d in (run / units / "units").glob("*") if d.name != condition))
+        return grade_stage(h, judge=judge, units=units, answers_dir=ans, key=f"grade-second-{name}-{h}", verdicts_only=True, replay=False,
+                           refs=refs, exclude=others, needs=(ans,))
+    for tag, what, hs in SECOND_SUITES:
+        saved, dated = [], []
+        for h in hs:
+            six = tag == "six"
+            refs = dict(questions=["--occurrences", str(Z._rel(ROOT / f"logs/final-fourpoint/{h}/occurrences-union.json"))],
+                        ledger=["--ledger", f"logs/final-questions/{h}/ledger.json"]) if six else None
+            real = (f"local-read-real-{h}", f"cloud-answers-real-{h}")
+            saved += [part("qwen-ice", h, f"local-read-{h}", f"p20-answers-{h}", "full_default", refs),
+                      part("muse-ice", h, *(real if six else (f"local-read-{h}", f"cloud-answers-{h}")), "full_default", refs),
+                      part("muse-vec", h, *(real if six else (f"local-read-dated-{h}", f"cloud-dated-answers-{h}")), "bare_dated", refs)]
+            dated.append(part("qwen-vec", h, f"local-read-dated-{h}", f"p20-dated-{h}", "bare_dated", refs))
+        for g in saved:
+            g.needs = ()                         # answers finished long ago, by stages this runner no longer lists for a lane
+        out += [Group(f"second-grade-{tag}", f"second model: saved answers graded by {judge}, {what} (OpenAI, free)", saved, "calls"),
+                Group(f"second-grade-vec-{tag}", f"second model: Qwen's dated vector answers graded by {judge}, {what} (OpenAI, free)", dated,
+                      "calls", needs=(f"second-answers-{tag}",))]
+    return out
+
+
 def local_2k_stages(replays, asks_of):
     """ICE at a 2K memory budget, answered locally (maintainer 2026-12-02; post-FINAL, exploratory; pre-
     registration revision 25; ROADMAP local-2k): every LSREP history read again at `full_b2000` (ICE as it
@@ -2198,6 +2259,7 @@ def final_stages(limit=None):
             + local_speed_stages()                # P20's backend: the 20-question speed test (2026-12-13)
             + p20_answer_stages()                 # P20's answers, after the speed test chose the answerer
             + mini_judge_test_stages()            # revision 41: which mini judge grades P20 (2026-12-16)
+            + second_model_stages()               # revisions 41-42: dated vector answered here, then every grade (2026-12-16)
             + p20_grade_stages()                  # P20's too-long prompts again (local), then its grades (cloud, LATER)
             + [ThermalCheck(m) for m in ("runmode", "everyday")])   # the laptop heat check (2026-12-13)
 
