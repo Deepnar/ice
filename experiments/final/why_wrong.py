@@ -1,12 +1,13 @@
 """Why an answer is wrong: was the text it needed in the prompt, or was it there and not used? From saved prompts and grades (2026-12-16; no model call).
 
 needed    the turns the key cites for the value that holds now. Retrieving systems: the turns their selection came from. Long context: the turns
-          inside its window (`window` of the question, so only all or not all).
+          from the first one its saved prompt holds (until 2026-12-16 only all or not all was known, and "none" meant "not all").
 wrong     every wrong answer: the needed text all there / part / none.
 old       an old value given as current, after a change (wrong-month keys left out): was the new value's turn in the prompt?
 lost      right at one point, wrong at the next, the key the same at both: what share of the needed text was there at each?
-layers    asks after a change whose replaced value has its own turns (the key valid at an earlier ask of the same question, or the turns a synthetic
-          key marks as no longer current): was the old text in the prompt, the new, or both, and how often was the old value then given?
+layers    asks after a change: was the replaced value's turn in the prompt, the new one's, or both, and how often was the old value then given? The old
+          value's turns are those a synthetic key marks as no longer current, those of the key valid at an earlier ask, and on real histories those the
+          fact ledger cites for it: every replaced value of a real key is one ledger entry, word for word (added 2026-12-16; before it 70 of 212 asks).
 Exploratory. A cited turn can be present with other turns contradicting it, and a key cites one place where a fact may be said in several, so "not there"
 is an upper bound on what retrieval is to blame for.
 
@@ -35,12 +36,29 @@ def needed(o):
     return {int(c["turn"]) for c in now or cites}
 
 
+def held(h):
+    """{ask: first turn in long context's saved prompt} (long_window.py)."""
+    return {k.split("|", 1)[1]: first for k, (first, _) in json.loads(U.LONG_WINDOW.read_text()).items() if k.startswith(h + "|")}
+
+
+def ledger_turns(h):
+    """{a fact's text: the turns the ledger cites for it}; synthetic histories have no ledger."""
+    path = B.W_LEDGER if h == "B" else ROOT / f"logs/final-questions/{h}/ledger.json"
+    if h in U.SYNTHETIC:
+        return {}
+    out = defaultdict(set)
+    for e in json.loads(path.read_text())["entries"]:
+        out[str(e["value"]).strip()] |= {int(c["turn"]) for c in e.get("citations") or [] if c.get("turn") is not None}
+    return out
+
+
 def arrived(hs):
     """{(system, "h|ask"): share of the needed turns in the prompt}, {"h|ask": key text}."""
     out, key = {}, {}
     for h in hs:
         occ, places = E.keys(h), E.selections(h)
         asks = {a for folder, conds in U.sources(h) if "full_default" in conds for a in U.per_question(folder)}
+        first = held(h)
         for ask in asks:
             o, k = occ[ask], f"{h}|{ask}"
             key[k] = json.dumps([(o.get("reference") or {}).get(x) for x in ("required", "superseded")], sort_keys=True)
@@ -51,6 +69,8 @@ def arrived(hs):
                 p = next((p for u, c in places[s] if (p := R.ranking(u, c, ask)) is not None), None)
                 if p is not None:
                     out[(s, k)] = len(set().union(*p) & want) / len(want) if p else 0.0
+            if ask in first:
+                out[("long context", k)] = sum(t >= first[ask] for t in want) / len(want)
     return out, key
 
 
@@ -58,7 +78,7 @@ def replaced(hs):
     """{"h|ask": turns that held the value the question had before it changed}, never a turn the current key cites."""
     out = {}
     for h in hs:
-        by = defaultdict(list)
+        by, ledger = defaultdict(list), ledger_turns(h)
         for ask, o in E.keys(h).items():
             by[U.family(f"{h}|{ask}")].append((int(o["checkpoint_turn"]), ask, o))
         for asks in by.values():
@@ -66,6 +86,8 @@ def replaced(hs):
                 now, ref = needed(o), o.get("reference") or {}
                 cites = [c for c in ref.get("citations") or [] if c.get("turn") is not None]
                 old = {int(c["turn"]) for c in cites if c.get("current") is False}
+                for value in ref.get("superseded") or []:
+                    old |= {t for t in ledger.get(str(value).strip(), ()) if t <= turn}
                 for t, _, e in asks:
                     r = e.get("reference") or {}
                     if t < turn and r.get("required") != ref.get("required") and set(map(str, r.get("required") or [])) & set(map(str, ref.get("superseded") or [])):
@@ -75,23 +97,32 @@ def replaced(hs):
     return out
 
 
-def layers(hs, obs, facts):
+def layers(hs, obs, facts, only=None):
     wrong_keys, old, out = wrong_month_keys(), replaced(hs), {}
-    asks = [k for k in facts if facts[k].get("updated") and k in old and k not in wrong_keys]
+    asks = [k for k in facts if facts[k].get("updated") and k in old and k not in wrong_keys and (only is None or k in only)]
     occ, places = {h: E.keys(h) for h in hs}, {h: E.selections(h) for h in hs}
-    for s in SEARCH[:2]:
-        cells = defaultdict(lambda: [0, 0])
+    first = {h: held(h) for h in hs}
+    for s in (*SEARCH, "long context"):
+        cells, given = defaultdict(lambda: [0, 0]), []
         for k in asks:
             h, ask = k.split("|", 1)
-            p = next((p for u, c in places[h][s] if (p := R.ranking(u, c, ask)) is not None), None)
-            o = obs.get((s, k))
+            o, new = obs.get((s, k)), needed(occ[h][ask])
+            if s == "long context":
+                p = [{t for t in new | old[k] if t >= first[h][ask]}] if ask in first[h] else None
+            else:
+                p = next((p for u, c in places[h][s] if (p := R.ranking(u, c, ask)) is not None), None)
             if p is None or o is None:
                 continue
-            got, new = set().union(*p) if p else set(), needed(occ[h][ask])
+            got = set().union(*p) if p else set()
             cell = ("both" if got & old[k] else "new only") if got & new else ("old only" if got & old[k] else "neither")
             cells[cell][0] += 1
             cells[cell][1] += bool(o["outdated"]) and not o["m1"]
-        out[s] = {c: dict(asks=n, old_given=x) for c, (n, x) in cells.items()}
+            if o["outdated"] and not o["m1"]:
+                given.append((k, cell))
+        if cells:
+            out[s] = dict({c: dict(asks=n, old_given=x) for c, (n, x) in cells.items()},
+                          given=dict(questions=len({U.family(k) for k, _ in given}), histories=len({k.split("|")[0] for k, _ in given}),
+                                     questions_both=len({U.family(k) for k, c in given if c == "both"})))
     return out
 
 
@@ -102,9 +133,6 @@ def bucket(x):
 def analyse(hs):
     obs, facts, _ = U.observations(hs)
     here, key = arrived(hs)
-    for k, f in facts.items():                                                # long context holds the text unless it lies beyond the window
-        if f.get("window") in ("in", "out"):
-            here[("long context", k)] = 1.0 if f["window"] == "in" else 0.0
     wrong_keys, at, out = wrong_month_keys(), B.points(hs), {}
     for s in (*U.LED, "Mem0", "A-Mem", "Graphiti"):
         mine = {k: o for (n, k), o in obs.items() if n == s}
@@ -149,7 +177,7 @@ def markdown(res):
             out.append(f"| {s} | {w['n']} | {w.get('all', 0)} | {w.get('part', 0)} | {w.get('none', 0)} | {o['n']} of {o['asks']} | {o['all']} | {o['part'] + o['none']} | {x['n']} | {x['text_fell']} | {x['text_there']} | "
                        + (f"{100 * x['before']:.1f}, {100 * x['after']:.1f}" if x["n"] else "—") + " |")
         out += ["", "Which layer was on the page, after a change (asks; old value given):", ""]
-        out += [f"- {s}: " + "; ".join(f"{c} {v['asks']}, {v['old_given']}" for c, v in sorted(cells.items())) for s, cells in by["layers"].items()] + [""]
+        out += [f"- {s}: " + "; ".join(f"{c} {v['asks']}, {v['old_given']}" for c, v in sorted(cells.items()) if c != "given") for s, cells in by["layers"].items()] + [""]
     return "\n".join(out) + "\n"
 
 

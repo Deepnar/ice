@@ -31,6 +31,7 @@ from experiments.final import retrieval_at_k as R  # noqa: E402
 from experiments.final import union as U  # noqa: E402
 from experiments.final.key_dates import wrong_month_keys  # noqa: E402
 
+W_LEDGER = ROOT / "logs/z2-ledger-detail-2026-10-18-r2/B/ledger.json"                # WORLD's, kept with the development records
 BINS = ((0, 32), (32, 64), (64, 128), (128, 256), (256, 512), (512, 10_000))       # thousand tokens read so far
 T975 = {5: 2.571, 4: 2.776, 7: 2.365}
 GROUPS = {"six people": U.REAL, "private": U.PRIVATE, "real people": U.REAL + U.PRIVATE, "synthetic": U.SYNTHETIC}
@@ -166,11 +167,14 @@ def estimators(hs):
 def building(h):
     """How a real history's questions were made: ledger entries two writers found and agreed on, questions written, dropped in review."""
     d = ROOT / ("logs/z2-questions-final/B" if h == "B" else f"logs/final-questions/{h}")
-    load = lambda name: json.loads((d / name).read_text()) if (d / name).exists() else None
-    ledger, fams, review = load("ledger.json"), load("families.json"), load("review-decisions.json")
+    load = lambda name: json.loads((d / name).read_text())
+    fams, review = load("families.json"), load("review-decisions.json")
+    ledger = json.loads(W_LEDGER.read_text()) if h == "B" else load("ledger.json")
+    kept = {f["id"] if isinstance(f, dict) else f for f in fams["kept"]}
+    dropped = {f.get("family") or f.get("id") if isinstance(f, dict) else f for f in review["drop"]}
     entries = (ledger or {}).get("entries")
     return dict(entries=len(entries) if entries else None, agreed=sum(e["status"] == "verified" for e in entries) if entries else None,
-                kept_by_code=len(fams["kept"]), rejected_by_code=len(fams["rejected"]), dropped_in_review=len(review["drop"]))
+                kept_by_code=len(fams["kept"]), rejected_by_code=len(fams["rejected"]), dropped_in_review=len(dropped & kept))
 
 
 def unit(by_history, hs, base="vs_vector"):

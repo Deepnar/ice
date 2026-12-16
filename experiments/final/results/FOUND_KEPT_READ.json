@@ -1,0 +1,418 @@
+{
+ "private": {
+  "questions": 339,
+  "with_evidence": 315,
+  "ICE": {
+   "found": 0.9062,
+   "all_found": 0.8349,
+   "right_all_found": {
+    "n": 263,
+    "share": 0.7605,
+    "ci95": [
+     0.6989,
+     0.8195
+    ]
+   },
+   "right_none_found": {
+    "n": 11,
+    "share": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "right": {
+    "n": 315,
+    "share": 0.654,
+    "ci95": [
+     0.5902,
+     0.7126
+    ]
+   },
+   "changed": 31,
+   "old_given": 6,
+   "old_given_both": 5,
+   "old_given_new_only": 1,
+   "old_given_old_only": 0,
+   "old_given_neither": 0
+  },
+  "vector": {
+   "found": 0.7553,
+   "all_found": 0.6825,
+   "right_all_found": {
+    "n": 215,
+    "share": 0.6744,
+    "ci95": [
+     0.5982,
+     0.7477
+    ]
+   },
+   "right_none_found": {
+    "n": 53,
+    "share": 0.2075,
+    "ci95": [
+     0.1017,
+     0.3265
+    ]
+   },
+   "right": {
+    "n": 315,
+    "share": 0.5175,
+    "ci95": [
+     0.4495,
+     0.5842
+    ]
+   },
+   "changed": 31,
+   "old_given": 3,
+   "old_given_both": 1,
+   "old_given_new_only": 0,
+   "old_given_old_only": 1,
+   "old_given_neither": 1
+  },
+  "Mem0": {
+   "found": 0.5231,
+   "all_found": 0.4,
+   "right_all_found": {
+    "n": 126,
+    "share": 0.2937,
+    "ci95": [
+     0.2066,
+     0.381
+    ]
+   },
+   "right_none_found": {
+    "n": 111,
+    "share": 0.1441,
+    "ci95": [
+     0.066,
+     0.2308
+    ]
+   },
+   "right": {
+    "n": 315,
+    "share": 0.181,
+    "ci95": [
+     0.1325,
+     0.2345
+    ]
+   },
+   "changed": 31,
+   "old_given": 8,
+   "old_given_both": 3,
+   "old_given_new_only": 1,
+   "old_given_old_only": 1,
+   "old_given_neither": 3
+  },
+  "A-Mem": {
+   "found": 0.5006,
+   "all_found": 0.4032,
+   "right_all_found": {
+    "n": 127,
+    "share": 0.7953,
+    "ci95": [
+     0.7188,
+     0.8672
+    ]
+   },
+   "right_none_found": {
+    "n": 126,
+    "share": 0.1349,
+    "ci95": [
+     0.0684,
+     0.2049
+    ]
+   },
+   "right": {
+    "n": 315,
+    "share": 0.4095,
+    "ci95": [
+     0.3439,
+     0.4742
+    ]
+   },
+   "changed": 31,
+   "old_given": 3,
+   "old_given_both": 0,
+   "old_given_new_only": 1,
+   "old_given_old_only": 2,
+   "old_given_neither": 0
+  },
+  "Graphiti": {
+   "found": 0.4336,
+   "all_found": 0.3524,
+   "right_all_found": {
+    "n": 111,
+    "share": 0.1261,
+    "ci95": [
+     0.0522,
+     0.2066
+    ]
+   },
+   "right_none_found": {
+    "n": 149,
+    "share": 0.0738,
+    "ci95": [
+     0.0331,
+     0.1206
+    ]
+   },
+   "right": {
+    "n": 315,
+    "share": 0.0921,
+    "ci95": [
+     0.0579,
+     0.1313
+    ]
+   },
+   "changed": 31,
+   "old_given": 7,
+   "old_given_both": 3,
+   "old_given_new_only": 1,
+   "old_given_old_only": 2,
+   "old_given_neither": 1
+  },
+  "long context": {
+   "found": 0.8447,
+   "all_found": 0.8063,
+   "right_all_found": {
+    "n": 254,
+    "share": 0.7008,
+    "ci95": [
+     0.6332,
+     0.7652
+    ]
+   },
+   "right_none_found": {
+    "n": 36,
+    "share": 0.1389,
+    "ci95": [
+     0.0303,
+     0.25
+    ]
+   },
+   "right": {
+    "n": 315,
+    "share": 0.5873,
+    "ci95": [
+     0.5246,
+     0.65
+    ]
+   },
+   "changed": 31,
+   "old_given": 1,
+   "old_given_both": 0,
+   "old_given_new_only": 1,
+   "old_given_old_only": 0,
+   "old_given_neither": 0
+  }
+ },
+ "synthetic": {
+  "questions": 1031,
+  "with_evidence": 923,
+  "ICE": {
+   "found": 0.9599,
+   "all_found": 0.9599,
+   "right_all_found": {
+    "n": 886,
+    "share": 0.9402,
+    "ci95": [
+     0.9212,
+     0.9562
+    ]
+   },
+   "right_none_found": {
+    "n": 37,
+    "share": 0.5676,
+    "ci95": [
+     0.4,
+     0.7368
+    ]
+   },
+   "right": {
+    "n": 923,
+    "share": 0.9252,
+    "ci95": [
+     0.9052,
+     0.944
+    ]
+   },
+   "changed": 155,
+   "old_given": 5,
+   "old_given_both": 3,
+   "old_given_new_only": 0,
+   "old_given_old_only": 1,
+   "old_given_neither": 1
+  },
+  "vector": {
+   "found": 0.9827,
+   "all_found": 0.9827,
+   "right_all_found": {
+    "n": 907,
+    "share": 0.9493,
+    "ci95": [
+     0.9326,
+     0.9641
+    ]
+   },
+   "right_none_found": {
+    "n": 16,
+    "share": 0.5625,
+    "ci95": [
+     0.2941,
+     0.8235
+    ]
+   },
+   "right": {
+    "n": 923,
+    "share": 0.9426,
+    "ci95": [
+     0.925,
+     0.9577
+    ]
+   },
+   "changed": 155,
+   "old_given": 3,
+   "old_given_both": 2,
+   "old_given_new_only": 1,
+   "old_given_old_only": 0,
+   "old_given_neither": 0
+  },
+  "Mem0": {
+   "found": 0.6847,
+   "all_found": 0.6847,
+   "right_all_found": {
+    "n": 632,
+    "share": 0.8766,
+    "ci95": [
+     0.8491,
+     0.9043
+    ]
+   },
+   "right_none_found": {
+    "n": 291,
+    "share": 0.5773,
+    "ci95": [
+     0.5091,
+     0.6412
+    ]
+   },
+   "right": {
+    "n": 923,
+    "share": 0.7822,
+    "ci95": [
+     0.7483,
+     0.8119
+    ]
+   },
+   "changed": 155,
+   "old_given": 22,
+   "old_given_both": 2,
+   "old_given_new_only": 1,
+   "old_given_old_only": 11,
+   "old_given_neither": 8
+  },
+  "A-Mem": {
+   "found": 0.7519,
+   "all_found": 0.7519,
+   "right_all_found": {
+    "n": 694,
+    "share": 0.9539,
+    "ci95": [
+     0.9377,
+     0.9696
+    ]
+   },
+   "right_none_found": {
+    "n": 229,
+    "share": 0.4672,
+    "ci95": [
+     0.3941,
+     0.5419
+    ]
+   },
+   "right": {
+    "n": 923,
+    "share": 0.8332,
+    "ci95": [
+     0.8056,
+     0.86
+    ]
+   },
+   "changed": 155,
+   "old_given": 19,
+   "old_given_both": 1,
+   "old_given_new_only": 0,
+   "old_given_old_only": 12,
+   "old_given_neither": 6
+  },
+  "Graphiti": {
+   "found": 0.6262,
+   "all_found": 0.6262,
+   "right_all_found": {
+    "n": 578,
+    "share": 0.7907,
+    "ci95": [
+     0.7539,
+     0.8267
+    ]
+   },
+   "right_none_found": {
+    "n": 345,
+    "share": 0.4029,
+    "ci95": [
+     0.3393,
+     0.4647
+    ]
+   },
+   "right": {
+    "n": 923,
+    "share": 0.6457,
+    "ci95": [
+     0.6078,
+     0.6811
+    ]
+   },
+   "changed": 155,
+   "old_given": 11,
+   "old_given_both": 2,
+   "old_given_new_only": 1,
+   "old_given_old_only": 6,
+   "old_given_neither": 2
+  },
+  "long context": {
+   "found": 0.9772,
+   "all_found": 0.9772,
+   "right_all_found": {
+    "n": 902,
+    "share": 0.9468,
+    "ci95": [
+     0.9278,
+     0.9623
+    ]
+   },
+   "right_none_found": {
+    "n": 21,
+    "share": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "right": {
+    "n": 923,
+    "share": 0.9252,
+    "ci95": [
+     0.9053,
+     0.9437
+    ]
+   },
+   "changed": 155,
+   "old_given": 3,
+   "old_given_both": 3,
+   "old_given_new_only": 0,
+   "old_given_old_only": 0,
+   "old_given_neither": 0
+  }
+ }
+}

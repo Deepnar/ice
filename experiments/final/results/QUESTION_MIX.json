@@ -1,0 +1,316 @@
+{
+ "questions": {
+  "user": 502,
+  "assistant": 1123
+ },
+ "synthetic_share_assistant": 0.0686,
+ "as_asked": {
+  "diff": 0.13230769230769232,
+  "ci95": [
+   0.09230769230769231,
+   0.17297297297297298
+  ]
+ },
+ "synthetic_mix": {
+  "diff": 0.02569388671053948,
+  "ci95": [
+   -0.03797116300896907,
+   0.09148284876423608
+  ]
+ },
+ "between": {
+  "diff": 0.17127394252021302,
+  "ci95": [
+   0.08677149047451019,
+   0.25684245267450906
+  ]
+ },
+ "followed": {
+  "n": 96,
+  "first vector minus long context": {
+   "diff": -0.08333333333333333,
+   "ci95": [
+    -0.16666666666666666,
+    0.0
+   ]
+  },
+  "first ICE minus long context": {
+   "diff": 0.0,
+   "ci95": [
+    -0.08333333333333333,
+    0.08333333333333333
+   ]
+  },
+  "last vector minus long context": {
+   "diff": 0.3645833333333333,
+   "ci95": [
+    0.2604166666666667,
+    0.4791666666666667
+   ]
+  },
+  "last ICE minus long context": {
+   "diff": 0.4166666666666667,
+   "ci95": [
+    0.3020833333333333,
+    0.53125
+   ]
+  }
+ },
+ "cited_reply_words": {
+  "real": 620,
+  "synthetic": 202
+ },
+ "longmemeval_dated": {
+  "own": {
+   "n": 100,
+   "diff": -0.06,
+   "ci95": [
+    -0.13,
+    0.01
+   ]
+  },
+  "undated": {
+   "n": 100,
+   "diff": 0.08,
+   "ci95": [
+    -0.01,
+    0.17
+   ]
+  },
+  "2k": {
+   "n": 99,
+   "diff": -0.1111111111111111,
+   "ci95": [
+    -0.21212121212121213,
+    -0.020202020202020204
+   ]
+  }
+ },
+ "threads_and_counting": {
+  "n": 193,
+  "ICE": {
+   "share": 0.2487,
+   "ci95": [
+    0.1561,
+    0.3434
+   ]
+  },
+  "vector": {
+   "share": 0.1503,
+   "ci95": [
+    0.0714,
+    0.2402
+   ]
+  },
+  "long context": {
+   "share": 0.1606,
+   "ci95": [
+    0.0942,
+    0.2299
+   ]
+  }
+ },
+ "agreement": {
+  "cells": {
+   "private, invented": {
+    "agree": 6,
+    "verdicts": 13,
+    "answers": 1541
+   },
+   "private, never_said": {
+    "agree": 8,
+    "verdicts": 11,
+    "answers": 192
+   },
+   "private, none": {
+    "agree": 9,
+    "verdicts": 13,
+    "answers": 512
+   },
+   "six people, invented": {
+    "agree": 35,
+    "verdicts": 41,
+    "answers": 2743
+   },
+   "six people, never_said": {
+    "agree": 40,
+    "verdicts": 42,
+    "answers": 461
+   },
+   "six people, none": {
+    "agree": 34,
+    "verdicts": 36,
+    "answers": 959
+   },
+   "synthetic, invented": {
+    "agree": 46,
+    "verdicts": 51,
+    "answers": 4412
+   },
+   "synthetic, never_said": {
+    "agree": 67,
+    "verdicts": 67,
+    "answers": 330
+   },
+   "synthetic, none": {
+    "agree": 51,
+    "verdicts": 53,
+    "answers": 2413
+   }
+  },
+  "weighted": 0.8495965682423314,
+  "covered": 1.0,
+  "verdicts_by_the_author": 218,
+  "verdicts": 327,
+  "six_people_graders_agree": [
+   51,
+   59
+  ]
+ },
+ "vector_found_by_length": {
+  "real": {
+   "0": {
+    "questions": 28,
+    "turn": 1.0,
+    "message": 0.6786
+   },
+   "150": {
+    "questions": 116,
+    "turn": 0.9617,
+    "message": 0.6772
+   },
+   "400": {
+    "questions": 636,
+    "turn": 0.666,
+    "message": 0.3058
+   },
+   "800": {
+    "questions": 350,
+    "turn": 0.581,
+    "message": 0.3071
+   }
+  },
+  "synthetic": {
+   "0": {
+    "questions": 25,
+    "turn": 1.0,
+    "message": 1.0
+   },
+   "150": {
+    "questions": 117,
+    "turn": 0.9915,
+    "message": 0.9744
+   },
+   "400": {
+    "questions": 14,
+    "turn": 0.9286,
+    "message": 0.9286
+   }
+  }
+ },
+ "words_found": {
+  "real": {
+   "user": {
+    "questions": 503,
+    "ICE": {
+     "share": 0.8233,
+     "n": 503
+    },
+    "vector": {
+     "share": 0.7829,
+     "n": 503
+    },
+    "Mem0": {
+     "share": 0.0323,
+     "n": 503
+    },
+    "A-Mem": {
+     "share": 0.5754,
+     "n": 503
+    },
+    "Graphiti": {
+     "share": 0.0119,
+     "n": 503
+    }
+   },
+   "assistant": {
+    "questions": 1130,
+    "ICE": {
+     "share": 0.8067,
+     "n": 1130
+    },
+    "vector": {
+     "share": 0.4242,
+     "n": 1130
+    },
+    "Mem0": {
+     "share": 0.0149,
+     "n": 1130
+    },
+    "A-Mem": {
+     "share": 0.4268,
+     "n": 1130
+    },
+    "Graphiti": {
+     "share": 0.0094,
+     "n": 1130
+    }
+   },
+   "both": {
+    "questions": 291,
+    "ICE": {
+     "share": 0.7938,
+     "n": 291
+    },
+    "vector": {
+     "share": 0.6351,
+     "n": 291
+    },
+    "Mem0": {
+     "share": 0.008,
+     "n": 291
+    },
+    "A-Mem": {
+     "share": 0.4245,
+     "n": 291
+    },
+    "Graphiti": {
+     "share": 0.011,
+     "n": 291
+    }
+   }
+  },
+  "synthetic": {}
+ },
+ "vector_found": {
+  "real": {
+   "user": {
+    "questions": 503,
+    "turn": 0.7746,
+    "message": 0.7544
+   },
+   "assistant": {
+    "questions": 1130,
+    "turn": 0.6783,
+    "message": 0.3536
+   },
+   "both": {
+    "questions": 291,
+    "turn": 0.7094,
+    "message": 0.5856
+   }
+  },
+  "synthetic": {
+   "user": {
+    "questions": 2130,
+    "turn": 0.9769,
+    "message": 0.972
+   },
+   "assistant": {
+    "questions": 156,
+    "turn": 0.9872,
+    "message": 0.9744
+   }
+  }
+ }
+}

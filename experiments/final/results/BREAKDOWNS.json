@@ -1823,21 +1823,21 @@
    "agreed": 5538,
    "kept_by_code": 88,
    "rejected_by_code": 11,
-   "dropped_in_review": 12
+   "dropped_in_review": 11
   },
   "NOVEL": {
    "entries": 3029,
    "agreed": 2113,
    "kept_by_code": 91,
    "rejected_by_code": 6,
-   "dropped_in_review": 14
+   "dropped_in_review": 12
   },
   "VIDEO": {
    "entries": 3543,
    "agreed": 2671,
    "kept_by_code": 86,
    "rejected_by_code": 15,
-   "dropped_in_review": 11
+   "dropped_in_review": 10
   },
   "CIRCUIT": {
    "entries": 3823,
@@ -1851,14 +1851,14 @@
    "agreed": 4653,
    "kept_by_code": 85,
    "rejected_by_code": 17,
-   "dropped_in_review": 23
+   "dropped_in_review": 21
   },
   "DEMAND": {
    "entries": 1122,
    "agreed": 893,
    "kept_by_code": 87,
    "rejected_by_code": 17,
-   "dropped_in_review": 19
+   "dropped_in_review": 16
   },
   "A": {
    "entries": 3275,
@@ -1889,8 +1889,8 @@
    "dropped_in_review": 16
   },
   "B": {
-   "entries": null,
-   "agreed": null,
+   "entries": 8513,
+   "agreed": 6927,
    "kept_by_code": 181,
    "rejected_by_code": 47,
    "dropped_in_review": 18

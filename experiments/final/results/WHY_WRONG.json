@@ -48,23 +48,24 @@
   },
   "long context": {
    "wrong": {
-    "all": 345,
-    "none": 691,
+    "all": 320,
+    "none": 595,
+    "part": 121,
     "n": 1036
    },
    "old": {
     "asks": 212,
     "n": 40,
-    "all": 28,
+    "all": 27,
     "part": 0,
-    "none": 12
+    "none": 13
    },
    "lost": {
     "n": 171,
-    "text_fell": 134,
-    "text_there": 18,
-    "before": 0.8889,
-    "after": 0.1053,
+    "text_fell": 145,
+    "text_there": 10,
+    "before": 0.8923,
+    "after": 0.0731,
     "kept": 153
    }
   },
@@ -139,39 +140,141 @@
   },
   "layers": {
    "ICE": {
+    "both": {
+     "asks": 177,
+     "old_given": 53
+    },
     "new only": {
-     "asks": 10,
-     "old_given": 3
+     "asks": 18,
+     "old_given": 4
     },
     "neither": {
-     "asks": 5,
+     "asks": 10,
      "old_given": 0
     },
-    "both": {
-     "asks": 51,
-     "old_given": 10
-    },
     "old only": {
-     "asks": 4,
-     "old_given": 2
+     "asks": 7,
+     "old_given": 4
+    },
+    "given": {
+     "questions": 34,
+     "histories": 9,
+     "questions_both": 28
     }
    },
    "vector": {
     "new only": {
-     "asks": 12,
+     "asks": 25,
      "old_given": 2
     },
-    "neither": {
-     "asks": 17,
-     "old_given": 3
+    "old only": {
+     "asks": 25,
+     "old_given": 11
     },
     "both": {
-     "asks": 28,
-     "old_given": 5
+     "asks": 131,
+     "old_given": 26
+    },
+    "neither": {
+     "asks": 31,
+     "old_given": 7
+    },
+    "given": {
+     "questions": 27,
+     "histories": 8,
+     "questions_both": 15
+    }
+   },
+   "Mem0": {
+    "neither": {
+     "asks": 11,
+     "old_given": 3
+    },
+    "new only": {
+     "asks": 10,
+     "old_given": 1
     },
     "old only": {
-     "asks": 13,
-     "old_given": 5
+     "asks": 1,
+     "old_given": 1
+    },
+    "both": {
+     "asks": 9,
+     "old_given": 3
+    },
+    "given": {
+     "questions": 8,
+     "histories": 4,
+     "questions_both": 3
+    }
+   },
+   "A-Mem": {
+    "neither": {
+     "asks": 10,
+     "old_given": 0
+    },
+    "both": {
+     "asks": 10,
+     "old_given": 0
+    },
+    "old only": {
+     "asks": 4,
+     "old_given": 2
+    },
+    "new only": {
+     "asks": 7,
+     "old_given": 1
+    },
+    "given": {
+     "questions": 3,
+     "histories": 3,
+     "questions_both": 0
+    }
+   },
+   "Graphiti": {
+    "neither": {
+     "asks": 12,
+     "old_given": 1
+    },
+    "new only": {
+     "asks": 10,
+     "old_given": 1
+    },
+    "both": {
+     "asks": 6,
+     "old_given": 3
+    },
+    "old only": {
+     "asks": 3,
+     "old_given": 2
+    },
+    "given": {
+     "questions": 7,
+     "histories": 4,
+     "questions_both": 3
+    }
+   },
+   "long context": {
+    "both": {
+     "asks": 117,
+     "old_given": 21
+    },
+    "neither": {
+     "asks": 61,
+     "old_given": 13
+    },
+    "new only": {
+     "asks": 33,
+     "old_given": 6
+    },
+    "old only": {
+     "asks": 1,
+     "old_given": 0
+    },
+    "given": {
+     "questions": 22,
+     "histories": 8,
+     "questions_both": 14
     }
    }
   }
@@ -225,57 +328,95 @@
   },
   "long context": {
    "wrong": {
-    "all": 211,
-    "none": 485,
+    "all": 194,
+    "none": 415,
+    "part": 87,
     "n": 696
    },
    "old": {
     "asks": 122,
     "n": 28,
-    "all": 22,
+    "all": 21,
     "part": 0,
-    "none": 6
+    "none": 7
    },
    "lost": {
     "n": 117,
-    "text_fell": 97,
-    "text_there": 9,
-    "before": 0.906,
-    "after": 0.0769,
+    "text_fell": 103,
+    "text_there": 4,
+    "before": 0.9067,
+    "after": 0.047,
     "kept": 79
    }
   },
   "layers": {
    "ICE": {
+    "both": {
+     "asks": 100,
+     "old_given": 42
+    },
     "new only": {
-     "asks": 6,
-     "old_given": 1
+     "asks": 12,
+     "old_given": 2
     },
     "neither": {
-     "asks": 5,
+     "asks": 7,
      "old_given": 0
     },
-    "both": {
-     "asks": 15,
-     "old_given": 4
+    "old only": {
+     "asks": 3,
+     "old_given": 2
+    },
+    "given": {
+     "questions": 24,
+     "histories": 6,
+     "questions_both": 21
     }
    },
    "vector": {
     "new only": {
-     "asks": 4,
-     "old_given": 2
-    },
-    "neither": {
-     "asks": 6,
-     "old_given": 0
-    },
-    "both": {
      "asks": 10,
-     "old_given": 1
+     "old_given": 2
     },
     "old only": {
-     "asks": 6,
+     "asks": 17,
+     "old_given": 7
+    },
+    "both": {
+     "asks": 77,
+     "old_given": 21
+    },
+    "neither": {
+     "asks": 18,
+     "old_given": 4
+    },
+    "given": {
+     "questions": 16,
+     "histories": 5,
+     "questions_both": 10
+    }
+   },
+   "long context": {
+    "both": {
+     "asks": 65,
+     "old_given": 19
+    },
+    "neither": {
+     "asks": 42,
+     "old_given": 7
+    },
+    "new only": {
+     "asks": 14,
      "old_given": 2
+    },
+    "old only": {
+     "asks": 1,
+     "old_given": 0
+    },
+    "given": {
+     "questions": 14,
+     "histories": 6,
+     "questions_both": 12
     }
    }
   }
@@ -329,8 +470,9 @@
   },
   "long context": {
    "wrong": {
-    "all": 134,
-    "none": 206,
+    "none": 180,
+    "all": 126,
+    "part": 34,
     "n": 340
    },
    "old": {
@@ -342,10 +484,10 @@
    },
    "lost": {
     "n": 54,
-    "text_fell": 37,
-    "text_there": 9,
-    "before": 0.8519,
-    "after": 0.1667,
+    "text_fell": 42,
+    "text_there": 6,
+    "before": 0.8611,
+    "after": 0.1296,
     "kept": 74
    }
   },
@@ -421,34 +563,136 @@
   "layers": {
    "ICE": {
     "both": {
-     "asks": 36,
-     "old_given": 6
+     "asks": 77,
+     "old_given": 11
+    },
+    "neither": {
+     "asks": 3,
+     "old_given": 0
+    },
+    "new only": {
+     "asks": 6,
+     "old_given": 2
     },
     "old only": {
      "asks": 4,
      "old_given": 2
     },
-    "new only": {
-     "asks": 4,
-     "old_given": 2
+    "given": {
+     "questions": 10,
+     "histories": 3,
+     "questions_both": 7
     }
    },
    "vector": {
+    "both": {
+     "asks": 54,
+     "old_given": 5
+    },
     "old only": {
-     "asks": 7,
-     "old_given": 3
+     "asks": 8,
+     "old_given": 4
     },
     "new only": {
-     "asks": 8,
+     "asks": 15,
+     "old_given": 0
+    },
+    "neither": {
+     "asks": 13,
+     "old_given": 3
+    },
+    "given": {
+     "questions": 11,
+     "histories": 3,
+     "questions_both": 5
+    }
+   },
+   "Mem0": {
+    "neither": {
+     "asks": 30,
+     "old_given": 8
+    },
+    "new only": {
+     "asks": 24,
+     "old_given": 3
+    },
+    "old only": {
+     "asks": 4,
+     "old_given": 3
+    },
+    "both": {
+     "asks": 32,
+     "old_given": 7
+    },
+    "given": {
+     "questions": 12,
+     "histories": 4,
+     "questions_both": 4
+    }
+   },
+   "A-Mem": {
+    "neither": {
+     "asks": 10,
      "old_given": 0
     },
     "both": {
-     "asks": 18,
+     "asks": 10,
+     "old_given": 0
+    },
+    "old only": {
+     "asks": 4,
+     "old_given": 2
+    },
+    "new only": {
+     "asks": 7,
+     "old_given": 1
+    },
+    "given": {
+     "questions": 3,
+     "histories": 3,
+     "questions_both": 0
+    }
+   },
+   "Graphiti": {
+    "neither": {
+     "asks": 12,
+     "old_given": 1
+    },
+    "new only": {
+     "asks": 10,
+     "old_given": 1
+    },
+    "both": {
+     "asks": 6,
+     "old_given": 3
+    },
+    "old only": {
+     "asks": 3,
+     "old_given": 2
+    },
+    "given": {
+     "questions": 7,
+     "histories": 4,
+     "questions_both": 3
+    }
+   },
+   "long context": {
+    "both": {
+     "asks": 52,
+     "old_given": 2
+    },
+    "new only": {
+     "asks": 19,
      "old_given": 4
     },
     "neither": {
-     "asks": 11,
-     "old_given": 3
+     "asks": 19,
+     "old_given": 6
+    },
+    "given": {
+     "questions": 8,
+     "histories": 2,
+     "questions_both": 2
     }
    }
   }
@@ -500,8 +744,8 @@
   },
   "long context": {
    "wrong": {
-    "all": 157,
-    "none": 130,
+    "all": 113,
+    "none": 174,
     "n": 287
    },
    "old": {
@@ -513,10 +757,10 @@
    },
    "lost": {
     "n": 95,
-    "text_fell": 46,
-    "text_there": 48,
+    "text_fell": 82,
+    "text_there": 12,
     "before": 0.9895,
-    "after": 0.5053,
+    "after": 0.1263,
     "kept": 683
    }
   },
@@ -603,6 +847,11 @@
     "neither": {
      "asks": 6,
      "old_given": 1
+    },
+    "given": {
+     "questions": 10,
+     "histories": 7,
+     "questions_both": 8
     }
    },
    "vector": {
@@ -621,6 +870,95 @@
     "neither": {
      "asks": 1,
      "old_given": 0
+    },
+    "given": {
+     "questions": 8,
+     "histories": 5,
+     "questions_both": 7
+    }
+   },
+   "Mem0": {
+    "neither": {
+     "asks": 39,
+     "old_given": 8
+    },
+    "both": {
+     "asks": 55,
+     "old_given": 2
+    },
+    "new only": {
+     "asks": 33,
+     "old_given": 1
+    },
+    "old only": {
+     "asks": 30,
+     "old_given": 11
+    },
+    "given": {
+     "questions": 18,
+     "histories": 8,
+     "questions_both": 2
+    }
+   },
+   "A-Mem": {
+    "neither": {
+     "asks": 29,
+     "old_given": 6
+    },
+    "new only": {
+     "asks": 24,
+     "old_given": 0
+    },
+    "both": {
+     "asks": 70,
+     "old_given": 1
+    },
+    "old only": {
+     "asks": 34,
+     "old_given": 12
+    },
+    "given": {
+     "questions": 17,
+     "histories": 7,
+     "questions_both": 1
+    }
+   },
+   "Graphiti": {
+    "neither": {
+     "asks": 32,
+     "old_given": 2
+    },
+    "new only": {
+     "asks": 27,
+     "old_given": 1
+    },
+    "both": {
+     "asks": 61,
+     "old_given": 2
+    },
+    "old only": {
+     "asks": 37,
+     "old_given": 6
+    },
+    "given": {
+     "questions": 10,
+     "histories": 5,
+     "questions_both": 2
+    }
+   },
+   "long context": {
+    "both": {
+     "asks": 398,
+     "old_given": 7
+    },
+    "new only": {
+     "asks": 15,
+     "old_given": 0
+    },
+    "given": {
+     "questions": 7,
+     "histories": 6,
+     "questions_both": 7
     }
    }
   }
