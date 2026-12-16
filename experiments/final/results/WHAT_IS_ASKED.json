@@ -1,0 +1,58 @@
+{
+ "six people": {
+  "asked": 1390,
+  "questions": 442,
+  "never": 154,
+  "words": 14.0,
+  "items_mean": 1.6998,
+  "turns_mean": 1.7686,
+  "several_turns": 0.3786,
+  "most_turns": 10,
+  "replaced": 0.0987,
+  "replaced_n": 122,
+  "times_mean": 3.1448,
+  "times_most": 6
+ },
+ "private": {
+  "asked": 752,
+  "questions": 233,
+  "never": 64,
+  "words": 16.0,
+  "items_mean": 1.766,
+  "turns_mean": 1.6206,
+  "several_turns": 0.3721,
+  "most_turns": 18,
+  "replaced": 0.1308,
+  "replaced_n": 90,
+  "times_mean": 3.2275,
+  "times_most": 6
+ },
+ "synthetic": {
+  "asked": 2397,
+  "questions": 645,
+  "never": 111,
+  "words": 11,
+  "items_mean": 1,
+  "turns_mean": 1.2209,
+  "several_turns": 0.1973,
+  "most_turns": 5,
+  "replaced": 0.1973,
+  "replaced_n": 451,
+  "times_mean": 3.7163,
+  "times_most": 9
+ },
+ "all": {
+  "asked": 4539,
+  "questions": 1320,
+  "never": 329,
+  "words": 13,
+  "items_mean": 1.3306,
+  "turns_mean": 1.447,
+  "several_turns": 0.2791,
+  "most_turns": 18,
+  "replaced": 0.1575,
+  "replaced_n": 663,
+  "times_mean": 3.4386,
+  "times_most": 9
+ }
+}
