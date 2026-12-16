@@ -468,9 +468,26 @@ def evaluation_numbers(n, j):
             for x in ("questions", "histories", "questions_both"):
                 n.int(f"ly-{k}-{S[s]}-given-{x.replace('_', '')}", why[g]["layers"][s]["given"][x], "WHY_WRONG.layers")
     fk = load("FOUND_KEPT_READ.json")                                         # found, kept, read: the same questions for all six
+    for k, g in (("real", "real"), ("six", "six people"), ("syn", "synthetic")):                        # old values with both layers shown, and without
+        for s in ("ICE", "vector", "long context", "three"):
+            q, key = fk["old_rate"][g][s], f"or-{k}-{S.get(s, s)}"
+            n.int(f"{key}-bothn", q["both"][1], "FOUND_KEPT_READ.old_rate")
+            n.int(f"{key}-n", q["both"][1] + q["otherwise"][1], "FOUND_KEPT_READ.old_rate")
+            n.pct(f"{key}-both", q["both_share"], "FOUND_KEPT_READ.old_rate")
+            n.pct(f"{key}-rest", q["otherwise_share"], "FOUND_KEPT_READ.old_rate")
+            n.diff(f"{key}-diff", q["diff"], "FOUND_KEPT_READ.old_rate")
+            n.interval(f"{key}-ci", q["ci95"], "FOUND_KEPT_READ.old_rate")
     for k, g in (("priv", "private"), ("syn", "synthetic")):
         n.int(f"fk-{k}-n", fk[g]["with_evidence"], "FOUND_KEPT_READ")
         n.int(f"fk-{k}-changed", fk[g]["ICE"]["changed"], "FOUND_KEPT_READ")
+        for pair, q in fk[g]["pairs"].items():                                # both found everything: the same questions for the two
+            x, y = (S[s] for s in pair.split(" vs "))
+            key = f"fp-{k}-{x}-{y}"
+            n.int(f"{key}-n", q["n"], "FOUND_KEPT_READ.pairs")
+            n.pct(f"{key}-first", q["first"], "FOUND_KEPT_READ.pairs")
+            n.pct(f"{key}-second", q["second"], "FOUND_KEPT_READ.pairs")
+            n.diff(f"{key}-diff", q["diff"], "FOUND_KEPT_READ.pairs")
+            n.interval(f"{key}-ci", q["ci95"], "FOUND_KEPT_READ.pairs")
         for s in ("ICE", "vector", "long context", "Mem0", "A-Mem", "Graphiti"):
             q, key = fk[g][s], f"fk-{k}-{S[s]}"
             n.pct(f"{key}-found", q["found"], "FOUND_KEPT_READ")
@@ -479,6 +496,8 @@ def evaluation_numbers(n, j):
                 n.int(f"{key}-{tag}-n", q[x]["n"], "FOUND_KEPT_READ")
                 n.pct(f"{key}-{tag}", q[x]["share"], "FOUND_KEPT_READ")
                 n.rate_interval(f"{key}-{tag}-ci", q[x]["ci95"], "FOUND_KEPT_READ")
+            n.int(f"{key}-wrong", q["wrong"], "FOUND_KEPT_READ")
+            n.int(f"{key}-wrongthere", q["wrong_all_found"], "FOUND_KEPT_READ")
             n.int(f"{key}-old", q["old_given"], "FOUND_KEPT_READ")
             n.int(f"{key}-oldthere", q["old_given_both"] + q["old_given_new_only"], "FOUND_KEPT_READ")
         for tag, group in (("raw", ("ICE", "vector", "long context")), ("kept", ("Mem0", "A-Mem", "Graphiti"))):

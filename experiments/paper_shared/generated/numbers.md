@@ -5916,42 +5916,150 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `ly-syn-long-given-questions` | 7 | WHY_WRONG.layers |
 | `ly-syn-long-given-histories` | 6 | WHY_WRONG.layers |
 | `ly-syn-long-given-questionsboth` | 7 | WHY_WRONG.layers |
+| `or-real-ice-bothn` | 177 | FOUND_KEPT_READ.old_rate |
+| `or-real-ice-n` | 212 | FOUND_KEPT_READ.old_rate |
+| `or-real-ice-both` | 29.9 | FOUND_KEPT_READ.old_rate |
+| `or-real-ice-rest` | 22.9 | FOUND_KEPT_READ.old_rate |
+| `or-real-ice-diff` | +7.1 | FOUND_KEPT_READ.old_rate |
+| `or-real-ice-ci` | [-12.5, +25.9] | FOUND_KEPT_READ.old_rate |
+| `or-real-vector-bothn` | 131 | FOUND_KEPT_READ.old_rate |
+| `or-real-vector-n` | 212 | FOUND_KEPT_READ.old_rate |
+| `or-real-vector-both` | 19.9 | FOUND_KEPT_READ.old_rate |
+| `or-real-vector-rest` | 24.7 | FOUND_KEPT_READ.old_rate |
+| `or-real-vector-diff` | -4.8 | FOUND_KEPT_READ.old_rate |
+| `or-real-vector-ci` | [-20.2, +10.0] | FOUND_KEPT_READ.old_rate |
+| `or-real-long-bothn` | 117 | FOUND_KEPT_READ.old_rate |
+| `or-real-long-n` | 212 | FOUND_KEPT_READ.old_rate |
+| `or-real-long-both` | 17.9 | FOUND_KEPT_READ.old_rate |
+| `or-real-long-rest` | 20.0 | FOUND_KEPT_READ.old_rate |
+| `or-real-long-diff` | -2.1 | FOUND_KEPT_READ.old_rate |
+| `or-real-long-ci` | [-12.9, +9.4] | FOUND_KEPT_READ.old_rate |
+| `or-real-three-bothn` | 425 | FOUND_KEPT_READ.old_rate |
+| `or-real-three-n` | 636 | FOUND_KEPT_READ.old_rate |
+| `or-real-three-both` | 23.5 | FOUND_KEPT_READ.old_rate |
+| `or-real-three-rest` | 22.3 | FOUND_KEPT_READ.old_rate |
+| `or-real-three-diff` | +1.2 | FOUND_KEPT_READ.old_rate |
+| `or-real-three-ci` | [-8.6, +10.9] | FOUND_KEPT_READ.old_rate |
+| `or-six-ice-bothn` | 100 | FOUND_KEPT_READ.old_rate |
+| `or-six-ice-n` | 122 | FOUND_KEPT_READ.old_rate |
+| `or-six-ice-both` | 42.0 | FOUND_KEPT_READ.old_rate |
+| `or-six-ice-rest` | 18.2 | FOUND_KEPT_READ.old_rate |
+| `or-six-ice-diff` | +23.8 | FOUND_KEPT_READ.old_rate |
+| `or-six-ice-ci` | [+2.5, +45.9] | FOUND_KEPT_READ.old_rate |
+| `or-six-vector-bothn` | 77 | FOUND_KEPT_READ.old_rate |
+| `or-six-vector-n` | 122 | FOUND_KEPT_READ.old_rate |
+| `or-six-vector-both` | 27.3 | FOUND_KEPT_READ.old_rate |
+| `or-six-vector-rest` | 28.9 | FOUND_KEPT_READ.old_rate |
+| `or-six-vector-diff` | -1.6 | FOUND_KEPT_READ.old_rate |
+| `or-six-vector-ci` | [-23.4, +21.6] | FOUND_KEPT_READ.old_rate |
+| `or-six-long-bothn` | 65 | FOUND_KEPT_READ.old_rate |
+| `or-six-long-n` | 122 | FOUND_KEPT_READ.old_rate |
+| `or-six-long-both` | 29.2 | FOUND_KEPT_READ.old_rate |
+| `or-six-long-rest` | 15.8 | FOUND_KEPT_READ.old_rate |
+| `or-six-long-diff` | +13.4 | FOUND_KEPT_READ.old_rate |
+| `or-six-long-ci` | [-1.5, +28.3] | FOUND_KEPT_READ.old_rate |
+| `or-six-three-bothn` | 242 | FOUND_KEPT_READ.old_rate |
+| `or-six-three-n` | 366 | FOUND_KEPT_READ.old_rate |
+| `or-six-three-both` | 33.9 | FOUND_KEPT_READ.old_rate |
+| `or-six-three-rest` | 21.0 | FOUND_KEPT_READ.old_rate |
+| `or-six-three-diff` | +12.9 | FOUND_KEPT_READ.old_rate |
+| `or-six-three-ci` | [+1.0, +25.0] | FOUND_KEPT_READ.old_rate |
+| `or-syn-ice-bothn` | 372 | FOUND_KEPT_READ.old_rate |
+| `or-syn-ice-n` | 415 | FOUND_KEPT_READ.old_rate |
+| `or-syn-ice-both` | 3.2 | FOUND_KEPT_READ.old_rate |
+| `or-syn-ice-rest` | 7.0 | FOUND_KEPT_READ.old_rate |
+| `or-syn-ice-diff` | -3.8 | FOUND_KEPT_READ.old_rate |
+| `or-syn-ice-ci` | [-14.6, +4.3] | FOUND_KEPT_READ.old_rate |
+| `or-syn-vector-bothn` | 390 | FOUND_KEPT_READ.old_rate |
+| `or-syn-vector-n` | 416 | FOUND_KEPT_READ.old_rate |
+| `or-syn-vector-both` | 2.3 | FOUND_KEPT_READ.old_rate |
+| `or-syn-vector-rest` | 3.9 | FOUND_KEPT_READ.old_rate |
+| `or-syn-vector-diff` | -1.5 | FOUND_KEPT_READ.old_rate |
+| `or-syn-vector-ci` | [-8.9, +4.0] | FOUND_KEPT_READ.old_rate |
+| `or-syn-long-bothn` | 398 | FOUND_KEPT_READ.old_rate |
+| `or-syn-long-n` | 413 | FOUND_KEPT_READ.old_rate |
+| `or-syn-long-both` | 1.8 | FOUND_KEPT_READ.old_rate |
+| `or-syn-long-rest` | 0.0 | FOUND_KEPT_READ.old_rate |
+| `or-syn-long-diff` | +1.8 | FOUND_KEPT_READ.old_rate |
+| `or-syn-long-ci` | [+0.7, +3.2] | FOUND_KEPT_READ.old_rate |
+| `or-syn-three-bothn` | 1,160 | FOUND_KEPT_READ.old_rate |
+| `or-syn-three-n` | 1,244 | FOUND_KEPT_READ.old_rate |
+| `or-syn-three-both` | 2.4 | FOUND_KEPT_READ.old_rate |
+| `or-syn-three-rest` | 4.8 | FOUND_KEPT_READ.old_rate |
+| `or-syn-three-diff` | -2.4 | FOUND_KEPT_READ.old_rate |
+| `or-syn-three-ci` | [-9.8, +3.1] | FOUND_KEPT_READ.old_rate |
 | `fk-priv-n` | 315 | FOUND_KEPT_READ |
 | `fk-priv-changed` | 31 | FOUND_KEPT_READ |
+| `fp-priv-amem-ice-n` | 125 | FOUND_KEPT_READ.pairs |
+| `fp-priv-amem-ice-first` | 80.8 | FOUND_KEPT_READ.pairs |
+| `fp-priv-amem-ice-second` | 77.6 | FOUND_KEPT_READ.pairs |
+| `fp-priv-amem-ice-diff` | +3.2 | FOUND_KEPT_READ.pairs |
+| `fp-priv-amem-ice-ci` | [-5.0, +11.7] | FOUND_KEPT_READ.pairs |
+| `fp-priv-mem0-ice-n` | 125 | FOUND_KEPT_READ.pairs |
+| `fp-priv-mem0-ice-first` | 29.6 | FOUND_KEPT_READ.pairs |
+| `fp-priv-mem0-ice-second` | 78.4 | FOUND_KEPT_READ.pairs |
+| `fp-priv-mem0-ice-diff` | -48.8 | FOUND_KEPT_READ.pairs |
+| `fp-priv-mem0-ice-ci` | [-59.0, -37.5] | FOUND_KEPT_READ.pairs |
+| `fp-priv-graphiti-ice-n` | 105 | FOUND_KEPT_READ.pairs |
+| `fp-priv-graphiti-ice-first` | 13.3 | FOUND_KEPT_READ.pairs |
+| `fp-priv-graphiti-ice-second` | 82.9 | FOUND_KEPT_READ.pairs |
+| `fp-priv-graphiti-ice-diff` | -69.5 | FOUND_KEPT_READ.pairs |
+| `fp-priv-graphiti-ice-ci` | [-80.4, -57.8] | FOUND_KEPT_READ.pairs |
+| `fp-priv-vector-ice-n` | 199 | FOUND_KEPT_READ.pairs |
+| `fp-priv-vector-ice-first` | 70.9 | FOUND_KEPT_READ.pairs |
+| `fp-priv-vector-ice-second` | 77.9 | FOUND_KEPT_READ.pairs |
+| `fp-priv-vector-ice-diff` | -7.0 | FOUND_KEPT_READ.pairs |
+| `fp-priv-vector-ice-ci` | [-14.5, +0.0] | FOUND_KEPT_READ.pairs |
+| `fp-priv-mem0-amem-n` | 80 | FOUND_KEPT_READ.pairs |
+| `fp-priv-mem0-amem-first` | 26.2 | FOUND_KEPT_READ.pairs |
+| `fp-priv-mem0-amem-second` | 78.8 | FOUND_KEPT_READ.pairs |
+| `fp-priv-mem0-amem-diff` | -52.5 | FOUND_KEPT_READ.pairs |
+| `fp-priv-mem0-amem-ci` | [-65.3, -39.2] | FOUND_KEPT_READ.pairs |
+| `fp-priv-graphiti-amem-n` | 56 | FOUND_KEPT_READ.pairs |
+| `fp-priv-graphiti-amem-first` | 10.7 | FOUND_KEPT_READ.pairs |
+| `fp-priv-graphiti-amem-second` | 76.8 | FOUND_KEPT_READ.pairs |
+| `fp-priv-graphiti-amem-diff` | -66.1 | FOUND_KEPT_READ.pairs |
+| `fp-priv-graphiti-amem-ci` | [-80.7, -50.8] | FOUND_KEPT_READ.pairs |
 | `fk-priv-ice-found` | 90.6 | FOUND_KEPT_READ |
 | `fk-priv-ice-right-n` | 315 | FOUND_KEPT_READ |
 | `fk-priv-ice-right` | 65.4 | FOUND_KEPT_READ |
-| `fk-priv-ice-right-ci` | [59.0, 71.3] | FOUND_KEPT_READ |
+| `fk-priv-ice-right-ci` | [58.6, 71.5] | FOUND_KEPT_READ |
 | `fk-priv-ice-rightall-n` | 263 | FOUND_KEPT_READ |
 | `fk-priv-ice-rightall` | 76.0 | FOUND_KEPT_READ |
-| `fk-priv-ice-rightall-ci` | [69.9, 82.0] | FOUND_KEPT_READ |
+| `fk-priv-ice-rightall-ci` | [69.7, 82.2] | FOUND_KEPT_READ |
 | `fk-priv-ice-rightnone-n` | 11 | FOUND_KEPT_READ |
 | `fk-priv-ice-rightnone` | 0.0 | FOUND_KEPT_READ |
 | `fk-priv-ice-rightnone-ci` | [0.0, 0.0] | FOUND_KEPT_READ |
+| `fk-priv-ice-wrong` | 109 | FOUND_KEPT_READ |
+| `fk-priv-ice-wrongthere` | 63 | FOUND_KEPT_READ |
 | `fk-priv-ice-old` | 6 | FOUND_KEPT_READ |
 | `fk-priv-ice-oldthere` | 6 | FOUND_KEPT_READ |
 | `fk-priv-vector-found` | 75.5 | FOUND_KEPT_READ |
 | `fk-priv-vector-right-n` | 315 | FOUND_KEPT_READ |
 | `fk-priv-vector-right` | 51.7 | FOUND_KEPT_READ |
-| `fk-priv-vector-right-ci` | [45.0, 58.4] | FOUND_KEPT_READ |
+| `fk-priv-vector-right-ci` | [44.9, 58.6] | FOUND_KEPT_READ |
 | `fk-priv-vector-rightall-n` | 215 | FOUND_KEPT_READ |
 | `fk-priv-vector-rightall` | 67.4 | FOUND_KEPT_READ |
-| `fk-priv-vector-rightall-ci` | [59.8, 74.8] | FOUND_KEPT_READ |
+| `fk-priv-vector-rightall-ci` | [59.7, 75.0] | FOUND_KEPT_READ |
 | `fk-priv-vector-rightnone-n` | 53 | FOUND_KEPT_READ |
 | `fk-priv-vector-rightnone` | 20.8 | FOUND_KEPT_READ |
-| `fk-priv-vector-rightnone-ci` | [10.2, 32.6] | FOUND_KEPT_READ |
+| `fk-priv-vector-rightnone-ci` | [10.2, 33.3] | FOUND_KEPT_READ |
+| `fk-priv-vector-wrong` | 152 | FOUND_KEPT_READ |
+| `fk-priv-vector-wrongthere` | 70 | FOUND_KEPT_READ |
 | `fk-priv-vector-old` | 3 | FOUND_KEPT_READ |
 | `fk-priv-vector-oldthere` | 1 | FOUND_KEPT_READ |
 | `fk-priv-long-found` | 84.5 | FOUND_KEPT_READ |
 | `fk-priv-long-right-n` | 315 | FOUND_KEPT_READ |
 | `fk-priv-long-right` | 58.7 | FOUND_KEPT_READ |
-| `fk-priv-long-right-ci` | [52.5, 65.0] | FOUND_KEPT_READ |
+| `fk-priv-long-right-ci` | [52.5, 65.2] | FOUND_KEPT_READ |
 | `fk-priv-long-rightall-n` | 254 | FOUND_KEPT_READ |
 | `fk-priv-long-rightall` | 70.1 | FOUND_KEPT_READ |
-| `fk-priv-long-rightall-ci` | [63.3, 76.5] | FOUND_KEPT_READ |
+| `fk-priv-long-rightall-ci` | [63.3, 76.6] | FOUND_KEPT_READ |
 | `fk-priv-long-rightnone-n` | 36 | FOUND_KEPT_READ |
 | `fk-priv-long-rightnone` | 13.9 | FOUND_KEPT_READ |
-| `fk-priv-long-rightnone-ci` | [3.0, 25.0] | FOUND_KEPT_READ |
+| `fk-priv-long-rightnone-ci` | [5.3, 25.0] | FOUND_KEPT_READ |
+| `fk-priv-long-wrong` | 130 | FOUND_KEPT_READ |
+| `fk-priv-long-wrongthere` | 76 | FOUND_KEPT_READ |
 | `fk-priv-long-old` | 1 | FOUND_KEPT_READ |
 | `fk-priv-long-oldthere` | 1 | FOUND_KEPT_READ |
 | `fk-priv-mem0-found` | 52.3 | FOUND_KEPT_READ |
@@ -5960,34 +6068,40 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `fk-priv-mem0-right-ci` | [13.2, 23.4] | FOUND_KEPT_READ |
 | `fk-priv-mem0-rightall-n` | 126 | FOUND_KEPT_READ |
 | `fk-priv-mem0-rightall` | 29.4 | FOUND_KEPT_READ |
-| `fk-priv-mem0-rightall-ci` | [20.7, 38.1] | FOUND_KEPT_READ |
+| `fk-priv-mem0-rightall-ci` | [20.5, 39.4] | FOUND_KEPT_READ |
 | `fk-priv-mem0-rightnone-n` | 111 | FOUND_KEPT_READ |
 | `fk-priv-mem0-rightnone` | 14.4 | FOUND_KEPT_READ |
-| `fk-priv-mem0-rightnone-ci` | [6.6, 23.1] | FOUND_KEPT_READ |
+| `fk-priv-mem0-rightnone-ci` | [6.4, 23.2] | FOUND_KEPT_READ |
+| `fk-priv-mem0-wrong` | 258 | FOUND_KEPT_READ |
+| `fk-priv-mem0-wrongthere` | 89 | FOUND_KEPT_READ |
 | `fk-priv-mem0-old` | 8 | FOUND_KEPT_READ |
 | `fk-priv-mem0-oldthere` | 4 | FOUND_KEPT_READ |
 | `fk-priv-amem-found` | 50.1 | FOUND_KEPT_READ |
 | `fk-priv-amem-right-n` | 315 | FOUND_KEPT_READ |
 | `fk-priv-amem-right` | 40.9 | FOUND_KEPT_READ |
-| `fk-priv-amem-right-ci` | [34.4, 47.4] | FOUND_KEPT_READ |
+| `fk-priv-amem-right-ci` | [34.0, 47.4] | FOUND_KEPT_READ |
 | `fk-priv-amem-rightall-n` | 127 | FOUND_KEPT_READ |
 | `fk-priv-amem-rightall` | 79.5 | FOUND_KEPT_READ |
 | `fk-priv-amem-rightall-ci` | [71.9, 86.7] | FOUND_KEPT_READ |
 | `fk-priv-amem-rightnone-n` | 126 | FOUND_KEPT_READ |
 | `fk-priv-amem-rightnone` | 13.5 | FOUND_KEPT_READ |
-| `fk-priv-amem-rightnone-ci` | [6.8, 20.5] | FOUND_KEPT_READ |
+| `fk-priv-amem-rightnone-ci` | [7.4, 20.7] | FOUND_KEPT_READ |
+| `fk-priv-amem-wrong` | 186 | FOUND_KEPT_READ |
+| `fk-priv-amem-wrongthere` | 26 | FOUND_KEPT_READ |
 | `fk-priv-amem-old` | 3 | FOUND_KEPT_READ |
 | `fk-priv-amem-oldthere` | 1 | FOUND_KEPT_READ |
 | `fk-priv-graphiti-found` | 43.4 | FOUND_KEPT_READ |
 | `fk-priv-graphiti-right-n` | 315 | FOUND_KEPT_READ |
 | `fk-priv-graphiti-right` | 9.2 | FOUND_KEPT_READ |
-| `fk-priv-graphiti-right-ci` | [5.8, 13.1] | FOUND_KEPT_READ |
+| `fk-priv-graphiti-right-ci` | [5.8, 12.9] | FOUND_KEPT_READ |
 | `fk-priv-graphiti-rightall-n` | 111 | FOUND_KEPT_READ |
 | `fk-priv-graphiti-rightall` | 12.6 | FOUND_KEPT_READ |
-| `fk-priv-graphiti-rightall-ci` | [5.2, 20.7] | FOUND_KEPT_READ |
+| `fk-priv-graphiti-rightall-ci` | [5.6, 21.1] | FOUND_KEPT_READ |
 | `fk-priv-graphiti-rightnone-n` | 149 | FOUND_KEPT_READ |
 | `fk-priv-graphiti-rightnone` | 7.4 | FOUND_KEPT_READ |
-| `fk-priv-graphiti-rightnone-ci` | [3.3, 12.1] | FOUND_KEPT_READ |
+| `fk-priv-graphiti-rightnone-ci` | [3.4, 12.4] | FOUND_KEPT_READ |
+| `fk-priv-graphiti-wrong` | 286 | FOUND_KEPT_READ |
+| `fk-priv-graphiti-wrongthere` | 97 | FOUND_KEPT_READ |
 | `fk-priv-graphiti-old` | 7 | FOUND_KEPT_READ |
 | `fk-priv-graphiti-oldthere` | 4 | FOUND_KEPT_READ |
 | `fk-priv-raw-old` | 10 | FOUND_KEPT_READ |
@@ -5996,76 +6110,118 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `fk-priv-kept-oldthere` | 9 | FOUND_KEPT_READ |
 | `fk-syn-n` | 923 | FOUND_KEPT_READ |
 | `fk-syn-changed` | 155 | FOUND_KEPT_READ |
+| `fp-syn-amem-ice-n` | 684 | FOUND_KEPT_READ.pairs |
+| `fp-syn-amem-ice-first` | 95.3 | FOUND_KEPT_READ.pairs |
+| `fp-syn-amem-ice-second` | 94.4 | FOUND_KEPT_READ.pairs |
+| `fp-syn-amem-ice-diff` | +0.9 | FOUND_KEPT_READ.pairs |
+| `fp-syn-amem-ice-ci` | [-0.6, +2.4] | FOUND_KEPT_READ.pairs |
+| `fp-syn-mem0-ice-n` | 619 | FOUND_KEPT_READ.pairs |
+| `fp-syn-mem0-ice-first` | 87.7 | FOUND_KEPT_READ.pairs |
+| `fp-syn-mem0-ice-second` | 94.7 | FOUND_KEPT_READ.pairs |
+| `fp-syn-mem0-ice-diff` | -7.0 | FOUND_KEPT_READ.pairs |
+| `fp-syn-mem0-ice-ci` | [-9.4, -4.7] | FOUND_KEPT_READ.pairs |
+| `fp-syn-graphiti-ice-n` | 572 | FOUND_KEPT_READ.pairs |
+| `fp-syn-graphiti-ice-first` | 79.0 | FOUND_KEPT_READ.pairs |
+| `fp-syn-graphiti-ice-second` | 94.4 | FOUND_KEPT_READ.pairs |
+| `fp-syn-graphiti-ice-diff` | -15.4 | FOUND_KEPT_READ.pairs |
+| `fp-syn-graphiti-ice-ci` | [-19.1, -11.8] | FOUND_KEPT_READ.pairs |
+| `fp-syn-vector-ice-n` | 881 | FOUND_KEPT_READ.pairs |
+| `fp-syn-vector-ice-first` | 95.3 | FOUND_KEPT_READ.pairs |
+| `fp-syn-vector-ice-second` | 94.2 | FOUND_KEPT_READ.pairs |
+| `fp-syn-vector-ice-diff` | +1.1 | FOUND_KEPT_READ.pairs |
+| `fp-syn-vector-ice-ci` | [-0.1, +2.4] | FOUND_KEPT_READ.pairs |
+| `fp-syn-mem0-amem-n` | 533 | FOUND_KEPT_READ.pairs |
+| `fp-syn-mem0-amem-first` | 87.2 | FOUND_KEPT_READ.pairs |
+| `fp-syn-mem0-amem-second` | 94.9 | FOUND_KEPT_READ.pairs |
+| `fp-syn-mem0-amem-diff` | -7.7 | FOUND_KEPT_READ.pairs |
+| `fp-syn-mem0-amem-ci` | [-10.5, -5.0] | FOUND_KEPT_READ.pairs |
+| `fp-syn-graphiti-amem-n` | 492 | FOUND_KEPT_READ.pairs |
+| `fp-syn-graphiti-amem-first` | 79.5 | FOUND_KEPT_READ.pairs |
+| `fp-syn-graphiti-amem-second` | 95.7 | FOUND_KEPT_READ.pairs |
+| `fp-syn-graphiti-amem-diff` | -16.3 | FOUND_KEPT_READ.pairs |
+| `fp-syn-graphiti-amem-ci` | [-20.2, -12.3] | FOUND_KEPT_READ.pairs |
 | `fk-syn-ice-found` | 96.0 | FOUND_KEPT_READ |
 | `fk-syn-ice-right-n` | 923 | FOUND_KEPT_READ |
 | `fk-syn-ice-right` | 92.5 | FOUND_KEPT_READ |
-| `fk-syn-ice-right-ci` | [90.5, 94.4] | FOUND_KEPT_READ |
+| `fk-syn-ice-right-ci` | [90.6, 94.3] | FOUND_KEPT_READ |
 | `fk-syn-ice-rightall-n` | 886 | FOUND_KEPT_READ |
 | `fk-syn-ice-rightall` | 94.0 | FOUND_KEPT_READ |
-| `fk-syn-ice-rightall-ci` | [92.1, 95.6] | FOUND_KEPT_READ |
+| `fk-syn-ice-rightall-ci` | [92.2, 95.8] | FOUND_KEPT_READ |
 | `fk-syn-ice-rightnone-n` | 37 | FOUND_KEPT_READ |
 | `fk-syn-ice-rightnone` | 56.8 | FOUND_KEPT_READ |
-| `fk-syn-ice-rightnone-ci` | [40.0, 73.7] | FOUND_KEPT_READ |
+| `fk-syn-ice-rightnone-ci` | [39.5, 73.0] | FOUND_KEPT_READ |
+| `fk-syn-ice-wrong` | 69 | FOUND_KEPT_READ |
+| `fk-syn-ice-wrongthere` | 53 | FOUND_KEPT_READ |
 | `fk-syn-ice-old` | 5 | FOUND_KEPT_READ |
 | `fk-syn-ice-oldthere` | 3 | FOUND_KEPT_READ |
 | `fk-syn-vector-found` | 98.3 | FOUND_KEPT_READ |
 | `fk-syn-vector-right-n` | 923 | FOUND_KEPT_READ |
 | `fk-syn-vector-right` | 94.3 | FOUND_KEPT_READ |
-| `fk-syn-vector-right-ci` | [92.5, 95.8] | FOUND_KEPT_READ |
+| `fk-syn-vector-right-ci` | [92.6, 95.9] | FOUND_KEPT_READ |
 | `fk-syn-vector-rightall-n` | 907 | FOUND_KEPT_READ |
 | `fk-syn-vector-rightall` | 94.9 | FOUND_KEPT_READ |
-| `fk-syn-vector-rightall-ci` | [93.3, 96.4] | FOUND_KEPT_READ |
+| `fk-syn-vector-rightall-ci` | [93.4, 96.5] | FOUND_KEPT_READ |
 | `fk-syn-vector-rightnone-n` | 16 | FOUND_KEPT_READ |
 | `fk-syn-vector-rightnone` | 56.2 | FOUND_KEPT_READ |
-| `fk-syn-vector-rightnone-ci` | [29.4, 82.3] | FOUND_KEPT_READ |
+| `fk-syn-vector-rightnone-ci` | [28.6, 81.2] | FOUND_KEPT_READ |
+| `fk-syn-vector-wrong` | 53 | FOUND_KEPT_READ |
+| `fk-syn-vector-wrongthere` | 46 | FOUND_KEPT_READ |
 | `fk-syn-vector-old` | 3 | FOUND_KEPT_READ |
 | `fk-syn-vector-oldthere` | 3 | FOUND_KEPT_READ |
 | `fk-syn-long-found` | 97.7 | FOUND_KEPT_READ |
 | `fk-syn-long-right-n` | 923 | FOUND_KEPT_READ |
 | `fk-syn-long-right` | 92.5 | FOUND_KEPT_READ |
-| `fk-syn-long-right-ci` | [90.5, 94.4] | FOUND_KEPT_READ |
+| `fk-syn-long-right-ci` | [90.4, 94.3] | FOUND_KEPT_READ |
 | `fk-syn-long-rightall-n` | 902 | FOUND_KEPT_READ |
 | `fk-syn-long-rightall` | 94.7 | FOUND_KEPT_READ |
 | `fk-syn-long-rightall-ci` | [92.8, 96.2] | FOUND_KEPT_READ |
 | `fk-syn-long-rightnone-n` | 21 | FOUND_KEPT_READ |
 | `fk-syn-long-rightnone` | 0.0 | FOUND_KEPT_READ |
 | `fk-syn-long-rightnone-ci` | [0.0, 0.0] | FOUND_KEPT_READ |
+| `fk-syn-long-wrong` | 69 | FOUND_KEPT_READ |
+| `fk-syn-long-wrongthere` | 48 | FOUND_KEPT_READ |
 | `fk-syn-long-old` | 3 | FOUND_KEPT_READ |
 | `fk-syn-long-oldthere` | 3 | FOUND_KEPT_READ |
 | `fk-syn-mem0-found` | 68.5 | FOUND_KEPT_READ |
 | `fk-syn-mem0-right-n` | 923 | FOUND_KEPT_READ |
 | `fk-syn-mem0-right` | 78.2 | FOUND_KEPT_READ |
-| `fk-syn-mem0-right-ci` | [74.8, 81.2] | FOUND_KEPT_READ |
+| `fk-syn-mem0-right-ci` | [75.2, 81.2] | FOUND_KEPT_READ |
 | `fk-syn-mem0-rightall-n` | 632 | FOUND_KEPT_READ |
 | `fk-syn-mem0-rightall` | 87.7 | FOUND_KEPT_READ |
-| `fk-syn-mem0-rightall-ci` | [84.9, 90.4] | FOUND_KEPT_READ |
+| `fk-syn-mem0-rightall-ci` | [84.8, 90.3] | FOUND_KEPT_READ |
 | `fk-syn-mem0-rightnone-n` | 291 | FOUND_KEPT_READ |
 | `fk-syn-mem0-rightnone` | 57.7 | FOUND_KEPT_READ |
-| `fk-syn-mem0-rightnone-ci` | [50.9, 64.1] | FOUND_KEPT_READ |
+| `fk-syn-mem0-rightnone-ci` | [50.7, 63.9] | FOUND_KEPT_READ |
+| `fk-syn-mem0-wrong` | 201 | FOUND_KEPT_READ |
+| `fk-syn-mem0-wrongthere` | 78 | FOUND_KEPT_READ |
 | `fk-syn-mem0-old` | 22 | FOUND_KEPT_READ |
 | `fk-syn-mem0-oldthere` | 3 | FOUND_KEPT_READ |
 | `fk-syn-amem-found` | 75.2 | FOUND_KEPT_READ |
 | `fk-syn-amem-right-n` | 923 | FOUND_KEPT_READ |
 | `fk-syn-amem-right` | 83.3 | FOUND_KEPT_READ |
-| `fk-syn-amem-right-ci` | [80.6, 86.0] | FOUND_KEPT_READ |
+| `fk-syn-amem-right-ci` | [80.6, 85.9] | FOUND_KEPT_READ |
 | `fk-syn-amem-rightall-n` | 694 | FOUND_KEPT_READ |
 | `fk-syn-amem-rightall` | 95.4 | FOUND_KEPT_READ |
-| `fk-syn-amem-rightall-ci` | [93.8, 97.0] | FOUND_KEPT_READ |
+| `fk-syn-amem-rightall-ci` | [93.7, 96.9] | FOUND_KEPT_READ |
 | `fk-syn-amem-rightnone-n` | 229 | FOUND_KEPT_READ |
 | `fk-syn-amem-rightnone` | 46.7 | FOUND_KEPT_READ |
-| `fk-syn-amem-rightnone-ci` | [39.4, 54.2] | FOUND_KEPT_READ |
+| `fk-syn-amem-rightnone-ci` | [39.0, 54.4] | FOUND_KEPT_READ |
+| `fk-syn-amem-wrong` | 154 | FOUND_KEPT_READ |
+| `fk-syn-amem-wrongthere` | 32 | FOUND_KEPT_READ |
 | `fk-syn-amem-old` | 19 | FOUND_KEPT_READ |
 | `fk-syn-amem-oldthere` | 1 | FOUND_KEPT_READ |
 | `fk-syn-graphiti-found` | 62.6 | FOUND_KEPT_READ |
 | `fk-syn-graphiti-right-n` | 923 | FOUND_KEPT_READ |
 | `fk-syn-graphiti-right` | 64.6 | FOUND_KEPT_READ |
-| `fk-syn-graphiti-right-ci` | [60.8, 68.1] | FOUND_KEPT_READ |
+| `fk-syn-graphiti-right-ci` | [60.8, 68.2] | FOUND_KEPT_READ |
 | `fk-syn-graphiti-rightall-n` | 578 | FOUND_KEPT_READ |
 | `fk-syn-graphiti-rightall` | 79.1 | FOUND_KEPT_READ |
-| `fk-syn-graphiti-rightall-ci` | [75.4, 82.7] | FOUND_KEPT_READ |
+| `fk-syn-graphiti-rightall-ci` | [75.2, 82.8] | FOUND_KEPT_READ |
 | `fk-syn-graphiti-rightnone-n` | 345 | FOUND_KEPT_READ |
 | `fk-syn-graphiti-rightnone` | 40.3 | FOUND_KEPT_READ |
-| `fk-syn-graphiti-rightnone-ci` | [33.9, 46.5] | FOUND_KEPT_READ |
+| `fk-syn-graphiti-rightnone-ci` | [34.3, 46.5] | FOUND_KEPT_READ |
+| `fk-syn-graphiti-wrong` | 327 | FOUND_KEPT_READ |
+| `fk-syn-graphiti-wrongthere` | 121 | FOUND_KEPT_READ |
 | `fk-syn-graphiti-old` | 11 | FOUND_KEPT_READ |
 | `fk-syn-graphiti-oldthere` | 3 | FOUND_KEPT_READ |
 | `fk-syn-raw-old` | 11 | FOUND_KEPT_READ |
