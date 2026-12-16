@@ -1,0 +1,530 @@
+{
+ "six people": {
+  "questions": 1390,
+  "with_memory": 0.9871,
+  "prompt_tokens": 30938,
+  "other": 0.0,
+  "blocks": {
+   "system_prompt": {
+    "tokens": 270.0,
+    "share": 0.0087
+   },
+   "slots": {
+    "tokens": 68.8,
+    "share": 0.0022
+   },
+   "recent_turns": {
+    "tokens": 2165.7,
+    "share": 0.07
+   },
+   "evidence": {
+    "tokens": 28410.5,
+    "share": 0.9183
+   },
+   "user_message": {
+    "tokens": 23.4,
+    "share": 0.0008
+   }
+  },
+  "legs": {
+   "bm25": {
+    "pieces": 8.3,
+    "tokens": 10147.9,
+    "share_of_memory": 0.3576,
+    "share_of_prompt": 0.328
+   },
+   "bm25+vector": {
+    "pieces": 8.37,
+    "tokens": 9556.1,
+    "share_of_memory": 0.3368,
+    "share_of_prompt": 0.3089
+   },
+   "cold": {
+    "pieces": 0.01,
+    "tokens": 6.8,
+    "share_of_memory": 0.0002,
+    "share_of_prompt": 0.0002
+   },
+   "facts": {
+    "pieces": 27.08,
+    "tokens": 1491.3,
+    "share_of_memory": 0.0526,
+    "share_of_prompt": 0.0482
+   },
+   "vector": {
+    "pieces": 17.01,
+    "tokens": 7173.2,
+    "share_of_memory": 0.2528,
+    "share_of_prompt": 0.2319
+   }
+  },
+  "evidence": {
+   "questions": 1236,
+   "all_legs": 0.8921,
+   "legs": {
+    "bm25": {
+     "reached": 0.1911,
+     "only_this_leg": 0.1617
+    },
+    "bm25+vector": {
+     "reached": 0.3789,
+     "only_this_leg": 0.3585
+    },
+    "cold": {
+     "reached": 0.0008,
+     "only_this_leg": 0.0008
+    },
+    "facts": {
+     "reached": 0.2879,
+     "only_this_leg": 0.0656
+    },
+    "vector": {
+     "reached": 0.2614,
+     "only_this_leg": 0.0824
+    }
+   }
+  }
+ },
+ "private": {
+  "questions": 752,
+  "with_memory": 0.9987,
+  "prompt_tokens": 28728,
+  "other": 0.0,
+  "blocks": {
+   "system_prompt": {
+    "tokens": 270.0,
+    "share": 0.0094
+   },
+   "slots": {
+    "tokens": 54.1,
+    "share": 0.0019
+   },
+   "recent_turns": {
+    "tokens": 4300.3,
+    "share": 0.1497
+   },
+   "evidence": {
+    "tokens": 24077.4,
+    "share": 0.8381
+   },
+   "user_message": {
+    "tokens": 26.1,
+    "share": 0.0009
+   }
+  },
+  "legs": {
+   "bm25": {
+    "pieces": 5.4,
+    "tokens": 6139.4,
+    "share_of_memory": 0.2553,
+    "share_of_prompt": 0.2137
+   },
+   "bm25+vector": {
+    "pieces": 8.45,
+    "tokens": 9790.3,
+    "share_of_memory": 0.4072,
+    "share_of_prompt": 0.3408
+   },
+   "facts": {
+    "pieces": 20.87,
+    "tokens": 1164.4,
+    "share_of_memory": 0.0484,
+    "share_of_prompt": 0.0405
+   },
+   "vector": {
+    "pieces": 14.95,
+    "tokens": 6949.2,
+    "share_of_memory": 0.289,
+    "share_of_prompt": 0.2419
+   }
+  },
+  "evidence": {
+   "questions": 688,
+   "all_legs": 0.8926,
+   "legs": {
+    "bm25": {
+     "reached": 0.1671,
+     "only_this_leg": 0.0963
+    },
+    "bm25+vector": {
+     "reached": 0.3173,
+     "only_this_leg": 0.3102
+    },
+    "facts": {
+     "reached": 0.3469,
+     "only_this_leg": 0.0301
+    },
+    "vector": {
+     "reached": 0.3943,
+     "only_this_leg": 0.1392
+    }
+   }
+  }
+ },
+ "synthetic": {
+  "questions": 2397,
+  "with_memory": 0.9787,
+  "prompt_tokens": 28709,
+  "other": 0.0,
+  "blocks": {
+   "system_prompt": {
+    "tokens": 270.0,
+    "share": 0.0094
+   },
+   "slots": {
+    "tokens": 75.5,
+    "share": 0.0026
+   },
+   "recent_turns": {
+    "tokens": 4190.3,
+    "share": 0.146
+   },
+   "evidence": {
+    "tokens": 24153.2,
+    "share": 0.8413
+   },
+   "user_message": {
+    "tokens": 19.8,
+    "share": 0.0007
+   }
+  },
+  "legs": {
+   "bm25": {
+    "pieces": 21.47,
+    "tokens": 7534.3,
+    "share_of_memory": 0.3124,
+    "share_of_prompt": 0.2624
+   },
+   "bm25+vector": {
+    "pieces": 24.66,
+    "tokens": 8578.6,
+    "share_of_memory": 0.3557,
+    "share_of_prompt": 0.2988
+   },
+   "cold": {
+    "pieces": 0.53,
+    "tokens": 77.6,
+    "share_of_memory": 0.0032,
+    "share_of_prompt": 0.0027
+   },
+   "facts": {
+    "pieces": 17.62,
+    "tokens": 988.4,
+    "share_of_memory": 0.041,
+    "share_of_prompt": 0.0344
+   },
+   "vector": {
+    "pieces": 25.08,
+    "tokens": 6938.8,
+    "share_of_memory": 0.2877,
+    "share_of_prompt": 0.2417
+   }
+  },
+  "evidence": {
+   "questions": 2286,
+   "all_legs": 0.9471,
+   "legs": {
+    "bm25": {
+     "reached": 0.1573,
+     "only_this_leg": 0.1555
+    },
+    "bm25+vector": {
+     "reached": 0.6606,
+     "only_this_leg": 0.6502
+    },
+    "cold": {
+     "reached": 0.0133,
+     "only_this_leg": 0.0133
+    },
+    "facts": {
+     "reached": 0.0844,
+     "only_this_leg": 0.0323
+    },
+    "vector": {
+     "reached": 0.0836,
+     "only_this_leg": 0.0436
+    }
+   }
+  }
+ },
+ "all 19 histories": {
+  "questions": 4539,
+  "with_memory": 0.9846,
+  "prompt_tokens": 29395,
+  "other": 0.0,
+  "blocks": {
+   "system_prompt": {
+    "tokens": 270.0,
+    "share": 0.0092
+   },
+   "slots": {
+    "tokens": 69.9,
+    "share": 0.0024
+   },
+   "recent_turns": {
+    "tokens": 3588.5,
+    "share": 0.1221
+   },
+   "evidence": {
+    "tokens": 25444.4,
+    "share": 0.8656
+   },
+   "user_message": {
+    "tokens": 21.9,
+    "share": 0.0007
+   }
+  },
+  "legs": {
+   "bm25": {
+    "pieces": 14.78,
+    "tokens": 8103.6,
+    "share_of_memory": 0.3189,
+    "share_of_prompt": 0.2757
+   },
+   "bm25+vector": {
+    "pieces": 16.98,
+    "tokens": 9078.7,
+    "share_of_memory": 0.3573,
+    "share_of_prompt": 0.3089
+   },
+   "cold": {
+    "pieces": 0.29,
+    "tokens": 43.1,
+    "share_of_memory": 0.0017,
+    "share_of_prompt": 0.0015
+   },
+   "facts": {
+    "pieces": 21.06,
+    "tokens": 1171.6,
+    "share_of_memory": 0.0461,
+    "share_of_prompt": 0.0399
+   },
+   "vector": {
+    "pieces": 20.93,
+    "tokens": 7012.3,
+    "share_of_memory": 0.276,
+    "share_of_prompt": 0.2386
+   }
+  },
+  "evidence": {
+   "questions": 4210,
+   "all_legs": 0.922,
+   "legs": {
+    "bm25": {
+     "reached": 0.1688,
+     "only_this_leg": 0.1477
+    },
+    "bm25+vector": {
+     "reached": 0.5218,
+     "only_this_leg": 0.509
+    },
+    "cold": {
+     "reached": 0.0075,
+     "only_this_leg": 0.0075
+    },
+    "facts": {
+     "reached": 0.1871,
+     "only_this_leg": 0.0417
+    },
+    "vector": {
+     "reached": 0.1866,
+     "only_this_leg": 0.0706
+    }
+   }
+  }
+ },
+ "LoCoMo": {
+  "questions": 1540,
+  "with_memory": 0.9838,
+  "prompt_tokens": 18477,
+  "other": 0.0,
+  "blocks": {
+   "system_prompt": {
+    "tokens": 270.0,
+    "share": 0.0146
+   },
+   "slots": {
+    "tokens": 42.2,
+    "share": 0.0023
+   },
+   "recent_turns": {
+    "tokens": 1172.5,
+    "share": 0.0635
+   },
+   "evidence": {
+    "tokens": 16975.8,
+    "share": 0.9188
+   },
+   "user_message": {
+    "tokens": 16.2,
+    "share": 0.0009
+   }
+  },
+  "legs": {
+   "bm25": {
+    "pieces": 46.38,
+    "tokens": 5794.7,
+    "share_of_memory": 0.342,
+    "share_of_prompt": 0.3136
+   },
+   "bm25+vector": {
+    "pieces": 47.88,
+    "tokens": 5893.8,
+    "share_of_memory": 0.3479,
+    "share_of_prompt": 0.319
+   },
+   "facts": {
+    "pieces": 13.45,
+    "tokens": 656.7,
+    "share_of_memory": 0.0388,
+    "share_of_prompt": 0.0355
+   },
+   "fallback": {
+    "pieces": 0.08,
+    "tokens": 8.2,
+    "share_of_memory": 0.0005,
+    "share_of_prompt": 0.0004
+   },
+   "vector": {
+    "pieces": 44.92,
+    "tokens": 4589.8,
+    "share_of_memory": 0.2709,
+    "share_of_prompt": 0.2484
+   }
+  },
+  "evidence": {
+   "questions": 1532,
+   "all_legs": 0.9288,
+   "legs": {
+    "bm25": {
+     "reached": 0.0949,
+     "only_this_leg": 0.0949
+    },
+    "bm25+vector": {
+     "reached": 0.767,
+     "only_this_leg": 0.7657
+    },
+    "facts": {
+     "reached": 0.0094,
+     "only_this_leg": 0.0081
+    },
+    "fallback": {
+     "reached": 0.0007,
+     "only_this_leg": 0.0007
+    },
+    "vector": {
+     "reached": 0.0582,
+     "only_this_leg": 0.0582
+    }
+   }
+  }
+ },
+ "BEAM 100K": {
+  "questions": 400,
+  "with_memory": 0.995,
+  "prompt_tokens": 24275,
+  "other": 0.0,
+  "blocks": {
+   "system_prompt": {
+    "tokens": 270.0,
+    "share": 0.0111
+   },
+   "slots": {
+    "tokens": 53.9,
+    "share": 0.0022
+   },
+   "recent_turns": {
+    "tokens": 4288.6,
+    "share": 0.1767
+   },
+   "evidence": {
+    "tokens": 19638.0,
+    "share": 0.809
+   },
+   "user_message": {
+    "tokens": 24.8,
+    "share": 0.001
+   }
+  },
+  "legs": {
+   "bm25": {
+    "pieces": 1.91,
+    "tokens": 1753.9,
+    "share_of_memory": 0.0895,
+    "share_of_prompt": 0.0723
+   },
+   "bm25+vector": {
+    "pieces": 14.72,
+    "tokens": 13915.2,
+    "share_of_memory": 0.7098,
+    "share_of_prompt": 0.5732
+   },
+   "facts": {
+    "pieces": 25.89,
+    "tokens": 1334.6,
+    "share_of_memory": 0.0681,
+    "share_of_prompt": 0.055
+   },
+   "vector": {
+    "pieces": 13.22,
+    "tokens": 2599.5,
+    "share_of_memory": 0.1326,
+    "share_of_prompt": 0.1071
+   }
+  }
+ },
+ "BEAM 500K": {
+  "questions": 100,
+  "with_memory": 1.0,
+  "prompt_tokens": 34280,
+  "other": 0.0,
+  "blocks": {
+   "system_prompt": {
+    "tokens": 270.0,
+    "share": 0.0079
+   },
+   "slots": {
+    "tokens": 60.6,
+    "share": 0.0018
+   },
+   "recent_turns": {
+    "tokens": 2196.3,
+    "share": 0.0641
+   },
+   "evidence": {
+    "tokens": 31727.2,
+    "share": 0.9255
+   },
+   "user_message": {
+    "tokens": 25.7,
+    "share": 0.0008
+   }
+  },
+  "legs": {
+   "bm25": {
+    "pieces": 8.25,
+    "tokens": 8173.5,
+    "share_of_memory": 0.2579,
+    "share_of_prompt": 0.2384
+   },
+   "bm25+vector": {
+    "pieces": 15.1,
+    "tokens": 14470.9,
+    "share_of_memory": 0.4566,
+    "share_of_prompt": 0.4221
+   },
+   "facts": {
+    "pieces": 25.34,
+    "tokens": 1326.5,
+    "share_of_memory": 0.0419,
+    "share_of_prompt": 0.0387
+   },
+   "vector": {
+    "pieces": 21.87,
+    "tokens": 7720.0,
+    "share_of_memory": 0.2436,
+    "share_of_prompt": 0.2252
+   }
+  }
+ }
+}

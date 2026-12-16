@@ -101,6 +101,22 @@ def table(obs, questions):
     return dict(questions=len(both), left_out=len(questions) - len(both), families=len({U.family(k) for k in both}), systems=rows)
 
 
+def four_points(obs, hs):
+    """Evidence found at the four points (points-map.json, as union.py): every question introduced by then, and the first point's questions followed,
+    always the same questions for every system. The memory systems' four-point answers were mostly never graded; their searches all ran."""
+    at = {sh: {} for sh in U.SHARES}
+    for h in hs:
+        for sh, by in json.loads((U.FP / h / "points-map.json").read_text()).items():
+            at[sh].update({f"{h}|{fam}": f"{h}|{ask}" for fam, ask in by.items()})
+    has = lambda k: all((s, k) in obs for s in NAMES)
+    share = lambda s, ks: round(sum(obs[(s, k)]["found"] for k in ks) / len(ks), 4)
+    then = {sh: [k for k in at[sh].values() if has(k)] for sh in U.SHARES}
+    same = [f for f in at["25"] if all(f in at[sh] and has(at[sh][f]) for sh in U.SHARES)]
+    return dict(questions={sh: len(then[sh]) for sh in U.SHARES}, followed=len(same),
+                every={s: {sh: share(s, then[sh]) for sh in U.SHARES} for s in NAMES},
+                same={s: {sh: share(s, [at[sh][f] for f in same]) for sh in U.SHARES} for s in NAMES})
+
+
 def right_when_found(obs, hs):
     """{system: {all / part / none of the evidence found: (answers, share right)}} where the answers were graded."""
     graded, out = U.observations(hs)[0], {}
@@ -129,6 +145,11 @@ def markdown(res):
             out.append(f"| {s} | {pc(r['found'])} | {pc(r['found_ci95'][0])} … {pc(r['found_ci95'][1])} | {pc(r['top10'])} | {pc(r['complete'])} | "
                        f"{r['pieces']} | {d(v['found']) if v else '—'} | {d(v['top10']) if v else '—'} |")
         out.append("")
+    out += ["## Evidence found at the four points", ""]
+    for name, t in res["four_points"].items():
+        out += [f"**{name}.** Every question introduced by then (" + " / ".join(str(t["questions"][p]) for p in U.SHARES) + f"), then the first point's questions followed ({t['followed']}).", "",
+                "| system | 25% | 50% | 75% | 100% | same questions: 25% | 50% | 75% | 100% |", "|" + "---|" * 9]
+        out += [f"| {s} | " + " | ".join(pc(t[w][s][p]) for w in ("every", "same") for p in U.SHARES) + " |" for s in NAMES] + [""]
     out += ["## Right answers by how much of the evidence was found", "",
             "Every graded answer of each system (so the memory systems only where they were graded). The measure means something because answers",
             "are right far more often when the evidence was found; it is not accuracy, because a found turn can still have lost the detail.", "",
@@ -154,7 +175,8 @@ def main():
     suites = {"six people": of(U.REAL), "private": of(U.PRIVATE), "synthetic": of(U.SYNTHETIC), "real people (six + private)": of(real),
               "real people, evidence inside 256K": of(real, "in"), "real people, evidence beyond 256K": of(real, "out"), "synthetic, evidence beyond 256K": of(U.SYNTHETIC, "out"),
               "all 19 histories": of(every)}
-    res = dict(suites={n: table(obs, ks) for n, ks in suites.items()}, histories={h: table(obs, of((h,))) for h in every}, counts=counts,
+    groups = {"six people": U.REAL, "private": U.PRIVATE, "real people (six + private)": real, "synthetic": U.SYNTHETIC, "all 19 histories": every}
+    res = dict(four_points={n: four_points(obs, hs) for n, hs in groups.items()}, suites={n: table(obs, ks) for n, ks in suites.items()}, histories={h: table(obs, of((h,))) for h in every}, counts=counts,
                right_when_found={n: right_when_found(obs, hs) for n, hs in (("six people", U.REAL), ("private", U.PRIVATE), ("synthetic", U.SYNTHETIC))})
     (U.OUT / "EVIDENCE_FOUND.json").write_text(json.dumps(res, indent=1) + "\n")
     (U.OUT / "EVIDENCE_FOUND.md").write_text(markdown(res))

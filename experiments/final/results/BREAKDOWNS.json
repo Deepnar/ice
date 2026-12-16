@@ -1,0 +1,2176 @@
+{
+ "so_far": {
+  "six people": {
+   "32K to 64K": {
+    "observations": 15,
+    "families": 15,
+    "ICE": 0.8,
+    "vector": 0.6667,
+    "long context": 0.8,
+    "vs_vector": {
+     "pairs": 15,
+     "families": 15,
+     "diff": 0.1333,
+     "ci95": [
+      -0.0667,
+      0.4
+     ],
+     "p": 0.617
+    },
+    "vs_long": {
+     "pairs": 15,
+     "families": 15,
+     "diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "found ICE": 0.9286,
+    "found vector": 1.0
+   },
+   "64K to 128K": {
+    "observations": 59,
+    "families": 41,
+    "ICE": 0.7288,
+    "vector": 0.5862,
+    "long context": 0.7119,
+    "vs_vector": {
+     "pairs": 58,
+     "families": 41,
+     "diff": 0.1379,
+     "ci95": [
+      0.0,
+      0.2881
+     ],
+     "p": 0.1146
+    },
+    "vs_long": {
+     "pairs": 59,
+     "families": 41,
+     "diff": 0.0169,
+     "ci95": [
+      -0.1207,
+      0.1579
+     ],
+     "p": 1.0
+    },
+    "found ICE": 0.9691,
+    "found vector": 0.8935
+   },
+   "128K to 256K": {
+    "observations": 132,
+    "families": 108,
+    "ICE": 0.7197,
+    "vector": 0.6667,
+    "long context": 0.7424,
+    "vs_vector": {
+     "pairs": 132,
+     "families": 108,
+     "diff": 0.053,
+     "ci95": [
+      -0.032,
+      0.1417
+     ],
+     "p": 0.3132
+    },
+    "vs_long": {
+     "pairs": 132,
+     "families": 108,
+     "diff": -0.0227,
+     "ci95": [
+      -0.097,
+      0.0465
+     ],
+     "p": 0.6809
+    },
+    "found ICE": 0.9642,
+    "found vector": 0.8787
+   },
+   "256K to 512K": {
+    "observations": 497,
+    "families": 265,
+    "ICE": 0.6512,
+    "vector": 0.5453,
+    "long context": 0.5161,
+    "vs_vector": {
+     "pairs": 496,
+     "families": 265,
+     "diff": 0.1048,
+     "ci95": [
+      0.0493,
+      0.1594
+     ],
+     "p": 0.0007
+    },
+    "vs_long": {
+     "pairs": 495,
+     "families": 265,
+     "diff": 0.1333,
+     "ci95": [
+      0.0688,
+      0.1929
+     ],
+     "p": 0.0001
+    },
+    "found ICE": 0.9188,
+    "found vector": 0.7517
+   },
+   "over 512K": {
+    "observations": 683,
+    "families": 352,
+    "ICE": 0.5448,
+    "vector": 0.437,
+    "long context": 0.3109,
+    "vs_vector": {
+     "pairs": 680,
+     "families": 352,
+     "diff": 0.1059,
+     "ci95": [
+      0.0559,
+      0.1557
+     ],
+     "p": 0.0001
+    },
+    "vs_long": {
+     "pairs": 680,
+     "families": 352,
+     "diff": 0.2324,
+     "ci95": [
+      0.1805,
+      0.2791
+     ],
+     "p": 0.0001
+    },
+    "found ICE": 0.8495,
+    "found vector": 0.6162
+   }
+  },
+  "private": {
+   "32K to 64K": {
+    "observations": 17,
+    "families": 17,
+    "ICE": 0.75,
+    "vector": 0.7059,
+    "long context": 0.7059,
+    "vs_vector": {
+     "pairs": 16,
+     "families": 16,
+     "diff": 0.0625,
+     "ci95": [
+      -0.125,
+      0.25
+     ],
+     "p": 1.0
+    },
+    "vs_long": {
+     "pairs": 16,
+     "families": 16,
+     "diff": 0.0625,
+     "ci95": [
+      -0.125,
+      0.25
+     ],
+     "p": 1.0
+    },
+    "found ICE": 1.0,
+    "found vector": 0.9688
+   },
+   "64K to 128K": {
+    "observations": 83,
+    "families": 61,
+    "ICE": 0.8313,
+    "vector": 0.7108,
+    "long context": 0.7711,
+    "vs_vector": {
+     "pairs": 83,
+     "families": 61,
+     "diff": 0.1205,
+     "ci95": [
+      0.038,
+      0.2073
+     ],
+     "p": 0.0103
+    },
+    "vs_long": {
+     "pairs": 83,
+     "families": 61,
+     "diff": 0.0602,
+     "ci95": [
+      -0.025,
+      0.1446
+     ],
+     "p": 0.2696
+    },
+    "found ICE": 0.9675,
+    "found vector": 0.8636
+   },
+   "128K to 256K": {
+    "observations": 135,
+    "families": 71,
+    "ICE": 0.6418,
+    "vector": 0.4662,
+    "long context": 0.6866,
+    "vs_vector": {
+     "pairs": 132,
+     "families": 70,
+     "diff": 0.1742,
+     "ci95": [
+      0.0538,
+      0.2985
+     ],
+     "p": 0.0078
+    },
+    "vs_long": {
+     "pairs": 133,
+     "families": 69,
+     "diff": -0.0451,
+     "ci95": [
+      -0.1397,
+      0.0469
+     ],
+     "p": 0.4475
+    },
+    "found ICE": 0.9563,
+    "found vector": 0.8003
+   },
+   "256K to 512K": {
+    "observations": 167,
+    "families": 129,
+    "ICE": 0.6287,
+    "vector": 0.5329,
+    "long context": 0.6205,
+    "vs_vector": {
+     "pairs": 167,
+     "families": 129,
+     "diff": 0.0958,
+     "ci95": [
+      0.0115,
+      0.1796
+     ],
+     "p": 0.0322
+    },
+    "vs_long": {
+     "pairs": 166,
+     "families": 129,
+     "diff": 0.006,
+     "ci95": [
+      -0.0788,
+      0.0915
+     ],
+     "p": 1.0
+    },
+    "found ICE": 0.9155,
+    "found vector": 0.799
+   },
+   "over 512K": {
+    "observations": 346,
+    "families": 134,
+    "ICE": 0.5407,
+    "vector": 0.4261,
+    "long context": 0.2791,
+    "vs_vector": {
+     "pairs": 344,
+     "families": 134,
+     "diff": 0.1134,
+     "ci95": [
+      0.0407,
+      0.1917
+     ],
+     "p": 0.0054
+    },
+    "vs_long": {
+     "pairs": 342,
+     "families": 134,
+     "diff": 0.2602,
+     "ci95": [
+      0.1893,
+      0.3295
+     ],
+     "p": 0.0001
+    },
+    "found ICE": 0.8315,
+    "found vector": 0.5745
+   }
+  },
+  "real people": {
+   "32K to 64K": {
+    "observations": 32,
+    "families": 32,
+    "ICE": 0.7742,
+    "vector": 0.6875,
+    "long context": 0.75,
+    "vs_vector": {
+     "pairs": 31,
+     "families": 31,
+     "diff": 0.0968,
+     "ci95": [
+      -0.0645,
+      0.2581
+     ],
+     "p": 0.4524
+    },
+    "vs_long": {
+     "pairs": 31,
+     "families": 31,
+     "diff": 0.0323,
+     "ci95": [
+      -0.0645,
+      0.129
+     ],
+     "p": 1.0
+    },
+    "found ICE": 0.9667,
+    "found vector": 0.9833
+   },
+   "64K to 128K": {
+    "observations": 142,
+    "families": 102,
+    "ICE": 0.7887,
+    "vector": 0.6596,
+    "long context": 0.7465,
+    "vs_vector": {
+     "pairs": 141,
+     "families": 102,
+     "diff": 0.1277,
+     "ci95": [
+      0.0519,
+      0.2077
+     ],
+     "p": 0.0022
+    },
+    "vs_long": {
+     "pairs": 142,
+     "families": 102,
+     "diff": 0.0423,
+     "ci95": [
+      -0.0342,
+      0.1176
+     ],
+     "p": 0.3612
+    },
+    "found ICE": 0.9682,
+    "found vector": 0.876
+   },
+   "128K to 256K": {
+    "observations": 267,
+    "families": 179,
+    "ICE": 0.6805,
+    "vector": 0.566,
+    "long context": 0.7143,
+    "vs_vector": {
+     "pairs": 264,
+     "families": 178,
+     "diff": 0.1136,
+     "ci95": [
+      0.0392,
+      0.1873
+     ],
+     "p": 0.0047
+    },
+    "vs_long": {
+     "pairs": 265,
+     "families": 177,
+     "diff": -0.034,
+     "ci95": [
+      -0.0958,
+      0.023
+     ],
+     "p": 0.3233
+    },
+    "found ICE": 0.9602,
+    "found vector": 0.839
+   },
+   "256K to 512K": {
+    "observations": 664,
+    "families": 394,
+    "ICE": 0.6456,
+    "vector": 0.5422,
+    "long context": 0.5423,
+    "vs_vector": {
+     "pairs": 663,
+     "families": 394,
+     "diff": 0.1026,
+     "ci95": [
+      0.0558,
+      0.1491
+     ],
+     "p": 0.0001
+    },
+    "vs_long": {
+     "pairs": 661,
+     "families": 394,
+     "diff": 0.1014,
+     "ci95": [
+      0.0478,
+      0.1521
+     ],
+     "p": 0.0003
+    },
+    "found ICE": 0.918,
+    "found vector": 0.7636
+   },
+   "over 512K": {
+    "observations": 1029,
+    "families": 486,
+    "ICE": 0.5434,
+    "vector": 0.4333,
+    "long context": 0.3002,
+    "vs_vector": {
+     "pairs": 1024,
+     "families": 486,
+     "diff": 0.1084,
+     "ci95": [
+      0.0665,
+      0.1483
+     ],
+     "p": 0.0001
+    },
+    "vs_long": {
+     "pairs": 1022,
+     "families": 486,
+     "diff": 0.2417,
+     "ci95": [
+      0.2006,
+      0.2832
+     ],
+     "p": 0.0001
+    },
+    "found ICE": 0.8433,
+    "found vector": 0.6018
+   }
+  },
+  "synthetic": {
+   "under 32K": {
+    "observations": 221,
+    "families": 129,
+    "ICE": 0.9589,
+    "vector": 0.9726,
+    "long context": 0.9767,
+    "vs_vector": {
+     "pairs": 217,
+     "families": 129,
+     "diff": -0.0138,
+     "ci95": [
+      -0.039,
+      0.0092
+     ],
+     "p": 0.4496
+    },
+    "vs_long": {
+     "pairs": 213,
+     "families": 128,
+     "diff": -0.0188,
+     "ci95": [
+      -0.0435,
+      0.0
+     ],
+     "p": 0.2284
+    },
+    "found ICE": 0.8873,
+    "found vector": 0.9765
+   },
+   "32K to 64K": {
+    "observations": 414,
+    "families": 243,
+    "ICE": 0.9179,
+    "vector": 0.9369,
+    "long context": 0.934,
+    "vs_vector": {
+     "pairs": 412,
+     "families": 243,
+     "diff": -0.0194,
+     "ci95": [
+      -0.0389,
+      0.0
+     ],
+     "p": 0.0775
+    },
+    "vs_long": {
+     "pairs": 409,
+     "families": 241,
+     "diff": -0.0122,
+     "ci95": [
+      -0.0333,
+      0.0096
+     ],
+     "p": 0.3843
+    },
+    "found ICE": 0.9465,
+    "found vector": 0.9854
+   },
+   "64K to 128K": {
+    "observations": 599,
+    "families": 377,
+    "ICE": 0.9282,
+    "vector": 0.9332,
+    "long context": 0.9399,
+    "vs_vector": {
+     "pairs": 599,
+     "families": 377,
+     "diff": -0.005,
+     "ci95": [
+      -0.0216,
+      0.0117
+     ],
+     "p": 0.6894
+    },
+    "vs_long": {
+     "pairs": 599,
+     "families": 377,
+     "diff": -0.0117,
+     "ci95": [
+      -0.0296,
+      0.0051
+     ],
+     "p": 0.2658
+    },
+    "found ICE": 0.9674,
+    "found vector": 0.9808
+   },
+   "128K to 256K": {
+    "observations": 738,
+    "families": 369,
+    "ICE": 0.8977,
+    "vector": 0.9106,
+    "long context": 0.9139,
+    "vs_vector": {
+     "pairs": 733,
+     "families": 367,
+     "diff": -0.0123,
+     "ci95": [
+      -0.0291,
+      0.0055
+     ],
+     "p": 0.2225
+    },
+    "vs_long": {
+     "pairs": 727,
+     "families": 365,
+     "diff": -0.0165,
+     "ci95": [
+      -0.0374,
+      0.0041
+     ],
+     "p": 0.1537
+    },
+    "found ICE": 0.9711,
+    "found vector": 0.9852
+   },
+   "256K to 512K": {
+    "observations": 425,
+    "families": 289,
+    "ICE": 0.8208,
+    "vector": 0.8676,
+    "long context": 0.519,
+    "vs_vector": {
+     "pairs": 423,
+     "families": 287,
+     "diff": -0.0473,
+     "ci95": [
+      -0.0835,
+      -0.0114
+     ],
+     "p": 0.0173
+    },
+    "vs_long": {
+     "pairs": 419,
+     "families": 288,
+     "diff": 0.3007,
+     "ci95": [
+      0.2395,
+      0.3618
+     ],
+     "p": 0.0001
+    },
+    "found ICE": 0.9084,
+    "found vector": 0.9527
+   }
+  },
+  "all 19 histories": {
+   "under 32K": {
+    "observations": 229,
+    "families": 137,
+    "ICE": 0.9559,
+    "vector": 0.9692,
+    "long context": 0.9731,
+    "vs_vector": {
+     "pairs": 225,
+     "families": 137,
+     "diff": -0.0133,
+     "ci95": [
+      -0.0379,
+      0.0092
+     ],
+     "p": 0.4509
+    },
+    "vs_long": {
+     "pairs": 221,
+     "families": 136,
+     "diff": -0.0181,
+     "ci95": [
+      -0.0407,
+      0.0
+     ],
+     "p": 0.218
+    },
+    "found ICE": 0.8914,
+    "found vector": 0.9774
+   },
+   "32K to 64K": {
+    "observations": 446,
+    "families": 275,
+    "ICE": 0.9079,
+    "vector": 0.9189,
+    "long context": 0.9206,
+    "vs_vector": {
+     "pairs": 443,
+     "families": 274,
+     "diff": -0.0113,
+     "ci95": [
+      -0.033,
+      0.0092
+     ],
+     "p": 0.4068
+    },
+    "vs_long": {
+     "pairs": 440,
+     "families": 272,
+     "diff": -0.0091,
+     "ci95": [
+      -0.0302,
+      0.0119
+     ],
+     "p": 0.5348
+    },
+    "found ICE": 0.9479,
+    "found vector": 0.9852
+   },
+   "64K to 128K": {
+    "observations": 741,
+    "families": 479,
+    "ICE": 0.9015,
+    "vector": 0.8811,
+    "long context": 0.9028,
+    "vs_vector": {
+     "pairs": 740,
+     "families": 479,
+     "diff": 0.0203,
+     "ci95": [
+      0.0,
+      0.0413
+     ],
+     "p": 0.0669
+    },
+    "vs_long": {
+     "pairs": 741,
+     "families": 479,
+     "diff": -0.0013,
+     "ci95": [
+      -0.0222,
+      0.0194
+     ],
+     "p": 1.0
+    },
+    "found ICE": 0.9676,
+    "found vector": 0.961
+   },
+   "128K to 256K": {
+    "observations": 1005,
+    "families": 548,
+    "ICE": 0.8398,
+    "vector": 0.8195,
+    "long context": 0.8607,
+    "vs_vector": {
+     "pairs": 997,
+     "families": 545,
+     "diff": 0.0211,
+     "ci95": [
+      -0.0031,
+      0.0467
+     ],
+     "p": 0.1022
+    },
+    "vs_long": {
+     "pairs": 992,
+     "families": 542,
+     "diff": -0.0212,
+     "ci95": [
+      -0.0437,
+      0.0
+     ],
+     "p": 0.0725
+    },
+    "found ICE": 0.9683,
+    "found vector": 0.9472
+   },
+   "256K to 512K": {
+    "observations": 1089,
+    "families": 683,
+    "ICE": 0.7139,
+    "vector": 0.6688,
+    "long context": 0.5333,
+    "vs_vector": {
+     "pairs": 1086,
+     "families": 681,
+     "diff": 0.0442,
+     "ci95": [
+      0.0108,
+      0.0776
+     ],
+     "p": 0.0091
+    },
+    "vs_long": {
+     "pairs": 1080,
+     "families": 682,
+     "diff": 0.1787,
+     "ci95": [
+      0.1359,
+      0.2205
+     ],
+     "p": 0.0001
+    },
+    "found ICE": 0.9141,
+    "found vector": 0.8405
+   },
+   "over 512K": {
+    "observations": 1029,
+    "families": 486,
+    "ICE": 0.5434,
+    "vector": 0.4333,
+    "long context": 0.3002,
+    "vs_vector": {
+     "pairs": 1024,
+     "families": 486,
+     "diff": 0.1084,
+     "ci95": [
+      0.0665,
+      0.1483
+     ],
+     "p": 0.0001
+    },
+    "vs_long": {
+     "pairs": 1022,
+     "families": 486,
+     "diff": 0.2417,
+     "ci95": [
+      0.2006,
+      0.2832
+     ],
+     "p": 0.0001
+    },
+    "found ICE": 0.8433,
+    "found vector": 0.6018
+   }
+  }
+ },
+ "speaker": {
+  "six people": {
+   "the user": {
+    "observations": 330,
+    "families": 94,
+    "ICE": 0.69,
+    "vector": 0.6697,
+    "long context": 0.4788,
+    "vs_vector": {
+     "pairs": 329,
+     "families": 94,
+     "diff": 0.0182,
+     "ci95": [
+      -0.0633,
+      0.0963
+     ],
+     "p": 0.7241
+    },
+    "vs_long": {
+     "pairs": 329,
+     "families": 94,
+     "diff": 0.2097,
+     "ci95": [
+      0.1288,
+      0.2869
+     ],
+     "p": 0.0001
+    },
+    "found ICE": 0.8612,
+    "found vector": 0.7666
+   },
+   "the assistant": {
+    "observations": 736,
+    "families": 231,
+    "ICE": 0.609,
+    "vector": 0.4346,
+    "long context": 0.4429,
+    "vs_vector": {
+     "pairs": 732,
+     "families": 231,
+     "diff": 0.1721,
+     "ci95": [
+      0.114,
+      0.2333
+     ],
+     "p": 0.0001
+    },
+    "vs_long": {
+     "pairs": 734,
+     "families": 231,
+     "diff": 0.1649,
+     "ci95": [
+      0.1168,
+      0.2121
+     ],
+     "p": 0.0001
+    },
+    "found ICE": 0.9072,
+    "found vector": 0.6726
+   },
+   "both": {
+    "observations": 170,
+    "families": 62,
+    "ICE": 0.5235,
+    "vector": 0.4353,
+    "long context": 0.3254,
+    "vs_vector": {
+     "pairs": 170,
+     "families": 62,
+     "diff": 0.0882,
+     "ci95": [
+      -0.0364,
+      0.2095
+     ],
+     "p": 0.1959
+    },
+    "vs_long": {
+     "pairs": 169,
+     "families": 62,
+     "diff": 0.1953,
+     "ci95": [
+      0.0958,
+      0.2865
+     ],
+     "p": 0.0003
+    },
+    "found ICE": 0.8869,
+    "found vector": 0.7489
+   }
+  },
+  "private": {
+   "the user": {
+    "observations": 173,
+    "families": 53,
+    "ICE": 0.7052,
+    "vector": 0.6994,
+    "long context": 0.4767,
+    "vs_vector": {
+     "pairs": 173,
+     "families": 53,
+     "diff": 0.0058,
+     "ci95": [
+      -0.1136,
+      0.1366
+     ],
+     "p": 1.0
+    },
+    "vs_long": {
+     "pairs": 172,
+     "families": 53,
+     "diff": 0.2267,
+     "ci95": [
+      0.1145,
+      0.3252
+     ],
+     "p": 0.0007
+    },
+    "found ICE": 0.9451,
+    "found vector": 0.79
+   },
+   "the assistant": {
+    "observations": 394,
+    "families": 117,
+    "ICE": 0.6997,
+    "vector": 0.4923,
+    "long context": 0.5652,
+    "vs_vector": {
+     "pairs": 391,
+     "families": 117,
+     "diff": 0.2097,
+     "ci95": [
+      0.1357,
+      0.2889
+     ],
+     "p": 0.0001
+    },
+    "vs_long": {
+     "pairs": 390,
+     "families": 117,
+     "diff": 0.1359,
+     "ci95": [
+      0.0679,
+      0.2035
+     ],
+     "p": 0.0004
+    },
+    "found ICE": 0.8876,
+    "found vector": 0.6889
+   },
+   "both": {
+    "observations": 121,
+    "families": 42,
+    "ICE": 0.3729,
+    "vector": 0.2667,
+    "long context": 0.3388,
+    "vs_vector": {
+     "pairs": 118,
+     "families": 42,
+     "diff": 0.1017,
+     "ci95": [
+      0.0075,
+      0.209
+     ],
+     "p": 0.0912
+    },
+    "vs_long": {
+     "pairs": 118,
+     "families": 42,
+     "diff": 0.0339,
+     "ci95": [
+      -0.0661,
+      0.1515
+     ],
+     "p": 0.6619
+    },
+    "found ICE": 0.8337,
+    "found vector": 0.6539
+   }
+  },
+  "real people": {
+   "the user": {
+    "observations": 503,
+    "families": 147,
+    "ICE": 0.6952,
+    "vector": 0.6799,
+    "long context": 0.4781,
+    "vs_vector": {
+     "pairs": 502,
+     "families": 147,
+     "diff": 0.0139,
+     "ci95": [
+      -0.0536,
+      0.0862
+     ],
+     "p": 0.7418
+    },
+    "vs_long": {
+     "pairs": 501,
+     "families": 147,
+     "diff": 0.2156,
+     "ci95": [
+      0.1548,
+      0.2766
+     ],
+     "p": 0.0001
+    },
+    "found ICE": 0.8901,
+    "found vector": 0.7746
+   },
+   "the assistant": {
+    "observations": 1130,
+    "families": 348,
+    "ICE": 0.6406,
+    "vector": 0.4547,
+    "long context": 0.4854,
+    "vs_vector": {
+     "pairs": 1123,
+     "families": 348,
+     "diff": 0.1852,
+     "ci95": [
+      0.1355,
+      0.2316
+     ],
+     "p": 0.0001
+    },
+    "vs_long": {
+     "pairs": 1124,
+     "families": 348,
+     "diff": 0.1548,
+     "ci95": [
+      0.1144,
+      0.1925
+     ],
+     "p": 0.0001
+    },
+    "found ICE": 0.9004,
+    "found vector": 0.6783
+   },
+   "both": {
+    "observations": 291,
+    "families": 104,
+    "ICE": 0.4618,
+    "vector": 0.3655,
+    "long context": 0.331,
+    "vs_vector": {
+     "pairs": 288,
+     "families": 104,
+     "diff": 0.0938,
+     "ci95": [
+      0.0145,
+      0.1761
+     ],
+     "p": 0.0381
+    },
+    "vs_long": {
+     "pairs": 287,
+     "families": 104,
+     "diff": 0.1289,
+     "ci95": [
+      0.0491,
+      0.2063
+     ],
+     "p": 0.0017
+    },
+    "found ICE": 0.8648,
+    "found vector": 0.7094
+   }
+  },
+  "synthetic": {
+   "the user": {
+    "observations": 2130,
+    "families": 514,
+    "ICE": 0.9109,
+    "vector": 0.9318,
+    "long context": 0.8645,
+    "vs_vector": {
+     "pairs": 2118,
+     "families": 513,
+     "diff": -0.0208,
+     "ci95": [
+      -0.033,
+      -0.0093
+     ],
+     "p": 0.0004
+    },
+    "vs_long": {
+     "pairs": 2102,
+     "families": 513,
+     "diff": 0.0466,
+     "ci95": [
+      0.0297,
+      0.0644
+     ],
+     "p": 0.0001
+    },
+    "found ICE": 0.9441,
+    "found vector": 0.9769
+   },
+   "the assistant": {
+    "observations": 156,
+    "families": 42,
+    "ICE": 0.9872,
+    "vector": 0.9936,
+    "long context": 0.9936,
+    "vs_vector": {
+     "pairs": 156,
+     "families": 42,
+     "diff": -0.0064,
+     "ci95": [
+      -0.0392,
+      0.0183
+     ],
+     "p": 1.0
+    },
+    "vs_long": {
+     "pairs": 156,
+     "families": 42,
+     "diff": -0.0064,
+     "ci95": [
+      -0.04,
+      0.0174
+     ],
+     "p": 1.0
+    },
+    "found ICE": 0.9872,
+    "found vector": 0.9872
+   }
+  },
+  "all 19 histories": {
+   "the user": {
+    "observations": 2633,
+    "families": 661,
+    "ICE": 0.8697,
+    "vector": 0.8836,
+    "long context": 0.7902,
+    "vs_vector": {
+     "pairs": 2620,
+     "families": 660,
+     "diff": -0.0141,
+     "ci95": [
+      -0.0305,
+      0.0027
+     ],
+     "p": 0.0997
+    },
+    "vs_long": {
+     "pairs": 2603,
+     "families": 660,
+     "diff": 0.0791,
+     "ci95": [
+      0.0598,
+      0.0993
+     ],
+     "p": 0.0001
+    },
+    "found ICE": 0.9338,
+    "found vector": 0.9383
+   },
+   "the assistant": {
+    "observations": 1286,
+    "families": 390,
+    "ICE": 0.6828,
+    "vector": 0.5203,
+    "long context": 0.5472,
+    "vs_vector": {
+     "pairs": 1279,
+     "families": 390,
+     "diff": 0.1618,
+     "ci95": [
+      0.1192,
+      0.2071
+     ],
+     "p": 0.0001
+    },
+    "vs_long": {
+     "pairs": 1280,
+     "families": 390,
+     "diff": 0.1352,
+     "ci95": [
+      0.0983,
+      0.1693
+     ],
+     "p": 0.0001
+    },
+    "found ICE": 0.9109,
+    "found vector": 0.7157
+   },
+   "both": {
+    "observations": 291,
+    "families": 104,
+    "ICE": 0.4618,
+    "vector": 0.3655,
+    "long context": 0.331,
+    "vs_vector": {
+     "pairs": 288,
+     "families": 104,
+     "diff": 0.0938,
+     "ci95": [
+      0.0145,
+      0.1761
+     ],
+     "p": 0.0381
+    },
+    "vs_long": {
+     "pairs": 287,
+     "families": 104,
+     "diff": 0.1289,
+     "ci95": [
+      0.0491,
+      0.2063
+     ],
+     "p": 0.0017
+    },
+    "found ICE": 0.8648,
+    "found vector": 0.7094
+   }
+  }
+ },
+ "quotes": {
+  "six people": {
+   "asks": 1236,
+   "ICE": 0.8099,
+   "vector": 0.5453
+  },
+  "private": {
+   "asks": 688,
+   "ICE": 0.8076,
+   "vector": 0.5581
+  },
+  "real people": {
+   "asks": 1924,
+   "ICE": 0.8091,
+   "vector": 0.5499
+  }
+ },
+ "followed": {
+  "six people": {
+   "first_point": 77,
+   "followed": 65,
+   "ICE": {
+    "25": 0.6923,
+    "50": 0.7692,
+    "75": 0.7231,
+    "100": 0.6615
+   },
+   "vector": {
+    "25": 0.6154,
+    "50": 0.6,
+    "75": 0.5846,
+    "100": 0.5846
+   },
+   "long context": {
+    "25": 0.7077,
+    "50": 0.5077,
+    "75": 0.2308,
+    "100": 0.2154
+   }
+  },
+  "private": {
+   "first_point": 34,
+   "followed": 31,
+   "ICE": {
+    "25": 0.7419,
+    "50": 0.6452,
+    "75": 0.6129,
+    "100": 0.5806
+   },
+   "vector": {
+    "25": 0.6452,
+    "50": 0.6129,
+    "75": 0.5806,
+    "100": 0.5806
+   },
+   "long context": {
+    "25": 0.7097,
+    "50": 0.2903,
+    "75": 0.3226,
+    "100": 0.2258
+   },
+   "Mem0": {
+    "25": 0.2581,
+    "50": 0.2903,
+    "75": 0.2903,
+    "100": 0.3871
+   }
+  },
+  "real people": {
+   "first_point": 111,
+   "followed": 96,
+   "ICE": {
+    "25": 0.7083,
+    "50": 0.7292,
+    "75": 0.6875,
+    "100": 0.6354
+   },
+   "vector": {
+    "25": 0.625,
+    "50": 0.6042,
+    "75": 0.5833,
+    "100": 0.5833
+   },
+   "long context": {
+    "25": 0.7083,
+    "50": 0.4375,
+    "75": 0.2604,
+    "100": 0.2188
+   }
+  },
+  "synthetic": {
+   "first_point": 166,
+   "followed": 155,
+   "ICE": {
+    "25": 0.9419,
+    "50": 0.8774,
+    "75": 0.9161,
+    "100": 0.9484
+   },
+   "vector": {
+    "25": 0.9484,
+    "50": 0.9355,
+    "75": 0.9355,
+    "100": 0.9419
+   },
+   "long context": {
+    "25": 0.9548,
+    "50": 0.9484,
+    "75": 0.7677,
+    "100": 0.6903
+   }
+  },
+  "all 19 histories": {
+   "first_point": 277,
+   "followed": 251,
+   "ICE": {
+    "25": 0.8526,
+    "50": 0.8207,
+    "75": 0.8287,
+    "100": 0.8287
+   },
+   "vector": {
+    "25": 0.8247,
+    "50": 0.8088,
+    "75": 0.8008,
+    "100": 0.8048
+   },
+   "long context": {
+    "25": 0.8606,
+    "50": 0.753,
+    "75": 0.5737,
+    "100": 0.51
+   }
+  }
+ },
+ "moves": {
+  "six people": {
+   "ICE": {
+    "right, same key": 311,
+    "lost, same key": 43,
+    "wrong, same key": 167,
+    "regained, same key": 32,
+    "right, key changed": 5,
+    "lost, key changed": 4,
+    "wrong, key changed": 12,
+    "regained, key changed": 9
+   },
+   "vector": {
+    "right, same key": 252,
+    "lost, same key": 21,
+    "wrong, same key": 226,
+    "regained, same key": 18,
+    "right, key changed": 6,
+    "lost, key changed": 3,
+    "wrong, key changed": 12,
+    "regained, key changed": 6
+   },
+   "long context": {
+    "right, same key": 229,
+    "lost, same key": 119,
+    "wrong, same key": 248,
+    "regained, same key": 13,
+    "right, key changed": 4,
+    "lost, key changed": 3,
+    "wrong, key changed": 14,
+    "regained, key changed": 9
+   }
+  },
+  "private": {
+   "ICE": {
+    "right, same key": 177,
+    "lost, same key": 19,
+    "wrong, same key": 91,
+    "regained, same key": 14,
+    "right, key changed": 8,
+    "lost, key changed": 5,
+    "wrong, key changed": 12,
+    "regained, key changed": 6
+   },
+   "vector": {
+    "right, same key": 139,
+    "lost, same key": 17,
+    "wrong, same key": 128,
+    "regained, same key": 12,
+    "right, key changed": 9,
+    "lost, key changed": 5,
+    "wrong, key changed": 10,
+    "regained, key changed": 3
+   },
+   "long context": {
+    "right, same key": 138,
+    "lost, same key": 55,
+    "wrong, same key": 131,
+    "regained, same key": 13,
+    "right, key changed": 8,
+    "lost, key changed": 3,
+    "wrong, key changed": 12,
+    "regained, key changed": 5
+   }
+  },
+  "real people": {
+   "ICE": {
+    "right, same key": 488,
+    "lost, same key": 62,
+    "wrong, same key": 258,
+    "regained, same key": 46,
+    "right, key changed": 13,
+    "lost, key changed": 9,
+    "wrong, key changed": 24,
+    "regained, key changed": 15
+   },
+   "vector": {
+    "right, same key": 391,
+    "lost, same key": 38,
+    "wrong, same key": 354,
+    "regained, same key": 30,
+    "right, key changed": 15,
+    "lost, key changed": 8,
+    "wrong, key changed": 22,
+    "regained, key changed": 9
+   },
+   "long context": {
+    "right, same key": 367,
+    "lost, same key": 174,
+    "wrong, same key": 379,
+    "regained, same key": 26,
+    "right, key changed": 12,
+    "lost, key changed": 6,
+    "wrong, key changed": 26,
+    "regained, key changed": 14
+   }
+  },
+  "synthetic": {
+   "ICE": {
+    "right, same key": 815,
+    "lost, same key": 35,
+    "wrong, same key": 74,
+    "regained, same key": 26,
+    "right, key changed": 84,
+    "lost, key changed": 10,
+    "wrong, key changed": 6,
+    "regained, key changed": 6
+   },
+   "vector": {
+    "right, same key": 838,
+    "lost, same key": 22,
+    "wrong, same key": 54,
+    "regained, same key": 15,
+    "right, key changed": 85,
+    "lost, key changed": 6,
+    "wrong, key changed": 4,
+    "regained, key changed": 4
+   },
+   "long context": {
+    "right, same key": 778,
+    "lost, same key": 95,
+    "wrong, same key": 99,
+    "regained, same key": 19,
+    "right, key changed": 83,
+    "lost, key changed": 7,
+    "wrong, key changed": 5,
+    "regained, key changed": 5
+   }
+  },
+  "all 19 histories": {
+   "ICE": {
+    "right, same key": 1303,
+    "lost, same key": 97,
+    "wrong, same key": 332,
+    "regained, same key": 72,
+    "right, key changed": 97,
+    "lost, key changed": 19,
+    "wrong, key changed": 30,
+    "regained, key changed": 21
+   },
+   "vector": {
+    "right, same key": 1229,
+    "lost, same key": 60,
+    "wrong, same key": 408,
+    "regained, same key": 45,
+    "right, key changed": 100,
+    "lost, key changed": 14,
+    "wrong, key changed": 26,
+    "regained, key changed": 13
+   },
+   "long context": {
+    "right, same key": 1145,
+    "lost, same key": 269,
+    "wrong, same key": 478,
+    "regained, same key": 45,
+    "right, key changed": 95,
+    "lost, key changed": 13,
+    "wrong, key changed": 31,
+    "regained, key changed": 19
+   }
+  }
+ },
+ "old_value": {
+  "six people": {
+   "every ask after a change": {
+    "observations": 122,
+    "families": 54,
+    "ICE": 0.377,
+    "vector": 0.2787,
+    "long context": 0.2295,
+    "vs_vector": {
+     "pairs": 122,
+     "families": 54,
+     "diff": 0.0984,
+     "ci95": [
+      0.0165,
+      0.1832
+     ],
+     "p": 0.0543
+    },
+    "vs_long": {
+     "pairs": 122,
+     "families": 54,
+     "diff": 0.1475,
+     "ci95": [
+      0.0769,
+      0.2279
+     ],
+     "p": 0.0012
+    }
+   },
+   "first ask after a change": {
+    "observations": 54,
+    "families": 54,
+    "ICE": 0.3148,
+    "vector": 0.2778,
+    "long context": 0.2222,
+    "vs_vector": {
+     "pairs": 54,
+     "families": 54,
+     "diff": 0.037,
+     "ci95": [
+      -0.0926,
+      0.1667
+     ],
+     "p": 0.7737
+    },
+    "vs_long": {
+     "pairs": 54,
+     "families": 54,
+     "diff": 0.0926,
+     "ci95": [
+      0.0185,
+      0.1852
+     ],
+     "p": 0.0597
+    }
+   }
+  },
+  "private": {
+   "every ask after a change": {
+    "observations": 90,
+    "families": 36,
+    "ICE": 0.1667,
+    "vector": 0.1333,
+    "long context": 0.1333,
+    "vs_vector": {
+     "pairs": 90,
+     "families": 36,
+     "diff": 0.0333,
+     "ci95": [
+      -0.046,
+      0.1235
+     ],
+     "p": 0.6209
+    },
+    "vs_long": {
+     "pairs": 90,
+     "families": 36,
+     "diff": 0.0333,
+     "ci95": [
+      -0.0532,
+      0.1348
+     ],
+     "p": 0.6497
+    }
+   },
+   "first ask after a change": {
+    "observations": 36,
+    "families": 36,
+    "ICE": 0.25,
+    "vector": 0.1667,
+    "long context": 0.0833,
+    "vs_vector": {
+     "pairs": 36,
+     "families": 36,
+     "diff": 0.0833,
+     "ci95": [
+      -0.0556,
+      0.2222
+     ],
+     "p": 0.4477
+    },
+    "vs_long": {
+     "pairs": 36,
+     "families": 36,
+     "diff": 0.1667,
+     "ci95": [
+      0.0556,
+      0.3056
+     ],
+     "p": 0.0309
+    }
+   }
+  },
+  "real people": {
+   "every ask after a change": {
+    "observations": 212,
+    "families": 90,
+    "ICE": 0.2877,
+    "vector": 0.217,
+    "long context": 0.1887,
+    "vs_vector": {
+     "pairs": 212,
+     "families": 90,
+     "diff": 0.0708,
+     "ci95": [
+      0.0094,
+      0.1353
+     ],
+     "p": 0.0457
+    },
+    "vs_long": {
+     "pairs": 212,
+     "families": 90,
+     "diff": 0.0991,
+     "ci95": [
+      0.0394,
+      0.1633
+     ],
+     "p": 0.0035
+    }
+   },
+   "first ask after a change": {
+    "observations": 90,
+    "families": 90,
+    "ICE": 0.2889,
+    "vector": 0.2333,
+    "long context": 0.1667,
+    "vs_vector": {
+     "pairs": 90,
+     "families": 90,
+     "diff": 0.0556,
+     "ci95": [
+      -0.0333,
+      0.1556
+     ],
+     "p": 0.3604
+    },
+    "vs_long": {
+     "pairs": 90,
+     "families": 90,
+     "diff": 0.1222,
+     "ci95": [
+      0.0556,
+      0.1889
+     ],
+     "p": 0.001
+    }
+   }
+  },
+  "synthetic": {
+   "every ask after a change": {
+    "observations": 417,
+    "families": 116,
+    "ICE": 0.0361,
+    "vector": 0.024,
+    "long context": 0.0169,
+    "vs_vector": {
+     "pairs": 414,
+     "families": 116,
+     "diff": 0.0121,
+     "ci95": [
+      -0.0076,
+      0.035
+     ],
+     "p": 0.3579
+    },
+    "vs_long": {
+     "pairs": 411,
+     "families": 116,
+     "diff": 0.017,
+     "ci95": [
+      -0.0026,
+      0.0416
+     ],
+     "p": 0.1911
+    }
+   },
+   "first ask after a change": {
+    "observations": 116,
+    "families": 116,
+    "ICE": 0.0261,
+    "vector": 0.0261,
+    "long context": 0.0261,
+    "vs_vector": {
+     "pairs": 114,
+     "families": 114,
+     "diff": 0.0,
+     "ci95": [
+      -0.0351,
+      0.0351
+     ],
+     "p": 1.0
+    },
+    "vs_long": {
+     "pairs": 114,
+     "families": 114,
+     "diff": 0.0,
+     "ci95": [
+      -0.0439,
+      0.0439
+     ],
+     "p": 1.0
+    }
+   }
+  },
+  "all 19 histories": {
+   "every ask after a change": {
+    "observations": 629,
+    "families": 206,
+    "ICE": 0.1212,
+    "vector": 0.0892,
+    "long context": 0.0752,
+    "vs_vector": {
+     "pairs": 626,
+     "families": 206,
+     "diff": 0.0319,
+     "ci95": [
+      0.0064,
+      0.0581
+     ],
+     "p": 0.0201
+    },
+    "vs_long": {
+     "pairs": 623,
+     "families": 206,
+     "diff": 0.0449,
+     "ci95": [
+      0.0197,
+      0.0707
+     ],
+     "p": 0.0009
+    }
+   },
+   "first ask after a change": {
+    "observations": 206,
+    "families": 206,
+    "ICE": 0.1415,
+    "vector": 0.1171,
+    "long context": 0.0878,
+    "vs_vector": {
+     "pairs": 204,
+     "families": 204,
+     "diff": 0.0245,
+     "ci95": [
+      -0.0245,
+      0.0686
+     ],
+     "p": 0.4137
+    },
+    "vs_long": {
+     "pairs": 204,
+     "families": 204,
+     "diff": 0.0539,
+     "ci95": [
+      0.0147,
+      0.0931
+     ],
+     "p": 0.0146
+    }
+   }
+  }
+ },
+ "pieces": {
+  "ICE": {
+   "pieces": 314931,
+   "median_tokens": 238,
+   "mean_tokens": 340,
+   "one_turn": 0.9683,
+   "mean_turns": 1.07
+  },
+  "vector": {
+   "pieces": 640897,
+   "median_tokens": 99,
+   "mean_tokens": 178,
+   "one_turn": 1.0,
+   "mean_turns": 1
+  },
+  "ICE 2K": {
+   "pieces": 49257,
+   "median_tokens": 63,
+   "mean_tokens": 154,
+   "one_turn": 0.942,
+   "mean_turns": 1.11
+  },
+  "vector 2K": {
+   "pieces": 71460,
+   "median_tokens": 75.0,
+   "mean_tokens": 116,
+   "one_turn": 1.0,
+   "mean_turns": 1
+  },
+  "Mem0": {
+   "pieces": 42100,
+   "median_tokens": 53.0,
+   "mean_tokens": 54,
+   "one_turn": 1.0,
+   "mean_turns": 1
+  },
+  "A-Mem": {
+   "pieces": 67026,
+   "median_tokens": 466.0,
+   "mean_tokens": 819,
+   "one_turn": 1.0,
+   "mean_turns": 1
+  },
+  "Graphiti": {
+   "pieces": 40439,
+   "median_tokens": 29,
+   "mean_tokens": 32,
+   "one_turn": 0.9147,
+   "mean_turns": 1.15
+  }
+ },
+ "vector_pieces_from_the_user": {
+  "real": 0.8734,
+  "synthetic": 0.5981
+ },
+ "building": {
+  "STORY": {
+   "entries": 7895,
+   "agreed": 5538,
+   "kept_by_code": 88,
+   "rejected_by_code": 11,
+   "dropped_in_review": 12
+  },
+  "NOVEL": {
+   "entries": 3029,
+   "agreed": 2113,
+   "kept_by_code": 91,
+   "rejected_by_code": 6,
+   "dropped_in_review": 14
+  },
+  "VIDEO": {
+   "entries": 3543,
+   "agreed": 2671,
+   "kept_by_code": 86,
+   "rejected_by_code": 15,
+   "dropped_in_review": 11
+  },
+  "CIRCUIT": {
+   "entries": 3823,
+   "agreed": 2754,
+   "kept_by_code": 89,
+   "rejected_by_code": 17,
+   "dropped_in_review": 10
+  },
+  "STUDENT": {
+   "entries": 5398,
+   "agreed": 4653,
+   "kept_by_code": 85,
+   "rejected_by_code": 17,
+   "dropped_in_review": 23
+  },
+  "DEMAND": {
+   "entries": 1122,
+   "agreed": 893,
+   "kept_by_code": 87,
+   "rejected_by_code": 17,
+   "dropped_in_review": 19
+  },
+  "A": {
+   "entries": 3275,
+   "agreed": 2192,
+   "kept_by_code": 76,
+   "rejected_by_code": 17,
+   "dropped_in_review": 10
+  },
+  "SW": {
+   "entries": 635,
+   "agreed": 414,
+   "kept_by_code": 30,
+   "rejected_by_code": 6,
+   "dropped_in_review": 9
+  },
+  "LAP": {
+   "entries": 979,
+   "agreed": 720,
+   "kept_by_code": 24,
+   "rejected_by_code": 6,
+   "dropped_in_review": 10
+  },
+  "ICE2": {
+   "entries": 4400,
+   "agreed": 3251,
+   "kept_by_code": 92,
+   "rejected_by_code": 20,
+   "dropped_in_review": 16
+  },
+  "B": {
+   "entries": null,
+   "agreed": null,
+   "kept_by_code": 181,
+   "rejected_by_code": 47,
+   "dropped_in_review": 18
+  }
+ },
+ "registered_beyond_window": {
+  "synthetic": 21,
+  "private": 60
+ },
+ "estimators": {
+  "synthetic": {
+   "vector, no dates": {
+    "asks": 1038,
+    "questions": 643,
+    "per ask": {
+     "diff": 0.0135,
+     "ci95": [
+      -0.0029,
+      0.0314
+     ]
+    },
+    "per question": {
+     "diff": 0.0318,
+     "ci95": [
+      0.011,
+      0.0535
+     ]
+    }
+   },
+   "vector, dates": {
+    "asks": 1038,
+    "questions": 643,
+    "per ask": {
+     "diff": -0.0135,
+     "ci95": [
+      -0.028,
+      0.001
+     ]
+    },
+    "per question": {
+     "diff": -0.0055,
+     "ci95": [
+      -0.0209,
+      0.01
+     ]
+    }
+   },
+   "long context, no dates": {
+    "asks": 1032,
+    "questions": 641,
+    "per ask": {
+     "diff": 0.0388,
+     "ci95": [
+      0.0199,
+      0.0579
+     ]
+    },
+    "per question": {
+     "diff": 0.0569,
+     "ci95": [
+      0.035,
+      0.0802
+     ]
+    }
+   },
+   "long context, dates": {
+    "asks": 1034,
+    "questions": 643,
+    "per ask": {
+     "diff": 0.001,
+     "ci95": [
+      -0.0163,
+      0.0186
+     ]
+    },
+    "per question": {
+     "diff": 0.0035,
+     "ci95": [
+      -0.0159,
+      0.0218
+     ]
+    }
+   }
+  },
+  "private": {
+   "vector, no dates": {
+    "asks": 342,
+    "questions": 231,
+    "per ask": {
+     "diff": 0.1111,
+     "ci95": [
+      0.0535,
+      0.1691
+     ]
+    },
+    "per question": {
+     "diff": 0.0844,
+     "ci95": [
+      0.0296,
+      0.1421
+     ]
+    }
+   },
+   "vector, dates": {
+    "asks": 343,
+    "questions": 231,
+    "per ask": {
+     "diff": 0.1224,
+     "ci95": [
+      0.0592,
+      0.1842
+     ]
+    },
+    "per question": {
+     "diff": 0.0916,
+     "ci95": [
+      0.0289,
+      0.1537
+     ]
+    }
+   },
+   "long context, no dates": {
+    "asks": 342,
+    "questions": 230,
+    "per ask": {
+     "diff": 0.0585,
+     "ci95": [
+      0.0,
+      0.114
+     ]
+    },
+    "per question": {
+     "diff": 0.0268,
+     "ci95": [
+      -0.0283,
+      0.0812
+     ]
+    }
+   },
+   "long context, dates": {
+    "asks": 340,
+    "questions": 230,
+    "per ask": {
+     "diff": 0.0559,
+     "ci95": [
+      0.003,
+      0.1081
+     ]
+    },
+    "per question": {
+     "diff": 0.0203,
+     "ci95": [
+      -0.0319,
+      0.071
+     ]
+    }
+   }
+  }
+ },
+ "unit": {
+  "six people": {
+   "histories": 6,
+   "diff": 0.1044,
+   "ci95": [
+    0.0241,
+    0.1847
+   ]
+  },
+  "private": {
+   "histories": 5,
+   "diff": 0.1121,
+   "ci95": [
+    0.0066,
+    0.2177
+   ]
+  },
+  "synthetic": {
+   "histories": 8,
+   "diff": -0.0159,
+   "ci95": [
+    -0.0324,
+    0.0007
+   ]
+  }
+ },
+ "same_verdict": {
+  "STORY": {
+   "asks": 265,
+   "same": 174,
+   "both_wrong": 110
+  },
+  "NOVEL": {
+   "asks": 263,
+   "same": 216,
+   "both_wrong": 57
+  },
+  "VIDEO": {
+   "asks": 203,
+   "same": 136,
+   "both_wrong": 52
+  },
+  "CIRCUIT": {
+   "asks": 262,
+   "same": 211,
+   "both_wrong": 84
+  },
+  "STUDENT": {
+   "asks": 179,
+   "same": 133,
+   "both_wrong": 45
+  },
+  "DEMAND": {
+   "asks": 213,
+   "same": 142,
+   "both_wrong": 76
+  },
+  "A": {
+   "asks": 199,
+   "same": 146,
+   "both_wrong": 64
+  },
+  "SW": {
+   "asks": 44,
+   "same": 39,
+   "both_wrong": 4
+  },
+  "LAP": {
+   "asks": 25,
+   "same": 20,
+   "both_wrong": 4
+  },
+  "ICE2": {
+   "asks": 241,
+   "same": 171,
+   "both_wrong": 96
+  },
+  "B": {
+   "asks": 237,
+   "same": 171,
+   "both_wrong": 62
+  },
+  "S1": {
+   "asks": 271,
+   "same": 258,
+   "both_wrong": 7
+  },
+  "S2": {
+   "asks": 218,
+   "same": 212,
+   "both_wrong": 13
+  },
+  "S3": {
+   "asks": 143,
+   "same": 136,
+   "both_wrong": 7
+  },
+  "S4": {
+   "asks": 379,
+   "same": 330,
+   "both_wrong": 30
+  },
+  "S5": {
+   "asks": 253,
+   "same": 240,
+   "both_wrong": 6
+  },
+  "S6": {
+   "asks": 150,
+   "same": 144,
+   "both_wrong": 13
+  },
+  "S7": {
+   "asks": 310,
+   "same": 310,
+   "both_wrong": 7
+  },
+  "S9": {
+   "asks": 660,
+   "same": 615,
+   "both_wrong": 63
+  }
+ }
+}
