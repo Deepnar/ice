@@ -710,6 +710,23 @@ refused as too long; they stay ungraded unless answered first. Order: the six pe
 (Rs 2,500) or at 21:25 India time. If it stops early, a system's history whose answers are not all graded is reported as not run, never as a partial score.
 Tests: none added; these are comparisons beside the registered ones. Reported whatever they show.
 
+**Revision 41 — DECIDED by the maintainer 2026-12-16, BEFORE any of its grades: a second answering model on every LSREP history, graded by an OpenAI judge.**
+Why: every graded comparison of ICE with vector search on LSREP has one answering model (Muse 1.2) and one judge (Muse 1.3), of one family; revision 20's checks
+of both covered subsets only. Does ICE's lead hold when neither the answers nor the grades come from that family, and when the answering model runs on a laptop?
+- **Answers.** Qwen3.6 35B-A3B (UD-IQ4_XS), thinking off, temperature 0, on this machine. ICE (`full_default`) on all 19 histories: answered 13–15 December.
+  Vector search **with dates** (`bare_dated`, revision 33's and 36's saved prompts): still to be answered. The December run had only answered the vector prompts
+  without dates (`bare_vector`); those are kept as a second comparison, graded last, synthetic and the author's histories only.
+- **Judge.** GPT-4o-mini or GPT-4.1-mini (`gpt-4.1-mini-2025-04-14`), temperature 0, JSON mode, LSREP's grading prompt unchanged, verdicts only; ACC counts `correct`.
+  Chosen by a test first: both grade every answer people have graded (FINAL's sample and the six people's). A candidate passes if it agrees with the people, correct
+  or not, at most 5 points less often than Muse 1.3 does on the same verdicts. GPT-4o-mini is used if it passes, as the judge most LoCoMo papers use; else GPT-4.1-mini
+  if it passes; if neither does, the run is not graded and the papers say so.
+- **The same judge grades both answering models:** Qwen's and Muse 1.2's answers to the same questions, ICE and vector search with dates. Scores of different judges are never compared.
+- **Read-out.** ICE minus vector search with dates under each answering model, same questions, families resampled whole, for the synthetic suite, the author's, the six
+  people, and the eleven real histories together; and how far that difference moves between the two answering models. Qwen's level against Muse's is reported, not tested.
+- **Order:** synthetic, then the author's, then the six people, each reported when complete. A suite whose grades are not complete is reported as not finished.
+- **Provider.** OpenAI's free daily allowance, which shares the text with OpenAI; the maintainer allows their own histories to be sent there for this run (16 December).
+No registered test changes. Reported whatever it shows.
+
 ## 1. The system and the data are frozen
 - ICE at the commit recorded at freeze (after Z2's fix pass and the D9 simplification pass).
 - Datasets (how they are reported: §3, revised 2026-10-28): LSREP private — A, SW, LAP, ICE2 (held out; ICE2 added in revision 4)
