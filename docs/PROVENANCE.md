@@ -10216,3 +10216,13 @@ judge for the missing parts.
   vector at 30,000 tokens; 2K reads at the new asks; the vector controls of the six; P20's verdicts.
 - **P20 on B alone, 238 of 239 verdicts** (revision 40: not a result). Qwen3.6, 118 pairs: ICE 22.0, undated vector 18.6 (+3.4 [-6.6, +13.3]); Muse 1.2 on the
   same questions 66.7 and 59.0. Qwen3.6 sits near Nemotron there (21.9 against 17.5, 114 pairs).
+
+**Added the same day.**
+- The provider's pricing page gives the reason: `muse-spark-1.3-contributor` and `muse-spark-1.2-contributor` are removed from its API on 2026-12-16, 8am PT; the standard-price versions
+  of both stay. They were beyond the study's budget, and a request for research access the week before had brought none.
+- `experiments/final/union.py`: one table over all 19 histories and over the 11 real ones, the four points, each history counted once, accuracy by evidence distance, any one history left out. No earlier value changed.
+- `experiments/final/evidence_found.py`: the share of a question's cited turns that reached the prompt, for ICE, vector search, both at 2,000 tokens, Mem0, A-Mem and Graphiti on the same 4,210
+  questions. No model. Found with it: ICE's cold pieces are saved without source turns (1,289 on the synthetic histories) and were counted as misses; `retrieval_at_k.source_turns` now reads the turn
+  from the piece's label. Part B2b changed in one row, ICE synthetic (R@10 84.4 to 85.4, R@50 93.0 to 94.0).
+- `experiments/final/human_sample.py build-six`: 60 blind answers of the six people for two graders. Not graded yet.
+- Paper 3 was rewritten in full on these results (`experiments/paper3/body.tex`).
