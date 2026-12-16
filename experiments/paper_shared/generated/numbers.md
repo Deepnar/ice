@@ -5457,9 +5457,57 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `pr-cat-multi-turns` | 3.1 | LoCoMo's data file, category 1: evidence turns a question |
 | `vl-real-25` | -8.3 | SCORE_MOVES.vector_long |
 | `vl-real-25-ci` | [-16.7, +0.0] | SCORE_MOVES.vector_long |
+| `vl-real-25-long` | 70.8 | SCORE_MOVES.vector_long |
+| `vl-real-25-vector` | 62.5 | SCORE_MOVES.vector_long |
 | `vl-real-100` | +36.5 | SCORE_MOVES.vector_long |
 | `vl-real-100-ci` | [+26.0, +46.9] | SCORE_MOVES.vector_long |
+| `vl-real-100-long` | 21.9 | SCORE_MOVES.vector_long |
+| `vl-real-100-vector` | 58.3 | SCORE_MOVES.vector_long |
 | `vl-real-in` | -15.1 | SCORE_MOVES.vector_long |
 | `vl-real-in-ci` | [-19.3, -11.1] | SCORE_MOVES.vector_long |
+| `vl-real-in-long` | 69.1 | SCORE_MOVES.vector_long |
+| `vl-real-in-vector` | 54.0 | SCORE_MOVES.vector_long |
 | `vl-real-out` | +31.1 | SCORE_MOVES.vector_long |
 | `vl-real-out-ci` | [+25.7, +36.6] | SCORE_MOVES.vector_long |
+| `vl-real-out-long` | 13.9 | SCORE_MOVES.vector_long |
+| `vl-real-out-vector` | 45.0 | SCORE_MOVES.vector_long |
+| `qm-six-words` | 14 | WHAT_IS_ASKED |
+| `qm-six-most` | 6 | WHAT_IS_ASKED |
+| `qm-six-items` | 1.7 | WHAT_IS_ASKED |
+| `qm-six-turns` | 1.8 | WHAT_IS_ASKED |
+| `qm-six-times` | 3.1 | WHAT_IS_ASKED |
+| `qm-six-several` | 37.9 | WHAT_IS_ASKED |
+| `qm-six-replaced` | 9.9 | WHAT_IS_ASKED |
+| `pb-six-fixed` | 293 | PAYLOAD.blocks |
+| `pb-six-recent` | 2,166 | PAYLOAD.blocks |
+| `pb-six-memory` | 28,479 | PAYLOAD.blocks |
+| `qm-priv-words` | 16 | WHAT_IS_ASKED |
+| `qm-priv-most` | 6 | WHAT_IS_ASKED |
+| `qm-priv-items` | 1.8 | WHAT_IS_ASKED |
+| `qm-priv-turns` | 1.6 | WHAT_IS_ASKED |
+| `qm-priv-times` | 3.2 | WHAT_IS_ASKED |
+| `qm-priv-several` | 37.2 | WHAT_IS_ASKED |
+| `qm-priv-replaced` | 13.1 | WHAT_IS_ASKED |
+| `pb-priv-fixed` | 296 | PAYLOAD.blocks |
+| `pb-priv-recent` | 4,300 | PAYLOAD.blocks |
+| `pb-priv-memory` | 24,132 | PAYLOAD.blocks |
+| `qm-syn-words` | 11 | WHAT_IS_ASKED |
+| `qm-syn-most` | 9 | WHAT_IS_ASKED |
+| `qm-syn-items` | 1.0 | WHAT_IS_ASKED |
+| `qm-syn-turns` | 1.2 | WHAT_IS_ASKED |
+| `qm-syn-times` | 3.7 | WHAT_IS_ASKED |
+| `qm-syn-several` | 19.7 | WHAT_IS_ASKED |
+| `qm-syn-replaced` | 19.7 | WHAT_IS_ASKED |
+| `pb-syn-fixed` | 290 | PAYLOAD.blocks |
+| `pb-syn-recent` | 4,190 | PAYLOAD.blocks |
+| `pb-syn-memory` | 24,229 | PAYLOAD.blocks |
+| `qm-all-words` | 13 | WHAT_IS_ASKED |
+| `qm-all-most` | 9 | WHAT_IS_ASKED |
+| `qm-all-items` | 1.3 | WHAT_IS_ASKED |
+| `qm-all-turns` | 1.4 | WHAT_IS_ASKED |
+| `qm-all-times` | 3.4 | WHAT_IS_ASKED |
+| `qm-all-several` | 27.9 | WHAT_IS_ASKED |
+| `qm-all-replaced` | 15.8 | WHAT_IS_ASKED |
+| `pb-all-fixed` | 292 | PAYLOAD.blocks |
+| `pb-all-recent` | 3,588 | PAYLOAD.blocks |
+| `pb-all-memory` | 25,514 | PAYLOAD.blocks |

@@ -82,6 +82,20 @@ gate" (docs/PUBLISHING.md).
   >    you distrust a result;
   > 8. the top 3 reasons you would reject this paper.
 
+  **Second round (maintainer, 2026-12-16): one fresh model, both papers together, after both are rewritten.** It gets only the two compiled
+  PDFs and the prompt above, asked of each paper, plus:
+
+  > You have two papers from one project. Paper A asks how good a memory system (ICE) is and why; paper B asks what a memory score measures.
+  > 9. What belongs in the other paper, what is said in both without need, and what is missing from each? Do shared numbers agree?
+  > 10. **What is undersold?** Go through every table and figure, the appendices too, and list each large, real difference the text does not
+  >     say, says only in passing, or leaves in an appendix. For each: the table, the two numbers, the interval or n, whether it is firm, why it
+  >     matters, and the sentence you would write. Include differences that go against the authors' own system.
+  > 11. Which two results in each paper would you lead with, and are they the ones the abstract leads with?
+  > 12. For every result you call strong, what would have to be wrong for it to disappear?
+  > Do not praise. A result goes under 10 only if its numbers carry it.
+
+  Every item of 10 is checked against the results files before a sentence is strengthened.
+
   The same questions, in plain words, are what researchers are asked for after v1 — framing and
   direction, numbers that look off, what is confusing, missing breakdowns — never "proofreading".
 - **R13 (maintainer, 2026-12-15) A full rewrite, not an update.** When the results behind a paper change, refreshing the number
