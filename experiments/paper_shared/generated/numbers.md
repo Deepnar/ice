@@ -6400,6 +6400,17 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `s2-priv-datednotime-diff` | +24.6 | PARTS.small |
 | `s2-priv-datednotime-ci` | [+16.5, +32.9] | PARTS.small |
 | `s2-priv-datednotime-n` | 285 | PARTS.small |
+| `ps-add1bm25-diff` | +0.8 | PARTS.steps |
+| `ps-add1bm25-ci` | [-1.2, +3.1] | PARTS.steps |
+| `ps-add2rerank-diff` | +1.9 | PARTS.steps |
+| `ps-add2rerank-ci` | [-0.8, +4.6] | PARTS.steps |
+| `ps-add3codex-diff` | +0.0 | PARTS.steps |
+| `ps-add3codex-ci` | [-2.8, +2.7] | PARTS.steps |
+| `ps-add7gate-diff` | -0.4 | PARTS.steps |
+| `ps-add7gate-ci` | [-1.2, +0.0] | PARTS.steps |
+| `ps-add9temporal-diff` | -0.4 | PARTS.steps |
+| `ps-add9temporal-ci` | [-1.2, +0.0] | PARTS.steps |
+| `pa-noreranker-gap` | 8.1 | PARTS.add_1_bm25 - loo_rerank |
 | `lmep2k-p` | 0.043 | ALL_RESULTS.official_checks.lme_vector_paired |
 | `lmep2k-n` | 99 | ALL_RESULTS.official_checks.lme_vector_paired |
 | `pj-mem0-low` | 36.5 | published_scores.py (as printed by the papers) |
@@ -6463,6 +6474,127 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `sc-luna-haiku-long-diff` | +4.8 | SUBSET_CHECK.cells.luna-haiku.ice_long |
 | `sc-luna-haiku-long-ci` | [-4.7, +14.3] | SUBSET_CHECK.cells.luna-haiku.ice_long |
 | `sc-judge-most` | 3 | SUBSET_CHECK.cells, largest change of judge |
+| `ir-six-sec-median` | 46 | ICE_READ.seconds.six |
+| `ir-six-sec-p90` | 95 | ICE_READ.seconds.six |
+| `ir-six-sec-lowesthistory` | 16 | ICE_READ.seconds.six |
+| `ir-six-sec-highesthistory` | 81 | ICE_READ.seconds.six |
+| `ir-six-question-fetch` | 78.6 | ICE_READ.gate.six.question |
+| `ir-six-question-check` | 20.1 | ICE_READ.gate.six.question |
+| `ir-six-question-none` | 1.3 | ICE_READ.gate.six.question |
+| `ir-six-question-n` | 1,395 | ICE_READ.gate.six.question |
+| `ir-six-control-fetch` | 45.2 | ICE_READ.gate.six.control |
+| `ir-six-control-check` | 31.2 | ICE_READ.gate.six.control |
+| `ir-six-control-none` | 23.6 | ICE_READ.gate.six.control |
+| `ir-six-control-n` | 199 | ICE_READ.gate.six.control |
+| `ir-priv-sec-median` | 19 | ICE_READ.seconds.priv |
+| `ir-priv-sec-p90` | 71 | ICE_READ.seconds.priv |
+| `ir-priv-sec-lowesthistory` | 10 | ICE_READ.seconds.priv |
+| `ir-priv-sec-highesthistory` | 67 | ICE_READ.seconds.priv |
+| `ir-priv-question-fetch` | 99.7 | ICE_READ.gate.priv.question |
+| `ir-priv-question-check` | 0.1 | ICE_READ.gate.priv.question |
+| `ir-priv-question-none` | 0.1 | ICE_READ.gate.priv.question |
+| `ir-priv-question-n` | 752 | ICE_READ.gate.priv.question |
+| `ir-priv-control-fetch` | 93.5 | ICE_READ.gate.priv.control |
+| `ir-priv-control-check` | 0.0 | ICE_READ.gate.priv.control |
+| `ir-priv-control-none` | 6.5 | ICE_READ.gate.priv.control |
+| `ir-priv-control-n` | 62 | ICE_READ.gate.priv.control |
+| `ir-real-sec-median` | 39 | ICE_READ.seconds.real |
+| `ir-real-sec-p90` | 89 | ICE_READ.seconds.real |
+| `ir-real-sec-lowesthistory` | 10 | ICE_READ.seconds.real |
+| `ir-real-sec-highesthistory` | 81 | ICE_READ.seconds.real |
+| `ir-real-question-fetch` | 86.0 | ICE_READ.gate.real.question |
+| `ir-real-question-check` | 13.1 | ICE_READ.gate.real.question |
+| `ir-real-question-none` | 0.9 | ICE_READ.gate.real.question |
+| `ir-real-question-n` | 2,147 | ICE_READ.gate.real.question |
+| `ir-real-control-fetch` | 56.7 | ICE_READ.gate.real.control |
+| `ir-real-control-check` | 23.8 | ICE_READ.gate.real.control |
+| `ir-real-control-none` | 19.5 | ICE_READ.gate.real.control |
+| `ir-real-control-n` | 261 | ICE_READ.gate.real.control |
+| `ir-syn-sec-median` | 7 | ICE_READ.seconds.syn |
+| `ir-syn-sec-p90` | 11 | ICE_READ.seconds.syn |
+| `ir-syn-sec-lowesthistory` | 4 | ICE_READ.seconds.syn |
+| `ir-syn-sec-highesthistory` | 12 | ICE_READ.seconds.syn |
+| `ir-syn-question-fetch` | 91.8 | ICE_READ.gate.syn.question |
+| `ir-syn-question-check` | 6.1 | ICE_READ.gate.syn.question |
+| `ir-syn-question-none` | 2.1 | ICE_READ.gate.syn.question |
+| `ir-syn-question-n` | 2,397 | ICE_READ.gate.syn.question |
+| `ir-syn-control-fetch` | 81.6 | ICE_READ.gate.syn.control |
+| `ir-syn-control-check` | 4.9 | ICE_READ.gate.syn.control |
+| `ir-syn-control-none` | 13.6 | ICE_READ.gate.syn.control |
+| `ir-syn-control-n` | 103 | ICE_READ.gate.syn.control |
+| `ir-lead-replies` | 90 | ICE_READ.lead |
+| `ir-lead-replies-ci` | [75, 111] | ICE_READ.lead |
+| `ik-factrecall-n` | 397 | ICE_READ.kinds.fact_recall |
+| `ik-factrecall-ice` | 84.9 | ICE_READ.kinds.fact_recall |
+| `ik-factrecall-vector` | 65.2 | ICE_READ.kinds.fact_recall |
+| `ik-factrecall-long` | 61.0 | ICE_READ.kinds.fact_recall |
+| `ik-factrecall-diff` | +19.7 | ICE_READ.kinds.fact_recall |
+| `ik-factrecall-ci` | [+12.2, +27.9] | ICE_READ.kinds.fact_recall |
+| `ik-temporal-n` | 321 | ICE_READ.kinds.temporal |
+| `ik-temporal-ice` | 53.0 | ICE_READ.kinds.temporal |
+| `ik-temporal-vector` | 38.9 | ICE_READ.kinds.temporal |
+| `ik-temporal-long` | 31.6 | ICE_READ.kinds.temporal |
+| `ik-temporal-diff` | +14.0 | ICE_READ.kinds.temporal |
+| `ik-temporal-ci` | [+4.9, +23.4] | ICE_READ.kinds.temporal |
+| `ik-procedureadvice-n` | 280 | ICE_READ.kinds.procedure_advice |
+| `ik-procedureadvice-ice` | 71.4 | ICE_READ.kinds.procedure_advice |
+| `ik-procedureadvice-vector` | 46.1 | ICE_READ.kinds.procedure_advice |
+| `ik-procedureadvice-long` | 52.9 | ICE_READ.kinds.procedure_advice |
+| `ik-procedureadvice-diff` | +25.4 | ICE_READ.kinds.procedure_advice |
+| `ik-procedureadvice-ci` | [+13.0, +36.3] | ICE_READ.kinds.procedure_advice |
+| `ik-update-n` | 238 | ICE_READ.kinds.update |
+| `ik-update-ice` | 45.8 | ICE_READ.kinds.update |
+| `ik-update-vector` | 44.5 | ICE_READ.kinds.update |
+| `ik-update-long` | 43.3 | ICE_READ.kinds.update |
+| `ik-update-diff` | +1.3 | ICE_READ.kinds.update |
+| `ik-update-ci` | [-6.6, +9.1] | ICE_READ.kinds.update |
+| `ik-messyvariant-n` | 227 | ICE_READ.kinds.messy_variant |
+| `ik-messyvariant-ice` | 65.2 | ICE_READ.kinds.messy_variant |
+| `ik-messyvariant-vector` | 56.4 | ICE_READ.kinds.messy_variant |
+| `ik-messyvariant-long` | 51.1 | ICE_READ.kinds.messy_variant |
+| `ik-messyvariant-diff` | +8.8 | ICE_READ.kinds.messy_variant |
+| `ik-messyvariant-ci` | [-1.8, +20.2] | ICE_READ.kinds.messy_variant |
+| `ik-negative-n` | 218 | ICE_READ.kinds.negative |
+| `ik-negative-ice` | 48.2 | ICE_READ.kinds.negative |
+| `ik-negative-vector` | 53.7 | ICE_READ.kinds.negative |
+| `ik-negative-long` | 51.1 | ICE_READ.kinds.negative |
+| `ik-negative-diff` | -5.5 | ICE_READ.kinds.negative |
+| `ik-negative-ci` | [-11.0, -0.5] | ICE_READ.kinds.negative |
+| `ik-multihop-n` | 151 | ICE_READ.kinds.multi_hop |
+| `ik-multihop-ice` | 65.6 | ICE_READ.kinds.multi_hop |
+| `ik-multihop-vector` | 58.3 | ICE_READ.kinds.multi_hop |
+| `ik-multihop-long` | 49.0 | ICE_READ.kinds.multi_hop |
+| `ik-multihop-diff` | +7.3 | ICE_READ.kinds.multi_hop |
+| `ik-multihop-ci` | [-3.2, +18.3] | ICE_READ.kinds.multi_hop |
+| `ik-cumulative-n` | 117 | ICE_READ.kinds.cumulative |
+| `ik-cumulative-ice` | 23.9 | ICE_READ.kinds.cumulative |
+| `ik-cumulative-vector` | 12.0 | ICE_READ.kinds.cumulative |
+| `ik-cumulative-long` | 12.9 | ICE_READ.kinds.cumulative |
+| `ik-cumulative-diff` | +12.0 | ICE_READ.kinds.cumulative |
+| `ik-cumulative-ci` | [+2.3, +22.8] | ICE_READ.kinds.cumulative |
+| `ik-preference-n` | 104 | ICE_READ.kinds.preference |
+| `ik-preference-ice` | 85.6 | ICE_READ.kinds.preference |
+| `ik-preference-vector` | 91.3 | ICE_READ.kinds.preference |
+| `ik-preference-long` | 61.5 | ICE_READ.kinds.preference |
+| `ik-preference-diff` | -5.8 | ICE_READ.kinds.preference |
+| `ik-preference-ci` | [-14.0, +3.2] | ICE_READ.kinds.preference |
+| `ik-aggregation-n` | 78 | ICE_READ.kinds.aggregation |
+| `ik-aggregation-ice` | 26.9 | ICE_READ.kinds.aggregation |
+| `ik-aggregation-vector` | 19.2 | ICE_READ.kinds.aggregation |
+| `ik-aggregation-long` | 20.8 | ICE_READ.kinds.aggregation |
+| `ik-aggregation-diff` | +7.7 | ICE_READ.kinds.aggregation |
+| `ik-aggregation-ci` | [-10.7, +24.7] | ICE_READ.kinds.aggregation |
+| `ve-ice` | 44,979 | tok-priv-ice / acc-priv-ice |
+| `ve-ice2k` | 13,490 | c2k-priv-tok-ice2k / s2-priv-dated-ice |
+| `ve-vector` | 56,265 | datok-priv-vector / da-priv-vector-dated |
+| `ve-vector2k` | 22,330 | datok-priv-vector2k / s2-priv-dated-vector |
+| `ve-long` | 370,963 | datok-priv-long / da-priv-long-dated |
+| `ve-mem0` | 27,589 | tok-priv-mem0 / acc-priv-mem0 |
+| `ve-amem` | 87,613 | tok-priv-amem / acc-priv-amem |
+| `ve-graphiti` | 41,055 | tok-priv-graphiti / acc-priv-graphiti |
+| `ve-six-ratio` | 7.7 | u-six-long-tok / u-six-ice-tok |
+| `ve-real-ratio` | 7.7 | u-real-long-tok / u-real-ice-tok |
+| `ve-all-ratio` | 6.4 | u-all-long-tok / u-all-ice-tok |
 | `tr-classifier-p` | 5 | TRACE_EXAMPLE.classifier_p |
 | `tr-rule-p` | 62 | TRACE_EXAMPLE.rule_p |
 | `tr-history-tokens` | 378,847 | TRACE_EXAMPLE.history_tokens |

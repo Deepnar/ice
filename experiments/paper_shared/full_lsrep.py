@@ -791,8 +791,8 @@ def tables(n):
             line("LSREP, synthetic, long context", [R("da-syn-long-undated"), R("da-syn-long-dated"), f"{R('da-syn-long-diff')} {R('da-syn-long-ci')}"]),
             line("LSREP, author's, plain vector", [R("da-priv-vector-undated"), R("da-priv-vector-dated"), f"{R('da-priv-vector-diff')} {R('da-priv-vector-ci')}"]),
             line("LSREP, author's, long context", [R("da-priv-long-undated"), R("da-priv-long-dated"), f"{R('da-priv-long-diff')} {R('da-priv-long-ci')}"]),
-            line("LongMemEval-S, plain vector", [R("lmev-undated"), R("lmev-dated"), R("lmev-diff")]),
-            line("LoCoMo, J, plain vector at 2K", [R("lcv-undated-j"), R("lcv-dated-j"), R("lcv-diff")])]
+            line("LongMemEval-S, plain vector", [R("lmev-undated"), R("lmev-dated"), f"{R('sm-datelme-diff')} {R('sm-datelme-ci')}"]),
+            line("LoCoMo, J, plain vector at 2K", [R("lcv-undated-j"), R("lcv-dated-j"), f"{R('sm-dateloco-diff')} {R('sm-dateloco-ci')}"])]
     out["dates"] = grid("lrrl", r"Baseline & No dates (\%) & With dates (\%) & Change (points)", rows)
     rows = []
     for title, hs in (("Six people", SIX), ("The author's", PRIV), ("Synthetic", SYN)):
@@ -819,12 +819,14 @@ def tables(n):
         out["sca_full"] = grid("@{}lrrrr@{}", r"System & Every flag real (\%) & Flags checked by rule (\%) & Estimate (\%) & No flag real (\%)", rows)
     out.update(evaluation_tables(R, line))
     out["fig_four_points"] = figure(plain)
+    out["fig_evidence_points"] = evidence_figure(plain)
     out["fig_bins"] = bins_figure(plain)
     out["fig_gap"] = gap_figure(plain)
     return out
 
 
-STYLE = {"ice": "blue!60!black, mark=*", "vector": "orange!80!black, mark=square*", "long": "red!70!black, dashed, mark=triangle*", "mem0": "gray!80!black, dotted, mark=o"}
+STYLE = {"ice": "blue!60!black, mark=*", "vector": "orange!80!black, mark=square*", "long": "red!70!black, dashed, mark=triangle*", "mem0": "gray!80!black, dotted, mark=o",
+         "amem": "green!45!black, mark=diamond*", "graphiti": "violet!70!black, dashdotted, mark=x"}
 
 
 def figure(plain):
@@ -836,6 +838,19 @@ def figure(plain):
         out.append(rf"\nextgroupplot[title={{{title}}}" + (r", ylabel={ACC (\%)}" if not i else "") + "]")
         for s in ("ice", "vector", "long"):
             pts = " ".join(f"({x + 1},{plain[f'fo-{k}-{s}-{p}']})" for x, p in enumerate(POINTS))
+            out.append(rf"\addplot[{STYLE[s]}, thick] coordinates {{{pts}}};" + (rf"\addlegendentry{{{NAME[s]}}}" if i else ""))
+    return "\n".join(out + [r"\end{groupplot}\end{tikzpicture}"])
+
+
+def evidence_figure(plain):
+    """Evidence found on the questions of the 25% point, asked again at every later point: the systems that return passages, Mem0, A-Mem and Graphiti included."""
+    out = [r"\begin{tikzpicture}\begin{groupplot}[group style={group size=2 by 1, horizontal sep=1.1cm}, width=0.5\linewidth, height=4.8cm, ymin=0, ymax=100, "
+           r"xtick={1,2,3,4}, xticklabels={25\%,50\%,75\%,100\%}, tick label style={font=\scriptsize}, title style={font=\small}, label style={font=\scriptsize}, "
+           r"xlabel={Share of the history read}, grid=major, grid style={gray!20}, legend style={font=\scriptsize, at={(-0.12,-0.32)}, anchor=north, draw=none, legend columns=5, column sep=4pt}]"]
+    for i, (k, title) in enumerate((("real", "Real conversations (11)"), ("syn", "Synthetic (8)"))):
+        out.append(rf"\nextgroupplot[title={{{title}}}" + (r", ylabel={Evidence found (\%)}" if not i else "") + "]")
+        for s in ("ice", "vector", "amem", "mem0", "graphiti"):
+            pts = " ".join(f"({x + 1},{plain[f'eq-{k}-{s}-{p}']})" for x, p in enumerate(POINTS))
             out.append(rf"\addplot[{STYLE[s]}, thick] coordinates {{{pts}}};" + (rf"\addlegendentry{{{NAME[s]}}}" if i else ""))
     return "\n".join(out + [r"\end{groupplot}\end{tikzpicture}"])
 

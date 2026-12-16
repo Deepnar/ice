@@ -143,7 +143,7 @@ ICE \R{u-real-out-ice}\% and vector search \R{u-real-out-vector}\% (\cref{tab:ga
 \begin{figure}[t]\centering
 \input{generated/tables/fig_four_points.tex}
 \caption{\Stage{Added} \textbf{The same questions, asked again.} ACC on the questions of the first point that all three systems were graded on at all four (\R{fo-real-n} of \R{fo-real-first} real, \R{fo-syn-n} of \R{fo-syn-first} synthetic), each time against the key valid then. \Cref{tab:points} gives every suite and the questions added
-later. \ByMuse}\label{fig:points}
+later; \cref{fig:evpoints} follows Mem0, A-Mem and Graphiti at the same four points, by the evidence they found. \ByMuse}\label{fig:points}
 \end{figure}
 \textbf{The moment of asking is the same effect seen over time.} \Cref{fig:points} follows one set of questions through the real histories. A quarter of the way through, long context answers \R{fo-real-long-25}\% and vector search \R{fo-real-vector-25}\%, a difference of \R{vl-real-25} points (\R{vl-real-25-ci}). At the end it is \R{fo-real-long-100} against \R{fo-real-vector-100}\%, \R{vl-real-100} (\R{vl-real-100-ci}). A test at either moment would be correct and would describe a different system. A score on histories shorter than the
 window says nothing about memory beyond it, and a score on longer ones mixes the two; they should be reported apart.
@@ -229,7 +229,7 @@ long context; on the author's histories, whose dates are declared ones, there is
 
 \begin{table}[t]\centering\footnotesize
 \Fit{\input{generated/tables/dates_decide.tex}}
-\caption{\Stage{Added} \textbf{Dates and who is ahead.} The same plain vector search without and with the day each message was said, and ICE, which always shows it. The \emph{2K} rows show both at most 2,000 tokens of memory. The LongMemEval rows rest on 100 questions (99 in the paired 2K difference), LoCoMo on 1{,}540. GPT-4o-mini answers on the two public benchmarks, Muse Spark 1.2 on LSREP.}\label{tab:datesdecide}
+\caption{\Stage{Added} \textbf{Dates and who is ahead.} The same plain vector search without and with the day each message was said, and ICE, which always shows it. The \emph{2K} rows show both at most 2,000 tokens of memory. The LongMemEval rows rest on 100 of its 500 questions, drawn before any of its answers existed, by a fixed random seed and in proportion to the kinds of question (99 in the paired 2K difference), LoCoMo on 1{,}540. GPT-4o-mini answers on the two public benchmarks, Muse Spark 1.2 on LSREP.}\label{tab:datesdecide}
 \end{table}
 \textbf{The dates are enough to change who is ahead} (\cref{tab:datesdecide}). On LongMemEval ICE scores \RA{lmeb-undated-diff} points more than vector search without them (\R{lmeb-undated-ci}) and \RA{lmeb-own-diff} fewer than the same search with them (\R{lmeb-own-ci}). On 100 questions neither is firm; at 2K ICE is firmly behind (\R{lmeb-2k-diff}, \R{lmeb-2k-ci}). On the synthetic suite the lead is gone too, and with it one of ICE's two registered wins (\cref{app:registered}). When a memory system shows dates and its baseline does not, part of the difference between them is the dates.
 
@@ -317,7 +317,7 @@ What such a score leaves out matters most for the thing memory is for. It does n
 
 \section*{Ethics}
 The six people's conversations were published by their collectors under an open licence, with consent given when the chats were held~\citep{zhao2024wildchat}. We name nobody, replaced e-mail addresses, phone numbers, keys and typed names before use, left out people whose text was sensitive, and release only a script and hashes, so that a conversation removed at the source is gone from our suite too. One person besides the
-author read excerpts, to grade.
+author read excerpts, to grade. No ethics board reviewed the study; it collected nothing new from anyone.
 
 \section*{Release}\label{sec:release}
 Released with this paper: the synthetic suite (plans, conversations, questions and keys, pinned by hash, with the faulty keys listed); the replay and grading harness with its prompts; every saved prompt, answer and grade of that suite; the script and hashes that rebuild the six public histories from WildChat; and the results files from which every number here is typeset.
@@ -381,6 +381,10 @@ gives the help asked for. \emph{Consistent}: contradicts nothing known. \emph{Fi
 \Fit{\input{generated/tables/so_far.tex}}
 \caption{\Stage{Exploratory} \textbf{By how much conversation had been read when the question was asked,} the same three systems. At one length the memory budget covers the same share of a real and of a synthetic history. Rows with fewer than ten questions are left out. \ByMuse}\label{tab:sofar}
 \end{table}
+\begin{figure}[H]\centering
+\input{generated/tables/fig_evidence_points.tex}
+\caption{\Stage{Exploratory} \textbf{The same questions, asked again: evidence found,} with Mem0, A-Mem and Graphiti. The counterpart of \cref{fig:points} where answers were not graded: \R{ep-real-followed} real and \R{ep-syn-followed} synthetic questions of the first point, the same for every system. \Cref{tab:evpoints} gives every suite. No model answers or judges.}\label{fig:evpoints}
+\end{figure}
 \begin{table}[H]\centering\footnotesize
 \Fit{\input{generated/tables/evidence_points.tex}}
 \caption{\Stage{Exploratory} \textbf{Evidence found (\%) at four points of the history, every system that retrieves,} on the same questions for all. No model answers or judges, so this covers Mem0, A-Mem and Graphiti at all four points, where most of their answers were never graded (\cref{sec:notrun}).}\label{tab:evpoints}
@@ -510,7 +514,7 @@ hundreds of turns, aggregation, procedure and advice recall, never-said, prefere
 messy-phrasing variants of existing families.
 
 \begin{table}[H]\centering\footnotesize
-\input{generated/tables/building.tex}
+\Fit{\input{generated/tables/building.tex}}
 \caption{\textbf{From conversation to questions.} \emph{Facts recorded}: entries two model families extracted; only those both agree on build questions. \emph{Passed}, \emph{rejected}: questions by the checks in code. \emph{Asked here}: the different questions of this study. \R{uh-b-fam} of WORLD's were kept sealed for it and the others were used up in development; elsewhere a few passed questions never came up at a checkpoint.}\label{tab:building}
 \end{table}
 

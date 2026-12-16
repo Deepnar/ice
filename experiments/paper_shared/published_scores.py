@@ -134,6 +134,11 @@ def numbers(n, load):
             n.diff(f"{key}-diff", r["diff"], "PARTS.small")
             n.interval(f"{key}-ci", r["ci95"], "PARTS.small")
             n.int(f"{key}-n", r["asks"], "PARTS.small")
+    for s in parts["steps"]:                                         # one part added to the version before it
+        n.diff(f"ps-{s['step'].replace('_', '')}-diff", s["diff"], "PARTS.steps")
+        n.interval(f"ps-{s['step'].replace('_', '')}-ci", s["ci95"], "PARTS.steps")
+    ver = parts["versions"]
+    n.put("pa-noreranker-gap", f"{100 * (round(ver['add_1_bm25']['acc'], 3) - round(ver['loo_rerank']['acc'], 3)):.1f}", "PARTS.add_1_bm25 - loo_rerank")
     pair = load("ALL_RESULTS.json")["official_checks"]["lme_vector_paired"]["full_b2000 vs bare_dated_b2000"]
     n.put("lmep2k-p", f"{pair['p']:.3f}", "ALL_RESULTS.official_checks.lme_vector_paired")
     n.int("lmep2k-n", pair["n"], "ALL_RESULTS.official_checks.lme_vector_paired")
@@ -151,6 +156,31 @@ def checks(n, load):
             n.diff(f"sc-{cell}-{b}-diff", v[f"ice_{b}"]["diff"], f"SUBSET_CHECK.cells.{cell}.ice_{b}")
             n.interval(f"sc-{cell}-{b}-ci", v[f"ice_{b}"]["ci95"], f"SUBSET_CHECK.cells.{cell}.ice_{b}")
     n.int("sc-judge-most", max(abs(d["cells"][f"{a}-muse"][s] - d["cells"][f"{a}-haiku"][s]) for a in ("muse", "luna") for s in ("ice", "vector", "long")), "SUBSET_CHECK.cells, largest change of judge")
+    d = load("ICE_READ.json")
+    for s in ("six", "priv", "real", "syn"):
+        for x in ("median", "p90", "lowest_history", "highest_history"):
+            n.put(f"ir-{s}-sec-{x.replace('_', '')}", f"{d['seconds'][s][x]:.0f}", f"ICE_READ.seconds.{s}")
+        for kind, g in d["gate"][s].items():
+            for x, short in (("fetch", "fetch"), ("no, let in by the check", "check"), ("no", "none")):
+                n.pct(f"ir-{s}-{kind}-{short}", g[x] / g["n"], f"ICE_READ.gate.{s}.{kind}")
+            n.int(f"ir-{s}-{kind}-n", g["n"], f"ICE_READ.gate.{s}.{kind}")
+    n.pct("ir-lead-replies", d["lead"]["replies_share"], "ICE_READ.lead", 0)
+    n.put("ir-lead-replies-ci", "[{:.0f}, {:.0f}]".format(*(100 * x for x in d["lead"]["replies_share_ci95"])), "ICE_READ.lead")
+    for t, c in d["kinds"].items():
+        key = f"ik-{t.replace('_', '')}"
+        n.int(f"{key}-n", c["observations"], f"ICE_READ.kinds.{t}")
+        for s, short in (("ICE", "ice"), ("vector", "vector"), ("long context", "long")):
+            n.pct(f"{key}-{short}", c[s], f"ICE_READ.kinds.{t}")
+        n.diff(f"{key}-diff", c["vs_vector"]["diff"], f"ICE_READ.kinds.{t}")
+        n.interval(f"{key}-ci", c["vs_vector"]["ci95"], f"ICE_READ.kinds.{t}")
+    value = lambda tok, acc: f"{float(n.plain(tok).replace(',', '')) / float(n.plain(acc)) * 100:,.0f}"
+    for s, tok, acc in (("ice", "tok-priv-ice", "acc-priv-ice"), ("ice2k", "c2k-priv-tok-ice2k", "s2-priv-dated-ice"), ("vector", "datok-priv-vector", "da-priv-vector-dated"),
+                        ("vector2k", "datok-priv-vector2k", "s2-priv-dated-vector"), ("long", "datok-priv-long", "da-priv-long-dated"),
+                        ("mem0", "tok-priv-mem0", "acc-priv-mem0"), ("amem", "tok-priv-amem", "acc-priv-amem"), ("graphiti", "tok-priv-graphiti", "acc-priv-graphiti")):
+        v = value(tok, acc)
+        n.put(f"ve-{s}", v.replace(",", "{,}"), f"{tok} / {acc}", plain=v)
+    for s in ("six", "real", "all"):
+        n.put(f"ve-{s}-ratio", f"{float(n.plain(f'u-{s}-long-tok').replace(',', '')) / float(n.plain(f'u-{s}-ice-tok').replace(',', '')):.1f}", f"u-{s}-long-tok / u-{s}-ice-tok")
     d = load("TRACE_EXAMPLE.json")
     for k in ("classifier_p", "rule_p"):
         n.pct(f"tr-{k.replace('_', '-')}", d[k], f"TRACE_EXAMPLE.{k}", 0)

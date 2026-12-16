@@ -47,6 +47,9 @@ class Numbers:
             raise ValueError(f"duplicate key {key}")
         self.rows.append((key, tex, plain if plain is not None else tex, source))
 
+    def plain(self, key):
+        return next(p for k, _, p, _ in self.rows if k == key)
+
     def pct(self, key, x, source, digits=1):
         if x is None:
             return self.put(key, "--", source)
