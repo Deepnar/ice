@@ -3303,3 +3303,11 @@ asks in FINAL's registered run and in the parts test. ICE gave the old value 10 
 Plan checks, hashes, a blind sample of 162 and a forward walk had all passed; reading one "failure" to use as an example found it.
 
 **Rule.** A question that names a time has its key computed for THAT time. And before counting a failure type, read ten of its answers beside their keys.
+
+### 177. Two suites disagreed and the label on the suite was taken as the reason
+
+**What happened (2026-12-16).** "Real conversations favour ICE, synthetic ones do not" was written as the finding. A cold reader asked what else differs. Splitting by who said the cited turn
+showed it: no difference where the user said it, 18.5 points where the assistant did, and synthetic keys cite the assistant alone in 6.8% of questions against 58.7% in real ones. History length, the
+obvious suspect, was not it: at equal length the gap stays.
+
+**Rule.** When two groups of data disagree, split both by every property the rows already carry (speaker, length, distance, type) before naming the group as the cause.

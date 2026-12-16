@@ -10241,3 +10241,11 @@ judge for the missing parts.
   flags look more often wrong than they are here. The floor and the ceiling are unchanged.
 - `human_sample.py agree-all`: both rounds of the hand check pooled, `results/HUMAN_ALL.json`. 327 verdicts on 220 answers, 90.5% with the judge [86.9, 93.8], kappa 0.76; person with person 99 of
   107. Synthetic 95.9, six people 91.6, private 62.2 (37 answers, the author only: the judge withheld "correct" from 14 and never the reverse). By system: ICE 91.6, vector 89.3, long 90.7.
+- **Cold review of paper 3 (R12), 2026-12-16:** a fresh Opus 5.5 at high effort read the PDF alone; 82 numbered items, 5 of 10 as written. Answered with `breakdowns.py`, `payload.py` and
+  `evidence_found.py`'s four points (all exploratory, no model). What it changed:
+  - **Why real and synthetic differ: who said it.** Real conversations, evidence only in the user's message: ICE minus dated vector +1.4 [-5.4, +8.6] (503); only in the assistant's reply: +18.5
+    [+13.6, +23.2] (1,130). 58.7% of real questions rest on a reply alone, 6.8% of synthetic. 87% of vector's pieces on real histories are user messages.
+  - **Not history length:** at 64K to 128K tokens read, +12.8 real and -0.5 synthetic; the same at 128K to 256K and 256K to 512K.
+  - Corrected claims: the questions of A, ICE2 and the six people were reviewed by a Claude model at the maintainer's request, not by the maintainer; the repeated-question check was run by MiMo, one of the
+    two key-writing families, not a third; dates were compared with the registered result on another weighting (now +5.7 to +0.4 and +8.4 to +9.2, both per different question).
+  - The followed questions are now one set for all three systems at all four points (251 of 277).
