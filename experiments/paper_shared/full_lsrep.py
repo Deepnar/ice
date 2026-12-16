@@ -339,6 +339,156 @@ def numbers(n, j):
                 n.pct(f"eq-{k}-{S[s]}-{p}", t["same"][s][p], "EVIDENCE_FOUND.four_points")
     for s, r in ef["suites"][SUITES["six"]]["systems"].items():
         n.pct(f"ef-six-{S[s]}-whole", r["complete"], "EVIDENCE_FOUND")
+    evaluation_numbers(n, j)
+
+
+MOVED = {"prompt": "prompt: LoCoMo F1, Mem0's plain-retrieval prompt to its memory-system prompt", "readerf1": "answering model: LoCoMo F1, GPT-4o-mini to Muse Spark 1.2",
+         "readerj": "answering model: LoCoMo J, GPT-4o-mini to Muse Spark 1.2", "judge": "judge: LongMemEval, Muse Spark 1.3 to the official GPT-4o, the same answers",
+         "datelme": "dates: LongMemEval, vector search", "dateloco": "dates: LoCoMo J, vector search at 2,000 tokens"}
+TOKENS = {"mem0": "1{,}764", "mem0g": "3{,}616", "zep": "3{,}911", "amemre": "2{,}520", "langmem": "127", "openai": "4{,}437", "full": "26{,}031",       # Mem0's Table 2
+          "amem": "2{,}520", "amemfull": "16{,}910"}                                                                                                # A-Mem's Table 1
+PRINTED = {"mem0": "Mem0", "mem0g": "Mem0, graph", "zep": "Zep", "langmem": "LangMem", "openai": "OpenAI", "amemre": "A-Mem, re-run by Mem0's authors", "amem": "A-Mem",
+           "amemfull": "Whole conversation"}
+
+
+def evaluation_numbers(n, j):
+    """Paper 3's own question, what a score measures: SCORE_MOVES (score_moves.py), WHY_WRONG (why_wrong.py), WHO_IS_ASKED (who_is_asked.py)."""
+    mv, why, who = load("SCORE_MOVES.json"), load("WHY_WRONG.json"), load("WHO_IS_ASKED.json")
+    for key, name in MOVED.items():
+        t = mv["changes"][name]
+        n.pct(f"sm-{key}-before", t["before"], "SCORE_MOVES")
+        n.pct(f"sm-{key}-after", t["after"], "SCORE_MOVES")
+        n.diff(f"sm-{key}-diff", t["diff"], "SCORE_MOVES")
+        n.interval(f"sm-{key}-ci", t["ci95"], "SCORE_MOVES")
+    for name, t in mv["orders"].items():
+        test, pair = name.split(", ")
+        key = f"so-{dict(zip(('LoCoMo J', 'LSREP synthetic', 'LSREP private'), ('loco', 'syn', 'priv')))[test]}-{pair.replace(' minus ', '-')}"
+        n.diff(f"{key}-diff", t["diff"], "SCORE_MOVES.orders")
+        n.interval(f"{key}-ci", t["ci95"], "SCORE_MOVES.orders")
+    for key, name in PRINTED.items():
+        t = mv["printed"][name]
+        n.put(f"pr-{key}-f1", f"{t['f1']:.1f}", "SCORE_MOVES.printed (question-weighted from the printed categories)")
+        if "j_printed" in t:
+            n.put(f"pr-{key}-j", f"{t['j_printed']:.1f}", "SCORE_MOVES.printed (Mem0's Table 2)")
+            n.put(f"pr-{key}-jhead", f"{t['j_as_headed']:.2f}", "SCORE_MOVES.printed")
+            n.put(f"pr-{key}-jdata", f"{t['j_as_meant']:.2f}", "SCORE_MOVES.printed")
+        n.put(f"pr-{key}-tok", TOKENS[key], "typed from the paper's own table")
+    n.put("pr-full-j", "72.9", "Mem0's Table 2, full context")
+    n.put("pr-full-tok", TOKENS["full"], "Mem0's Table 2, full context")
+    n.pct("who-lme-assistant", who["longmemeval"]["assistant_only"], "WHO_IS_ASKED")
+    n.int("who-lme-marked", who["longmemeval"]["marked"], "WHO_IS_ASKED")
+    for k, g in (("real", "real"), ("syn", "synthetic"), ("lme", "LongMemEval, the sessions that hold the answers")):
+        for r in ("user", "assistant"):
+            n.int(f"wl-{k}-{r}", round(who["words"][g][r]["median_words"]), "WHO_IS_ASKED.words")
+    n.int("wl-loco", round(who["words"]["LoCoMo, either speaker"]["median_words"]), "WHO_IS_ASKED.words")
+    for k, g in (("real", "real"), ("six", "six people"), ("syn", "synthetic")):
+        for name, r in who["by_reply_length"][g].items():
+            key = f"rl-{k}-{name.split('-')[0].rstrip('+')}"
+            n.int(f"{key}-n", r["questions"], "WHO_IS_ASKED.by_reply_length")
+            n.diff(f"{key}-gap", r["diff"], "WHO_IS_ASKED.by_reply_length")
+            n.interval(f"{key}-gapci", r["ci95"], "WHO_IS_ASKED.by_reply_length")
+            for s in ("ICE", "vector"):
+                n.pct(f"{key}-found-{S[s]}", r[s]["found"], "WHO_IS_ASKED.by_reply_length")
+                n.pct(f"{key}-{S[s]}", r[s]["acc"], "WHO_IS_ASKED.by_reply_length")
+    v, src = j["official_checks"]["locomo_vector"], "ALL_RESULTS.official_checks.locomo_vector"
+    for label, cond in (("undated", "bare_b2000"), ("dated", "bare_dated_b2000")):
+        n.pct(f"lcv-time-{label}", v[cond]["2"]["j"], src)
+        n.pct(f"lcv-rest-{label}", sum(v[cond][c]["j"] * v[cond][c]["n"] for c in "134") / sum(v[cond][c]["n"] for c in "134"), src)
+    v = j["official_checks"]["lme_vector"]
+    for label, cond in (("undated", "bare_vector"), ("dated", "bare_dated")):
+        t = v[cond]["by_type"]["temporal-reasoning"]
+        n.pct(f"lmev-time-{label}", t["accuracy"], "ALL_RESULTS.official_checks.lme_vector")
+        n.int("lmev-time-n", t["n"], "ALL_RESULTS.official_checks.lme_vector") if label == "dated" else None
+        rest = [x for k, x in v[cond]["by_type"].items() if k != "temporal-reasoning"]
+        n.pct(f"lmev-rest-{label}", sum(x["accuracy"] * x["n"] for x in rest) / sum(x["n"] for x in rest), "ALL_RESULTS.official_checks.lme_vector")
+    for k, g in (("real", "real people"), ("six", "six people"), ("priv", "private"), ("syn", "synthetic")):
+        for s, r in why[g].items():
+            if s == "layers":
+                continue
+            w, o, x = r["wrong"], r["old"], r["lost"]
+            key = f"ww-{k}-{S[s]}"
+            n.int(f"{key}-n", w["n"], "WHY_WRONG")
+            for b in ("all", "part", "none"):
+                n.pct(f"{key}-{b}", w.get(b, 0) / w["n"], "WHY_WRONG", 0)
+            n.int(f"{key}-old", o["n"], "WHY_WRONG")
+            n.int(f"{key}-oldasks", o["asks"], "WHY_WRONG")
+            n.int(f"{key}-oldthere", o["all"], "WHY_WRONG")
+            if x["n"]:
+                n.int(f"{key}-lost", x["n"], "WHY_WRONG")
+                n.int(f"{key}-lostthere", x["text_there"], "WHY_WRONG")
+                n.int(f"{key}-lostfell", x["text_fell"], "WHY_WRONG")
+        for s, cells in why[g]["layers"].items():
+            n.int(f"ly-{k}-{S[s]}-asks", sum(c["asks"] for c in cells.values()), "WHY_WRONG.layers")
+            for c in ("both", "new only", "old only", "neither"):
+                r = cells.get(c, dict(asks=0, old_given=0))
+                n.int(f"ly-{k}-{S[s]}-{c.split()[0]}", r["asks"], "WHY_WRONG.layers")
+                n.int(f"ly-{k}-{S[s]}-{c.split()[0]}-old", r["old_given"], "WHY_WRONG.layers")
+    for k, g in (("real", "real people"), ("syn", "synthetic")):              # the three systems that read raw text, together
+        three = [why[g][s]["old"] for s in ("ICE", "vector", "long context")]
+        n.int(f"ww-{k}-three-old", sum(x["n"] for x in three), "WHY_WRONG")
+        n.int(f"ww-{k}-three-oldthere", sum(x["all"] for x in three), "WHY_WRONG")
+    n.int("pr-cat-single", 841, "LoCoMo's data file, category 4: questions")
+    n.int("pr-cat-multi", 282, "LoCoMo's data file, category 1: questions")
+    n.put("pr-cat-single-turns", "1.1", "LoCoMo's data file, category 4: evidence turns a question")
+    n.put("pr-cat-multi-turns", "3.1", "LoCoMo's data file, category 1: evidence turns a question")
+    for key, name in (("25", "at 25%"), ("100", "at 100%"), ("in", "evidence inside 256K"), ("out", "evidence beyond 256K")):     # plain vector minus long context
+        n.diff(f"vl-real-{key}", mv["vector_long"][name]["diff"], "SCORE_MOVES.vector_long")
+        n.interval(f"vl-real-{key}-ci", mv["vector_long"][name]["ci95"], "SCORE_MOVES.vector_long")
+
+
+def evaluation_tables(R, line):
+    moved = lambda what, where, a, b, d: line(r"\quad " + what, [where, a, b, d])
+    sm = lambda k: (R(f"sm-{k}-before"), R(f"sm-{k}-after"), f"{R(f'sm-{k}-diff')} {R(f'sm-{k}-ci')}")
+    head = lambda t: rf"\multicolumn{{5}}{{@{{}}l}}{{\emph{{{t}}}}} \\"
+    flip = r"order reverses"
+    rows = [head("The question changes, the systems do not: one system minus another, points"),
+            moved("Conversations: generated, then six people's", "ICE minus vector", R("ud-syn-all-vector-diff"), R("ud-six-all-vector-diff"), flip),
+            moved("Words of: the user, then the assistant", "ICE minus vector, real", R("sp-real-user-vector-gap"), R("sp-real-assistant-vector-gap"), "a gap appears"),
+            moved("Asked at: 25\\% of the history, then the end", "vector minus long, real", R("vl-real-25"), R("vl-real-100"), "a gap appears"),
+            moved("Evidence: inside the window, then beyond", "vector minus long, real", R("vl-real-in"), R("vl-real-out"), flip),
+            moved("Benchmark: LoCoMo, then LSREP synthetic", "A-Mem minus Mem0", R("so-loco-amem-mem0-diff"), R("so-syn-amem-mem0-diff"), flip),
+            r"\addlinespace", head("The run changes, the memory does not: one system's score"),
+            moved("Dates shown: no, then yes", "vector, LongMemEval", *sm("datelme")),
+            moved("", "vector, LoCoMo J", *sm("dateloco")),
+            moved("Prompt: plain, then for memory systems", "ICE, LoCoMo F1", *sm("prompt")),
+            moved("Answerer: GPT-4o-mini, then Muse Spark", "ICE, LoCoMo J", *sm("readerj")),
+            moved("Answerer: hosted, then small local", "ICE, LSREP private", R("localans-priv-cloud"), R("localans-priv-local"), f"{R('localans-priv-diff')} {R('localans-priv-ci')}"),
+            moved("Judge: Muse Spark, then GPT-4o", "ICE, LongMemEval", *sm("judge")),
+            moved("Nothing: the run repeated", "three systems, S1", "", "", rf"at most \RA{{runtorun-vector-acc}}")]
+    out = {"one_change": grid("@{}llrrl@{}", r"What changes & Measured on & Before & After & Change", rows)}
+    six = (("ice", "ICE"), ("vector", "Plain vector, no dates"), ("long", "Long context, no dates"), ("mem0", "Mem0"), ("amem", "A-Mem"), ("graphiti", "Graphiti"))
+    rows = [line(t, [R(f"locomo-j-{k}"), R(f"locomo-f1-{k}"), R(f"acc-syn-{k}"), R(f"acc-priv-{k}"), f"{R(f'lost-syn-{k}')} {R(f'lost-ci-syn-{k}')}", f"{R(f'lost-priv-{k}')} {R(f'lost-ci-priv-{k}')}"], k == "ice") for k, t in six]
+    out["two_benchmarks"] = grid("lrrrrll", r"System & J & F1 & Synthetic & Private & Synthetic & Private", rows,
+                                 [r" & \multicolumn{2}{c}{LoCoMo} & \multicolumn{2}{c}{LSREP, ACC} & \multicolumn{2}{c}{LSREP: right, then wrong when asked again} \\", r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}"])
+    rows = []
+    for k, title in (("real", "Real conversations (11)"), ("syn", "Synthetic (8)")):
+        rows.append(rf"\multicolumn{{7}}{{@{{}}l}}{{\emph{{{title}}}}} \\")
+        for b, t in (("0", "under 150 words"), ("150", "150 to 400"), ("400", "400 to 800"), ("800", "over 800")):
+            q = f"rl-{k}-{b}"
+            if R(f"{q}-n") != "--":
+                rows.append(line(r"\quad " + t, [R(f"{q}-n"), r"\OursCell " + R(f"{q}-found-ice"), R(f"{q}-found-vector"), r"\OursCell " + R(f"{q}-ice"), R(f"{q}-vector"), f"{R(q + '-gap')} {R(q + '-gapci')}"]))
+    out["reply_length"] = grid("@{}lrrrrrl@{}", r"Length of the reply asked about & Questions & ICE & Vector & ICE & Vector & ICE minus vector", rows,
+                               [r" & & \multicolumn{2}{c}{Evidence found (\%)} & \multicolumn{3}{c}{ACC (\%)} \\", r"\cmidrule(lr){3-4}\cmidrule(l){5-7}"])
+    mem0, amem, zep = r"Mem0's paper~\citep{chhikara2025mem0}", r"A-Mem's paper~\citep{xu2025amem}", r"Zep's paper~\citep{rasmussen2025zep}"
+    pr = lambda name, by, k: line(name, [by, R(f"pr-{k}-f1"), R(f"pr-{k}-j"), R(f"pr-{k}-tok"), "--", "--"])
+    rows = [pr("A-Mem", amem, "amem"), pr("A-Mem", mem0, "amemre"), pr("Mem0", mem0, "mem0"), pr("Mem0, with graph", mem0, "mem0g"), pr("Zep (Graphiti's service)", mem0, "zep"),
+            line("Zep (Graphiti's service)", [zep, "--", "--", "--", "63.8", "1.6K"]), r"\midrule",
+            line("Whole conversation", [amem, R("pr-amemfull-f1"), "--", R("pr-amemfull-tok"), "--", "--"]), line("Whole conversation", [mem0, "--", R("pr-full-j"), R("pr-full-tok"), "--", "--"]),
+            line("Whole conversation", [zep, "--", "--", "--", "55.4", "115K"]), r"\midrule",
+            line("Plain vector, no dates", ["this study", R("lcv-undated-f1"), R("lcv-undated-j"), "2K", R("lmev-undated"), R("lmetok-vector")]),
+            line("Plain vector, with dates", ["this study", R("lcv-dated-f1"), R("lcv-dated-j"), "2K", R("lmev-dated"), R("lmetok-vector")]),
+            line("ICE", ["this study", R("lsf1-zep4omini-ice"), R("lj-4omini-ice"), R("lj-4omini-ice-tok"), R("lmeoff-ice-decided"), R("lmeoff-ice-tok")], True)]
+    out["published"] = grid("@{}llrrrrr@{}", r"System & Reported by & F1 & J & Tokens & Score & Tokens", rows,
+                            [r" & & \multicolumn{3}{c}{LoCoMo (1{,}540 questions)} & \multicolumn{2}{c}{LongMemEval-S} \\", r"\cmidrule(lr){3-5}\cmidrule(l){6-7}"])
+    rows = []
+    for k, title in (("real", "Real conversations (11)"), ("syn", "Synthetic (8)")):
+        rows.append(rf"\multicolumn{{8}}{{@{{}}l}}{{\emph{{{title}}}}} \\")
+        for s in ("ice", "vector", "long"):
+            q = f"ww-{k}-{s}"
+            rows.append(line(r"\quad " + NAME[s], [R(f"{q}-n"), *[R(f"{q}-{b}") for b in ("all", "part", "none")], f"{R(q + '-old')} of {R(q + '-oldasks')}", f"{R(q + '-oldthere')}", f"{R(q + '-lostthere')} of {R(q + '-lost')}"], s == "ice"))
+    out["why_wrong"] = grid("@{}lrrrrrrr@{}", r"System & Wrong & All & Part & None & Given & New value there & Lost, text still there", rows,
+                            [r" & & \multicolumn{3}{c}{Needed text in prompt (\%)} & \multicolumn{2}{c}{Old value} & Right answers \\", r"\cmidrule(lr){3-5}\cmidrule(lr){6-7}"])
+    return out
 
 
 def grid(columns, header, rows, above=()):
@@ -501,6 +651,7 @@ def tables(n):
             rows += [line(r"\quad " + NAME[s], [R(f"su-{k}-{s}-{x}") for x in ("judged", "safe", "estimate", "core")], s == "ice")
                      for s in ("ice", "vector", "long", "mem0") if f"su-{k}-{s}-judged" in plain and (k, s) != ("syn", "mem0")]
         out["sca_full"] = grid("@{}lrrrr@{}", r"System & Every flag real & Flags checked by rule & Estimate & No flag real", rows)
+    out.update(evaluation_tables(R, line))
     out["fig_four_points"] = figure(plain)
     out["fig_bins"] = bins_figure(plain)
     return out

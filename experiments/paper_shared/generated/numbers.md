@@ -5016,3 +5016,450 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `ef-six-mem0-whole` | 41.9 | EVIDENCE_FOUND |
 | `ef-six-amem-whole` | 40.2 | EVIDENCE_FOUND |
 | `ef-six-graphiti-whole` | 22.5 | EVIDENCE_FOUND |
+| `sm-prompt-before` | 44.0 | SCORE_MOVES |
+| `sm-prompt-after` | 59.6 | SCORE_MOVES |
+| `sm-prompt-diff` | +15.6 | SCORE_MOVES |
+| `sm-prompt-ci` | [+13.0, +18.7] | SCORE_MOVES |
+| `sm-readerf1-before` | 51.2 | SCORE_MOVES |
+| `sm-readerf1-after` | 59.6 | SCORE_MOVES |
+| `sm-readerf1-diff` | +8.5 | SCORE_MOVES |
+| `sm-readerf1-ci` | [+6.5, +10.4] | SCORE_MOVES |
+| `sm-readerj-before` | 77.3 | SCORE_MOVES |
+| `sm-readerj-after` | 86.0 | SCORE_MOVES |
+| `sm-readerj-diff` | +8.6 | SCORE_MOVES |
+| `sm-readerj-ci` | [+6.6, +10.5] | SCORE_MOVES |
+| `sm-judge-before` | 88.0 | SCORE_MOVES |
+| `sm-judge-after` | 91.0 | SCORE_MOVES |
+| `sm-judge-diff` | +3.0 | SCORE_MOVES |
+| `sm-judge-ci` | [+0.0, +7.0] | SCORE_MOVES |
+| `sm-datelme-before` | 76.0 | SCORE_MOVES |
+| `sm-datelme-after` | 90.0 | SCORE_MOVES |
+| `sm-datelme-diff` | +14.0 | SCORE_MOVES |
+| `sm-datelme-ci` | [+7.0, +22.0] | SCORE_MOVES |
+| `sm-dateloco-before` | 64.3 | SCORE_MOVES |
+| `sm-dateloco-after` | 71.9 | SCORE_MOVES |
+| `sm-dateloco-diff` | +7.6 | SCORE_MOVES |
+| `sm-dateloco-ci` | [+5.4, +10.5] | SCORE_MOVES |
+| `so-loco-amem-mem0-diff` | -4.6 | SCORE_MOVES.orders |
+| `so-loco-amem-mem0-ci` | [-8.6, -0.8] | SCORE_MOVES.orders |
+| `so-syn-amem-mem0-diff` | +4.8 | SCORE_MOVES.orders |
+| `so-syn-amem-mem0-ci` | [+2.0, +7.7] | SCORE_MOVES.orders |
+| `so-priv-amem-mem0-diff` | +21.7 | SCORE_MOVES.orders |
+| `so-priv-amem-mem0-ci` | [+15.3, +28.4] | SCORE_MOVES.orders |
+| `so-loco-mem0-graphiti-diff` | +18.1 | SCORE_MOVES.orders |
+| `so-loco-mem0-graphiti-ci` | [+12.1, +24.5] | SCORE_MOVES.orders |
+| `so-syn-mem0-graphiti-diff` | +12.2 | SCORE_MOVES.orders |
+| `so-syn-mem0-graphiti-ci` | [+9.1, +15.3] | SCORE_MOVES.orders |
+| `so-priv-mem0-graphiti-diff` | +7.0 | SCORE_MOVES.orders |
+| `so-priv-mem0-graphiti-ci` | [+2.2, +12.0] | SCORE_MOVES.orders |
+| `so-loco-amem-graphiti-diff` | +13.5 | SCORE_MOVES.orders |
+| `so-loco-amem-graphiti-ci` | [+8.6, +18.4] | SCORE_MOVES.orders |
+| `so-syn-amem-graphiti-diff` | +17.0 | SCORE_MOVES.orders |
+| `so-syn-amem-graphiti-ci` | [+13.6, +20.3] | SCORE_MOVES.orders |
+| `so-priv-amem-graphiti-diff` | +28.7 | SCORE_MOVES.orders |
+| `so-priv-amem-graphiti-ci` | [+22.1, +35.4] | SCORE_MOVES.orders |
+| `pr-mem0-f1` | 45.1 | SCORE_MOVES.printed (question-weighted from the printed categories) |
+| `pr-mem0-j` | 66.9 | SCORE_MOVES.printed (Mem0's Table 2) |
+| `pr-mem0-jhead` | 62.14 | SCORE_MOVES.printed |
+| `pr-mem0-jdata` | 66.88 | SCORE_MOVES.printed |
+| `pr-mem0-tok` | 1{,}764 | typed from the paper's own table |
+| `pr-mem0g-f1` | 46.1 | SCORE_MOVES.printed (question-weighted from the printed categories) |
+| `pr-mem0g-j` | 68.4 | SCORE_MOVES.printed (Mem0's Table 2) |
+| `pr-mem0g-jhead` | 61.36 | SCORE_MOVES.printed |
+| `pr-mem0g-jdata` | 68.44 | SCORE_MOVES.printed |
+| `pr-mem0g-tok` | 3{,}616 | typed from the paper's own table |
+| `pr-zep-f1` | 43.6 | SCORE_MOVES.printed (question-weighted from the printed categories) |
+| `pr-zep-j` | 66.0 | SCORE_MOVES.printed (Mem0's Table 2) |
+| `pr-zep-jhead` | 56.32 | SCORE_MOVES.printed |
+| `pr-zep-jdata` | 65.99 | SCORE_MOVES.printed |
+| `pr-zep-tok` | 3{,}911 | typed from the paper's own table |
+| `pr-langmem-f1` | 36.9 | SCORE_MOVES.printed (question-weighted from the printed categories) |
+| `pr-langmem-j` | 58.1 | SCORE_MOVES.printed (Mem0's Table 2) |
+| `pr-langmem-jhead` | 52.08 | SCORE_MOVES.printed |
+| `pr-langmem-jdata` | 58.11 | SCORE_MOVES.printed |
+| `pr-langmem-tok` | 127 | typed from the paper's own table |
+| `pr-openai-f1` | 31.9 | SCORE_MOVES.printed (question-weighted from the printed categories) |
+| `pr-openai-j` | 52.9 | SCORE_MOVES.printed (Mem0's Table 2) |
+| `pr-openai-jhead` | 51.10 | SCORE_MOVES.printed |
+| `pr-openai-jdata` | 52.90 | SCORE_MOVES.printed |
+| `pr-openai-tok` | 4{,}437 | typed from the paper's own table |
+| `pr-amemre-f1` | 30.0 | SCORE_MOVES.printed (question-weighted from the printed categories) |
+| `pr-amemre-j` | 48.4 | SCORE_MOVES.printed (Mem0's Table 2) |
+| `pr-amemre-jhead` | 38.95 | SCORE_MOVES.printed |
+| `pr-amemre-jdata` | 48.38 | SCORE_MOVES.printed |
+| `pr-amemre-tok` | 2{,}520 | typed from the paper's own table |
+| `pr-amem-f1` | 39.6 | SCORE_MOVES.printed (question-weighted from the printed categories) |
+| `pr-amem-tok` | 2{,}520 | typed from the paper's own table |
+| `pr-amemfull-f1` | 31.2 | SCORE_MOVES.printed (question-weighted from the printed categories) |
+| `pr-amemfull-tok` | 16{,}910 | typed from the paper's own table |
+| `pr-full-j` | 72.9 | Mem0's Table 2, full context |
+| `pr-full-tok` | 26{,}031 | Mem0's Table 2, full context |
+| `who-lme-assistant` | 10.7 | WHO_IS_ASKED |
+| `who-lme-marked` | 479 | WHO_IS_ASKED |
+| `wl-real-user` | 34 | WHO_IS_ASKED.words |
+| `wl-real-assistant` | 426 | WHO_IS_ASKED.words |
+| `wl-syn-user` | 127 | WHO_IS_ASKED.words |
+| `wl-syn-assistant` | 76 | WHO_IS_ASKED.words |
+| `wl-lme-user` | 42 | WHO_IS_ASKED.words |
+| `wl-lme-assistant` | 356 | WHO_IS_ASKED.words |
+| `wl-loco` | 20 | WHO_IS_ASKED.words |
+| `rl-real-400-n` | 632 | WHO_IS_ASKED.by_reply_length |
+| `rl-real-400-gap` | +17.1 | WHO_IS_ASKED.by_reply_length |
+| `rl-real-400-gapci` | [+10.9, +23.7] | WHO_IS_ASKED.by_reply_length |
+| `rl-real-400-found-ice` | 87.6 | WHO_IS_ASKED.by_reply_length |
+| `rl-real-400-ice` | 56.6 | WHO_IS_ASKED.by_reply_length |
+| `rl-real-400-found-vector` | 66.8 | WHO_IS_ASKED.by_reply_length |
+| `rl-real-400-vector` | 39.6 | WHO_IS_ASKED.by_reply_length |
+| `rl-real-800-n` | 347 | WHO_IS_ASKED.by_reply_length |
+| `rl-real-800-gap` | +22.2 | WHO_IS_ASKED.by_reply_length |
+| `rl-real-800-gapci` | [+13.4, +30.9] | WHO_IS_ASKED.by_reply_length |
+| `rl-real-800-found-ice` | 91.1 | WHO_IS_ASKED.by_reply_length |
+| `rl-real-800-ice` | 70.9 | WHO_IS_ASKED.by_reply_length |
+| `rl-real-800-found-vector` | 57.9 | WHO_IS_ASKED.by_reply_length |
+| `rl-real-800-vector` | 48.7 | WHO_IS_ASKED.by_reply_length |
+| `rl-real-150-n` | 116 | WHO_IS_ASKED.by_reply_length |
+| `rl-real-150-gap` | +12.9 | WHO_IS_ASKED.by_reply_length |
+| `rl-real-150-gapci` | [-0.9, +27.6] | WHO_IS_ASKED.by_reply_length |
+| `rl-real-150-found-ice` | 98.8 | WHO_IS_ASKED.by_reply_length |
+| `rl-real-150-ice` | 76.7 | WHO_IS_ASKED.by_reply_length |
+| `rl-real-150-found-vector` | 96.2 | WHO_IS_ASKED.by_reply_length |
+| `rl-real-150-vector` | 63.8 | WHO_IS_ASKED.by_reply_length |
+| `rl-real-0-n` | 28 | WHO_IS_ASKED.by_reply_length |
+| `rl-real-0-gap` | +28.6 | WHO_IS_ASKED.by_reply_length |
+| `rl-real-0-gapci` | [+0.0, +66.7] | WHO_IS_ASKED.by_reply_length |
+| `rl-real-0-found-ice` | 98.2 | WHO_IS_ASKED.by_reply_length |
+| `rl-real-0-ice` | 92.9 | WHO_IS_ASKED.by_reply_length |
+| `rl-real-0-found-vector` | 100.0 | WHO_IS_ASKED.by_reply_length |
+| `rl-real-0-vector` | 64.3 | WHO_IS_ASKED.by_reply_length |
+| `rl-six-400-n` | 485 | WHO_IS_ASKED.by_reply_length |
+| `rl-six-400-gap` | +14.4 | WHO_IS_ASKED.by_reply_length |
+| `rl-six-400-gapci` | [+7.3, +22.1] | WHO_IS_ASKED.by_reply_length |
+| `rl-six-400-found-ice` | 89.3 | WHO_IS_ASKED.by_reply_length |
+| `rl-six-400-ice` | 54.9 | WHO_IS_ASKED.by_reply_length |
+| `rl-six-400-found-vector` | 64.8 | WHO_IS_ASKED.by_reply_length |
+| `rl-six-400-vector` | 40.4 | WHO_IS_ASKED.by_reply_length |
+| `rl-six-800-n` | 123 | WHO_IS_ASKED.by_reply_length |
+| `rl-six-800-gap` | +27.6 | WHO_IS_ASKED.by_reply_length |
+| `rl-six-800-gapci` | [+14.5, +41.6] | WHO_IS_ASKED.by_reply_length |
+| `rl-six-800-found-ice` | 88.9 | WHO_IS_ASKED.by_reply_length |
+| `rl-six-800-ice` | 67.5 | WHO_IS_ASKED.by_reply_length |
+| `rl-six-800-found-vector` | 48.7 | WHO_IS_ASKED.by_reply_length |
+| `rl-six-800-vector` | 39.8 | WHO_IS_ASKED.by_reply_length |
+| `rl-six-150-n` | 100 | WHO_IS_ASKED.by_reply_length |
+| `rl-six-150-gap` | +14.0 | WHO_IS_ASKED.by_reply_length |
+| `rl-six-150-gapci` | [-1.1, +30.1] | WHO_IS_ASKED.by_reply_length |
+| `rl-six-150-found-ice` | 98.6 | WHO_IS_ASKED.by_reply_length |
+| `rl-six-150-ice` | 74.0 | WHO_IS_ASKED.by_reply_length |
+| `rl-six-150-found-vector` | 95.6 | WHO_IS_ASKED.by_reply_length |
+| `rl-six-150-vector` | 60.0 | WHO_IS_ASKED.by_reply_length |
+| `rl-six-0-n` | 24 | WHO_IS_ASKED.by_reply_length |
+| `rl-six-0-gap` | +33.3 | WHO_IS_ASKED.by_reply_length |
+| `rl-six-0-gapci` | [+0.0, +72.7] | WHO_IS_ASKED.by_reply_length |
+| `rl-six-0-found-ice` | 97.9 | WHO_IS_ASKED.by_reply_length |
+| `rl-six-0-ice` | 91.7 | WHO_IS_ASKED.by_reply_length |
+| `rl-six-0-found-vector` | 100.0 | WHO_IS_ASKED.by_reply_length |
+| `rl-six-0-vector` | 58.3 | WHO_IS_ASKED.by_reply_length |
+| `rl-syn-0-n` | 25 | WHO_IS_ASKED.by_reply_length |
+| `rl-syn-0-gap` | +0.0 | WHO_IS_ASKED.by_reply_length |
+| `rl-syn-0-gapci` | [+0.0, +0.0] | WHO_IS_ASKED.by_reply_length |
+| `rl-syn-0-found-ice` | 100.0 | WHO_IS_ASKED.by_reply_length |
+| `rl-syn-0-ice` | 100.0 | WHO_IS_ASKED.by_reply_length |
+| `rl-syn-0-found-vector` | 100.0 | WHO_IS_ASKED.by_reply_length |
+| `rl-syn-0-vector` | 100.0 | WHO_IS_ASKED.by_reply_length |
+| `rl-syn-150-n` | 117 | WHO_IS_ASKED.by_reply_length |
+| `rl-syn-150-gap` | -0.9 | WHO_IS_ASKED.by_reply_length |
+| `rl-syn-150-gapci` | [-5.1, +2.1] | WHO_IS_ASKED.by_reply_length |
+| `rl-syn-150-found-ice` | 98.3 | WHO_IS_ASKED.by_reply_length |
+| `rl-syn-150-ice` | 98.3 | WHO_IS_ASKED.by_reply_length |
+| `rl-syn-150-found-vector` | 99.2 | WHO_IS_ASKED.by_reply_length |
+| `rl-syn-150-vector` | 99.2 | WHO_IS_ASKED.by_reply_length |
+| `rl-syn-400-n` | 14 | WHO_IS_ASKED.by_reply_length |
+| `rl-syn-400-gap` | +0.0 | WHO_IS_ASKED.by_reply_length |
+| `rl-syn-400-gapci` | [+0.0, +0.0] | WHO_IS_ASKED.by_reply_length |
+| `rl-syn-400-found-ice` | 100.0 | WHO_IS_ASKED.by_reply_length |
+| `rl-syn-400-ice` | 100.0 | WHO_IS_ASKED.by_reply_length |
+| `rl-syn-400-found-vector` | 92.9 | WHO_IS_ASKED.by_reply_length |
+| `rl-syn-400-vector` | 100.0 | WHO_IS_ASKED.by_reply_length |
+| `lcv-time-undated` | 35.2 | ALL_RESULTS.official_checks.locomo_vector |
+| `lcv-rest-undated` | 71.9 | ALL_RESULTS.official_checks.locomo_vector |
+| `lcv-time-dated` | 71.0 | ALL_RESULTS.official_checks.locomo_vector |
+| `lcv-rest-dated` | 72.1 | ALL_RESULTS.official_checks.locomo_vector |
+| `lmev-time-undated` | 52.0 | ALL_RESULTS.official_checks.lme_vector |
+| `lmev-rest-undated` | 84.0 | ALL_RESULTS.official_checks.lme_vector |
+| `lmev-time-dated` | 92.0 | ALL_RESULTS.official_checks.lme_vector |
+| `lmev-time-n` | 25 | ALL_RESULTS.official_checks.lme_vector |
+| `lmev-rest-dated` | 89.3 | ALL_RESULTS.official_checks.lme_vector |
+| `ww-real-ice-n` | 713 | WHY_WRONG |
+| `ww-real-ice-all` | 64 | WHY_WRONG |
+| `ww-real-ice-part` | 24 | WHY_WRONG |
+| `ww-real-ice-none` | 12 | WHY_WRONG |
+| `ww-real-ice-old` | 61 | WHY_WRONG |
+| `ww-real-ice-oldasks` | 212 | WHY_WRONG |
+| `ww-real-ice-oldthere` | 57 | WHY_WRONG |
+| `ww-real-ice-lost` | 60 | WHY_WRONG |
+| `ww-real-ice-lostthere` | 39 | WHY_WRONG |
+| `ww-real-ice-lostfell` | 14 | WHY_WRONG |
+| `ww-real-vector-n` | 959 | WHY_WRONG |
+| `ww-real-vector-all` | 44 | WHY_WRONG |
+| `ww-real-vector-part` | 22 | WHY_WRONG |
+| `ww-real-vector-none` | 34 | WHY_WRONG |
+| `ww-real-vector-old` | 46 | WHY_WRONG |
+| `ww-real-vector-oldasks` | 212 | WHY_WRONG |
+| `ww-real-vector-oldthere` | 28 | WHY_WRONG |
+| `ww-real-vector-lost` | 36 | WHY_WRONG |
+| `ww-real-vector-lostthere` | 20 | WHY_WRONG |
+| `ww-real-vector-lostfell` | 9 | WHY_WRONG |
+| `ww-real-long-n` | 1,036 | WHY_WRONG |
+| `ww-real-long-all` | 33 | WHY_WRONG |
+| `ww-real-long-part` | 0 | WHY_WRONG |
+| `ww-real-long-none` | 67 | WHY_WRONG |
+| `ww-real-long-old` | 40 | WHY_WRONG |
+| `ww-real-long-oldasks` | 212 | WHY_WRONG |
+| `ww-real-long-oldthere` | 28 | WHY_WRONG |
+| `ww-real-long-lost` | 171 | WHY_WRONG |
+| `ww-real-long-lostthere` | 18 | WHY_WRONG |
+| `ww-real-long-lostfell` | 134 | WHY_WRONG |
+| `ww-real-mem0-n` | 265 | WHY_WRONG |
+| `ww-real-mem0-all` | 34 | WHY_WRONG |
+| `ww-real-mem0-part` | 29 | WHY_WRONG |
+| `ww-real-mem0-none` | 37 | WHY_WRONG |
+| `ww-real-mem0-old` | 8 | WHY_WRONG |
+| `ww-real-mem0-oldasks` | 31 | WHY_WRONG |
+| `ww-real-mem0-oldthere` | 4 | WHY_WRONG |
+| `ww-real-amem-n` | 191 | WHY_WRONG |
+| `ww-real-amem-all` | 14 | WHY_WRONG |
+| `ww-real-amem-part` | 28 | WHY_WRONG |
+| `ww-real-amem-none` | 58 | WHY_WRONG |
+| `ww-real-amem-old` | 3 | WHY_WRONG |
+| `ww-real-amem-oldasks` | 31 | WHY_WRONG |
+| `ww-real-amem-oldthere` | 1 | WHY_WRONG |
+| `ww-real-graphiti-n` | 292 | WHY_WRONG |
+| `ww-real-graphiti-all` | 33 | WHY_WRONG |
+| `ww-real-graphiti-part` | 18 | WHY_WRONG |
+| `ww-real-graphiti-none` | 48 | WHY_WRONG |
+| `ww-real-graphiti-old` | 7 | WHY_WRONG |
+| `ww-real-graphiti-oldasks` | 31 | WHY_WRONG |
+| `ww-real-graphiti-oldthere` | 3 | WHY_WRONG |
+| `ly-real-ice-asks` | 70 | WHY_WRONG.layers |
+| `ly-real-ice-both` | 51 | WHY_WRONG.layers |
+| `ly-real-ice-both-old` | 10 | WHY_WRONG.layers |
+| `ly-real-ice-new` | 10 | WHY_WRONG.layers |
+| `ly-real-ice-new-old` | 3 | WHY_WRONG.layers |
+| `ly-real-ice-old` | 4 | WHY_WRONG.layers |
+| `ly-real-ice-old-old` | 2 | WHY_WRONG.layers |
+| `ly-real-ice-neither` | 5 | WHY_WRONG.layers |
+| `ly-real-ice-neither-old` | 0 | WHY_WRONG.layers |
+| `ly-real-vector-asks` | 70 | WHY_WRONG.layers |
+| `ly-real-vector-both` | 28 | WHY_WRONG.layers |
+| `ly-real-vector-both-old` | 5 | WHY_WRONG.layers |
+| `ly-real-vector-new` | 12 | WHY_WRONG.layers |
+| `ly-real-vector-new-old` | 2 | WHY_WRONG.layers |
+| `ly-real-vector-old` | 13 | WHY_WRONG.layers |
+| `ly-real-vector-old-old` | 5 | WHY_WRONG.layers |
+| `ly-real-vector-neither` | 17 | WHY_WRONG.layers |
+| `ly-real-vector-neither-old` | 3 | WHY_WRONG.layers |
+| `ww-six-ice-n` | 470 | WHY_WRONG |
+| `ww-six-ice-all` | 68 | WHY_WRONG |
+| `ww-six-ice-part` | 21 | WHY_WRONG |
+| `ww-six-ice-none` | 11 | WHY_WRONG |
+| `ww-six-ice-old` | 46 | WHY_WRONG |
+| `ww-six-ice-oldasks` | 122 | WHY_WRONG |
+| `ww-six-ice-oldthere` | 44 | WHY_WRONG |
+| `ww-six-ice-lost` | 42 | WHY_WRONG |
+| `ww-six-ice-lostthere` | 26 | WHY_WRONG |
+| `ww-six-ice-lostfell` | 10 | WHY_WRONG |
+| `ww-six-vector-n` | 620 | WHY_WRONG |
+| `ww-six-vector-all` | 46 | WHY_WRONG |
+| `ww-six-vector-part` | 21 | WHY_WRONG |
+| `ww-six-vector-none` | 33 | WHY_WRONG |
+| `ww-six-vector-old` | 34 | WHY_WRONG |
+| `ww-six-vector-oldasks` | 122 | WHY_WRONG |
+| `ww-six-vector-oldthere` | 23 | WHY_WRONG |
+| `ww-six-vector-lost` | 19 | WHY_WRONG |
+| `ww-six-vector-lostthere` | 14 | WHY_WRONG |
+| `ww-six-vector-lostfell` | 2 | WHY_WRONG |
+| `ww-six-long-n` | 696 | WHY_WRONG |
+| `ww-six-long-all` | 30 | WHY_WRONG |
+| `ww-six-long-part` | 0 | WHY_WRONG |
+| `ww-six-long-none` | 70 | WHY_WRONG |
+| `ww-six-long-old` | 28 | WHY_WRONG |
+| `ww-six-long-oldasks` | 122 | WHY_WRONG |
+| `ww-six-long-oldthere` | 22 | WHY_WRONG |
+| `ww-six-long-lost` | 117 | WHY_WRONG |
+| `ww-six-long-lostthere` | 9 | WHY_WRONG |
+| `ww-six-long-lostfell` | 97 | WHY_WRONG |
+| `ly-six-ice-asks` | 26 | WHY_WRONG.layers |
+| `ly-six-ice-both` | 15 | WHY_WRONG.layers |
+| `ly-six-ice-both-old` | 4 | WHY_WRONG.layers |
+| `ly-six-ice-new` | 6 | WHY_WRONG.layers |
+| `ly-six-ice-new-old` | 1 | WHY_WRONG.layers |
+| `ly-six-ice-old` | 0 | WHY_WRONG.layers |
+| `ly-six-ice-old-old` | 0 | WHY_WRONG.layers |
+| `ly-six-ice-neither` | 5 | WHY_WRONG.layers |
+| `ly-six-ice-neither-old` | 0 | WHY_WRONG.layers |
+| `ly-six-vector-asks` | 26 | WHY_WRONG.layers |
+| `ly-six-vector-both` | 10 | WHY_WRONG.layers |
+| `ly-six-vector-both-old` | 1 | WHY_WRONG.layers |
+| `ly-six-vector-new` | 4 | WHY_WRONG.layers |
+| `ly-six-vector-new-old` | 2 | WHY_WRONG.layers |
+| `ly-six-vector-old` | 6 | WHY_WRONG.layers |
+| `ly-six-vector-old-old` | 2 | WHY_WRONG.layers |
+| `ly-six-vector-neither` | 6 | WHY_WRONG.layers |
+| `ly-six-vector-neither-old` | 0 | WHY_WRONG.layers |
+| `ww-priv-ice-n` | 243 | WHY_WRONG |
+| `ww-priv-ice-all` | 56 | WHY_WRONG |
+| `ww-priv-ice-part` | 31 | WHY_WRONG |
+| `ww-priv-ice-none` | 13 | WHY_WRONG |
+| `ww-priv-ice-old` | 15 | WHY_WRONG |
+| `ww-priv-ice-oldasks` | 90 | WHY_WRONG |
+| `ww-priv-ice-oldthere` | 13 | WHY_WRONG |
+| `ww-priv-ice-lost` | 18 | WHY_WRONG |
+| `ww-priv-ice-lostthere` | 13 | WHY_WRONG |
+| `ww-priv-ice-lostfell` | 4 | WHY_WRONG |
+| `ww-priv-vector-n` | 339 | WHY_WRONG |
+| `ww-priv-vector-all` | 40 | WHY_WRONG |
+| `ww-priv-vector-part` | 24 | WHY_WRONG |
+| `ww-priv-vector-none` | 37 | WHY_WRONG |
+| `ww-priv-vector-old` | 12 | WHY_WRONG |
+| `ww-priv-vector-oldasks` | 90 | WHY_WRONG |
+| `ww-priv-vector-oldthere` | 5 | WHY_WRONG |
+| `ww-priv-vector-lost` | 17 | WHY_WRONG |
+| `ww-priv-vector-lostthere` | 6 | WHY_WRONG |
+| `ww-priv-vector-lostfell` | 7 | WHY_WRONG |
+| `ww-priv-long-n` | 340 | WHY_WRONG |
+| `ww-priv-long-all` | 39 | WHY_WRONG |
+| `ww-priv-long-part` | 0 | WHY_WRONG |
+| `ww-priv-long-none` | 61 | WHY_WRONG |
+| `ww-priv-long-old` | 12 | WHY_WRONG |
+| `ww-priv-long-oldasks` | 90 | WHY_WRONG |
+| `ww-priv-long-oldthere` | 6 | WHY_WRONG |
+| `ww-priv-long-lost` | 54 | WHY_WRONG |
+| `ww-priv-long-lostthere` | 9 | WHY_WRONG |
+| `ww-priv-long-lostfell` | 37 | WHY_WRONG |
+| `ww-priv-mem0-n` | 565 | WHY_WRONG |
+| `ww-priv-mem0-all` | 35 | WHY_WRONG |
+| `ww-priv-mem0-part` | 27 | WHY_WRONG |
+| `ww-priv-mem0-none` | 37 | WHY_WRONG |
+| `ww-priv-mem0-old` | 21 | WHY_WRONG |
+| `ww-priv-mem0-oldasks` | 90 | WHY_WRONG |
+| `ww-priv-mem0-oldthere` | 8 | WHY_WRONG |
+| `ww-priv-mem0-lost` | 3 | WHY_WRONG |
+| `ww-priv-mem0-lostthere` | 2 | WHY_WRONG |
+| `ww-priv-mem0-lostfell` | 0 | WHY_WRONG |
+| `ww-priv-amem-n` | 191 | WHY_WRONG |
+| `ww-priv-amem-all` | 14 | WHY_WRONG |
+| `ww-priv-amem-part` | 28 | WHY_WRONG |
+| `ww-priv-amem-none` | 58 | WHY_WRONG |
+| `ww-priv-amem-old` | 3 | WHY_WRONG |
+| `ww-priv-amem-oldasks` | 31 | WHY_WRONG |
+| `ww-priv-amem-oldthere` | 1 | WHY_WRONG |
+| `ww-priv-graphiti-n` | 292 | WHY_WRONG |
+| `ww-priv-graphiti-all` | 33 | WHY_WRONG |
+| `ww-priv-graphiti-part` | 18 | WHY_WRONG |
+| `ww-priv-graphiti-none` | 48 | WHY_WRONG |
+| `ww-priv-graphiti-old` | 7 | WHY_WRONG |
+| `ww-priv-graphiti-oldasks` | 31 | WHY_WRONG |
+| `ww-priv-graphiti-oldthere` | 3 | WHY_WRONG |
+| `ly-priv-ice-asks` | 44 | WHY_WRONG.layers |
+| `ly-priv-ice-both` | 36 | WHY_WRONG.layers |
+| `ly-priv-ice-both-old` | 6 | WHY_WRONG.layers |
+| `ly-priv-ice-new` | 4 | WHY_WRONG.layers |
+| `ly-priv-ice-new-old` | 2 | WHY_WRONG.layers |
+| `ly-priv-ice-old` | 4 | WHY_WRONG.layers |
+| `ly-priv-ice-old-old` | 2 | WHY_WRONG.layers |
+| `ly-priv-ice-neither` | 0 | WHY_WRONG.layers |
+| `ly-priv-ice-neither-old` | 0 | WHY_WRONG.layers |
+| `ly-priv-vector-asks` | 44 | WHY_WRONG.layers |
+| `ly-priv-vector-both` | 18 | WHY_WRONG.layers |
+| `ly-priv-vector-both-old` | 4 | WHY_WRONG.layers |
+| `ly-priv-vector-new` | 8 | WHY_WRONG.layers |
+| `ly-priv-vector-new-old` | 0 | WHY_WRONG.layers |
+| `ly-priv-vector-old` | 7 | WHY_WRONG.layers |
+| `ly-priv-vector-old-old` | 3 | WHY_WRONG.layers |
+| `ly-priv-vector-neither` | 11 | WHY_WRONG.layers |
+| `ly-priv-vector-neither-old` | 3 | WHY_WRONG.layers |
+| `ww-syn-ice-n` | 191 | WHY_WRONG |
+| `ww-syn-ice-all` | 70 | WHY_WRONG |
+| `ww-syn-ice-part` | 0 | WHY_WRONG |
+| `ww-syn-ice-none` | 30 | WHY_WRONG |
+| `ww-syn-ice-old` | 15 | WHY_WRONG |
+| `ww-syn-ice-oldasks` | 415 | WHY_WRONG |
+| `ww-syn-ice-oldthere` | 12 | WHY_WRONG |
+| `ww-syn-ice-lost` | 35 | WHY_WRONG |
+| `ww-syn-ice-lostthere` | 20 | WHY_WRONG |
+| `ww-syn-ice-lostfell` | 11 | WHY_WRONG |
+| `ww-syn-vector-n` | 146 | WHY_WRONG |
+| `ww-syn-vector-all` | 84 | WHY_WRONG |
+| `ww-syn-vector-part` | 0 | WHY_WRONG |
+| `ww-syn-vector-none` | 16 | WHY_WRONG |
+| `ww-syn-vector-old` | 10 | WHY_WRONG |
+| `ww-syn-vector-oldasks` | 416 | WHY_WRONG |
+| `ww-syn-vector-oldthere` | 10 | WHY_WRONG |
+| `ww-syn-vector-lost` | 22 | WHY_WRONG |
+| `ww-syn-vector-lostthere` | 20 | WHY_WRONG |
+| `ww-syn-vector-lostfell` | 2 | WHY_WRONG |
+| `ww-syn-long-n` | 287 | WHY_WRONG |
+| `ww-syn-long-all` | 55 | WHY_WRONG |
+| `ww-syn-long-part` | 0 | WHY_WRONG |
+| `ww-syn-long-none` | 45 | WHY_WRONG |
+| `ww-syn-long-old` | 7 | WHY_WRONG |
+| `ww-syn-long-oldasks` | 413 | WHY_WRONG |
+| `ww-syn-long-oldthere` | 7 | WHY_WRONG |
+| `ww-syn-long-lost` | 95 | WHY_WRONG |
+| `ww-syn-long-lostthere` | 48 | WHY_WRONG |
+| `ww-syn-long-lostfell` | 46 | WHY_WRONG |
+| `ww-syn-mem0-n` | 202 | WHY_WRONG |
+| `ww-syn-mem0-all` | 39 | WHY_WRONG |
+| `ww-syn-mem0-part` | 0 | WHY_WRONG |
+| `ww-syn-mem0-none` | 61 | WHY_WRONG |
+| `ww-syn-mem0-old` | 22 | WHY_WRONG |
+| `ww-syn-mem0-oldasks` | 157 | WHY_WRONG |
+| `ww-syn-mem0-oldthere` | 3 | WHY_WRONG |
+| `ww-syn-amem-n` | 154 | WHY_WRONG |
+| `ww-syn-amem-all` | 21 | WHY_WRONG |
+| `ww-syn-amem-part` | 0 | WHY_WRONG |
+| `ww-syn-amem-none` | 79 | WHY_WRONG |
+| `ww-syn-amem-old` | 19 | WHY_WRONG |
+| `ww-syn-amem-oldasks` | 157 | WHY_WRONG |
+| `ww-syn-amem-oldthere` | 1 | WHY_WRONG |
+| `ww-syn-graphiti-n` | 329 | WHY_WRONG |
+| `ww-syn-graphiti-all` | 37 | WHY_WRONG |
+| `ww-syn-graphiti-part` | 0 | WHY_WRONG |
+| `ww-syn-graphiti-none` | 63 | WHY_WRONG |
+| `ww-syn-graphiti-old` | 11 | WHY_WRONG |
+| `ww-syn-graphiti-oldasks` | 157 | WHY_WRONG |
+| `ww-syn-graphiti-oldthere` | 3 | WHY_WRONG |
+| `ly-syn-ice-asks` | 415 | WHY_WRONG.layers |
+| `ly-syn-ice-both` | 372 | WHY_WRONG.layers |
+| `ly-syn-ice-both-old` | 12 | WHY_WRONG.layers |
+| `ly-syn-ice-new` | 9 | WHY_WRONG.layers |
+| `ly-syn-ice-new-old` | 0 | WHY_WRONG.layers |
+| `ly-syn-ice-old` | 28 | WHY_WRONG.layers |
+| `ly-syn-ice-old-old` | 2 | WHY_WRONG.layers |
+| `ly-syn-ice-neither` | 6 | WHY_WRONG.layers |
+| `ly-syn-ice-neither-old` | 1 | WHY_WRONG.layers |
+| `ly-syn-vector-asks` | 416 | WHY_WRONG.layers |
+| `ly-syn-vector-both` | 390 | WHY_WRONG.layers |
+| `ly-syn-vector-both-old` | 9 | WHY_WRONG.layers |
+| `ly-syn-vector-new` | 3 | WHY_WRONG.layers |
+| `ly-syn-vector-new-old` | 1 | WHY_WRONG.layers |
+| `ly-syn-vector-old` | 22 | WHY_WRONG.layers |
+| `ly-syn-vector-old-old` | 0 | WHY_WRONG.layers |
+| `ly-syn-vector-neither` | 1 | WHY_WRONG.layers |
+| `ly-syn-vector-neither-old` | 0 | WHY_WRONG.layers |
+| `ww-real-three-old` | 147 | WHY_WRONG |
+| `ww-real-three-oldthere` | 113 | WHY_WRONG |
+| `ww-syn-three-old` | 32 | WHY_WRONG |
+| `ww-syn-three-oldthere` | 29 | WHY_WRONG |
+| `pr-cat-single` | 841 | LoCoMo's data file, category 4: questions |
+| `pr-cat-multi` | 282 | LoCoMo's data file, category 1: questions |
+| `pr-cat-single-turns` | 1.1 | LoCoMo's data file, category 4: evidence turns a question |
+| `pr-cat-multi-turns` | 3.1 | LoCoMo's data file, category 1: evidence turns a question |
+| `vl-real-25` | -8.3 | SCORE_MOVES.vector_long |
+| `vl-real-25-ci` | [-16.7, +0.0] | SCORE_MOVES.vector_long |
+| `vl-real-100` | +36.5 | SCORE_MOVES.vector_long |
+| `vl-real-100-ci` | [+26.0, +46.9] | SCORE_MOVES.vector_long |
+| `vl-real-in` | -15.1 | SCORE_MOVES.vector_long |
+| `vl-real-in-ci` | [-19.3, -11.1] | SCORE_MOVES.vector_long |
+| `vl-real-out` | +31.1 | SCORE_MOVES.vector_long |
+| `vl-real-out-ci` | [+25.7, +36.6] | SCORE_MOVES.vector_long |

@@ -88,3 +88,13 @@ Not yet verified (inherited from paper 1; verify before citing): every other pap
 Not matched with ICE's: its 100 of the 500 questions, LongMemEval's own step-by-step reader prompt, official GPT-4o judge.
 
 **WildChat** (`zhao2024wildchat`), read 2026-12-16 from the arXiv record 2405.01470 (title, six authors, "accepted by ICLR 2024") and the dataset cards of allenai/WildChat-1M and -4.8M (licence odc-by).
+
+**Added for paper 3's reframe, read 2026-12-16** (titles and authors from the arXiv abstract pages; the quoted claim from the place named):
+- `zheng2025sumer` 2511.21726: appendix on categories: mismatch between LoCoMo's paper and the category IDs of its released code; its mapping is 1 multi-hop, 2 temporal, 3 open-domain, 4 single-hop (HTML).
+- `hu2026opbench` 2601.13722: over-personalisation is widespread once memory is added (abstract).
+- `xiao2026alpsbench` 2603.26680: 2,500 sequences curated from WildChat; synthetic dialogues show a distribution gap (abstract).
+- `shao2026stored` 2605.07313: evidence held fixed while irrelevant sessions are added; LongMemEval and LoCoMo (abstract).
+- `bao2026rawrag` 2610.30755: Raw-RAG first in six of seven benchmark-model settings (abstract).
+- `pakhomov2025convomem` 2511.10523: "assistant recall" among its categories (abstract).
+- `chhikara2025mem0`, `xu2025amem`, `rasmussen2025zep`: what each tests. Mem0: LoCoMo only. A-Mem: LoCoMo, DialSim. Zep: DMR, LongMemEval-S (63.8 against 55.4 whole history, GPT-4o-mini). LoCoMo tokens: Mem0's Table 2, A-Mem's Table 1.
+- `guo2026tmem` 2606.15405: Zep 59.22 (PDF, table of LoCoMo results).
