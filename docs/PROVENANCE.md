@@ -10234,3 +10234,8 @@ judge for the missing parts.
   McNemar p 0.18 (at 2,000 tokens 7 and 18, p 0.043). LoCoMo at 2,000 tokens, ICE minus dated vector +5.8 J [+4.2, +7.3], ten conversations resampled whole.
 - `experiments/final/sca_union.py`: the mechanical claim rule (ALL_RESULTS D3b's) on every answer of the combined table, about 23,000 flags, local models only. `results/SCA_UNION.md`. On the six
   people ICE minus dated vector is +3.9 [+0.9, +6.9] with every flag believed, +9.0 [+5.1, +12.8] estimated, +10.2 with none. The labels behind the estimate come from the older histories.
+- `experiments/final/human_sample.py agree-six`: the hand check of the six people's answers (revision 36), done 2026-12-16. Two people, the same 60 answers (20 each of ICE, dated vector, dated long
+  context; 21 never-said), blind. With the judge on correct or not: 55 of 60 (kappa 0.83) and 54 of 59 (0.82); with each other 51 of 59. Counts called correct, judge / grader 1 / grader 2: ICE
+  13 / 13 / 14, vector 11 / 10 / 11, long 11 / 11 / 13. `results/HUMAN_SIX.json` (counts only). Of 56 claims the check called invented, 22 and 20 (of 28 decided) are stated.
+- `sca_union.py` now also estimates SCA on the six from these labels: ICE minus dated vector +5.3 [+2.1, +8.5] and +7.1 [+3.6, +10.5], against +9.0 with the older histories' labels, which made the
+  flags look more often wrong than they are here. The floor and the ceiling are unchanged.

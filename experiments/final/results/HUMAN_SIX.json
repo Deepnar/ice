@@ -1,0 +1,134 @@
+{
+ "grader_1": {
+  "graded": 60,
+  "left": 0,
+  "vs_judge": {
+   "n": 60,
+   "agreement": 0.9167,
+   "agreement_ci95": [
+    0.85,
+    0.9833
+   ],
+   "kappa": 0.8295,
+   "kappa_ci95": [
+    0.6747,
+    0.9655
+   ]
+  },
+  "judge_by_person": {
+   "correct": {
+    "correct": 32,
+    "partial": 2,
+    "incorrect": 1
+   },
+   "partial": {
+    "correct": 0,
+    "partial": 8,
+    "incorrect": 0
+   },
+   "incorrect": {
+    "correct": 2,
+    "partial": 1,
+    "incorrect": 14
+   }
+  },
+  "claims_called_invented": {
+   "stated": 22,
+   "not_stated": 34,
+   "cant_tell": 0
+  },
+  "claims_accepted": {
+   "stated": 96,
+   "not_stated": 23,
+   "cant_tell": 0
+  }
+ },
+ "grader_2": {
+  "graded": 59,
+  "left": 1,
+  "vs_judge": {
+   "n": 59,
+   "agreement": 0.9153,
+   "agreement_ci95": [
+    0.8475,
+    0.9831
+   ],
+   "kappa": 0.8209,
+   "kappa_ci95": [
+    0.6563,
+    0.9626
+   ]
+  },
+  "judge_by_person": {
+   "correct": {
+    "correct": 34,
+    "partial": 0,
+    "incorrect": 1
+   },
+   "partial": {
+    "correct": 4,
+    "partial": 4,
+    "incorrect": 0
+   },
+   "incorrect": {
+    "correct": 0,
+    "partial": 11,
+    "incorrect": 5
+   }
+  },
+  "claims_called_invented": {
+   "stated": 20,
+   "not_stated": 8,
+   "cant_tell": 28
+  },
+  "claims_accepted": {
+   "stated": 88,
+   "not_stated": 6,
+   "cant_tell": 25
+  }
+ },
+ "graders_agree": {
+  "n": 59,
+  "agreement": 0.8644,
+  "agreement_ci95": [
+   0.7627,
+   0.9492
+  ],
+  "kappa": 0.7163,
+  "kappa_ci95": [
+   0.5179,
+   0.8854
+  ]
+ },
+ "correct_by_system": {
+  "full_default": {
+   "n": 20,
+   "judge": 13,
+   "grader_1": 13,
+   "grader_2": 14
+  },
+  "bare_dated": {
+   "n": 20,
+   "judge": 11,
+   "grader_1": 10,
+   "grader_2": 11
+  },
+  "long_dated": {
+   "n": 20,
+   "judge": 11,
+   "grader_1": 11,
+   "grader_2": 13
+  }
+ },
+ "never_said": {
+  "n": 21,
+  "grader_1_with_judge": 19,
+  "grader_2_with_judge": 21
+ },
+ "flags": {
+  "n": 56,
+  "stated_by_both": 16,
+  "stated_by_any": 26,
+  "not_stated_by_both": 6
+ }
+}

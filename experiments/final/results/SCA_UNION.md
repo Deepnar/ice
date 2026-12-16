@@ -101,3 +101,12 @@ Estimate: a flag the safe rule clears is real with P = 0.042, one it keeps with 
 | vector | +1.2 [-0.6, +2.9] | +1.7 [-0.2, +3.6] | +3.6 [+2.1, +5.2] | +4.1 [+2.4, +5.9] |
 | long context | +8.9 [+7.2, +10.5] | +9.6 [+7.8, +11.4] | +10.1 [+8.6, +11.6] | +9.1 [+7.5, +10.8] |
 
+## six people, the estimate with their own labels
+
+Each grader's decided labels on the six people's flags; cant_tell is left out. The graders saw the closest passages, not the whole chat, so
+not_stated can also mean not shown.
+
+| labels | flags decided | P real, cleared | P real, kept | ICE | vector | long context | ICE minus vector | ICE minus long |
+|---|---|---|---|---|---|---|---|---|
+| grader-1 | 56 | 0.525 | 0.6447 | 28.1 | 22.7 | 16.0 | +5.3 [+2.1, +8.5] | +11.9 [+9.4, +14.4] |
+| grader-2 | 28 | 0.2333 | 0.3667 | 39.2 | 31.9 | 24.4 | +7.1 [+3.6, +10.5] | +14.6 [+12.0, +17.2] |

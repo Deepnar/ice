@@ -471,6 +471,23 @@ def read_six(path):
                            claims={str(n): clean(c.get("YOUR_ANSWER")) for n, c in enumerate(it["claims"])}) for it in data["items"]}
 
 
+def six_summary(key, people, out):
+    """The tracked record: counts and agreement only, no text. `stated_by_both` needs both graders to find the claim."""
+    correct = lambda v: v == "correct"
+    res = {g: {x: r[x] for x in ("graded", "left", "vs_judge", "judge_by_person", "claims_called_invented", "claims_accepted")} for g, r in out.items() if g != "grader_1_vs_grader_2"}
+    res["graders_agree"] = out.get("grader_1_vs_grader_2")
+    res["correct_by_system"] = {c: dict(n=len(ks), judge=sum(correct(key[i]["judge_grade"]) for i in ks),
+                                        **{f"grader_{n}": sum(correct((p.get(i) or {}).get("grade")) for i in ks) for n, p in enumerate(people, 1)})
+                                for c in SIX_CONDITIONS for ks in [[i for i in key if key[i]["condition"] == c]]}
+    never = [i for i in key if key[i]["stratum"] == "never_said"]
+    res["never_said"] = dict(n=len(never), **{f"grader_{n}_with_judge": sum(correct(p[i]["grade"]) == correct(key[i]["judge_grade"]) for i in never)
+                                              for n, p in enumerate(people, 1)})
+    both = [[(p[i].get("claims") or {}).get(str(c)) for p in people] for i in key for c, v in enumerate(key[i]["claim_verdicts"]) if v == "confirmed_invented"]
+    res["flags"] = dict(n=len(both), stated_by_both=sum(all(x == "stated" for x in b) for b in both), stated_by_any=sum("stated" in b for b in both),
+                        not_stated_by_both=sum(all(x == "not_stated" for x in b) for b in both))
+    return res
+
+
 def agree_six(paths):
     """Each grader against the judge, the two graders against each other, and the claim flags people find stated."""
     key = json.loads((SIX_OUT / "key.json").read_text())
@@ -493,6 +510,7 @@ def agree_six(paths):
         both = [i for i in key if all(grade(p, i) in GRADES for p in people)]
         out["grader_1_vs_grader_2"] = summarise([tuple(correct(grade(p, i)) for p in people) for i in both])
     (SIX_OUT / "agreement.json").write_text(json.dumps(out, indent=1) + "\n")
+    (Path(__file__).parent / "results" / "HUMAN_SIX.json").write_text(json.dumps(six_summary(key, people, out), indent=1) + "\n")
     print(json.dumps(out, indent=1))
 
 

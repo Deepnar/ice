@@ -9,7 +9,8 @@ four points on the private histories (revision 36 promises the rule before any s
   core      no flag real (right and current, the ceiling)      pairs  flags cleared by shared word pairs
   estimate  each flag real with the labels' probability for its kind, so an answer counts the product of (1 - p)
 
-The labels come from the human sample of FINAL's answers (synthetic and private); none is from the six yet.
+The labels come from the human sample of FINAL's answers (synthetic and private). The six people's own labels (human_sample.py agree-six) give a
+second estimate for them, printed apart as six_own_labels.
 
     uv run --no-sync python experiments/final/sca_union.py      features cached beside sca_mechanical's; no cloud call
 writes experiments/final/results/SCA_UNION.{json,md}
@@ -77,6 +78,27 @@ def scored(histories, by, p):
     return out
 
 
+def six_labels(feats):
+    """{grader: [(feature row, label)]}: each grader's labels on the six people's flags (human_sample.py agree-six)."""
+    from experiments.final.human_sample import SIX_OUT, read_six
+    by, key, out = {(f["dir"], f["claim"], f["cp"]): f for f in feats.values()}, json.loads((SIX_OUT / "key.json").read_text()), {}
+    shown = {it["id"]: it for it in json.loads((SIX_OUT / "grader-1.json").read_text())["items"]}
+    for who in ("grader-1", "grader-2"):
+        path = SIX_OUT / f"{who}-verdicts.json"
+        if not path.exists():
+            return {}
+        filled, out[who] = read_six(path), []
+        for i, k in key.items():
+            for n, v in enumerate(k["claim_verdicts"]):
+                lab = (filled[i].get("claims") or {}).get(str(n))
+                if v == "confirmed_invented" and lab in ("stated", "not_stated"):
+                    f = by.get((f"grade-real-{k['history']}", shown[i]["claims"][n]["claim"], int(M.CHECKPOINT.search(k["key"]).group(1))))
+                    if f is None:
+                        raise SystemExit(f"{i} claim {n}: no feature row")
+                    out[who].append((f, lab))
+    return out
+
+
 def table(obs, keys):
     res = {}
     for s in U.SYSTEMS:
@@ -103,6 +125,13 @@ def markdown(res):
                 d = lambda x: "—" if not x or not x["ci95"] else f"{100 * x['diff']:+.1f} [{100 * x['ci95'][0]:+.1f}, {100 * x['ci95'][1]:+.1f}]"
                 lines.append(f"| {s} | " + " | ".join(d(r["ice_minus"][x]) for x in ("judged", "safe", "estimate", "core")) + " |")
         lines.append("")
+    if res["six_own_labels"]:
+        lines += ["## six people, the estimate with their own labels", "", "Each grader's decided labels on the six people's flags; cant_tell is left out. The graders saw the closest passages, not the whole chat, so",
+                  "not_stated can also mean not shown.", "", "| labels | flags decided | P real, cleared | P real, kept | ICE | vector | long context | ICE minus vector | ICE minus long |", "|---|---|---|---|---|---|---|---|---|"]
+        for who, r in res["six_own_labels"].items():
+            t, g = r["systems"], lambda s: "{:+.1f} [{:+.1f}, {:+.1f}]".format(*[100 * x for x in (t[s]["ice_minus"]["estimate"]["diff"], *t[s]["ice_minus"]["estimate"]["ci95"])])
+            lines.append(f"| {who} | {r['labelled']} | {r['p_real']['cleared']} | {r['p_real']['kept']} | " + " | ".join(pc(t[s]["estimate"]) for s in ("ICE", "vector", "long context"))
+                         + f" | {g('vector')} | {g('long context')} |")
     return "\n".join(lines) + "\n"
 
 
@@ -121,6 +150,12 @@ def main():
     for name, hs in groups.items():
         obs = per.get(name) or {k: v for n in U.SUITES for k, v in per[n].items() if k[1].split("|")[0] in hs and k[0] in U.LED}
         res["suites"][name] = table(obs, sorted({k for _, k in obs}))
+    res["six_own_labels"] = {}
+    for who, labs in six_labels(feats).items():
+        q = M.p_real(labs)
+        obs = scored(U.REAL, feats, q)
+        res["six_own_labels"][who] = dict(labelled=len(labs), p_real={"cleared": round(q[True], 4), "kept": round(q[False], 4)},
+                                          systems=table(obs, sorted({k for _, k in obs})))
     (U.OUT / "SCA_UNION.json").write_text(json.dumps(res, indent=1) + "\n")
     (U.OUT / "SCA_UNION.md").write_text(markdown(res))
     print(markdown(res))

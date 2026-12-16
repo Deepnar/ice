@@ -1115,5 +1115,241 @@
     }
    }
   }
+ },
+ "six_own_labels": {
+  "grader-1": {
+   "labelled": 56,
+   "p_real": {
+    "cleared": 0.525,
+    "kept": 0.6447
+   },
+   "systems": {
+    "ICE": {
+     "observations": 1387,
+     "judged": 0.1882,
+     "safe": 0.2581,
+     "pairs": 0.2617,
+     "core": 0.6107,
+     "estimate": 0.2809
+    },
+    "vector": {
+     "observations": 1388,
+     "judged": 0.1491,
+     "safe": 0.2118,
+     "pairs": 0.214,
+     "core": 0.5072,
+     "estimate": 0.2274,
+     "ice_minus": {
+      "judged": {
+       "pairs": 1385,
+       "families": 442,
+       "diff": 0.039,
+       "ci95": [
+        0.0088,
+        0.0686
+       ],
+       "p": 0.0108
+      },
+      "safe": {
+       "pairs": 1385,
+       "families": 442,
+       "diff": 0.0462,
+       "ci95": [
+        0.0098,
+        0.0824
+       ],
+       "p": 0.014
+      },
+      "estimate": {
+       "pairs": 1385,
+       "families": 442,
+       "diff": 0.0529,
+       "ci95": [
+        0.0206,
+        0.0848
+       ],
+       "p": 0.0011
+      },
+      "core": {
+       "pairs": 1385,
+       "families": 442,
+       "diff": 0.1018,
+       "ci95": [
+        0.0598,
+        0.1438
+       ],
+       "p": 0.0001
+      }
+     }
+    },
+    "long context": {
+     "observations": 1388,
+     "judged": 0.1016,
+     "safe": 0.1419,
+     "pairs": 0.1477,
+     "core": 0.4488,
+     "estimate": 0.1601,
+     "ice_minus": {
+      "judged": {
+       "pairs": 1385,
+       "families": 442,
+       "diff": 0.0852,
+       "ci95": [
+        0.0602,
+        0.11
+       ],
+       "p": 0.0001
+      },
+      "safe": {
+       "pairs": 1385,
+       "families": 442,
+       "diff": 0.1148,
+       "ci95": [
+        0.0838,
+        0.1444
+       ],
+       "p": 0.0001
+      },
+      "estimate": {
+       "pairs": 1385,
+       "families": 442,
+       "diff": 0.1195,
+       "ci95": [
+        0.0943,
+        0.1441
+       ],
+       "p": 0.0001
+      },
+      "core": {
+       "pairs": 1385,
+       "families": 442,
+       "diff": 0.1603,
+       "ci95": [
+        0.1253,
+        0.1952
+       ],
+       "p": 0.0001
+      }
+     }
+    }
+   }
+  },
+  "grader-2": {
+   "labelled": 28,
+   "p_real": {
+    "cleared": 0.2333,
+    "kept": 0.3667
+   },
+   "systems": {
+    "ICE": {
+     "observations": 1387,
+     "judged": 0.1882,
+     "safe": 0.2581,
+     "pairs": 0.2617,
+     "core": 0.6107,
+     "estimate": 0.3916
+    },
+    "vector": {
+     "observations": 1388,
+     "judged": 0.1491,
+     "safe": 0.2118,
+     "pairs": 0.214,
+     "core": 0.5072,
+     "estimate": 0.3194,
+     "ice_minus": {
+      "judged": {
+       "pairs": 1385,
+       "families": 442,
+       "diff": 0.039,
+       "ci95": [
+        0.0088,
+        0.0686
+       ],
+       "p": 0.0108
+      },
+      "safe": {
+       "pairs": 1385,
+       "families": 442,
+       "diff": 0.0462,
+       "ci95": [
+        0.0098,
+        0.0824
+       ],
+       "p": 0.014
+      },
+      "estimate": {
+       "pairs": 1385,
+       "families": 442,
+       "diff": 0.0712,
+       "ci95": [
+        0.0357,
+        0.1052
+       ],
+       "p": 0.0001
+      },
+      "core": {
+       "pairs": 1385,
+       "families": 442,
+       "diff": 0.1018,
+       "ci95": [
+        0.0598,
+        0.1438
+       ],
+       "p": 0.0001
+      }
+     }
+    },
+    "long context": {
+     "observations": 1388,
+     "judged": 0.1016,
+     "safe": 0.1419,
+     "pairs": 0.1477,
+     "core": 0.4488,
+     "estimate": 0.2439,
+     "ice_minus": {
+      "judged": {
+       "pairs": 1385,
+       "families": 442,
+       "diff": 0.0852,
+       "ci95": [
+        0.0602,
+        0.11
+       ],
+       "p": 0.0001
+      },
+      "safe": {
+       "pairs": 1385,
+       "families": 442,
+       "diff": 0.1148,
+       "ci95": [
+        0.0838,
+        0.1444
+       ],
+       "p": 0.0001
+      },
+      "estimate": {
+       "pairs": 1385,
+       "families": 442,
+       "diff": 0.1463,
+       "ci95": [
+        0.1198,
+        0.1718
+       ],
+       "p": 0.0001
+      },
+      "core": {
+       "pairs": 1385,
+       "families": 442,
+       "diff": 0.1603,
+       "ci95": [
+        0.1253,
+        0.1952
+       ],
+       "p": 0.0001
+      }
+     }
+    }
+   }
+  }
  }
 }
