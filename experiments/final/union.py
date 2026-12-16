@@ -42,6 +42,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
+from experiments.final.key_dates import wrong_month_keys  # noqa: E402
+
 FINAL, Z4 = ROOT / "logs/final-run-main", ROOT / "logs/z4-run-main"
 FP = ROOT / "logs/final-fourpoint"
 OUT = ROOT / "experiments/final/results"
@@ -297,6 +299,29 @@ def leave_one_out(obs, facts, histories):
     return out
 
 
+def after_change(obs, facts):
+    """What each system answers the first time a question is asked after its answer changed: {cut: {system: counts}}.
+    Asks about a past month whose key had moved on are left out (key_dates.py: there the old value is the right answer).
+    current = right now; old = gives the replaced value as current; neither = wrong some other way. "every question" has the
+    systems asked everything; "asked of every system" only the asks the memory systems were graded on too."""
+    first, wrong = {}, wrong_month_keys()
+    for k in facts:
+        if facts[k].get("updated") and k not in wrong:
+            turn = int(ID.match(k.split("|", 1)[1]).group(2))
+            if family(k) not in first or turn < first[family(k)][0]:
+                first[family(k)] = (turn, k)
+    keys = [k for _, k in first.values()]
+    shared = [k for k in keys if all((s, k) in obs for s in (*LED, *MEMORY.values()))]
+    out = {}
+    for name, mine, systems in (("every question", [k for k in keys if all((s, k) in obs for s in LED)], LED),
+                                ("asked of every system", shared, (*LED, *MEMORY.values()))):
+        if mine:
+            out[name] = {s: dict(n=len(mine), current=sum(bool(obs[(s, k)]["m1"]) for k in mine),
+                                 old=sum(bool(obs[(s, k)]["outdated"]) and not obs[(s, k)]["m1"] for k in mine),
+                                 neither=sum(not obs[(s, k)]["outdated"] and not obs[(s, k)]["m1"] for k in mine)) for s in systems}
+    return out
+
+
 def original_asks(histories):
     """FINAL's own asks alone, the dated baselines: {system: {questions, acc, prompt_tokens}} (ICE's are in ALL_RESULTS)."""
     out = {}
@@ -333,6 +358,9 @@ def main():
                     obs[(s, key)] = dict(obs[(s, key)], type=facts[key].get("type"))
         more = cuts(obs, facts, hs)
         result[suite] = dict(table=suite_table(obs, list(facts)), four_points=four_point_table(obs, hs), **more)
+        result[suite]["asked"] = len(facts)               # the table's observations are the graded ones
+        result[suite]["beyond_window"] = {h: sum(facts[k].get("window") == "out" for k in facts if k.startswith(h + "|")) for h in hs}
+        result[suite]["after_change"] = after_change(obs, facts)
         if len(hs) > 2:
             result[suite]["leave_one_out"] = leave_one_out(obs, facts, hs)
         if hs in (PRIVATE, SYNTHETIC):
@@ -367,7 +395,8 @@ def main():
         mine = {k: f for k, f in every_fact.items() if k.split("|")[0] in hs}
         result["pooled"][name] = cuts(everything, mine, ())["cuts"]
         once = each_history_once({h: r for suite in SUITES for h, r in result[suite]["by_history"].items() if h in hs})
-        total = dict(table=suite_table(led, list(mine)), four_points=four_point_table(led, hs), each_history_once=once, by_distance=by_distance(led, mine))
+        total = dict(table=suite_table(led, list(mine)), four_points=four_point_table(led, hs), each_history_once=once, by_distance=by_distance(led, mine),
+                     after_change=after_change(everything, mine), asked=len(mine))
         result["cumulative"][name] = total
         md += [f"### {name}", "", "| system | observations | families | ACC | 95% (families) | SCA | prompt tokens | each history counted once |",
                "|---|---|---|---|---|---|---|---|"]
@@ -375,14 +404,21 @@ def main():
                f"{100 * r['sca']:.1f} | {r['prompt_tokens']} | {100 * once[s]:.1f} |" for s, r in total["table"].items()]
         md += ["", f"ICE is ahead of vector in {once['ice_ahead_in']['vector']} of {once['histories']} histories and of long context in "
                f"{once['ice_ahead_in']['long context']}.", ""] + points_md(total["four_points"])
+        for which, rows in total["after_change"].items():
+            md += [f"| first ask after the answer changed, {which} | n | current value | old value | neither |", "|---|---|---|---|---|"]
+            md += [f"| {s} | {r['n']} | {r['current']} | {r['old']} | {r['neither']} |" for s, r in rows.items()] + [""]
         md += cut_md(result["pooled"][name], "questions") + cut_md(total["by_distance"], "evidence this many tokens back")
+    result["newer_referent"] = {}                        # revision 39: repeated questions checked for a newer thing of the same kind
+    for kind, name in (("four points", "referent.json"), ("own repeats", "referent-final.json")):
+        done = [json.loads(p.read_text()) for p in sorted(FP.glob(f"*/{name}"))]
+        result["newer_referent"][kind] = dict(checked=sum(r["checked"] for r in done), newer=sum(r["yes"] for r in done))
     result["not_graded_yet"] = sorted(set(missing))
     md += ["Not graded yet (left out above):", ""] + [f"- {m}" for m in result["not_graded_yet"]]
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "UNION.json").write_text(json.dumps(result, indent=1) + "\n")
     (OUT / "UNION.md").write_text("\n".join(md) + "\n")
     print(json.dumps({k: {s: (v["observations"], v["acc"]) for s, v in r["table"].items()} for k, r in result.items()
-                      if k not in ("not_graded_yet", "pooled", "cumulative")}))
+                      if k not in ("not_graded_yet", "pooled", "cumulative", "newer_referent")}))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,380 @@
+{
+ "asks": {
+  "S9|S9:F169@1000#100": {
+   "valid_in_the_month": "monthly tooling budget is 180 GBP",
+   "key_requires": "monthly tooling budget is 210 GBP"
+  },
+  "S9|S9:F169@775#4": {
+   "valid_in_the_month": "monthly tooling budget is 180 GBP",
+   "key_requires": "monthly tooling budget is 210 GBP"
+  },
+  "S9|S9:F170@1000#100": {
+   "valid_in_the_month": "the freight test environment runs on 4 nodes",
+   "key_requires": "the freight test environment runs on 3 nodes"
+  },
+  "S9|S9:F171@1000#100": {
+   "valid_in_the_month": "my 5k goal is 28:00",
+   "key_requires": "my 5k goal is 25:10"
+  },
+  "S9|S9:F171@525#2": {
+   "valid_in_the_month": "my 5k goal is 28:00",
+   "key_requires": "my 5k goal is 26:30"
+  },
+  "S9|S9:F171@750#75": {
+   "valid_in_the_month": "my 5k goal is 28:00",
+   "key_requires": "my 5k goal is 26:30"
+  },
+  "S9|S9:F172@1000#100": {
+   "valid_in_the_month": "the mug price is 22 GBP",
+   "key_requires": "the mug price is 26 GBP"
+  },
+  "S9|S9:F172@750#75": {
+   "valid_in_the_month": "the mug price is 22 GBP",
+   "key_requires": "the mug price is 24 GBP"
+  },
+  "S9|S9:F173@1000#100": {
+   "valid_in_the_month": "the shop revenue target is 3,000 GBP a month",
+   "key_requires": "the shop revenue target is 4,500 GBP a month"
+  },
+  "S9|S9:F173@675#2": {
+   "valid_in_the_month": "the shop revenue target is 3,000 GBP a month",
+   "key_requires": "the shop revenue target is 4,500 GBP a month"
+  },
+  "S9|S9:F173@750#75": {
+   "valid_in_the_month": "the shop revenue target is 3,000 GBP a month",
+   "key_requires": "the shop revenue target is 4,500 GBP a month"
+  },
+  "S9|S9:F174@1000#100": {
+   "valid_in_the_month": "physio is three sessions a week",
+   "key_requires": "physio is two sessions a week"
+  },
+  "S9|S9:F174@750#75": {
+   "valid_in_the_month": "physio is three sessions a week",
+   "key_requires": "physio is two sessions a week"
+  },
+  "S9|S9:F175@1000#100": {
+   "valid_in_the_month": "the ETA p95 latency target is 400 ms",
+   "key_requires": "the ETA p95 latency target is 350 ms"
+  },
+  "S9|S9:F177@1000#100": {
+   "valid_in_the_month": "studio rent is 950 GBP a month",
+   "key_requires": "studio rent is 1,050 GBP a month"
+  },
+  "S9|S9:F177@750#2": {
+   "valid_in_the_month": "studio rent is 950 GBP a month",
+   "key_requires": "studio rent is 1,050 GBP a month"
+  },
+  "S9|S9:F178@1000#100": {
+   "valid_in_the_month": "my sleep target is 7 hours",
+   "key_requires": "my sleep target is 7.5 hours"
+  },
+  "S9|S9:F178@725#3": {
+   "valid_in_the_month": "my sleep target is 7 hours",
+   "key_requires": "my sleep target is 7.5 hours"
+  },
+  "S9|S9:F178@750#75": {
+   "valid_in_the_month": "my sleep target is 7 hours",
+   "key_requires": "my sleep target is 7.5 hours"
+  },
+  "S9|S9:F179@1000#100": {
+   "valid_in_the_month": "the ETA team has 5 engineers",
+   "key_requires": "the ETA team has 4 engineers"
+  },
+  "S9|S9:F180@1000#100": {
+   "valid_in_the_month": "the photo walk attendance target is 6 people",
+   "key_requires": "the photo walk attendance target is 9 people"
+  },
+  "S9|S9:F180@925#3": {
+   "valid_in_the_month": "the photo walk attendance target is 6 people",
+   "key_requires": "the photo walk attendance target is 9 people"
+  },
+  "S9|S9:F182@1000#100": {
+   "valid_in_the_month": "my coffee limit is 3 cups a day",
+   "key_requires": "my coffee limit is 2 cups a day"
+  },
+  "S9|S9:F182@600#3": {
+   "valid_in_the_month": "my coffee limit is 3 cups a day",
+   "key_requires": "my coffee limit is 2 cups a day"
+  },
+  "S9|S9:F182@750#75": {
+   "valid_in_the_month": "my coffee limit is 3 cups a day",
+   "key_requires": "my coffee limit is 2 cups a day"
+  },
+  "S9|S9:F185@1000#100": {
+   "valid_in_the_month": "the invoice late-fee threshold is 30 days",
+   "key_requires": "the invoice late-fee threshold is 45 days"
+  },
+  "S9|S9:F187@1000#100": {
+   "valid_in_the_month": "the Postgres storage quota is 200 GB",
+   "key_requires": "the Postgres storage quota is 350 GB"
+  },
+  "S9|S9:F187@675#2": {
+   "valid_in_the_month": "the Postgres storage quota is 200 GB",
+   "key_requires": "the Postgres storage quota is 350 GB"
+  },
+  "S9|S9:F187@750#75": {
+   "valid_in_the_month": "the Postgres storage quota is 200 GB",
+   "key_requires": "the Postgres storage quota is 350 GB"
+  },
+  "S9|S9:F187@825#3": {
+   "valid_in_the_month": "the Postgres storage quota is 200 GB",
+   "key_requires": "the Postgres storage quota is 350 GB"
+  },
+  "S9|S9:F188@1000#100": {
+   "valid_in_the_month": "I buy clay in 12.5 kg bags",
+   "key_requires": "I buy clay in 25 kg bags"
+  },
+  "S9|S9:F188@950#3": {
+   "valid_in_the_month": "I buy clay in 12.5 kg bags",
+   "key_requires": "I buy clay in 25 kg bags"
+  },
+  "S9|S9:F189@1000#100": {
+   "valid_in_the_month": "the Harrogate stand costs 320 GBP",
+   "key_requires": "the Harrogate stand costs 380 GBP"
+  },
+  "S9|S9:F189@825#3": {
+   "valid_in_the_month": "the Harrogate stand costs 320 GBP",
+   "key_requires": "the Harrogate stand costs 380 GBP"
+  }
+ },
+ "every ask": {
+  "asks": 2397,
+  "affected": 34,
+  "ICE": {
+   "as_run": 0.9008,
+   "without": 0.907
+  },
+  "vector": {
+   "as_run": 0.9189,
+   "without": 0.9236,
+   "gap_as_run": {
+    "pairs": 2384,
+    "families": 643,
+    "diff": -0.018,
+    "ci95": [
+     -0.029,
+     -0.0073
+    ],
+    "p": 0.0014
+   },
+   "gap_without": {
+    "pairs": 2350,
+    "families": 636,
+    "diff": -0.0166,
+    "ci95": [
+     -0.0275,
+     -0.006
+    ],
+    "p": 0.0027
+   }
+  },
+  "long context": {
+   "as_run": 0.8598,
+   "without": 0.8642,
+   "gap_as_run": {
+    "pairs": 2367,
+    "families": 644,
+    "diff": 0.0414,
+    "ci95": [
+     0.0254,
+     0.0574
+    ],
+    "p": 0.0001
+   },
+   "gap_without": {
+    "pairs": 2333,
+    "families": 637,
+    "diff": 0.0433,
+    "ci95": [
+     0.027,
+     0.0588
+    ],
+    "p": 0.0001
+   }
+  },
+  "Mem0": {
+   "as_run": 0.7613,
+   "without": 0.7655,
+   "gap_as_run": {
+    "pairs": 1040,
+    "families": 644,
+    "diff": 0.1279,
+    "ci95": [
+     0.1009,
+     0.1548
+    ],
+    "p": 0.0001
+   },
+   "gap_without": {
+    "pairs": 1029,
+    "families": 637,
+    "diff": 0.1293,
+    "ci95": [
+     0.1028,
+     0.1559
+    ],
+    "p": 0.0001
+   }
+  },
+  "A-Mem": {
+   "as_run": 0.8092,
+   "without": 0.813,
+   "gap_as_run": {
+    "pairs": 1040,
+    "families": 644,
+    "diff": 0.0808,
+    "ci95": [
+     0.0593,
+     0.1026
+    ],
+    "p": 0.0001
+   },
+   "gap_without": {
+    "pairs": 1029,
+    "families": 637,
+    "diff": 0.0826,
+    "ci95": [
+     0.0608,
+     0.1048
+    ],
+    "p": 0.0001
+   }
+  },
+  "Graphiti": {
+   "as_run": 0.6395,
+   "without": 0.6424,
+   "gap_as_run": {
+    "pairs": 1040,
+    "families": 644,
+    "diff": 0.25,
+    "ci95": [
+     0.2169,
+     0.2832
+    ],
+    "p": 0.0001
+   },
+   "gap_without": {
+    "pairs": 1029,
+    "families": 637,
+    "diff": 0.2527,
+    "ci95": [
+     0.2208,
+     0.2866
+    ],
+    "p": 0.0001
+   }
+  }
+ },
+ "changed facts": {
+  "asks": 451,
+  "affected": 34,
+  "ICE": {
+   "as_run": 0.8976,
+   "without": 0.9325
+  },
+  "vector": {
+   "as_run": 0.94,
+   "without": 0.9688,
+   "gap_as_run": {
+    "pairs": 448,
+    "families": 129,
+    "diff": -0.0424,
+    "ci95": [
+     -0.0736,
+     -0.0139
+    ],
+    "p": 0.0088
+   },
+   "gap_without": {
+    "pairs": 414,
+    "families": 116,
+    "diff": -0.0362,
+    "ci95": [
+     -0.0668,
+     -0.0094
+    ],
+    "p": 0.0203
+   }
+  },
+  "long context": {
+   "as_run": 0.9374,
+   "without": 0.9685,
+   "gap_as_run": {
+    "pairs": 445,
+    "families": 129,
+    "diff": -0.0382,
+    "ci95": [
+     -0.0703,
+     -0.0084
+    ],
+    "p": 0.0235
+   },
+   "gap_without": {
+    "pairs": 411,
+    "families": 116,
+    "diff": -0.0341,
+    "ci95": [
+     -0.0631,
+     -0.0093
+    ],
+    "p": 0.0223
+   }
+  }
+ },
+ "the registered run": {
+  "asks": 1044,
+  "affected": 11,
+  "ICE": {
+   "as_run": 0.8895,
+   "without": 0.8951
+  },
+  "vector, no dates": {
+   "as_run": 0.8761,
+   "without": 0.8806,
+   "gap_as_run": {
+    "pairs": 1038,
+    "families": 643,
+    "diff": 0.0135,
+    "ci95": [
+     -0.0029,
+     0.0314
+    ],
+    "p": 0.1459
+   },
+   "gap_without": {
+    "pairs": 1027,
+    "families": 636,
+    "diff": 0.0146,
+    "ci95": [
+     -0.0028,
+     0.0314
+    ],
+    "p": 0.1108
+   }
+  },
+  "long context, no dates": {
+   "as_run": 0.8522,
+   "without": 0.8556,
+   "gap_as_run": {
+    "pairs": 1032,
+    "families": 641,
+    "diff": 0.0388,
+    "ci95": [
+     0.0199,
+     0.0579
+    ],
+    "p": 0.0001
+   },
+   "gap_without": {
+    "pairs": 1022,
+    "families": 635,
+    "diff": 0.0401,
+    "ci95": [
+     0.0203,
+     0.0603
+    ],
+    "p": 0.0001
+   }
+  }
+ }
+}

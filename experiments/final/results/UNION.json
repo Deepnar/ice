@@ -1358,6 +1358,74 @@
     "tokens_per_right": 442703
    }
   },
+  "asked": 752,
+  "beyond_window": {
+   "A": 6,
+   "SW": 0,
+   "LAP": 0,
+   "ICE2": 151,
+   "B": 76
+  },
+  "after_change": {
+   "every question": {
+    "ICE": {
+     "n": 36,
+     "current": 15,
+     "old": 9,
+     "neither": 12
+    },
+    "vector": {
+     "n": 36,
+     "current": 18,
+     "old": 6,
+     "neither": 12
+    },
+    "long context": {
+     "n": 36,
+     "current": 21,
+     "old": 3,
+     "neither": 12
+    }
+   },
+   "asked of every system": {
+    "ICE": {
+     "n": 27,
+     "current": 13,
+     "old": 6,
+     "neither": 8
+    },
+    "vector": {
+     "n": 27,
+     "current": 17,
+     "old": 2,
+     "neither": 8
+    },
+    "long context": {
+     "n": 27,
+     "current": 17,
+     "old": 1,
+     "neither": 9
+    },
+    "Mem0": {
+     "n": 27,
+     "current": 6,
+     "old": 7,
+     "neither": 14
+    },
+    "A-Mem": {
+     "n": 27,
+     "current": 14,
+     "old": 3,
+     "neither": 10
+    },
+    "Graphiti": {
+     "n": 27,
+     "current": 3,
+     "old": 7,
+     "neither": 17
+    }
+   }
+  },
   "leave_one_out": {
    "vector": [
     0.1024,
@@ -2630,6 +2698,77 @@
     "invented": 0.7133,
     "outdated_on_changed": 0.047,
     "tokens_per_right": 172174
+   }
+  },
+  "asked": 2397,
+  "beyond_window": {
+   "S1": 0,
+   "S2": 0,
+   "S3": 0,
+   "S4": 108,
+   "S5": 0,
+   "S6": 0,
+   "S7": 0,
+   "S9": 35
+  },
+  "after_change": {
+   "every question": {
+    "ICE": {
+     "n": 113,
+     "current": 108,
+     "old": 3,
+     "neither": 2
+    },
+    "vector": {
+     "n": 113,
+     "current": 111,
+     "old": 2,
+     "neither": 0
+    },
+    "long context": {
+     "n": 113,
+     "current": 109,
+     "old": 2,
+     "neither": 2
+    }
+   },
+   "asked of every system": {
+    "ICE": {
+     "n": 58,
+     "current": 55,
+     "old": 1,
+     "neither": 2
+    },
+    "vector": {
+     "n": 58,
+     "current": 57,
+     "old": 1,
+     "neither": 0
+    },
+    "long context": {
+     "n": 58,
+     "current": 56,
+     "old": 1,
+     "neither": 1
+    },
+    "Mem0": {
+     "n": 58,
+     "current": 43,
+     "old": 12,
+     "neither": 3
+    },
+    "A-Mem": {
+     "n": 58,
+     "current": 47,
+     "old": 7,
+     "neither": 4
+    },
+    "Graphiti": {
+     "n": 58,
+     "current": 40,
+     "old": 4,
+     "neither": 14
+    }
    }
   },
   "leave_one_out": {
@@ -4002,6 +4141,37 @@
     "tokens_per_right": 533625
    }
   },
+  "asked": 1390,
+  "beyond_window": {
+   "STORY": 120,
+   "NOVEL": 68,
+   "VIDEO": 108,
+   "CIRCUIT": 123,
+   "STUDENT": 67,
+   "DEMAND": 85
+  },
+  "after_change": {
+   "every question": {
+    "ICE": {
+     "n": 54,
+     "current": 24,
+     "old": 17,
+     "neither": 13
+    },
+    "vector": {
+     "n": 54,
+     "current": 20,
+     "old": 15,
+     "neither": 19
+    },
+    "long context": {
+     "n": 54,
+     "current": 26,
+     "old": 12,
+     "neither": 16
+    }
+   }
+  },
   "leave_one_out": {
    "vector": [
     0.075,
@@ -4744,6 +4914,70 @@
     "invented": 0.6868,
     "outdated_on_changed": 0.0493,
     "tokens_per_right": 136160
+   }
+  },
+  "asked": 271,
+  "beyond_window": {
+   "S8": 0
+  },
+  "after_change": {
+   "every question": {
+    "ICE": {
+     "n": 32,
+     "current": 30,
+     "old": 2,
+     "neither": 0
+    },
+    "vector": {
+     "n": 32,
+     "current": 30,
+     "old": 2,
+     "neither": 0
+    },
+    "long context": {
+     "n": 32,
+     "current": 30,
+     "old": 2,
+     "neither": 0
+    }
+   },
+   "asked of every system": {
+    "ICE": {
+     "n": 16,
+     "current": 15,
+     "old": 1,
+     "neither": 0
+    },
+    "vector": {
+     "n": 16,
+     "current": 15,
+     "old": 1,
+     "neither": 0
+    },
+    "long context": {
+     "n": 16,
+     "current": 15,
+     "old": 1,
+     "neither": 0
+    },
+    "Mem0": {
+     "n": 16,
+     "current": 13,
+     "old": 2,
+     "neither": 1
+    },
+    "A-Mem": {
+     "n": 16,
+     "current": 13,
+     "old": 3,
+     "neither": 0
+    },
+    "Graphiti": {
+     "n": 16,
+     "current": 13,
+     "old": 1,
+     "neither": 2
+    }
    }
   }
  },
@@ -6312,7 +6546,68 @@
       "p": 0.0001
      }
     }
-   }
+   },
+   "after_change": {
+    "every question": {
+     "ICE": {
+      "n": 203,
+      "current": 147,
+      "old": 29,
+      "neither": 27
+     },
+     "vector": {
+      "n": 203,
+      "current": 149,
+      "old": 23,
+      "neither": 31
+     },
+     "long context": {
+      "n": 203,
+      "current": 156,
+      "old": 17,
+      "neither": 30
+     }
+    },
+    "asked of every system": {
+     "ICE": {
+      "n": 85,
+      "current": 68,
+      "old": 7,
+      "neither": 10
+     },
+     "vector": {
+      "n": 85,
+      "current": 74,
+      "old": 3,
+      "neither": 8
+     },
+     "long context": {
+      "n": 85,
+      "current": 73,
+      "old": 2,
+      "neither": 10
+     },
+     "Mem0": {
+      "n": 85,
+      "current": 49,
+      "old": 19,
+      "neither": 17
+     },
+     "A-Mem": {
+      "n": 85,
+      "current": 61,
+      "old": 10,
+      "neither": 14
+     },
+     "Graphiti": {
+      "n": 85,
+      "current": 43,
+      "old": 11,
+      "neither": 31
+     }
+    }
+   },
+   "asked": 4539
   },
   "real people (six + private)": {
    "table": {
@@ -7126,7 +7421,68 @@
       "p": 0.0001
      }
     }
-   }
+   },
+   "after_change": {
+    "every question": {
+     "ICE": {
+      "n": 90,
+      "current": 39,
+      "old": 26,
+      "neither": 25
+     },
+     "vector": {
+      "n": 90,
+      "current": 38,
+      "old": 21,
+      "neither": 31
+     },
+     "long context": {
+      "n": 90,
+      "current": 47,
+      "old": 15,
+      "neither": 28
+     }
+    },
+    "asked of every system": {
+     "ICE": {
+      "n": 27,
+      "current": 13,
+      "old": 6,
+      "neither": 8
+     },
+     "vector": {
+      "n": 27,
+      "current": 17,
+      "old": 2,
+      "neither": 8
+     },
+     "long context": {
+      "n": 27,
+      "current": 17,
+      "old": 1,
+      "neither": 9
+     },
+     "Mem0": {
+      "n": 27,
+      "current": 6,
+      "old": 7,
+      "neither": 14
+     },
+     "A-Mem": {
+      "n": 27,
+      "current": 14,
+      "old": 3,
+      "neither": 10
+     },
+     "Graphiti": {
+      "n": 27,
+      "current": 3,
+      "old": 7,
+      "neither": 17
+     }
+    }
+   },
+   "asked": 2142
   },
   "synthetic": {
    "table": {
@@ -7763,7 +8119,78 @@
       "p": 0.0001
      }
     }
-   }
+   },
+   "after_change": {
+    "every question": {
+     "ICE": {
+      "n": 113,
+      "current": 108,
+      "old": 3,
+      "neither": 2
+     },
+     "vector": {
+      "n": 113,
+      "current": 111,
+      "old": 2,
+      "neither": 0
+     },
+     "long context": {
+      "n": 113,
+      "current": 109,
+      "old": 2,
+      "neither": 2
+     }
+    },
+    "asked of every system": {
+     "ICE": {
+      "n": 58,
+      "current": 55,
+      "old": 1,
+      "neither": 2
+     },
+     "vector": {
+      "n": 58,
+      "current": 57,
+      "old": 1,
+      "neither": 0
+     },
+     "long context": {
+      "n": 58,
+      "current": 56,
+      "old": 1,
+      "neither": 1
+     },
+     "Mem0": {
+      "n": 58,
+      "current": 43,
+      "old": 12,
+      "neither": 3
+     },
+     "A-Mem": {
+      "n": 58,
+      "current": 47,
+      "old": 7,
+      "neither": 4
+     },
+     "Graphiti": {
+      "n": 58,
+      "current": 40,
+      "old": 4,
+      "neither": 14
+     }
+    }
+   },
+   "asked": 2397
+  }
+ },
+ "newer_referent": {
+  "four points": {
+   "checked": 980,
+   "newer": 39
+  },
+  "own repeats": {
+   "checked": 390,
+   "newer": 9
   }
  },
  "not_graded_yet": [

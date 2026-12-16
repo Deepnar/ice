@@ -246,6 +246,21 @@ ICE is ahead of vector in 10 of 19 histories and of long context in 12.
 | long context | 84.6 (273) | 76.2 (589) | 62.5 (921) | 54.6 (1281) |
 | long context, only the families introduced by 25% | 84.6 | 74.2 | 56.8 | 50.8 |
 
+| first ask after the answer changed, every question | n | current value | old value | neither |
+|---|---|---|---|---|
+| ICE | 203 | 147 | 29 | 27 |
+| vector | 203 | 149 | 23 | 31 |
+| long context | 203 | 156 | 17 | 30 |
+
+| first ask after the answer changed, asked of every system | n | current value | old value | neither |
+|---|---|---|---|---|
+| ICE | 85 | 68 | 7 | 10 |
+| vector | 85 | 74 | 3 | 8 |
+| long context | 85 | 73 | 2 | 10 |
+| Mem0 | 85 | 49 | 19 | 17 |
+| A-Mem | 85 | 61 | 10 | 14 |
+| Graphiti | 85 | 43 | 11 | 31 |
+
 | questions | observations | families | ICE | vector | long context | ICE − vector | ICE − long context |
 |---|---|---|---|---|---|---|---|
 | all | 4539 | 1320 | 76.5 | 72.3 | 67.3 | +4.1 [+2.4, +5.8] p 0.0001 | +9.1 [+7.5, +10.7] p 0.0001 |
@@ -283,6 +298,21 @@ ICE is ahead of vector in 9 of 11 histories and of long context in 9.
 | long context | 68.2 (110) | 50.4 (244) | 41.5 (453) | 34.8 (643) |
 | long context, only the families introduced by 25% | 68.2 | 41.8 | 25.5 | 21.0 |
 
+| first ask after the answer changed, every question | n | current value | old value | neither |
+|---|---|---|---|---|
+| ICE | 90 | 39 | 26 | 25 |
+| vector | 90 | 38 | 21 | 31 |
+| long context | 90 | 47 | 15 | 28 |
+
+| first ask after the answer changed, asked of every system | n | current value | old value | neither |
+|---|---|---|---|---|
+| ICE | 27 | 13 | 6 | 8 |
+| vector | 27 | 17 | 2 | 8 |
+| long context | 27 | 17 | 1 | 9 |
+| Mem0 | 27 | 6 | 7 | 14 |
+| A-Mem | 27 | 14 | 3 | 10 |
+| Graphiti | 27 | 3 | 7 | 17 |
+
 | questions | observations | families | ICE | vector | long context | ICE − vector | ICE − long context |
 |---|---|---|---|---|---|---|---|
 | all | 2142 | 675 | 61.3 | 50.4 | 46.5 | +10.8 [+7.7, +14.1] p 0.0001 | +14.6 [+11.6, +17.6] p 0.0001 |
@@ -319,6 +349,21 @@ ICE is ahead of vector in 1 of 8 histories and of long context in 3.
 | vector, only the families introduced by 25% | 95.2 | 94.0 | 93.9 | 94.6 |
 | long context | 95.7 (163) | 94.5 (345) | 82.9 (468) | 74.6 (638) |
 | long context, only the families introduced by 25% | 95.7 | 95.0 | 76.5 | 69.4 |
+
+| first ask after the answer changed, every question | n | current value | old value | neither |
+|---|---|---|---|---|
+| ICE | 113 | 108 | 3 | 2 |
+| vector | 113 | 111 | 2 | 0 |
+| long context | 113 | 109 | 2 | 2 |
+
+| first ask after the answer changed, asked of every system | n | current value | old value | neither |
+|---|---|---|---|---|
+| ICE | 58 | 55 | 1 | 2 |
+| vector | 58 | 57 | 1 | 0 |
+| long context | 58 | 56 | 1 | 1 |
+| Mem0 | 58 | 43 | 12 | 3 |
+| A-Mem | 58 | 47 | 7 | 4 |
+| Graphiti | 58 | 40 | 4 | 14 |
 
 | questions | observations | families | ICE | vector | long context | ICE − vector | ICE − long context |
 |---|---|---|---|---|---|---|---|
