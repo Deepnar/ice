@@ -257,6 +257,13 @@ ICE is ahead of vector in 10 of 19 histories and of long context in 12.
 | changed facts | 663 | 219 | 75.8 | 78.0 | 77.8 | -2.1 [-5.6, +1.2] p 0.2392 | -2.0 [-5.6, +1.8] p 0.3311 |
 | never said | 329 | 197 | 51.7 | 54.6 | 53.4 | -3.0 [-6.9, +0.9] p 0.1722 | -1.8 [-6.5, +2.9] p 0.5303 |
 
+| evidence this many tokens back | observations | families | ICE | vector | long context | ICE − vector | ICE − long context |
+|---|---|---|---|---|---|---|---|
+| <32K | 845 | 476 | 92.1 | 93.5 | 93.8 | -1.3 [-2.9, +0.3] p 0.1365 | -1.6 [-3.3, +0.2] p 0.1013 |
+| 32K-128K | 1540 | 912 | 83.5 | 80.2 | 86.1 | +3.3 [+1.2, +5.2] p 0.0014 | -2.6 [-4.4, -0.7] p 0.0091 |
+| 128K-512K | 1500 | 731 | 71.5 | 62.9 | 48.8 | +8.6 [+5.5, +11.6] p 0.0001 | +22.6 [+19.5, +25.8] p 0.0001 |
+| >512K | 325 | 190 | 50.9 | 41.4 | 9.6 | +9.3 [+2.2, +16.4] p 0.0184 | +41.2 [+34.4, +48.3] p 0.0001 |
+
 ### real people (six + private)
 
 | system | observations | families | ACC | 95% (families) | SCA | prompt tokens | each history counted once |
@@ -286,6 +293,49 @@ ICE is ahead of vector in 9 of 11 histories and of long context in 9.
 | evidence beyond 256K, strict (SCA) | 804 | 370 | 16.0 | 13.0 | 1.9 | +3.0 [-0.9, +6.6] p 0.1272 | +14.2 [+11.0, +17.5] p 0.0001 |
 | changed facts | 212 | 90 | 46.2 | 43.9 | 44.3 | +2.4 [-5.5, +10.3] p 0.6339 | +1.9 [-7.8, +11.1] p 0.7773 |
 | never said | 218 | 86 | 48.2 | 53.7 | 51.1 | -5.5 [-10.8, -0.4] p 0.0565 | -3.2 [-9.5, +3.1] p 0.4093 |
+
+| evidence this many tokens back | observations | families | ICE | vector | long context | ICE − vector | ICE − long context |
+|---|---|---|---|---|---|---|---|
+| <32K | 56 | 52 | 67.9 | 62.5 | 75.0 | +5.4 [-5.8, +16.7] p 0.5498 | -7.1 [-16.7, +1.9] p 0.2982 |
+| 32K-128K | 572 | 415 | 67.0 | 56.4 | 71.6 | +10.6 [+5.9, +15.3] p 0.0001 | -4.6 [-8.9, -0.2] p 0.0525 |
+| 128K-512K | 971 | 464 | 64.0 | 48.4 | 41.4 | +15.4 [+11.2, +19.8] p 0.0001 | +22.4 [+18.4, +26.6] p 0.0001 |
+| >512K | 325 | 190 | 50.9 | 41.4 | 9.6 | +9.3 [+2.2, +16.4] p 0.0184 | +41.2 [+34.4, +48.3] p 0.0001 |
+
+### synthetic
+
+| system | observations | families | ACC | 95% (families) | SCA | prompt tokens | each history counted once |
+|---|---|---|---|---|---|---|---|
+| ICE | 2389 | 644 | 90.1 | 88.4 … 91.8 | 34.4 | 28719 | 91.1 |
+| vector | 2391 | 644 | 91.9 | 90.2 … 93.5 | 37.0 | 31434 | 92.7 |
+| long context | 2375 | 645 | 86.0 | 83.9 … 87.9 | 26.0 | 148034 | 88.5 |
+
+ICE is ahead of vector in 1 of 8 histories and of long context in 3.
+
+| ACC at each point (families introduced by then) | 25% | 50% | 75% | 100% |
+|---|---|---|---|---|
+| ICE | 94.6 (166) | 92.8 (346) | 90.2 (471) | 86.6 (642) |
+| ICE, only the families introduced by 25% | 94.6 | 88.4 | 92.2 | 94.6 |
+| vector | 95.2 (166) | 94.0 (348) | 93.8 (469) | 87.6 (643) |
+| vector, only the families introduced by 25% | 95.2 | 94.0 | 93.9 | 94.6 |
+| long context | 95.7 (163) | 94.5 (345) | 82.9 (468) | 74.6 (638) |
+| long context, only the families introduced by 25% | 95.7 | 95.0 | 76.5 | 69.4 |
+
+| questions | observations | families | ICE | vector | long context | ICE − vector | ICE − long context |
+|---|---|---|---|---|---|---|---|
+| all | 2397 | 645 | 90.1 | 91.9 | 86.0 | -1.8 [-2.9, -0.7] p 0.0014 | +4.1 [+2.5, +5.7] p 0.0001 |
+| all, strict (SCA) | 2397 | 645 | 34.4 | 37.0 | 26.0 | -2.5 [-4.9, +0.0] p 0.0517 | +8.5 [+5.9, +11.1] p 0.0001 |
+| evidence inside 256K | 2143 | 554 | 92.4 | 94.2 | 92.6 | -1.7 [-2.7, -0.8] p 0.0005 | -0.2 [-1.5, +1.1] p 0.8240 |
+| evidence inside 256K, strict (SCA) | 2143 | 554 | 34.5 | 37.0 | 28.0 | -2.5 [-5.1, +0.1] p 0.0680 | +6.7 [+4.0, +9.4] p 0.0001 |
+| evidence beyond 256K | 143 | 98 | 79.7 | 85.3 | 7.8 | -5.6 [-12.8, +2.0] p 0.2003 | +71.6 [+62.6, +79.7] p 0.0001 |
+| evidence beyond 256K, strict (SCA) | 143 | 98 | 41.3 | 43.4 | 0.7 | -2.1 [-11.7, +7.1] p 0.7850 | +39.7 [+30.6, +48.9] p 0.0001 |
+| changed facts | 451 | 129 | 89.8 | 94.0 | 93.7 | -4.2 [-7.4, -1.4] p 0.0088 | -3.8 [-7.0, -0.8] p 0.0235 |
+| never said | 111 | 111 | 58.6 | 56.4 | 57.8 | +1.8 [-3.6, +7.3] p 0.7504 | +0.9 [-5.5, +6.4] p 1.0000 |
+
+| evidence this many tokens back | observations | families | ICE | vector | long context | ICE − vector | ICE − long context |
+|---|---|---|---|---|---|---|---|
+| <32K | 789 | 424 | 93.9 | 95.7 | 95.1 | -1.8 [-3.2, -0.5] p 0.0237 | -1.2 [-2.8, +0.5] p 0.2417 |
+| 32K-128K | 968 | 497 | 93.2 | 94.2 | 94.6 | -1.0 [-2.3, +0.2] p 0.1540 | -1.5 [-2.9, +0.0] p 0.0713 |
+| 128K-512K | 529 | 267 | 85.4 | 89.4 | 62.4 | -4.0 [-7.2, -0.7] p 0.0273 | +22.9 [+18.3, +27.4] p 0.0001 |
 
 Not graded yet (left out above):
 

@@ -269,12 +269,44 @@ def four_point_table(obs, histories):
     return out
 
 
+BINS = ("<32K", "32K-128K", "128K-512K", ">512K")
+
+
+def by_distance(obs, facts):
+    """The three systems' ACC by how far back the evidence lies (scoring.py's bins), for the questions that cite any."""
+    seen = {facts[k].get("bin") for k in facts} - {None, "no cited turn"}
+    if seen - set(BINS):
+        raise SystemExit(f"unknown evidence bins {seen - set(BINS)}")
+    return {b: cut(obs, [k for k in facts if facts[k].get("bin") == b]) for b in BINS if b in seen}
+
+
 def each_history_once(by_history):
     """The mean over histories of each system's ACC there: long histories with many questions do not outweigh short ones."""
     rows = [r for r in by_history.values() if all(r[s] is not None for s in LED)]
     mean = {s: round(sum(r[s] for r in rows) / len(rows), 4) for s in LED}
     ahead = {b: sum(r["ICE"] > r[b] for r in rows) for b in LED[1:]}
     return dict(histories=len(rows), **mean, ice_ahead_in=ahead)
+
+
+def leave_one_out(obs, facts, histories):
+    """ICE minus vector and long context with any one history left out: {base: [smallest, largest gap, lowest lower bound]}."""
+    out = {}
+    for b in LED[1:]:
+        rows = [versus(obs, [k for k in facts if not k.startswith(h + "|")], b) for h in histories]
+        out[b] = [min(r["diff"] for r in rows), max(r["diff"] for r in rows), min(r["ci95"][0] for r in rows)]
+    return out
+
+
+def original_asks(histories):
+    """FINAL's own asks alone, the dated baselines: {system: {questions, acc, prompt_tokens}} (ICE's are in ALL_RESULTS)."""
+    out = {}
+    for c in ("bare_dated", "long_dated", "bare_dated_b2000"):
+        rows = [o for h in histories for q in per_question(FINAL / f"grade-dated-{h}").values()
+                if (o := q["outcomes"].get(c)) and o.get("m1") is not None]
+        if rows:
+            out[c] = dict(questions=len(rows), acc=round(sum(o["m1"] for o in rows) / len(rows), 4),
+                          prompt_tokens=round(sum(o.get("prompt_tokens") or 0 for o in rows) / len(rows)))
+    return out
 
 
 def points_md(table):
@@ -301,6 +333,10 @@ def main():
                     obs[(s, key)] = dict(obs[(s, key)], type=facts[key].get("type"))
         more = cuts(obs, facts, hs)
         result[suite] = dict(table=suite_table(obs, list(facts)), four_points=four_point_table(obs, hs), **more)
+        if len(hs) > 2:
+            result[suite]["leave_one_out"] = leave_one_out(obs, facts, hs)
+        if hs in (PRIVATE, SYNTHETIC):
+            result[suite]["original_asks"] = original_asks(hs)
         if not suite.startswith("S8"):
             everything.update(obs)
             every_fact.update(facts)
@@ -321,7 +357,8 @@ def main():
                + f" | {r['tokens_per_right']} |" for s, r in more["rates"].items()]
         md += [""] + points_md(result[suite]["four_points"])
     sets = {"all 19 histories": tuple(h for suite, hs in SUITES.items() if not suite.startswith("S8") for h in hs),
-            "real people (six + private)": REAL + PRIVATE}
+            "real people (six + private)": REAL + PRIVATE,
+            "synthetic": SYNTHETIC}
     result["pooled"] = {}
     md += ["## Suites together (S8 left out)", ""]
     led = {k: o for k, o in everything.items() if k[0] in LED}      # the systems asked every question of every suite
@@ -330,7 +367,7 @@ def main():
         mine = {k: f for k, f in every_fact.items() if k.split("|")[0] in hs}
         result["pooled"][name] = cuts(everything, mine, ())["cuts"]
         once = each_history_once({h: r for suite in SUITES for h, r in result[suite]["by_history"].items() if h in hs})
-        total = dict(table=suite_table(led, list(mine)), four_points=four_point_table(led, hs), each_history_once=once)
+        total = dict(table=suite_table(led, list(mine)), four_points=four_point_table(led, hs), each_history_once=once, by_distance=by_distance(led, mine))
         result["cumulative"][name] = total
         md += [f"### {name}", "", "| system | observations | families | ACC | 95% (families) | SCA | prompt tokens | each history counted once |",
                "|---|---|---|---|---|---|---|---|"]
@@ -338,7 +375,7 @@ def main():
                f"{100 * r['sca']:.1f} | {r['prompt_tokens']} | {100 * once[s]:.1f} |" for s, r in total["table"].items()]
         md += ["", f"ICE is ahead of vector in {once['ice_ahead_in']['vector']} of {once['histories']} histories and of long context in "
                f"{once['ice_ahead_in']['long context']}.", ""] + points_md(total["four_points"])
-        md += cut_md(result["pooled"][name], "questions")
+        md += cut_md(result["pooled"][name], "questions") + cut_md(total["by_distance"], "evidence this many tokens back")
     result["not_graded_yet"] = sorted(set(missing))
     md += ["Not graded yet (left out above):", ""] + [f"- {m}" for m in result["not_graded_yet"]]
     OUT.mkdir(parents=True, exist_ok=True)

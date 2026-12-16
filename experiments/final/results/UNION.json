@@ -1357,6 +1357,35 @@
     "outdated_on_changed": 0.1333,
     "tokens_per_right": 442703
    }
+  },
+  "leave_one_out": {
+   "vector": [
+    0.1024,
+    0.1282,
+    0.0366
+   ],
+   "long context": [
+    0.0809,
+    0.1817,
+    0.021
+   ]
+  },
+  "original_asks": {
+   "bare_dated": {
+    "questions": 345,
+    "acc": 0.5072,
+    "prompt_tokens": 28639
+   },
+   "long_dated": {
+    "questions": 343,
+    "acc": 0.5714,
+    "prompt_tokens": 211449
+   },
+   "bare_dated_b2000": {
+    "questions": 346,
+    "acc": 0.3035,
+    "prompt_tokens": 6766
+   }
   }
  },
  "synthetic": {
@@ -2601,6 +2630,35 @@
     "invented": 0.7133,
     "outdated_on_changed": 0.047,
     "tokens_per_right": 172174
+   }
+  },
+  "leave_one_out": {
+   "vector": [
+    -0.0207,
+    -0.011,
+    -0.0327
+   ],
+   "long context": [
+    0.003,
+    0.0496,
+    -0.0092
+   ]
+  },
+  "original_asks": {
+   "bare_dated": {
+    "questions": 1041,
+    "acc": 0.903,
+    "prompt_tokens": 29844
+   },
+   "long_dated": {
+    "questions": 1037,
+    "acc": 0.8891,
+    "prompt_tokens": 125030
+   },
+   "bare_dated_b2000": {
+    "questions": 1043,
+    "acc": 0.8428,
+    "prompt_tokens": 6606
    }
   }
  },
@@ -3943,6 +4001,18 @@
     "outdated_on_changed": 0.2295,
     "tokens_per_right": 533625
    }
+  },
+  "leave_one_out": {
+   "vector": [
+    0.075,
+    0.1264,
+    0.033
+   ],
+   "long context": [
+    0.1455,
+    0.1717,
+    0.1068
+   ]
   }
  },
  "S8 (S1's style twin)": {
@@ -5113,6 +5183,224 @@
      "p": 0.4093
     }
    }
+  },
+  "synthetic": {
+   "all": {
+    "observations": 2397,
+    "families": 645,
+    "ICE": 0.9008,
+    "vector": 0.9189,
+    "long context": 0.8598,
+    "vs_vector": {
+     "pairs": 2384,
+     "families": 643,
+     "diff": -0.018,
+     "ci95": [
+      -0.029,
+      -0.0073
+     ],
+     "p": 0.0014
+    },
+    "vs_long": {
+     "pairs": 2367,
+     "families": 644,
+     "diff": 0.0414,
+     "ci95": [
+      0.0254,
+      0.0574
+     ],
+     "p": 0.0001
+    }
+   },
+   "all, strict (SCA)": {
+    "observations": 2397,
+    "families": 645,
+    "ICE": 0.3445,
+    "vector": 0.3701,
+    "long context": 0.2602,
+    "vs_vector": {
+     "pairs": 2384,
+     "families": 643,
+     "diff": -0.0252,
+     "ci95": [
+      -0.0494,
+      0.0004
+     ],
+     "p": 0.0517
+    },
+    "vs_long": {
+     "pairs": 2367,
+     "families": 644,
+     "diff": 0.0849,
+     "ci95": [
+      0.059,
+      0.1106
+     ],
+     "p": 0.0001
+    }
+   },
+   "evidence inside 256K": {
+    "observations": 2143,
+    "families": 554,
+    "ICE": 0.9241,
+    "vector": 0.9415,
+    "long context": 0.9261,
+    "vs_vector": {
+     "pairs": 2131,
+     "families": 553,
+     "diff": -0.0174,
+     "ci95": [
+      -0.0272,
+      -0.008
+     ],
+     "p": 0.0005
+    },
+    "vs_long": {
+     "pairs": 2117,
+     "families": 553,
+     "diff": -0.0019,
+     "ci95": [
+      -0.0147,
+      0.0109
+     ],
+     "p": 0.824
+    }
+   },
+   "evidence inside 256K, strict (SCA)": {
+    "observations": 2143,
+    "families": 554,
+    "ICE": 0.3452,
+    "vector": 0.3704,
+    "long context": 0.2795,
+    "vs_vector": {
+     "pairs": 2131,
+     "families": 553,
+     "diff": -0.0249,
+     "ci95": [
+      -0.051,
+      0.0005
+     ],
+     "p": 0.068
+    },
+    "vs_long": {
+     "pairs": 2117,
+     "families": 553,
+     "diff": 0.0666,
+     "ci95": [
+      0.0398,
+      0.0936
+     ],
+     "p": 0.0001
+    }
+   },
+   "evidence beyond 256K": {
+    "observations": 143,
+    "families": 98,
+    "ICE": 0.7972,
+    "vector": 0.8531,
+    "long context": 0.078,
+    "vs_vector": {
+     "pairs": 143,
+     "families": 98,
+     "diff": -0.0559,
+     "ci95": [
+      -0.1275,
+      0.0199
+     ],
+     "p": 0.2003
+    },
+    "vs_long": {
+     "pairs": 141,
+     "families": 97,
+     "diff": 0.7163,
+     "ci95": [
+      0.626,
+      0.7972
+     ],
+     "p": 0.0001
+    }
+   },
+   "evidence beyond 256K, strict (SCA)": {
+    "observations": 143,
+    "families": 98,
+    "ICE": 0.4126,
+    "vector": 0.4336,
+    "long context": 0.0071,
+    "vs_vector": {
+     "pairs": 143,
+     "families": 98,
+     "diff": -0.021,
+     "ci95": [
+      -0.1172,
+      0.0709
+     ],
+     "p": 0.785
+    },
+    "vs_long": {
+     "pairs": 141,
+     "families": 97,
+     "diff": 0.3972,
+     "ci95": [
+      0.306,
+      0.4889
+     ],
+     "p": 0.0001
+    }
+   },
+   "changed facts": {
+    "observations": 451,
+    "families": 129,
+    "ICE": 0.8976,
+    "vector": 0.94,
+    "long context": 0.9374,
+    "vs_vector": {
+     "pairs": 448,
+     "families": 129,
+     "diff": -0.0424,
+     "ci95": [
+      -0.0736,
+      -0.0139
+     ],
+     "p": 0.0088
+    },
+    "vs_long": {
+     "pairs": 445,
+     "families": 129,
+     "diff": -0.0382,
+     "ci95": [
+      -0.0703,
+      -0.0084
+     ],
+     "p": 0.0235
+    }
+   },
+   "never said": {
+    "observations": 111,
+    "families": 111,
+    "ICE": 0.5856,
+    "vector": 0.5636,
+    "long context": 0.578,
+    "vs_vector": {
+     "pairs": 110,
+     "families": 110,
+     "diff": 0.0182,
+     "ci95": [
+      -0.0364,
+      0.0727
+     ],
+     "p": 0.7504
+    },
+    "vs_long": {
+     "pairs": 109,
+     "families": 109,
+     "diff": 0.0092,
+     "ci95": [
+      -0.055,
+      0.0642
+     ],
+     "p": 1.0
+    }
+   }
   }
  },
  "cumulative": {
@@ -5914,6 +6202,116 @@
      "vector": 10,
      "long context": 12
     }
+   },
+   "by_distance": {
+    "<32K": {
+     "observations": 845,
+     "families": 476,
+     "ICE": 0.9214,
+     "vector": 0.9346,
+     "long context": 0.9377,
+     "vs_vector": {
+      "pairs": 836,
+      "families": 475,
+      "diff": -0.0132,
+      "ci95": [
+       -0.0286,
+       0.0034
+      ],
+      "p": 0.1365
+     },
+     "vs_long": {
+      "pairs": 830,
+      "families": 474,
+      "diff": -0.0157,
+      "ci95": [
+       -0.0329,
+       0.0024
+      ],
+      "p": 0.1013
+     }
+    },
+    "32K-128K": {
+     "observations": 1540,
+     "families": 912,
+     "ICE": 0.8346,
+     "vector": 0.8021,
+     "long context": 0.8605,
+     "vs_vector": {
+      "pairs": 1533,
+      "families": 910,
+      "diff": 0.0326,
+      "ci95": [
+       0.0125,
+       0.0522
+      ],
+      "p": 0.0014
+     },
+     "vs_long": {
+      "pairs": 1530,
+      "families": 909,
+      "diff": -0.0261,
+      "ci95": [
+       -0.0442,
+       -0.0066
+      ],
+      "p": 0.0091
+     }
+    },
+    "128K-512K": {
+     "observations": 1500,
+     "families": 731,
+     "ICE": 0.7154,
+     "vector": 0.6291,
+     "long context": 0.4876,
+     "vs_vector": {
+      "pairs": 1496,
+      "families": 731,
+      "diff": 0.0856,
+      "ci95": [
+       0.0551,
+       0.1162
+      ],
+      "p": 0.0001
+     },
+     "vs_long": {
+      "pairs": 1490,
+      "families": 730,
+      "diff": 0.2262,
+      "ci95": [
+       0.1954,
+       0.2578
+      ],
+      "p": 0.0001
+     }
+    },
+    ">512K": {
+     "observations": 325,
+     "families": 190,
+     "ICE": 0.5093,
+     "vector": 0.4136,
+     "long context": 0.096,
+     "vs_vector": {
+      "pairs": 322,
+      "families": 190,
+      "diff": 0.0932,
+      "ci95": [
+       0.0217,
+       0.164
+      ],
+      "p": 0.0184
+     },
+     "vs_long": {
+      "pairs": 320,
+      "families": 190,
+      "diff": 0.4125,
+      "ci95": [
+       0.3437,
+       0.4829
+      ],
+      "p": 0.0001
+     }
+    }
    }
   },
   "real people (six + private)": {
@@ -6617,6 +7015,753 @@
     "ice_ahead_in": {
      "vector": 9,
      "long context": 9
+    }
+   },
+   "by_distance": {
+    "<32K": {
+     "observations": 56,
+     "families": 52,
+     "ICE": 0.6786,
+     "vector": 0.625,
+     "long context": 0.75,
+     "vs_vector": {
+      "pairs": 56,
+      "families": 52,
+      "diff": 0.0536,
+      "ci95": [
+       -0.0577,
+       0.1667
+      ],
+      "p": 0.5498
+     },
+     "vs_long": {
+      "pairs": 56,
+      "families": 52,
+      "diff": -0.0714,
+      "ci95": [
+       -0.1667,
+       0.0189
+      ],
+      "p": 0.2982
+     }
+    },
+    "32K-128K": {
+     "observations": 572,
+     "families": 415,
+     "ICE": 0.6702,
+     "vector": 0.5641,
+     "long context": 0.7163,
+     "vs_vector": {
+      "pairs": 567,
+      "families": 414,
+      "diff": 0.1058,
+      "ci95": [
+       0.0586,
+       0.1531
+      ],
+      "p": 0.0001
+     },
+     "vs_long": {
+      "pairs": 569,
+      "families": 415,
+      "diff": -0.0457,
+      "ci95": [
+       -0.0895,
+       -0.0017
+      ],
+      "p": 0.0525
+     }
+    },
+    "128K-512K": {
+     "observations": 971,
+     "families": 464,
+     "ICE": 0.6398,
+     "vector": 0.4845,
+     "long context": 0.4138,
+     "vs_vector": {
+      "pairs": 968,
+      "families": 464,
+      "diff": 0.1539,
+      "ci95": [
+       0.1121,
+       0.1977
+      ],
+      "p": 0.0001
+     },
+     "vs_long": {
+      "pairs": 967,
+      "families": 464,
+      "diff": 0.2244,
+      "ci95": [
+       0.1845,
+       0.2658
+      ],
+      "p": 0.0001
+     }
+    },
+    ">512K": {
+     "observations": 325,
+     "families": 190,
+     "ICE": 0.5093,
+     "vector": 0.4136,
+     "long context": 0.096,
+     "vs_vector": {
+      "pairs": 322,
+      "families": 190,
+      "diff": 0.0932,
+      "ci95": [
+       0.0217,
+       0.164
+      ],
+      "p": 0.0184
+     },
+     "vs_long": {
+      "pairs": 320,
+      "families": 190,
+      "diff": 0.4125,
+      "ci95": [
+       0.3437,
+       0.4829
+      ],
+      "p": 0.0001
+     }
+    }
+   }
+  },
+  "synthetic": {
+   "table": {
+    "ICE": {
+     "observations": 2389,
+     "families": 644,
+     "acc": 0.9008,
+     "acc_ci95": [
+      0.8839,
+      0.9176
+     ],
+     "sca": 0.3445,
+     "prompt_tokens": 28719
+    },
+    "vector": {
+     "observations": 2391,
+     "families": 644,
+     "acc": 0.9189,
+     "acc_ci95": [
+      0.9025,
+      0.9346
+     ],
+     "sca": 0.3701,
+     "prompt_tokens": 31434,
+     "ice_minus": {
+      "pairs": 2384,
+      "diff": -0.018,
+      "ci95": [
+       -0.029,
+       -0.0073
+      ]
+     }
+    },
+    "long context": {
+     "observations": 2375,
+     "families": 645,
+     "acc": 0.8598,
+     "acc_ci95": [
+      0.8393,
+      0.8788
+     ],
+     "sca": 0.2602,
+     "prompt_tokens": 148034,
+     "ice_minus": {
+      "pairs": 2367,
+      "diff": 0.0414,
+      "ci95": [
+       0.0254,
+       0.0574
+      ]
+     }
+    }
+   },
+   "four_points": {
+    "ICE": {
+     "acc": {
+      "25": {
+       "families": 166,
+       "acc": 0.9458
+      },
+      "50": {
+       "families": 346,
+       "acc": 0.9277
+      },
+      "75": {
+       "families": 471,
+       "acc": 0.9023
+      },
+      "100": {
+       "families": 642,
+       "acc": 0.866
+      }
+     },
+     "cohorts": {
+      "25": {
+       "25": 0.9458,
+       "50": 0.8841,
+       "75": 0.9217,
+       "100": 0.9458
+      },
+      "50": {
+       "50": 0.9277,
+       "75": 0.9133,
+       "100": 0.9157
+      }
+     },
+     "moves": {
+      "25->50": {
+       "families": 164,
+       "kept": 141,
+       "lost": 14,
+       "regained": 4
+      },
+      "50->75": {
+       "families": 346,
+       "kept": 305,
+       "lost": 16,
+       "regained": 11
+      },
+      "75->100": {
+       "families": 469,
+       "kept": 408,
+       "lost": 15,
+       "regained": 17
+      }
+     },
+     "prompt_tokens": {
+      "25": 22239,
+      "50": 28062,
+      "75": 30503,
+      "100": 31297
+     },
+     "by_type": {
+      "update": {
+       "25": {
+        "n": 47,
+        "acc": 0.9787
+       },
+       "50": {
+        "n": 79,
+        "acc": 0.9747
+       },
+       "75": {
+        "n": 100,
+        "acc": 0.9
+       },
+       "100": {
+        "n": 112,
+        "acc": 0.8839
+       }
+      },
+      "preference": {
+       "25": {
+        "n": 26,
+        "acc": 0.9231
+       },
+       "50": {
+        "n": 35,
+        "acc": 0.8571
+       },
+       "75": {
+        "n": 40,
+        "acc": 0.925
+       },
+       "100": {
+        "n": 46,
+        "acc": 0.913
+       }
+      },
+      "fact_recall": {
+       "25": {
+        "n": 72,
+        "acc": 0.9167
+       },
+       "50": {
+        "n": 165,
+        "acc": 0.9273
+       },
+       "75": {
+        "n": 232,
+        "acc": 0.9009
+       },
+       "100": {
+        "n": 273,
+        "acc": 0.9341
+       }
+      },
+      "temporal": {
+       "25": {
+        "n": 14,
+        "acc": 1.0
+       },
+       "50": {
+        "n": 32,
+        "acc": 0.8125
+       },
+       "75": {
+        "n": 46,
+        "acc": 0.8043
+       },
+       "100": {
+        "n": 63,
+        "acc": 0.7937
+       }
+      },
+      "attribution": {
+       "50": {
+        "n": 26,
+        "acc": 1.0
+       },
+       "75": {
+        "n": 38,
+        "acc": 0.9737
+       },
+       "100": {
+        "n": 42,
+        "acc": 0.9762
+       }
+      },
+      "hypothetical": {
+       "75": {
+        "n": 15,
+        "acc": 1.0
+       },
+       "100": {
+        "n": 18,
+        "acc": 1.0
+       }
+      },
+      "negative": {
+       "100": {
+        "n": 88,
+        "acc": 0.5795
+       }
+      }
+     }
+    },
+    "vector": {
+     "acc": {
+      "25": {
+       "families": 166,
+       "acc": 0.9518
+      },
+      "50": {
+       "families": 348,
+       "acc": 0.9397
+      },
+      "75": {
+       "families": 469,
+       "acc": 0.9382
+      },
+      "100": {
+       "families": 643,
+       "acc": 0.8756
+      }
+     },
+     "cohorts": {
+      "25": {
+       "25": 0.9518,
+       "50": 0.9398,
+       "75": 0.939,
+       "100": 0.9458
+      },
+      "50": {
+       "50": 0.9397,
+       "75": 0.9451,
+       "100": 0.9368
+      }
+     },
+     "moves": {
+      "25->50": {
+       "families": 166,
+       "kept": 153,
+       "lost": 5,
+       "regained": 3
+      },
+      "50->75": {
+       "families": 346,
+       "kept": 319,
+       "lost": 6,
+       "regained": 8
+      },
+      "75->100": {
+       "families": 469,
+       "kept": 423,
+       "lost": 17,
+       "regained": 8
+      }
+     },
+     "prompt_tokens": {
+      "25": 25076,
+      "50": 30927,
+      "75": 32947,
+      "100": 34166
+     },
+     "by_type": {
+      "update": {
+       "25": {
+        "n": 47,
+        "acc": 0.9787
+       },
+       "50": {
+        "n": 79,
+        "acc": 0.962
+       },
+       "75": {
+        "n": 100,
+        "acc": 0.97
+       },
+       "100": {
+        "n": 113,
+        "acc": 0.8673
+       }
+      },
+      "preference": {
+       "25": {
+        "n": 26,
+        "acc": 1.0
+       },
+       "50": {
+        "n": 37,
+        "acc": 0.973
+       },
+       "75": {
+        "n": 38,
+        "acc": 0.9474
+       },
+       "100": {
+        "n": 46,
+        "acc": 0.9783
+       }
+      },
+      "fact_recall": {
+       "25": {
+        "n": 72,
+        "acc": 0.9167
+       },
+       "50": {
+        "n": 165,
+        "acc": 0.9333
+       },
+       "75": {
+        "n": 232,
+        "acc": 0.944
+       },
+       "100": {
+        "n": 274,
+        "acc": 0.9416
+       }
+      },
+      "temporal": {
+       "25": {
+        "n": 14,
+        "acc": 0.9286
+       },
+       "50": {
+        "n": 32,
+        "acc": 0.8125
+       },
+       "75": {
+        "n": 46,
+        "acc": 0.7826
+       },
+       "100": {
+        "n": 63,
+        "acc": 0.8413
+       }
+      },
+      "attribution": {
+       "50": {
+        "n": 26,
+        "acc": 1.0
+       },
+       "75": {
+        "n": 38,
+        "acc": 0.9737
+       },
+       "100": {
+        "n": 42,
+        "acc": 1.0
+       }
+      },
+      "hypothetical": {
+       "75": {
+        "n": 15,
+        "acc": 1.0
+       },
+       "100": {
+        "n": 18,
+        "acc": 0.9444
+       }
+      },
+      "negative": {
+       "100": {
+        "n": 87,
+        "acc": 0.5747
+       }
+      }
+     }
+    },
+    "long context": {
+     "acc": {
+      "25": {
+       "families": 163,
+       "acc": 0.9571
+      },
+      "50": {
+       "families": 345,
+       "acc": 0.9449
+      },
+      "75": {
+       "families": 468,
+       "acc": 0.8291
+      },
+      "100": {
+       "families": 638,
+       "acc": 0.7461
+      }
+     },
+     "cohorts": {
+      "25": {
+       "25": 0.9571,
+       "50": 0.9503,
+       "75": 0.7654,
+       "100": 0.6937
+      },
+      "50": {
+       "50": 0.9449,
+       "75": 0.8246,
+       "100": 0.7243
+      }
+     },
+     "moves": {
+      "25->50": {
+       "families": 161,
+       "kept": 149,
+       "lost": 5,
+       "regained": 4
+      },
+      "50->75": {
+       "families": 342,
+       "kept": 274,
+       "lost": 49,
+       "regained": 8
+      },
+      "75->100": {
+       "families": 462,
+       "kept": 336,
+       "lost": 48,
+       "regained": 12
+      }
+     },
+     "prompt_tokens": {
+      "25": 51753,
+      "50": 121453,
+      "75": 175888,
+      "100": 195619
+     },
+     "by_type": {
+      "update": {
+       "25": {
+        "n": 47,
+        "acc": 0.9787
+       },
+       "50": {
+        "n": 78,
+        "acc": 0.9744
+       },
+       "75": {
+        "n": 100,
+        "acc": 0.93
+       },
+       "100": {
+        "n": 112,
+        "acc": 0.8929
+       }
+      },
+      "preference": {
+       "25": {
+        "n": 23,
+        "acc": 0.9565
+       },
+       "50": {
+        "n": 35,
+        "acc": 0.9429
+       },
+       "75": {
+        "n": 40,
+        "acc": 0.875
+       },
+       "100": {
+        "n": 44,
+        "acc": 0.8409
+       }
+      },
+      "fact_recall": {
+       "25": {
+        "n": 72,
+        "acc": 0.9583
+       },
+       "50": {
+        "n": 165,
+        "acc": 0.9515
+       },
+       "75": {
+        "n": 229,
+        "acc": 0.7598
+       },
+       "100": {
+        "n": 272,
+        "acc": 0.6765
+       }
+      },
+      "temporal": {
+       "25": {
+        "n": 14,
+        "acc": 0.8571
+       },
+       "50": {
+        "n": 32,
+        "acc": 0.7812
+       },
+       "75": {
+        "n": 46,
+        "acc": 0.7609
+       },
+       "100": {
+        "n": 62,
+        "acc": 0.7581
+       }
+      },
+      "attribution": {
+       "50": {
+        "n": 26,
+        "acc": 1.0
+       },
+       "75": {
+        "n": 38,
+        "acc": 0.9737
+       },
+       "100": {
+        "n": 42,
+        "acc": 0.9762
+       }
+      },
+      "hypothetical": {
+       "75": {
+        "n": 15,
+        "acc": 0.9333
+       },
+       "100": {
+        "n": 18,
+        "acc": 0.9444
+       }
+      },
+      "negative": {
+       "100": {
+        "n": 88,
+        "acc": 0.5682
+       }
+      }
+     }
+    }
+   },
+   "each_history_once": {
+    "histories": 8,
+    "ICE": 0.9114,
+    "vector": 0.9272,
+    "long context": 0.8853,
+    "ice_ahead_in": {
+     "vector": 1,
+     "long context": 3
+    }
+   },
+   "by_distance": {
+    "<32K": {
+     "observations": 789,
+     "families": 424,
+     "ICE": 0.9388,
+     "vector": 0.9567,
+     "long context": 0.9512,
+     "vs_vector": {
+      "pairs": 780,
+      "families": 423,
+      "diff": -0.0179,
+      "ci95": [
+       -0.0325,
+       -0.0048
+      ],
+      "p": 0.0237
+     },
+     "vs_long": {
+      "pairs": 774,
+      "families": 422,
+      "diff": -0.0116,
+      "ci95": [
+       -0.0277,
+       0.0051
+      ],
+      "p": 0.2417
+     }
+    },
+    "32K-128K": {
+     "observations": 968,
+     "families": 497,
+     "ICE": 0.9317,
+     "vector": 0.9421,
+     "long context": 0.946,
+     "vs_vector": {
+      "pairs": 966,
+      "families": 496,
+      "diff": -0.0104,
+      "ci95": [
+       -0.0229,
+       0.002
+      ],
+      "p": 0.154
+     },
+     "vs_long": {
+      "pairs": 961,
+      "families": 494,
+      "diff": -0.0146,
+      "ci95": [
+       -0.0288,
+       0.0
+      ],
+      "p": 0.0713
+     }
+    },
+    "128K-512K": {
+     "observations": 529,
+     "families": 267,
+     "ICE": 0.8542,
+     "vector": 0.8941,
+     "long context": 0.624,
+     "vs_vector": {
+      "pairs": 528,
+      "families": 267,
+      "diff": -0.0398,
+      "ci95": [
+       -0.0725,
+       -0.0073
+      ],
+      "p": 0.0273
+     },
+     "vs_long": {
+      "pairs": 523,
+      "families": 266,
+      "diff": 0.2294,
+      "ci95": [
+       0.1827,
+       0.2738
+      ],
+      "p": 0.0001
+     }
     }
    }
   }
