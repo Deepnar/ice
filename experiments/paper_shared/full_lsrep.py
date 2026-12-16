@@ -216,6 +216,47 @@ def numbers(n, j):
                         n.interval(f"su-{k}-{S[s]}-{x}-gapci", r["ice_minus"][x]["ci95"], "SCA_UNION")
 
 
+    if (RESULTS / "HUMAN_SIX.json").exists():                                # revision 36: two people on 60 of the six people's answers
+        h, src = load("HUMAN_SIX.json"), "HUMAN_SIX"
+        for g in ("1", "2"):
+            r = h[f"grader_{g}"]
+            n.int(f"h6-g{g}-n", r["graded"], src)
+            n.int(f"h6-g{g}-same", round(r["vs_judge"]["agreement"] * r["graded"]), src)
+            n.pct(f"h6-g{g}-agree", r["vs_judge"]["agreement"], src)
+            n.put(f"h6-g{g}-kappa", f"{r['vs_judge']['kappa']:.2f}", src)
+            b = r["judge_by_person"]
+            n.int(f"h6-g{g}-up", b["partial"]["correct"] + b["incorrect"]["correct"], src)
+            n.int(f"h6-g{g}-down", b["correct"]["partial"] + b["correct"]["incorrect"], src)
+            n.int(f"h6-g{g}-never", h["never_said"][f"grader_{g}_with_judge"], src)
+            c = r["claims_called_invented"]
+            n.int(f"h6-g{g}-stated", c["stated"], src)
+            n.int(f"h6-g{g}-decided", c["stated"] + c["not_stated"], src)
+        n.int("h6-never-n", h["never_said"]["n"], src)
+        n.int("h6-between-same", round(h["graders_agree"]["agreement"] * h["graders_agree"]["n"]), src)
+        n.int("h6-between-n", h["graders_agree"]["n"], src)
+        n.int("h6-flags", h["flags"]["n"], src)
+        for c, name in (("full_default", "ice"), ("bare_dated", "vector"), ("long_dated", "long")):
+            r = h["correct_by_system"][c]
+            for k in ("n", "judge", "grader_1", "grader_2"):
+                n.int(f"h6-{name}-{k.replace('grader_', 'g')}", r[k], src)
+    if (RESULTS / "SCA_UNION.json").exists():
+        for g, r in load("SCA_UNION.json").get("six_own_labels", {}).items():
+            g = "g" + g[-1]
+            for s in ("ICE", "vector", "long context"):
+                t = r["systems"][s]
+                n.pct(f"su6-{g}-{S[s]}", t["estimate"], "SCA_UNION.six_own_labels")
+                if "ice_minus" in t:
+                    n.diff(f"su6-{g}-{S[s]}-gap", t["ice_minus"]["estimate"]["diff"], "SCA_UNION.six_own_labels")
+                    n.interval(f"su6-{g}-{S[s]}-gapci", t["ice_minus"]["estimate"]["ci95"], "SCA_UNION.six_own_labels")
+    for h in SIX:                                                            # evidence found, person by person
+        t = ef["histories"][h]
+        n.int(f"efh-{h.lower()}-n", t["questions"], "EVIDENCE_FOUND.histories")
+        for s, r in t["systems"].items():
+            n.pct(f"efh-{h.lower()}-{S[s]}", r["found"], "EVIDENCE_FOUND.histories")
+    for s, r in ef["suites"][SUITES["six"]]["systems"].items():
+        n.pct(f"ef-six-{S[s]}-whole", r["complete"], "EVIDENCE_FOUND")
+
+
 def grid(columns, header, rows, above=()):
     return "\n".join([rf"\begin{{tabular}}{{{columns}}}", r"\toprule", *above, header + r" \\", r"\midrule", *rows, r"\bottomrule", r"\end{tabular}"])
 
@@ -280,6 +321,10 @@ def tables(n):
     rows = [line(NAME[s], [*[marks[k][s] for k in cols], R(f"ef-real-{s}-top10"), R(f"ef-syn-{s}-top10"), R(f"ef-all-{s}-pieces")], s.startswith("ice")) for s in order]
     out["evidence_found"] = grid("lrrrrrrr", r"System & All 19 & Six people & Private & Synthetic & Real & Synthetic & Pieces", rows,
                                  [r" & \multicolumn{4}{c}{Evidence found (\%)} & \multicolumn{2}{c}{in the top ten pieces} & \\", r"\cmidrule(lr){2-5}\cmidrule(lr){6-7}"])
+    per = {h: dict(zip(order, best([f"efh-{h.lower()}-{s}" for s in order]))) for h in SIX}
+    rows = [line(NAME[s], [*[per[h][s] for h in SIX], R(f"ef-six-{s}"), R(f"ef-six-{s}-whole"), R(f"ef-six-{s}-top10")], s.startswith("ice")) for s in order]
+    rows += [r"\midrule", line("Questions", [*[R(f"efh-{h.lower()}-n") for h in SIX], R("ef-six-n"), "", ""])]
+    out["evidence_by_person"] = grid("lrrrrrrrrr", "System & " + " & ".join(SIX) + r" & All six & Whole & Top ten", rows)
     rows = []
     for title, hs, what in (("Six people (public)", SIX, SIX_WHAT), ("Private (one person)", PRIV, PRIV_WHAT), ("Synthetic (released)", SYN + ("S8",), SYN_WHAT)):
         rows.append(rf"\multicolumn{{8}}{{@{{}}l}}{{\emph{{{title}}}}} \\")

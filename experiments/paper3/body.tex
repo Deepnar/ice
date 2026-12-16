@@ -5,10 +5,10 @@ Memory for language-model assistants is usually tested by asking each question o
 outgrows the model's window, and the same question comes back. LSREP replays a conversation through a memory system, stops along the way, and asks the same questions again against a key that moves with
 the conversation. We run it on 19 long histories: eight synthetic ones, five of one person, and six of public chatbot users. A memory system (ICE), plain vector search at the same token budget and a 256K
 long-context reader answer \R{fam-all-all} different questions \R{n-all-all} times. \textbf{The kind of conversation changes who wins.} On synthetic histories vector search is \RA{ud-syn-all-vector-diff}
-points ahead of ICE; on the six people it is \RA{ud-six-all-vector-diff} behind, and there it finds \R{ef-six-vector}\% of the evidence against \R{ef-syn-vector}\%. \textbf{So does time.} Asked the same questions at four
+points ahead of ICE; on the six people it is \RA{ud-six-all-vector-diff} behind, and there it finds \R{ef-six-vector}\% of the evidence against \R{ef-syn-vector}\%; three published memory systems find about half of it or less. \textbf{So does time.} Asked the same questions at four
 points of the history, long context falls from \R{co-all-long-25}\% to \R{co-all-long-100}\%, ICE from \R{co-all-ice-25}\% to \R{co-all-ice-100}\%. \textbf{So does a detail of the set-up:} once the baselines showed
 dates, as ICE does, one of ICE's two registered accuracy wins was gone. The system that finds most also repeats more of what is out of date: on the six people ICE gives an old value for \R{old-six-ice}\% of changed facts, vector search for
-\R{old-six-vector}\%, and ICE is no better at saying that something was never mentioned. A blind human check finds the judge strict but sound, and our check for invented details unusable. The synthetic suite, the harness and all results are released, with a list of what we could not finish.
+\R{old-six-vector}\%, and ICE is no better at saying that something was never mentioned. Two people who graded blind agree with the judge, and our check for invented details unusable. The synthetic suite, the harness and all results are released, with a list of what we could not finish.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -133,7 +133,7 @@ a planned history a fact is said once, in so many words; in a real one it is spr
 \emph{2K}: at most 2,000 tokens of memory. No model answers or judges.}\label{tab:found}
 \end{table}
 Every key cites its turns, so one question needs no answering model and no judge: did the evidence reach the prompt? It is the one measure we have for every system on all 19 histories (\cref{tab:found}). \textbf{Vector search finds \R{ef-syn-vector}\% of the evidence in synthetic conversations and
-\R{ef-real-vector}\% in real ones;} ICE finds \R{ef-syn-ice}\% and \R{ef-real-ice}\%. That is the pattern of \cref{tab:full}. On the six people Mem0 and A-Mem find half (\R{ef-six-mem0} and \R{ef-six-amem}\%) and Graphiti \R{ef-six-graphiti}\%, but they return only ten to fifteen pieces. Within ten pieces each,
+\R{ef-real-vector}\% in real ones;} ICE finds \R{ef-syn-ice}\% and \R{ef-real-ice}\%. That is the pattern of \cref{tab:full}. On the six people Mem0 and A-Mem find half (\R{ef-six-mem0} and \R{ef-six-amem}\%) and Graphiti \R{ef-six-graphiti}\%, but they return only ten to fifteen pieces (\cref{tab:efperson} has each person). Within ten pieces each,
 ICE finds \R{ef-six-ice-top10}\%, Mem0 \R{ef-six-mem0-top10}\% (ICE \R{ef-six-mem0-gap10}, \R{ef-six-mem0-gap10ci}) and vector search \R{ef-six-vector-top10}\%.
 
 \textbf{Finding a turn is not keeping what it said.} On the six people ICE is right on \R{rf-six-ice-all}\% of questions with all the evidence found and \R{rf-six-ice-none}\% with none, so the measure does follow answers. But on the private histories, with all the evidence found, A-Mem is right on
@@ -197,11 +197,12 @@ cannot see this cost. \Cref{tab:everyday} adds requests such as ``birthday gift 
 
 
 \section{Can the numbers be trusted?}\label{sec:instrument}
-Every score passes through an answering model, a judge and a key. We checked each on the registered run; \cref{app:instrument} has the details.
+Every score passes through an answering model, a judge and a key. We checked each, mostly on the registered run; \cref{app:instrument} has the details.
 
 \paragraph{The judge, against people.}\label{sec:inst-human} The author graded 162 answers blind to the system and to the judge's grade, and agrees with the judge on \R{human-agree}\% of \R{human-n} (Cohen's $\kappa$~\citep{cohen1960kappa} \R{human-kappa}). A second person graded \R{h2-items} of them and agrees with the judge on \R{h2-judge-agree} of
-\R{h2-judge-n}. \textbf{The judge errs one way: it is strict.} It withheld \emph{correct} from \R{hs-notcorrect-up} answers the author accepts and gave it to \R{hs-correct-down} the author does not. Counting partial answers as right raises every system and changes the sign of no difference from ICE. No person has yet checked the
-judge on the six people's answers; the sample is drawn and will be graded.
+\R{h2-judge-n}. \textbf{The judge errs one way: it is strict.} It withheld \emph{correct} from \R{hs-notcorrect-up} answers the author accepts and gave it to \R{hs-correct-down} the author does not. Counting partial answers as right raises every system and changes the sign of no difference from ICE. On the six people, whose histories came later, the author and a second person each graded the same \R{h6-g1-n} answers,
+\R{h6-ice-n} from each of ICE, vector search and long context, blind. They agree with the judge on \R{h6-g1-same} of \R{h6-g1-n} and \R{h6-g2-same} of \R{h6-g2-n}, and with each other on \R{h6-between-same} of \R{h6-between-n}. We see no lean towards any system: the judge calls
+\R{h6-ice-judge}, \R{h6-vector-judge} and \R{h6-long-judge} of their answers correct, the two people \R{h6-ice-g1}, \R{h6-vector-g1}, \R{h6-long-g1} and \R{h6-ice-g2}, \R{h6-vector-g2}, \R{h6-long-g2}.
 
 \paragraph{The judge, against another and itself.}\label{sec:inst-judges}\label{sec:inst-repeat} Claude Haiku 5.5 re-graded \R{crossjudge-n} of the answers and agreed on \R{crossjudge-agree}\%, with no sign that the judge favours its own model family (\R{crossjudge-effect} points, \R{crossjudge-effect-ci}). Replaying and answering one
 history twice moved ACC by \R{runtorun-ice-acc} points for ICE, \R{runtorun-vector-acc} for vector search and \R{runtorun-long-acc} for long context.
@@ -278,6 +279,10 @@ their own and not continue the ones reported here.
 \begin{table}[H]\centering\footnotesize
 \Fit{\input{generated/tables/full_gaps.tex}}
 \caption{\Stage{Added} \textbf{Inside and beyond the 256K window.} ICE, plain vector search and long context on the same questions, and ICE minus each, with a 95\% interval over questions. Never-said questions have no evidence and are only in the first block.}\label{tab:gaps}
+\end{table}
+\begin{table}[H]\centering\footnotesize
+\Fit{\input{generated/tables/evidence_by_person.tex}}
+\caption{\Stage{Exploratory} \textbf{Evidence found on the six people, one by one (\%),} every system on the same questions. For Mem0, A-Mem and Graphiti this is the only result on these histories (\cref{sec:notrun}). \emph{Whole}: share of questions with every cited turn found. \emph{Top ten}: evidence found within the ten best pieces.}\label{tab:efperson}
 \end{table}
 \begin{table}[H]\centering\small
 \input{generated/tables/dates.tex}
@@ -449,7 +454,7 @@ bold, whichever system holds it (the lowest where an arrow points down).
 
 
 \section{The checks of the instrument in detail}\label{app:instrument}
-All of this concerns the registered run: the 13 older histories, the baselines without dates.
+Unless it says otherwise, this concerns the registered run: the 13 older histories, the baselines without dates.
 
 \paragraph{Repeating the run.} S1 was replayed and answered twice from scratch. ACC moved by \R{runtorun-ice-acc} points for ICE,
 \R{runtorun-vector-acc} for plain vector search and \R{runtorun-long-acc} for long context. SCA as judged (every flagged claim counted as
@@ -553,6 +558,10 @@ the judge without their cited passages. Every synthetic grade was redone with th
 every number in this paper is from the regraded set.
 
 
+\paragraph{Two people on the six people's answers.} \Stage{Added} The sample was drawn by rule before anyone graded: \R{h6-g1-n} answers, ten from each person's history, \R{h6-never-n} of them never-said questions, \R{h6-ice-n} from each of ICE, vector search with dates and long context with dates. Each grader saw the question, the key, the cited turns and the answer, not the system or the judge's grade, and did not see the other's form. Cohen's $\kappa$ with the judge is \R{h6-g1-kappa} and \R{h6-g2-kappa}. One grader accepts \R{h6-g1-up} answers the judge did not call correct and rejects \R{h6-g1-down} it did; the other, \R{h6-g2-up} and \R{h6-g2-down}. The judge's strictness on the older sample does not show here. On never-said questions they agree with it on \R{h6-g1-never} and \R{h6-g2-never} of \R{h6-never-n}. The second grader could not decide one answer.
+
+The check for invented details did better here than on the older histories, and still not well: of \R{h6-flags} claims it called invented, one grader found \R{h6-g1-stated} stated after all, the other \R{h6-g2-stated} of the \R{h6-g2-decided} they could decide. They saw only the passages closest to each claim, so some they marked as not stated may be.
+
 \paragraph{Keys about a past month.} S9 asks some of its changing facts as of a month: what was the storage quota in April? The key of every question is computed from the facts valid when it is asked, so after a change in June it required June's value and called April's superseded. From the plan's dates, \R{kd-asks} asks of \R{kd-questions} questions have this fault; no other synthetic history asks this way, and we read the changed questions of the eleven real histories and found none. We found it by reading an answer graded outdated that was right. On changed facts alone, leaving these asks out raises ICE from \R{u-syn-changed-ice} to \R{kd-changed-ice}\%, vector search from \R{u-syn-changed-vector} to \R{kd-changed-vector}\% and long context from \R{u-syn-changed-long} to \R{kd-changed-long}\%; the order stays. The asks are listed in the released \texttt{KEY\_DATES} file.
 
 \paragraph{The same facts, written another way.} S8 is S1's plan with the conversation and the questions written formally (\cref{app:protocol}).
@@ -569,7 +578,7 @@ this is evidence about this pair, and a check any benchmark can add.
 \section{Supported current accuracy as a range}\label{app:sca}
 SCA asks for an answer that is right, current, and free of invented details. Because most claims flagged as invented were not (\cref{sec:inst-claims}), no single SCA number is safe. The tables give the range between believing every flag and believing none, and an estimate between the two.
 \IfFileExists{generated/tables/sca_full.tex}{\begin{table}[H]\centering\footnotesize\input{generated/tables/sca_full.tex}
-\caption{\textbf{All 19 histories.} SCA (\%). The labels behind the estimate come from the older histories; none is from the six people.}\end{table}}{}
+\caption{\textbf{All 19 histories.} SCA (\%). The labels behind the estimate come from the older histories. With the two graders' own labels on the six people's answers, the estimate there is lower for every system: ICE \R{su6-g1-ice} or \R{su6-g2-ice}, vector search \R{su6-g1-vector} or \R{su6-g2-vector}, long context \R{su6-g1-long} or \R{su6-g2-long}; ICE minus vector search \R{su6-g1-vector-gap} (\R{su6-g1-vector-gapci}) or \R{su6-g2-vector-gap} (\R{su6-g2-vector-gapci}).}\end{table}}{}
 \begin{table}[H]\centering\footnotesize\Fit{\input{generated/tables/app_sca_band_syn.tex}}
 \caption{\textbf{The registered run, synthetic suite.} SCA (\%) as the claim check's flags are believed or cleared. Left: every flagged claim counts as invented.
 Right: none does, which is ACC. Between: a flag is cleared when the claim's names and numbers, or most of its neighbouring word pairs, appear
