@@ -1047,7 +1047,7 @@ BEST_OF = {
     "pub_locomo_j": ("col", {c: "max" for c in range(1, 11)}, None), "pub_lme": ("col", {c: "max" for c in range(1, 9)}, None),
     "pub_locomo_f1": ("col", {2: "max"}, None), "pub_locomo_cat": ("col", {c: "max" for c in range(2, 6)}, None),
     "pub_stronger": ("col", {4: "max"}, HEADING), "pub_beam": ("col", {c: "max" for c in range(2, 6)}, HEADING),
-    "ice_bench": ("col", {2: "max", 3: "max", 4: "max"}, r"^\\addlinespace"), "public_runs": ("same", (1, 2, 3), (5, 6)),
+    "ice_bench": ("col", {c: "max" for c in range(1, 7)}, None), "ice_rivals": ("col", {1: "max", 2: "max"}, HEADING), "public_runs": ("same", (1, 2, 3), (5, 6)),
     "published": ("col", {3: "max", 4: "max", 6: "max"}, None), "two_benchmarks": ("col", {1: "max", 2: "max", 3: "max", 4: "max", 5: "min", 6: "min"}, None),
     "right_when_found": ("col", {2: "max", 4: "max"}, HEADING), "everyday": ("col", {1: "max", 2: "max", 3: "max"}, None),
     "after_change": ("col", {1: "max", 2: "min", 4: "max", 5: "min", 7: "max", 8: "min"}, None),

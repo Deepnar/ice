@@ -215,37 +215,33 @@ def tables(n):
         k = f"pa-{p[0].replace('_', '')}"
         rows.append(line(p[1], [R(k), f"{R(k + '-diff')} {R(k + '-diffci')}" if f"{k}-diff" in plain else "", R(f"{k}-found"), R(f"{k}-top10"), R(f"{k}-tok")], p[0] == "full"))
     out["ice_parts"] = grid("@{}lrlrrr@{}", r"Version & ACC (\%) & Change (points) & Found (\%) & Top ten (\%) & Prompt tokens", rows)
-    names = (("ice", "ICE"), ("amem", "A-Mem"), ("mem0", "Mem0"), ("graphiti", "Graphiti"))
-    cols = [dict(zip(names, best([f.format(s) for s, _ in names]))) for f in ("acc-priv-{}", "acc-syn-{}", "locomo-j-{}", "ef-six-{}")]
-    out["ice_systems"] = grid("@{}lrrrrrr@{}", r"System & The author's & Synthetic & LoCoMo & Six people & LSREP & LoCoMo",
-                              [line(t, [*[c[(s, t)] for c in cols], R(f"tok-priv-{s}"), R(f"locomo-tok-{s}")], s == "ice") for s, t in names],
-                              [r" & \multicolumn{2}{c}{LSREP, ACC (\%)} & J (\%) & Found (\%) & \multicolumn{2}{c}{Tokens a prompt} \\", r"\cmidrule(lr){2-3}\cmidrule(lr){4-4}\cmidrule(lr){5-5}\cmidrule(l){6-7}"])
+    rows = []
+    for title, members in (
+            ("ICE's own budget, and reading the newest 256K tokens", (("ICE", "acc-priv-ice", "acc-syn-ice", "tok-priv-ice"), ("Plain vector", "da-priv-vector-dated", "da-syn-vector-dated", "datok-priv-vector"),
+                                                                      ("Long context", "da-priv-long-dated", "da-syn-long-dated", "datok-priv-long"))),
+            ("2,000 tokens of memory", (("ICE", "s2-priv-dated-ice", "s2-syn-dated-ice", "c2k-priv-tok-ice2k"), ("Plain vector", "s2-priv-dated-vector", "s2-syn-dated-vector", "datok-priv-vector2k"))),
+            ("Other memory systems, as their authors ship them", (("A-Mem", "acc-priv-amem", "acc-syn-amem", "tok-priv-amem"), ("Mem0", "acc-priv-mem0", "acc-syn-mem0", "tok-priv-mem0"),
+                                                                  ("Graphiti", "acc-priv-graphiti", "acc-syn-graphiti", "tok-priv-graphiti")))):
+        rows += [rf"\multicolumn{{4}}{{@{{}}l}}{{\emph{{{title}}}}} \\"] + [line(r"\quad " + t, [R(a), R(b), R(k)], t == "ICE") for t, a, b, k in members]
+    out["ice_rivals"] = grid("@{}lrrr@{}", r"System & The author's (\%) & Synthetic (\%) & Tokens a prompt", rows)
 
     def span(values):
         v = sorted(float(x) for x in values if x)
         return "--" if not v else one(v[0]) if v[0] == v[-1] else f"{one(v[0])} to {one(v[-1])}"
     printed = lambda table, name: next((r[1:] for r in table if r and r[0] == name), ())
     f1 = lambda name: [str(num(v)) for s, _, v in F1 if s == name]
-    rows = [line(t, [m, R(a) if a else "--", R(b) if b else "--", R(c)], t == "ICE") for t, m, a, b, c in (
-        ("ICE", "2K", "lsf1-zep4omini-ice2k", "lj-4omini-ice2k", "lmeoff-ice2k-decided"), ("Plain vector, with dates", "2K", "lcv-dated-f1", "lcv-dated-j", "lmev-dated2k"),
-        ("Plain vector, no dates", "2K", "lcv-undated-f1", "lcv-undated-j", "lmev-undated2k"), ("ICE", "ICE's", "lsf1-zep4omini-ice", "lj-4omini-ice", "lmeoff-ice-decided"),
-        ("Plain vector, with dates", "ICE's", None, None, "lmev-dated"), ("Plain vector, no dates", "ICE's", None, None, "lmev-undated"))]
-    rows.insert(3, r"\addlinespace")
-    rows = [r"\multicolumn{5}{@{}l}{\emph{Run in this study}} \\", *rows, r"\addlinespace", r"\multicolumn{5}{@{}l}{\emph{Printed in other papers, lowest to highest}} \\"]
-    rows += [line(t, ["", span(f1(t)), span(printed(LOCOMO_J, j)), span(printed(LME, w))]) for t, j, w in (
+    cell = lambda k: R(k) if k else "--"
+    both = lambda text: rf"\multicolumn{{2}}{{c}}{{{text}}}"
+    rows = [r"\multicolumn{7}{@{}l}{\emph{Run in this study}} \\"]
+    rows += [line(t, [cell(k) for k in ks], t == "ICE") for t, *ks in (
+        ("ICE", "lj-4omini-ice", "lj-4omini-ice2k", "lsf1-zep4omini-ice", "lsf1-zep4omini-ice2k", "lmeoff-ice-decided", "lmeoff-ice2k-decided"),
+        ("Plain vector, with dates", None, "lcv-dated-j", None, "lcv-dated-f1", "lmev-dated", "lmev-dated2k"),
+        ("Plain vector, no dates", None, "lcv-undated-j", None, "lcv-undated-f1", "lmev-undated", "lmev-undated2k"))]
+    rows += [r"\addlinespace", r"\multicolumn{7}{@{}l}{\emph{Printed in other papers, lowest to highest}} \\"]
+    rows += [line(t, [both(span(printed(LOCOMO_J, j))), both(span(f1(t))), both(span(printed(LME, w)))]) for t, j, w in (
         ("Mem0", "Mem0", "Mem0"), ("A-Mem", "A-Mem", "A-Mem"), ("Zep", "Zep", "Zep"), ("Whole conversation", "Whole conversation", "Whole history"), ("Plain retrieval", "Plain retrieval", "Plain retrieval"))]
     top = lambda table: one(max(float(x) for r in table if r for x in r[1:] if x))
-    rows += [line("Highest we found, any system", ["", one(max(num(v) for _, _, v in F1)), top(LOCOMO_J), top(LME)])]
-    out["ice_bench"] = grid("@{}llrrr@{}", r"System & Memory & LoCoMo F1 (\%) & LoCoMo J (\%) & LongMemEval-S (\%)", rows)
-    rows = []
-    for t, score, a, b, d, full, tok in (
-            ("LSREP, the author's", "ACC", "s2-priv-dated-ice", "s2-priv-dated-vector", diff("s2-priv-dated"), ("c2k-priv-icefull", "da-priv-vector-dated"), "c2k-priv-tok-ice2k"),
-            ("LSREP, synthetic", "ACC", "s2-syn-dated-ice", "s2-syn-dated-vector", diff("s2-syn-dated"), ("c2k-syn-icefull", "da-syn-vector-dated"), "c2k-syn-tok-ice2k"),
-            ("LoCoMo", "J", "lj-4omini-ice2k", "lcv-dated-j", f"{R('lcp-diff')} {R('lcp-ci')}", ("lj-4omini-ice", None), "lj-4omini-ice2k-tok"),
-            ("LoCoMo", "F1", "lsf1-zep4omini-ice2k", "lcv-dated-f1", "", ("lsf1-zep4omini-ice", None), "lj-4omini-ice2k-tok"),
-            ("LongMemEval-S", "accuracy", "lmeoff-ice2k-decided", "lmev-dated2k", rf"$p$ = {R('lmep2k-p')}", ("lmeoff-ice-decided", "lmev-dated"), "lmeoff-ice2k-tok")):
-        x = best([a, b])
-        rows.append(line(t, [score, r"\OursCell " + x[0], x[1], d, R(tok), r"\OursCell " + R(full[0]), R(full[1]) if full[1] else "--"]))
-    out["ice_small"] = grid("@{}llrrlrrr@{}", r"Test & Score (\%) & ICE & Vector & ICE minus vector & ICE's whole prompt & ICE & Vector", rows,
-                            [r" & & \multicolumn{4}{c}{2,000 tokens of memory} & \multicolumn{2}{c}{ICE's own budget} \\", r"\cmidrule(lr){3-6}\cmidrule(l){7-8}"])
+    rows += [line("Highest we found, any system", [both(top(LOCOMO_J)), both(one(max(num(v) for _, _, v in F1))), both(top(LME))])]
+    out["ice_bench"] = grid("@{}lrrrrrr@{}", r" & Own budget & 2K & Own budget & 2K & Own budget & 2K", rows,
+                            [r" & \multicolumn{2}{c}{LoCoMo, J (\%)} & \multicolumn{2}{c}{LoCoMo, F1 (\%)} & \multicolumn{2}{c}{LongMemEval-S (\%)} \\", r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}"])
     return out
