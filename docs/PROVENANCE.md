@@ -10264,11 +10264,12 @@ No model call; saved prompts, answers and grades only. Exploratory.
 - `experiments/final/what_is_asked.py` → `results/WHAT_IS_ASKED.json`: counts of the test itself. 4,539 questions asked, 1,320 different, each asked 3.4 times on average (at most 9); a key requires 1.3 items and cites 1.4 turns (means); 28 % cite more than one turn.
 - The 2,000-token cut, read across benchmarks (no new run): LoCoMo J 77.2 → 77.7 with GPT-4o-mini, 91.0 → 88.4 in this study's own set-up; LSREP −3.4 [−5.1, −1.7] synthetic and −12.6 [−17.8, −7.5] on the maintainer's histories.
 
-## 2026-12-16 — A judge for the second answering model, tested against people (v3, revisions 41 + 42)
+## 2026-12-16 — A judge for the second answering model, tested against people (v3, revisions 41 to 43)
 `experiments/final/mini_judge.py` → `logs/final-run-main/mini-judge-test/`, `results/MINI_JUDGE.json`. Five small OpenAI models graded the 220 answers people had graded (327 verdicts, LSREP's
 prompt unchanged), on the free daily allowance (2.5M group, Build tier; nothing paid). Agreement, correct or not: Muse 1.3 90.5%; GPT-4o-mini 80.7; GPT-4.1-mini 78.3; GPT-5.4-mini 84.1; GPT-5.6-luna 88.9; GPT-5.6-terra 90.8.
 - Round 1 (the first two) failed: GPT-4.1-mini called 209 of 220 answers correct, 43 times accepting an answer to a never-said question that people rejected. Round 2's rule was written before its grades. Chosen: `gpt-5.6-terra`.
 - Terra's errors are Muse's kind: stricter than people (27 times, looser 3), and no firm tilt between ICE and vector search (-5.7 points [-14.8, +3.9]).
 - Private text (37 answers, then the author's histories in the run) goes to OpenAI with the maintainer's word, for this run only.
 - The run: `logs/run-commands/19-second-model.sh`; started as a two-minute trial on 16 December (182 verdicts saved), then left to the maintainer.
-- December's local vector answers (P20) were to the prompts WITHOUT dates; the dated ones are answered now. Found only when the comparison was designed.
+- P20's local vector answers were to the prompts WITHOUT dates, found only when the comparison was designed. The maintainer decided against answering again (revision 43): the run grades the saved
+  answers, and is read on all questions and without those about time. A second trial the same evening graded 400 more (S1 to S3) and met the day's free cap; it stopped asking, and nothing was billed.
