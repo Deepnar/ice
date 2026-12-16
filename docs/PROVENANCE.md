@@ -10301,3 +10301,10 @@ No model call; saved reads and grades only. Exploratory. `experiments/final/ice_
 - The fetch rule of the paper's traced question: p 4.7 %, 45 % after the length term, 62 % with the creative-topic bump. The length alone did not decide, as paper 2 had said.
 - `search_unit.py` (runner stages `search-unit-<h>`, `search-rerank-<h>`): plain vector search with whole exchanges, 400-word windows, and the 100 nearest reranked; evidence found only. Control: the saved baseline rebuilt, same evidence found (STORY 59.73 and 59.73). Side finding: the saved dated baseline was cut after its pieces were chosen without dates, so up to 20 % of its budget stayed empty on long messages. Run by the maintainer from 2026-12-16; results to follow.
 
+### 2026-12-17, later — two checks asked for by the joint review (v3; saved prompts and grades, no model call; Exploratory)
+`experiments/final/found_kept_read.py` (extended) → `results/FOUND_KEPT_READ.json`, keys `pairs`, `old_rate`, `wrong`, `wrong_all_found`.
+- **Outdated answers, with a base rate.** Both values' turns were in the prompt in 100 of the 147 outdated answers of the three raw-text systems on real histories, but also on 425 of all 636 questions after a change. Old value given: 23.5 % with both shown, 22.3 % otherwise (+1.2 [−8.6, +10.9]). Six people alone 33.9 against 21.0 (+12.9 [+1.0, +25.0]), ICE there +23.8 [+2.5, +45.9]. So "both layers were there" is true as a count and is not shown to be the cause; paper 3 now says so.
+- **Right once found, on the same questions.** Author's histories: A-Mem against ICE 80.8 and 77.6 (n 125, +3.2 [−5.0, +11.7]); Mem0 against ICE 29.6 and 78.4 (n 125); Mem0 against A-Mem 26.2 and 78.8 (n 80).
+- **"Mem0 and Graphiti find the turn" was wrong** in both papers: only 89 of Mem0's 258 and 97 of Graphiti's 286 wrong answers had everything found. All three systems miss about half or more; two also lose the detail of what they find.
+- The script's resampling ran over a set, so interval ends moved by up to 0.6 points between runs; it is sorted now and two runs are byte-identical. No count or share changed.
+

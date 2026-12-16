@@ -97,13 +97,14 @@ def replaced(hs):
     return out
 
 
-def layers(hs, obs, facts, only=None):
+def layer_rows(hs, obs, facts, only=None):
+    """{system: [("h|ask", which of the two values' turns were in the prompt, was the old one given)]}, every question asked after a change."""
     wrong_keys, old, out = wrong_month_keys(), replaced(hs), {}
     asks = [k for k in facts if facts[k].get("updated") and k in old and k not in wrong_keys and (only is None or k in only)]
     occ, places = {h: E.keys(h) for h in hs}, {h: E.selections(h) for h in hs}
     first = {h: held(h) for h in hs}
     for s in (*SEARCH, "long context"):
-        cells, given = defaultdict(lambda: [0, 0]), []
+        rows = []
         for k in asks:
             h, ask = k.split("|", 1)
             o, new = obs.get((s, k)), needed(occ[h][ask])
@@ -115,10 +116,19 @@ def layers(hs, obs, facts, only=None):
                 continue
             got = set().union(*p) if p else set()
             cell = ("both" if got & old[k] else "new only") if got & new else ("old only" if got & old[k] else "neither")
+            rows.append((k, cell, bool(o["outdated"]) and not o["m1"]))
+        if rows:
+            out[s] = rows
+    return out
+
+
+def layers(hs, obs, facts, only=None):
+    out = {}
+    for s, rows in layer_rows(hs, obs, facts, only).items():
+        cells, given = defaultdict(lambda: [0, 0]), [(k, cell) for k, cell, was in rows if was]
+        for _, cell, was in rows:
             cells[cell][0] += 1
-            cells[cell][1] += bool(o["outdated"]) and not o["m1"]
-            if o["outdated"] and not o["m1"]:
-                given.append((k, cell))
+            cells[cell][1] += was
         if cells:
             out[s] = dict({c: dict(asks=n, old_given=x) for c, (n, x) in cells.items()},
                           given=dict(questions=len({U.family(k) for k, _ in given}), histories=len({k.split("|")[0] for k, _ in given}),
