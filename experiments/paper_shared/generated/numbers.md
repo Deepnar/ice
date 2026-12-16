@@ -3716,6 +3716,64 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `h6-long-judge` | 11 | HUMAN_SIX |
 | `h6-long-g1` | 11 | HUMAN_SIX |
 | `h6-long-g2` | 13 | HUMAN_SIX |
+| `ha-all-answers` | 220 | HUMAN_ALL |
+| `ha-all-verdicts` | 327 | HUMAN_ALL |
+| `ha-all-agree` | 296 | HUMAN_ALL |
+| `ha-all-withheld` | 25 | HUMAN_ALL |
+| `ha-all-gave` | 6 | HUMAN_ALL |
+| `ha-all-pct` | 90.5 | HUMAN_ALL |
+| `ha-all-ci` | [86.9, 93.8] | HUMAN_ALL |
+| `ha-all-kappa` | 0.76 | HUMAN_ALL |
+| `ha-syn-answers` | 123 | HUMAN_ALL |
+| `ha-syn-verdicts` | 171 | HUMAN_ALL |
+| `ha-syn-agree` | 164 | HUMAN_ALL |
+| `ha-syn-withheld` | 5 | HUMAN_ALL |
+| `ha-syn-gave` | 2 | HUMAN_ALL |
+| `ha-syn-pct` | 95.9 | HUMAN_ALL |
+| `ha-syn-ci` | [91.8, 98.9] | HUMAN_ALL |
+| `ha-syn-kappa` | 0.84 | HUMAN_ALL |
+| `ha-priv-answers` | 37 | HUMAN_ALL |
+| `ha-priv-verdicts` | 37 | HUMAN_ALL |
+| `ha-priv-agree` | 23 | HUMAN_ALL |
+| `ha-priv-withheld` | 14 | HUMAN_ALL |
+| `ha-priv-gave` | 0 | HUMAN_ALL |
+| `ha-priv-pct` | 62.2 | HUMAN_ALL |
+| `ha-priv-ci` | [46.0, 78.4] | HUMAN_ALL |
+| `ha-priv-kappa` | 0.28 | HUMAN_ALL |
+| `ha-six-answers` | 60 | HUMAN_ALL |
+| `ha-six-verdicts` | 119 | HUMAN_ALL |
+| `ha-six-agree` | 109 | HUMAN_ALL |
+| `ha-six-withheld` | 6 | HUMAN_ALL |
+| `ha-six-gave` | 4 | HUMAN_ALL |
+| `ha-six-pct` | 91.6 | HUMAN_ALL |
+| `ha-six-ci` | [86.4, 96.6] | HUMAN_ALL |
+| `ha-six-kappa` | 0.83 | HUMAN_ALL |
+| `ha-ice-answers` | 72 | HUMAN_ALL |
+| `ha-ice-verdicts` | 107 | HUMAN_ALL |
+| `ha-ice-agree` | 98 | HUMAN_ALL |
+| `ha-ice-withheld` | 9 | HUMAN_ALL |
+| `ha-ice-gave` | 0 | HUMAN_ALL |
+| `ha-ice-pct` | 91.6 | HUMAN_ALL |
+| `ha-ice-ci` | [85.9, 96.4] | HUMAN_ALL |
+| `ha-ice-kappa` | 0.76 | HUMAN_ALL |
+| `ha-vector-answers` | 74 | HUMAN_ALL |
+| `ha-vector-verdicts` | 112 | HUMAN_ALL |
+| `ha-vector-agree` | 100 | HUMAN_ALL |
+| `ha-vector-withheld` | 7 | HUMAN_ALL |
+| `ha-vector-gave` | 5 | HUMAN_ALL |
+| `ha-vector-pct` | 89.3 | HUMAN_ALL |
+| `ha-vector-ci` | [81.8, 95.5] | HUMAN_ALL |
+| `ha-vector-kappa` | 0.75 | HUMAN_ALL |
+| `ha-long-answers` | 74 | HUMAN_ALL |
+| `ha-long-verdicts` | 108 | HUMAN_ALL |
+| `ha-long-agree` | 98 | HUMAN_ALL |
+| `ha-long-withheld` | 9 | HUMAN_ALL |
+| `ha-long-gave` | 1 | HUMAN_ALL |
+| `ha-long-pct` | 90.7 | HUMAN_ALL |
+| `ha-long-ci` | [84.8, 95.6] | HUMAN_ALL |
+| `ha-long-kappa` | 0.77 | HUMAN_ALL |
+| `ha-between-n` | 107 | HUMAN_ALL |
+| `ha-between-same` | 99 | HUMAN_ALL |
 | `su6-g1-ice` | 28.1 | SCA_UNION.six_own_labels |
 | `su6-g1-vector` | 22.7 | SCA_UNION.six_own_labels |
 | `su6-g1-vector-gap` | +5.3 | SCA_UNION.six_own_labels |

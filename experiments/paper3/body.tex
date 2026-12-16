@@ -8,7 +8,7 @@ long-context reader answer \R{fam-all-all} different questions \R{n-all-all} tim
 points ahead of ICE; on the six people it is \RA{ud-six-all-vector-diff} behind, and there it finds \R{ef-six-vector}\% of the evidence against \R{ef-syn-vector}\%; three published memory systems find about half of it or less. \textbf{So does time.} Asked the same questions at four
 points of the history, long context falls from \R{co-all-long-25}\% to \R{co-all-long-100}\%, ICE from \R{co-all-ice-25}\% to \R{co-all-ice-100}\%. \textbf{So does a detail of the set-up:} once the baselines showed
 dates, as ICE does, one of ICE's two registered accuracy wins was gone. The system that finds most also repeats more of what is out of date: on the six people ICE gives an old value for \R{old-six-ice}\% of changed facts, vector search for
-\R{old-six-vector}\%, and ICE is no better at saying that something was never mentioned. Two people who graded blind agree with the judge, and our check for invented details unusable. The synthetic suite, the harness and all results are released, with a list of what we could not finish.
+\R{old-six-vector}\%, and ICE is no better at saying that something was never mentioned. Two people grading blind agree with the judge on \R{ha-all-pct}\% of verdicts, and our check for invented details unusable. The synthetic suite, the harness and all results are released, with a list of what we could not finish.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -199,10 +199,10 @@ cannot see this cost. \Cref{tab:everyday} adds requests such as ``birthday gift 
 \section{Can the numbers be trusted?}\label{sec:instrument}
 Every score passes through an answering model, a judge and a key. We checked each, mostly on the registered run; \cref{app:instrument} has the details.
 
-\paragraph{The judge, against people.}\label{sec:inst-human} The author graded 162 answers blind to the system and to the judge's grade, and agrees with the judge on \R{human-agree}\% of \R{human-n} (Cohen's $\kappa$~\citep{cohen1960kappa} \R{human-kappa}). A second person graded \R{h2-items} of them and agrees with the judge on \R{h2-judge-agree} of
-\R{h2-judge-n}. \textbf{The judge errs one way: it is strict.} It withheld \emph{correct} from \R{hs-notcorrect-up} answers the author accepts and gave it to \R{hs-correct-down} the author does not. Counting partial answers as right raises every system and changes the sign of no difference from ICE. On the six people, whose histories came later, the author and a second person each graded the same \R{h6-g1-n} answers,
-\R{h6-ice-n} from each of ICE, vector search and long context, blind. They agree with the judge on \R{h6-g1-same} of \R{h6-g1-n} and \R{h6-g2-same} of \R{h6-g2-n}, and with each other on \R{h6-between-same} of \R{h6-between-n}. We see no lean towards any system: the judge calls
-\R{h6-ice-judge}, \R{h6-vector-judge} and \R{h6-long-judge} of their answers correct, the two people \R{h6-ice-g1}, \R{h6-vector-g1}, \R{h6-long-g1} and \R{h6-ice-g2}, \R{h6-vector-g2}, \R{h6-long-g2}.
+\paragraph{The judge, against people.}\label{sec:inst-human} Two people graded answers without seeing the system or the judge's grade, in two rounds: the author graded 162 answers of the registered run and a second person 50 of them; then
+both graded the same \R{h6-g1-n} answers on the six people. Together that is \R{ha-all-verdicts} verdicts on \R{ha-all-answers} answers. \textbf{\R{ha-all-pct}\% agree with the judge} (\R{ha-all-ci}; Cohen's $\kappa$~\citep{cohen1960kappa} \R{ha-all-kappa}) on whether the answer is correct, and the two people
+agree with each other on \R{ha-between-same} of \R{ha-between-n}. Agreement is \R{ha-ice-pct}\% on ICE's answers, \R{ha-vector-pct}\% on vector search's and \R{ha-long-pct}\% on long context's. It is \R{ha-syn-pct}\% on the synthetic histories and \R{ha-six-pct}\% on the six people, but \textbf{only \R{ha-priv-pct}\% on the \R{ha-priv-answers}
+private answers, where the judge is too strict}: it withheld \emph{correct} from \R{ha-priv-withheld} that the author accepts and never erred the other way. Scores on the private histories are therefore likely too low, for every system. Counting partial answers as right raises every system and changes the sign of no difference from ICE.
 
 \paragraph{The judge, against another and itself.}\label{sec:inst-judges}\label{sec:inst-repeat} Claude Haiku 5.5 re-graded \R{crossjudge-n} of the answers and agreed on \R{crossjudge-agree}\%, with no sign that the judge favours its own model family (\R{crossjudge-effect} points, \R{crossjudge-effect-ci}). Replaying and answering one
 history twice moved ACC by \R{runtorun-ice-acc} points for ICE, \R{runtorun-vector-acc} for vector search and \R{runtorun-long-acc} for long context.
@@ -557,6 +557,12 @@ the judge without their cited passages. Every synthetic grade was redone with th
 (revision 21); \R{rev21-changed} of \R{rev21-verdicts} verdicts (\R{rev21-share}\%) changed label, and
 every number in this paper is from the regraded set.
 
+
+\paragraph{Both rounds together.} \Cref{tab:humanall} pools the author's round, the second person's and the two people's grades of the six people's answers. An answer two people graded counts twice; the intervals resample answers.
+\begin{table}[H]\centering\small
+\Fit{\input{generated/tables/human_all.tex}}
+\caption{\textbf{People against the judge, both rounds.} Share of human verdicts that agree with the judge on correct or not correct. \emph{Judge stricter}: the person says correct and the judge does not; \emph{looser}: the reverse.}\label{tab:humanall}
+\end{table}
 
 \paragraph{Two people on the six people's answers.} \Stage{Added} The sample was drawn by rule before anyone graded: \R{h6-g1-n} answers, ten from each person's history, \R{h6-never-n} of them never-said questions, \R{h6-ice-n} from each of ICE, vector search with dates and long context with dates. Each grader saw the question, the key, the cited turns and the answer, not the system or the judge's grade, and did not see the other's form. Cohen's $\kappa$ with the judge is \R{h6-g1-kappa} and \R{h6-g2-kappa}. One grader accepts \R{h6-g1-up} answers the judge did not call correct and rejects \R{h6-g1-down} it did; the other, \R{h6-g2-up} and \R{h6-g2-down}. The judge's strictness on the older sample does not show here. On never-said questions they agree with it on \R{h6-g1-never} and \R{h6-g2-never} of \R{h6-never-n}. The second grader could not decide one answer.
 

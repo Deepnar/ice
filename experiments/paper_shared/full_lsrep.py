@@ -239,6 +239,18 @@ def numbers(n, j):
             r = h["correct_by_system"][c]
             for k in ("n", "judge", "grader_1", "grader_2"):
                 n.int(f"h6-{name}-{k.replace('grader_', 'g')}", r[k], src)
+    if (RESULTS / "HUMAN_ALL.json").exists():                                # both rounds of the hand check together
+        h = load("HUMAN_ALL.json")
+        cells = {"all": h["all"], "syn": h["by_suite"]["synthetic"], "priv": h["by_suite"]["private"], "six": h["by_suite"]["six people"],
+                 "ice": h["by_system"]["full_default"], "vector": h["by_system"]["vector"], "long": h["by_system"]["long"]}
+        for k, r in cells.items():
+            for x in ("answers", "verdicts", "agree", "judge_withheld", "judge_gave"):
+                n.int(f"ha-{k}-{x.replace('judge_', '')}", r[x], "HUMAN_ALL")
+            n.pct(f"ha-{k}-pct", r["agreement"], "HUMAN_ALL")
+            n.rate_interval(f"ha-{k}-ci", r["agreement_ci95"], "HUMAN_ALL")
+            n.put(f"ha-{k}-kappa", f"{r['kappa']:.2f}", "HUMAN_ALL")
+        n.int("ha-between-n", h["between_people"]["n"], "HUMAN_ALL")
+        n.int("ha-between-same", round(h["between_people"]["agreement"] * h["between_people"]["n"]), "HUMAN_ALL")
     if (RESULTS / "SCA_UNION.json").exists():
         for g, r in load("SCA_UNION.json").get("six_own_labels", {}).items():
             g = "g" + g[-1]
@@ -325,6 +337,11 @@ def tables(n):
     rows = [line(NAME[s], [*[per[h][s] for h in SIX], R(f"ef-six-{s}"), R(f"ef-six-{s}-whole"), R(f"ef-six-{s}-top10")], s.startswith("ice")) for s in order]
     rows += [r"\midrule", line("Questions", [*[R(f"efh-{h.lower()}-n") for h in SIX], R("ef-six-n"), "", ""])]
     out["evidence_by_person"] = grid("lrrrrrrrrr", "System & " + " & ".join(SIX) + r" & All six & Whole & Top ten", rows)
+    cell = lambda k, name, ours=False: line(r"\quad " + name, [R(f"ha-{k}-{x}") for x in ("answers", "verdicts", "pct", "ci", "kappa", "withheld", "gave")], ours)
+    out["human_all"] = grid("lrrrlrrr", r"Answers & Answers & Verdicts & Agree (\%) & 95\% & $\kappa$ & Judge stricter & Judge looser".replace("Answers & Answers", " & Answers", 1), [
+        line("All", [R(f"ha-all-{x}") for x in ("answers", "verdicts", "pct", "ci", "kappa", "withheld", "gave")]),
+        r"\multicolumn{8}{l}{\emph{By suite}} \\", cell("syn", "Synthetic"), cell("six", "Six people"), cell("priv", "Private (the author only)"),
+        r"\multicolumn{8}{l}{\emph{By system}} \\", cell("ice", "ICE", True), cell("vector", "Plain vector"), cell("long", "Long context")])
     rows = []
     for title, hs, what in (("Six people (public)", SIX, SIX_WHAT), ("Private (one person)", PRIV, PRIV_WHAT), ("Synthetic (released)", SYN + ("S8",), SYN_WHAT)):
         rows.append(rf"\multicolumn{{8}}{{@{{}}l}}{{\emph{{{title}}}}} \\")

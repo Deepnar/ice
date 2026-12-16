@@ -10239,3 +10239,5 @@ judge for the missing parts.
   13 / 13 / 14, vector 11 / 10 / 11, long 11 / 11 / 13. `results/HUMAN_SIX.json` (counts only). Of 56 claims the check called invented, 22 and 20 (of 28 decided) are stated.
 - `sca_union.py` now also estimates SCA on the six from these labels: ICE minus dated vector +5.3 [+2.1, +8.5] and +7.1 [+3.6, +10.5], against +9.0 with the older histories' labels, which made the
   flags look more often wrong than they are here. The floor and the ceiling are unchanged.
+- `human_sample.py agree-all`: both rounds of the hand check pooled, `results/HUMAN_ALL.json`. 327 verdicts on 220 answers, 90.5% with the judge [86.9, 93.8], kappa 0.76; person with person 99 of
+  107. Synthetic 95.9, six people 91.6, private 62.2 (37 answers, the author only: the judge withheld "correct" from 14 and never the reverse). By system: ICE 91.6, vector 89.3, long 90.7.

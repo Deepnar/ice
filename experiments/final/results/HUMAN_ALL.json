@@ -1,0 +1,138 @@
+{
+ "all": {
+  "answers": 220,
+  "verdicts": 327,
+  "agree": 296,
+  "agreement": 0.9052,
+  "agreement_ci95": [
+   0.8689,
+   0.9381
+  ],
+  "kappa": 0.7574,
+  "kappa_ci95": [
+   0.6662,
+   0.8365
+  ],
+  "judge_withheld": 25,
+  "judge_gave": 6
+ },
+ "by_suite": {
+  "synthetic": {
+   "answers": 123,
+   "verdicts": 171,
+   "agree": 164,
+   "agreement": 0.9591,
+   "agreement_ci95": [
+    0.9177,
+    0.989
+   ],
+   "kappa": 0.8388,
+   "kappa_ci95": [
+    0.6823,
+    0.9625
+   ],
+   "judge_withheld": 5,
+   "judge_gave": 2
+  },
+  "private": {
+   "answers": 37,
+   "verdicts": 37,
+   "agree": 23,
+   "agreement": 0.6216,
+   "agreement_ci95": [
+    0.4595,
+    0.7838
+   ],
+   "kappa": 0.2825,
+   "kappa_ci95": [
+    0.0976,
+    0.5067
+   ],
+   "judge_withheld": 14,
+   "judge_gave": 0
+  },
+  "six people": {
+   "answers": 60,
+   "verdicts": 119,
+   "agree": 109,
+   "agreement": 0.916,
+   "agreement_ci95": [
+    0.8644,
+    0.9664
+   ],
+   "kappa": 0.8255,
+   "kappa_ci95": [
+    0.7101,
+    0.9272
+   ],
+   "judge_withheld": 6,
+   "judge_gave": 4
+  }
+ },
+ "by_system": {
+  "full_default": {
+   "answers": 72,
+   "verdicts": 107,
+   "agree": 98,
+   "agreement": 0.9159,
+   "agreement_ci95": [
+    0.8585,
+    0.964
+   ],
+   "kappa": 0.7571,
+   "kappa_ci95": [
+    0.5764,
+    0.8915
+   ],
+   "judge_withheld": 9,
+   "judge_gave": 0
+  },
+  "long": {
+   "answers": 74,
+   "verdicts": 108,
+   "agree": 98,
+   "agreement": 0.9074,
+   "agreement_ci95": [
+    0.8476,
+    0.9558
+   ],
+   "kappa": 0.7659,
+   "kappa_ci95": [
+    0.6105,
+    0.8871
+   ],
+   "judge_withheld": 9,
+   "judge_gave": 1
+  },
+  "vector": {
+   "answers": 74,
+   "verdicts": 112,
+   "agree": 100,
+   "agreement": 0.8929,
+   "agreement_ci95": [
+    0.8182,
+    0.9554
+   ],
+   "kappa": 0.7467,
+   "kappa_ci95": [
+    0.5697,
+    0.8935
+   ],
+   "judge_withheld": 7,
+   "judge_gave": 5
+  }
+ },
+ "between_people": {
+  "n": 107,
+  "agreement": 0.9252,
+  "agreement_ci95": [
+   0.8692,
+   0.972
+  ],
+  "kappa": 0.7856,
+  "kappa_ci95": [
+   0.6272,
+   0.9127
+  ]
+ }
+}

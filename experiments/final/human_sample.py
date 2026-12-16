@@ -514,14 +514,56 @@ def agree_six(paths):
     print(json.dumps(out, indent=1))
 
 
+def agree_all():
+    """Both rounds of the hand check together: FINAL's sample (the author on all of it, a second person on 50) and the six people's 60 (two people).
+    One pair is one person's verdict on one answer, correct or not, beside the judge's; intervals resample answers, each with all its verdicts."""
+    load = lambda p: json.loads(p.read_text())
+    correct = lambda g: "correct" if g == "correct" else "not correct"
+    second = next(p for p in (SECOND / "verdicts.json", *sorted(SECOND.glob("*verdicts*.json"))) if p.exists())
+    rounds = [(load(OUT / "key.json"), [load(OUT / "verdicts.json"), load(second)]),
+              (load(SIX_OUT / "key.json"), [read_six(SIX_OUT / f"grader-{n}-verdicts.json") for n in (1, 2)])]
+    answers, between = [], []
+    for key, people in rounds:
+        for i, k in key.items():
+            mine = [correct(g) for g in ((p.get(i) or {}).get("grade") for p in people) if g in GRADES]
+            if mine:
+                suite = "six people" if k["history"] in SIX else "synthetic" if k["history"] in SYNTHETIC_SET else "private"
+                answers.append((suite, k["condition"].replace("bare_vector", "vector").replace("bare_dated", "vector").replace("long_dated", "long").replace("long_context", "long"),
+                                correct(k["judge_grade"]), mine))
+                if len(mine) == 2:
+                    between.append(tuple(mine))
+
+    def pooled(rows):
+        flat = lambda rs: [(m, j) for _, _, j, ms in rs for m in ms]
+        share = lambda ps: sum(a == b for a, b in ps) / len(ps)
+        kap = lambda ps: kappa([a for a, _ in ps], [b for _, b in ps])
+        rng, boots = random.Random(SEED), {share: [], kap: []}
+        for _ in range(RESAMPLES):
+            ps = flat([rows[rng.randrange(len(rows))] for _ in rows])
+            for f, v in boots.items():
+                x = f(ps)
+                if x is not None:
+                    v.append(x)
+        ci = lambda v: [round(sorted(v)[int(0.025 * len(v))], 4), round(sorted(v)[int(0.975 * len(v)) - 1], 4)]
+        ps = flat(rows)
+        return dict(answers=len(rows), verdicts=len(ps), agree=sum(a == b for a, b in ps), agreement=round(share(ps), 4), agreement_ci95=ci(boots[share]),
+                    kappa=round(kap(ps), 4), kappa_ci95=ci(boots[kap]),
+                    judge_withheld=sum(a == "correct" != b for a, b in ps), judge_gave=sum(b == "correct" != a for a, b in ps))
+
+    res = dict(all=pooled(answers), by_suite={s: pooled([a for a in answers if a[0] == s]) for s in ("synthetic", "private", "six people")},
+               by_system={c: pooled([a for a in answers if a[1] == c]) for c in sorted({a[1] for a in answers})}, between_people=summarise(between))
+    (Path(__file__).parent / "results" / "HUMAN_ALL.json").write_text(json.dumps(res, indent=1) + "\n")
+    print(json.dumps(res, indent=1))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    p.add_argument("action", choices=("build", "agree", "build-second", "build-second-v2", "agree-second", "build-six", "agree-six"))
+    p.add_argument("action", choices=("build", "agree", "build-second", "build-second-v2", "agree-second", "build-six", "agree-six", "agree-all"))
     p.add_argument("file", nargs="*")
     a = p.parse_args()
     one = a.file[0] if a.file else None
     {"build": lambda: build(), "agree": lambda: agree(one), "build-second": build_second, "build-second-v2": build_second_v2,
-     "agree-second": lambda: agree_second(one), "build-six": build_six, "agree-six": lambda: agree_six(a.file)}[a.action]()
+     "agree-second": lambda: agree_second(one), "build-six": build_six, "agree-six": lambda: agree_six(a.file), "agree-all": agree_all}[a.action]()
 
 
 if __name__ == "__main__":
