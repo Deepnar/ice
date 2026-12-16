@@ -10200,3 +10200,19 @@ and regains 22 (vector 10 and 16); families introduced by 50% end at 58.0 agains
 59 private, so it was not tested).** With the added asks it can be read, as an addition made after FINAL's results: all 19
 histories ICE 19.8, vector 17.5 (+2.2 [−1.1, +5.7], not a win), long context 1.7 (+18.0 [+14.9, +21.1]); the six alone 16.9 /
 14.0 / 1.9. Raw claim flags throughout; the mechanical claim rule is still owed for these grades.
+
+## 2026-12-16 — The cloud work ends: what ran, what did not (v3, revisions 38 + 40)
+
+Both models of record stopped being available to the study on 16 December, the last route at 03:12 IST after 1,015 calls (`user_blocked`, no reason given).
+In the minute before, eight answers had come back empty, all to one question of STORY about units of a strategy video game; whether the two are linked is not
+known. The low price of both models ended the same day. The maintainer closed the cloud work and ruled out a local answerer or
+judge for the missing parts.
+
+- **Complete and used:** ICE, dated vector and dated long context on all 19 histories (FINAL's asks and the four points); Mem0, A-Mem and Graphiti on the 14 old
+  histories at FINAL's asks; **Mem0 at the four points of the five private histories** (full grade).
+- **Graded, not used:** Mem0 at the four points of S1, the only synthetic history finished. `union.py` takes a memory system's four points into a
+  suite only when every history of it is graded; every other UNION number is unchanged by that rule.
+- **Not run:** the three memory systems on the six people (STORY partly answered, no verdict); A-Mem and Graphiti at the four points; Mem0 at the four points of S2 to S9;
+  vector at 30,000 tokens; 2K reads at the new asks; the vector controls of the six; P20's verdicts.
+- **P20 on B alone, 238 of 239 verdicts** (revision 40: not a result). Qwen3.6, 118 pairs: ICE 22.0, undated vector 18.6 (+3.4 [-6.6, +13.3]); Muse 1.2 on the
+  same questions 66.7 and 59.0. Qwen3.6 sits near Nemotron there (21.9 against 17.5, 114 pairs).

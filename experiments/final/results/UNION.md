@@ -9,7 +9,7 @@ Written by `experiments/final/union.py`; do not edit by hand. The combined findi
 | ICE | 748 | 233 | 61.8 | 55.6 … 67.6 | 22.1 | 28728 | — |
 | vector | 749 | 233 | 49.8 | 43.4 … 56.2 | 13.8 | 29001 | +11.9 (746 pairs) |
 | long context | 748 | 233 | 49.6 | 44.3 … 54.7 | 11.2 | 219576 | +12.1 (744 pairs) |
-| Mem0 | 346 | 233 | 19.7 | 14.9 … 24.7 | 3.8 | 5435 | +43.1 (343 pairs) |
+| Mem0 | 752 | 233 | 20.7 | 15.6 … 25.9 | 6.4 | 5203 | +40.9 (748 pairs) |
 | A-Mem | 346 | 233 | 41.3 | 35.1 … 47.4 | 11.6 | 36184 | +21.6 (343 pairs) |
 | Graphiti | 345 | 233 | 12.8 | 8.9 … 16.5 | 3.8 | 5255 | +50.3 (342 pairs) |
 
@@ -59,12 +59,8 @@ Written by `experiments/final/union.py`; do not edit by hand. The combined findi
 | vector, only the families introduced by 25% | 66.7 | 59.4 | 58.1 | 56.2 |
 | long context | 64.7 (34) | 46.3 (95) | 48.8 (164) | 39.8 (226) |
 | long context, only the families introduced by 25% | 64.7 | 27.3 | 33.3 | 21.2 |
-| Mem0 | 33.3 (12) | 13.0 (23) | 26.7 (30) | 22.4 (49) |
-| Mem0, only the families introduced by 25% | 33.3 | — | 0.0 | 0.0 |
-| A-Mem | 58.3 (12) | 43.5 (23) | 56.7 (30) | 32.6 (49) |
-| A-Mem, only the families introduced by 25% | 58.3 | — | 50.0 | 33.3 |
-| Graphiti | 41.7 (12) | 13.0 (23) | 13.3 (30) | 12.2 (49) |
-| Graphiti, only the families introduced by 25% | 41.7 | — | 0.0 | 33.3 |
+| Mem0 | 26.5 (34) | 18.9 (95) | 21.3 (164) | 22.9 (227) |
+| Mem0, only the families introduced by 25% | 26.5 | 27.3 | 27.3 | 36.4 |
 
 ## synthetic
 
@@ -123,12 +119,6 @@ Written by `experiments/final/union.py`; do not edit by hand. The combined findi
 | vector, only the families introduced by 25% | 95.2 | 94.0 | 93.9 | 94.6 |
 | long context | 95.7 (163) | 94.5 (345) | 82.9 (468) | 74.6 (638) |
 | long context, only the families introduced by 25% | 95.7 | 95.0 | 76.5 | 69.4 |
-| Mem0 | 85.1 (74) | 67.9 (56) | 82.3 (34) | 59.3 (113) |
-| Mem0, only the families introduced by 25% | 85.1 | — | — | — |
-| A-Mem | 90.5 (74) | 82.1 (56) | 82.3 (34) | 67.3 (113) |
-| A-Mem, only the families introduced by 25% | 90.5 | — | — | — |
-| Graphiti | 68.9 (74) | 62.5 (56) | 76.5 (34) | 54.0 (113) |
-| Graphiti, only the families introduced by 25% | 68.9 | — | — | — |
 
 ## six people
 
@@ -234,12 +224,6 @@ Written by `experiments/final/union.py`; do not edit by hand. The combined findi
 | vector, only the families introduced by 25% | 94.7 | 94.7 | 94.7 | 100.0 |
 | long context | 100.0 (19) | 89.5 (38) | 95.3 (43) | 90.9 (55) |
 | long context, only the families introduced by 25% | 100.0 | 94.7 | 100.0 | 100.0 |
-| Mem0 | 100.0 (3) | 33.3 (3) | — | 63.6 (11) |
-| Mem0, only the families introduced by 25% | 100.0 | — | — | — |
-| A-Mem | 100.0 (3) | 100.0 (3) | — | 63.6 (11) |
-| A-Mem, only the families introduced by 25% | 100.0 | — | — | — |
-| Graphiti | 100.0 (3) | 66.7 (3) | — | 90.9 (11) |
-| Graphiti, only the families introduced by 25% | 100.0 | — | — | — |
 
 ## Suites together (S8 left out)
 
@@ -351,11 +335,7 @@ Not graded yet (left out above):
 - logs/z4-run-main/grade-z44p-graphiti-S8
 - logs/z4-run-main/grade-z44p-graphiti-S9
 - logs/z4-run-main/grade-z44p-graphiti-SW
-- logs/z4-run-main/grade-z44p-mem0-A
-- logs/z4-run-main/grade-z44p-mem0-B
-- logs/z4-run-main/grade-z44p-mem0-ICE2
-- logs/z4-run-main/grade-z44p-mem0-LAP
-- logs/z4-run-main/grade-z44p-mem0-S1
+- logs/z4-run-main/grade-z44p-mem0-S1 (graded, not used: the suite is incomplete)
 - logs/z4-run-main/grade-z44p-mem0-S2
 - logs/z4-run-main/grade-z44p-mem0-S3
 - logs/z4-run-main/grade-z44p-mem0-S4
@@ -364,4 +344,3 @@ Not graded yet (left out above):
 - logs/z4-run-main/grade-z44p-mem0-S7
 - logs/z4-run-main/grade-z44p-mem0-S8
 - logs/z4-run-main/grade-z44p-mem0-S9
-- logs/z4-run-main/grade-z44p-mem0-SW

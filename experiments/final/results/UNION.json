@@ -51,21 +51,21 @@
     }
    },
    "Mem0": {
-    "observations": 346,
+    "observations": 752,
     "families": 233,
-    "acc": 0.1965,
+    "acc": 0.2074,
     "acc_ci95": [
-     0.149,
-     0.2471
+     0.1557,
+     0.2587
     ],
-    "sca": 0.0376,
-    "prompt_tokens": 5435,
+    "sca": 0.0638,
+    "prompt_tokens": 5203,
     "ice_minus": {
-     "pairs": 343,
-     "diff": 0.4315,
+     "pairs": 748,
+     "diff": 0.4091,
      "ci95": [
-      0.3614,
-      0.4986
+      0.3441,
+      0.4757
      ]
     }
    },
@@ -565,218 +565,150 @@
    "Mem0": {
     "acc": {
      "25": {
-      "families": 12,
-      "acc": 0.3333
+      "families": 34,
+      "acc": 0.2647
      },
      "50": {
-      "families": 23,
-      "acc": 0.1304
+      "families": 95,
+      "acc": 0.1895
      },
      "75": {
-      "families": 30,
-      "acc": 0.2667
+      "families": 164,
+      "acc": 0.2134
      },
      "100": {
-      "families": 49,
-      "acc": 0.2245
+      "families": 227,
+      "acc": 0.2291
      }
     },
     "cohorts": {
      "25": {
-      "25": 0.3333,
-      "50": null,
-      "75": 0.0,
-      "100": 0.0
+      "25": 0.2647,
+      "50": 0.2727,
+      "75": 0.2727,
+      "100": 0.3636
      },
      "50": {
-      "50": 0.1304,
-      "75": null,
-      "100": 0.0
+      "50": 0.1895,
+      "75": 0.1935,
+      "100": 0.2258
      }
     },
     "moves": {
      "25->50": {
-      "families": 0,
-      "kept": 0,
-      "lost": 0,
-      "regained": 0
-     },
-     "50->75": {
-      "families": 0,
-      "kept": 0,
-      "lost": 0,
-      "regained": 0
-     },
-     "75->100": {
-      "families": 3,
-      "kept": 0,
-      "lost": 0,
-      "regained": 0
-     }
-    },
-    "prompt_tokens": {
-     "25": 6707,
-     "50": 4905,
-     "75": 3717,
-     "100": 4911
-    },
-    "by_type": {
-     "fact_recall": {
-      "100": {
-       "n": 13,
-       "acc": 0.2308
-      }
-     },
-     "temporal": {
-      "100": {
-       "n": 10,
-       "acc": 0.2
-      }
-     }
-    }
-   },
-   "A-Mem": {
-    "acc": {
-     "25": {
-      "families": 12,
-      "acc": 0.5833
-     },
-     "50": {
-      "families": 23,
-      "acc": 0.4348
-     },
-     "75": {
-      "families": 30,
-      "acc": 0.5667
-     },
-     "100": {
-      "families": 49,
-      "acc": 0.3265
-     }
-    },
-    "cohorts": {
-     "25": {
-      "25": 0.5833,
-      "50": null,
-      "75": 0.5,
-      "100": 0.3333
-     },
-     "50": {
-      "50": 0.4348,
-      "75": null,
-      "100": 0.0
-     }
-    },
-    "moves": {
-     "25->50": {
-      "families": 0,
-      "kept": 0,
-      "lost": 0,
-      "regained": 0
-     },
-     "50->75": {
-      "families": 0,
-      "kept": 0,
-      "lost": 0,
-      "regained": 0
-     },
-     "75->100": {
-      "families": 3,
-      "kept": 1,
-      "lost": 0,
-      "regained": 0
-     }
-    },
-    "prompt_tokens": {
-     "25": 72268,
-     "50": 21584,
-     "75": 36338,
-     "100": 27732
-    },
-    "by_type": {
-     "fact_recall": {
-      "100": {
-       "n": 13,
-       "acc": 0.3846
-      }
-     },
-     "temporal": {
-      "100": {
-       "n": 10,
-       "acc": 0.4
-      }
-     }
-    }
-   },
-   "Graphiti": {
-    "acc": {
-     "25": {
-      "families": 12,
-      "acc": 0.4167
-     },
-     "50": {
-      "families": 23,
-      "acc": 0.1304
-     },
-     "75": {
-      "families": 30,
-      "acc": 0.1333
-     },
-     "100": {
-      "families": 49,
-      "acc": 0.1224
-     }
-    },
-    "cohorts": {
-     "25": {
-      "25": 0.4167,
-      "50": null,
-      "75": 0.0,
-      "100": 0.3333
-     },
-     "50": {
-      "50": 0.1304,
-      "75": null,
-      "100": 0.0
-     }
-    },
-    "moves": {
-     "25->50": {
-      "families": 0,
-      "kept": 0,
-      "lost": 0,
-      "regained": 0
-     },
-     "50->75": {
-      "families": 0,
-      "kept": 0,
-      "lost": 0,
-      "regained": 0
-     },
-     "75->100": {
-      "families": 3,
-      "kept": 0,
+      "families": 33,
+      "kept": 8,
       "lost": 0,
       "regained": 1
+     },
+     "50->75": {
+      "families": 93,
+      "kept": 14,
+      "lost": 3,
+      "regained": 4
+     },
+     "75->100": {
+      "families": 163,
+      "kept": 32,
+      "lost": 3,
+      "regained": 6
      }
     },
     "prompt_tokens": {
-     "25": 6455,
-     "50": 4714,
-     "75": 3553,
-     "100": 4749
+     "25": 6362,
+     "50": 5400,
+     "75": 5186,
+     "100": 4397
     },
     "by_type": {
-     "fact_recall": {
+     "negative": {
+      "50": {
+       "n": 10,
+       "acc": 0.3
+      },
+      "75": {
+       "n": 11,
+       "acc": 0.6364
+      },
       "100": {
-       "n": 13,
-       "acc": 0.1538
+       "n": 21,
+       "acc": 0.5714
+      }
+     },
+     "update": {
+      "50": {
+       "n": 14,
+       "acc": 0.2143
+      },
+      "75": {
+       "n": 23,
+       "acc": 0.1739
+      },
+      "100": {
+       "n": 28,
+       "acc": 0.25
+      }
+     },
+     "fact_recall": {
+      "50": {
+       "n": 17,
+       "acc": 0.3529
+      },
+      "75": {
+       "n": 29,
+       "acc": 0.2759
+      },
+      "100": {
+       "n": 41,
+       "acc": 0.2927
       }
      },
      "temporal": {
+      "50": {
+       "n": 17,
+       "acc": 0.0588
+      },
+      "75": {
+       "n": 28,
+       "acc": 0.2143
+      },
       "100": {
-       "n": 10,
+       "n": 38,
+       "acc": 0.1842
+      }
+     },
+     "procedure_advice": {
+      "50": {
+       "n": 16,
+       "acc": 0.0625
+      },
+      "75": {
+       "n": 24,
+       "acc": 0.1667
+      },
+      "100": {
+       "n": 32,
+       "acc": 0.1562
+      }
+     },
+     "messy_variant": {
+      "50": {
+       "n": 12,
+       "acc": 0.25
+      },
+      "75": {
+       "n": 24,
+       "acc": 0.1667
+      },
+      "100": {
+       "n": 30,
        "acc": 0.2
+      }
+     },
+     "cumulative": {
+      "100": {
+       "n": 15,
+       "acc": 0.0
       }
      }
     }
@@ -2016,309 +1948,6 @@
       "100": {
        "n": 18,
        "acc": 0.9444
-      }
-     },
-     "negative": {
-      "100": {
-       "n": 88,
-       "acc": 0.5682
-      }
-     }
-    }
-   },
-   "Mem0": {
-    "acc": {
-     "25": {
-      "families": 74,
-      "acc": 0.8514
-     },
-     "50": {
-      "families": 56,
-      "acc": 0.6786
-     },
-     "75": {
-      "families": 34,
-      "acc": 0.8235
-     },
-     "100": {
-      "families": 113,
-      "acc": 0.5929
-     }
-    },
-    "cohorts": {
-     "25": {
-      "25": 0.8514,
-      "50": null,
-      "75": null,
-      "100": null
-     },
-     "50": {
-      "50": 0.6786,
-      "75": null,
-      "100": null
-     }
-    },
-    "moves": {
-     "25->50": {
-      "families": 0,
-      "kept": 0,
-      "lost": 0,
-      "regained": 0
-     },
-     "50->75": {
-      "families": 0,
-      "kept": 0,
-      "lost": 0,
-      "regained": 0
-     },
-     "75->100": {
-      "families": 0,
-      "kept": 0,
-      "lost": 0,
-      "regained": 0
-     }
-    },
-    "prompt_tokens": {
-     "25": 5723,
-     "50": 5018,
-     "100": 5215,
-     "75": 4600
-    },
-    "by_type": {
-     "update": {
-      "25": {
-       "n": 18,
-       "acc": 1.0
-      },
-      "50": {
-       "n": 11,
-       "acc": 0.5455
-      }
-     },
-     "fact_recall": {
-      "25": {
-       "n": 32,
-       "acc": 0.7812
-      },
-      "50": {
-       "n": 25,
-       "acc": 0.72
-      },
-      "75": {
-       "n": 19,
-       "acc": 0.8421
-      },
-      "100": {
-       "n": 13,
-       "acc": 0.6154
-      }
-     },
-     "preference": {
-      "25": {
-       "n": 10,
-       "acc": 0.9
-      }
-     },
-     "negative": {
-      "100": {
-       "n": 88,
-       "acc": 0.5795
-      }
-     }
-    }
-   },
-   "A-Mem": {
-    "acc": {
-     "25": {
-      "families": 74,
-      "acc": 0.9054
-     },
-     "50": {
-      "families": 56,
-      "acc": 0.8214
-     },
-     "75": {
-      "families": 34,
-      "acc": 0.8235
-     },
-     "100": {
-      "families": 113,
-      "acc": 0.6726
-     }
-    },
-    "cohorts": {
-     "25": {
-      "25": 0.9054,
-      "50": null,
-      "75": null,
-      "100": null
-     },
-     "50": {
-      "50": 0.8214,
-      "75": null,
-      "100": null
-     }
-    },
-    "moves": {
-     "25->50": {
-      "families": 0,
-      "kept": 0,
-      "lost": 0,
-      "regained": 0
-     },
-     "50->75": {
-      "families": 0,
-      "kept": 0,
-      "lost": 0,
-      "regained": 0
-     },
-     "75->100": {
-      "families": 0,
-      "kept": 0,
-      "lost": 0,
-      "regained": 0
-     }
-    },
-    "prompt_tokens": {
-     "25": 10337,
-     "50": 10234,
-     "100": 10565,
-     "75": 10634
-    },
-    "by_type": {
-     "update": {
-      "25": {
-       "n": 18,
-       "acc": 1.0
-      },
-      "50": {
-       "n": 11,
-       "acc": 0.8182
-      }
-     },
-     "fact_recall": {
-      "25": {
-       "n": 32,
-       "acc": 0.7812
-      },
-      "50": {
-       "n": 25,
-       "acc": 0.84
-      },
-      "75": {
-       "n": 19,
-       "acc": 0.9474
-      },
-      "100": {
-       "n": 13,
-       "acc": 0.8462
-      }
-     },
-     "preference": {
-      "25": {
-       "n": 10,
-       "acc": 1.0
-      }
-     },
-     "negative": {
-      "100": {
-       "n": 88,
-       "acc": 0.6023
-      }
-     }
-    }
-   },
-   "Graphiti": {
-    "acc": {
-     "25": {
-      "families": 74,
-      "acc": 0.6892
-     },
-     "50": {
-      "families": 56,
-      "acc": 0.625
-     },
-     "75": {
-      "families": 34,
-      "acc": 0.7647
-     },
-     "100": {
-      "families": 113,
-      "acc": 0.5398
-     }
-    },
-    "cohorts": {
-     "25": {
-      "25": 0.6892,
-      "50": null,
-      "75": null,
-      "100": null
-     },
-     "50": {
-      "50": 0.625,
-      "75": null,
-      "100": null
-     }
-    },
-    "moves": {
-     "25->50": {
-      "families": 0,
-      "kept": 0,
-      "lost": 0,
-      "regained": 0
-     },
-     "50->75": {
-      "families": 0,
-      "kept": 0,
-      "lost": 0,
-      "regained": 0
-     },
-     "75->100": {
-      "families": 0,
-      "kept": 0,
-      "lost": 0,
-      "regained": 0
-     }
-    },
-    "prompt_tokens": {
-     "25": 5503,
-     "50": 4850,
-     "100": 4975,
-     "75": 4424
-    },
-    "by_type": {
-     "update": {
-      "25": {
-       "n": 18,
-       "acc": 0.8889
-      },
-      "50": {
-       "n": 11,
-       "acc": 0.4545
-      }
-     },
-     "fact_recall": {
-      "25": {
-       "n": 32,
-       "acc": 0.5938
-      },
-      "50": {
-       "n": 25,
-       "acc": 0.76
-      },
-      "75": {
-       "n": 19,
-       "acc": 0.7895
-      },
-      "100": {
-       "n": 13,
-       "acc": 0.6154
-      }
-     },
-     "preference": {
-      "25": {
-       "n": 10,
-       "acc": 0.6
       }
      },
      "negative": {
@@ -4680,204 +4309,6 @@
       }
      }
     }
-   },
-   "Mem0": {
-    "acc": {
-     "25": {
-      "families": 3,
-      "acc": 1.0
-     },
-     "50": {
-      "families": 3,
-      "acc": 0.3333
-     },
-     "75": {
-      "families": 0,
-      "acc": null
-     },
-     "100": {
-      "families": 11,
-      "acc": 0.6364
-     }
-    },
-    "cohorts": {
-     "25": {
-      "25": 1.0,
-      "50": null,
-      "75": null,
-      "100": null
-     },
-     "50": {
-      "50": 0.3333,
-      "75": null,
-      "100": null
-     }
-    },
-    "moves": {
-     "25->50": {
-      "families": 0,
-      "kept": 0,
-      "lost": 0,
-      "regained": 0
-     },
-     "50->75": {
-      "families": 0,
-      "kept": 0,
-      "lost": 0,
-      "regained": 0
-     },
-     "75->100": {
-      "families": 0,
-      "kept": 0,
-      "lost": 0,
-      "regained": 0
-     }
-    },
-    "prompt_tokens": {
-     "25": 6394,
-     "50": 4528,
-     "100": 5701
-    },
-    "by_type": {
-     "negative": {
-      "100": {
-       "n": 10,
-       "acc": 0.7
-      }
-     }
-    }
-   },
-   "A-Mem": {
-    "acc": {
-     "25": {
-      "families": 3,
-      "acc": 1.0
-     },
-     "50": {
-      "families": 3,
-      "acc": 1.0
-     },
-     "75": {
-      "families": 0,
-      "acc": null
-     },
-     "100": {
-      "families": 11,
-      "acc": 0.6364
-     }
-    },
-    "cohorts": {
-     "25": {
-      "25": 1.0,
-      "50": null,
-      "75": null,
-      "100": null
-     },
-     "50": {
-      "50": 1.0,
-      "75": null,
-      "100": null
-     }
-    },
-    "moves": {
-     "25->50": {
-      "families": 0,
-      "kept": 0,
-      "lost": 0,
-      "regained": 0
-     },
-     "50->75": {
-      "families": 0,
-      "kept": 0,
-      "lost": 0,
-      "regained": 0
-     },
-     "75->100": {
-      "families": 0,
-      "kept": 0,
-      "lost": 0,
-      "regained": 0
-     }
-    },
-    "prompt_tokens": {
-     "25": 11977,
-     "50": 12300,
-     "100": 14986
-    },
-    "by_type": {
-     "negative": {
-      "100": {
-       "n": 10,
-       "acc": 0.6
-      }
-     }
-    }
-   },
-   "Graphiti": {
-    "acc": {
-     "25": {
-      "families": 3,
-      "acc": 1.0
-     },
-     "50": {
-      "families": 3,
-      "acc": 0.6667
-     },
-     "75": {
-      "families": 0,
-      "acc": null
-     },
-     "100": {
-      "families": 11,
-      "acc": 0.9091
-     }
-    },
-    "cohorts": {
-     "25": {
-      "25": 1.0,
-      "50": null,
-      "75": null,
-      "100": null
-     },
-     "50": {
-      "50": 0.6667,
-      "75": null,
-      "100": null
-     }
-    },
-    "moves": {
-     "25->50": {
-      "families": 0,
-      "kept": 0,
-      "lost": 0,
-      "regained": 0
-     },
-     "50->75": {
-      "families": 0,
-      "kept": 0,
-      "lost": 0,
-      "regained": 0
-     },
-     "75->100": {
-      "families": 0,
-      "kept": 0,
-      "lost": 0,
-      "regained": 0
-     }
-    },
-    "prompt_tokens": {
-     "25": 6080,
-     "50": 4387,
-     "100": 5519
-    },
-    "by_type": {
-     "negative": {
-      "100": {
-       "n": 10,
-       "acc": 0.9
-      }
-     }
-    }
    }
   },
   "cuts": {
@@ -5765,11 +5196,7 @@
   "logs/z4-run-main/grade-z44p-graphiti-S8",
   "logs/z4-run-main/grade-z44p-graphiti-S9",
   "logs/z4-run-main/grade-z44p-graphiti-SW",
-  "logs/z4-run-main/grade-z44p-mem0-A",
-  "logs/z4-run-main/grade-z44p-mem0-B",
-  "logs/z4-run-main/grade-z44p-mem0-ICE2",
-  "logs/z4-run-main/grade-z44p-mem0-LAP",
-  "logs/z4-run-main/grade-z44p-mem0-S1",
+  "logs/z4-run-main/grade-z44p-mem0-S1 (graded, not used: the suite is incomplete)",
   "logs/z4-run-main/grade-z44p-mem0-S2",
   "logs/z4-run-main/grade-z44p-mem0-S3",
   "logs/z4-run-main/grade-z44p-mem0-S4",
@@ -5777,7 +5204,6 @@
   "logs/z4-run-main/grade-z44p-mem0-S6",
   "logs/z4-run-main/grade-z44p-mem0-S7",
   "logs/z4-run-main/grade-z44p-mem0-S8",
-  "logs/z4-run-main/grade-z44p-mem0-S9",
-  "logs/z4-run-main/grade-z44p-mem0-SW"
+  "logs/z4-run-main/grade-z44p-mem0-S9"
  ]
 }

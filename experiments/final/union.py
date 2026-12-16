@@ -26,6 +26,10 @@ families' interval and a sign-flip p over families — per suite, per history, p
 evidence lies inside or beyond the 256K window, the last also over all 19 histories. ACC = right; SCA = right, current
 and nothing invented (the judge's raw claim flags: the mechanical claim rule of ALL_RESULTS D3b is not applied here).
 
+A memory system's four-point grades enter a suite only when every history of the suite has them (2026-12-16: the cloud
+work ended with Mem0 graded on the five private histories and on S1 alone of the synthetic ones); the histories left
+out this way are listed as graded but not used.
+
     union.py            writes experiments/final/results/UNION.{json,md}; a system or history not graded yet is left out and listed
 """
 import json
@@ -76,11 +80,25 @@ def sources(h):
     return out
 
 
+MEMORY = {"mem0": "Mem0", "amem": "A-Mem", "graphiti": "Graphiti"}
+
+
+def four_points_done(histories):
+    """The systems whose four points are graded on every one of *histories* (ICE and the baselines always are)."""
+    return {s for s in SYSTEMS if s not in MEMORY.values()} | {
+        name for s, name in MEMORY.items()
+        if all(per_question(Z4 / (f"grade-z4-{s}-{h}" if h in REAL else f"grade-z44p-{s}-{h}")) for h in histories)}
+
+
 def observations(histories):
     """{(system, "h|ask"): outcome}, {"h|ask": question facts}, [folders not graded yet]."""
-    obs, facts, missing = {}, {}, []
+    obs, facts, missing, whole = {}, {}, [], four_points_done(histories)
     for h in histories:
         for folder, conds in sources(h):
+            if folder.name.startswith("grade-z44p-") and OWN[conds[0]] not in whole:
+                graded = " (graded, not used: the suite is incomplete)" if per_question(folder) else ""
+                missing.append(str(folder.relative_to(ROOT)) + graded)
+                continue
             pq = per_question(folder)
             if not pq:
                 missing.append(str(folder.relative_to(ROOT)))
@@ -204,8 +222,10 @@ def cut_md(rows, first):
 
 def four_point_table(obs, histories):
     """Over the four points only: (a) ACC per point, (b) the cohorts followed, (c) kept/lost/regained, (d) tokens, (e) types."""
-    out = {}
+    out, whole = {}, four_points_done(histories)
     for s in SYSTEMS:
+        if s not in whole:
+            continue
         at = defaultdict(dict)                       # share -> {family: outcome}
         types, tokens, hist_tokens = {}, defaultdict(list), defaultdict(list)
         for h in histories:
