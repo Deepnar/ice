@@ -96,8 +96,9 @@ def claim_vectors(d):
     return dict(zip(texts, v))
 
 
-def compute(say=print):
-    """Features of every flag not yet in the cache, history by history (appended as they are made)."""
+def compute(say=print, work=None):
+    """Features of every flag not yet in the cache, history by history (appended as they are made). *work*: {history:
+    (its flags, the passage cache to read)} for grade folders outside FINAL's and Z4's (sca_union.py)."""
     import numpy as np
     import torch
     from gliner import GLiNER
@@ -110,8 +111,9 @@ def compute(say=print):
         done = {json.loads(line)["id"] for line in FEATURES.read_text().splitlines() if line.strip()}
     device = "cuda" if torch.cuda.is_available() else "cpu"
     ner = nli = tok = None
-    for h in sorted({h for hs in SUITES.values() for h in hs}):
-        todo = sorted((d, c, cp) for d, c, cp in flags(h) if sha(d.name, c, cp) not in done)
+    work = work or {h: (flags(h), FINAL / f"grade-{h}" / "claim-passages.npz") for hs in SUITES.values() for h in hs}
+    for h in sorted(work):
+        todo = sorted((d, c, cp) for d, c, cp in work[h][0] if sha(d.name, c, cp) not in done)
         if not todo:
             continue
         if ner is None:
@@ -124,7 +126,7 @@ def compute(say=print):
             entail = next(i for i, l in nli.config.id2label.items() if l.lower().startswith("entail"))
         say(f"{h}: {len(todo)} flags")
         conv = Conversation(h)
-        rows, vectors = Q.passage_index(load_history(h), cache=FINAL / f"grade-{h}" / "claim-passages.npz")
+        rows, vectors = Q.passage_index(load_history(h), cache=work[h][1])
         vectors = np.asarray(vectors)
         vectors = vectors / (np.linalg.norm(vectors, axis=1, keepdims=True) + 1e-12)
         turns = [t for t, _, _ in rows]

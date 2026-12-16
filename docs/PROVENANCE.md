@@ -10232,3 +10232,5 @@ judge for the missing parts.
 - `experiments/final/union.py`: the first answer after a fact changed (current value, old value, neither), graded counts, asks beyond the window per history, revision 39's counts.
 - `experiments/final/all_results.py`: paired tests on the public benchmarks. LongMemEval, ICE against dated vector on the same 100 questions: 4 right only for ICE, 10 only for vector,
   McNemar p 0.18 (at 2,000 tokens 7 and 18, p 0.043). LoCoMo at 2,000 tokens, ICE minus dated vector +5.8 J [+4.2, +7.3], ten conversations resampled whole.
+- `experiments/final/sca_union.py`: the mechanical claim rule (ALL_RESULTS D3b's) on every answer of the combined table, about 23,000 flags, local models only. `results/SCA_UNION.md`. On the six
+  people ICE minus dated vector is +3.9 [+0.9, +6.9] with every flag believed, +9.0 [+5.1, +12.8] estimated, +10.2 with none. The labels behind the estimate come from the older histories.
