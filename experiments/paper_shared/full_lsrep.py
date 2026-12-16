@@ -45,6 +45,9 @@ def numbers(n, j):
     u, ef = load("UNION.json"), load("EVIDENCE_FOUND.json")
     table = lambda k: u[SUITES[k]]["table"] if k in SUITES else u["cumulative"][POOLED[k]]["table"]
     cuts = lambda k: u[SUITES[k]]["cuts"] if k in SUITES else u["pooled"][POOLED[k]]
+    second = load("LOCAL_SECOND.json")
+    n.int("p20-prompts", second["prompts"], "LOCAL_SECOND")
+    n.int("p20-complete", second["complete"], "LOCAL_SECOND")
     four = lambda k: u[SUITES[k]]["four_points"] if k in SUITES else u["cumulative"][POOLED[k]]["four_points"]
     for k in (*SUITES, *POOLED):
         src = f"UNION.{k}"

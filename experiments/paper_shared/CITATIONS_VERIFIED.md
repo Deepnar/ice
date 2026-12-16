@@ -113,3 +113,5 @@ Not matched with ICE's: its 100 of the 500 questions, LongMemEval's own step-by-
 | `vectorize2026beam`, `exabase2026beam` | BEAM by tier | see the page | the makers' pages, not papers |
 
 LoCoMo's own paper (`maharana2024locomo`, arXiv 2402.17753): question answering is "a direct examination of their memory"; answers use the conversations' words as far as possible; the gain from retrieval falters as more observations are retrieved; no rule on answer length is stated.
+
+- `hao2026memops` 2607.12893 v1 (14 Jul 2026), read in full as arXiv HTML 2026-12-16: 9 authors, no venue stated. 2,006 questions on 403 generated conversations with UltraChat distractors; operations Remember, Forget, Update, Reflect and compositions; evidence quoted from user turns only; leakage and stale-value rates beside accuracy; section 4.4: final answer accuracy alone does not show which step failed. Longest context about 68K tokens. No result by speaker, and it does not say that a question is asked again later.

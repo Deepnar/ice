@@ -1805,6 +1805,8 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `write-lap` | 38 | part_b.costs.LAP.write_cost.median_seconds_per_turn |
 | `write-ice2` | 146 | part_b.costs.ICE2.write_cost.median_seconds_per_turn |
 | `write-b` | 38 | part_b.costs.B.write_cost.median_seconds_per_turn |
+| `p20-prompts` | 6,348 | LOCAL_SECOND |
+| `p20-complete` | 6,287 | LOCAL_SECOND |
 | `u-six-ice` | 61.1 | UNION.six |
 | `u-six-ice-ci` | [56.8, 65.4] | UNION.six |
 | `u-six-ice-tok` | 30,931 | UNION.six |

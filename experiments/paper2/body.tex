@@ -103,7 +103,7 @@ printed in front of it, as ICE does for its own pieces; the text and the search 
 \paragraph{Who answers and who judges.} On LSREP, Muse Spark 1.2 answers and Muse Spark 1.3 judges with LSREP's prompt; two people agree with that judge on \R{ha-all-pct}\% of \R{ha-all-verdicts} verdicts~\citep{sonar2026answerkey}. On LoCoMo and LongMemEval the main text uses GPT-4o-mini as the answering model, the one most papers report. LongMemEval has an official judge, GPT-4o with the benchmark's
 prompts, and we use it. LoCoMo has none: its official score is F1, and J is Mem0's protocol, judged by GPT-4o-mini. BEAM publishes its judge prompts and names no judge model; ours is Muse Spark 1.3.
 
-\paragraph{When a result was planned.} \Stage{Registered} results were fixed before any answer existed, \Stage{Added} ones were decided later but before their own answers, and \Stage{Exploratory} ones were worked out from answers already there. The registered run covers the 13 older histories with baselines that had no dates, and its tests are in \cref{app:registered}: ICE won two of four accuracy tests and lost none, and
+\paragraph{When a result was planned.} \Stage{Registered} results were fixed before any answer existed, \Stage{Added} ones were decided later but before their own answers or grades existed, and \Stage{Exploratory} ones were worked out from answers already there. The registered run covers the 13 older histories with baselines that had no dates, and its tests are in \cref{app:registered}: ICE won two of four accuracy tests and lost none, and
 one of the two wins disappeared when the baselines were given dates. Intervals are 95\% bootstraps over different questions, each with all its repeats. A difference is \emph{firm} when its interval leaves out zero.
 
 \section{How good is it?}\label{sec:results}
@@ -123,7 +123,7 @@ a prompt instead of \R{u-all-long-tok}.} Where the evidence is farther back, the
 \subsection{With little room}\label{sec:small}
 \begin{table}[t]\centering\footnotesize
 \Fit{\input{generated/tables/ice_small.tex}}
-\caption{\textbf{The same test with 2,000 tokens of memory each.} LSREP \Stage{Added}: the original questions of the 13 older histories, vector search with dates; \ByMuse{} LoCoMo and LongMemEval \Stage{Exploratory}: GPT-4o-mini answers; J is judged by GPT-4o-mini with Mem0's prompt (not official), LongMemEval by GPT-4o (official) on 100 of its 500 questions. Right: ICE's own larger budget. A dash: not run.}\label{tab:small}
+\caption{\Stage{Added} \textbf{The same test with 2,000 tokens of memory each.} LSREP: the original questions of the 13 older histories, vector search with dates; \ByMuse{} LoCoMo and LongMemEval: GPT-4o-mini answers; J is judged by GPT-4o-mini with Mem0's prompt (not official), LongMemEval by GPT-4o (official) on 100 of its 500 questions. Right: ICE's own larger budget. A dash: not run.}\label{tab:small}
 \end{table}
 At its own budget ICE hands the model about \R{py-all-memory} tokens of memory, and a strong model can find an answer in much of that. With 2,000 tokens the choice has to be right. \textbf{On the author's conversations ICE's lead grows to \RA{s2-priv-dated-diff} points} (\R{s2-priv-dated-ci}); on the synthetic ones it is not firm (\cref{tab:small}). On LoCoMo ICE is \RA{lcp-diff} J ahead
 (\R{lcp-ci}), with an eighth of its usual memory and no loss. The six people were not answered at this size, but the evidence found can be counted: ICE's 2,000 tokens hold \R{ef-six-ice2k}\% of it, vector search's \R{ef-six-vector2k}\%.
@@ -137,7 +137,7 @@ more than anything else.
 \input{generated/tables/fig_tokens.tex}
 \caption{\Stage{Registered} \textbf{What grows with the conversation.} Mean prompt tokens, counted by the answering model's provider, by quarter of each history (Q1 the first). Log scale. The 13 older histories; baselines without dates.}\label{fig:tokens}
 \end{figure}
-\textbf{A long prompt grows with the conversation; ICE's stops growing} (\cref{fig:tokens}). From the first to the last quarter of the author's histories the long prompt goes from \R{tokq1-priv-long} to \R{tokq4-priv-long} tokens and ICE's from \R{tokq1-priv-ice} to \R{tokq4-priv-ice}. Dividing all prompt tokens by the right answers they bought, a right answer about the six people costs \R{tpr-six-ice} tokens with ICE, \R{tpr-six-vector}
+\textbf{A long prompt grows with the conversation; ICE's levels off} (\cref{fig:tokens}). From the first to the last quarter of the author's histories the long prompt goes from \R{tokq1-priv-long} to \R{tokq4-priv-long} tokens and ICE's from \R{tokq1-priv-ice} to \R{tokq4-priv-ice}. Dividing all prompt tokens by the right answers they bought, a right answer about the six people costs \R{tpr-six-ice} tokens with ICE, \R{tpr-six-vector}
 with vector search and \R{tpr-six-long} with the long prompt.
 
 Memory has a second cost, writing. On one laptop GPU the background work after a reply takes \R{write-s6} to \R{write-a} seconds in the median, depending on the history, and \R{write-ice2} for PLANNING, whose messages hold long pasted documents (\cref{tab:costs}). No reply waits for it, but someone who writes faster than that will be ahead of their memory for a while.
@@ -160,7 +160,7 @@ less as a history grows.
 \subsection{Beside published scores}\label{sec:public}
 \begin{table}[t]\centering\footnotesize
 \Fit{\input{generated/tables/ice_bench.tex}}
-\caption{\Stage{Exploratory} \textbf{LoCoMo and LongMemEval, our runs and the scores other papers print.} GPT-4o-mini answers in every row. Ours: F1 is official, J judged by GPT-4o-mini with Mem0's prompt, LongMemEval by its official judge GPT-4o on 100 of 500 questions. The papers differ in prompt and judge, so this is a range and not a ranking. \emph{ICE's}: the budget ICE sets itself. \Cref{tab:pubj,tab:publme,tab:pubf} print every score we
+\caption{\Stage{Added} \textbf{LoCoMo and LongMemEval, our runs and the scores other papers print.} GPT-4o-mini answers in every row. Ours: F1 is official, J judged by GPT-4o-mini with Mem0's prompt, LongMemEval by its official judge GPT-4o on 100 of 500 questions. The papers differ in prompt and judge, so this is a range and not a ranking. \emph{ICE's}: the budget ICE sets itself. \Cref{tab:pubj,tab:publme,tab:pubf} print every score we
 found, system by system and paper by paper.}\label{tab:bench}
 \end{table}
 Papers report LoCoMo and LongMemEval mostly with GPT-4o-mini, so \cref{tab:bench} does too. \textbf{ICE's LoCoMo J of \R{lj-4omini-ice2k} is above every score we found for Mem0 and A-Mem, and above reading the whole conversation. Six of the nine systems we found are higher in their own authors' papers,} the best at \R{pj-own-high}. Its F1 of \R{lsf1-zep4omini-ice2k} is above that of every system in Mem0's and A-Mem's papers and below three newer ones (\cref{tab:pubf}). By kind
@@ -241,7 +241,7 @@ The figures on unneeded memory, fading and wording are from the registered run, 
 the author's histories the judge is too strict: people accept more answers than it does, for every system~\citep{sonar2026answerkey}.
 
 \textbf{What we did not test.} The eleven real histories come from seven people. ICE's parts were switched off on one synthetic history only. We compare with one form of vector search, without a reranking model; the row \emph{Search by meaning, reranked} of \cref{tab:parts} suggests that one with it, over whole exchanges, would come close, at least on synthetic data. Mem0, A-Mem and Graphiti have no accuracy on the six people, and no system was answered there with 2K of memory. LongMemEval
-is 100 questions, and BEAM's 500K tier five conversations. Each system ran once on each history, apart from one synthetic history that ran twice. The models that answered and judged LSREP have been withdrawn by their provider, so a repeat would need a new pair for all systems.
+is 100 questions, and BEAM's 500K tier five conversations. Each system ran once on each history, apart from one synthetic history that ran twice. Both comparisons with vector search and long context on LSREP rest on answers from one model family; a second family answered all 19 histories locally, but those answers are not graded (\cref{app:local}). The models that answered and judged LSREP have been withdrawn by their provider, so a repeat would need a new pair for all systems.
 
 \section{Conclusion}\label{sec:conclusion}
 ICE keeps the whole conversation, searches it in several ways and lets a small model decide what comes first. On real conversations this answers about eleven points more questions than vector search with the same budget and dates. It needs about a sixth of the tokens of a prompt with the newest 256K, with no firm difference where that prompt holds the evidence, and it goes on answering where the prompt ends. The lead comes
@@ -329,7 +329,7 @@ A key lists the items \emph{required} at that checkpoint and the \emph{supersede
 
 \section{The public benchmarks}\label{app:public}
 \subsection{Every published score we found}
-We collected these in December 2026 from the papers named in the column heads, each read at its source. A cell is what that paper prints, whether it ran the system itself or copied an earlier paper's value. Prompts, judges and memory sizes differ between columns, and only numbers in one column were meant to be compared.
+We collected these in December 2026 from the papers named in the column heads, each read at its source. A cell is what that paper prints, whether it ran the system itself or copied an earlier paper's value. Prompts, judges and memory sizes differ between columns, and only numbers in one column were meant to be compared. The best of each column is bold, in \cref{tab:pubstrong,tab:pubbeam} the best of each block.
 
 \begin{table}[H]\centering\footnotesize
 \Fit{\input{generated/tables/pub_locomo_j.tex}}
@@ -359,7 +359,7 @@ We collected these in December 2026 from the papers named in the column heads, e
 \subsection{All our runs}
 \begin{table}[H]\centering\footnotesize
 \Fit{\input{generated/tables/public_runs.tex}}
-\caption{\Stage{Exploratory}, the first LoCoMo block and the first four LongMemEval rows \Stage{Registered} \textbf{Every run of this study on LoCoMo and LongMemEval,} with what produced it. Two rows compare only where prompt, answering model and judge are the same. \emph{Official}: the judge model and prompts are the benchmark's own. J is Mem0's protocol, whoever judges it. F1 is near 5 in the first block because the answers there are full sentences and LoCoMo's keys a few words. \emph{Only the evidence}: the sessions that hold the answer, a ceiling.
+\caption{\Stage{Added}, the first LoCoMo block and the first four LongMemEval rows \Stage{Registered} \textbf{Every run of this study on LoCoMo and LongMemEval,} with what produced it. Two rows compare only where prompt, answering model and judge are the same. \emph{Official}: the judge model and prompts are the benchmark's own. J is Mem0's protocol, whoever judges it. F1 is near 5 in the first block because the answers there are full sentences and LoCoMo's keys a few words. \emph{Only the evidence}: the sessions that hold the answer, a ceiling.
 Exact versions: \texttt{gpt-4o-mini-2024-07-18} answers, \texttt{gpt-4o-2024-08-06} judges LongMemEval.}\label{tab:publicruns}
 \end{table}
 \begin{table}[H]\centering\footnotesize\Fit{\input{generated/tables/app_locomo_cat.tex}}
@@ -389,13 +389,15 @@ unsound, and we claim nothing from them. These differences count each different 
 To see the whole stack on one machine, ICE's saved prompts of the registered run were answered again by Nemotron 3.5 Lightning (30B-A3B, 4 bits, thinking off, temperature 0) on the same laptop GPU, and judged as before (\cref{tab:local}). The memory is identical, so the difference is the answering model. Of the synthetic questions it lost \R{localans-syn-worse} that the hosted model had right and won \R{localans-syn-better}; on the
 author's histories \R{localans-priv-worse} and \R{localans-priv-better}. Shrinking the memory to 2,000 tokens, so that a prompt has \R{l2k-syn-tok2k} tokens instead of \R{l2k-syn-tokfull}, changes little for it: \R{l2k-syn-diff} points (\R{l2k-syn-ci}) on the synthetic suite and \R{l2k-priv-diff} (\R{l2k-priv-ci}) on the author's, neither of them firm.
 
+That run has ICE only. To ask whether ICE's lead over vector search depends on the hosted model's family, a newer local model from a third family, Qwen3.6 35B-A3B (about 4 bits, thinking off, temperature 0), answered the saved prompts of both, vector search without dates, on all 19 histories: \R{p20-complete} of \R{p20-prompts} answers are complete. They could not be graded before the judge was withdrawn, and the evidence found says nothing new, because the prompts are the same and only the model reading them differs. We report no score from them~\citep[its section on unfinished runs]{sonar2026answerkey}.
+
 \begin{table}[H]\centering\small
 \begin{tabular}{@{}lrrr@{}}\toprule
 Histories & Hosted model & Local model & Local, 2K memory\\\midrule
 Synthetic & \R{l2k-syn-cloud} & \R{l2k-syn-full} & \R{l2k-syn-2k}\\
 The author's & \R{l2k-priv-cloud} & \R{l2k-priv-full} & \R{l2k-priv-2k}\\\bottomrule
 \end{tabular}
-\caption{\Stage{Exploratory} \textbf{ICE's memory, two answering models.} ACC (\%) on the questions graded in all three runs (\R{l2k-syn-n} and \R{l2k-priv-n}). Hosted: Muse Spark 1.2. Local: Nemotron 3.5 Lightning. Judge of all: Muse Spark 1.3 with LSREP's prompt.}\label{tab:local}
+\caption{\Stage{Added} \textbf{ICE's memory, two answering models.} ACC (\%) on the questions graded in all three runs (\R{l2k-syn-n} and \R{l2k-priv-n}). Hosted: Muse Spark 1.2. Local: Nemotron 3.5 Lightning. Judge of all: Muse Spark 1.3 with LSREP's prompt.}\label{tab:local}
 \end{table}
 
 \input{appendix_ice.tex}

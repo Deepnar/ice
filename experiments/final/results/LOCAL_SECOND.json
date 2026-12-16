@@ -1,0 +1,101 @@
+{
+ "model": "Qwen3.6 35B-A3B (UD-IQ4_XS), thinking off, temperature 0",
+ "prompts": 6348,
+ "complete": 6287,
+ "totals": {
+  "ice-complete": 3171,
+  "vector-complete": 3116,
+  "vector-too_long": 52,
+  "ice-incomplete": 3,
+  "vector-incomplete": 6
+ },
+ "histories": {
+  "S1": {
+   "ice-complete": 141,
+   "vector-complete": 141
+  },
+  "S2": {
+   "ice-complete": 113,
+   "vector-complete": 113
+  },
+  "S3": {
+   "ice-complete": 74,
+   "vector-complete": 74
+  },
+  "S4": {
+   "ice-complete": 200,
+   "vector-complete": 199,
+   "vector-too_long": 1
+  },
+  "S5": {
+   "ice-complete": 124,
+   "vector-complete": 124
+  },
+  "S6": {
+   "ice-complete": 83,
+   "vector-complete": 83
+  },
+  "S7": {
+   "ice-complete": 141,
+   "vector-complete": 141
+  },
+  "S9": {
+   "ice-complete": 271,
+   "vector-complete": 258,
+   "vector-too_long": 13
+  },
+  "A": {
+   "ice-complete": 98,
+   "vector-complete": 98
+  },
+  "SW": {
+   "ice-complete": 26,
+   "vector-complete": 26
+  },
+  "LAP": {
+   "ice-complete": 18,
+   "vector-complete": 18
+  },
+  "ICE2": {
+   "ice-complete": 111,
+   "ice-incomplete": 1,
+   "vector-complete": 110,
+   "vector-incomplete": 2
+  },
+  "B": {
+   "ice-complete": 154,
+   "vector-complete": 153,
+   "vector-incomplete": 1
+  },
+  "STORY": {
+   "ice-complete": 293,
+   "vector-complete": 286,
+   "vector-incomplete": 3,
+   "vector-too_long": 4
+  },
+  "NOVEL": {
+   "ice-complete": 298,
+   "vector-complete": 297,
+   "vector-too_long": 1
+  },
+  "VIDEO": {
+   "ice-complete": 235,
+   "vector-complete": 235
+  },
+  "CIRCUIT": {
+   "ice-complete": 301,
+   "vector-complete": 295,
+   "vector-too_long": 6
+  },
+  "STUDENT": {
+   "ice-complete": 245,
+   "vector-complete": 218,
+   "vector-too_long": 27
+  },
+  "DEMAND": {
+   "ice-complete": 245,
+   "ice-incomplete": 2,
+   "vector-complete": 247
+  }
+ }
+}

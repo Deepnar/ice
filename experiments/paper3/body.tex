@@ -51,8 +51,8 @@ Some of these problems have been reported one by one; \cref{sec:related} says wh
 hides newly written evidence among unrelated chats and types its questions by ability, knowledge updates among them; BEAM~\citep{tavakoli2026beam} generates coherent conversations of up to 10M tokens; MemoryAgentBench tests agents through incremental
 interactions~\citep{hu2025memoryagentbench}. They scale length and abilities, and ask each question against one key. AlpsBench takes its conversations from real users and notes that synthetic ones differ from them~\citep{xiao2026alpsbench}; it tests personalisation, not how systems change places between the two, which we measure.
 
-\paragraph{Change over time.} Memora penalises reliance on obsolete memory~\citep{uddin2026memora}. Ground Truth First generates facts with validity intervals before any text exists, asks questions as of a date, and finds that rankings of memory architectures invert with history length~\citep{spencer2026groundtruth}. A third study holds a question's
-evidence fixed and adds unrelated sessions, and finds that systems lose reliability in different ways~\citep{shao2026stored}. We share the plan-first construction of the second. None of them shows what happens on one real person's history as it grows, where the key itself moves and the added text is that person's next month.
+\paragraph{Change over time.} Memora penalises reliance on obsolete memory~\citep{uddin2026memora}. Ground Truth First generates facts with validity intervals before any text exists, asks questions as of a date, and finds that rankings of memory architectures invert with history length~\citep{spencer2026groundtruth}. MemOps builds conversations around marked operations (remember, forget, update, reflect), each grounded in the user's own turns, and probes them one by one, with separate rates for outdated values and for values that should have been forgotten; it, too, concludes that the final answer alone does not show where a system failed~\citep{hao2026memops}. Another study holds a question's
+evidence fixed and adds unrelated sessions, and finds that systems lose reliability in different ways~\citep{shao2026stored}. We share the plan-first construction of the second, and with MemOps the aim of locating the failure: it asks extra questions about each operation, while we look in the saved prompt for the turn the key cites, which also works on a conversation nobody wrote for a test. None of them shows what happens on one real person's history as it grows, where the key itself moves and the added text is that person's next month.
 
 \paragraph{What a score depends on.} Others have measured parts of this, each on a different system and set-up. In their numbers, an audit of LoCoMo finds 6.4\% of its reference answers wrong, and its judge accepts 62.81\% of deliberately wrong ones~\citep{dial4812026locomoaudit}; changing only the answer prompt moves LoCoMo's J by up to 9.3 points and changing only the judge by up to 7.2~\citep{jha2026locomoscore}; and one system's
 LongMemEval score rises from 81.0 to 88.6 when only the answering model changes~\citep{madhu2026hanumem}. \textbf{We make the same three changes on one fixed memory} and get \RA{sm-prompt-diff} points for the prompt (in F1), \RA{sm-judge-diff} for the judge and \RA{sm-readerj-diff} for the answering model (\cref{tab:moves}). We add the effect of dates, and what LoCoMo's category names, which its paper and code already use differently~\citep{zheng2025sumer}, do to
@@ -65,7 +65,7 @@ published tables. Plain retrieval over raw history, set up with care, matches or
 \Cref{app:protocol} is the complete reference and \cref{app:terms} lists the terms, which follow \citet{sonar2026lsrep}: a \emph{turn} is one user message and its reply, a \emph{checkpoint} a point where the replay stops to ask. We write \emph{question} for one question asked at one
 checkpoint, and \emph{different questions} where repeats count once. Scores, shares and evidence found are percentages, differences between two scores are in points, and questions, answers and tokens are counts.
 
-\paragraph{Three labels on every result.}\label{sec:prereg} They say when it was planned. \Stage{Registered}: data, systems, measures and tests were fixed before any answer existed; these are the 13 older histories with their original questions, and baselines without dates. \Stage{Added}: decided after those results were open but before the added answers existed: dates for the baselines, the four points and the six people.
+\paragraph{Three labels on every result.}\label{sec:prereg} They say when it was planned. \Stage{Registered}: data, systems, measures and tests were fixed before any answer existed; these are the 13 older histories with their original questions, and baselines without dates. \Stage{Added}: decided after those results were open but before the added answers or grades existed: dates for the baselines, the four points, the six people, and our runs under other benchmarks' own prompts and judges.
 \Stage{Exploratory}: worked out from answers we already had. The registered plan had the synthetic suite carry the claims, and its tests are in \cref{app:registered}; most of this paper belongs to the other two kinds. \Cref{tab:revisions} dates every change.
 
 \begin{figure}[t]\centering
@@ -200,7 +200,7 @@ harm~\citep{hu2026opbench}. A benchmark made only of memory questions cannot see
 
 
 \section{What moves a score when the memory does not}\label{sec:stack}\label{sec:inst-moves}
-Here the memory is fixed and one part of the test changes. LoCoMo and LongMemEval serve as instruments, with our own runs of them. \Cref{tab:moves} has the changes, \cref{tab:publicruns} every run behind them. All of it is \Stage{Exploratory}.
+Here the memory is fixed and one part of the test changes. LoCoMo and LongMemEval serve as instruments, with our own runs of them. \Cref{tab:moves} has the changes, \cref{tab:publicruns} every run behind them. The later runs are \Stage{Added}; which of them to set side by side was chosen with the scores in view, so the comparisons are \Stage{Exploratory}.
 
 \begin{table}[t]\centering\footnotesize
 \Fit{\input{generated/tables/one_change.tex}}
@@ -260,6 +260,8 @@ what it said, so this is no substitute for an accuracy score.
 
 We did not finish with other models, because \cref{sec:stack} shows that the new numbers would not compare with the old. Every prompt is kept, so anyone can produce the missing answers with one fixed pair of models for all systems. \Cref{tab:notrun} lists everything planned and not finished.
 
+\textbf{A second answering model ran, and its answers are not graded.} Every LSREP answer comes from one model family. To see whether that decides who looks better, a newer model from another family, Qwen3.6 35B-A3B, answered the original questions of all 19 histories on a laptop, from the saved prompts of ICE and of vector search without dates: \R{p20-complete} of \R{p20-prompts} answers are complete and saved. The judge was withdrawn when one history had been graded. Evidence found cannot take its place here. The prompts are the same ones, so it is the same by construction, and only the answers can differ. Whether the order of systems holds under another family is therefore open; what we could check is the judge, which shows no sign of favouring its own family (\cref{sec:inst-judges}).
+
 
 \section{What this suggests for memory evaluation}\label{sec:recs}
 Each row of \cref{tab:recs} is something a memory test can do, what LSREP does about it, and what is still missing from LSREP itself.
@@ -284,7 +286,7 @@ Name question categories by their number in the data (\cref{sec:labels}) & one w
 \textbf{What could favour ICE.} The author built it. The answering prompt is ICE's own and explains its date labels to every system. ICE's classifier, which tags messages by topic and intent, was trained on messages of the author's histories (\R{cl-hit} of the \R{cl-turns} we could compare, none of the questions), and one of them, WORLD, was read during development; without those rows its decision to fetch memory changes on at most five of \R{cl-retrieve} questions. The author reviewed the questions of the author's own histories and is one of the
 two graders. The six people's histories share no text with that training data beyond error messages and stock phrases, but they are answered through the same prompt, and their questions were reviewed by a model, not by a person.
 
-\textbf{What we can claim.} The eleven real histories come from seven people, six of them chosen by hand from one public log; whether the hosted models saw that log in training we cannot know. There is one answering model and one judge for LSREP, from the same family, in versions since withdrawn; every score can be recomputed from the saved answers and grades. We tested one form of vector search. The comparisons of \cref{tab:why} were
+\textbf{What we can claim.} The eleven real histories come from seven people, six of them chosen by hand from one public log; whether the hosted models saw that log in training we cannot know. There is one graded answering model and one judge for LSREP, from the same family, in versions since withdrawn; every score can be recomputed from the saved answers and grades. We tested one form of vector search. The comparisons of \cref{tab:why} were
 made after the scores were known, on keys that cite one place for a fact that may be said in several. The changes of \cref{sec:stack} were made on ICE's and vector search's memory; we did not test whether other systems move by the same amounts. Each system ran once on each history, apart from one replayed history.
 
 \section{Conclusion}\label{sec:conclusion}
@@ -368,7 +370,7 @@ gives the help asked for. \emph{Consistent}: contradicts nothing known. \emph{Fi
 
 \begin{table}[H]\centering\footnotesize
 \Fit{\input{generated/tables/public_runs.tex}}
-\caption{\Stage{Exploratory}, the first LoCoMo block and the first four LongMemEval rows \Stage{Registered} \textbf{Every run of this study on LoCoMo and LongMemEval,} with what produced it. Two rows compare only where prompt, answering model and judge are the same. \emph{Tokens}: mean prompt size; \emph{2K}: at most 2,000 tokens of memory. \emph{Official}: the judge model and prompts are the benchmark's own. J is Mem0's protocol, not LoCoMo's, whoever judges it. \emph{Only the evidence}: the sessions that hold the answer, a ceiling. A dash: not scored.}\label{tab:publicruns}
+\caption{\Stage{Added}, the first LoCoMo block and the first four LongMemEval rows \Stage{Registered} \textbf{Every run of this study on LoCoMo and LongMemEval,} with what produced it. Two rows compare only where prompt, answering model and judge are the same. \emph{Tokens}: mean prompt size; \emph{2K}: at most 2,000 tokens of memory. \emph{Official}: the judge model and prompts are the benchmark's own. J is Mem0's protocol, not LoCoMo's, whoever judges it. \emph{Only the evidence}: the sessions that hold the answer, a ceiling. A dash: not scored.}\label{tab:publicruns}
 \end{table}
 
 
@@ -395,7 +397,7 @@ Planned & Done & Missing\\\midrule
 Mem0, A-Mem and Graphiti on the six people & all six histories read; memories returned for every question & answers, grades\\
 A-Mem and Graphiti at the four points; Mem0 there on the synthetic suite & memories returned for every question & answers, grades (Mem0: all but S1)\\
 Vector search at a fixed 30,000 tokens; ICE and vector search at 2,000, on the added questions & every prompt built & answers, grades\\
-ICE and vector search answered by a second local model, beside the one of \cref{sec:inst-moves} & answers saved & grades\\\bottomrule
+ICE and vector search without dates answered by a second local model (Qwen3.6 35B-A3B, about 4 bits, thinking off, temperature 0), all 19 histories & \R{p20-complete} of \R{p20-prompts} answers & grades (one history done: no firm difference)\\\bottomrule
 \end{tabular}
 \caption{\textbf{Planned, started and not finished.} A run without all its grades is reported here and nowhere else.}\label{tab:notrun}
 \end{table}
