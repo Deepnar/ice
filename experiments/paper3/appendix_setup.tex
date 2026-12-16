@@ -19,12 +19,15 @@ Answering, every condition & Muse Spark 1.2 & \texttt{muse-spark-1.2-contributor
 Judge of record & Muse Spark 1.3 & \texttt{muse-spark-1.3-contributor}, temperature 0\\
 Cross-family judge (sample) & Claude Haiku 5.5 & \texttt{claude-haiku-5-5} (the provider fixes its temperature)\\
 Second answering model (subset) & GPT-6 Luna & \texttt{gpt-6-luna}, temperature 0\\
+Local answering model (\cref{sec:inst-moves}) & Nemotron 3.5 Lightning & the build named under \emph{Checks of the instrument}\\
+Public benchmarks (\cref{tab:who}): answers; judges & GPT-4o-mini; GPT-4o (LongMemEval), GPT-4o-mini (LoCoMo) & exact versions in the companion paper\\
 \addlinespace\multicolumn{3}{@{}l}{\emph{Building the synthetic suite}}\\
 Plans and question phrasing & Claude Haiku 5.5 & each plan checked by \texttt{experiments/synth/plans.py}; questions by \texttt{phrase.py}\\
 Simulated user & MiMo-V2.6-Flash & \texttt{mimo-v2.6-flash}, plain text, thinking off\\
 Simulated assistant; turn checker & DeepSeek V4.1 Flash & \texttt{deepseek-v4.1-flash}, thinking off; the checker in JSON mode\\
-\addlinespace\multicolumn{3}{@{}l}{\emph{Building the private references}}\\
+\addlinespace\multicolumn{3}{@{}l}{\emph{Building the questions and keys of the real histories (private and six people)}}\\
 Fact ledger, never-said questions, forward walk & DeepSeek V4.1 Flash and MiMo-V2.6-Flash & each writes, the other checks; no tie-break model\\
+Review of the questions & the author; a Claude model & \cref{tab:building} and the text above it\\
 \addlinespace\multicolumn{3}{@{}l}{\emph{ICE v3 (tag \texttt{v3-z3-freeze})}}\\
 Embedder (also plain vector search) & Qwen3-Embedding-0.6B & \texttt{Qwen/Qwen3-Embedding-0.6B}\\
 Reranker & Qwen3-Reranker-0.6B & \texttt{Qwen/Qwen3-Reranker-0.6B}, revision \texttt{e61197e}\\

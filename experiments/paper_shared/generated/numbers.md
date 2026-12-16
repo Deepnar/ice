@@ -2689,6 +2689,54 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `ch-all-graphiti-shared-current` | 43 | UNION.after_change |
 | `ch-all-graphiti-shared-old` | 11 | UNION.after_change |
 | `ch-all-graphiti-shared-neither` | 31 | UNION.after_change |
+| `ch-six-ice-n` | 54 | UNION.after_change |
+| `ch-six-ice-current` | 24 | UNION.after_change |
+| `ch-six-ice-old` | 17 | UNION.after_change |
+| `ch-six-ice-neither` | 13 | UNION.after_change |
+| `ch-six-vector-n` | 54 | UNION.after_change |
+| `ch-six-vector-current` | 20 | UNION.after_change |
+| `ch-six-vector-old` | 15 | UNION.after_change |
+| `ch-six-vector-neither` | 19 | UNION.after_change |
+| `ch-six-long-n` | 54 | UNION.after_change |
+| `ch-six-long-current` | 26 | UNION.after_change |
+| `ch-six-long-old` | 12 | UNION.after_change |
+| `ch-six-long-neither` | 16 | UNION.after_change |
+| `ch-priv-ice-n` | 36 | UNION.after_change |
+| `ch-priv-ice-current` | 15 | UNION.after_change |
+| `ch-priv-ice-old` | 9 | UNION.after_change |
+| `ch-priv-ice-neither` | 12 | UNION.after_change |
+| `ch-priv-vector-n` | 36 | UNION.after_change |
+| `ch-priv-vector-current` | 18 | UNION.after_change |
+| `ch-priv-vector-old` | 6 | UNION.after_change |
+| `ch-priv-vector-neither` | 12 | UNION.after_change |
+| `ch-priv-long-n` | 36 | UNION.after_change |
+| `ch-priv-long-current` | 21 | UNION.after_change |
+| `ch-priv-long-old` | 3 | UNION.after_change |
+| `ch-priv-long-neither` | 12 | UNION.after_change |
+| `ch-priv-ice-shared-n` | 27 | UNION.after_change |
+| `ch-priv-ice-shared-current` | 13 | UNION.after_change |
+| `ch-priv-ice-shared-old` | 6 | UNION.after_change |
+| `ch-priv-ice-shared-neither` | 8 | UNION.after_change |
+| `ch-priv-vector-shared-n` | 27 | UNION.after_change |
+| `ch-priv-vector-shared-current` | 17 | UNION.after_change |
+| `ch-priv-vector-shared-old` | 2 | UNION.after_change |
+| `ch-priv-vector-shared-neither` | 8 | UNION.after_change |
+| `ch-priv-long-shared-n` | 27 | UNION.after_change |
+| `ch-priv-long-shared-current` | 17 | UNION.after_change |
+| `ch-priv-long-shared-old` | 1 | UNION.after_change |
+| `ch-priv-long-shared-neither` | 9 | UNION.after_change |
+| `ch-priv-mem0-shared-n` | 27 | UNION.after_change |
+| `ch-priv-mem0-shared-current` | 6 | UNION.after_change |
+| `ch-priv-mem0-shared-old` | 7 | UNION.after_change |
+| `ch-priv-mem0-shared-neither` | 14 | UNION.after_change |
+| `ch-priv-amem-shared-n` | 27 | UNION.after_change |
+| `ch-priv-amem-shared-current` | 14 | UNION.after_change |
+| `ch-priv-amem-shared-old` | 3 | UNION.after_change |
+| `ch-priv-amem-shared-neither` | 10 | UNION.after_change |
+| `ch-priv-graphiti-shared-n` | 27 | UNION.after_change |
+| `ch-priv-graphiti-shared-current` | 3 | UNION.after_change |
+| `ch-priv-graphiti-shared-old` | 7 | UNION.after_change |
+| `ch-priv-graphiti-shared-neither` | 17 | UNION.after_change |
 | `once-real-n` | 11 | UNION.each_history_once |
 | `once-real-ice` | 65.0 | UNION.each_history_once |
 | `once-real-vector` | 54.2 | UNION.each_history_once |
@@ -3422,50 +3470,74 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `ef-realout-graphiti-gap10ci` | [+26.4, +37.2] | EVIDENCE_FOUND |
 | `rf-six-ice-all` | 68.5 | EVIDENCE_FOUND.right_when_found |
 | `rf-six-ice-all-n` | 1,013 | EVIDENCE_FOUND.right_when_found |
+| `rf-six-ice-part` | 32.9 | EVIDENCE_FOUND.right_when_found |
+| `rf-six-ice-part-n` | 146 | EVIDENCE_FOUND.right_when_found |
 | `rf-six-ice-none` | 28.4 | EVIDENCE_FOUND.right_when_found |
 | `rf-six-ice-none-n` | 74 | EVIDENCE_FOUND.right_when_found |
 | `rf-six-vector-all` | 63.1 | EVIDENCE_FOUND.right_when_found |
 | `rf-six-vector-all-n` | 777 | EVIDENCE_FOUND.right_when_found |
+| `rf-six-vector-part` | 30.4 | EVIDENCE_FOUND.right_when_found |
+| `rf-six-vector-part-n` | 184 | EVIDENCE_FOUND.right_when_found |
 | `rf-six-vector-none` | 24.9 | EVIDENCE_FOUND.right_when_found |
 | `rf-six-vector-none-n` | 273 | EVIDENCE_FOUND.right_when_found |
 | `rf-priv-ice-all` | 76.1 | EVIDENCE_FOUND.right_when_found |
 | `rf-priv-ice-all-n` | 564 | EVIDENCE_FOUND.right_when_found |
+| `rf-priv-ice-part` | 10.6 | EVIDENCE_FOUND.right_when_found |
+| `rf-priv-ice-part-n` | 85 | EVIDENCE_FOUND.right_when_found |
 | `rf-priv-ice-none` | 8.6 | EVIDENCE_FOUND.right_when_found |
 | `rf-priv-ice-none-n` | 35 | EVIDENCE_FOUND.right_when_found |
 | `rf-priv-vector-all` | 69.5 | EVIDENCE_FOUND.right_when_found |
 | `rf-priv-vector-all-n` | 440 | EVIDENCE_FOUND.right_when_found |
+| `rf-priv-vector-part` | 12.9 | EVIDENCE_FOUND.right_when_found |
+| `rf-priv-vector-part-n` | 93 | EVIDENCE_FOUND.right_when_found |
 | `rf-priv-vector-none` | 18.4 | EVIDENCE_FOUND.right_when_found |
 | `rf-priv-vector-none-n` | 152 | EVIDENCE_FOUND.right_when_found |
 | `rf-priv-mem0-all` | 28.2 | EVIDENCE_FOUND.right_when_found |
 | `rf-priv-mem0-all-n` | 277 | EVIDENCE_FOUND.right_when_found |
+| `rf-priv-mem0-part` | 4.3 | EVIDENCE_FOUND.right_when_found |
+| `rf-priv-mem0-part-n` | 162 | EVIDENCE_FOUND.right_when_found |
 | `rf-priv-mem0-none` | 15.3 | EVIDENCE_FOUND.right_when_found |
 | `rf-priv-mem0-none-n` | 249 | EVIDENCE_FOUND.right_when_found |
 | `rf-priv-amem-all` | 79.7 | EVIDENCE_FOUND.right_when_found |
 | `rf-priv-amem-all-n` | 128 | EVIDENCE_FOUND.right_when_found |
+| `rf-priv-amem-part` | 18.2 | EVIDENCE_FOUND.right_when_found |
+| `rf-priv-amem-part-n` | 66 | EVIDENCE_FOUND.right_when_found |
 | `rf-priv-amem-none` | 13.3 | EVIDENCE_FOUND.right_when_found |
 | `rf-priv-amem-none-n` | 128 | EVIDENCE_FOUND.right_when_found |
 | `rf-priv-graphiti-all` | 12.6 | EVIDENCE_FOUND.right_when_found |
 | `rf-priv-graphiti-all-n` | 111 | EVIDENCE_FOUND.right_when_found |
+| `rf-priv-graphiti-part` | 6.9 | EVIDENCE_FOUND.right_when_found |
+| `rf-priv-graphiti-part-n` | 58 | EVIDENCE_FOUND.right_when_found |
 | `rf-priv-graphiti-none` | 7.2 | EVIDENCE_FOUND.right_when_found |
 | `rf-priv-graphiti-none-n` | 152 | EVIDENCE_FOUND.right_when_found |
 | `rf-syn-ice-all` | 93.8 | EVIDENCE_FOUND.right_when_found |
 | `rf-syn-ice-all-n` | 2,137 | EVIDENCE_FOUND.right_when_found |
+| `rf-syn-ice-part` | 85.7 | EVIDENCE_FOUND.right_when_found |
+| `rf-syn-ice-part-n` | 42 | EVIDENCE_FOUND.right_when_found |
 | `rf-syn-ice-none` | 46.5 | EVIDENCE_FOUND.right_when_found |
 | `rf-syn-ice-none-n` | 99 | EVIDENCE_FOUND.right_when_found |
 | `rf-syn-vector-all` | 94.5 | EVIDENCE_FOUND.right_when_found |
 | `rf-syn-vector-all-n` | 2,216 | EVIDENCE_FOUND.right_when_found |
+| `rf-syn-vector-part` | 96.3 | EVIDENCE_FOUND.right_when_found |
+| `rf-syn-vector-part-n` | 27 | EVIDENCE_FOUND.right_when_found |
 | `rf-syn-vector-none` | 36.8 | EVIDENCE_FOUND.right_when_found |
 | `rf-syn-vector-none-n` | 38 | EVIDENCE_FOUND.right_when_found |
 | `rf-syn-mem0-all` | 87.6 | EVIDENCE_FOUND.right_when_found |
 | `rf-syn-mem0-all-n` | 599 | EVIDENCE_FOUND.right_when_found |
+| `rf-syn-mem0-part` | 74.3 | EVIDENCE_FOUND.right_when_found |
+| `rf-syn-mem0-part-n` | 70 | EVIDENCE_FOUND.right_when_found |
 | `rf-syn-mem0-none` | 58.2 | EVIDENCE_FOUND.right_when_found |
 | `rf-syn-mem0-none-n` | 263 | EVIDENCE_FOUND.right_when_found |
 | `rf-syn-amem-all` | 95.5 | EVIDENCE_FOUND.right_when_found |
 | `rf-syn-amem-all-n` | 671 | EVIDENCE_FOUND.right_when_found |
+| `rf-syn-amem-part` | 68.8 | EVIDENCE_FOUND.right_when_found |
+| `rf-syn-amem-part-n` | 64 | EVIDENCE_FOUND.right_when_found |
 | `rf-syn-amem-none` | 47.2 | EVIDENCE_FOUND.right_when_found |
 | `rf-syn-amem-none-n` | 197 | EVIDENCE_FOUND.right_when_found |
 | `rf-syn-graphiti-all` | 79.3 | EVIDENCE_FOUND.right_when_found |
 | `rf-syn-graphiti-all-n` | 546 | EVIDENCE_FOUND.right_when_found |
+| `rf-syn-graphiti-part` | 63.0 | EVIDENCE_FOUND.right_when_found |
+| `rf-syn-graphiti-part-n` | 73 | EVIDENCE_FOUND.right_when_found |
 | `rf-syn-graphiti-none` | 39.6 | EVIDENCE_FOUND.right_when_found |
 | `rf-syn-graphiti-none-n` | 313 | EVIDENCE_FOUND.right_when_found |
 | `da-syn-vector-dated` | 90.3 | ALL_RESULTS.dated_baselines |
@@ -3716,6 +3788,802 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `h6-long-judge` | 11 | HUMAN_SIX |
 | `h6-long-g1` | 11 | HUMAN_SIX |
 | `h6-long-g2` | 13 | HUMAN_SIX |
+| `sf-six-from-32-n` | 15 | BREAKDOWNS.so_far |
+| `sf-six-from-32-ice` | 80.0 | BREAKDOWNS.so_far |
+| `sf-six-from-32-vector` | 66.7 | BREAKDOWNS.so_far |
+| `sf-six-from-32-long` | 80.0 | BREAKDOWNS.so_far |
+| `sf-six-from-32-vector-gap` | +13.3 | BREAKDOWNS.so_far |
+| `sf-six-from-32-vector-gapci` | [-6.7, +40.0] | BREAKDOWNS.so_far |
+| `sf-six-from-32-long-gap` | +0.0 | BREAKDOWNS.so_far |
+| `sf-six-from-32-long-gapci` | [+0.0, +0.0] | BREAKDOWNS.so_far |
+| `sf-six-from-32-found-ice` | 92.9 | BREAKDOWNS.so_far |
+| `sf-six-from-32-found-vector` | 100.0 | BREAKDOWNS.so_far |
+| `sf-six-from-64-n` | 59 | BREAKDOWNS.so_far |
+| `sf-six-from-64-ice` | 72.9 | BREAKDOWNS.so_far |
+| `sf-six-from-64-vector` | 58.6 | BREAKDOWNS.so_far |
+| `sf-six-from-64-long` | 71.2 | BREAKDOWNS.so_far |
+| `sf-six-from-64-vector-gap` | +13.8 | BREAKDOWNS.so_far |
+| `sf-six-from-64-vector-gapci` | [+0.0, +28.8] | BREAKDOWNS.so_far |
+| `sf-six-from-64-long-gap` | +1.7 | BREAKDOWNS.so_far |
+| `sf-six-from-64-long-gapci` | [-12.1, +15.8] | BREAKDOWNS.so_far |
+| `sf-six-from-64-found-ice` | 96.9 | BREAKDOWNS.so_far |
+| `sf-six-from-64-found-vector` | 89.3 | BREAKDOWNS.so_far |
+| `sf-six-from-128-n` | 132 | BREAKDOWNS.so_far |
+| `sf-six-from-128-ice` | 72.0 | BREAKDOWNS.so_far |
+| `sf-six-from-128-vector` | 66.7 | BREAKDOWNS.so_far |
+| `sf-six-from-128-long` | 74.2 | BREAKDOWNS.so_far |
+| `sf-six-from-128-vector-gap` | +5.3 | BREAKDOWNS.so_far |
+| `sf-six-from-128-vector-gapci` | [-3.2, +14.2] | BREAKDOWNS.so_far |
+| `sf-six-from-128-long-gap` | -2.3 | BREAKDOWNS.so_far |
+| `sf-six-from-128-long-gapci` | [-9.7, +4.7] | BREAKDOWNS.so_far |
+| `sf-six-from-128-found-ice` | 96.4 | BREAKDOWNS.so_far |
+| `sf-six-from-128-found-vector` | 87.9 | BREAKDOWNS.so_far |
+| `sf-six-from-256-n` | 497 | BREAKDOWNS.so_far |
+| `sf-six-from-256-ice` | 65.1 | BREAKDOWNS.so_far |
+| `sf-six-from-256-vector` | 54.5 | BREAKDOWNS.so_far |
+| `sf-six-from-256-long` | 51.6 | BREAKDOWNS.so_far |
+| `sf-six-from-256-vector-gap` | +10.5 | BREAKDOWNS.so_far |
+| `sf-six-from-256-vector-gapci` | [+4.9, +15.9] | BREAKDOWNS.so_far |
+| `sf-six-from-256-long-gap` | +13.3 | BREAKDOWNS.so_far |
+| `sf-six-from-256-long-gapci` | [+6.9, +19.3] | BREAKDOWNS.so_far |
+| `sf-six-from-256-found-ice` | 91.9 | BREAKDOWNS.so_far |
+| `sf-six-from-256-found-vector` | 75.2 | BREAKDOWNS.so_far |
+| `sf-six-over-512-n` | 683 | BREAKDOWNS.so_far |
+| `sf-six-over-512-ice` | 54.5 | BREAKDOWNS.so_far |
+| `sf-six-over-512-vector` | 43.7 | BREAKDOWNS.so_far |
+| `sf-six-over-512-long` | 31.1 | BREAKDOWNS.so_far |
+| `sf-six-over-512-vector-gap` | +10.6 | BREAKDOWNS.so_far |
+| `sf-six-over-512-vector-gapci` | [+5.6, +15.6] | BREAKDOWNS.so_far |
+| `sf-six-over-512-long-gap` | +23.2 | BREAKDOWNS.so_far |
+| `sf-six-over-512-long-gapci` | [+18.1, +27.9] | BREAKDOWNS.so_far |
+| `sf-six-over-512-found-ice` | 85.0 | BREAKDOWNS.so_far |
+| `sf-six-over-512-found-vector` | 61.6 | BREAKDOWNS.so_far |
+| `sp-six-user-n` | 330 | BREAKDOWNS.speaker |
+| `sp-six-user-ice` | 69.0 | BREAKDOWNS.speaker |
+| `sp-six-user-vector` | 67.0 | BREAKDOWNS.speaker |
+| `sp-six-user-long` | 47.9 | BREAKDOWNS.speaker |
+| `sp-six-user-vector-gap` | +1.8 | BREAKDOWNS.speaker |
+| `sp-six-user-vector-gapci` | [-6.3, +9.6] | BREAKDOWNS.speaker |
+| `sp-six-user-long-gap` | +21.0 | BREAKDOWNS.speaker |
+| `sp-six-user-long-gapci` | [+12.9, +28.7] | BREAKDOWNS.speaker |
+| `sp-six-user-found-ice` | 86.1 | BREAKDOWNS.speaker |
+| `sp-six-user-found-vector` | 76.7 | BREAKDOWNS.speaker |
+| `sp-six-assistant-n` | 736 | BREAKDOWNS.speaker |
+| `sp-six-assistant-ice` | 60.9 | BREAKDOWNS.speaker |
+| `sp-six-assistant-vector` | 43.5 | BREAKDOWNS.speaker |
+| `sp-six-assistant-long` | 44.3 | BREAKDOWNS.speaker |
+| `sp-six-assistant-vector-gap` | +17.2 | BREAKDOWNS.speaker |
+| `sp-six-assistant-vector-gapci` | [+11.4, +23.3] | BREAKDOWNS.speaker |
+| `sp-six-assistant-long-gap` | +16.5 | BREAKDOWNS.speaker |
+| `sp-six-assistant-long-gapci` | [+11.7, +21.2] | BREAKDOWNS.speaker |
+| `sp-six-assistant-found-ice` | 90.7 | BREAKDOWNS.speaker |
+| `sp-six-assistant-found-vector` | 67.3 | BREAKDOWNS.speaker |
+| `sp-six-both-n` | 170 | BREAKDOWNS.speaker |
+| `sp-six-both-ice` | 52.3 | BREAKDOWNS.speaker |
+| `sp-six-both-vector` | 43.5 | BREAKDOWNS.speaker |
+| `sp-six-both-long` | 32.5 | BREAKDOWNS.speaker |
+| `sp-six-both-vector-gap` | +8.8 | BREAKDOWNS.speaker |
+| `sp-six-both-vector-gapci` | [-3.6, +20.9] | BREAKDOWNS.speaker |
+| `sp-six-both-long-gap` | +19.5 | BREAKDOWNS.speaker |
+| `sp-six-both-long-gapci` | [+9.6, +28.6] | BREAKDOWNS.speaker |
+| `sp-six-both-found-ice` | 88.7 | BREAKDOWNS.speaker |
+| `sp-six-both-found-vector` | 74.9 | BREAKDOWNS.speaker |
+| `ov-six-every-n` | 122 | BREAKDOWNS.old_value |
+| `ov-six-every-ice` | 37.7 | BREAKDOWNS.old_value |
+| `ov-six-every-vector` | 27.9 | BREAKDOWNS.old_value |
+| `ov-six-every-long` | 22.9 | BREAKDOWNS.old_value |
+| `ov-six-every-vector-gap` | +9.8 | BREAKDOWNS.old_value |
+| `ov-six-every-vector-gapci` | [+1.7, +18.3] | BREAKDOWNS.old_value |
+| `ov-six-every-long-gap` | +14.8 | BREAKDOWNS.old_value |
+| `ov-six-every-long-gapci` | [+7.7, +22.8] | BREAKDOWNS.old_value |
+| `ov-six-first-n` | 54 | BREAKDOWNS.old_value |
+| `ov-six-first-ice` | 31.5 | BREAKDOWNS.old_value |
+| `ov-six-first-vector` | 27.8 | BREAKDOWNS.old_value |
+| `ov-six-first-long` | 22.2 | BREAKDOWNS.old_value |
+| `ov-six-first-vector-gap` | +3.7 | BREAKDOWNS.old_value |
+| `ov-six-first-vector-gapci` | [-9.3, +16.7] | BREAKDOWNS.old_value |
+| `ov-six-first-long-gap` | +9.3 | BREAKDOWNS.old_value |
+| `ov-six-first-long-gapci` | [+1.8, +18.5] | BREAKDOWNS.old_value |
+| `fo-six-n` | 65 | BREAKDOWNS.followed |
+| `fo-six-first` | 77 | BREAKDOWNS.followed |
+| `fo-six-ice-25` | 69.2 | BREAKDOWNS.followed |
+| `fo-six-ice-50` | 76.9 | BREAKDOWNS.followed |
+| `fo-six-ice-75` | 72.3 | BREAKDOWNS.followed |
+| `fo-six-ice-100` | 66.1 | BREAKDOWNS.followed |
+| `fo-six-vector-25` | 61.5 | BREAKDOWNS.followed |
+| `fo-six-vector-50` | 60.0 | BREAKDOWNS.followed |
+| `fo-six-vector-75` | 58.5 | BREAKDOWNS.followed |
+| `fo-six-vector-100` | 58.5 | BREAKDOWNS.followed |
+| `fo-six-long-25` | 70.8 | BREAKDOWNS.followed |
+| `fo-six-long-50` | 50.8 | BREAKDOWNS.followed |
+| `fo-six-long-75` | 23.1 | BREAKDOWNS.followed |
+| `fo-six-long-100` | 21.5 | BREAKDOWNS.followed |
+| `mk-six-ice-lost-same` | 43 | BREAKDOWNS.moves |
+| `mk-six-ice-lost-changed` | 4 | BREAKDOWNS.moves |
+| `mk-six-ice-right-same` | 311 | BREAKDOWNS.moves |
+| `mk-six-ice-right-changed` | 5 | BREAKDOWNS.moves |
+| `mk-six-ice-regained-same` | 32 | BREAKDOWNS.moves |
+| `mk-six-ice-regained-changed` | 9 | BREAKDOWNS.moves |
+| `mk-six-ice-wrong-same` | 167 | BREAKDOWNS.moves |
+| `mk-six-ice-wrong-changed` | 12 | BREAKDOWNS.moves |
+| `mk-six-vector-lost-same` | 21 | BREAKDOWNS.moves |
+| `mk-six-vector-lost-changed` | 3 | BREAKDOWNS.moves |
+| `mk-six-vector-right-same` | 252 | BREAKDOWNS.moves |
+| `mk-six-vector-right-changed` | 6 | BREAKDOWNS.moves |
+| `mk-six-vector-regained-same` | 18 | BREAKDOWNS.moves |
+| `mk-six-vector-regained-changed` | 6 | BREAKDOWNS.moves |
+| `mk-six-vector-wrong-same` | 226 | BREAKDOWNS.moves |
+| `mk-six-vector-wrong-changed` | 12 | BREAKDOWNS.moves |
+| `mk-six-long-lost-same` | 119 | BREAKDOWNS.moves |
+| `mk-six-long-lost-changed` | 3 | BREAKDOWNS.moves |
+| `mk-six-long-right-same` | 229 | BREAKDOWNS.moves |
+| `mk-six-long-right-changed` | 4 | BREAKDOWNS.moves |
+| `mk-six-long-regained-same` | 13 | BREAKDOWNS.moves |
+| `mk-six-long-regained-changed` | 9 | BREAKDOWNS.moves |
+| `mk-six-long-wrong-same` | 248 | BREAKDOWNS.moves |
+| `mk-six-long-wrong-changed` | 14 | BREAKDOWNS.moves |
+| `qt-six-ice` | 81.0 | BREAKDOWNS.quotes |
+| `qt-six-vector` | 54.5 | BREAKDOWNS.quotes |
+| `un-six-diff` | +10.4 | BREAKDOWNS.unit |
+| `un-six-ci` | [+2.4, +18.5] | BREAKDOWNS.unit |
+| `sf-priv-from-32-n` | 17 | BREAKDOWNS.so_far |
+| `sf-priv-from-32-ice` | 75.0 | BREAKDOWNS.so_far |
+| `sf-priv-from-32-vector` | 70.6 | BREAKDOWNS.so_far |
+| `sf-priv-from-32-long` | 70.6 | BREAKDOWNS.so_far |
+| `sf-priv-from-32-vector-gap` | +6.2 | BREAKDOWNS.so_far |
+| `sf-priv-from-32-vector-gapci` | [-12.5, +25.0] | BREAKDOWNS.so_far |
+| `sf-priv-from-32-long-gap` | +6.2 | BREAKDOWNS.so_far |
+| `sf-priv-from-32-long-gapci` | [-12.5, +25.0] | BREAKDOWNS.so_far |
+| `sf-priv-from-32-found-ice` | 100.0 | BREAKDOWNS.so_far |
+| `sf-priv-from-32-found-vector` | 96.9 | BREAKDOWNS.so_far |
+| `sf-priv-from-64-n` | 83 | BREAKDOWNS.so_far |
+| `sf-priv-from-64-ice` | 83.1 | BREAKDOWNS.so_far |
+| `sf-priv-from-64-vector` | 71.1 | BREAKDOWNS.so_far |
+| `sf-priv-from-64-long` | 77.1 | BREAKDOWNS.so_far |
+| `sf-priv-from-64-vector-gap` | +12.0 | BREAKDOWNS.so_far |
+| `sf-priv-from-64-vector-gapci` | [+3.8, +20.7] | BREAKDOWNS.so_far |
+| `sf-priv-from-64-long-gap` | +6.0 | BREAKDOWNS.so_far |
+| `sf-priv-from-64-long-gapci` | [-2.5, +14.5] | BREAKDOWNS.so_far |
+| `sf-priv-from-64-found-ice` | 96.8 | BREAKDOWNS.so_far |
+| `sf-priv-from-64-found-vector` | 86.4 | BREAKDOWNS.so_far |
+| `sf-priv-from-128-n` | 135 | BREAKDOWNS.so_far |
+| `sf-priv-from-128-ice` | 64.2 | BREAKDOWNS.so_far |
+| `sf-priv-from-128-vector` | 46.6 | BREAKDOWNS.so_far |
+| `sf-priv-from-128-long` | 68.7 | BREAKDOWNS.so_far |
+| `sf-priv-from-128-vector-gap` | +17.4 | BREAKDOWNS.so_far |
+| `sf-priv-from-128-vector-gapci` | [+5.4, +29.8] | BREAKDOWNS.so_far |
+| `sf-priv-from-128-long-gap` | -4.5 | BREAKDOWNS.so_far |
+| `sf-priv-from-128-long-gapci` | [-14.0, +4.7] | BREAKDOWNS.so_far |
+| `sf-priv-from-128-found-ice` | 95.6 | BREAKDOWNS.so_far |
+| `sf-priv-from-128-found-vector` | 80.0 | BREAKDOWNS.so_far |
+| `sf-priv-from-256-n` | 167 | BREAKDOWNS.so_far |
+| `sf-priv-from-256-ice` | 62.9 | BREAKDOWNS.so_far |
+| `sf-priv-from-256-vector` | 53.3 | BREAKDOWNS.so_far |
+| `sf-priv-from-256-long` | 62.1 | BREAKDOWNS.so_far |
+| `sf-priv-from-256-vector-gap` | +9.6 | BREAKDOWNS.so_far |
+| `sf-priv-from-256-vector-gapci` | [+1.1, +18.0] | BREAKDOWNS.so_far |
+| `sf-priv-from-256-long-gap` | +0.6 | BREAKDOWNS.so_far |
+| `sf-priv-from-256-long-gapci` | [-7.9, +9.2] | BREAKDOWNS.so_far |
+| `sf-priv-from-256-found-ice` | 91.5 | BREAKDOWNS.so_far |
+| `sf-priv-from-256-found-vector` | 79.9 | BREAKDOWNS.so_far |
+| `sf-priv-over-512-n` | 346 | BREAKDOWNS.so_far |
+| `sf-priv-over-512-ice` | 54.1 | BREAKDOWNS.so_far |
+| `sf-priv-over-512-vector` | 42.6 | BREAKDOWNS.so_far |
+| `sf-priv-over-512-long` | 27.9 | BREAKDOWNS.so_far |
+| `sf-priv-over-512-vector-gap` | +11.3 | BREAKDOWNS.so_far |
+| `sf-priv-over-512-vector-gapci` | [+4.1, +19.2] | BREAKDOWNS.so_far |
+| `sf-priv-over-512-long-gap` | +26.0 | BREAKDOWNS.so_far |
+| `sf-priv-over-512-long-gapci` | [+18.9, +33.0] | BREAKDOWNS.so_far |
+| `sf-priv-over-512-found-ice` | 83.2 | BREAKDOWNS.so_far |
+| `sf-priv-over-512-found-vector` | 57.5 | BREAKDOWNS.so_far |
+| `sp-priv-user-n` | 173 | BREAKDOWNS.speaker |
+| `sp-priv-user-ice` | 70.5 | BREAKDOWNS.speaker |
+| `sp-priv-user-vector` | 69.9 | BREAKDOWNS.speaker |
+| `sp-priv-user-long` | 47.7 | BREAKDOWNS.speaker |
+| `sp-priv-user-vector-gap` | +0.6 | BREAKDOWNS.speaker |
+| `sp-priv-user-vector-gapci` | [-11.4, +13.7] | BREAKDOWNS.speaker |
+| `sp-priv-user-long-gap` | +22.7 | BREAKDOWNS.speaker |
+| `sp-priv-user-long-gapci` | [+11.5, +32.5] | BREAKDOWNS.speaker |
+| `sp-priv-user-found-ice` | 94.5 | BREAKDOWNS.speaker |
+| `sp-priv-user-found-vector` | 79.0 | BREAKDOWNS.speaker |
+| `sp-priv-assistant-n` | 394 | BREAKDOWNS.speaker |
+| `sp-priv-assistant-ice` | 70.0 | BREAKDOWNS.speaker |
+| `sp-priv-assistant-vector` | 49.2 | BREAKDOWNS.speaker |
+| `sp-priv-assistant-long` | 56.5 | BREAKDOWNS.speaker |
+| `sp-priv-assistant-vector-gap` | +21.0 | BREAKDOWNS.speaker |
+| `sp-priv-assistant-vector-gapci` | [+13.6, +28.9] | BREAKDOWNS.speaker |
+| `sp-priv-assistant-long-gap` | +13.6 | BREAKDOWNS.speaker |
+| `sp-priv-assistant-long-gapci` | [+6.8, +20.3] | BREAKDOWNS.speaker |
+| `sp-priv-assistant-found-ice` | 88.8 | BREAKDOWNS.speaker |
+| `sp-priv-assistant-found-vector` | 68.9 | BREAKDOWNS.speaker |
+| `sp-priv-both-n` | 121 | BREAKDOWNS.speaker |
+| `sp-priv-both-ice` | 37.3 | BREAKDOWNS.speaker |
+| `sp-priv-both-vector` | 26.7 | BREAKDOWNS.speaker |
+| `sp-priv-both-long` | 33.9 | BREAKDOWNS.speaker |
+| `sp-priv-both-vector-gap` | +10.2 | BREAKDOWNS.speaker |
+| `sp-priv-both-vector-gapci` | [+0.8, +20.9] | BREAKDOWNS.speaker |
+| `sp-priv-both-long-gap` | +3.4 | BREAKDOWNS.speaker |
+| `sp-priv-both-long-gapci` | [-6.6, +15.2] | BREAKDOWNS.speaker |
+| `sp-priv-both-found-ice` | 83.4 | BREAKDOWNS.speaker |
+| `sp-priv-both-found-vector` | 65.4 | BREAKDOWNS.speaker |
+| `ov-priv-every-n` | 90 | BREAKDOWNS.old_value |
+| `ov-priv-every-ice` | 16.7 | BREAKDOWNS.old_value |
+| `ov-priv-every-vector` | 13.3 | BREAKDOWNS.old_value |
+| `ov-priv-every-long` | 13.3 | BREAKDOWNS.old_value |
+| `ov-priv-every-vector-gap` | +3.3 | BREAKDOWNS.old_value |
+| `ov-priv-every-vector-gapci` | [-4.6, +12.3] | BREAKDOWNS.old_value |
+| `ov-priv-every-long-gap` | +3.3 | BREAKDOWNS.old_value |
+| `ov-priv-every-long-gapci` | [-5.3, +13.5] | BREAKDOWNS.old_value |
+| `ov-priv-first-n` | 36 | BREAKDOWNS.old_value |
+| `ov-priv-first-ice` | 25.0 | BREAKDOWNS.old_value |
+| `ov-priv-first-vector` | 16.7 | BREAKDOWNS.old_value |
+| `ov-priv-first-long` | 8.3 | BREAKDOWNS.old_value |
+| `ov-priv-first-vector-gap` | +8.3 | BREAKDOWNS.old_value |
+| `ov-priv-first-vector-gapci` | [-5.6, +22.2] | BREAKDOWNS.old_value |
+| `ov-priv-first-long-gap` | +16.7 | BREAKDOWNS.old_value |
+| `ov-priv-first-long-gapci` | [+5.6, +30.6] | BREAKDOWNS.old_value |
+| `fo-priv-n` | 31 | BREAKDOWNS.followed |
+| `fo-priv-first` | 34 | BREAKDOWNS.followed |
+| `fo-priv-ice-25` | 74.2 | BREAKDOWNS.followed |
+| `fo-priv-ice-50` | 64.5 | BREAKDOWNS.followed |
+| `fo-priv-ice-75` | 61.3 | BREAKDOWNS.followed |
+| `fo-priv-ice-100` | 58.1 | BREAKDOWNS.followed |
+| `fo-priv-vector-25` | 64.5 | BREAKDOWNS.followed |
+| `fo-priv-vector-50` | 61.3 | BREAKDOWNS.followed |
+| `fo-priv-vector-75` | 58.1 | BREAKDOWNS.followed |
+| `fo-priv-vector-100` | 58.1 | BREAKDOWNS.followed |
+| `fo-priv-long-25` | 71.0 | BREAKDOWNS.followed |
+| `fo-priv-long-50` | 29.0 | BREAKDOWNS.followed |
+| `fo-priv-long-75` | 32.3 | BREAKDOWNS.followed |
+| `fo-priv-long-100` | 22.6 | BREAKDOWNS.followed |
+| `fo-priv-mem0-25` | 25.8 | BREAKDOWNS.followed |
+| `fo-priv-mem0-50` | 29.0 | BREAKDOWNS.followed |
+| `fo-priv-mem0-75` | 29.0 | BREAKDOWNS.followed |
+| `fo-priv-mem0-100` | 38.7 | BREAKDOWNS.followed |
+| `mk-priv-ice-lost-same` | 19 | BREAKDOWNS.moves |
+| `mk-priv-ice-lost-changed` | 5 | BREAKDOWNS.moves |
+| `mk-priv-ice-right-same` | 177 | BREAKDOWNS.moves |
+| `mk-priv-ice-right-changed` | 8 | BREAKDOWNS.moves |
+| `mk-priv-ice-regained-same` | 14 | BREAKDOWNS.moves |
+| `mk-priv-ice-regained-changed` | 6 | BREAKDOWNS.moves |
+| `mk-priv-ice-wrong-same` | 91 | BREAKDOWNS.moves |
+| `mk-priv-ice-wrong-changed` | 12 | BREAKDOWNS.moves |
+| `mk-priv-vector-lost-same` | 17 | BREAKDOWNS.moves |
+| `mk-priv-vector-lost-changed` | 5 | BREAKDOWNS.moves |
+| `mk-priv-vector-right-same` | 139 | BREAKDOWNS.moves |
+| `mk-priv-vector-right-changed` | 9 | BREAKDOWNS.moves |
+| `mk-priv-vector-regained-same` | 12 | BREAKDOWNS.moves |
+| `mk-priv-vector-regained-changed` | 3 | BREAKDOWNS.moves |
+| `mk-priv-vector-wrong-same` | 128 | BREAKDOWNS.moves |
+| `mk-priv-vector-wrong-changed` | 10 | BREAKDOWNS.moves |
+| `mk-priv-long-lost-same` | 55 | BREAKDOWNS.moves |
+| `mk-priv-long-lost-changed` | 3 | BREAKDOWNS.moves |
+| `mk-priv-long-right-same` | 138 | BREAKDOWNS.moves |
+| `mk-priv-long-right-changed` | 8 | BREAKDOWNS.moves |
+| `mk-priv-long-regained-same` | 13 | BREAKDOWNS.moves |
+| `mk-priv-long-regained-changed` | 5 | BREAKDOWNS.moves |
+| `mk-priv-long-wrong-same` | 131 | BREAKDOWNS.moves |
+| `mk-priv-long-wrong-changed` | 12 | BREAKDOWNS.moves |
+| `qt-priv-ice` | 80.8 | BREAKDOWNS.quotes |
+| `qt-priv-vector` | 55.8 | BREAKDOWNS.quotes |
+| `un-priv-diff` | +11.2 | BREAKDOWNS.unit |
+| `un-priv-ci` | [+0.7, +21.8] | BREAKDOWNS.unit |
+| `sf-real-from-32-n` | 32 | BREAKDOWNS.so_far |
+| `sf-real-from-32-ice` | 77.4 | BREAKDOWNS.so_far |
+| `sf-real-from-32-vector` | 68.8 | BREAKDOWNS.so_far |
+| `sf-real-from-32-long` | 75.0 | BREAKDOWNS.so_far |
+| `sf-real-from-32-vector-gap` | +9.7 | BREAKDOWNS.so_far |
+| `sf-real-from-32-vector-gapci` | [-6.5, +25.8] | BREAKDOWNS.so_far |
+| `sf-real-from-32-long-gap` | +3.2 | BREAKDOWNS.so_far |
+| `sf-real-from-32-long-gapci` | [-6.5, +12.9] | BREAKDOWNS.so_far |
+| `sf-real-from-32-found-ice` | 96.7 | BREAKDOWNS.so_far |
+| `sf-real-from-32-found-vector` | 98.3 | BREAKDOWNS.so_far |
+| `sf-real-from-64-n` | 142 | BREAKDOWNS.so_far |
+| `sf-real-from-64-ice` | 78.9 | BREAKDOWNS.so_far |
+| `sf-real-from-64-vector` | 66.0 | BREAKDOWNS.so_far |
+| `sf-real-from-64-long` | 74.7 | BREAKDOWNS.so_far |
+| `sf-real-from-64-vector-gap` | +12.8 | BREAKDOWNS.so_far |
+| `sf-real-from-64-vector-gapci` | [+5.2, +20.8] | BREAKDOWNS.so_far |
+| `sf-real-from-64-long-gap` | +4.2 | BREAKDOWNS.so_far |
+| `sf-real-from-64-long-gapci` | [-3.4, +11.8] | BREAKDOWNS.so_far |
+| `sf-real-from-64-found-ice` | 96.8 | BREAKDOWNS.so_far |
+| `sf-real-from-64-found-vector` | 87.6 | BREAKDOWNS.so_far |
+| `sf-real-from-128-n` | 267 | BREAKDOWNS.so_far |
+| `sf-real-from-128-ice` | 68.0 | BREAKDOWNS.so_far |
+| `sf-real-from-128-vector` | 56.6 | BREAKDOWNS.so_far |
+| `sf-real-from-128-long` | 71.4 | BREAKDOWNS.so_far |
+| `sf-real-from-128-vector-gap` | +11.4 | BREAKDOWNS.so_far |
+| `sf-real-from-128-vector-gapci` | [+3.9, +18.7] | BREAKDOWNS.so_far |
+| `sf-real-from-128-long-gap` | -3.4 | BREAKDOWNS.so_far |
+| `sf-real-from-128-long-gapci` | [-9.6, +2.3] | BREAKDOWNS.so_far |
+| `sf-real-from-128-found-ice` | 96.0 | BREAKDOWNS.so_far |
+| `sf-real-from-128-found-vector` | 83.9 | BREAKDOWNS.so_far |
+| `sf-real-from-256-n` | 664 | BREAKDOWNS.so_far |
+| `sf-real-from-256-ice` | 64.6 | BREAKDOWNS.so_far |
+| `sf-real-from-256-vector` | 54.2 | BREAKDOWNS.so_far |
+| `sf-real-from-256-long` | 54.2 | BREAKDOWNS.so_far |
+| `sf-real-from-256-vector-gap` | +10.3 | BREAKDOWNS.so_far |
+| `sf-real-from-256-vector-gapci` | [+5.6, +14.9] | BREAKDOWNS.so_far |
+| `sf-real-from-256-long-gap` | +10.1 | BREAKDOWNS.so_far |
+| `sf-real-from-256-long-gapci` | [+4.8, +15.2] | BREAKDOWNS.so_far |
+| `sf-real-from-256-found-ice` | 91.8 | BREAKDOWNS.so_far |
+| `sf-real-from-256-found-vector` | 76.4 | BREAKDOWNS.so_far |
+| `sf-real-over-512-n` | 1,029 | BREAKDOWNS.so_far |
+| `sf-real-over-512-ice` | 54.3 | BREAKDOWNS.so_far |
+| `sf-real-over-512-vector` | 43.3 | BREAKDOWNS.so_far |
+| `sf-real-over-512-long` | 30.0 | BREAKDOWNS.so_far |
+| `sf-real-over-512-vector-gap` | +10.8 | BREAKDOWNS.so_far |
+| `sf-real-over-512-vector-gapci` | [+6.7, +14.8] | BREAKDOWNS.so_far |
+| `sf-real-over-512-long-gap` | +24.2 | BREAKDOWNS.so_far |
+| `sf-real-over-512-long-gapci` | [+20.1, +28.3] | BREAKDOWNS.so_far |
+| `sf-real-over-512-found-ice` | 84.3 | BREAKDOWNS.so_far |
+| `sf-real-over-512-found-vector` | 60.2 | BREAKDOWNS.so_far |
+| `sp-real-user-n` | 503 | BREAKDOWNS.speaker |
+| `sp-real-user-ice` | 69.5 | BREAKDOWNS.speaker |
+| `sp-real-user-vector` | 68.0 | BREAKDOWNS.speaker |
+| `sp-real-user-long` | 47.8 | BREAKDOWNS.speaker |
+| `sp-real-user-vector-gap` | +1.4 | BREAKDOWNS.speaker |
+| `sp-real-user-vector-gapci` | [-5.4, +8.6] | BREAKDOWNS.speaker |
+| `sp-real-user-long-gap` | +21.6 | BREAKDOWNS.speaker |
+| `sp-real-user-long-gapci` | [+15.5, +27.7] | BREAKDOWNS.speaker |
+| `sp-real-user-found-ice` | 89.0 | BREAKDOWNS.speaker |
+| `sp-real-user-found-vector` | 77.5 | BREAKDOWNS.speaker |
+| `sp-real-assistant-n` | 1,130 | BREAKDOWNS.speaker |
+| `sp-real-assistant-ice` | 64.1 | BREAKDOWNS.speaker |
+| `sp-real-assistant-vector` | 45.5 | BREAKDOWNS.speaker |
+| `sp-real-assistant-long` | 48.5 | BREAKDOWNS.speaker |
+| `sp-real-assistant-vector-gap` | +18.5 | BREAKDOWNS.speaker |
+| `sp-real-assistant-vector-gapci` | [+13.6, +23.2] | BREAKDOWNS.speaker |
+| `sp-real-assistant-long-gap` | +15.5 | BREAKDOWNS.speaker |
+| `sp-real-assistant-long-gapci` | [+11.4, +19.2] | BREAKDOWNS.speaker |
+| `sp-real-assistant-found-ice` | 90.0 | BREAKDOWNS.speaker |
+| `sp-real-assistant-found-vector` | 67.8 | BREAKDOWNS.speaker |
+| `sp-real-both-n` | 291 | BREAKDOWNS.speaker |
+| `sp-real-both-ice` | 46.2 | BREAKDOWNS.speaker |
+| `sp-real-both-vector` | 36.5 | BREAKDOWNS.speaker |
+| `sp-real-both-long` | 33.1 | BREAKDOWNS.speaker |
+| `sp-real-both-vector-gap` | +9.4 | BREAKDOWNS.speaker |
+| `sp-real-both-vector-gapci` | [+1.5, +17.6] | BREAKDOWNS.speaker |
+| `sp-real-both-long-gap` | +12.9 | BREAKDOWNS.speaker |
+| `sp-real-both-long-gapci` | [+4.9, +20.6] | BREAKDOWNS.speaker |
+| `sp-real-both-found-ice` | 86.5 | BREAKDOWNS.speaker |
+| `sp-real-both-found-vector` | 70.9 | BREAKDOWNS.speaker |
+| `ov-real-every-n` | 212 | BREAKDOWNS.old_value |
+| `ov-real-every-ice` | 28.8 | BREAKDOWNS.old_value |
+| `ov-real-every-vector` | 21.7 | BREAKDOWNS.old_value |
+| `ov-real-every-long` | 18.9 | BREAKDOWNS.old_value |
+| `ov-real-every-vector-gap` | +7.1 | BREAKDOWNS.old_value |
+| `ov-real-every-vector-gapci` | [+0.9, +13.5] | BREAKDOWNS.old_value |
+| `ov-real-every-long-gap` | +9.9 | BREAKDOWNS.old_value |
+| `ov-real-every-long-gapci` | [+3.9, +16.3] | BREAKDOWNS.old_value |
+| `ov-real-first-n` | 90 | BREAKDOWNS.old_value |
+| `ov-real-first-ice` | 28.9 | BREAKDOWNS.old_value |
+| `ov-real-first-vector` | 23.3 | BREAKDOWNS.old_value |
+| `ov-real-first-long` | 16.7 | BREAKDOWNS.old_value |
+| `ov-real-first-vector-gap` | +5.6 | BREAKDOWNS.old_value |
+| `ov-real-first-vector-gapci` | [-3.3, +15.6] | BREAKDOWNS.old_value |
+| `ov-real-first-long-gap` | +12.2 | BREAKDOWNS.old_value |
+| `ov-real-first-long-gapci` | [+5.6, +18.9] | BREAKDOWNS.old_value |
+| `fo-real-n` | 96 | BREAKDOWNS.followed |
+| `fo-real-first` | 111 | BREAKDOWNS.followed |
+| `fo-real-ice-25` | 70.8 | BREAKDOWNS.followed |
+| `fo-real-ice-50` | 72.9 | BREAKDOWNS.followed |
+| `fo-real-ice-75` | 68.8 | BREAKDOWNS.followed |
+| `fo-real-ice-100` | 63.5 | BREAKDOWNS.followed |
+| `fo-real-vector-25` | 62.5 | BREAKDOWNS.followed |
+| `fo-real-vector-50` | 60.4 | BREAKDOWNS.followed |
+| `fo-real-vector-75` | 58.3 | BREAKDOWNS.followed |
+| `fo-real-vector-100` | 58.3 | BREAKDOWNS.followed |
+| `fo-real-long-25` | 70.8 | BREAKDOWNS.followed |
+| `fo-real-long-50` | 43.8 | BREAKDOWNS.followed |
+| `fo-real-long-75` | 26.0 | BREAKDOWNS.followed |
+| `fo-real-long-100` | 21.9 | BREAKDOWNS.followed |
+| `mk-real-ice-lost-same` | 62 | BREAKDOWNS.moves |
+| `mk-real-ice-lost-changed` | 9 | BREAKDOWNS.moves |
+| `mk-real-ice-right-same` | 488 | BREAKDOWNS.moves |
+| `mk-real-ice-right-changed` | 13 | BREAKDOWNS.moves |
+| `mk-real-ice-regained-same` | 46 | BREAKDOWNS.moves |
+| `mk-real-ice-regained-changed` | 15 | BREAKDOWNS.moves |
+| `mk-real-ice-wrong-same` | 258 | BREAKDOWNS.moves |
+| `mk-real-ice-wrong-changed` | 24 | BREAKDOWNS.moves |
+| `mk-real-vector-lost-same` | 38 | BREAKDOWNS.moves |
+| `mk-real-vector-lost-changed` | 8 | BREAKDOWNS.moves |
+| `mk-real-vector-right-same` | 391 | BREAKDOWNS.moves |
+| `mk-real-vector-right-changed` | 15 | BREAKDOWNS.moves |
+| `mk-real-vector-regained-same` | 30 | BREAKDOWNS.moves |
+| `mk-real-vector-regained-changed` | 9 | BREAKDOWNS.moves |
+| `mk-real-vector-wrong-same` | 354 | BREAKDOWNS.moves |
+| `mk-real-vector-wrong-changed` | 22 | BREAKDOWNS.moves |
+| `mk-real-long-lost-same` | 174 | BREAKDOWNS.moves |
+| `mk-real-long-lost-changed` | 6 | BREAKDOWNS.moves |
+| `mk-real-long-right-same` | 367 | BREAKDOWNS.moves |
+| `mk-real-long-right-changed` | 12 | BREAKDOWNS.moves |
+| `mk-real-long-regained-same` | 26 | BREAKDOWNS.moves |
+| `mk-real-long-regained-changed` | 14 | BREAKDOWNS.moves |
+| `mk-real-long-wrong-same` | 379 | BREAKDOWNS.moves |
+| `mk-real-long-wrong-changed` | 26 | BREAKDOWNS.moves |
+| `qt-real-ice` | 80.9 | BREAKDOWNS.quotes |
+| `qt-real-vector` | 55.0 | BREAKDOWNS.quotes |
+| `sf-syn-under-32-n` | 221 | BREAKDOWNS.so_far |
+| `sf-syn-under-32-ice` | 95.9 | BREAKDOWNS.so_far |
+| `sf-syn-under-32-vector` | 97.3 | BREAKDOWNS.so_far |
+| `sf-syn-under-32-long` | 97.7 | BREAKDOWNS.so_far |
+| `sf-syn-under-32-vector-gap` | -1.4 | BREAKDOWNS.so_far |
+| `sf-syn-under-32-vector-gapci` | [-3.9, +0.9] | BREAKDOWNS.so_far |
+| `sf-syn-under-32-long-gap` | -1.9 | BREAKDOWNS.so_far |
+| `sf-syn-under-32-long-gapci` | [-4.3, +0.0] | BREAKDOWNS.so_far |
+| `sf-syn-under-32-found-ice` | 88.7 | BREAKDOWNS.so_far |
+| `sf-syn-under-32-found-vector` | 97.7 | BREAKDOWNS.so_far |
+| `sf-syn-from-32-n` | 414 | BREAKDOWNS.so_far |
+| `sf-syn-from-32-ice` | 91.8 | BREAKDOWNS.so_far |
+| `sf-syn-from-32-vector` | 93.7 | BREAKDOWNS.so_far |
+| `sf-syn-from-32-long` | 93.4 | BREAKDOWNS.so_far |
+| `sf-syn-from-32-vector-gap` | -1.9 | BREAKDOWNS.so_far |
+| `sf-syn-from-32-vector-gapci` | [-3.9, +0.0] | BREAKDOWNS.so_far |
+| `sf-syn-from-32-long-gap` | -1.2 | BREAKDOWNS.so_far |
+| `sf-syn-from-32-long-gapci` | [-3.3, +1.0] | BREAKDOWNS.so_far |
+| `sf-syn-from-32-found-ice` | 94.7 | BREAKDOWNS.so_far |
+| `sf-syn-from-32-found-vector` | 98.5 | BREAKDOWNS.so_far |
+| `sf-syn-from-64-n` | 599 | BREAKDOWNS.so_far |
+| `sf-syn-from-64-ice` | 92.8 | BREAKDOWNS.so_far |
+| `sf-syn-from-64-vector` | 93.3 | BREAKDOWNS.so_far |
+| `sf-syn-from-64-long` | 94.0 | BREAKDOWNS.so_far |
+| `sf-syn-from-64-vector-gap` | -0.5 | BREAKDOWNS.so_far |
+| `sf-syn-from-64-vector-gapci` | [-2.2, +1.2] | BREAKDOWNS.so_far |
+| `sf-syn-from-64-long-gap` | -1.2 | BREAKDOWNS.so_far |
+| `sf-syn-from-64-long-gapci` | [-3.0, +0.5] | BREAKDOWNS.so_far |
+| `sf-syn-from-64-found-ice` | 96.7 | BREAKDOWNS.so_far |
+| `sf-syn-from-64-found-vector` | 98.1 | BREAKDOWNS.so_far |
+| `sf-syn-from-128-n` | 738 | BREAKDOWNS.so_far |
+| `sf-syn-from-128-ice` | 89.8 | BREAKDOWNS.so_far |
+| `sf-syn-from-128-vector` | 91.1 | BREAKDOWNS.so_far |
+| `sf-syn-from-128-long` | 91.4 | BREAKDOWNS.so_far |
+| `sf-syn-from-128-vector-gap` | -1.2 | BREAKDOWNS.so_far |
+| `sf-syn-from-128-vector-gapci` | [-2.9, +0.5] | BREAKDOWNS.so_far |
+| `sf-syn-from-128-long-gap` | -1.7 | BREAKDOWNS.so_far |
+| `sf-syn-from-128-long-gapci` | [-3.7, +0.4] | BREAKDOWNS.so_far |
+| `sf-syn-from-128-found-ice` | 97.1 | BREAKDOWNS.so_far |
+| `sf-syn-from-128-found-vector` | 98.5 | BREAKDOWNS.so_far |
+| `sf-syn-from-256-n` | 425 | BREAKDOWNS.so_far |
+| `sf-syn-from-256-ice` | 82.1 | BREAKDOWNS.so_far |
+| `sf-syn-from-256-vector` | 86.8 | BREAKDOWNS.so_far |
+| `sf-syn-from-256-long` | 51.9 | BREAKDOWNS.so_far |
+| `sf-syn-from-256-vector-gap` | -4.7 | BREAKDOWNS.so_far |
+| `sf-syn-from-256-vector-gapci` | [-8.3, -1.1] | BREAKDOWNS.so_far |
+| `sf-syn-from-256-long-gap` | +30.1 | BREAKDOWNS.so_far |
+| `sf-syn-from-256-long-gapci` | [+23.9, +36.2] | BREAKDOWNS.so_far |
+| `sf-syn-from-256-found-ice` | 90.8 | BREAKDOWNS.so_far |
+| `sf-syn-from-256-found-vector` | 95.3 | BREAKDOWNS.so_far |
+| `sp-syn-user-n` | 2,130 | BREAKDOWNS.speaker |
+| `sp-syn-user-ice` | 91.1 | BREAKDOWNS.speaker |
+| `sp-syn-user-vector` | 93.2 | BREAKDOWNS.speaker |
+| `sp-syn-user-long` | 86.5 | BREAKDOWNS.speaker |
+| `sp-syn-user-vector-gap` | -2.1 | BREAKDOWNS.speaker |
+| `sp-syn-user-vector-gapci` | [-3.3, -0.9] | BREAKDOWNS.speaker |
+| `sp-syn-user-long-gap` | +4.7 | BREAKDOWNS.speaker |
+| `sp-syn-user-long-gapci` | [+3.0, +6.4] | BREAKDOWNS.speaker |
+| `sp-syn-user-found-ice` | 94.4 | BREAKDOWNS.speaker |
+| `sp-syn-user-found-vector` | 97.7 | BREAKDOWNS.speaker |
+| `sp-syn-assistant-n` | 156 | BREAKDOWNS.speaker |
+| `sp-syn-assistant-ice` | 98.7 | BREAKDOWNS.speaker |
+| `sp-syn-assistant-vector` | 99.4 | BREAKDOWNS.speaker |
+| `sp-syn-assistant-long` | 99.4 | BREAKDOWNS.speaker |
+| `sp-syn-assistant-vector-gap` | -0.6 | BREAKDOWNS.speaker |
+| `sp-syn-assistant-vector-gapci` | [-3.9, +1.8] | BREAKDOWNS.speaker |
+| `sp-syn-assistant-long-gap` | -0.6 | BREAKDOWNS.speaker |
+| `sp-syn-assistant-long-gapci` | [-4.0, +1.7] | BREAKDOWNS.speaker |
+| `sp-syn-assistant-found-ice` | 98.7 | BREAKDOWNS.speaker |
+| `sp-syn-assistant-found-vector` | 98.7 | BREAKDOWNS.speaker |
+| `ov-syn-every-n` | 417 | BREAKDOWNS.old_value |
+| `ov-syn-every-ice` | 3.6 | BREAKDOWNS.old_value |
+| `ov-syn-every-vector` | 2.4 | BREAKDOWNS.old_value |
+| `ov-syn-every-long` | 1.7 | BREAKDOWNS.old_value |
+| `ov-syn-every-vector-gap` | +1.2 | BREAKDOWNS.old_value |
+| `ov-syn-every-vector-gapci` | [-0.8, +3.5] | BREAKDOWNS.old_value |
+| `ov-syn-every-long-gap` | +1.7 | BREAKDOWNS.old_value |
+| `ov-syn-every-long-gapci` | [-0.3, +4.2] | BREAKDOWNS.old_value |
+| `ov-syn-first-n` | 116 | BREAKDOWNS.old_value |
+| `ov-syn-first-ice` | 2.6 | BREAKDOWNS.old_value |
+| `ov-syn-first-vector` | 2.6 | BREAKDOWNS.old_value |
+| `ov-syn-first-long` | 2.6 | BREAKDOWNS.old_value |
+| `ov-syn-first-vector-gap` | +0.0 | BREAKDOWNS.old_value |
+| `ov-syn-first-vector-gapci` | [-3.5, +3.5] | BREAKDOWNS.old_value |
+| `ov-syn-first-long-gap` | +0.0 | BREAKDOWNS.old_value |
+| `ov-syn-first-long-gapci` | [-4.4, +4.4] | BREAKDOWNS.old_value |
+| `fo-syn-n` | 155 | BREAKDOWNS.followed |
+| `fo-syn-first` | 166 | BREAKDOWNS.followed |
+| `fo-syn-ice-25` | 94.2 | BREAKDOWNS.followed |
+| `fo-syn-ice-50` | 87.7 | BREAKDOWNS.followed |
+| `fo-syn-ice-75` | 91.6 | BREAKDOWNS.followed |
+| `fo-syn-ice-100` | 94.8 | BREAKDOWNS.followed |
+| `fo-syn-vector-25` | 94.8 | BREAKDOWNS.followed |
+| `fo-syn-vector-50` | 93.5 | BREAKDOWNS.followed |
+| `fo-syn-vector-75` | 93.5 | BREAKDOWNS.followed |
+| `fo-syn-vector-100` | 94.2 | BREAKDOWNS.followed |
+| `fo-syn-long-25` | 95.5 | BREAKDOWNS.followed |
+| `fo-syn-long-50` | 94.8 | BREAKDOWNS.followed |
+| `fo-syn-long-75` | 76.8 | BREAKDOWNS.followed |
+| `fo-syn-long-100` | 69.0 | BREAKDOWNS.followed |
+| `mk-syn-ice-lost-same` | 35 | BREAKDOWNS.moves |
+| `mk-syn-ice-lost-changed` | 10 | BREAKDOWNS.moves |
+| `mk-syn-ice-right-same` | 815 | BREAKDOWNS.moves |
+| `mk-syn-ice-right-changed` | 84 | BREAKDOWNS.moves |
+| `mk-syn-ice-regained-same` | 26 | BREAKDOWNS.moves |
+| `mk-syn-ice-regained-changed` | 6 | BREAKDOWNS.moves |
+| `mk-syn-ice-wrong-same` | 74 | BREAKDOWNS.moves |
+| `mk-syn-ice-wrong-changed` | 6 | BREAKDOWNS.moves |
+| `mk-syn-vector-lost-same` | 22 | BREAKDOWNS.moves |
+| `mk-syn-vector-lost-changed` | 6 | BREAKDOWNS.moves |
+| `mk-syn-vector-right-same` | 838 | BREAKDOWNS.moves |
+| `mk-syn-vector-right-changed` | 85 | BREAKDOWNS.moves |
+| `mk-syn-vector-regained-same` | 15 | BREAKDOWNS.moves |
+| `mk-syn-vector-regained-changed` | 4 | BREAKDOWNS.moves |
+| `mk-syn-vector-wrong-same` | 54 | BREAKDOWNS.moves |
+| `mk-syn-vector-wrong-changed` | 4 | BREAKDOWNS.moves |
+| `mk-syn-long-lost-same` | 95 | BREAKDOWNS.moves |
+| `mk-syn-long-lost-changed` | 7 | BREAKDOWNS.moves |
+| `mk-syn-long-right-same` | 778 | BREAKDOWNS.moves |
+| `mk-syn-long-right-changed` | 83 | BREAKDOWNS.moves |
+| `mk-syn-long-regained-same` | 19 | BREAKDOWNS.moves |
+| `mk-syn-long-regained-changed` | 5 | BREAKDOWNS.moves |
+| `mk-syn-long-wrong-same` | 99 | BREAKDOWNS.moves |
+| `mk-syn-long-wrong-changed` | 5 | BREAKDOWNS.moves |
+| `un-syn-diff` | -1.6 | BREAKDOWNS.unit |
+| `un-syn-ci` | [-3.2, +0.1] | BREAKDOWNS.unit |
+| `sf-all-under-32-n` | 229 | BREAKDOWNS.so_far |
+| `sf-all-under-32-ice` | 95.6 | BREAKDOWNS.so_far |
+| `sf-all-under-32-vector` | 96.9 | BREAKDOWNS.so_far |
+| `sf-all-under-32-long` | 97.3 | BREAKDOWNS.so_far |
+| `sf-all-under-32-vector-gap` | -1.3 | BREAKDOWNS.so_far |
+| `sf-all-under-32-vector-gapci` | [-3.8, +0.9] | BREAKDOWNS.so_far |
+| `sf-all-under-32-long-gap` | -1.8 | BREAKDOWNS.so_far |
+| `sf-all-under-32-long-gapci` | [-4.1, +0.0] | BREAKDOWNS.so_far |
+| `sf-all-under-32-found-ice` | 89.1 | BREAKDOWNS.so_far |
+| `sf-all-under-32-found-vector` | 97.7 | BREAKDOWNS.so_far |
+| `sf-all-from-32-n` | 446 | BREAKDOWNS.so_far |
+| `sf-all-from-32-ice` | 90.8 | BREAKDOWNS.so_far |
+| `sf-all-from-32-vector` | 91.9 | BREAKDOWNS.so_far |
+| `sf-all-from-32-long` | 92.1 | BREAKDOWNS.so_far |
+| `sf-all-from-32-vector-gap` | -1.1 | BREAKDOWNS.so_far |
+| `sf-all-from-32-vector-gapci` | [-3.3, +0.9] | BREAKDOWNS.so_far |
+| `sf-all-from-32-long-gap` | -0.9 | BREAKDOWNS.so_far |
+| `sf-all-from-32-long-gapci` | [-3.0, +1.2] | BREAKDOWNS.so_far |
+| `sf-all-from-32-found-ice` | 94.8 | BREAKDOWNS.so_far |
+| `sf-all-from-32-found-vector` | 98.5 | BREAKDOWNS.so_far |
+| `sf-all-from-64-n` | 741 | BREAKDOWNS.so_far |
+| `sf-all-from-64-ice` | 90.1 | BREAKDOWNS.so_far |
+| `sf-all-from-64-vector` | 88.1 | BREAKDOWNS.so_far |
+| `sf-all-from-64-long` | 90.3 | BREAKDOWNS.so_far |
+| `sf-all-from-64-vector-gap` | +2.0 | BREAKDOWNS.so_far |
+| `sf-all-from-64-vector-gapci` | [+0.0, +4.1] | BREAKDOWNS.so_far |
+| `sf-all-from-64-long-gap` | -0.1 | BREAKDOWNS.so_far |
+| `sf-all-from-64-long-gapci` | [-2.2, +1.9] | BREAKDOWNS.so_far |
+| `sf-all-from-64-found-ice` | 96.8 | BREAKDOWNS.so_far |
+| `sf-all-from-64-found-vector` | 96.1 | BREAKDOWNS.so_far |
+| `sf-all-from-128-n` | 1,005 | BREAKDOWNS.so_far |
+| `sf-all-from-128-ice` | 84.0 | BREAKDOWNS.so_far |
+| `sf-all-from-128-vector` | 82.0 | BREAKDOWNS.so_far |
+| `sf-all-from-128-long` | 86.1 | BREAKDOWNS.so_far |
+| `sf-all-from-128-vector-gap` | +2.1 | BREAKDOWNS.so_far |
+| `sf-all-from-128-vector-gapci` | [-0.3, +4.7] | BREAKDOWNS.so_far |
+| `sf-all-from-128-long-gap` | -2.1 | BREAKDOWNS.so_far |
+| `sf-all-from-128-long-gapci` | [-4.4, +0.0] | BREAKDOWNS.so_far |
+| `sf-all-from-128-found-ice` | 96.8 | BREAKDOWNS.so_far |
+| `sf-all-from-128-found-vector` | 94.7 | BREAKDOWNS.so_far |
+| `sf-all-from-256-n` | 1,089 | BREAKDOWNS.so_far |
+| `sf-all-from-256-ice` | 71.4 | BREAKDOWNS.so_far |
+| `sf-all-from-256-vector` | 66.9 | BREAKDOWNS.so_far |
+| `sf-all-from-256-long` | 53.3 | BREAKDOWNS.so_far |
+| `sf-all-from-256-vector-gap` | +4.4 | BREAKDOWNS.so_far |
+| `sf-all-from-256-vector-gapci` | [+1.1, +7.8] | BREAKDOWNS.so_far |
+| `sf-all-from-256-long-gap` | +17.9 | BREAKDOWNS.so_far |
+| `sf-all-from-256-long-gapci` | [+13.6, +22.1] | BREAKDOWNS.so_far |
+| `sf-all-from-256-found-ice` | 91.4 | BREAKDOWNS.so_far |
+| `sf-all-from-256-found-vector` | 84.0 | BREAKDOWNS.so_far |
+| `sf-all-over-512-n` | 1,029 | BREAKDOWNS.so_far |
+| `sf-all-over-512-ice` | 54.3 | BREAKDOWNS.so_far |
+| `sf-all-over-512-vector` | 43.3 | BREAKDOWNS.so_far |
+| `sf-all-over-512-long` | 30.0 | BREAKDOWNS.so_far |
+| `sf-all-over-512-vector-gap` | +10.8 | BREAKDOWNS.so_far |
+| `sf-all-over-512-vector-gapci` | [+6.7, +14.8] | BREAKDOWNS.so_far |
+| `sf-all-over-512-long-gap` | +24.2 | BREAKDOWNS.so_far |
+| `sf-all-over-512-long-gapci` | [+20.1, +28.3] | BREAKDOWNS.so_far |
+| `sf-all-over-512-found-ice` | 84.3 | BREAKDOWNS.so_far |
+| `sf-all-over-512-found-vector` | 60.2 | BREAKDOWNS.so_far |
+| `sp-all-user-n` | 2,633 | BREAKDOWNS.speaker |
+| `sp-all-user-ice` | 87.0 | BREAKDOWNS.speaker |
+| `sp-all-user-vector` | 88.4 | BREAKDOWNS.speaker |
+| `sp-all-user-long` | 79.0 | BREAKDOWNS.speaker |
+| `sp-all-user-vector-gap` | -1.4 | BREAKDOWNS.speaker |
+| `sp-all-user-vector-gapci` | [-3.0, +0.3] | BREAKDOWNS.speaker |
+| `sp-all-user-long-gap` | +7.9 | BREAKDOWNS.speaker |
+| `sp-all-user-long-gapci` | [+6.0, +9.9] | BREAKDOWNS.speaker |
+| `sp-all-user-found-ice` | 93.4 | BREAKDOWNS.speaker |
+| `sp-all-user-found-vector` | 93.8 | BREAKDOWNS.speaker |
+| `sp-all-assistant-n` | 1,286 | BREAKDOWNS.speaker |
+| `sp-all-assistant-ice` | 68.3 | BREAKDOWNS.speaker |
+| `sp-all-assistant-vector` | 52.0 | BREAKDOWNS.speaker |
+| `sp-all-assistant-long` | 54.7 | BREAKDOWNS.speaker |
+| `sp-all-assistant-vector-gap` | +16.2 | BREAKDOWNS.speaker |
+| `sp-all-assistant-vector-gapci` | [+11.9, +20.7] | BREAKDOWNS.speaker |
+| `sp-all-assistant-long-gap` | +13.5 | BREAKDOWNS.speaker |
+| `sp-all-assistant-long-gapci` | [+9.8, +16.9] | BREAKDOWNS.speaker |
+| `sp-all-assistant-found-ice` | 91.1 | BREAKDOWNS.speaker |
+| `sp-all-assistant-found-vector` | 71.6 | BREAKDOWNS.speaker |
+| `sp-all-both-n` | 291 | BREAKDOWNS.speaker |
+| `sp-all-both-ice` | 46.2 | BREAKDOWNS.speaker |
+| `sp-all-both-vector` | 36.5 | BREAKDOWNS.speaker |
+| `sp-all-both-long` | 33.1 | BREAKDOWNS.speaker |
+| `sp-all-both-vector-gap` | +9.4 | BREAKDOWNS.speaker |
+| `sp-all-both-vector-gapci` | [+1.5, +17.6] | BREAKDOWNS.speaker |
+| `sp-all-both-long-gap` | +12.9 | BREAKDOWNS.speaker |
+| `sp-all-both-long-gapci` | [+4.9, +20.6] | BREAKDOWNS.speaker |
+| `sp-all-both-found-ice` | 86.5 | BREAKDOWNS.speaker |
+| `sp-all-both-found-vector` | 70.9 | BREAKDOWNS.speaker |
+| `ov-all-every-n` | 629 | BREAKDOWNS.old_value |
+| `ov-all-every-ice` | 12.1 | BREAKDOWNS.old_value |
+| `ov-all-every-vector` | 8.9 | BREAKDOWNS.old_value |
+| `ov-all-every-long` | 7.5 | BREAKDOWNS.old_value |
+| `ov-all-every-vector-gap` | +3.2 | BREAKDOWNS.old_value |
+| `ov-all-every-vector-gapci` | [+0.6, +5.8] | BREAKDOWNS.old_value |
+| `ov-all-every-long-gap` | +4.5 | BREAKDOWNS.old_value |
+| `ov-all-every-long-gapci` | [+2.0, +7.1] | BREAKDOWNS.old_value |
+| `ov-all-first-n` | 206 | BREAKDOWNS.old_value |
+| `ov-all-first-ice` | 14.1 | BREAKDOWNS.old_value |
+| `ov-all-first-vector` | 11.7 | BREAKDOWNS.old_value |
+| `ov-all-first-long` | 8.8 | BREAKDOWNS.old_value |
+| `ov-all-first-vector-gap` | +2.5 | BREAKDOWNS.old_value |
+| `ov-all-first-vector-gapci` | [-2.5, +6.9] | BREAKDOWNS.old_value |
+| `ov-all-first-long-gap` | +5.4 | BREAKDOWNS.old_value |
+| `ov-all-first-long-gapci` | [+1.5, +9.3] | BREAKDOWNS.old_value |
+| `fo-all-n` | 251 | BREAKDOWNS.followed |
+| `fo-all-first` | 277 | BREAKDOWNS.followed |
+| `fo-all-ice-25` | 85.3 | BREAKDOWNS.followed |
+| `fo-all-ice-50` | 82.1 | BREAKDOWNS.followed |
+| `fo-all-ice-75` | 82.9 | BREAKDOWNS.followed |
+| `fo-all-ice-100` | 82.9 | BREAKDOWNS.followed |
+| `fo-all-vector-25` | 82.5 | BREAKDOWNS.followed |
+| `fo-all-vector-50` | 80.9 | BREAKDOWNS.followed |
+| `fo-all-vector-75` | 80.1 | BREAKDOWNS.followed |
+| `fo-all-vector-100` | 80.5 | BREAKDOWNS.followed |
+| `fo-all-long-25` | 86.1 | BREAKDOWNS.followed |
+| `fo-all-long-50` | 75.3 | BREAKDOWNS.followed |
+| `fo-all-long-75` | 57.4 | BREAKDOWNS.followed |
+| `fo-all-long-100` | 51.0 | BREAKDOWNS.followed |
+| `mk-all-ice-lost-same` | 97 | BREAKDOWNS.moves |
+| `mk-all-ice-lost-changed` | 19 | BREAKDOWNS.moves |
+| `mk-all-ice-right-same` | 1,303 | BREAKDOWNS.moves |
+| `mk-all-ice-right-changed` | 97 | BREAKDOWNS.moves |
+| `mk-all-ice-regained-same` | 72 | BREAKDOWNS.moves |
+| `mk-all-ice-regained-changed` | 21 | BREAKDOWNS.moves |
+| `mk-all-ice-wrong-same` | 332 | BREAKDOWNS.moves |
+| `mk-all-ice-wrong-changed` | 30 | BREAKDOWNS.moves |
+| `mk-all-vector-lost-same` | 60 | BREAKDOWNS.moves |
+| `mk-all-vector-lost-changed` | 14 | BREAKDOWNS.moves |
+| `mk-all-vector-right-same` | 1,229 | BREAKDOWNS.moves |
+| `mk-all-vector-right-changed` | 100 | BREAKDOWNS.moves |
+| `mk-all-vector-regained-same` | 45 | BREAKDOWNS.moves |
+| `mk-all-vector-regained-changed` | 13 | BREAKDOWNS.moves |
+| `mk-all-vector-wrong-same` | 408 | BREAKDOWNS.moves |
+| `mk-all-vector-wrong-changed` | 26 | BREAKDOWNS.moves |
+| `mk-all-long-lost-same` | 269 | BREAKDOWNS.moves |
+| `mk-all-long-lost-changed` | 13 | BREAKDOWNS.moves |
+| `mk-all-long-right-same` | 1,145 | BREAKDOWNS.moves |
+| `mk-all-long-right-changed` | 95 | BREAKDOWNS.moves |
+| `mk-all-long-regained-same` | 45 | BREAKDOWNS.moves |
+| `mk-all-long-regained-changed` | 19 | BREAKDOWNS.moves |
+| `mk-all-long-wrong-same` | 478 | BREAKDOWNS.moves |
+| `mk-all-long-wrong-changed` | 31 | BREAKDOWNS.moves |
+| `pc-ice-mean` | 340 | BREAKDOWNS.pieces |
+| `pc-ice-median` | 238 | BREAKDOWNS.pieces |
+| `pc-vector-mean` | 178 | BREAKDOWNS.pieces |
+| `pc-vector-median` | 99 | BREAKDOWNS.pieces |
+| `pc-ice2k-mean` | 154 | BREAKDOWNS.pieces |
+| `pc-ice2k-median` | 63 | BREAKDOWNS.pieces |
+| `pc-vector2k-mean` | 116 | BREAKDOWNS.pieces |
+| `pc-vector2k-median` | 75 | BREAKDOWNS.pieces |
+| `pc-mem0-mean` | 54 | BREAKDOWNS.pieces |
+| `pc-mem0-median` | 53 | BREAKDOWNS.pieces |
+| `pc-amem-mean` | 819 | BREAKDOWNS.pieces |
+| `pc-amem-median` | 466 | BREAKDOWNS.pieces |
+| `pc-graphiti-mean` | 32 | BREAKDOWNS.pieces |
+| `pc-graphiti-median` | 29 | BREAKDOWNS.pieces |
+| `pc-vector-user-real` | 87.3 | BREAKDOWNS |
+| `pc-vector-user-synt` | 59.8 | BREAKDOWNS |
+| `es-syn-vector-undated-ask` | +1.4 | BREAKDOWNS.estimators |
+| `es-syn-vector-undated-ask-ci` | [-0.3, +3.1] | BREAKDOWNS.estimators |
+| `es-syn-vector-undated-q` | +3.2 | BREAKDOWNS.estimators |
+| `es-syn-vector-undated-q-ci` | [+1.1, +5.3] | BREAKDOWNS.estimators |
+| `es-syn-vector-dated-ask` | -1.4 | BREAKDOWNS.estimators |
+| `es-syn-vector-dated-ask-ci` | [-2.8, +0.1] | BREAKDOWNS.estimators |
+| `es-syn-vector-dated-q` | -0.5 | BREAKDOWNS.estimators |
+| `es-syn-vector-dated-q-ci` | [-2.1, +1.0] | BREAKDOWNS.estimators |
+| `es-syn-long-undated-ask` | +3.9 | BREAKDOWNS.estimators |
+| `es-syn-long-undated-ask-ci` | [+2.0, +5.8] | BREAKDOWNS.estimators |
+| `es-syn-long-undated-q` | +5.7 | BREAKDOWNS.estimators |
+| `es-syn-long-undated-q-ci` | [+3.5, +8.0] | BREAKDOWNS.estimators |
+| `es-syn-long-dated-ask` | +0.1 | BREAKDOWNS.estimators |
+| `es-syn-long-dated-ask-ci` | [-1.6, +1.9] | BREAKDOWNS.estimators |
+| `es-syn-long-dated-q` | +0.4 | BREAKDOWNS.estimators |
+| `es-syn-long-dated-q-ci` | [-1.6, +2.2] | BREAKDOWNS.estimators |
+| `es-priv-vector-undated-ask` | +11.1 | BREAKDOWNS.estimators |
+| `es-priv-vector-undated-ask-ci` | [+5.3, +16.9] | BREAKDOWNS.estimators |
+| `es-priv-vector-undated-q` | +8.4 | BREAKDOWNS.estimators |
+| `es-priv-vector-undated-q-ci` | [+3.0, +14.2] | BREAKDOWNS.estimators |
+| `es-priv-vector-dated-ask` | +12.2 | BREAKDOWNS.estimators |
+| `es-priv-vector-dated-ask-ci` | [+5.9, +18.4] | BREAKDOWNS.estimators |
+| `es-priv-vector-dated-q` | +9.2 | BREAKDOWNS.estimators |
+| `es-priv-vector-dated-q-ci` | [+2.9, +15.4] | BREAKDOWNS.estimators |
+| `es-priv-long-undated-ask` | +5.9 | BREAKDOWNS.estimators |
+| `es-priv-long-undated-ask-ci` | [+0.0, +11.4] | BREAKDOWNS.estimators |
+| `es-priv-long-undated-q` | +2.7 | BREAKDOWNS.estimators |
+| `es-priv-long-undated-q-ci` | [-2.8, +8.1] | BREAKDOWNS.estimators |
+| `es-priv-long-dated-ask` | +5.6 | BREAKDOWNS.estimators |
+| `es-priv-long-dated-ask-ci` | [+0.3, +10.8] | BREAKDOWNS.estimators |
+| `es-priv-long-dated-q` | +2.0 | BREAKDOWNS.estimators |
+| `es-priv-long-dated-q-ci` | [-3.2, +7.1] | BREAKDOWNS.estimators |
+| `qb-story-entries` | 7,895 | BREAKDOWNS.building |
+| `qb-story-agreed` | 5,538 | BREAKDOWNS.building |
+| `qb-story-keptbycode` | 88 | BREAKDOWNS.building |
+| `qb-story-rejectedbycode` | 11 | BREAKDOWNS.building |
+| `qb-story-droppedinreview` | 12 | BREAKDOWNS.building |
+| `qb-novel-entries` | 3,029 | BREAKDOWNS.building |
+| `qb-novel-agreed` | 2,113 | BREAKDOWNS.building |
+| `qb-novel-keptbycode` | 91 | BREAKDOWNS.building |
+| `qb-novel-rejectedbycode` | 6 | BREAKDOWNS.building |
+| `qb-novel-droppedinreview` | 14 | BREAKDOWNS.building |
+| `qb-video-entries` | 3,543 | BREAKDOWNS.building |
+| `qb-video-agreed` | 2,671 | BREAKDOWNS.building |
+| `qb-video-keptbycode` | 86 | BREAKDOWNS.building |
+| `qb-video-rejectedbycode` | 15 | BREAKDOWNS.building |
+| `qb-video-droppedinreview` | 11 | BREAKDOWNS.building |
+| `qb-circuit-entries` | 3,823 | BREAKDOWNS.building |
+| `qb-circuit-agreed` | 2,754 | BREAKDOWNS.building |
+| `qb-circuit-keptbycode` | 89 | BREAKDOWNS.building |
+| `qb-circuit-rejectedbycode` | 17 | BREAKDOWNS.building |
+| `qb-circuit-droppedinreview` | 10 | BREAKDOWNS.building |
+| `qb-student-entries` | 5,398 | BREAKDOWNS.building |
+| `qb-student-agreed` | 4,653 | BREAKDOWNS.building |
+| `qb-student-keptbycode` | 85 | BREAKDOWNS.building |
+| `qb-student-rejectedbycode` | 17 | BREAKDOWNS.building |
+| `qb-student-droppedinreview` | 23 | BREAKDOWNS.building |
+| `qb-demand-entries` | 1,122 | BREAKDOWNS.building |
+| `qb-demand-agreed` | 893 | BREAKDOWNS.building |
+| `qb-demand-keptbycode` | 87 | BREAKDOWNS.building |
+| `qb-demand-rejectedbycode` | 17 | BREAKDOWNS.building |
+| `qb-demand-droppedinreview` | 19 | BREAKDOWNS.building |
+| `qb-a-entries` | 3,275 | BREAKDOWNS.building |
+| `qb-a-agreed` | 2,192 | BREAKDOWNS.building |
+| `qb-a-keptbycode` | 76 | BREAKDOWNS.building |
+| `qb-a-rejectedbycode` | 17 | BREAKDOWNS.building |
+| `qb-a-droppedinreview` | 10 | BREAKDOWNS.building |
+| `qb-sw-entries` | 635 | BREAKDOWNS.building |
+| `qb-sw-agreed` | 414 | BREAKDOWNS.building |
+| `qb-sw-keptbycode` | 30 | BREAKDOWNS.building |
+| `qb-sw-rejectedbycode` | 6 | BREAKDOWNS.building |
+| `qb-sw-droppedinreview` | 9 | BREAKDOWNS.building |
+| `qb-lap-entries` | 979 | BREAKDOWNS.building |
+| `qb-lap-agreed` | 720 | BREAKDOWNS.building |
+| `qb-lap-keptbycode` | 24 | BREAKDOWNS.building |
+| `qb-lap-rejectedbycode` | 6 | BREAKDOWNS.building |
+| `qb-lap-droppedinreview` | 10 | BREAKDOWNS.building |
+| `qb-ice2-entries` | 4,400 | BREAKDOWNS.building |
+| `qb-ice2-agreed` | 3,251 | BREAKDOWNS.building |
+| `qb-ice2-keptbycode` | 92 | BREAKDOWNS.building |
+| `qb-ice2-rejectedbycode` | 20 | BREAKDOWNS.building |
+| `qb-ice2-droppedinreview` | 16 | BREAKDOWNS.building |
+| `qb-b-entries` | -- | BREAKDOWNS.building |
+| `qb-b-agreed` | -- | BREAKDOWNS.building |
+| `qb-b-keptbycode` | 181 | BREAKDOWNS.building |
+| `qb-b-rejectedbycode` | 47 | BREAKDOWNS.building |
+| `qb-b-droppedinreview` | 18 | BREAKDOWNS.building |
+| `bwreg-syn` | 21 | BREAKDOWNS |
+| `bwreg-priv` | 60 | BREAKDOWNS |
+| `sp-real-user-share` | 26.1 | BREAKDOWNS.speaker |
+| `sp-real-assistant-share` | 58.7 | BREAKDOWNS.speaker |
+| `sp-real-both-share` | 15.1 | BREAKDOWNS.speaker |
+| `sp-syn-user-share` | 93.2 | BREAKDOWNS.speaker |
+| `sp-syn-assistant-share` | 6.8 | BREAKDOWNS.speaker |
 | `ha-all-answers` | 220 | HUMAN_ALL |
 | `ha-all-verdicts` | 327 | HUMAN_ALL |
 | `ha-all-agree` | 296 | HUMAN_ALL |
@@ -3836,6 +4704,311 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `efh-demand-mem0` | 46.5 | EVIDENCE_FOUND.histories |
 | `efh-demand-amem` | 52.3 | EVIDENCE_FOUND.histories |
 | `efh-demand-graphiti` | 18.4 | EVIDENCE_FOUND.histories |
+| `ep-six-followed` | 60 | EVIDENCE_FOUND.four_points |
+| `ep-six-n-25` | 69 | EVIDENCE_FOUND.four_points |
+| `ep-six-ice-25` | 92.8 | EVIDENCE_FOUND.four_points |
+| `eq-six-ice-25` | 93.3 | EVIDENCE_FOUND.four_points |
+| `ep-six-vector-25` | 85.6 | EVIDENCE_FOUND.four_points |
+| `eq-six-vector-25` | 83.5 | EVIDENCE_FOUND.four_points |
+| `ep-six-ice2k-25` | 76.7 | EVIDENCE_FOUND.four_points |
+| `eq-six-ice2k-25` | 74.9 | EVIDENCE_FOUND.four_points |
+| `ep-six-vector2k-25` | 60.3 | EVIDENCE_FOUND.four_points |
+| `eq-six-vector2k-25` | 59.3 | EVIDENCE_FOUND.four_points |
+| `ep-six-mem0-25` | 75.2 | EVIDENCE_FOUND.four_points |
+| `eq-six-mem0-25` | 76.5 | EVIDENCE_FOUND.four_points |
+| `ep-six-amem-25` | 66.3 | EVIDENCE_FOUND.four_points |
+| `eq-six-amem-25` | 66.2 | EVIDENCE_FOUND.four_points |
+| `ep-six-graphiti-25` | 39.4 | EVIDENCE_FOUND.four_points |
+| `eq-six-graphiti-25` | 36.9 | EVIDENCE_FOUND.four_points |
+| `ep-six-n-50` | 133 | EVIDENCE_FOUND.four_points |
+| `ep-six-ice-50` | 94.9 | EVIDENCE_FOUND.four_points |
+| `eq-six-ice-50` | 96.4 | EVIDENCE_FOUND.four_points |
+| `ep-six-vector-50` | 82.1 | EVIDENCE_FOUND.four_points |
+| `eq-six-vector-50` | 81.8 | EVIDENCE_FOUND.four_points |
+| `ep-six-ice2k-50` | 71.6 | EVIDENCE_FOUND.four_points |
+| `eq-six-ice2k-50` | 72.4 | EVIDENCE_FOUND.four_points |
+| `ep-six-vector2k-50` | 50.8 | EVIDENCE_FOUND.four_points |
+| `eq-six-vector2k-50` | 53.9 | EVIDENCE_FOUND.four_points |
+| `ep-six-mem0-50` | 56.9 | EVIDENCE_FOUND.four_points |
+| `eq-six-mem0-50` | 60.1 | EVIDENCE_FOUND.four_points |
+| `ep-six-amem-50` | 58.8 | EVIDENCE_FOUND.four_points |
+| `eq-six-amem-50` | 59.3 | EVIDENCE_FOUND.four_points |
+| `ep-six-graphiti-50` | 28.5 | EVIDENCE_FOUND.four_points |
+| `eq-six-graphiti-50` | 32.5 | EVIDENCE_FOUND.four_points |
+| `ep-six-n-75` | 254 | EVIDENCE_FOUND.four_points |
+| `ep-six-ice-75` | 87.8 | EVIDENCE_FOUND.four_points |
+| `eq-six-ice-75` | 90.3 | EVIDENCE_FOUND.four_points |
+| `ep-six-vector-75` | 67.4 | EVIDENCE_FOUND.four_points |
+| `eq-six-vector-75` | 79.3 | EVIDENCE_FOUND.four_points |
+| `ep-six-ice2k-75` | 64.4 | EVIDENCE_FOUND.four_points |
+| `eq-six-ice2k-75` | 72.4 | EVIDENCE_FOUND.four_points |
+| `ep-six-vector2k-75` | 35.4 | EVIDENCE_FOUND.four_points |
+| `eq-six-vector2k-75` | 50.3 | EVIDENCE_FOUND.four_points |
+| `ep-six-mem0-75` | 47.7 | EVIDENCE_FOUND.four_points |
+| `eq-six-mem0-75` | 65.4 | EVIDENCE_FOUND.four_points |
+| `ep-six-amem-75` | 49.4 | EVIDENCE_FOUND.four_points |
+| `eq-six-amem-75` | 60.1 | EVIDENCE_FOUND.four_points |
+| `ep-six-graphiti-75` | 27.7 | EVIDENCE_FOUND.four_points |
+| `eq-six-graphiti-75` | 29.4 | EVIDENCE_FOUND.four_points |
+| `ep-six-n-100` | 357 | EVIDENCE_FOUND.four_points |
+| `ep-six-ice-100` | 85.1 | EVIDENCE_FOUND.four_points |
+| `eq-six-ice-100` | 88.9 | EVIDENCE_FOUND.four_points |
+| `ep-six-vector-100` | 64.2 | EVIDENCE_FOUND.four_points |
+| `eq-six-vector-100` | 76.0 | EVIDENCE_FOUND.four_points |
+| `ep-six-ice2k-100` | 55.7 | EVIDENCE_FOUND.four_points |
+| `eq-six-ice2k-100` | 66.0 | EVIDENCE_FOUND.four_points |
+| `ep-six-vector2k-100` | 29.6 | EVIDENCE_FOUND.four_points |
+| `eq-six-vector2k-100` | 50.3 | EVIDENCE_FOUND.four_points |
+| `ep-six-mem0-100` | 44.4 | EVIDENCE_FOUND.four_points |
+| `eq-six-mem0-100` | 64.3 | EVIDENCE_FOUND.four_points |
+| `ep-six-amem-100` | 43.2 | EVIDENCE_FOUND.four_points |
+| `eq-six-amem-100` | 57.6 | EVIDENCE_FOUND.four_points |
+| `ep-six-graphiti-100` | 27.5 | EVIDENCE_FOUND.four_points |
+| `eq-six-graphiti-100` | 26.1 | EVIDENCE_FOUND.four_points |
+| `ep-priv-followed` | 29 | EVIDENCE_FOUND.four_points |
+| `ep-priv-n-25` | 29 | EVIDENCE_FOUND.four_points |
+| `ep-priv-ice-25` | 94.8 | EVIDENCE_FOUND.four_points |
+| `eq-priv-ice-25` | 94.8 | EVIDENCE_FOUND.four_points |
+| `ep-priv-vector-25` | 82.2 | EVIDENCE_FOUND.four_points |
+| `eq-priv-vector-25` | 82.2 | EVIDENCE_FOUND.four_points |
+| `ep-priv-ice2k-25` | 81.0 | EVIDENCE_FOUND.four_points |
+| `eq-priv-ice2k-25` | 81.0 | EVIDENCE_FOUND.four_points |
+| `ep-priv-vector2k-25` | 42.5 | EVIDENCE_FOUND.four_points |
+| `eq-priv-vector2k-25` | 42.5 | EVIDENCE_FOUND.four_points |
+| `ep-priv-mem0-25` | 54.0 | EVIDENCE_FOUND.four_points |
+| `eq-priv-mem0-25` | 54.0 | EVIDENCE_FOUND.four_points |
+| `ep-priv-amem-25` | 60.3 | EVIDENCE_FOUND.four_points |
+| `eq-priv-amem-25` | 60.3 | EVIDENCE_FOUND.four_points |
+| `ep-priv-graphiti-25` | 26.4 | EVIDENCE_FOUND.four_points |
+| `eq-priv-graphiti-25` | 26.4 | EVIDENCE_FOUND.four_points |
+| `ep-priv-n-50` | 85 | EVIDENCE_FOUND.four_points |
+| `ep-priv-ice-50` | 90.4 | EVIDENCE_FOUND.four_points |
+| `eq-priv-ice-50` | 89.7 | EVIDENCE_FOUND.four_points |
+| `ep-priv-vector-50` | 73.4 | EVIDENCE_FOUND.four_points |
+| `eq-priv-vector-50` | 80.5 | EVIDENCE_FOUND.four_points |
+| `ep-priv-ice2k-50` | 71.7 | EVIDENCE_FOUND.four_points |
+| `eq-priv-ice2k-50` | 75.9 | EVIDENCE_FOUND.four_points |
+| `ep-priv-vector2k-50` | 41.0 | EVIDENCE_FOUND.four_points |
+| `eq-priv-vector2k-50` | 40.8 | EVIDENCE_FOUND.four_points |
+| `ep-priv-mem0-50` | 53.8 | EVIDENCE_FOUND.four_points |
+| `eq-priv-mem0-50` | 47.1 | EVIDENCE_FOUND.four_points |
+| `ep-priv-amem-50` | 56.2 | EVIDENCE_FOUND.four_points |
+| `eq-priv-amem-50` | 56.9 | EVIDENCE_FOUND.four_points |
+| `ep-priv-graphiti-50` | 40.6 | EVIDENCE_FOUND.four_points |
+| `eq-priv-graphiti-50` | 24.7 | EVIDENCE_FOUND.four_points |
+| `ep-priv-n-75` | 153 | EVIDENCE_FOUND.four_points |
+| `ep-priv-ice-75` | 88.4 | EVIDENCE_FOUND.four_points |
+| `eq-priv-ice-75` | 86.2 | EVIDENCE_FOUND.four_points |
+| `ep-priv-vector-75` | 70.4 | EVIDENCE_FOUND.four_points |
+| `eq-priv-vector-75` | 66.7 | EVIDENCE_FOUND.four_points |
+| `ep-priv-ice2k-75` | 70.7 | EVIDENCE_FOUND.four_points |
+| `eq-priv-ice2k-75` | 59.8 | EVIDENCE_FOUND.four_points |
+| `ep-priv-vector2k-75` | 41.0 | EVIDENCE_FOUND.four_points |
+| `eq-priv-vector2k-75` | 40.8 | EVIDENCE_FOUND.four_points |
+| `ep-priv-mem0-75` | 54.8 | EVIDENCE_FOUND.four_points |
+| `eq-priv-mem0-75` | 47.1 | EVIDENCE_FOUND.four_points |
+| `ep-priv-amem-75` | 48.6 | EVIDENCE_FOUND.four_points |
+| `eq-priv-amem-75` | 50.6 | EVIDENCE_FOUND.four_points |
+| `ep-priv-graphiti-75` | 39.0 | EVIDENCE_FOUND.four_points |
+| `eq-priv-graphiti-75` | 27.0 | EVIDENCE_FOUND.four_points |
+| `ep-priv-n-100` | 206 | EVIDENCE_FOUND.four_points |
+| `ep-priv-ice-100` | 86.8 | EVIDENCE_FOUND.four_points |
+| `eq-priv-ice-100` | 89.7 | EVIDENCE_FOUND.four_points |
+| `ep-priv-vector-100` | 63.9 | EVIDENCE_FOUND.four_points |
+| `eq-priv-vector-100` | 59.8 | EVIDENCE_FOUND.four_points |
+| `ep-priv-ice2k-100` | 70.3 | EVIDENCE_FOUND.four_points |
+| `eq-priv-ice2k-100` | 63.2 | EVIDENCE_FOUND.four_points |
+| `ep-priv-vector2k-100` | 40.8 | EVIDENCE_FOUND.four_points |
+| `eq-priv-vector2k-100` | 40.8 | EVIDENCE_FOUND.four_points |
+| `ep-priv-mem0-100` | 51.6 | EVIDENCE_FOUND.four_points |
+| `eq-priv-mem0-100` | 43.7 | EVIDENCE_FOUND.four_points |
+| `ep-priv-amem-100` | 44.1 | EVIDENCE_FOUND.four_points |
+| `eq-priv-amem-100` | 50.6 | EVIDENCE_FOUND.four_points |
+| `ep-priv-graphiti-100` | 33.8 | EVIDENCE_FOUND.four_points |
+| `eq-priv-graphiti-100` | 30.5 | EVIDENCE_FOUND.four_points |
+| `ep-real-followed` | 89 | EVIDENCE_FOUND.four_points |
+| `ep-real-n-25` | 98 | EVIDENCE_FOUND.four_points |
+| `ep-real-ice-25` | 93.4 | EVIDENCE_FOUND.four_points |
+| `eq-real-ice-25` | 93.8 | EVIDENCE_FOUND.four_points |
+| `ep-real-vector-25` | 84.6 | EVIDENCE_FOUND.four_points |
+| `eq-real-vector-25` | 83.0 | EVIDENCE_FOUND.four_points |
+| `ep-real-ice2k-25` | 78.0 | EVIDENCE_FOUND.four_points |
+| `eq-real-ice2k-25` | 76.9 | EVIDENCE_FOUND.four_points |
+| `ep-real-vector2k-25` | 55.0 | EVIDENCE_FOUND.four_points |
+| `eq-real-vector2k-25` | 53.8 | EVIDENCE_FOUND.four_points |
+| `ep-real-mem0-25` | 69.0 | EVIDENCE_FOUND.four_points |
+| `eq-real-mem0-25` | 69.2 | EVIDENCE_FOUND.four_points |
+| `ep-real-amem-25` | 64.5 | EVIDENCE_FOUND.four_points |
+| `eq-real-amem-25` | 64.3 | EVIDENCE_FOUND.four_points |
+| `ep-real-graphiti-25` | 35.5 | EVIDENCE_FOUND.four_points |
+| `eq-real-graphiti-25` | 33.5 | EVIDENCE_FOUND.four_points |
+| `ep-real-n-50` | 218 | EVIDENCE_FOUND.four_points |
+| `ep-real-ice-50` | 93.1 | EVIDENCE_FOUND.four_points |
+| `eq-real-ice-50` | 94.2 | EVIDENCE_FOUND.four_points |
+| `ep-real-vector-50` | 78.7 | EVIDENCE_FOUND.four_points |
+| `eq-real-vector-50` | 81.4 | EVIDENCE_FOUND.four_points |
+| `ep-real-ice2k-50` | 71.6 | EVIDENCE_FOUND.four_points |
+| `eq-real-ice2k-50` | 73.5 | EVIDENCE_FOUND.four_points |
+| `ep-real-vector2k-50` | 47.0 | EVIDENCE_FOUND.four_points |
+| `eq-real-vector2k-50` | 49.6 | EVIDENCE_FOUND.four_points |
+| `ep-real-mem0-50` | 55.7 | EVIDENCE_FOUND.four_points |
+| `eq-real-mem0-50` | 55.9 | EVIDENCE_FOUND.four_points |
+| `ep-real-amem-50` | 57.8 | EVIDENCE_FOUND.four_points |
+| `eq-real-amem-50` | 58.5 | EVIDENCE_FOUND.four_points |
+| `ep-real-graphiti-50` | 33.2 | EVIDENCE_FOUND.four_points |
+| `eq-real-graphiti-50` | 30.0 | EVIDENCE_FOUND.four_points |
+| `ep-real-n-75` | 407 | EVIDENCE_FOUND.four_points |
+| `ep-real-ice-75` | 88.0 | EVIDENCE_FOUND.four_points |
+| `eq-real-ice-75` | 88.9 | EVIDENCE_FOUND.four_points |
+| `ep-real-vector-75` | 68.5 | EVIDENCE_FOUND.four_points |
+| `eq-real-vector-75` | 75.2 | EVIDENCE_FOUND.four_points |
+| `ep-real-ice2k-75` | 66.8 | EVIDENCE_FOUND.four_points |
+| `eq-real-ice2k-75` | 68.3 | EVIDENCE_FOUND.four_points |
+| `ep-real-vector2k-75` | 37.5 | EVIDENCE_FOUND.four_points |
+| `eq-real-vector2k-75` | 47.2 | EVIDENCE_FOUND.four_points |
+| `ep-real-mem0-75` | 50.3 | EVIDENCE_FOUND.four_points |
+| `eq-real-mem0-75` | 59.5 | EVIDENCE_FOUND.four_points |
+| `ep-real-amem-75` | 49.1 | EVIDENCE_FOUND.four_points |
+| `eq-real-amem-75` | 57.0 | EVIDENCE_FOUND.four_points |
+| `ep-real-graphiti-75` | 32.0 | EVIDENCE_FOUND.four_points |
+| `eq-real-graphiti-75` | 28.6 | EVIDENCE_FOUND.four_points |
+| `ep-real-n-100` | 563 | EVIDENCE_FOUND.four_points |
+| `ep-real-ice-100` | 85.7 | EVIDENCE_FOUND.four_points |
+| `eq-real-ice-100` | 89.1 | EVIDENCE_FOUND.four_points |
+| `ep-real-vector-100` | 64.1 | EVIDENCE_FOUND.four_points |
+| `eq-real-vector-100` | 70.7 | EVIDENCE_FOUND.four_points |
+| `ep-real-ice2k-100` | 61.1 | EVIDENCE_FOUND.four_points |
+| `eq-real-ice2k-100` | 65.1 | EVIDENCE_FOUND.four_points |
+| `ep-real-vector2k-100` | 33.7 | EVIDENCE_FOUND.four_points |
+| `eq-real-vector2k-100` | 47.2 | EVIDENCE_FOUND.four_points |
+| `ep-real-mem0-100` | 47.0 | EVIDENCE_FOUND.four_points |
+| `eq-real-mem0-100` | 57.6 | EVIDENCE_FOUND.four_points |
+| `ep-real-amem-100` | 43.5 | EVIDENCE_FOUND.four_points |
+| `eq-real-amem-100` | 55.3 | EVIDENCE_FOUND.four_points |
+| `ep-real-graphiti-100` | 29.8 | EVIDENCE_FOUND.four_points |
+| `eq-real-graphiti-100` | 27.5 | EVIDENCE_FOUND.four_points |
+| `ep-syn-followed` | 164 | EVIDENCE_FOUND.four_points |
+| `ep-syn-n-25` | 164 | EVIDENCE_FOUND.four_points |
+| `ep-syn-ice-25` | 93.6 | EVIDENCE_FOUND.four_points |
+| `eq-syn-ice-25` | 93.6 | EVIDENCE_FOUND.four_points |
+| `ep-syn-vector-25` | 97.9 | EVIDENCE_FOUND.four_points |
+| `eq-syn-vector-25` | 97.9 | EVIDENCE_FOUND.four_points |
+| `ep-syn-ice2k-25` | 83.2 | EVIDENCE_FOUND.four_points |
+| `eq-syn-ice2k-25` | 83.2 | EVIDENCE_FOUND.four_points |
+| `ep-syn-vector2k-25` | 88.7 | EVIDENCE_FOUND.four_points |
+| `eq-syn-vector2k-25` | 88.7 | EVIDENCE_FOUND.four_points |
+| `ep-syn-mem0-25` | 74.7 | EVIDENCE_FOUND.four_points |
+| `eq-syn-mem0-25` | 74.7 | EVIDENCE_FOUND.four_points |
+| `ep-syn-amem-25` | 83.5 | EVIDENCE_FOUND.four_points |
+| `eq-syn-amem-25` | 83.5 | EVIDENCE_FOUND.four_points |
+| `ep-syn-graphiti-25` | 67.7 | EVIDENCE_FOUND.four_points |
+| `eq-syn-graphiti-25` | 67.7 | EVIDENCE_FOUND.four_points |
+| `ep-syn-n-50` | 348 | EVIDENCE_FOUND.four_points |
+| `ep-syn-ice-50` | 95.0 | EVIDENCE_FOUND.four_points |
+| `eq-syn-ice-50` | 92.4 | EVIDENCE_FOUND.four_points |
+| `ep-syn-vector-50` | 97.9 | EVIDENCE_FOUND.four_points |
+| `eq-syn-vector-50` | 97.9 | EVIDENCE_FOUND.four_points |
+| `ep-syn-ice2k-50` | 86.1 | EVIDENCE_FOUND.four_points |
+| `eq-syn-ice2k-50` | 80.6 | EVIDENCE_FOUND.four_points |
+| `ep-syn-vector2k-50` | 81.3 | EVIDENCE_FOUND.four_points |
+| `eq-syn-vector2k-50` | 80.0 | EVIDENCE_FOUND.four_points |
+| `ep-syn-mem0-50` | 66.9 | EVIDENCE_FOUND.four_points |
+| `eq-syn-mem0-50` | 64.9 | EVIDENCE_FOUND.four_points |
+| `ep-syn-amem-50` | 75.4 | EVIDENCE_FOUND.four_points |
+| `eq-syn-amem-50` | 76.7 | EVIDENCE_FOUND.four_points |
+| `ep-syn-graphiti-50` | 60.9 | EVIDENCE_FOUND.four_points |
+| `eq-syn-graphiti-50` | 57.4 | EVIDENCE_FOUND.four_points |
+| `ep-syn-n-75` | 468 | EVIDENCE_FOUND.four_points |
+| `ep-syn-ice-75` | 94.9 | EVIDENCE_FOUND.four_points |
+| `eq-syn-ice-75` | 94.5 | EVIDENCE_FOUND.four_points |
+| `ep-syn-vector-75` | 98.0 | EVIDENCE_FOUND.four_points |
+| `eq-syn-vector-75` | 99.4 | EVIDENCE_FOUND.four_points |
+| `ep-syn-ice2k-75` | 84.0 | EVIDENCE_FOUND.four_points |
+| `eq-syn-ice2k-75` | 80.8 | EVIDENCE_FOUND.four_points |
+| `ep-syn-vector2k-75` | 77.8 | EVIDENCE_FOUND.four_points |
+| `eq-syn-vector2k-75` | 77.6 | EVIDENCE_FOUND.four_points |
+| `ep-syn-mem0-75` | 64.6 | EVIDENCE_FOUND.four_points |
+| `eq-syn-mem0-75` | 61.7 | EVIDENCE_FOUND.four_points |
+| `ep-syn-amem-75` | 72.8 | EVIDENCE_FOUND.four_points |
+| `eq-syn-amem-75` | 71.5 | EVIDENCE_FOUND.four_points |
+| `ep-syn-graphiti-75` | 61.2 | EVIDENCE_FOUND.four_points |
+| `eq-syn-graphiti-75` | 55.5 | EVIDENCE_FOUND.four_points |
+| `ep-syn-n-100` | 556 | EVIDENCE_FOUND.four_points |
+| `ep-syn-ice-100` | 93.5 | EVIDENCE_FOUND.four_points |
+| `eq-syn-ice-100` | 90.3 | EVIDENCE_FOUND.four_points |
+| `ep-syn-vector-100` | 96.9 | EVIDENCE_FOUND.four_points |
+| `eq-syn-vector-100` | 99.1 | EVIDENCE_FOUND.four_points |
+| `ep-syn-ice2k-100` | 82.3 | EVIDENCE_FOUND.four_points |
+| `eq-syn-ice2k-100` | 76.3 | EVIDENCE_FOUND.four_points |
+| `ep-syn-vector2k-100` | 75.1 | EVIDENCE_FOUND.four_points |
+| `eq-syn-vector2k-100` | 75.9 | EVIDENCE_FOUND.four_points |
+| `ep-syn-mem0-100` | 63.4 | EVIDENCE_FOUND.four_points |
+| `eq-syn-mem0-100` | 55.2 | EVIDENCE_FOUND.four_points |
+| `ep-syn-amem-100` | 70.9 | EVIDENCE_FOUND.four_points |
+| `eq-syn-amem-100` | 67.9 | EVIDENCE_FOUND.four_points |
+| `ep-syn-graphiti-100` | 59.3 | EVIDENCE_FOUND.four_points |
+| `eq-syn-graphiti-100` | 54.0 | EVIDENCE_FOUND.four_points |
+| `ep-all-followed` | 253 | EVIDENCE_FOUND.four_points |
+| `ep-all-n-25` | 262 | EVIDENCE_FOUND.four_points |
+| `ep-all-ice-25` | 93.5 | EVIDENCE_FOUND.four_points |
+| `eq-all-ice-25` | 93.7 | EVIDENCE_FOUND.four_points |
+| `ep-all-vector-25` | 92.9 | EVIDENCE_FOUND.four_points |
+| `eq-all-vector-25` | 92.7 | EVIDENCE_FOUND.four_points |
+| `ep-all-ice2k-25` | 81.3 | EVIDENCE_FOUND.four_points |
+| `eq-all-ice2k-25` | 81.0 | EVIDENCE_FOUND.four_points |
+| `ep-all-vector2k-25` | 76.1 | EVIDENCE_FOUND.four_points |
+| `eq-all-vector2k-25` | 76.4 | EVIDENCE_FOUND.four_points |
+| `ep-all-mem0-25` | 72.5 | EVIDENCE_FOUND.four_points |
+| `eq-all-mem0-25` | 72.8 | EVIDENCE_FOUND.four_points |
+| `ep-all-amem-25` | 76.4 | EVIDENCE_FOUND.four_points |
+| `eq-all-amem-25` | 76.8 | EVIDENCE_FOUND.four_points |
+| `ep-all-graphiti-25` | 55.7 | EVIDENCE_FOUND.four_points |
+| `eq-all-graphiti-25` | 55.7 | EVIDENCE_FOUND.four_points |
+| `ep-all-n-50` | 566 | EVIDENCE_FOUND.four_points |
+| `ep-all-ice-50` | 94.3 | EVIDENCE_FOUND.four_points |
+| `eq-all-ice-50` | 93.0 | EVIDENCE_FOUND.four_points |
+| `ep-all-vector-50` | 90.5 | EVIDENCE_FOUND.four_points |
+| `eq-all-vector-50` | 92.1 | EVIDENCE_FOUND.four_points |
+| `ep-all-ice2k-50` | 80.5 | EVIDENCE_FOUND.four_points |
+| `eq-all-ice2k-50` | 78.1 | EVIDENCE_FOUND.four_points |
+| `ep-all-vector2k-50` | 68.1 | EVIDENCE_FOUND.four_points |
+| `eq-all-vector2k-50` | 69.3 | EVIDENCE_FOUND.four_points |
+| `ep-all-mem0-50` | 62.6 | EVIDENCE_FOUND.four_points |
+| `eq-all-mem0-50` | 61.8 | EVIDENCE_FOUND.four_points |
+| `ep-all-amem-50` | 68.6 | EVIDENCE_FOUND.four_points |
+| `eq-all-amem-50` | 70.3 | EVIDENCE_FOUND.four_points |
+| `ep-all-graphiti-50` | 50.2 | EVIDENCE_FOUND.four_points |
+| `eq-all-graphiti-50` | 47.8 | EVIDENCE_FOUND.four_points |
+| `ep-all-n-75` | 875 | EVIDENCE_FOUND.four_points |
+| `ep-all-ice-75` | 91.7 | EVIDENCE_FOUND.four_points |
+| `eq-all-ice-75` | 92.6 | EVIDENCE_FOUND.four_points |
+| `ep-all-vector-75` | 84.3 | EVIDENCE_FOUND.four_points |
+| `eq-all-vector-75` | 90.9 | EVIDENCE_FOUND.four_points |
+| `ep-all-ice2k-75` | 76.0 | EVIDENCE_FOUND.four_points |
+| `eq-all-ice2k-75` | 76.4 | EVIDENCE_FOUND.four_points |
+| `ep-all-vector2k-75` | 59.1 | EVIDENCE_FOUND.four_points |
+| `eq-all-vector2k-75` | 66.9 | EVIDENCE_FOUND.four_points |
+| `ep-all-mem0-75` | 58.0 | EVIDENCE_FOUND.four_points |
+| `eq-all-mem0-75` | 60.9 | EVIDENCE_FOUND.four_points |
+| `ep-all-amem-75` | 61.8 | EVIDENCE_FOUND.four_points |
+| `eq-all-amem-75` | 66.4 | EVIDENCE_FOUND.four_points |
+| `ep-all-graphiti-75` | 47.6 | EVIDENCE_FOUND.four_points |
+| `eq-all-graphiti-75` | 46.1 | EVIDENCE_FOUND.four_points |
+| `ep-all-n-100` | 1,119 | EVIDENCE_FOUND.four_points |
+| `ep-all-ice-100` | 89.6 | EVIDENCE_FOUND.four_points |
+| `eq-all-ice-100` | 89.9 | EVIDENCE_FOUND.four_points |
+| `ep-all-vector-100` | 80.4 | EVIDENCE_FOUND.four_points |
+| `eq-all-vector-100` | 89.1 | EVIDENCE_FOUND.four_points |
+| `ep-all-ice2k-100` | 71.6 | EVIDENCE_FOUND.four_points |
+| `eq-all-ice2k-100` | 72.4 | EVIDENCE_FOUND.four_points |
+| `ep-all-vector2k-100` | 54.2 | EVIDENCE_FOUND.four_points |
+| `eq-all-vector2k-100` | 65.8 | EVIDENCE_FOUND.four_points |
+| `ep-all-mem0-100` | 55.1 | EVIDENCE_FOUND.four_points |
+| `eq-all-mem0-100` | 56.0 | EVIDENCE_FOUND.four_points |
+| `ep-all-amem-100` | 57.1 | EVIDENCE_FOUND.four_points |
+| `eq-all-amem-100` | 63.5 | EVIDENCE_FOUND.four_points |
+| `ep-all-graphiti-100` | 44.5 | EVIDENCE_FOUND.four_points |
+| `eq-all-graphiti-100` | 44.7 | EVIDENCE_FOUND.four_points |
 | `ef-six-ice-whole` | 82.1 | EVIDENCE_FOUND |
 | `ef-six-vector-whole` | 62.9 | EVIDENCE_FOUND |
 | `ef-six-ice2k-whole` | 52.8 | EVIDENCE_FOUND |
