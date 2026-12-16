@@ -10249,3 +10249,13 @@ judge for the missing parts.
   - Corrected claims: the questions of A, ICE2 and the six people were reviewed by a Claude model at the maintainer's request, not by the maintainer; the repeated-question check was run by MiMo, one of the
     two key-writing families, not a third; dates were compared with the registered result on another weighting (now +5.7 to +0.4 and +8.4 to +9.2, both per different question).
   - The followed questions are now one set for all three systems at all four points (251 of 277).
+
+## 2026-12-16 — Paper 3 asks what a memory score measures: one change at a time, and why answers are wrong (v3)
+No model call; saved prompts, answers and grades only. Exploratory.
+- `experiments/final/score_moves.py` → `results/SCORE_MOVES.{json,md}`: the same memory with one thing changed, paired per question. Prompt: LoCoMo F1 44.0 → 59.6; answering model: LoCoMo J 77.3 → 86.0, F1 51.2 → 59.6; judge: LongMemEval 88.0 → 91.0 (not firm);
+  dates: LongMemEval 76.0 → 90.0, LoCoMo J 64.3 → 71.9. A-Mem minus Mem0: −4.6 on LoCoMo, +4.8 on LSREP synthetic, +21.7 private, all firm. Vector minus long context, real: −15.1 inside the window, +31.1 beyond.
+- `experiments/final/why_wrong.py` → `results/WHY_WRONG.{json,md}`: was the turn with the right value in the prompt? Real conversations: all of it was there for 64 % of ICE's wrong answers, 44 % of vector search's, 33 % of long context's. Old value given as current: 147 times by the three, the new value's turn in the prompt in 113.
+  Mem0, A-Mem and Graphiti on synthetic histories: 52 old values, the new turn there in 7.
+- `experiments/final/who_is_asked.py` → `results/WHO_IS_ASKED.json`: LongMemEval's evidence is the assistant's alone in 10.7 % of 479 marked questions; median words user / assistant: real 34 / 426, our synthetic 127 / 76, LongMemEval 42 / 356, LoCoMo 20 either way. Vector search finds 96–100 % of the evidence in replies under 400 words, 67 % at 400–800, 58 % above.
+- Read from the systems' own papers (arXiv 2504.19413, 2502.12110, 2501.13956): LongMemEval is only in Zep's, BEAM in none. Overall F1 is computed from their printed categories; they print none.
+- LoCoMo's category names differ between Mem0's and A-Mem's tables (TRAPS #178). Paper 2's `locomo_published` table and the sentence built on it still use Mem0's names: to correct when paper 2 is rewritten.

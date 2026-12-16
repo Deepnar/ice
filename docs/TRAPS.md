@@ -3311,3 +3311,17 @@ showed it: no difference where the user said it, 18.5 points where the assistant
 obvious suspect, was not it: at equal length the gap stays.
 
 **Rule.** When two groups of data disagree, split both by every property the rows already carry (speaker, length, distance, type) before naming the group as the cause.
+
+### 178. Two papers print the same scores under different category names
+
+**What happened (2026-12-16).** Mem0's Table 1 reprints A-Mem's LoCoMo row, but A-Mem's "multi-hop" stands under "single-hop", its "open-domain" under "multi-hop" and its "single-hop" under "open-domain". Our own draft of paper 2 compared ICE with Mem0 category by category, by name, so three of
+the four comparisons set different questions against each other. Proof: Mem0's printed overall J (66.88) follows from its four categories only with A-Mem's names (category sizes 282, 321, 96, 841); with its own it would be 62.14. The same holds for all six systems checked.
+
+**Rule.** Before comparing a category across papers, rebuild the printed overall from the categories and their sizes. If it does not come out, the names are not what they seem. Cite LoCoMo categories by number.
+
+### 179. The generated conversations had the shape of a conversation reversed
+
+**What happened (2026-12-16).** In real histories the user writes 34 words and the assistant 426 (medians); in our synthetic ones the user writes 127 and the assistant 76. Vector search misses long replies and finds short ones, so the synthetic suite could not show the largest difference between systems. Six review rounds
+had read the text for how natural it sounded; nobody had compared its lengths with real chats.
+
+**Rule.** Before trusting generated data, compare its plain counts (length by speaker, turns, gaps, who holds the facts) with real data, not only how it reads.
