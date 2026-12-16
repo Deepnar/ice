@@ -30,7 +30,8 @@ COND = "full_default"
 def read(path):
     """(blocks, [(leg, tokens, turns)]) of one saved prompt."""
     s = json.loads(path.read_text())["stage"]
-    return s["context_ledger"]["blocks"], [(p.get("leg") or p.get("type") or "?", p.get("tokens") or 0, R.source_turns(p)) for p in s.get("selected") or []]
+    blocks = (s.get("context_ledger") or {}).get("blocks") or {}      # a rebuilt 2,000-token prompt saved no ledger: the memory alone
+    return blocks, [(p.get("leg") or p.get("type") or "?", p.get("tokens") or 0, R.source_turns(p)) for p in s.get("selected") or []]
 
 
 def rows(places, asks):
@@ -49,8 +50,9 @@ def rows(places, asks):
 def table(data):
     n = len(data)
     blocks = {b: sum(x[0].get(b) or 0 for x in data) / n for b in BLOCKS}
+    ledgers = any(x[0] for x in data)
     other = sum(v for x in data for k, v in x[0].items() if k not in BLOCKS) / n
-    whole = sum(blocks.values()) + other
+    whole = (sum(blocks.values()) + other) if ledgers else sum(t for x in data for _, t, _ in x[1]) / n
     seen = sorted({leg for x in data for leg, _, _ in x[1]})
     tokens = {leg: sum(t for x in data for l, t, _ in x[1] if l == leg) / n for leg in seen}
     memory = sum(tokens.values()) or 1
@@ -73,12 +75,20 @@ def table(data):
     return res
 
 
-def lsrep(hs):
+def said_by(occurrence):
+    """Who holds the cited evidence: {"user"}, {"assistant"} or both."""
+    return {str(c.get("role")) for c in (occurrence.get("reference") or {}).get("citations") or [] if c.get("turn") is not None}
+
+
+def lsrep(hs, system="ICE", who=None):
+    """*system*: ICE or ICE 2K. *who*: only the questions whose evidence that speaker alone holds."""
     data = []
     for h in hs:
         occ = E.keys(h)
         asks = {a for folder, conds in U.sources(h) if COND in conds for a in U.per_question(folder)}
-        data += rows(E.selections(h)["ICE"], {a: set() if occ[a].get("expected_abstention") else R.cited(occ[a]) for a in asks})
+        if who:
+            asks = {a for a in asks if not occ[a].get("expected_abstention") and said_by(occ[a]) == {who}}
+        data += rows(E.selections(h)[system], {a: set() if occ[a].get("expected_abstention") else R.cited(occ[a]) for a in asks})
     return data
 
 
@@ -89,7 +99,7 @@ def benchmark(pattern, keys=None):
         if keys:
             data += rows([(folder, COND)], keys(folder))
         else:
-            data += [(*read(p), set()) for p in sorted((folder / "units" / COND).glob("*.json"))]
+            data += [(*read(p), set()) for p in sorted((folder / "units" / ("full" if folder.name == "local-lmes" else COND)).glob("*.json"))]
     return data
 
 
@@ -105,6 +115,8 @@ def markdown(res):
         out += [f"## {name}", "", f"{t['questions']} questions, {t['prompt_tokens']:,} tokens a prompt; memory fetched on {pc(t['with_memory'])}%.", "",
                 "| block | tokens | % of the prompt |", "|---|---|---|"] + [f"| {b} | {r['tokens']:,} | {pc(r['share'])} |" for b, r in t["blocks"].items()] + [""]
         ev = (t.get("evidence") or {}).get("legs") or {}
+        if ev:
+            out += [f"All legs together reach {pc(t['evidence']['all_legs'])}% of the cited turns ({t['evidence']['questions']} questions with evidence).", ""]
         out += ["| leg | pieces | tokens | % of the memory | % of the prompt | % of the cited turns it reaches | % only it reaches |", "|" + "---|" * 7]
         out += [f"| {l} | {r['pieces']} | {r['tokens']:,} | {pc(r['share_of_memory'])} | {pc(r['share_of_prompt'])} | " + (f"{pc(ev[l]['reached'])} | {pc(ev[l]['only_this_leg'])} |" if l in ev else "— | — |")
                 for l, r in t["legs"].items()] + [""]
@@ -114,7 +126,12 @@ def markdown(res):
 def main():
     groups = {"six people": U.REAL, "private": U.PRIVATE, "synthetic": U.SYNTHETIC, "all 19 histories": U.REAL + U.PRIVATE + U.SYNTHETIC}
     res = {n: table(lsrep(hs)) for n, hs in groups.items()}
-    for name, pattern, keys in (("LoCoMo", "local-read-LOCOMO-conv-*", locomo_keys), ("LongMemEval-S", "local-read-LME*", None), ("BEAM 100K", "local-read-BEAM-100K-*", None), ("BEAM 500K", "local-read-BEAM-500K-*", None)):
+    real = U.REAL + U.PRIVATE
+    res["real people (six + private)"] = table(lsrep(real))
+    for who in ("user", "assistant"):
+        res[f"real people, evidence only in the {who}'s words"] = table(lsrep(real, who=who))
+    res["real people, 2,000 tokens"], res["synthetic, 2,000 tokens"] = table(lsrep(real, "ICE 2K")), table(lsrep(U.SYNTHETIC, "ICE 2K"))
+    for name, pattern, keys in (("LoCoMo", "local-read-LOCOMO-conv-*", locomo_keys), ("LongMemEval-S", "local-lmes", None), ("BEAM 100K", "local-read-BEAM-100K-*", None), ("BEAM 500K", "local-read-BEAM-500K-*", None)):
         data = benchmark(pattern, keys)
         print(name, len(data), flush=True)
         if data:

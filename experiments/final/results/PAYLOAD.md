@@ -14,6 +14,8 @@ Written by `experiments/final/payload.py`; do not edit by hand. The shipped conf
 | evidence | 28,410.5 | 91.8 |
 | user_message | 23.4 | 0.1 |
 
+All legs together reach 89.2% of the cited turns (1236 questions with evidence).
+
 | leg | pieces | tokens | % of the memory | % of the prompt | % of the cited turns it reaches | % only it reaches |
 |---|---|---|---|---|---|---|
 | bm25 | 8.3 | 10,147.9 | 35.8 | 32.8 | 19.1 | 16.2 |
@@ -34,6 +36,8 @@ Written by `experiments/final/payload.py`; do not edit by hand. The shipped conf
 | evidence | 24,077.4 | 83.8 |
 | user_message | 26.1 | 0.1 |
 
+All legs together reach 89.3% of the cited turns (688 questions with evidence).
+
 | leg | pieces | tokens | % of the memory | % of the prompt | % of the cited turns it reaches | % only it reaches |
 |---|---|---|---|---|---|---|
 | bm25 | 5.4 | 6,139.4 | 25.5 | 21.4 | 16.7 | 9.6 |
@@ -52,6 +56,8 @@ Written by `experiments/final/payload.py`; do not edit by hand. The shipped conf
 | recent_turns | 4,190.3 | 14.6 |
 | evidence | 24,153.2 | 84.1 |
 | user_message | 19.8 | 0.1 |
+
+All legs together reach 94.7% of the cited turns (2286 questions with evidence).
 
 | leg | pieces | tokens | % of the memory | % of the prompt | % of the cited turns it reaches | % only it reaches |
 |---|---|---|---|---|---|---|
@@ -73,6 +79,8 @@ Written by `experiments/final/payload.py`; do not edit by hand. The shipped conf
 | evidence | 25,444.4 | 86.6 |
 | user_message | 21.9 | 0.1 |
 
+All legs together reach 92.2% of the cited turns (4210 questions with evidence).
+
 | leg | pieces | tokens | % of the memory | % of the prompt | % of the cited turns it reaches | % only it reaches |
 |---|---|---|---|---|---|---|
 | bm25 | 14.78 | 8,103.6 | 31.9 | 27.6 | 16.9 | 14.8 |
@@ -80,6 +88,116 @@ Written by `experiments/final/payload.py`; do not edit by hand. The shipped conf
 | cold | 0.29 | 43.1 | 0.2 | 0.1 | 0.8 | 0.8 |
 | facts | 21.06 | 1,171.6 | 4.6 | 4.0 | 18.7 | 4.2 |
 | vector | 20.93 | 7,012.3 | 27.6 | 23.9 | 18.7 | 7.1 |
+
+## real people (six + private)
+
+2142 questions, 30,162 tokens a prompt; memory fetched on 99.1%.
+
+| block | tokens | % of the prompt |
+|---|---|---|
+| system_prompt | 270.0 | 0.9 |
+| slots | 63.7 | 0.2 |
+| recent_turns | 2,915.1 | 9.7 |
+| evidence | 26,889.3 | 89.1 |
+| user_message | 24.3 | 0.1 |
+
+All legs together reach 89.2% of the cited turns (1924 questions with evidence).
+
+| leg | pieces | tokens | % of the memory | % of the prompt | % of the cited turns it reaches | % only it reaches |
+|---|---|---|---|---|---|---|
+| bm25 | 7.28 | 8,740.6 | 32.6 | 29.0 | 18.2 | 13.8 |
+| bm25+vector | 8.4 | 9,638.3 | 35.9 | 31.9 | 35.7 | 34.1 |
+| cold | 0.01 | 4.4 | 0.0 | 0.0 | 0.1 | 0.1 |
+| facts | 24.9 | 1,376.5 | 5.1 | 4.6 | 30.9 | 5.3 |
+| vector | 16.29 | 7,094.6 | 26.4 | 23.5 | 30.9 | 10.3 |
+
+## real people, evidence only in the user's words
+
+503 questions, 29,066 tokens a prompt; memory fetched on 99.2%.
+
+| block | tokens | % of the prompt |
+|---|---|---|
+| system_prompt | 270.0 | 0.9 |
+| slots | 67.4 | 0.2 |
+| recent_turns | 2,837.7 | 9.8 |
+| evidence | 25,864.8 | 89.0 |
+| user_message | 25.7 | 0.1 |
+
+All legs together reach 89.0% of the cited turns (503 questions with evidence).
+
+| leg | pieces | tokens | % of the memory | % of the prompt | % of the cited turns it reaches | % only it reaches |
+|---|---|---|---|---|---|---|
+| bm25 | 6.65 | 7,765.0 | 30.1 | 26.7 | 16.3 | 12.3 |
+| bm25+vector | 9.65 | 10,344.4 | 40.1 | 35.6 | 45.6 | 44.5 |
+| cold | 0.01 | 4.8 | 0.0 | 0.0 | 0.0 | 0.0 |
+| facts | 22.99 | 1,290.8 | 5.0 | 4.4 | 21.5 | 4.0 |
+| vector | 15.7 | 6,424.6 | 24.9 | 22.1 | 23.3 | 10.7 |
+
+## real people, evidence only in the assistant's words
+
+1130 questions, 30,705 tokens a prompt; memory fetched on 99.4%.
+
+| block | tokens | % of the prompt |
+|---|---|---|
+| system_prompt | 270.0 | 0.9 |
+| slots | 63.7 | 0.2 |
+| recent_turns | 2,992.1 | 9.7 |
+| evidence | 27,358.6 | 89.1 |
+| user_message | 21.2 | 0.1 |
+
+All legs together reach 90.0% of the cited turns (1130 questions with evidence).
+
+| leg | pieces | tokens | % of the memory | % of the prompt | % of the cited turns it reaches | % only it reaches |
+|---|---|---|---|---|---|---|
+| bm25 | 7.66 | 9,185.6 | 33.6 | 29.9 | 19.4 | 15.2 |
+| bm25+vector | 7.85 | 9,131.7 | 33.4 | 29.7 | 30.0 | 28.9 |
+| cold | 0.01 | 5.8 | 0.0 | 0.0 | 0.1 | 0.1 |
+| facts | 26.54 | 1,445.6 | 5.3 | 4.7 | 35.8 | 6.3 |
+| vector | 16.8 | 7,555.2 | 27.7 | 24.6 | 35.2 | 10.1 |
+
+## real people, 2,000 tokens
+
+2142 questions, 5,204 tokens a prompt; memory fetched on 99.1%.
+
+| block | tokens | % of the prompt |
+|---|---|---|
+| system_prompt | 270.0 | 5.2 |
+| slots | 63.7 | 1.2 |
+| recent_turns | 2,915.1 | 56.0 |
+| evidence | 1,930.9 | 37.1 |
+| user_message | 24.3 | 0.5 |
+
+All legs together reach 66.7% of the cited turns (1924 questions with evidence).
+
+| leg | pieces | tokens | % of the memory | % of the prompt | % of the cited turns it reaches | % only it reaches |
+|---|---|---|---|---|---|---|
+| bm25 | 0.34 | 240.0 | 12.6 | 4.6 | 5.9 | 4.4 |
+| bm25+vector | 0.74 | 471.0 | 24.8 | 9.0 | 18.7 | 18.2 |
+| cold | 0.0 | 0.8 | 0.0 | 0.0 | 0.1 | 0.1 |
+| facts | 9.35 | 520.7 | 27.4 | 10.0 | 36.1 | 21.1 |
+| vector | 2.25 | 666.2 | 35.1 | 12.8 | 21.2 | 8.0 |
+
+## synthetic, 2,000 tokens
+
+2397 questions, 6,287 tokens a prompt; memory fetched on 97.9%.
+
+| block | tokens | % of the prompt |
+|---|---|---|
+| system_prompt | 270.0 | 4.3 |
+| slots | 75.5 | 1.2 |
+| recent_turns | 4,190.3 | 66.6 |
+| evidence | 1,731.5 | 27.5 |
+| user_message | 19.8 | 0.3 |
+
+All legs together reach 83.8% of the cited turns (2286 questions with evidence).
+
+| leg | pieces | tokens | % of the memory | % of the prompt | % of the cited turns it reaches | % only it reaches |
+|---|---|---|---|---|---|---|
+| bm25 | 0.79 | 235.2 | 13.8 | 3.7 | 12.4 | 12.1 |
+| bm25+vector | 2.93 | 912.5 | 53.7 | 14.5 | 54.4 | 52.5 |
+| cold | 0.05 | 9.6 | 0.6 | 0.1 | 1.3 | 1.3 |
+| facts | 6.67 | 390.1 | 22.9 | 6.2 | 15.9 | 10.6 |
+| vector | 0.55 | 152.5 | 9.0 | 2.4 | 5.1 | 2.0 |
 
 ## LoCoMo
 
@@ -93,6 +211,8 @@ Written by `experiments/final/payload.py`; do not edit by hand. The shipped conf
 | evidence | 16,975.8 | 91.9 |
 | user_message | 16.2 | 0.1 |
 
+All legs together reach 92.9% of the cited turns (1532 questions with evidence).
+
 | leg | pieces | tokens | % of the memory | % of the prompt | % of the cited turns it reaches | % only it reaches |
 |---|---|---|---|---|---|---|
 | bm25 | 46.38 | 5,794.7 | 34.2 | 31.4 | 9.5 | 9.5 |
@@ -100,6 +220,25 @@ Written by `experiments/final/payload.py`; do not edit by hand. The shipped conf
 | facts | 13.45 | 656.7 | 3.9 | 3.5 | 0.9 | 0.8 |
 | fallback | 0.08 | 8.2 | 0.1 | 0.0 | 0.1 | 0.1 |
 | vector | 44.92 | 4,589.8 | 27.1 | 24.8 | 5.8 | 5.8 |
+
+## LongMemEval-S
+
+100 questions, 6,704 tokens a prompt; memory fetched on 92.0%.
+
+| block | tokens | % of the prompt |
+|---|---|---|
+| system_prompt | 270.0 | 4.0 |
+| slots | 0.0 | 0.0 |
+| recent_turns | 0.0 | 0.0 |
+| evidence | 6,412.4 | 95.7 |
+| user_message | 21.2 | 0.3 |
+
+| leg | pieces | tokens | % of the memory | % of the prompt | % of the cited turns it reaches | % only it reaches |
+|---|---|---|---|---|---|---|
+| bm25 | 0.68 | 370.3 | 5.8 | 5.5 | — | — |
+| bm25+vector | 7.77 | 3,957.8 | 62.0 | 59.0 | — | — |
+| facts | 18.97 | 891.8 | 14.0 | 13.3 | — | — |
+| vector | 4.8 | 1,162.4 | 18.2 | 17.3 | — | — |
 
 ## BEAM 100K
 
