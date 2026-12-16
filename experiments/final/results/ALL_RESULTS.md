@@ -1,6 +1,6 @@
 # ALL RESULTS — FINAL (LSREP, LongMemEval-S, LoCoMo, BEAM) and Z4 (Mem0, A-Mem, Graphiti)
 
-Generated 2026-12-16 at commit `28463b6` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
+Generated 2026-12-16 at commit `6fe5833` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
 
 Grades: judge Muse 1.3, rubric grade-2 (correct / partial / incorrect / uncertain; ACC counts only 'correct'); synthetic grades re-graded with SOURCES filled (pre-registration revision 21). Second-model checks: GPT-6 Luna answers, Claude Haiku 5.5 judges (revision 20).
 
@@ -2042,6 +2042,14 @@ FINAL's 100-question slice, LongMemEval's own reader prompt; ICE on the same fra
 | plain vector, dated, 2K | 99 | 87.9 |
 | plain vector | 100 | 76.0 |
 
+The same questions paired, ICE as it decided against plain vector:
+
+| pair | questions | ICE | vector | only ICE right | only vector right | McNemar p |
+|---|---|---|---|---|---|---|
+| full vs bare_dated | 100 | 84.0 | 90.0 | 4 | 10 | 0.180 |
+| full vs bare_vector | 100 | 84.0 | 76.0 | 15 | 7 | 0.134 |
+| full_b2000 vs bare_dated_b2000 | 99 | 76.8 | 87.9 | 7 | 18 | 0.043 |
+
 ## F11. LoCoMo: plain vector at 2,000 tokens with and without dates (revisions 34-35; GPT-4o-mini answers, Mem0's J)
 
 Mem0's memory-system prompt and judge as F9; ICE's rows there (ICE, ICE at 2K) are the comparison.
@@ -2050,6 +2058,9 @@ Mem0's memory-system prompt and judge as F9; ICE's rows there (ICE, ICE at 2K) a
 |---|---|---|---|---|---|---|---|---|
 | plain vector, dated, 2K | 71.9 | 1540 | 48.8 | 38.5 | 78.6 | 62.4 | 71.0 | 43.8 |
 | plain vector, 2K | 64.3 | 1540 | 41.4 | 32.3 | 77.4 | 64.5 | 35.2 | 45.8 |
+
+ICE at 2K minus dated plain vector at 2K, the same 1540 questions, 10 conversations resampled whole: +5.8 J [+4.2, +7.3].
+
 
 ## F12. WITHDRAWN revision 37, run by mistake (kept, not a result of the study)
 

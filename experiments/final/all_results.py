@@ -1370,6 +1370,47 @@ def locomo_vector_f1(cond):
                 bleu1=round(statistics.fmean(b for _, b in graded), 4) if graded else None)
 
 
+def _lme_paired(vector_rows):
+    """ICE (as it decided) against plain vector on the same LongMemEval questions, official judge: {pair: counts, McNemar p}."""
+    from experiments.z2.scoring import mcnemar
+    verdicts = collections.defaultdict(dict)
+    for path in (FINAL / "lme-official-judge" / "judge.jsonl", vector_rows):
+        for line in path.read_text().splitlines():
+            row = json.loads(line)
+            verdicts[row["condition"]][row["question"]] = bool(row["correct"])
+    lanes = json.loads((FINAL / "lme-official-judge" / "report.json").read_text())["lanes"]
+    out = {}
+    for ice, vector in (("full", "bare_dated"), ("full", "bare_vector"), ("full_b2000", "bare_dated_b2000")):
+        if ice not in lanes or ice not in verdicts:
+            continue
+        mine = verdicts[ice] | {q: bool(v) for q, v in lanes[ice]["withheld_as_decided"].items()}   # where ICE showed no memory, its own answer
+        both = set(mine) & set(verdicts[vector])
+        better, worse = sum(mine[q] and not verdicts[vector][q] for q in both), sum(verdicts[vector][q] and not mine[q] for q in both)
+        out[f"{ice} vs {vector}"] = dict(n=len(both), ice=round(sum(mine[q] for q in both) / len(both), 4),
+                                         vector=round(sum(verdicts[vector][q] for q in both) / len(both), 4),
+                                         only_ice=better, only_vector=worse, p=mcnemar(better, worse))
+    return out
+
+
+def _locomo_paired():
+    """ICE against dated plain vector on LoCoMo, both at 2,000 tokens, the same questions (Mem0's J, GPT-4o-mini): whole conversations
+    resampled, as BEAM's intervals are."""
+    j = collections.defaultdict(dict)
+    for folder in ("locomo-j-official", "official-dated-judge-locomo-bare_dated_b2000"):
+        for line in (FINAL / folder / "j.jsonl").read_text().splitlines():
+            row = json.loads(line)
+            conversation, condition, question = row["key"].split("|")
+            j[condition][(conversation, question)] = row["j"]
+    both = sorted(set(j["full_b2000"]) & set(j["bare_dated_b2000"]))
+    per = collections.defaultdict(list)
+    for k in both:
+        per[k[0]].append(j["full_b2000"][k] - j["bare_dated_b2000"][k])
+    groups, rng = list(per.values()), random.Random(0)
+    draws = sorted(sum(map(sum, g)) / sum(map(len, g)) for g in (rng.choices(groups, k=len(groups)) for _ in range(10_000)))
+    return dict(n=len(both), conversations=len(groups), diff=round(sum(map(sum, groups)) / len(both), 4),
+                ci95=[round(draws[250], 4), round(draws[9749], 4)])
+
+
 def official_checks():
     """Revisions 26-28 (post-FINAL, ICE only, external reference points): LongMemEval-S's official reader and
     judge on FINAL's 100-question slice; Mem0's LoCoMo J with GPT-4o-mini / GPT-4.1-mini judges."""
@@ -1408,12 +1449,15 @@ def official_checks():
     lme_vec = FINAL / "official-dated-judge-lme" / "report.json"
     if lme_vec.exists():
         out["lme_vector"] = json.loads(lme_vec.read_text())["conditions"]
+        out["lme_vector_paired"] = _lme_paired(lme_vec.parent / "judge.jsonl")
     out["locomo_vector"] = {}
     for cond in ("bare_dated_b2000", "bare_b2000"):
         rp = FINAL / f"official-dated-judge-locomo-{cond}" / "report.json"
         if rp.exists():
             out["locomo_vector"][cond] = json.loads(rp.read_text())["conditions"][cond]
             out["locomo_vector"][cond]["f1"] = locomo_vector_f1(cond)
+    if "bare_dated_b2000" in out["locomo_vector"]:
+        out["locomo_vector_paired"] = _locomo_paired()
     # revision 37 — WITHDRAWN 2026-12-03, run by mistake 2026-12-08; kept on the maintainer's word, labelled as such
     rp = FINAL / "lme-official-judge-muse-baselines" / "report.json"
     if rp.exists():
@@ -1597,6 +1641,10 @@ def part_f_official(oc):
                "FINAL's 100-question slice, LongMemEval's own reader prompt; ICE on the same frame is F8 (lme).", "",
                "| condition | questions | official judge |", "|---|---|---|"]
         md += [f"| {names.get(c, c)} | {v['n']} | {100 * v['accuracy']:.1f} |" for c, v in oc["lme_vector"].items()]
+        md += ["", "The same questions paired, ICE as it decided against plain vector:", "",
+               "| pair | questions | ICE | vector | only ICE right | only vector right | McNemar p |", "|---|---|---|---|---|---|---|"]
+        md += [f"| {k} | {v['n']} | {100 * v['ice']:.1f} | {100 * v['vector']:.1f} | {v['only_ice']} | {v['only_vector']} | {v['p']:.3f} |"
+               for k, v in oc["lme_vector_paired"].items()]
         md.append("")
     if oc.get("locomo_vector"):
         md += ["## F11. LoCoMo: plain vector at 2,000 tokens with and without dates (revisions 34-35; GPT-4o-mini answers, Mem0's J)", "",
@@ -1608,6 +1656,10 @@ def part_f_official(oc):
             score = (f"{100 * f['f1']:.1f} | {100 * f['bleu1']:.1f}" if f.get("f1") is not None else "— | —")
             md.append(f"| {names.get(c, c)} | {100 * v['all']['j']:.1f} | {v['all']['n']} | {score} | "
                       + " | ".join(f"{100 * v[k]['j']:.1f}" if k in v else "—" for k in ("4", "1", "2", "3")) + " |")
+        pair = oc.get("locomo_vector_paired")
+        if pair:
+            md += ["", f"ICE at 2K minus dated plain vector at 2K, the same {pair['n']} questions, {pair['conversations']} conversations resampled whole: "
+                   f"{100 * pair['diff']:+.1f} J [{100 * pair['ci95'][0]:+.1f}, {100 * pair['ci95'][1]:+.1f}].", ""]
         md.append("")
     if oc.get("withdrawn_lme_muse_baselines") or oc.get("withdrawn_locomo_j_final"):
         md += ["## F12. WITHDRAWN revision 37, run by mistake (kept, not a result of the study)", "",

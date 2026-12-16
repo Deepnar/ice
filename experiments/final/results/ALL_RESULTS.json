@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-16",
- "commit": "28463b6",
+ "commit": "6fe5833",
  "version": "v3",
  "part_a": {
   "final-report": {
@@ -30978,10 +30978,10 @@
    "no_verdict": 0,
    "by_history": {
     "B": 4,
-    "A": 1,
-    "SW": 1,
     "ICE2": 2,
-    "LAP": 1
+    "LAP": 1,
+    "A": 1,
+    "SW": 1
    },
    "passages": 40,
    "entries": 16,
@@ -32476,6 +32476,32 @@
     }
    }
   },
+  "lme_vector_paired": {
+   "full vs bare_dated": {
+    "n": 100,
+    "ice": 0.84,
+    "vector": 0.9,
+    "only_ice": 4,
+    "only_vector": 10,
+    "p": 0.1795654296875
+   },
+   "full vs bare_vector": {
+    "n": 100,
+    "ice": 0.84,
+    "vector": 0.76,
+    "only_ice": 15,
+    "only_vector": 7,
+    "p": 0.13380050659179688
+   },
+   "full_b2000 vs bare_dated_b2000": {
+    "n": 99,
+    "ice": 0.7677,
+    "vector": 0.8788,
+    "only_ice": 7,
+    "only_vector": 18,
+    "p": 0.043285250663757324
+   }
+  },
   "locomo_vector": {
    "bare_dated_b2000": {
     "all": {
@@ -32533,6 +32559,15 @@
      "bleu1": 0.3231
     }
    }
+  },
+  "locomo_vector_paired": {
+   "n": 1540,
+   "conversations": 10,
+   "diff": 0.0578,
+   "ci95": [
+    0.0416,
+    0.0734
+   ]
   },
   "withdrawn_lme_muse_baselines": {
    "bare_vector": {
