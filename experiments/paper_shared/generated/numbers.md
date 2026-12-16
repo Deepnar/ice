@@ -1827,27 +1827,27 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `ud-six-all-long-diff` | +16.0 | UNION.six |
 | `ud-six-all-long-ci` | [+12.5, +19.7] | UNION.six |
 | `ud-six-all-long-p` | 0.0001 | UNION.six |
-| `n-six-in` | 665 | UNION.six |
-| `fam-six-in` | 334 | UNION.six |
+| `n-six-in` | 643 | UNION.six |
+| `fam-six-in` | 332 | UNION.six |
 | `u-six-in-ice` | 65.1 | UNION.six |
-| `u-six-in-vector` | 51.9 | UNION.six |
-| `u-six-in-long` | 68.2 | UNION.six |
-| `ud-six-in-vector-diff` | +13.0 | UNION.six |
-| `ud-six-in-vector-ci` | [+8.2, +18.1] | UNION.six |
+| `u-six-in-vector` | 52.4 | UNION.six |
+| `u-six-in-long` | 69.8 | UNION.six |
+| `ud-six-in-vector-diff` | +12.5 | UNION.six |
+| `ud-six-in-vector-ci` | [+7.1, +17.6] | UNION.six |
 | `ud-six-in-vector-p` | 0.0001 | UNION.six |
-| `ud-six-in-long-diff` | -3.3 | UNION.six |
-| `ud-six-in-long-ci` | [-7.5, +0.8] | UNION.six |
-| `ud-six-in-long-p` | 0.137 | UNION.six |
-| `n-six-out` | 571 | UNION.six |
-| `fam-six-out` | 264 | UNION.six |
-| `u-six-out-ice` | 58.2 | UNION.six |
-| `u-six-out-vector` | 47.3 | UNION.six |
-| `u-six-out-long` | 15.1 | UNION.six |
-| `ud-six-out-vector-diff` | +10.7 | UNION.six |
-| `ud-six-out-vector-ci` | [+5.0, +16.6] | UNION.six |
-| `ud-six-out-vector-p` | 0.0005 | UNION.six |
-| `ud-six-out-long-diff` | +43.1 | UNION.six |
-| `ud-six-out-long-ci` | [+37.4, +48.6] | UNION.six |
+| `ud-six-in-long-diff` | -4.8 | UNION.six |
+| `ud-six-in-long-ci` | [-9.1, -0.6] | UNION.six |
+| `ud-six-in-long-p` | 0.032 | UNION.six |
+| `n-six-out` | 593 | UNION.six |
+| `fam-six-out` | 269 | UNION.six |
+| `u-six-out-ice` | 58.4 | UNION.six |
+| `u-six-out-vector` | 46.9 | UNION.six |
+| `u-six-out-long` | 15.3 | UNION.six |
+| `ud-six-out-vector-diff` | +11.3 | UNION.six |
+| `ud-six-out-vector-ci` | [+5.6, +17.1] | UNION.six |
+| `ud-six-out-vector-p` | 0.0004 | UNION.six |
+| `ud-six-out-long-diff` | +43.0 | UNION.six |
+| `ud-six-out-long-ci` | [+37.3, +49.0] | UNION.six |
 | `ud-six-out-long-p` | 0.0001 | UNION.six |
 | `n-six-changed` | 122 | UNION.six |
 | `fam-six-changed` | 54 | UNION.six |
@@ -1882,16 +1882,16 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `ud-six-strict-long-diff` | +8.5 | UNION.six |
 | `ud-six-strict-long-ci` | [+5.9, +11.1] | UNION.six |
 | `ud-six-strict-long-p` | 0.0001 | UNION.six |
-| `n-six-outstrict` | 571 | UNION.six |
-| `fam-six-outstrict` | 264 | UNION.six |
-| `u-six-outstrict-ice` | 16.9 | UNION.six |
+| `n-six-outstrict` | 593 | UNION.six |
+| `fam-six-outstrict` | 269 | UNION.six |
+| `u-six-outstrict-ice` | 17.3 | UNION.six |
 | `u-six-outstrict-vector` | 14.0 | UNION.six |
-| `u-six-outstrict-long` | 1.9 | UNION.six |
-| `ud-six-outstrict-vector-diff` | +2.8 | UNION.six |
-| `ud-six-outstrict-vector-ci` | [-1.6, +7.2] | UNION.six |
-| `ud-six-outstrict-vector-p` | 0.245 | UNION.six |
-| `ud-six-outstrict-long-diff` | +14.9 | UNION.six |
-| `ud-six-outstrict-long-ci` | [+11.2, +19.1] | UNION.six |
+| `u-six-outstrict-long` | 2.0 | UNION.six |
+| `ud-six-outstrict-vector-diff` | +3.2 | UNION.six |
+| `ud-six-outstrict-vector-ci` | [-1.1, +7.3] | UNION.six |
+| `ud-six-outstrict-vector-p` | 0.182 | UNION.six |
+| `ud-six-outstrict-long-diff` | +15.2 | UNION.six |
+| `ud-six-outstrict-long-ci` | [+11.6, +19.1] | UNION.six |
 | `ud-six-outstrict-long-p` | 0.0001 | UNION.six |
 | `fp-six-ice-25` | 67.1 | UNION.six.four_points |
 | `co-six-ice-25` | 67.1 | UNION.six.four_points |
@@ -1983,27 +1983,27 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `ud-priv-all-long-diff` | +12.1 | UNION.priv |
 | `ud-priv-all-long-ci` | [+6.8, +17.2] | UNION.priv |
 | `ud-priv-all-long-p` | 0.0001 | UNION.priv |
-| `n-priv-in` | 455 | UNION.priv |
-| `fam-priv-in` | 187 | UNION.priv |
-| `u-priv-in-ice` | 69.5 | UNION.priv |
-| `u-priv-in-vector` | 56.7 | UNION.priv |
-| `u-priv-in-long` | 70.4 | UNION.priv |
-| `ud-priv-in-vector-diff` | +12.9 | UNION.priv |
-| `ud-priv-in-vector-ci` | [+6.0, +19.5] | UNION.priv |
-| `ud-priv-in-vector-p` | 0.0003 | UNION.priv |
-| `ud-priv-in-long-diff` | -0.9 | UNION.priv |
-| `ud-priv-in-long-ci` | [-6.2, +4.6] | UNION.priv |
-| `ud-priv-in-long-p` | 0.813 | UNION.priv |
-| `n-priv-out` | 233 | UNION.priv |
-| `fam-priv-out` | 106 | UNION.priv |
-| `u-priv-out-ice` | 54.5 | UNION.priv |
-| `u-priv-out-vector` | 38.4 | UNION.priv |
+| `n-priv-in` | 446 | UNION.priv |
+| `fam-priv-in` | 185 | UNION.priv |
+| `u-priv-in-ice` | 70.0 | UNION.priv |
+| `u-priv-in-vector` | 56.8 | UNION.priv |
+| `u-priv-in-long` | 71.6 | UNION.priv |
+| `ud-priv-in-vector-diff` | +13.4 | UNION.priv |
+| `ud-priv-in-vector-ci` | [+6.6, +20.0] | UNION.priv |
+| `ud-priv-in-vector-p` | 0.0004 | UNION.priv |
+| `ud-priv-in-long-diff` | -1.6 | UNION.priv |
+| `ud-priv-in-long-ci` | [-7.3, +3.7] | UNION.priv |
+| `ud-priv-in-long-p` | 0.631 | UNION.priv |
+| `n-priv-out` | 242 | UNION.priv |
+| `fam-priv-out` | 109 | UNION.priv |
+| `u-priv-out-ice` | 54.2 | UNION.priv |
+| `u-priv-out-vector` | 39.0 | UNION.priv |
 | `u-priv-out-long` | 10.8 | UNION.priv |
-| `ud-priv-out-vector-diff` | +16.0 | UNION.priv |
-| `ud-priv-out-vector-ci` | [+6.5, +25.8] | UNION.priv |
-| `ud-priv-out-vector-p` | 0.003 | UNION.priv |
-| `ud-priv-out-long-diff` | +43.7 | UNION.priv |
-| `ud-priv-out-long-ci` | [+34.9, +53.2] | UNION.priv |
+| `ud-priv-out-vector-diff` | +15.0 | UNION.priv |
+| `ud-priv-out-vector-ci` | [+5.2, +26.1] | UNION.priv |
+| `ud-priv-out-vector-p` | 0.004 | UNION.priv |
+| `ud-priv-out-long-diff` | +43.3 | UNION.priv |
+| `ud-priv-out-long-ci` | [+34.7, +52.8] | UNION.priv |
 | `ud-priv-out-long-p` | 0.0001 | UNION.priv |
 | `n-priv-changed` | 90 | UNION.priv |
 | `fam-priv-changed` | 36 | UNION.priv |
@@ -2038,16 +2038,16 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `ud-priv-strict-long-diff` | +10.9 | UNION.priv |
 | `ud-priv-strict-long-ci` | [+7.2, +14.6] | UNION.priv |
 | `ud-priv-strict-long-p` | 0.0001 | UNION.priv |
-| `n-priv-outstrict` | 233 | UNION.priv |
-| `fam-priv-outstrict` | 106 | UNION.priv |
-| `u-priv-outstrict-ice` | 13.9 | UNION.priv |
-| `u-priv-outstrict-vector` | 10.3 | UNION.priv |
+| `n-priv-outstrict` | 242 | UNION.priv |
+| `fam-priv-outstrict` | 109 | UNION.priv |
+| `u-priv-outstrict-ice` | 14.6 | UNION.priv |
+| `u-priv-outstrict-vector` | 11.2 | UNION.priv |
 | `u-priv-outstrict-long` | 1.7 | UNION.priv |
-| `ud-priv-outstrict-vector-diff` | +3.5 | UNION.priv |
-| `ud-priv-outstrict-vector-ci` | [-3.1, +10.3] | UNION.priv |
-| `ud-priv-outstrict-vector-p` | 0.391 | UNION.priv |
-| `ud-priv-outstrict-long-diff` | +12.2 | UNION.priv |
-| `ud-priv-outstrict-long-ci` | [+7.4, +17.7] | UNION.priv |
+| `ud-priv-outstrict-vector-diff` | +3.3 | UNION.priv |
+| `ud-priv-outstrict-vector-ci` | [-2.9, +9.9] | UNION.priv |
+| `ud-priv-outstrict-vector-p` | 0.394 | UNION.priv |
+| `ud-priv-outstrict-long-diff` | +13.0 | UNION.priv |
+| `ud-priv-outstrict-long-ci` | [+8.0, +18.7] | UNION.priv |
 | `ud-priv-outstrict-long-p` | 0.0001 | UNION.priv |
 | `fp-priv-ice-25` | 70.6 | UNION.priv.four_points |
 | `co-priv-ice-25` | 70.6 | UNION.priv.four_points |
@@ -2155,27 +2155,27 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `ud-syn-all-long-diff` | +4.1 | UNION.syn |
 | `ud-syn-all-long-ci` | [+2.5, +5.7] | UNION.syn |
 | `ud-syn-all-long-p` | 0.0001 | UNION.syn |
-| `n-syn-in` | 2,143 | UNION.syn |
+| `n-syn-in` | 2,092 | UNION.syn |
 | `fam-syn-in` | 554 | UNION.syn |
-| `u-syn-in-ice` | 92.4 | UNION.syn |
-| `u-syn-in-vector` | 94.2 | UNION.syn |
-| `u-syn-in-long` | 92.6 | UNION.syn |
-| `ud-syn-in-vector-diff` | -1.7 | UNION.syn |
-| `ud-syn-in-vector-ci` | [-2.7, -0.8] | UNION.syn |
-| `ud-syn-in-vector-p` | 0.0005 | UNION.syn |
-| `ud-syn-in-long-diff` | -0.2 | UNION.syn |
-| `ud-syn-in-long-ci` | [-1.5, +1.1] | UNION.syn |
-| `ud-syn-in-long-p` | 0.824 | UNION.syn |
-| `n-syn-out` | 143 | UNION.syn |
-| `fam-syn-out` | 98 | UNION.syn |
-| `u-syn-out-ice` | 79.7 | UNION.syn |
-| `u-syn-out-vector` | 85.3 | UNION.syn |
-| `u-syn-out-long` | 7.8 | UNION.syn |
-| `ud-syn-out-vector-diff` | -5.6 | UNION.syn |
-| `ud-syn-out-vector-ci` | [-12.8, +2.0] | UNION.syn |
-| `ud-syn-out-vector-p` | 0.200 | UNION.syn |
-| `ud-syn-out-long-diff` | +71.6 | UNION.syn |
-| `ud-syn-out-long-ci` | [+62.6, +79.7] | UNION.syn |
+| `u-syn-in-ice` | 92.8 | UNION.syn |
+| `u-syn-in-vector` | 94.3 | UNION.syn |
+| `u-syn-in-long` | 94.5 | UNION.syn |
+| `ud-syn-in-vector-diff` | -1.5 | UNION.syn |
+| `ud-syn-in-vector-ci` | [-2.5, -0.6] | UNION.syn |
+| `ud-syn-in-vector-p` | 0.003 | UNION.syn |
+| `ud-syn-in-long-diff` | -1.7 | UNION.syn |
+| `ud-syn-in-long-ci` | [-2.9, -0.6] | UNION.syn |
+| `ud-syn-in-long-p` | 0.005 | UNION.syn |
+| `n-syn-out` | 194 | UNION.syn |
+| `fam-syn-out` | 119 | UNION.syn |
+| `u-syn-out-ice` | 78.9 | UNION.syn |
+| `u-syn-out-vector` | 85.6 | UNION.syn |
+| `u-syn-out-long` | 9.4 | UNION.syn |
+| `ud-syn-out-vector-diff` | -6.7 | UNION.syn |
+| `ud-syn-out-vector-ci` | [-13.4, -0.5] | UNION.syn |
+| `ud-syn-out-vector-p` | 0.069 | UNION.syn |
+| `ud-syn-out-long-diff` | +69.3 | UNION.syn |
+| `ud-syn-out-long-ci` | [+61.0, +76.5] | UNION.syn |
 | `ud-syn-out-long-p` | 0.0001 | UNION.syn |
 | `n-syn-changed` | 451 | UNION.syn |
 | `fam-syn-changed` | 129 | UNION.syn |
@@ -2210,16 +2210,16 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `ud-syn-strict-long-diff` | +8.5 | UNION.syn |
 | `ud-syn-strict-long-ci` | [+5.9, +11.1] | UNION.syn |
 | `ud-syn-strict-long-p` | 0.0001 | UNION.syn |
-| `n-syn-outstrict` | 143 | UNION.syn |
-| `fam-syn-outstrict` | 98 | UNION.syn |
-| `u-syn-outstrict-ice` | 41.3 | UNION.syn |
-| `u-syn-outstrict-vector` | 43.4 | UNION.syn |
-| `u-syn-outstrict-long` | 0.7 | UNION.syn |
-| `ud-syn-outstrict-vector-diff` | -2.1 | UNION.syn |
-| `ud-syn-outstrict-vector-ci` | [-11.7, +7.1] | UNION.syn |
-| `ud-syn-outstrict-vector-p` | 0.785 | UNION.syn |
-| `ud-syn-outstrict-long-diff` | +39.7 | UNION.syn |
-| `ud-syn-outstrict-long-ci` | [+30.6, +48.9] | UNION.syn |
+| `n-syn-outstrict` | 194 | UNION.syn |
+| `fam-syn-outstrict` | 119 | UNION.syn |
+| `u-syn-outstrict-ice` | 41.8 | UNION.syn |
+| `u-syn-outstrict-vector` | 45.4 | UNION.syn |
+| `u-syn-outstrict-long` | 2.1 | UNION.syn |
+| `ud-syn-outstrict-vector-diff` | -3.6 | UNION.syn |
+| `ud-syn-outstrict-vector-ci` | [-12.2, +4.9] | UNION.syn |
+| `ud-syn-outstrict-vector-p` | 0.467 | UNION.syn |
+| `ud-syn-outstrict-long-diff` | +39.1 | UNION.syn |
+| `ud-syn-outstrict-long-ci` | [+31.2, +47.0] | UNION.syn |
 | `ud-syn-outstrict-long-p` | 0.0001 | UNION.syn |
 | `fp-syn-ice-25` | 94.6 | UNION.syn.four_points |
 | `co-syn-ice-25` | 94.6 | UNION.syn.four_points |
@@ -2293,27 +2293,27 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `ud-real-all-long-diff` | +14.6 | UNION.real |
 | `ud-real-all-long-ci` | [+11.6, +17.6] | UNION.real |
 | `ud-real-all-long-p` | 0.0001 | UNION.real |
-| `n-real-in` | 1,120 | UNION.real |
-| `fam-real-in` | 521 | UNION.real |
-| `u-real-in-ice` | 66.9 | UNION.real |
-| `u-real-in-vector` | 53.8 | UNION.real |
-| `u-real-in-long` | 69.1 | UNION.real |
-| `ud-real-in-vector-diff` | +12.9 | UNION.real |
-| `ud-real-in-vector-ci` | [+8.9, +17.0] | UNION.real |
+| `n-real-in` | 1,089 | UNION.real |
+| `fam-real-in` | 517 | UNION.real |
+| `u-real-in-ice` | 67.1 | UNION.real |
+| `u-real-in-vector` | 54.2 | UNION.real |
+| `u-real-in-long` | 70.5 | UNION.real |
+| `ud-real-in-vector-diff` | +12.8 | UNION.real |
+| `ud-real-in-vector-ci` | [+8.8, +16.8] | UNION.real |
 | `ud-real-in-vector-p` | 0.0001 | UNION.real |
-| `ud-real-in-long-diff` | -2.3 | UNION.real |
-| `ud-real-in-long-ci` | [-5.7, +1.2] | UNION.real |
-| `ud-real-in-long-p` | 0.192 | UNION.real |
-| `n-real-out` | 804 | UNION.real |
-| `fam-real-out` | 370 | UNION.real |
-| `u-real-out-ice` | 57.1 | UNION.real |
-| `u-real-out-vector` | 44.7 | UNION.real |
-| `u-real-out-long` | 13.8 | UNION.real |
-| `ud-real-out-vector-diff` | +12.2 | UNION.real |
-| `ud-real-out-vector-ci` | [+7.2, +17.2] | UNION.real |
+| `ud-real-in-long-diff` | -3.5 | UNION.real |
+| `ud-real-in-long-ci` | [-7.0, -0.1] | UNION.real |
+| `ud-real-in-long-p` | 0.051 | UNION.real |
+| `n-real-out` | 835 | UNION.real |
+| `fam-real-out` | 378 | UNION.real |
+| `u-real-out-ice` | 57.2 | UNION.real |
+| `u-real-out-vector` | 44.6 | UNION.real |
+| `u-real-out-long` | 14.1 | UNION.real |
+| `ud-real-out-vector-diff` | +12.4 | UNION.real |
+| `ud-real-out-vector-ci` | [+7.4, +17.2] | UNION.real |
 | `ud-real-out-vector-p` | 0.0001 | UNION.real |
-| `ud-real-out-long-diff` | +43.2 | UNION.real |
-| `ud-real-out-long-ci` | [+38.4, +48.2] | UNION.real |
+| `ud-real-out-long-diff` | +43.1 | UNION.real |
+| `ud-real-out-long-ci` | [+38.3, +48.1] | UNION.real |
 | `ud-real-out-long-p` | 0.0001 | UNION.real |
 | `n-real-changed` | 212 | UNION.real |
 | `fam-real-changed` | 90 | UNION.real |
@@ -2348,16 +2348,16 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `ud-real-strict-long-diff` | +9.3 | UNION.real |
 | `ud-real-strict-long-ci` | [+7.2, +11.5] | UNION.real |
 | `ud-real-strict-long-p` | 0.0001 | UNION.real |
-| `n-real-outstrict` | 804 | UNION.real |
-| `fam-real-outstrict` | 370 | UNION.real |
-| `u-real-outstrict-ice` | 16.0 | UNION.real |
-| `u-real-outstrict-vector` | 13.0 | UNION.real |
+| `n-real-outstrict` | 835 | UNION.real |
+| `fam-real-outstrict` | 378 | UNION.real |
+| `u-real-outstrict-ice` | 16.5 | UNION.real |
+| `u-real-outstrict-vector` | 13.2 | UNION.real |
 | `u-real-outstrict-long` | 1.9 | UNION.real |
-| `ud-real-outstrict-vector-diff` | +3.0 | UNION.real |
-| `ud-real-outstrict-vector-ci` | [-0.9, +6.6] | UNION.real |
-| `ud-real-outstrict-vector-p` | 0.127 | UNION.real |
-| `ud-real-outstrict-long-diff` | +14.2 | UNION.real |
-| `ud-real-outstrict-long-ci` | [+11.0, +17.5] | UNION.real |
+| `ud-real-outstrict-vector-diff` | +3.2 | UNION.real |
+| `ud-real-outstrict-vector-ci` | [-0.5, +6.8] | UNION.real |
+| `ud-real-outstrict-vector-p` | 0.099 | UNION.real |
+| `ud-real-outstrict-long-diff` | +14.6 | UNION.real |
+| `ud-real-outstrict-long-ci` | [+11.6, +17.7] | UNION.real |
 | `ud-real-outstrict-long-p` | 0.0001 | UNION.real |
 | `fp-real-ice-25` | 68.2 | UNION.real.four_points |
 | `co-real-ice-25` | 68.2 | UNION.real.four_points |
@@ -2431,27 +2431,27 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `ud-all-all-long-diff` | +9.1 | UNION.all |
 | `ud-all-all-long-ci` | [+7.5, +10.7] | UNION.all |
 | `ud-all-all-long-p` | 0.0001 | UNION.all |
-| `n-all-in` | 3,263 | UNION.all |
-| `fam-all-in` | 1,075 | UNION.all |
-| `u-all-in-ice` | 83.6 | UNION.all |
-| `u-all-in-vector` | 80.3 | UNION.all |
-| `u-all-in-long` | 84.5 | UNION.all |
-| `ud-all-in-vector-diff` | +3.3 | UNION.all |
-| `ud-all-in-vector-ci` | [+1.8, +4.9] | UNION.all |
-| `ud-all-in-vector-p` | 0.0002 | UNION.all |
-| `ud-all-in-long-diff` | -0.9 | UNION.all |
-| `ud-all-in-long-ci` | [-2.3, +0.4] | UNION.all |
-| `ud-all-in-long-p` | 0.220 | UNION.all |
-| `n-all-out` | 947 | UNION.all |
-| `fam-all-out` | 468 | UNION.all |
-| `u-all-out-ice` | 60.6 | UNION.all |
-| `u-all-out-vector` | 50.8 | UNION.all |
-| `u-all-out-long` | 12.9 | UNION.all |
-| `ud-all-out-vector-diff` | +9.5 | UNION.all |
-| `ud-all-out-vector-ci` | [+5.1, +14.1] | UNION.all |
-| `ud-all-out-vector-p` | 0.0001 | UNION.all |
-| `ud-all-out-long-diff` | +47.5 | UNION.all |
-| `ud-all-out-long-ci` | [+43.1, +51.8] | UNION.all |
+| `n-all-in` | 3,181 | UNION.all |
+| `fam-all-in` | 1,071 | UNION.all |
+| `u-all-in-ice` | 84.0 | UNION.all |
+| `u-all-in-vector` | 80.6 | UNION.all |
+| `u-all-in-long` | 86.3 | UNION.all |
+| `ud-all-in-vector-diff` | +3.4 | UNION.all |
+| `ud-all-in-vector-ci` | [+1.8, +5.0] | UNION.all |
+| `ud-all-in-vector-p` | 0.0001 | UNION.all |
+| `ud-all-in-long-diff` | -2.4 | UNION.all |
+| `ud-all-in-long-ci` | [-3.8, -1.0] | UNION.all |
+| `ud-all-in-long-p` | 0.0009 | UNION.all |
+| `n-all-out` | 1,029 | UNION.all |
+| `fam-all-out` | 497 | UNION.all |
+| `u-all-out-ice` | 61.3 | UNION.all |
+| `u-all-out-vector` | 52.3 | UNION.all |
+| `u-all-out-long` | 13.2 | UNION.all |
+| `ud-all-out-vector-diff` | +8.8 | UNION.all |
+| `ud-all-out-vector-ci` | [+4.3, +13.1] | UNION.all |
+| `ud-all-out-vector-p` | 0.0002 | UNION.all |
+| `ud-all-out-long-diff` | +48.0 | UNION.all |
+| `ud-all-out-long-ci` | [+43.8, +52.0] | UNION.all |
 | `ud-all-out-long-p` | 0.0001 | UNION.all |
 | `n-all-changed` | 663 | UNION.all |
 | `fam-all-changed` | 219 | UNION.all |
@@ -2486,16 +2486,16 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `ud-all-strict-long-diff` | +8.9 | UNION.all |
 | `ud-all-strict-long-ci` | [+7.3, +10.6] | UNION.all |
 | `ud-all-strict-long-p` | 0.0001 | UNION.all |
-| `n-all-outstrict` | 947 | UNION.all |
-| `fam-all-outstrict` | 468 | UNION.all |
-| `u-all-outstrict-ice` | 19.8 | UNION.all |
-| `u-all-outstrict-vector` | 17.5 | UNION.all |
-| `u-all-outstrict-long` | 1.7 | UNION.all |
-| `ud-all-outstrict-vector-diff` | +2.2 | UNION.all |
-| `ud-all-outstrict-vector-ci` | [-1.3, +5.7] | UNION.all |
-| `ud-all-outstrict-vector-p` | 0.230 | UNION.all |
-| `ud-all-outstrict-long-diff` | +18.0 | UNION.all |
-| `ud-all-outstrict-long-ci` | [+14.9, +21.2] | UNION.all |
+| `n-all-outstrict` | 1,029 | UNION.all |
+| `fam-all-outstrict` | 497 | UNION.all |
+| `u-all-outstrict-ice` | 21.3 | UNION.all |
+| `u-all-outstrict-vector` | 19.3 | UNION.all |
+| `u-all-outstrict-long` | 1.9 | UNION.all |
+| `ud-all-outstrict-vector-diff` | +1.9 | UNION.all |
+| `ud-all-outstrict-vector-ci` | [-1.4, +5.2] | UNION.all |
+| `ud-all-outstrict-vector-p` | 0.278 | UNION.all |
+| `ud-all-outstrict-long-diff` | +19.2 | UNION.all |
+| `ud-all-outstrict-long-ci` | [+16.2, +22.2] | UNION.all |
 | `ud-all-outstrict-long-p` | 0.0001 | UNION.all |
 | `fp-all-ice-25` | 84.1 | UNION.all.four_points |
 | `co-all-ice-25` | 84.1 | UNION.all.four_points |
@@ -2553,21 +2553,21 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `ungraded-six-ice` | 3 | UNION.asked - observations |
 | `ungraded-six-vector` | 2 | UNION.asked - observations |
 | `ungraded-six-long` | 2 | UNION.asked - observations |
-| `uh-story-out` | 120 | UNION.beyond_window |
-| `uh-novel-out` | 68 | UNION.beyond_window |
-| `uh-video-out` | 108 | UNION.beyond_window |
-| `uh-circuit-out` | 123 | UNION.beyond_window |
-| `uh-student-out` | 67 | UNION.beyond_window |
-| `uh-demand-out` | 85 | UNION.beyond_window |
+| `uh-story-out` | 124 | UNION.beyond_window |
+| `uh-novel-out` | 74 | UNION.beyond_window |
+| `uh-video-out` | 109 | UNION.beyond_window |
+| `uh-circuit-out` | 125 | UNION.beyond_window |
+| `uh-student-out` | 69 | UNION.beyond_window |
+| `uh-demand-out` | 92 | UNION.beyond_window |
 | `asked-priv` | 752 | UNION.asked |
 | `ungraded-priv-ice` | 4 | UNION.asked - observations |
 | `ungraded-priv-vector` | 3 | UNION.asked - observations |
 | `ungraded-priv-long` | 4 | UNION.asked - observations |
-| `uh-a-out` | 6 | UNION.beyond_window |
+| `uh-a-out` | 8 | UNION.beyond_window |
 | `uh-sw-out` | 0 | UNION.beyond_window |
 | `uh-lap-out` | 0 | UNION.beyond_window |
-| `uh-ice2-out` | 151 | UNION.beyond_window |
-| `uh-b-out` | 76 | UNION.beyond_window |
+| `uh-ice2-out` | 153 | UNION.beyond_window |
+| `uh-b-out` | 81 | UNION.beyond_window |
 | `asked-syn` | 2,397 | UNION.asked |
 | `ungraded-syn-ice` | 8 | UNION.asked - observations |
 | `ungraded-syn-vector` | 6 | UNION.asked - observations |
@@ -2575,11 +2575,11 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `uh-s1-out` | 0 | UNION.beyond_window |
 | `uh-s2-out` | 0 | UNION.beyond_window |
 | `uh-s3-out` | 0 | UNION.beyond_window |
-| `uh-s4-out` | 108 | UNION.beyond_window |
+| `uh-s4-out` | 137 | UNION.beyond_window |
 | `uh-s5-out` | 0 | UNION.beyond_window |
 | `uh-s6-out` | 0 | UNION.beyond_window |
 | `uh-s7-out` | 0 | UNION.beyond_window |
-| `uh-s9-out` | 35 | UNION.beyond_window |
+| `uh-s9-out` | 57 | UNION.beyond_window |
 | `ungraded-all-ice` | 15 | UNION.asked - observations |
 | `ungraded-all-vector` | 11 | UNION.asked - observations |
 | `ungraded-all-long` | 28 | UNION.asked - observations |
@@ -3365,112 +3365,112 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `ef-all-graphiti-gapci` | [+41.9, +47.0] | EVIDENCE_FOUND |
 | `ef-all-graphiti-gap10` | +26.9 | EVIDENCE_FOUND |
 | `ef-all-graphiti-gap10ci` | [+24.2, +29.5] | EVIDENCE_FOUND |
-| `ef-realin-n` | 1,120 | EVIDENCE_FOUND |
+| `ef-realin-n` | 1,089 | EVIDENCE_FOUND |
 | `ef-realin-ice` | 90.9 | EVIDENCE_FOUND |
-| `ef-realin-ice-ci` | [88.9, 92.8] | EVIDENCE_FOUND |
-| `ef-realin-ice-top10` | 69.2 | EVIDENCE_FOUND |
+| `ef-realin-ice-ci` | [88.9, 92.7] | EVIDENCE_FOUND |
+| `ef-realin-ice-top10` | 69.7 | EVIDENCE_FOUND |
 | `ef-realin-ice-pieces` | 58 | EVIDENCE_FOUND |
-| `ef-realin-vector` | 77.1 | EVIDENCE_FOUND |
-| `ef-realin-vector-ci` | [73.8, 80.6] | EVIDENCE_FOUND |
-| `ef-realin-vector-top10` | 40.1 | EVIDENCE_FOUND |
+| `ef-realin-vector` | 77.6 | EVIDENCE_FOUND |
+| `ef-realin-vector-ci` | [74.1, 81.1] | EVIDENCE_FOUND |
+| `ef-realin-vector-top10` | 40.4 | EVIDENCE_FOUND |
 | `ef-realin-vector-pieces` | 75 | EVIDENCE_FOUND |
-| `ef-realin-vector-gap` | +13.8 | EVIDENCE_FOUND |
-| `ef-realin-vector-gapci` | [+10.2, +17.0] | EVIDENCE_FOUND |
-| `ef-realin-vector-gap10` | +29.0 | EVIDENCE_FOUND |
-| `ef-realin-vector-gap10ci` | [+24.6, +33.7] | EVIDENCE_FOUND |
-| `ef-realin-ice2k` | 70.0 | EVIDENCE_FOUND |
-| `ef-realin-ice2k-ci` | [66.6, 73.3] | EVIDENCE_FOUND |
-| `ef-realin-ice2k-top10` | 67.6 | EVIDENCE_FOUND |
+| `ef-realin-vector-gap` | +13.2 | EVIDENCE_FOUND |
+| `ef-realin-vector-gapci` | [+9.8, +16.6] | EVIDENCE_FOUND |
+| `ef-realin-vector-gap10` | +29.3 | EVIDENCE_FOUND |
+| `ef-realin-vector-gap10ci` | [+24.7, +33.8] | EVIDENCE_FOUND |
+| `ef-realin-ice2k` | 70.4 | EVIDENCE_FOUND |
+| `ef-realin-ice2k-ci` | [66.9, 73.9] | EVIDENCE_FOUND |
+| `ef-realin-ice2k-top10` | 68.0 | EVIDENCE_FOUND |
 | `ef-realin-ice2k-pieces` | 11 | EVIDENCE_FOUND |
-| `ef-realin-ice2k-gap` | +20.9 | EVIDENCE_FOUND |
-| `ef-realin-ice2k-gapci` | [+17.9, +23.9] | EVIDENCE_FOUND |
+| `ef-realin-ice2k-gap` | +20.5 | EVIDENCE_FOUND |
+| `ef-realin-ice2k-gapci` | [+17.5, +23.7] | EVIDENCE_FOUND |
 | `ef-realin-ice2k-gap10` | +1.6 | EVIDENCE_FOUND |
 | `ef-realin-ice2k-gap10ci` | [-1.1, +4.2] | EVIDENCE_FOUND |
-| `ef-realin-vector2k` | 41.5 | EVIDENCE_FOUND |
-| `ef-realin-vector2k-ci` | [37.6, 46.1] | EVIDENCE_FOUND |
-| `ef-realin-vector2k-top10` | 34.4 | EVIDENCE_FOUND |
+| `ef-realin-vector2k` | 41.9 | EVIDENCE_FOUND |
+| `ef-realin-vector2k-ci` | [37.9, 46.3] | EVIDENCE_FOUND |
+| `ef-realin-vector2k-top10` | 34.9 | EVIDENCE_FOUND |
 | `ef-realin-vector2k-pieces` | 17 | EVIDENCE_FOUND |
-| `ef-realin-vector2k-gap` | +49.4 | EVIDENCE_FOUND |
-| `ef-realin-vector2k-gapci` | [+44.9, +53.3] | EVIDENCE_FOUND |
+| `ef-realin-vector2k-gap` | +48.9 | EVIDENCE_FOUND |
+| `ef-realin-vector2k-gapci` | [+44.7, +53.0] | EVIDENCE_FOUND |
 | `ef-realin-vector2k-gap10` | +34.8 | EVIDENCE_FOUND |
-| `ef-realin-vector2k-gap10ci` | [+30.1, +39.5] | EVIDENCE_FOUND |
-| `ef-realin-mem0` | 54.8 | EVIDENCE_FOUND |
-| `ef-realin-mem0-ci` | [50.9, 58.7] | EVIDENCE_FOUND |
-| `ef-realin-mem0-top10` | 54.8 | EVIDENCE_FOUND |
+| `ef-realin-vector2k-gap10ci` | [+30.1, +39.4] | EVIDENCE_FOUND |
+| `ef-realin-mem0` | 54.7 | EVIDENCE_FOUND |
+| `ef-realin-mem0-ci` | [50.6, 58.8] | EVIDENCE_FOUND |
+| `ef-realin-mem0-top10` | 54.7 | EVIDENCE_FOUND |
 | `ef-realin-mem0-pieces` | 10 | EVIDENCE_FOUND |
 | `ef-realin-mem0-gap` | +36.1 | EVIDENCE_FOUND |
-| `ef-realin-mem0-gapci` | [+32.4, +40.2] | EVIDENCE_FOUND |
-| `ef-realin-mem0-gap10` | +14.3 | EVIDENCE_FOUND |
-| `ef-realin-mem0-gap10ci` | [+10.2, +18.7] | EVIDENCE_FOUND |
-| `ef-realin-amem` | 50.7 | EVIDENCE_FOUND |
-| `ef-realin-amem-ci` | [46.7, 55.0] | EVIDENCE_FOUND |
-| `ef-realin-amem-top10` | 43.9 | EVIDENCE_FOUND |
+| `ef-realin-mem0-gapci` | [+32.2, +40.0] | EVIDENCE_FOUND |
+| `ef-realin-mem0-gap10` | +14.9 | EVIDENCE_FOUND |
+| `ef-realin-mem0-gap10ci` | [+10.5, +19.1] | EVIDENCE_FOUND |
+| `ef-realin-amem` | 50.6 | EVIDENCE_FOUND |
+| `ef-realin-amem-ci` | [46.5, 54.7] | EVIDENCE_FOUND |
+| `ef-realin-amem-top10` | 43.6 | EVIDENCE_FOUND |
 | `ef-realin-amem-pieces` | 16 | EVIDENCE_FOUND |
-| `ef-realin-amem-gap` | +40.2 | EVIDENCE_FOUND |
-| `ef-realin-amem-gapci` | [+36.1, +44.3] | EVIDENCE_FOUND |
-| `ef-realin-amem-gap10` | +25.3 | EVIDENCE_FOUND |
-| `ef-realin-amem-gap10ci` | [+20.7, +29.8] | EVIDENCE_FOUND |
+| `ef-realin-amem-gap` | +40.3 | EVIDENCE_FOUND |
+| `ef-realin-amem-gapci` | [+36.3, +44.4] | EVIDENCE_FOUND |
+| `ef-realin-amem-gap10` | +26.0 | EVIDENCE_FOUND |
+| `ef-realin-amem-gap10ci` | [+21.6, +30.5] | EVIDENCE_FOUND |
 | `ef-realin-graphiti` | 36.8 | EVIDENCE_FOUND |
-| `ef-realin-graphiti-ci` | [33.0, 40.7] | EVIDENCE_FOUND |
+| `ef-realin-graphiti-ci` | [32.9, 40.7] | EVIDENCE_FOUND |
 | `ef-realin-graphiti-top10` | 36.8 | EVIDENCE_FOUND |
 | `ef-realin-graphiti-pieces` | 10 | EVIDENCE_FOUND |
-| `ef-realin-graphiti-gap` | +54.1 | EVIDENCE_FOUND |
-| `ef-realin-graphiti-gapci` | [+49.9, +58.2] | EVIDENCE_FOUND |
-| `ef-realin-graphiti-gap10` | +32.4 | EVIDENCE_FOUND |
-| `ef-realin-graphiti-gap10ci` | [+27.6, +37.2] | EVIDENCE_FOUND |
-| `ef-realout-n` | 804 | EVIDENCE_FOUND |
-| `ef-realout-ice` | 86.9 | EVIDENCE_FOUND |
-| `ef-realout-ice-ci` | [84.0, 89.5] | EVIDENCE_FOUND |
-| `ef-realout-ice-top10` | 57.8 | EVIDENCE_FOUND |
+| `ef-realin-graphiti-gap` | +54.0 | EVIDENCE_FOUND |
+| `ef-realin-graphiti-gapci` | [+50.1, +58.1] | EVIDENCE_FOUND |
+| `ef-realin-graphiti-gap10` | +32.8 | EVIDENCE_FOUND |
+| `ef-realin-graphiti-gap10ci` | [+27.9, +37.5] | EVIDENCE_FOUND |
+| `ef-realout-n` | 835 | EVIDENCE_FOUND |
+| `ef-realout-ice` | 87.1 | EVIDENCE_FOUND |
+| `ef-realout-ice-ci` | [84.3, 89.6] | EVIDENCE_FOUND |
+| `ef-realout-ice-top10` | 57.6 | EVIDENCE_FOUND |
 | `ef-realout-ice-pieces` | 54 | EVIDENCE_FOUND |
-| `ef-realout-vector` | 62.0 | EVIDENCE_FOUND |
-| `ef-realout-vector-ci` | [57.3, 66.6] | EVIDENCE_FOUND |
-| `ef-realout-vector-top10` | 32.2 | EVIDENCE_FOUND |
+| `ef-realout-vector` | 61.9 | EVIDENCE_FOUND |
+| `ef-realout-vector-ci` | [57.6, 66.4] | EVIDENCE_FOUND |
+| `ef-realout-vector-top10` | 32.1 | EVIDENCE_FOUND |
 | `ef-realout-vector-pieces` | 74 | EVIDENCE_FOUND |
-| `ef-realout-vector-gap` | +24.9 | EVIDENCE_FOUND |
-| `ef-realout-vector-gapci` | [+19.5, +30.0] | EVIDENCE_FOUND |
-| `ef-realout-vector-gap10` | +25.6 | EVIDENCE_FOUND |
-| `ef-realout-vector-gap10ci` | [+20.9, +30.5] | EVIDENCE_FOUND |
-| `ef-realout-ice2k` | 62.2 | EVIDENCE_FOUND |
-| `ef-realout-ice2k-ci` | [58.2, 66.3] | EVIDENCE_FOUND |
-| `ef-realout-ice2k-top10` | 58.3 | EVIDENCE_FOUND |
+| `ef-realout-vector-gap` | +25.1 | EVIDENCE_FOUND |
+| `ef-realout-vector-gapci` | [+20.2, +30.0] | EVIDENCE_FOUND |
+| `ef-realout-vector-gap10` | +25.4 | EVIDENCE_FOUND |
+| `ef-realout-vector-gap10ci` | [+20.6, +30.1] | EVIDENCE_FOUND |
+| `ef-realout-ice2k` | 62.0 | EVIDENCE_FOUND |
+| `ef-realout-ice2k-ci` | [57.5, 66.1] | EVIDENCE_FOUND |
+| `ef-realout-ice2k-top10` | 58.1 | EVIDENCE_FOUND |
 | `ef-realout-ice2k-pieces` | 12 | EVIDENCE_FOUND |
-| `ef-realout-ice2k-gap` | +24.7 | EVIDENCE_FOUND |
-| `ef-realout-ice2k-gapci` | [+21.1, +28.3] | EVIDENCE_FOUND |
+| `ef-realout-ice2k-gap` | +25.1 | EVIDENCE_FOUND |
+| `ef-realout-ice2k-gapci` | [+21.7, +28.9] | EVIDENCE_FOUND |
 | `ef-realout-ice2k-gap10` | -0.5 | EVIDENCE_FOUND |
-| `ef-realout-ice2k-gap10ci` | [-3.7, +2.8] | EVIDENCE_FOUND |
-| `ef-realout-vector2k` | 35.3 | EVIDENCE_FOUND |
-| `ef-realout-vector2k-ci` | [30.5, 40.0] | EVIDENCE_FOUND |
-| `ef-realout-vector2k-top10` | 28.4 | EVIDENCE_FOUND |
+| `ef-realout-ice2k-gap10ci` | [-3.6, +2.7] | EVIDENCE_FOUND |
+| `ef-realout-vector2k` | 35.0 | EVIDENCE_FOUND |
+| `ef-realout-vector2k-ci` | [30.7, 39.7] | EVIDENCE_FOUND |
+| `ef-realout-vector2k-top10` | 28.0 | EVIDENCE_FOUND |
 | `ef-realout-vector2k-pieces` | 15 | EVIDENCE_FOUND |
-| `ef-realout-vector2k-gap` | +51.5 | EVIDENCE_FOUND |
-| `ef-realout-vector2k-gapci` | [+46.6, +56.3] | EVIDENCE_FOUND |
-| `ef-realout-vector2k-gap10` | +29.4 | EVIDENCE_FOUND |
-| `ef-realout-vector2k-gap10ci` | [+24.6, +34.1] | EVIDENCE_FOUND |
-| `ef-realout-mem0` | 45.7 | EVIDENCE_FOUND |
-| `ef-realout-mem0-ci` | [41.2, 50.2] | EVIDENCE_FOUND |
-| `ef-realout-mem0-top10` | 45.7 | EVIDENCE_FOUND |
+| `ef-realout-vector2k-gap` | +52.0 | EVIDENCE_FOUND |
+| `ef-realout-vector2k-gapci` | [+47.1, +56.8] | EVIDENCE_FOUND |
+| `ef-realout-vector2k-gap10` | +29.5 | EVIDENCE_FOUND |
+| `ef-realout-vector2k-gap10ci` | [+24.9, +34.3] | EVIDENCE_FOUND |
+| `ef-realout-mem0` | 46.2 | EVIDENCE_FOUND |
+| `ef-realout-mem0-ci` | [41.5, 50.9] | EVIDENCE_FOUND |
+| `ef-realout-mem0-top10` | 46.2 | EVIDENCE_FOUND |
 | `ef-realout-mem0-pieces` | 10 | EVIDENCE_FOUND |
-| `ef-realout-mem0-gap` | +41.1 | EVIDENCE_FOUND |
-| `ef-realout-mem0-gapci` | [+36.2, +45.9] | EVIDENCE_FOUND |
-| `ef-realout-mem0-gap10` | +12.1 | EVIDENCE_FOUND |
-| `ef-realout-mem0-gap10ci` | [+6.8, +17.7] | EVIDENCE_FOUND |
-| `ef-realout-amem` | 47.7 | EVIDENCE_FOUND |
-| `ef-realout-amem-ci` | [43.1, 52.1] | EVIDENCE_FOUND |
-| `ef-realout-amem-top10` | 41.1 | EVIDENCE_FOUND |
+| `ef-realout-mem0-gap` | +40.9 | EVIDENCE_FOUND |
+| `ef-realout-mem0-gapci` | [+36.0, +45.6] | EVIDENCE_FOUND |
+| `ef-realout-mem0-gap10` | +11.4 | EVIDENCE_FOUND |
+| `ef-realout-mem0-gap10ci` | [+6.3, +16.9] | EVIDENCE_FOUND |
+| `ef-realout-amem` | 48.0 | EVIDENCE_FOUND |
+| `ef-realout-amem-ci` | [43.4, 52.8] | EVIDENCE_FOUND |
+| `ef-realout-amem-top10` | 41.5 | EVIDENCE_FOUND |
 | `ef-realout-amem-pieces` | 16 | EVIDENCE_FOUND |
-| `ef-realout-amem-gap` | +39.2 | EVIDENCE_FOUND |
-| `ef-realout-amem-gapci` | [+34.7, +43.9] | EVIDENCE_FOUND |
-| `ef-realout-amem-gap10` | +16.7 | EVIDENCE_FOUND |
-| `ef-realout-amem-gap10ci` | [+11.7, +21.6] | EVIDENCE_FOUND |
-| `ef-realout-graphiti` | 26.3 | EVIDENCE_FOUND |
-| `ef-realout-graphiti-ci` | [22.3, 30.2] | EVIDENCE_FOUND |
-| `ef-realout-graphiti-top10` | 26.3 | EVIDENCE_FOUND |
+| `ef-realout-amem-gap` | +39.1 | EVIDENCE_FOUND |
+| `ef-realout-amem-gapci` | [+34.4, +43.5] | EVIDENCE_FOUND |
+| `ef-realout-amem-gap10` | +16.0 | EVIDENCE_FOUND |
+| `ef-realout-amem-gap10ci` | [+10.9, +21.0] | EVIDENCE_FOUND |
+| `ef-realout-graphiti` | 26.6 | EVIDENCE_FOUND |
+| `ef-realout-graphiti-ci` | [22.9, 30.3] | EVIDENCE_FOUND |
+| `ef-realout-graphiti-top10` | 26.6 | EVIDENCE_FOUND |
 | `ef-realout-graphiti-pieces` | 10 | EVIDENCE_FOUND |
-| `ef-realout-graphiti-gap` | +60.6 | EVIDENCE_FOUND |
-| `ef-realout-graphiti-gapci` | [+56.0, +65.2] | EVIDENCE_FOUND |
-| `ef-realout-graphiti-gap10` | +31.6 | EVIDENCE_FOUND |
-| `ef-realout-graphiti-gap10ci` | [+26.4, +37.2] | EVIDENCE_FOUND |
+| `ef-realout-graphiti-gap` | +60.5 | EVIDENCE_FOUND |
+| `ef-realout-graphiti-gapci` | [+56.2, +64.8] | EVIDENCE_FOUND |
+| `ef-realout-graphiti-gap10` | +31.0 | EVIDENCE_FOUND |
+| `ef-realout-graphiti-gap10ci` | [+25.7, +35.9] | EVIDENCE_FOUND |
 | `rf-six-ice-all` | 68.5 | EVIDENCE_FOUND.right_when_found |
 | `rf-six-ice-all-n` | 1,013 | EVIDENCE_FOUND.right_when_found |
 | `rf-six-ice-part` | 32.9 | EVIDENCE_FOUND.right_when_found |
@@ -4845,17 +4845,17 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `qb-story-agreed` | 5,538 | BREAKDOWNS.building |
 | `qb-story-keptbycode` | 88 | BREAKDOWNS.building |
 | `qb-story-rejectedbycode` | 11 | BREAKDOWNS.building |
-| `qb-story-droppedinreview` | 12 | BREAKDOWNS.building |
+| `qb-story-droppedinreview` | 11 | BREAKDOWNS.building |
 | `qb-novel-entries` | 3,029 | BREAKDOWNS.building |
 | `qb-novel-agreed` | 2,113 | BREAKDOWNS.building |
 | `qb-novel-keptbycode` | 91 | BREAKDOWNS.building |
 | `qb-novel-rejectedbycode` | 6 | BREAKDOWNS.building |
-| `qb-novel-droppedinreview` | 14 | BREAKDOWNS.building |
+| `qb-novel-droppedinreview` | 12 | BREAKDOWNS.building |
 | `qb-video-entries` | 3,543 | BREAKDOWNS.building |
 | `qb-video-agreed` | 2,671 | BREAKDOWNS.building |
 | `qb-video-keptbycode` | 86 | BREAKDOWNS.building |
 | `qb-video-rejectedbycode` | 15 | BREAKDOWNS.building |
-| `qb-video-droppedinreview` | 11 | BREAKDOWNS.building |
+| `qb-video-droppedinreview` | 10 | BREAKDOWNS.building |
 | `qb-circuit-entries` | 3,823 | BREAKDOWNS.building |
 | `qb-circuit-agreed` | 2,754 | BREAKDOWNS.building |
 | `qb-circuit-keptbycode` | 89 | BREAKDOWNS.building |
@@ -4865,12 +4865,12 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `qb-student-agreed` | 4,653 | BREAKDOWNS.building |
 | `qb-student-keptbycode` | 85 | BREAKDOWNS.building |
 | `qb-student-rejectedbycode` | 17 | BREAKDOWNS.building |
-| `qb-student-droppedinreview` | 23 | BREAKDOWNS.building |
+| `qb-student-droppedinreview` | 21 | BREAKDOWNS.building |
 | `qb-demand-entries` | 1,122 | BREAKDOWNS.building |
 | `qb-demand-agreed` | 893 | BREAKDOWNS.building |
 | `qb-demand-keptbycode` | 87 | BREAKDOWNS.building |
 | `qb-demand-rejectedbycode` | 17 | BREAKDOWNS.building |
-| `qb-demand-droppedinreview` | 19 | BREAKDOWNS.building |
+| `qb-demand-droppedinreview` | 16 | BREAKDOWNS.building |
 | `qb-a-entries` | 3,275 | BREAKDOWNS.building |
 | `qb-a-agreed` | 2,192 | BREAKDOWNS.building |
 | `qb-a-keptbycode` | 76 | BREAKDOWNS.building |
@@ -4891,8 +4891,8 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `qb-ice2-keptbycode` | 92 | BREAKDOWNS.building |
 | `qb-ice2-rejectedbycode` | 20 | BREAKDOWNS.building |
 | `qb-ice2-droppedinreview` | 16 | BREAKDOWNS.building |
-| `qb-b-entries` | -- | BREAKDOWNS.building |
-| `qb-b-agreed` | -- | BREAKDOWNS.building |
+| `qb-b-entries` | 8,513 | BREAKDOWNS.building |
+| `qb-b-agreed` | 6,927 | BREAKDOWNS.building |
 | `qb-b-keptbycode` | 181 | BREAKDOWNS.building |
 | `qb-b-rejectedbycode` | 47 | BREAKDOWNS.building |
 | `qb-b-droppedinreview` | 18 | BREAKDOWNS.building |
@@ -5529,15 +5529,15 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `ww-real-vector-lostthere` | 20 | WHY_WRONG |
 | `ww-real-vector-lostfell` | 9 | WHY_WRONG |
 | `ww-real-long-n` | 1,036 | WHY_WRONG |
-| `ww-real-long-all` | 33 | WHY_WRONG |
-| `ww-real-long-part` | 0 | WHY_WRONG |
-| `ww-real-long-none` | 67 | WHY_WRONG |
+| `ww-real-long-all` | 31 | WHY_WRONG |
+| `ww-real-long-part` | 12 | WHY_WRONG |
+| `ww-real-long-none` | 57 | WHY_WRONG |
 | `ww-real-long-old` | 40 | WHY_WRONG |
 | `ww-real-long-oldasks` | 212 | WHY_WRONG |
-| `ww-real-long-oldthere` | 28 | WHY_WRONG |
+| `ww-real-long-oldthere` | 27 | WHY_WRONG |
 | `ww-real-long-lost` | 171 | WHY_WRONG |
-| `ww-real-long-lostthere` | 18 | WHY_WRONG |
-| `ww-real-long-lostfell` | 134 | WHY_WRONG |
+| `ww-real-long-lostthere` | 10 | WHY_WRONG |
+| `ww-real-long-lostfell` | 145 | WHY_WRONG |
 | `ww-real-mem0-n` | 265 | WHY_WRONG |
 | `ww-real-mem0-all` | 34 | WHY_WRONG |
 | `ww-real-mem0-part` | 29 | WHY_WRONG |
@@ -5559,24 +5559,60 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `ww-real-graphiti-old` | 7 | WHY_WRONG |
 | `ww-real-graphiti-oldasks` | 31 | WHY_WRONG |
 | `ww-real-graphiti-oldthere` | 3 | WHY_WRONG |
-| `ly-real-ice-asks` | 70 | WHY_WRONG.layers |
-| `ly-real-ice-both` | 51 | WHY_WRONG.layers |
-| `ly-real-ice-both-old` | 10 | WHY_WRONG.layers |
-| `ly-real-ice-new` | 10 | WHY_WRONG.layers |
-| `ly-real-ice-new-old` | 3 | WHY_WRONG.layers |
-| `ly-real-ice-old` | 4 | WHY_WRONG.layers |
-| `ly-real-ice-old-old` | 2 | WHY_WRONG.layers |
-| `ly-real-ice-neither` | 5 | WHY_WRONG.layers |
+| `ly-real-ice-asks` | 212 | WHY_WRONG.layers |
+| `ly-real-ice-both` | 177 | WHY_WRONG.layers |
+| `ly-real-ice-both-old` | 53 | WHY_WRONG.layers |
+| `ly-real-ice-new` | 18 | WHY_WRONG.layers |
+| `ly-real-ice-new-old` | 4 | WHY_WRONG.layers |
+| `ly-real-ice-old` | 7 | WHY_WRONG.layers |
+| `ly-real-ice-old-old` | 4 | WHY_WRONG.layers |
+| `ly-real-ice-neither` | 10 | WHY_WRONG.layers |
 | `ly-real-ice-neither-old` | 0 | WHY_WRONG.layers |
-| `ly-real-vector-asks` | 70 | WHY_WRONG.layers |
-| `ly-real-vector-both` | 28 | WHY_WRONG.layers |
-| `ly-real-vector-both-old` | 5 | WHY_WRONG.layers |
-| `ly-real-vector-new` | 12 | WHY_WRONG.layers |
+| `ly-real-vector-asks` | 212 | WHY_WRONG.layers |
+| `ly-real-vector-both` | 131 | WHY_WRONG.layers |
+| `ly-real-vector-both-old` | 26 | WHY_WRONG.layers |
+| `ly-real-vector-new` | 25 | WHY_WRONG.layers |
 | `ly-real-vector-new-old` | 2 | WHY_WRONG.layers |
-| `ly-real-vector-old` | 13 | WHY_WRONG.layers |
-| `ly-real-vector-old-old` | 5 | WHY_WRONG.layers |
-| `ly-real-vector-neither` | 17 | WHY_WRONG.layers |
-| `ly-real-vector-neither-old` | 3 | WHY_WRONG.layers |
+| `ly-real-vector-old` | 25 | WHY_WRONG.layers |
+| `ly-real-vector-old-old` | 11 | WHY_WRONG.layers |
+| `ly-real-vector-neither` | 31 | WHY_WRONG.layers |
+| `ly-real-vector-neither-old` | 7 | WHY_WRONG.layers |
+| `ly-real-mem0-asks` | 31 | WHY_WRONG.layers |
+| `ly-real-mem0-both` | 9 | WHY_WRONG.layers |
+| `ly-real-mem0-both-old` | 3 | WHY_WRONG.layers |
+| `ly-real-mem0-new` | 10 | WHY_WRONG.layers |
+| `ly-real-mem0-new-old` | 1 | WHY_WRONG.layers |
+| `ly-real-mem0-old` | 1 | WHY_WRONG.layers |
+| `ly-real-mem0-old-old` | 1 | WHY_WRONG.layers |
+| `ly-real-mem0-neither` | 11 | WHY_WRONG.layers |
+| `ly-real-mem0-neither-old` | 3 | WHY_WRONG.layers |
+| `ly-real-amem-asks` | 31 | WHY_WRONG.layers |
+| `ly-real-amem-both` | 10 | WHY_WRONG.layers |
+| `ly-real-amem-both-old` | 0 | WHY_WRONG.layers |
+| `ly-real-amem-new` | 7 | WHY_WRONG.layers |
+| `ly-real-amem-new-old` | 1 | WHY_WRONG.layers |
+| `ly-real-amem-old` | 4 | WHY_WRONG.layers |
+| `ly-real-amem-old-old` | 2 | WHY_WRONG.layers |
+| `ly-real-amem-neither` | 10 | WHY_WRONG.layers |
+| `ly-real-amem-neither-old` | 0 | WHY_WRONG.layers |
+| `ly-real-graphiti-asks` | 31 | WHY_WRONG.layers |
+| `ly-real-graphiti-both` | 6 | WHY_WRONG.layers |
+| `ly-real-graphiti-both-old` | 3 | WHY_WRONG.layers |
+| `ly-real-graphiti-new` | 10 | WHY_WRONG.layers |
+| `ly-real-graphiti-new-old` | 1 | WHY_WRONG.layers |
+| `ly-real-graphiti-old` | 3 | WHY_WRONG.layers |
+| `ly-real-graphiti-old-old` | 2 | WHY_WRONG.layers |
+| `ly-real-graphiti-neither` | 12 | WHY_WRONG.layers |
+| `ly-real-graphiti-neither-old` | 1 | WHY_WRONG.layers |
+| `ly-real-long-asks` | 212 | WHY_WRONG.layers |
+| `ly-real-long-both` | 117 | WHY_WRONG.layers |
+| `ly-real-long-both-old` | 21 | WHY_WRONG.layers |
+| `ly-real-long-new` | 33 | WHY_WRONG.layers |
+| `ly-real-long-new-old` | 6 | WHY_WRONG.layers |
+| `ly-real-long-old` | 1 | WHY_WRONG.layers |
+| `ly-real-long-old-old` | 0 | WHY_WRONG.layers |
+| `ly-real-long-neither` | 61 | WHY_WRONG.layers |
+| `ly-real-long-neither-old` | 13 | WHY_WRONG.layers |
 | `ww-six-ice-n` | 470 | WHY_WRONG |
 | `ww-six-ice-all` | 68 | WHY_WRONG |
 | `ww-six-ice-part` | 21 | WHY_WRONG |
@@ -5598,33 +5634,42 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `ww-six-vector-lostthere` | 14 | WHY_WRONG |
 | `ww-six-vector-lostfell` | 2 | WHY_WRONG |
 | `ww-six-long-n` | 696 | WHY_WRONG |
-| `ww-six-long-all` | 30 | WHY_WRONG |
-| `ww-six-long-part` | 0 | WHY_WRONG |
-| `ww-six-long-none` | 70 | WHY_WRONG |
+| `ww-six-long-all` | 28 | WHY_WRONG |
+| `ww-six-long-part` | 12 | WHY_WRONG |
+| `ww-six-long-none` | 60 | WHY_WRONG |
 | `ww-six-long-old` | 28 | WHY_WRONG |
 | `ww-six-long-oldasks` | 122 | WHY_WRONG |
-| `ww-six-long-oldthere` | 22 | WHY_WRONG |
+| `ww-six-long-oldthere` | 21 | WHY_WRONG |
 | `ww-six-long-lost` | 117 | WHY_WRONG |
-| `ww-six-long-lostthere` | 9 | WHY_WRONG |
-| `ww-six-long-lostfell` | 97 | WHY_WRONG |
-| `ly-six-ice-asks` | 26 | WHY_WRONG.layers |
-| `ly-six-ice-both` | 15 | WHY_WRONG.layers |
-| `ly-six-ice-both-old` | 4 | WHY_WRONG.layers |
-| `ly-six-ice-new` | 6 | WHY_WRONG.layers |
-| `ly-six-ice-new-old` | 1 | WHY_WRONG.layers |
-| `ly-six-ice-old` | 0 | WHY_WRONG.layers |
-| `ly-six-ice-old-old` | 0 | WHY_WRONG.layers |
-| `ly-six-ice-neither` | 5 | WHY_WRONG.layers |
+| `ww-six-long-lostthere` | 4 | WHY_WRONG |
+| `ww-six-long-lostfell` | 103 | WHY_WRONG |
+| `ly-six-ice-asks` | 122 | WHY_WRONG.layers |
+| `ly-six-ice-both` | 100 | WHY_WRONG.layers |
+| `ly-six-ice-both-old` | 42 | WHY_WRONG.layers |
+| `ly-six-ice-new` | 12 | WHY_WRONG.layers |
+| `ly-six-ice-new-old` | 2 | WHY_WRONG.layers |
+| `ly-six-ice-old` | 3 | WHY_WRONG.layers |
+| `ly-six-ice-old-old` | 2 | WHY_WRONG.layers |
+| `ly-six-ice-neither` | 7 | WHY_WRONG.layers |
 | `ly-six-ice-neither-old` | 0 | WHY_WRONG.layers |
-| `ly-six-vector-asks` | 26 | WHY_WRONG.layers |
-| `ly-six-vector-both` | 10 | WHY_WRONG.layers |
-| `ly-six-vector-both-old` | 1 | WHY_WRONG.layers |
-| `ly-six-vector-new` | 4 | WHY_WRONG.layers |
+| `ly-six-vector-asks` | 122 | WHY_WRONG.layers |
+| `ly-six-vector-both` | 77 | WHY_WRONG.layers |
+| `ly-six-vector-both-old` | 21 | WHY_WRONG.layers |
+| `ly-six-vector-new` | 10 | WHY_WRONG.layers |
 | `ly-six-vector-new-old` | 2 | WHY_WRONG.layers |
-| `ly-six-vector-old` | 6 | WHY_WRONG.layers |
-| `ly-six-vector-old-old` | 2 | WHY_WRONG.layers |
-| `ly-six-vector-neither` | 6 | WHY_WRONG.layers |
-| `ly-six-vector-neither-old` | 0 | WHY_WRONG.layers |
+| `ly-six-vector-old` | 17 | WHY_WRONG.layers |
+| `ly-six-vector-old-old` | 7 | WHY_WRONG.layers |
+| `ly-six-vector-neither` | 18 | WHY_WRONG.layers |
+| `ly-six-vector-neither-old` | 4 | WHY_WRONG.layers |
+| `ly-six-long-asks` | 122 | WHY_WRONG.layers |
+| `ly-six-long-both` | 65 | WHY_WRONG.layers |
+| `ly-six-long-both-old` | 19 | WHY_WRONG.layers |
+| `ly-six-long-new` | 14 | WHY_WRONG.layers |
+| `ly-six-long-new-old` | 2 | WHY_WRONG.layers |
+| `ly-six-long-old` | 1 | WHY_WRONG.layers |
+| `ly-six-long-old-old` | 0 | WHY_WRONG.layers |
+| `ly-six-long-neither` | 42 | WHY_WRONG.layers |
+| `ly-six-long-neither-old` | 7 | WHY_WRONG.layers |
 | `ww-priv-ice-n` | 243 | WHY_WRONG |
 | `ww-priv-ice-all` | 56 | WHY_WRONG |
 | `ww-priv-ice-part` | 31 | WHY_WRONG |
@@ -5646,15 +5691,15 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `ww-priv-vector-lostthere` | 6 | WHY_WRONG |
 | `ww-priv-vector-lostfell` | 7 | WHY_WRONG |
 | `ww-priv-long-n` | 340 | WHY_WRONG |
-| `ww-priv-long-all` | 39 | WHY_WRONG |
-| `ww-priv-long-part` | 0 | WHY_WRONG |
-| `ww-priv-long-none` | 61 | WHY_WRONG |
+| `ww-priv-long-all` | 37 | WHY_WRONG |
+| `ww-priv-long-part` | 10 | WHY_WRONG |
+| `ww-priv-long-none` | 53 | WHY_WRONG |
 | `ww-priv-long-old` | 12 | WHY_WRONG |
 | `ww-priv-long-oldasks` | 90 | WHY_WRONG |
 | `ww-priv-long-oldthere` | 6 | WHY_WRONG |
 | `ww-priv-long-lost` | 54 | WHY_WRONG |
-| `ww-priv-long-lostthere` | 9 | WHY_WRONG |
-| `ww-priv-long-lostfell` | 37 | WHY_WRONG |
+| `ww-priv-long-lostthere` | 6 | WHY_WRONG |
+| `ww-priv-long-lostfell` | 42 | WHY_WRONG |
 | `ww-priv-mem0-n` | 565 | WHY_WRONG |
 | `ww-priv-mem0-all` | 35 | WHY_WRONG |
 | `ww-priv-mem0-part` | 27 | WHY_WRONG |
@@ -5679,24 +5724,60 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `ww-priv-graphiti-old` | 7 | WHY_WRONG |
 | `ww-priv-graphiti-oldasks` | 31 | WHY_WRONG |
 | `ww-priv-graphiti-oldthere` | 3 | WHY_WRONG |
-| `ly-priv-ice-asks` | 44 | WHY_WRONG.layers |
-| `ly-priv-ice-both` | 36 | WHY_WRONG.layers |
-| `ly-priv-ice-both-old` | 6 | WHY_WRONG.layers |
-| `ly-priv-ice-new` | 4 | WHY_WRONG.layers |
+| `ly-priv-ice-asks` | 90 | WHY_WRONG.layers |
+| `ly-priv-ice-both` | 77 | WHY_WRONG.layers |
+| `ly-priv-ice-both-old` | 11 | WHY_WRONG.layers |
+| `ly-priv-ice-new` | 6 | WHY_WRONG.layers |
 | `ly-priv-ice-new-old` | 2 | WHY_WRONG.layers |
 | `ly-priv-ice-old` | 4 | WHY_WRONG.layers |
 | `ly-priv-ice-old-old` | 2 | WHY_WRONG.layers |
-| `ly-priv-ice-neither` | 0 | WHY_WRONG.layers |
+| `ly-priv-ice-neither` | 3 | WHY_WRONG.layers |
 | `ly-priv-ice-neither-old` | 0 | WHY_WRONG.layers |
-| `ly-priv-vector-asks` | 44 | WHY_WRONG.layers |
-| `ly-priv-vector-both` | 18 | WHY_WRONG.layers |
-| `ly-priv-vector-both-old` | 4 | WHY_WRONG.layers |
-| `ly-priv-vector-new` | 8 | WHY_WRONG.layers |
+| `ly-priv-vector-asks` | 90 | WHY_WRONG.layers |
+| `ly-priv-vector-both` | 54 | WHY_WRONG.layers |
+| `ly-priv-vector-both-old` | 5 | WHY_WRONG.layers |
+| `ly-priv-vector-new` | 15 | WHY_WRONG.layers |
 | `ly-priv-vector-new-old` | 0 | WHY_WRONG.layers |
-| `ly-priv-vector-old` | 7 | WHY_WRONG.layers |
-| `ly-priv-vector-old-old` | 3 | WHY_WRONG.layers |
-| `ly-priv-vector-neither` | 11 | WHY_WRONG.layers |
+| `ly-priv-vector-old` | 8 | WHY_WRONG.layers |
+| `ly-priv-vector-old-old` | 4 | WHY_WRONG.layers |
+| `ly-priv-vector-neither` | 13 | WHY_WRONG.layers |
 | `ly-priv-vector-neither-old` | 3 | WHY_WRONG.layers |
+| `ly-priv-mem0-asks` | 90 | WHY_WRONG.layers |
+| `ly-priv-mem0-both` | 32 | WHY_WRONG.layers |
+| `ly-priv-mem0-both-old` | 7 | WHY_WRONG.layers |
+| `ly-priv-mem0-new` | 24 | WHY_WRONG.layers |
+| `ly-priv-mem0-new-old` | 3 | WHY_WRONG.layers |
+| `ly-priv-mem0-old` | 4 | WHY_WRONG.layers |
+| `ly-priv-mem0-old-old` | 3 | WHY_WRONG.layers |
+| `ly-priv-mem0-neither` | 30 | WHY_WRONG.layers |
+| `ly-priv-mem0-neither-old` | 8 | WHY_WRONG.layers |
+| `ly-priv-amem-asks` | 31 | WHY_WRONG.layers |
+| `ly-priv-amem-both` | 10 | WHY_WRONG.layers |
+| `ly-priv-amem-both-old` | 0 | WHY_WRONG.layers |
+| `ly-priv-amem-new` | 7 | WHY_WRONG.layers |
+| `ly-priv-amem-new-old` | 1 | WHY_WRONG.layers |
+| `ly-priv-amem-old` | 4 | WHY_WRONG.layers |
+| `ly-priv-amem-old-old` | 2 | WHY_WRONG.layers |
+| `ly-priv-amem-neither` | 10 | WHY_WRONG.layers |
+| `ly-priv-amem-neither-old` | 0 | WHY_WRONG.layers |
+| `ly-priv-graphiti-asks` | 31 | WHY_WRONG.layers |
+| `ly-priv-graphiti-both` | 6 | WHY_WRONG.layers |
+| `ly-priv-graphiti-both-old` | 3 | WHY_WRONG.layers |
+| `ly-priv-graphiti-new` | 10 | WHY_WRONG.layers |
+| `ly-priv-graphiti-new-old` | 1 | WHY_WRONG.layers |
+| `ly-priv-graphiti-old` | 3 | WHY_WRONG.layers |
+| `ly-priv-graphiti-old-old` | 2 | WHY_WRONG.layers |
+| `ly-priv-graphiti-neither` | 12 | WHY_WRONG.layers |
+| `ly-priv-graphiti-neither-old` | 1 | WHY_WRONG.layers |
+| `ly-priv-long-asks` | 90 | WHY_WRONG.layers |
+| `ly-priv-long-both` | 52 | WHY_WRONG.layers |
+| `ly-priv-long-both-old` | 2 | WHY_WRONG.layers |
+| `ly-priv-long-new` | 19 | WHY_WRONG.layers |
+| `ly-priv-long-new-old` | 4 | WHY_WRONG.layers |
+| `ly-priv-long-old` | 0 | WHY_WRONG.layers |
+| `ly-priv-long-old-old` | 0 | WHY_WRONG.layers |
+| `ly-priv-long-neither` | 19 | WHY_WRONG.layers |
+| `ly-priv-long-neither-old` | 6 | WHY_WRONG.layers |
 | `ww-syn-ice-n` | 191 | WHY_WRONG |
 | `ww-syn-ice-all` | 70 | WHY_WRONG |
 | `ww-syn-ice-part` | 0 | WHY_WRONG |
@@ -5718,15 +5799,15 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `ww-syn-vector-lostthere` | 20 | WHY_WRONG |
 | `ww-syn-vector-lostfell` | 2 | WHY_WRONG |
 | `ww-syn-long-n` | 287 | WHY_WRONG |
-| `ww-syn-long-all` | 55 | WHY_WRONG |
+| `ww-syn-long-all` | 39 | WHY_WRONG |
 | `ww-syn-long-part` | 0 | WHY_WRONG |
-| `ww-syn-long-none` | 45 | WHY_WRONG |
+| `ww-syn-long-none` | 61 | WHY_WRONG |
 | `ww-syn-long-old` | 7 | WHY_WRONG |
 | `ww-syn-long-oldasks` | 413 | WHY_WRONG |
 | `ww-syn-long-oldthere` | 7 | WHY_WRONG |
 | `ww-syn-long-lost` | 95 | WHY_WRONG |
-| `ww-syn-long-lostthere` | 48 | WHY_WRONG |
-| `ww-syn-long-lostfell` | 46 | WHY_WRONG |
+| `ww-syn-long-lostthere` | 12 | WHY_WRONG |
+| `ww-syn-long-lostfell` | 82 | WHY_WRONG |
 | `ww-syn-mem0-n` | 202 | WHY_WRONG |
 | `ww-syn-mem0-all` | 39 | WHY_WRONG |
 | `ww-syn-mem0-part` | 0 | WHY_WRONG |
@@ -5766,8 +5847,280 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `ly-syn-vector-old-old` | 0 | WHY_WRONG.layers |
 | `ly-syn-vector-neither` | 1 | WHY_WRONG.layers |
 | `ly-syn-vector-neither-old` | 0 | WHY_WRONG.layers |
+| `ly-syn-mem0-asks` | 157 | WHY_WRONG.layers |
+| `ly-syn-mem0-both` | 55 | WHY_WRONG.layers |
+| `ly-syn-mem0-both-old` | 2 | WHY_WRONG.layers |
+| `ly-syn-mem0-new` | 33 | WHY_WRONG.layers |
+| `ly-syn-mem0-new-old` | 1 | WHY_WRONG.layers |
+| `ly-syn-mem0-old` | 30 | WHY_WRONG.layers |
+| `ly-syn-mem0-old-old` | 11 | WHY_WRONG.layers |
+| `ly-syn-mem0-neither` | 39 | WHY_WRONG.layers |
+| `ly-syn-mem0-neither-old` | 8 | WHY_WRONG.layers |
+| `ly-syn-amem-asks` | 157 | WHY_WRONG.layers |
+| `ly-syn-amem-both` | 70 | WHY_WRONG.layers |
+| `ly-syn-amem-both-old` | 1 | WHY_WRONG.layers |
+| `ly-syn-amem-new` | 24 | WHY_WRONG.layers |
+| `ly-syn-amem-new-old` | 0 | WHY_WRONG.layers |
+| `ly-syn-amem-old` | 34 | WHY_WRONG.layers |
+| `ly-syn-amem-old-old` | 12 | WHY_WRONG.layers |
+| `ly-syn-amem-neither` | 29 | WHY_WRONG.layers |
+| `ly-syn-amem-neither-old` | 6 | WHY_WRONG.layers |
+| `ly-syn-graphiti-asks` | 157 | WHY_WRONG.layers |
+| `ly-syn-graphiti-both` | 61 | WHY_WRONG.layers |
+| `ly-syn-graphiti-both-old` | 2 | WHY_WRONG.layers |
+| `ly-syn-graphiti-new` | 27 | WHY_WRONG.layers |
+| `ly-syn-graphiti-new-old` | 1 | WHY_WRONG.layers |
+| `ly-syn-graphiti-old` | 37 | WHY_WRONG.layers |
+| `ly-syn-graphiti-old-old` | 6 | WHY_WRONG.layers |
+| `ly-syn-graphiti-neither` | 32 | WHY_WRONG.layers |
+| `ly-syn-graphiti-neither-old` | 2 | WHY_WRONG.layers |
+| `ly-syn-long-asks` | 413 | WHY_WRONG.layers |
+| `ly-syn-long-both` | 398 | WHY_WRONG.layers |
+| `ly-syn-long-both-old` | 7 | WHY_WRONG.layers |
+| `ly-syn-long-new` | 15 | WHY_WRONG.layers |
+| `ly-syn-long-new-old` | 0 | WHY_WRONG.layers |
+| `ly-syn-long-old` | 0 | WHY_WRONG.layers |
+| `ly-syn-long-old-old` | 0 | WHY_WRONG.layers |
+| `ly-syn-long-neither` | 0 | WHY_WRONG.layers |
+| `ly-syn-long-neither-old` | 0 | WHY_WRONG.layers |
+| `ly-real-three-old` | 147 | WHY_WRONG.layers |
+| `ly-real-three-both-old` | 100 | WHY_WRONG.layers |
+| `ly-real-ice-given-questions` | 34 | WHY_WRONG.layers |
+| `ly-real-ice-given-histories` | 9 | WHY_WRONG.layers |
+| `ly-real-ice-given-questionsboth` | 28 | WHY_WRONG.layers |
+| `ly-real-vector-given-questions` | 27 | WHY_WRONG.layers |
+| `ly-real-vector-given-histories` | 8 | WHY_WRONG.layers |
+| `ly-real-vector-given-questionsboth` | 15 | WHY_WRONG.layers |
+| `ly-real-long-given-questions` | 22 | WHY_WRONG.layers |
+| `ly-real-long-given-histories` | 8 | WHY_WRONG.layers |
+| `ly-real-long-given-questionsboth` | 14 | WHY_WRONG.layers |
+| `ly-six-three-old` | 108 | WHY_WRONG.layers |
+| `ly-six-three-both-old` | 82 | WHY_WRONG.layers |
+| `ly-six-ice-given-questions` | 24 | WHY_WRONG.layers |
+| `ly-six-ice-given-histories` | 6 | WHY_WRONG.layers |
+| `ly-six-ice-given-questionsboth` | 21 | WHY_WRONG.layers |
+| `ly-six-vector-given-questions` | 16 | WHY_WRONG.layers |
+| `ly-six-vector-given-histories` | 5 | WHY_WRONG.layers |
+| `ly-six-vector-given-questionsboth` | 10 | WHY_WRONG.layers |
+| `ly-six-long-given-questions` | 14 | WHY_WRONG.layers |
+| `ly-six-long-given-histories` | 6 | WHY_WRONG.layers |
+| `ly-six-long-given-questionsboth` | 12 | WHY_WRONG.layers |
+| `ly-syn-three-old` | 32 | WHY_WRONG.layers |
+| `ly-syn-three-both-old` | 28 | WHY_WRONG.layers |
+| `ly-syn-ice-given-questions` | 10 | WHY_WRONG.layers |
+| `ly-syn-ice-given-histories` | 7 | WHY_WRONG.layers |
+| `ly-syn-ice-given-questionsboth` | 8 | WHY_WRONG.layers |
+| `ly-syn-vector-given-questions` | 8 | WHY_WRONG.layers |
+| `ly-syn-vector-given-histories` | 5 | WHY_WRONG.layers |
+| `ly-syn-vector-given-questionsboth` | 7 | WHY_WRONG.layers |
+| `ly-syn-long-given-questions` | 7 | WHY_WRONG.layers |
+| `ly-syn-long-given-histories` | 6 | WHY_WRONG.layers |
+| `ly-syn-long-given-questionsboth` | 7 | WHY_WRONG.layers |
+| `fk-priv-n` | 315 | FOUND_KEPT_READ |
+| `fk-priv-changed` | 31 | FOUND_KEPT_READ |
+| `fk-priv-ice-found` | 90.6 | FOUND_KEPT_READ |
+| `fk-priv-ice-right-n` | 315 | FOUND_KEPT_READ |
+| `fk-priv-ice-right` | 65.4 | FOUND_KEPT_READ |
+| `fk-priv-ice-right-ci` | [59.0, 71.3] | FOUND_KEPT_READ |
+| `fk-priv-ice-rightall-n` | 263 | FOUND_KEPT_READ |
+| `fk-priv-ice-rightall` | 76.0 | FOUND_KEPT_READ |
+| `fk-priv-ice-rightall-ci` | [69.9, 82.0] | FOUND_KEPT_READ |
+| `fk-priv-ice-rightnone-n` | 11 | FOUND_KEPT_READ |
+| `fk-priv-ice-rightnone` | 0.0 | FOUND_KEPT_READ |
+| `fk-priv-ice-rightnone-ci` | [0.0, 0.0] | FOUND_KEPT_READ |
+| `fk-priv-ice-old` | 6 | FOUND_KEPT_READ |
+| `fk-priv-ice-oldthere` | 6 | FOUND_KEPT_READ |
+| `fk-priv-vector-found` | 75.5 | FOUND_KEPT_READ |
+| `fk-priv-vector-right-n` | 315 | FOUND_KEPT_READ |
+| `fk-priv-vector-right` | 51.7 | FOUND_KEPT_READ |
+| `fk-priv-vector-right-ci` | [45.0, 58.4] | FOUND_KEPT_READ |
+| `fk-priv-vector-rightall-n` | 215 | FOUND_KEPT_READ |
+| `fk-priv-vector-rightall` | 67.4 | FOUND_KEPT_READ |
+| `fk-priv-vector-rightall-ci` | [59.8, 74.8] | FOUND_KEPT_READ |
+| `fk-priv-vector-rightnone-n` | 53 | FOUND_KEPT_READ |
+| `fk-priv-vector-rightnone` | 20.8 | FOUND_KEPT_READ |
+| `fk-priv-vector-rightnone-ci` | [10.2, 32.6] | FOUND_KEPT_READ |
+| `fk-priv-vector-old` | 3 | FOUND_KEPT_READ |
+| `fk-priv-vector-oldthere` | 1 | FOUND_KEPT_READ |
+| `fk-priv-long-found` | 84.5 | FOUND_KEPT_READ |
+| `fk-priv-long-right-n` | 315 | FOUND_KEPT_READ |
+| `fk-priv-long-right` | 58.7 | FOUND_KEPT_READ |
+| `fk-priv-long-right-ci` | [52.5, 65.0] | FOUND_KEPT_READ |
+| `fk-priv-long-rightall-n` | 254 | FOUND_KEPT_READ |
+| `fk-priv-long-rightall` | 70.1 | FOUND_KEPT_READ |
+| `fk-priv-long-rightall-ci` | [63.3, 76.5] | FOUND_KEPT_READ |
+| `fk-priv-long-rightnone-n` | 36 | FOUND_KEPT_READ |
+| `fk-priv-long-rightnone` | 13.9 | FOUND_KEPT_READ |
+| `fk-priv-long-rightnone-ci` | [3.0, 25.0] | FOUND_KEPT_READ |
+| `fk-priv-long-old` | 1 | FOUND_KEPT_READ |
+| `fk-priv-long-oldthere` | 1 | FOUND_KEPT_READ |
+| `fk-priv-mem0-found` | 52.3 | FOUND_KEPT_READ |
+| `fk-priv-mem0-right-n` | 315 | FOUND_KEPT_READ |
+| `fk-priv-mem0-right` | 18.1 | FOUND_KEPT_READ |
+| `fk-priv-mem0-right-ci` | [13.2, 23.4] | FOUND_KEPT_READ |
+| `fk-priv-mem0-rightall-n` | 126 | FOUND_KEPT_READ |
+| `fk-priv-mem0-rightall` | 29.4 | FOUND_KEPT_READ |
+| `fk-priv-mem0-rightall-ci` | [20.7, 38.1] | FOUND_KEPT_READ |
+| `fk-priv-mem0-rightnone-n` | 111 | FOUND_KEPT_READ |
+| `fk-priv-mem0-rightnone` | 14.4 | FOUND_KEPT_READ |
+| `fk-priv-mem0-rightnone-ci` | [6.6, 23.1] | FOUND_KEPT_READ |
+| `fk-priv-mem0-old` | 8 | FOUND_KEPT_READ |
+| `fk-priv-mem0-oldthere` | 4 | FOUND_KEPT_READ |
+| `fk-priv-amem-found` | 50.1 | FOUND_KEPT_READ |
+| `fk-priv-amem-right-n` | 315 | FOUND_KEPT_READ |
+| `fk-priv-amem-right` | 40.9 | FOUND_KEPT_READ |
+| `fk-priv-amem-right-ci` | [34.4, 47.4] | FOUND_KEPT_READ |
+| `fk-priv-amem-rightall-n` | 127 | FOUND_KEPT_READ |
+| `fk-priv-amem-rightall` | 79.5 | FOUND_KEPT_READ |
+| `fk-priv-amem-rightall-ci` | [71.9, 86.7] | FOUND_KEPT_READ |
+| `fk-priv-amem-rightnone-n` | 126 | FOUND_KEPT_READ |
+| `fk-priv-amem-rightnone` | 13.5 | FOUND_KEPT_READ |
+| `fk-priv-amem-rightnone-ci` | [6.8, 20.5] | FOUND_KEPT_READ |
+| `fk-priv-amem-old` | 3 | FOUND_KEPT_READ |
+| `fk-priv-amem-oldthere` | 1 | FOUND_KEPT_READ |
+| `fk-priv-graphiti-found` | 43.4 | FOUND_KEPT_READ |
+| `fk-priv-graphiti-right-n` | 315 | FOUND_KEPT_READ |
+| `fk-priv-graphiti-right` | 9.2 | FOUND_KEPT_READ |
+| `fk-priv-graphiti-right-ci` | [5.8, 13.1] | FOUND_KEPT_READ |
+| `fk-priv-graphiti-rightall-n` | 111 | FOUND_KEPT_READ |
+| `fk-priv-graphiti-rightall` | 12.6 | FOUND_KEPT_READ |
+| `fk-priv-graphiti-rightall-ci` | [5.2, 20.7] | FOUND_KEPT_READ |
+| `fk-priv-graphiti-rightnone-n` | 149 | FOUND_KEPT_READ |
+| `fk-priv-graphiti-rightnone` | 7.4 | FOUND_KEPT_READ |
+| `fk-priv-graphiti-rightnone-ci` | [3.3, 12.1] | FOUND_KEPT_READ |
+| `fk-priv-graphiti-old` | 7 | FOUND_KEPT_READ |
+| `fk-priv-graphiti-oldthere` | 4 | FOUND_KEPT_READ |
+| `fk-priv-raw-old` | 10 | FOUND_KEPT_READ |
+| `fk-priv-raw-oldthere` | 8 | FOUND_KEPT_READ |
+| `fk-priv-kept-old` | 18 | FOUND_KEPT_READ |
+| `fk-priv-kept-oldthere` | 9 | FOUND_KEPT_READ |
+| `fk-syn-n` | 923 | FOUND_KEPT_READ |
+| `fk-syn-changed` | 155 | FOUND_KEPT_READ |
+| `fk-syn-ice-found` | 96.0 | FOUND_KEPT_READ |
+| `fk-syn-ice-right-n` | 923 | FOUND_KEPT_READ |
+| `fk-syn-ice-right` | 92.5 | FOUND_KEPT_READ |
+| `fk-syn-ice-right-ci` | [90.5, 94.4] | FOUND_KEPT_READ |
+| `fk-syn-ice-rightall-n` | 886 | FOUND_KEPT_READ |
+| `fk-syn-ice-rightall` | 94.0 | FOUND_KEPT_READ |
+| `fk-syn-ice-rightall-ci` | [92.1, 95.6] | FOUND_KEPT_READ |
+| `fk-syn-ice-rightnone-n` | 37 | FOUND_KEPT_READ |
+| `fk-syn-ice-rightnone` | 56.8 | FOUND_KEPT_READ |
+| `fk-syn-ice-rightnone-ci` | [40.0, 73.7] | FOUND_KEPT_READ |
+| `fk-syn-ice-old` | 5 | FOUND_KEPT_READ |
+| `fk-syn-ice-oldthere` | 3 | FOUND_KEPT_READ |
+| `fk-syn-vector-found` | 98.3 | FOUND_KEPT_READ |
+| `fk-syn-vector-right-n` | 923 | FOUND_KEPT_READ |
+| `fk-syn-vector-right` | 94.3 | FOUND_KEPT_READ |
+| `fk-syn-vector-right-ci` | [92.5, 95.8] | FOUND_KEPT_READ |
+| `fk-syn-vector-rightall-n` | 907 | FOUND_KEPT_READ |
+| `fk-syn-vector-rightall` | 94.9 | FOUND_KEPT_READ |
+| `fk-syn-vector-rightall-ci` | [93.3, 96.4] | FOUND_KEPT_READ |
+| `fk-syn-vector-rightnone-n` | 16 | FOUND_KEPT_READ |
+| `fk-syn-vector-rightnone` | 56.2 | FOUND_KEPT_READ |
+| `fk-syn-vector-rightnone-ci` | [29.4, 82.3] | FOUND_KEPT_READ |
+| `fk-syn-vector-old` | 3 | FOUND_KEPT_READ |
+| `fk-syn-vector-oldthere` | 3 | FOUND_KEPT_READ |
+| `fk-syn-long-found` | 97.7 | FOUND_KEPT_READ |
+| `fk-syn-long-right-n` | 923 | FOUND_KEPT_READ |
+| `fk-syn-long-right` | 92.5 | FOUND_KEPT_READ |
+| `fk-syn-long-right-ci` | [90.5, 94.4] | FOUND_KEPT_READ |
+| `fk-syn-long-rightall-n` | 902 | FOUND_KEPT_READ |
+| `fk-syn-long-rightall` | 94.7 | FOUND_KEPT_READ |
+| `fk-syn-long-rightall-ci` | [92.8, 96.2] | FOUND_KEPT_READ |
+| `fk-syn-long-rightnone-n` | 21 | FOUND_KEPT_READ |
+| `fk-syn-long-rightnone` | 0.0 | FOUND_KEPT_READ |
+| `fk-syn-long-rightnone-ci` | [0.0, 0.0] | FOUND_KEPT_READ |
+| `fk-syn-long-old` | 3 | FOUND_KEPT_READ |
+| `fk-syn-long-oldthere` | 3 | FOUND_KEPT_READ |
+| `fk-syn-mem0-found` | 68.5 | FOUND_KEPT_READ |
+| `fk-syn-mem0-right-n` | 923 | FOUND_KEPT_READ |
+| `fk-syn-mem0-right` | 78.2 | FOUND_KEPT_READ |
+| `fk-syn-mem0-right-ci` | [74.8, 81.2] | FOUND_KEPT_READ |
+| `fk-syn-mem0-rightall-n` | 632 | FOUND_KEPT_READ |
+| `fk-syn-mem0-rightall` | 87.7 | FOUND_KEPT_READ |
+| `fk-syn-mem0-rightall-ci` | [84.9, 90.4] | FOUND_KEPT_READ |
+| `fk-syn-mem0-rightnone-n` | 291 | FOUND_KEPT_READ |
+| `fk-syn-mem0-rightnone` | 57.7 | FOUND_KEPT_READ |
+| `fk-syn-mem0-rightnone-ci` | [50.9, 64.1] | FOUND_KEPT_READ |
+| `fk-syn-mem0-old` | 22 | FOUND_KEPT_READ |
+| `fk-syn-mem0-oldthere` | 3 | FOUND_KEPT_READ |
+| `fk-syn-amem-found` | 75.2 | FOUND_KEPT_READ |
+| `fk-syn-amem-right-n` | 923 | FOUND_KEPT_READ |
+| `fk-syn-amem-right` | 83.3 | FOUND_KEPT_READ |
+| `fk-syn-amem-right-ci` | [80.6, 86.0] | FOUND_KEPT_READ |
+| `fk-syn-amem-rightall-n` | 694 | FOUND_KEPT_READ |
+| `fk-syn-amem-rightall` | 95.4 | FOUND_KEPT_READ |
+| `fk-syn-amem-rightall-ci` | [93.8, 97.0] | FOUND_KEPT_READ |
+| `fk-syn-amem-rightnone-n` | 229 | FOUND_KEPT_READ |
+| `fk-syn-amem-rightnone` | 46.7 | FOUND_KEPT_READ |
+| `fk-syn-amem-rightnone-ci` | [39.4, 54.2] | FOUND_KEPT_READ |
+| `fk-syn-amem-old` | 19 | FOUND_KEPT_READ |
+| `fk-syn-amem-oldthere` | 1 | FOUND_KEPT_READ |
+| `fk-syn-graphiti-found` | 62.6 | FOUND_KEPT_READ |
+| `fk-syn-graphiti-right-n` | 923 | FOUND_KEPT_READ |
+| `fk-syn-graphiti-right` | 64.6 | FOUND_KEPT_READ |
+| `fk-syn-graphiti-right-ci` | [60.8, 68.1] | FOUND_KEPT_READ |
+| `fk-syn-graphiti-rightall-n` | 578 | FOUND_KEPT_READ |
+| `fk-syn-graphiti-rightall` | 79.1 | FOUND_KEPT_READ |
+| `fk-syn-graphiti-rightall-ci` | [75.4, 82.7] | FOUND_KEPT_READ |
+| `fk-syn-graphiti-rightnone-n` | 345 | FOUND_KEPT_READ |
+| `fk-syn-graphiti-rightnone` | 40.3 | FOUND_KEPT_READ |
+| `fk-syn-graphiti-rightnone-ci` | [33.9, 46.5] | FOUND_KEPT_READ |
+| `fk-syn-graphiti-old` | 11 | FOUND_KEPT_READ |
+| `fk-syn-graphiti-oldthere` | 3 | FOUND_KEPT_READ |
+| `fk-syn-raw-old` | 11 | FOUND_KEPT_READ |
+| `fk-syn-raw-oldthere` | 9 | FOUND_KEPT_READ |
+| `fk-syn-kept-old` | 52 | FOUND_KEPT_READ |
+| `fk-syn-kept-oldthere` | 7 | FOUND_KEPT_READ |
+| `mix-asasked` | +13.2 | QUESTION_MIX |
+| `mix-asasked-ci` | [+9.2, +17.3] | QUESTION_MIX |
+| `mix-syntheticmix` | +2.6 | QUESTION_MIX |
+| `mix-syntheticmix-ci` | [-3.8, +9.1] | QUESTION_MIX |
+| `mix-between` | +17.1 | QUESTION_MIX |
+| `mix-between-ci` | [+8.7, +25.7] | QUESTION_MIX |
+| `mix-syn-assistant` | 6.9 | QUESTION_MIX |
+| `cl-words-real` | 620 | QUESTION_MIX.cited_reply_words |
+| `vm-real-user-turn` | 77.5 | QUESTION_MIX.vector_found |
+| `vm-real-user-message` | 75.4 | QUESTION_MIX.vector_found |
+| `vm-real-assistant-turn` | 67.8 | QUESTION_MIX.vector_found |
+| `vm-real-assistant-message` | 35.4 | QUESTION_MIX.vector_found |
+| `vm-real-both-turn` | 70.9 | QUESTION_MIX.vector_found |
+| `vm-real-both-message` | 58.6 | QUESTION_MIX.vector_found |
+| `cl-words-syn` | 202 | QUESTION_MIX.cited_reply_words |
+| `vm-syn-user-turn` | 97.7 | QUESTION_MIX.vector_found |
+| `vm-syn-user-message` | 97.2 | QUESTION_MIX.vector_found |
+| `vm-syn-assistant-turn` | 98.7 | QUESTION_MIX.vector_found |
+| `vm-syn-assistant-message` | 97.4 | QUESTION_MIX.vector_found |
+| `vm-real-0-message` | 67.9 | QUESTION_MIX.vector_found_by_length |
+| `vm-real-150-message` | 67.7 | QUESTION_MIX.vector_found_by_length |
+| `vm-real-400-message` | 30.6 | QUESTION_MIX.vector_found_by_length |
+| `vm-real-800-message` | 30.7 | QUESTION_MIX.vector_found_by_length |
+| `vm-syn-0-message` | 100.0 | QUESTION_MIX.vector_found_by_length |
+| `vm-syn-150-message` | 97.4 | QUESTION_MIX.vector_found_by_length |
+| `vm-syn-400-message` | 92.9 | QUESTION_MIX.vector_found_by_length |
+| `wf-real-user-ice` | 82.3 | QUESTION_MIX.words_found |
+| `wf-real-user-vector` | 78.3 | QUESTION_MIX.words_found |
+| `wf-real-assistant-ice` | 80.7 | QUESTION_MIX.words_found |
+| `wf-real-assistant-vector` | 42.4 | QUESTION_MIX.words_found |
+| `wf-real-both-ice` | 79.4 | QUESTION_MIX.words_found |
+| `wf-real-both-vector` | 63.5 | QUESTION_MIX.words_found |
+| `lmeb-own-diff` | -6.0 | QUESTION_MIX.longmemeval_dated |
+| `lmeb-own-ci` | [-13.0, +1.0] | QUESTION_MIX.longmemeval_dated |
+| `lmeb-undated-diff` | +8.0 | QUESTION_MIX.longmemeval_dated |
+| `lmeb-undated-ci` | [-1.0, +17.0] | QUESTION_MIX.longmemeval_dated |
+| `lmeb-2k-diff` | -11.1 | QUESTION_MIX.longmemeval_dated |
+| `lmeb-2k-ci` | [-21.2, -2.0] | QUESTION_MIX.longmemeval_dated |
+| `tc-n` | 193 | QUESTION_MIX.threads_and_counting |
+| `tc-ice` | 24.9 | QUESTION_MIX.threads_and_counting |
+| `tc-vector` | 15.0 | QUESTION_MIX.threads_and_counting |
+| `tc-long` | 16.1 | QUESTION_MIX.threads_and_counting |
+| `ag-weighted` | 85.0 | QUESTION_MIX.agreement |
+| `ag-author` | 218 | QUESTION_MIX.agreement |
+| `ag-verdicts` | 327 | QUESTION_MIX.agreement |
+| `ag-six-same` | 51 | QUESTION_MIX.agreement |
+| `ag-six-n` | 59 | QUESTION_MIX.agreement |
 | `ww-real-three-old` | 147 | WHY_WRONG |
-| `ww-real-three-oldthere` | 113 | WHY_WRONG |
+| `ww-real-three-oldthere` | 112 | WHY_WRONG |
 | `ww-syn-three-old` | 32 | WHY_WRONG |
 | `ww-syn-three-oldthere` | 29 | WHY_WRONG |
 | `pr-cat-single` | 841 | LoCoMo's data file, category 4: questions |
@@ -5782,14 +6135,14 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `vl-real-100-ci` | [+26.0, +46.9] | SCORE_MOVES.vector_long |
 | `vl-real-100-long` | 21.9 | SCORE_MOVES.vector_long |
 | `vl-real-100-vector` | 58.3 | SCORE_MOVES.vector_long |
-| `vl-real-in` | -15.1 | SCORE_MOVES.vector_long |
-| `vl-real-in-ci` | [-19.3, -11.1] | SCORE_MOVES.vector_long |
-| `vl-real-in-long` | 69.1 | SCORE_MOVES.vector_long |
-| `vl-real-in-vector` | 54.0 | SCORE_MOVES.vector_long |
-| `vl-real-out` | +31.1 | SCORE_MOVES.vector_long |
-| `vl-real-out-ci` | [+25.7, +36.6] | SCORE_MOVES.vector_long |
-| `vl-real-out-long` | 13.9 | SCORE_MOVES.vector_long |
-| `vl-real-out-vector` | 45.0 | SCORE_MOVES.vector_long |
+| `vl-real-in` | -16.2 | SCORE_MOVES.vector_long |
+| `vl-real-in-ci` | [-20.4, -12.0] | SCORE_MOVES.vector_long |
+| `vl-real-in-long` | 70.5 | SCORE_MOVES.vector_long |
+| `vl-real-in-vector` | 54.3 | SCORE_MOVES.vector_long |
+| `vl-real-out` | +30.8 | SCORE_MOVES.vector_long |
+| `vl-real-out-ci` | [+25.6, +36.1] | SCORE_MOVES.vector_long |
+| `vl-real-out-long` | 14.1 | SCORE_MOVES.vector_long |
+| `vl-real-out-vector` | 44.9 | SCORE_MOVES.vector_long |
 | `qm-six-words` | 14 | WHAT_IS_ASKED |
 | `qm-six-most` | 6 | WHAT_IS_ASKED |
 | `qm-six-items` | 1.7 | WHAT_IS_ASKED |

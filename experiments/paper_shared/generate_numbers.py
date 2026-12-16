@@ -1053,8 +1053,8 @@ BEST_OF = {
     "right_when_found": ("col", {2: "max", 4: "max"}, HEADING), "everyday": ("col", {1: "max", 2: "max", 3: "max"}, None),
     "after_change": ("col", {1: "max", 2: "min", 4: "max", 5: "min", 7: "max", 8: "min"}, None),
     "after_change_shared": ("col", {1: "max", 2: "min", 4: "max", 5: "min"}, None),
-    "dates": ("row", ((1, 2),), None), "ice_parts": ("col", {1: "max", 3: "max", 4: "max"}, None),
-    "speaker": ("row", ((2, 3, 4), (6, 7)), None), "so_far": ("row", ((2, 3, 4), (6, 7)), None), "reply_length": ("row", ((2, 3), (4, 5)), None),
+    "dates": ("row", ((1, 2),), None), "dates_decide": ("row", ((1, 2, 3),), None), "found_kept": ("col", {1: "max", 2: "max", 4: "max"}, HEADING), "ice_parts": ("col", {1: "max", 3: "max", 4: "max"}, None),
+    "speaker": ("row", ((2, 3, 4), (6, 7)), None), "so_far": ("row", ((2, 3, 4), (6, 7)), None), "reply_length": ("row", ((2, 3), (5, 6)), None),
 }
 NO_WINNER = ("Only the evidence", "Highest we found", r"\quad the system", r"\quad printed in")
 
