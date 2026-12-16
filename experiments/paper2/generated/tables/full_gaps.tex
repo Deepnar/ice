@@ -3,24 +3,24 @@
 \toprule
  & & \multicolumn{3}{c}{ACC (\%)} & \multicolumn{2}{c}{ICE minus (points, 95\%)} \\
 \cmidrule(lr){3-5}\cmidrule(l){6-7}
-Histories & Questions & ICE & Vector & Long & Vector & Long context \\
+Histories & Questions & \OursCell ICE & Vector & Long & Vector & Long context \\
 \midrule
 \multicolumn{7}{@{}l}{\emph{Every question}} \\
-\quad Six people & \R{n-six-all} & \Best{\R{u-six-ice}} & \R{u-six-vector} & \R{u-six-long} & \R{ud-six-all-vector-diff} \R{ud-six-all-vector-ci} & \R{ud-six-all-long-diff} \R{ud-six-all-long-ci} \\
-\quad Private (one person) & \R{n-priv-all} & \Best{\R{u-priv-ice}} & \R{u-priv-vector} & \R{u-priv-long} & \R{ud-priv-all-vector-diff} \R{ud-priv-all-vector-ci} & \R{ud-priv-all-long-diff} \R{ud-priv-all-long-ci} \\
-\quad Synthetic & \R{n-syn-all} & \R{u-syn-ice} & \Best{\R{u-syn-vector}} & \R{u-syn-long} & \R{ud-syn-all-vector-diff} \R{ud-syn-all-vector-ci} & \R{ud-syn-all-long-diff} \R{ud-syn-all-long-ci} \\
-\quad All 19 histories & \R{n-all-all} & \Best{\R{u-all-ice}} & \R{u-all-vector} & \R{u-all-long} & \R{ud-all-all-vector-diff} \R{ud-all-all-vector-ci} & \R{ud-all-all-long-diff} \R{ud-all-all-long-ci} \\
+\quad Six people & \R{n-six-all} & \OursCell \Best{\R{u-six-ice}} & \R{u-six-vector} & \R{u-six-long} & \R{ud-six-all-vector-diff} \R{ud-six-all-vector-ci} & \R{ud-six-all-long-diff} \R{ud-six-all-long-ci} \\
+\quad Private (one person) & \R{n-priv-all} & \OursCell \Best{\R{u-priv-ice}} & \R{u-priv-vector} & \R{u-priv-long} & \R{ud-priv-all-vector-diff} \R{ud-priv-all-vector-ci} & \R{ud-priv-all-long-diff} \R{ud-priv-all-long-ci} \\
+\quad Synthetic & \R{n-syn-all} & \OursCell \R{u-syn-ice} & \Best{\R{u-syn-vector}} & \R{u-syn-long} & \R{ud-syn-all-vector-diff} \R{ud-syn-all-vector-ci} & \R{ud-syn-all-long-diff} \R{ud-syn-all-long-ci} \\
+\quad All 19 histories & \R{n-all-all} & \OursCell \Best{\R{u-all-ice}} & \R{u-all-vector} & \R{u-all-long} & \R{ud-all-all-vector-diff} \R{ud-all-all-vector-ci} & \R{ud-all-all-long-diff} \R{ud-all-all-long-ci} \\
 \addlinespace
 \multicolumn{7}{@{}l}{\emph{Evidence inside the window}} \\
-\quad Six people & \R{n-six-in} & \R{u-six-in-ice} & \R{u-six-in-vector} & \Best{\R{u-six-in-long}} & \R{ud-six-in-vector-diff} \R{ud-six-in-vector-ci} & \R{ud-six-in-long-diff} \R{ud-six-in-long-ci} \\
-\quad Private (one person) & \R{n-priv-in} & \R{u-priv-in-ice} & \R{u-priv-in-vector} & \Best{\R{u-priv-in-long}} & \R{ud-priv-in-vector-diff} \R{ud-priv-in-vector-ci} & \R{ud-priv-in-long-diff} \R{ud-priv-in-long-ci} \\
-\quad Synthetic & \R{n-syn-in} & \R{u-syn-in-ice} & \Best{\R{u-syn-in-vector}} & \R{u-syn-in-long} & \R{ud-syn-in-vector-diff} \R{ud-syn-in-vector-ci} & \R{ud-syn-in-long-diff} \R{ud-syn-in-long-ci} \\
-\quad All 19 histories & \R{n-all-in} & \R{u-all-in-ice} & \R{u-all-in-vector} & \Best{\R{u-all-in-long}} & \R{ud-all-in-vector-diff} \R{ud-all-in-vector-ci} & \R{ud-all-in-long-diff} \R{ud-all-in-long-ci} \\
+\quad Six people & \R{n-six-in} & \OursCell \R{u-six-in-ice} & \R{u-six-in-vector} & \Best{\R{u-six-in-long}} & \R{ud-six-in-vector-diff} \R{ud-six-in-vector-ci} & \R{ud-six-in-long-diff} \R{ud-six-in-long-ci} \\
+\quad Private (one person) & \R{n-priv-in} & \OursCell \R{u-priv-in-ice} & \R{u-priv-in-vector} & \Best{\R{u-priv-in-long}} & \R{ud-priv-in-vector-diff} \R{ud-priv-in-vector-ci} & \R{ud-priv-in-long-diff} \R{ud-priv-in-long-ci} \\
+\quad Synthetic & \R{n-syn-in} & \OursCell \R{u-syn-in-ice} & \Best{\R{u-syn-in-vector}} & \R{u-syn-in-long} & \R{ud-syn-in-vector-diff} \R{ud-syn-in-vector-ci} & \R{ud-syn-in-long-diff} \R{ud-syn-in-long-ci} \\
+\quad All 19 histories & \R{n-all-in} & \OursCell \R{u-all-in-ice} & \R{u-all-in-vector} & \Best{\R{u-all-in-long}} & \R{ud-all-in-vector-diff} \R{ud-all-in-vector-ci} & \R{ud-all-in-long-diff} \R{ud-all-in-long-ci} \\
 \addlinespace
 \multicolumn{7}{@{}l}{\emph{Evidence beyond the window}} \\
-\quad Six people & \R{n-six-out} & \Best{\R{u-six-out-ice}} & \R{u-six-out-vector} & \R{u-six-out-long} & \R{ud-six-out-vector-diff} \R{ud-six-out-vector-ci} & \R{ud-six-out-long-diff} \R{ud-six-out-long-ci} \\
-\quad Private (one person) & \R{n-priv-out} & \Best{\R{u-priv-out-ice}} & \R{u-priv-out-vector} & \R{u-priv-out-long} & \R{ud-priv-out-vector-diff} \R{ud-priv-out-vector-ci} & \R{ud-priv-out-long-diff} \R{ud-priv-out-long-ci} \\
-\quad Synthetic & \R{n-syn-out} & \R{u-syn-out-ice} & \Best{\R{u-syn-out-vector}} & \R{u-syn-out-long} & \R{ud-syn-out-vector-diff} \R{ud-syn-out-vector-ci} & \R{ud-syn-out-long-diff} \R{ud-syn-out-long-ci} \\
-\quad All 19 histories & \R{n-all-out} & \Best{\R{u-all-out-ice}} & \R{u-all-out-vector} & \R{u-all-out-long} & \R{ud-all-out-vector-diff} \R{ud-all-out-vector-ci} & \R{ud-all-out-long-diff} \R{ud-all-out-long-ci} \\
+\quad Six people & \R{n-six-out} & \OursCell \Best{\R{u-six-out-ice}} & \R{u-six-out-vector} & \R{u-six-out-long} & \R{ud-six-out-vector-diff} \R{ud-six-out-vector-ci} & \R{ud-six-out-long-diff} \R{ud-six-out-long-ci} \\
+\quad Private (one person) & \R{n-priv-out} & \OursCell \Best{\R{u-priv-out-ice}} & \R{u-priv-out-vector} & \R{u-priv-out-long} & \R{ud-priv-out-vector-diff} \R{ud-priv-out-vector-ci} & \R{ud-priv-out-long-diff} \R{ud-priv-out-long-ci} \\
+\quad Synthetic & \R{n-syn-out} & \OursCell \R{u-syn-out-ice} & \Best{\R{u-syn-out-vector}} & \R{u-syn-out-long} & \R{ud-syn-out-vector-diff} \R{ud-syn-out-vector-ci} & \R{ud-syn-out-long-diff} \R{ud-syn-out-long-ci} \\
+\quad All 19 histories & \R{n-all-out} & \OursCell \Best{\R{u-all-out-ice}} & \R{u-all-out-vector} & \R{u-all-out-long} & \R{ud-all-out-vector-diff} \R{ud-all-out-vector-ci} & \R{ud-all-out-long-diff} \R{ud-all-out-long-ci} \\
 \bottomrule
 \end{tabular}

@@ -78,6 +78,21 @@ def numbers(n, j):
             n.int(f"mv-{k}-{S[s]}-right", lost + kept, src + ".moves (the three steps together)")
             n.int(f"mv-{k}-{S[s]}-regained", again, src + ".moves (the three steps together)")
             n.pct(f"mv-{k}-{S[s]}-rate", lost / (lost + kept), src + ".moves (lost / right before)")
+    for k in SUITES:
+        asked = u[SUITES[k]]["asked"]
+        n.int(f"asked-{k}", asked, "UNION.asked")
+        for s in ("ICE", "vector", "long context"):
+            n.int(f"ungraded-{k}-{S[s]}", asked - table(k)[s]["observations"], "UNION.asked - observations")
+        for h, v in u[SUITES[k]]["beyond_window"].items():
+            n.int(f"uh-{h.lower()}-out", v, "UNION.beyond_window")
+    for s in ("ICE", "vector", "long context"):
+        n.int(f"ungraded-all-{S[s]}", u["cumulative"][POOLED["all"]]["asked"] - table("all")[s]["observations"], "UNION.asked - observations")
+    for k, name in (("real", POOLED["real"]), ("syn", "synthetic"), ("all", POOLED["all"])):
+        for which, rows in u["cumulative"][name]["after_change"].items():
+            for s, r in rows.items():
+                key = f"ch-{k}-{S[s]}" + ("-shared" if which == "asked of every system" else "")
+                for x in ("n", "current", "old", "neither"):
+                    n.int(f"{key}-{x}", r[x], "UNION.after_change")
     for k, name in POOLED.items():
         once = u["cumulative"][name]["each_history_once"]
         n.put(f"once-{k}-n", str(once["histories"]), "UNION.each_history_once")
@@ -161,6 +176,20 @@ def numbers(n, j):
             n.diff(f"dg-{k}-{b}-diff", t["diff"], src)
             n.interval(f"dg-{k}-{b}-ci", t["ci95"], src)
             n.int(f"dg-{k}-{b}-n", t["questions"], src)
+    kd = load("KEY_DATES.json")
+    n.int("kd-asks", kd["every ask"]["affected"], "KEY_DATES")
+    n.int("kd-registered", kd["the registered run"]["affected"], "KEY_DATES")
+    n.int("kd-questions", len({k.rsplit("@", 1)[0] for k in kd["asks"]}), "KEY_DATES")
+    for s in ("ICE", "vector", "long context"):
+        n.pct(f"kd-{S[s]}", kd["every ask"][s]["without"], "KEY_DATES")
+        n.pct(f"kd-changed-{S[s]}", kd["changed facts"][s]["without"], "KEY_DATES")
+    for kind, r in u["newer_referent"].items():                              # revision 39
+        n.int(f"rf39-{kind.split()[0]}-checked", r["checked"], "UNION.newer_referent")
+        n.int(f"rf39-{kind.split()[0]}-newer", r["newer"], "UNION.newer_referent")
+    pair = j["official_checks"].get("locomo_vector_paired")
+    if pair:
+        n.diff("lcp-diff", pair["diff"], "ALL_RESULTS.official_checks.locomo_vector_paired")
+        n.interval("lcp-ci", pair["ci95"], "ALL_RESULTS.official_checks.locomo_vector_paired")
     lme, loc = j["official_checks"]["lme_vector"], j["official_checks"]["locomo_vector"]
     src = "ALL_RESULTS.official_checks"
     for key, x in (("dated", "bare_dated"), ("undated", "bare_vector"), ("dated2k", "bare_dated_b2000"), ("undated2k", "bare_b2000")):
@@ -169,6 +198,11 @@ def numbers(n, j):
     for key, x in (("dated", "bare_dated_b2000"), ("undated", "bare_b2000")):
         n.pct(f"lcv-{key}-j", loc[x]["all"]["j"], src + ".locomo_vector")
         n.pct(f"lcv-{key}-f1", loc[x]["f1"]["f1"], src + ".locomo_vector")
+    for pair, v in j["official_checks"]["lme_vector_paired"].items():
+        if pair == "full vs bare_dated":
+            for x in ("only_ice", "only_vector"):
+                n.int(f"lmep-{x.replace('_', '-')}", v[x], src + ".lme_vector_paired")
+            n.put("lmep-p", f"{v['p']:.2f}", src + ".lme_vector_paired")
     n.diff("lcv-diff", loc["bare_dated_b2000"]["all"]["j"] - loc["bare_b2000"]["all"]["j"], src + ".locomo_vector")
     if (RESULTS / "SCA_UNION.json").exists():
         sca = load("SCA_UNION.json")
@@ -198,6 +232,9 @@ def tables(n):
     def line(label, keys, ours=False):
         return (r"\OursRow " if ours else "") + " & ".join([label, *keys]) + r" \\"
 
+    def ice_first(cells):                                     # the systems are the columns, ICE the first of them
+        return [r"\OursCell " + cells[0], *cells[1:]]
+
     out = {}
     cols = ("all", "six", "priv", "syn")
     by_col = {k: dict(zip(("ice", "vector", "long", "mem0"), best([f"u-{k}-{s}" for s in ("ice", "vector", "long", "mem0")]))) for k in cols}
@@ -213,9 +250,9 @@ def tables(n):
         for k, name in (("six", "Six people"), ("priv", "Private (one person)"), ("syn", "Synthetic"), ("all", "All 19 histories")):
             keys = [f"u-{k}-{s}" if c == "all" else f"u-{k}-{c}-{s}" for s in ("ice", "vector", "long")]
             gap = lambda b: f"{R(f'ud-{k}-{c}-{b}-diff')} {R(f'ud-{k}-{c}-{b}-ci')}"
-            rows.append(line(r"\quad " + name, [R(f"n-{k}-{c}"), *best(keys), gap("vector"), gap("long")]))
+            rows.append(line(r"\quad " + name, [R(f"n-{k}-{c}"), *ice_first(best(keys)), gap("vector"), gap("long")]))
         rows.append(r"\addlinespace")
-    out["full_gaps"] = grid("@{}lrrrrll@{}", r"Histories & Questions & ICE & Vector & Long & Vector & Long context", rows[:-1],
+    out["full_gaps"] = grid("@{}lrrrrll@{}", r"Histories & Questions & \OursCell ICE & Vector & Long & Vector & Long context", rows[:-1],
                             [r" & & \multicolumn{3}{c}{ACC (\%)} & \multicolumn{2}{c}{ICE minus (points, 95\%)} \\", r"\cmidrule(lr){3-5}\cmidrule(l){6-7}"])
     rows = []
     for k, name in (("all", "All 19 histories"), ("six", "Six people"), ("priv", "Private (one person)"), ("syn", "Synthetic")):
@@ -223,7 +260,7 @@ def tables(n):
         systems = [s for s in ("ice", "vector", "long", "mem0") if f"fp-{k}-{s}-25" in plain]
         point = {p: dict(zip(systems, best([f"fp-{k}-{s}-{p}" for s in systems]))) for p in POINTS}
         follow = {p: dict(zip(systems, best([f"co-{k}-{s}-{p}" for s in systems]))) for p in POINTS}
-        rows += [line(r"\quad " + NAME[s], [*[point[p][s] for p in POINTS], *[follow[p][s] for p in POINTS]]) for s in systems]
+        rows += [line(r"\quad " + NAME[s], [*[point[p][s] for p in POINTS], *[follow[p][s] for p in POINTS]], s == "ice") for s in systems]
         rows += [line(r"\quad Different questions", [*[R(f"fpn-{k}-{p}") for p in POINTS], rf"\multicolumn{{4}}{{c}}{{the {R(f'fpn-{k}-25')} of the first point}}"]), r"\addlinespace"]
     head = " & ".join(rf"{p}\%" for p in POINTS)
     out["four_points"] = grid("@{}lrrrrrrrr@{}", f" & {head} & {head}", rows[:-1],
@@ -245,15 +282,29 @@ def tables(n):
                                  [r" & \multicolumn{4}{c}{Evidence found (\%)} & \multicolumn{2}{c}{in the top ten pieces} & \\", r"\cmidrule(lr){2-5}\cmidrule(lr){6-7}"])
     rows = []
     for title, hs, what in (("Six people (public)", SIX, SIX_WHAT), ("Private (one person)", PRIV, PRIV_WHAT), ("Synthetic (released)", SYN + ("S8",), SYN_WHAT)):
-        rows.append(rf"\multicolumn{{7}}{{@{{}}l}}{{\emph{{{title}}}}} \\")
-        rows += [line(r"\quad " + h, [what[h], *[R(f"ds-{h.lower()}-{x}") for x in ("turns", "tokens", "days")], R(f"uh-{h.lower()}-fam"), R(f"uh-{h.lower()}-n")]) for h in hs]
-    out["histories_full"] = grid("@{}llrrrrr@{}", r"History & What it is & Turns & Tokens & Days & Questions & Asks", rows)
-    tests = [("LongMemEval-S, 100 questions$^{b}$", "lmeoff-ice-decided", "lmev-dated", "--"), ("LoCoMo, J, memory at 2K$^{b}$", "lj-4omini-ice2k", "lcv-dated-j", "--"),
-             ("BEAM, 100K tokens$^{c}$", "beam100k-ice", "beam100k-vector", "beam100k-long"), ("BEAM, 500K tokens$^{c}$", "beam500k-ice", "beam500k-vector", "beam500k-long"),
-             ("LSREP, synthetic", "u-syn-ice", "u-syn-vector", "u-syn-long"), None,
-             ("LSREP, private (one person)", "u-priv-ice", "u-priv-vector", "u-priv-long"), ("LSREP, six people", "u-six-ice", "u-six-vector", "u-six-long")]
-    rows = [r"\midrule" if t is None else line(t[0], best(list(t[1:]))) for t in tests]
-    out["who_wins"] = grid("lrrr", r"Test & ICE & Plain vector & Long context", rows)
+        rows.append(rf"\multicolumn{{8}}{{@{{}}l}}{{\emph{{{title}}}}} \\")
+        rows += [line(r"\quad " + h, [what[h], *[R(f"ds-{h.lower()}-{x}") for x in ("turns", "tokens", "days")], R(f"uh-{h.lower()}-fam"), R(f"uh-{h.lower()}-n"), R(f"uh-{h.lower()}-out")]) for h in hs]
+    out["histories_full"] = grid("@{}llrrrrrr@{}", r"History & What it is & Turns & Tokens & Days & Questions & Asks & Beyond window", rows)
+    def gap(k):
+        return f"{R(f'ud-{k}-all-vector-diff')} {R(f'ud-{k}-all-vector-ci')}"
+
+    tests = [("LongMemEval-S$^{b}$", "100", "lmeoff-ice-decided", "lmev-dated", "--", rf"$p$ {R('lmep-p')}"),
+             ("LoCoMo (J), 2K memory$^{b}$", "1{,}540", "lj-4omini-ice2k", "lcv-dated-j", "--", f"{R('lcp-diff')} {R('lcp-ci')}"),
+             ("BEAM, 100K tokens$^{c}$", "400", "beam100k-ice", "beam100k-vector", "beam100k-long", f"{R('iv-beam100k-vector-diff')} {R('iv-beam100k-vector-ci')}"),
+             ("BEAM, 500K tokens$^{c}$", "100", "beam500k-ice", "beam500k-vector", "beam500k-long", f"{R('iv-beam500k-vector-diff')} {R('iv-beam500k-vector-ci')}"),
+             ("LSREP, synthetic", R("n-syn-all"), "u-syn-ice", "u-syn-vector", "u-syn-long", gap("syn")), None,
+             ("LSREP, private (one person)", R("n-priv-all"), "u-priv-ice", "u-priv-vector", "u-priv-long", gap("priv")),
+             ("LSREP, six people", R("n-six-all"), "u-six-ice", "u-six-vector", "u-six-long", gap("six"))]
+    rows = [r"\midrule" if t is None else line(t[0], [t[1], *ice_first(best(list(t[2:5]))), t[5]]) for t in tests]
+    out["who_wins"] = grid("@{}lrrrrl@{}", r"Test & Questions & \OursCell ICE & Vector & Long context & ICE minus vector", rows)
+    rows = []
+    for k, name in (("real", "Real conversations"), ("syn", "Synthetic")):
+        rows.append(rf"\multicolumn{{5}}{{@{{}}l}}{{\emph{{{name}, every question whose answer changed}}}} \\")
+        rows += [line(r"\quad " + NAME[s], [R(f"ch-{k}-{s}-{x}") for x in ("n", "current", "old", "neither")], s == "ice") for s in ("ice", "vector", "long")]
+        rows.append(rf"\multicolumn{{5}}{{@{{}}l}}{{\emph{{{name}, those every system answered}}}} \\")
+        rows += [line(r"\quad " + NAME[s], [R(f"ch-{k}-{s}-shared-{x}") for x in ("n", "current", "old", "neither")], s == "ice")
+                 for s in ("ice", "vector", "long", "mem0", "amem", "graphiti")]
+    out["after_change"] = grid("@{}lrrrr@{}", r"System & Questions & Current value & Old value & Neither", rows)
     rows = [line("LSREP synthetic, plain vector", [R("da-syn-vector-undated"), R("da-syn-vector-dated"), f"{R('da-syn-vector-diff')} {R('da-syn-vector-ci')}"]),
             line("LSREP synthetic, long context", [R("da-syn-long-undated"), R("da-syn-long-dated"), f"{R('da-syn-long-diff')} {R('da-syn-long-ci')}"]),
             line("LSREP private, plain vector", [R("da-priv-vector-undated"), R("da-priv-vector-dated"), f"{R('da-priv-vector-diff')} {R('da-priv-vector-ci')}"]),
@@ -264,23 +315,23 @@ def tables(n):
     rows = []
     for title, hs in (("Six people", SIX), ("Private (one person)", PRIV), ("Synthetic", SYN)):
         rows.append(rf"\multicolumn{{6}}{{@{{}}l}}{{\emph{{{title}}}}} \\")
-        rows += [line(r"\quad " + h, [R(f"uh-{h.lower()}-n"), *best([f"uh-{h.lower()}-{s}" for s in ("ice", "vector", "long")]),
+        rows += [line(r"\quad " + h, [R(f"uh-{h.lower()}-n"), *ice_first(best([f"uh-{h.lower()}-{s}" for s in ("ice", "vector", "long")])),
                                       f"{R(f'uh-{h.lower()}-gap')} {R(f'uh-{h.lower()}-gapci')}"]) for h in hs]
-    out["full_by_history"] = grid("@{}lrrrrl@{}", r"History & Questions & ICE & Plain vector & Long context & ICE minus plain vector", rows)
+    out["full_by_history"] = grid("@{}lrrrrl@{}", r"History & Questions & \OursCell ICE & Plain vector & Long context & ICE minus plain vector", rows)
     rows = []
     label = {"fact_recall": "fact recall", "procedure_advice": "procedures and advice", "temporal": "time", "multi_hop": "several facts together", "messy_variant": "messy wording",
              "cumulative": "a thread over time", "aggregation": "counting and listing", "preference": "preferences", "update": "changed facts", "negative": "never said",
              "attribution": "who said it", "hypothetical": "only supposed"}
     for k, title in (("six", "Six people"), ("priv", "Private (one person)"), ("syn", "Synthetic")):
         rows.append(rf"\multicolumn{{5}}{{@{{}}l}}{{\emph{{{title}}}}} \\")
-        rows += [line(r"\quad " + label[t], [R(f"ut-{k}-{t}-n"), *best([f"ut-{k}-{t}-{s}" for s in ("ice", "vector", "long")])])
+        rows += [line(r"\quad " + label[t], [R(f"ut-{k}-{t}-n"), *ice_first(best([f"ut-{k}-{t}-{s}" for s in ("ice", "vector", "long")]))])
                  for t in (*TYPES, "attribution", "hypothetical") if f"ut-{k}-{t}-n" in plain]
-    out["full_by_type"] = grid("@{}lrrrr@{}", r"Question & Asked & ICE & Plain vector & Long context", rows)
+    out["full_by_type"] = grid("@{}lrrrr@{}", r"Question & Asked & \OursCell ICE & Plain vector & Long context", rows)
     if "su-six-ice-estimate" in plain:
         rows = []
         for k, name in (("six", "Six people"), ("priv", "Private (one person)"), ("syn", "Synthetic"), ("all", "All 19 histories")):
             rows.append(rf"\multicolumn{{5}}{{@{{}}l}}{{\emph{{{name}}}}} \\")
-            rows += [line(r"\quad " + NAME[s], [R(f"su-{k}-{s}-{x}") for x in ("judged", "safe", "estimate", "core")])
+            rows += [line(r"\quad " + NAME[s], [R(f"su-{k}-{s}-{x}") for x in ("judged", "safe", "estimate", "core")], s == "ice")
                      for s in ("ice", "vector", "long", "mem0") if f"su-{k}-{s}-judged" in plain]
         out["sca_full"] = grid("@{}lrrrr@{}", r"System & Every flag real & Flags checked by rule & Estimate & No flag real", rows)
     out["fig_four_points"] = figure(plain)

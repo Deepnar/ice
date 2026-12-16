@@ -1,6 +1,6 @@
 # Papers 2 and 3 — every number (generated; do not edit)
 
-From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit `28463b6`, v3). In the papers: `\R{key}`.
+From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit `6fe5833`, v3). In the papers: `\R{key}`.
 
 | key | value | source |
 |---|---|---|
@@ -2547,6 +2547,148 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `mv-all-long-right` | 1,240 | UNION.all.moves (the three steps together) |
 | `mv-all-long-regained` | 64 | UNION.all.moves (the three steps together) |
 | `mv-all-long-rate` | 22.7 | UNION.all.moves (lost / right before) |
+| `asked-six` | 1,390 | UNION.asked |
+| `ungraded-six-ice` | 3 | UNION.asked - observations |
+| `ungraded-six-vector` | 2 | UNION.asked - observations |
+| `ungraded-six-long` | 2 | UNION.asked - observations |
+| `uh-story-out` | 120 | UNION.beyond_window |
+| `uh-novel-out` | 68 | UNION.beyond_window |
+| `uh-video-out` | 108 | UNION.beyond_window |
+| `uh-circuit-out` | 123 | UNION.beyond_window |
+| `uh-student-out` | 67 | UNION.beyond_window |
+| `uh-demand-out` | 85 | UNION.beyond_window |
+| `asked-priv` | 752 | UNION.asked |
+| `ungraded-priv-ice` | 4 | UNION.asked - observations |
+| `ungraded-priv-vector` | 3 | UNION.asked - observations |
+| `ungraded-priv-long` | 4 | UNION.asked - observations |
+| `uh-a-out` | 6 | UNION.beyond_window |
+| `uh-sw-out` | 0 | UNION.beyond_window |
+| `uh-lap-out` | 0 | UNION.beyond_window |
+| `uh-ice2-out` | 151 | UNION.beyond_window |
+| `uh-b-out` | 76 | UNION.beyond_window |
+| `asked-syn` | 2,397 | UNION.asked |
+| `ungraded-syn-ice` | 8 | UNION.asked - observations |
+| `ungraded-syn-vector` | 6 | UNION.asked - observations |
+| `ungraded-syn-long` | 22 | UNION.asked - observations |
+| `uh-s1-out` | 0 | UNION.beyond_window |
+| `uh-s2-out` | 0 | UNION.beyond_window |
+| `uh-s3-out` | 0 | UNION.beyond_window |
+| `uh-s4-out` | 108 | UNION.beyond_window |
+| `uh-s5-out` | 0 | UNION.beyond_window |
+| `uh-s6-out` | 0 | UNION.beyond_window |
+| `uh-s7-out` | 0 | UNION.beyond_window |
+| `uh-s9-out` | 35 | UNION.beyond_window |
+| `ungraded-all-ice` | 15 | UNION.asked - observations |
+| `ungraded-all-vector` | 11 | UNION.asked - observations |
+| `ungraded-all-long` | 28 | UNION.asked - observations |
+| `ch-real-ice-n` | 90 | UNION.after_change |
+| `ch-real-ice-current` | 39 | UNION.after_change |
+| `ch-real-ice-old` | 26 | UNION.after_change |
+| `ch-real-ice-neither` | 25 | UNION.after_change |
+| `ch-real-vector-n` | 90 | UNION.after_change |
+| `ch-real-vector-current` | 38 | UNION.after_change |
+| `ch-real-vector-old` | 21 | UNION.after_change |
+| `ch-real-vector-neither` | 31 | UNION.after_change |
+| `ch-real-long-n` | 90 | UNION.after_change |
+| `ch-real-long-current` | 47 | UNION.after_change |
+| `ch-real-long-old` | 15 | UNION.after_change |
+| `ch-real-long-neither` | 28 | UNION.after_change |
+| `ch-real-ice-shared-n` | 27 | UNION.after_change |
+| `ch-real-ice-shared-current` | 13 | UNION.after_change |
+| `ch-real-ice-shared-old` | 6 | UNION.after_change |
+| `ch-real-ice-shared-neither` | 8 | UNION.after_change |
+| `ch-real-vector-shared-n` | 27 | UNION.after_change |
+| `ch-real-vector-shared-current` | 17 | UNION.after_change |
+| `ch-real-vector-shared-old` | 2 | UNION.after_change |
+| `ch-real-vector-shared-neither` | 8 | UNION.after_change |
+| `ch-real-long-shared-n` | 27 | UNION.after_change |
+| `ch-real-long-shared-current` | 17 | UNION.after_change |
+| `ch-real-long-shared-old` | 1 | UNION.after_change |
+| `ch-real-long-shared-neither` | 9 | UNION.after_change |
+| `ch-real-mem0-shared-n` | 27 | UNION.after_change |
+| `ch-real-mem0-shared-current` | 6 | UNION.after_change |
+| `ch-real-mem0-shared-old` | 7 | UNION.after_change |
+| `ch-real-mem0-shared-neither` | 14 | UNION.after_change |
+| `ch-real-amem-shared-n` | 27 | UNION.after_change |
+| `ch-real-amem-shared-current` | 14 | UNION.after_change |
+| `ch-real-amem-shared-old` | 3 | UNION.after_change |
+| `ch-real-amem-shared-neither` | 10 | UNION.after_change |
+| `ch-real-graphiti-shared-n` | 27 | UNION.after_change |
+| `ch-real-graphiti-shared-current` | 3 | UNION.after_change |
+| `ch-real-graphiti-shared-old` | 7 | UNION.after_change |
+| `ch-real-graphiti-shared-neither` | 17 | UNION.after_change |
+| `ch-syn-ice-n` | 113 | UNION.after_change |
+| `ch-syn-ice-current` | 108 | UNION.after_change |
+| `ch-syn-ice-old` | 3 | UNION.after_change |
+| `ch-syn-ice-neither` | 2 | UNION.after_change |
+| `ch-syn-vector-n` | 113 | UNION.after_change |
+| `ch-syn-vector-current` | 111 | UNION.after_change |
+| `ch-syn-vector-old` | 2 | UNION.after_change |
+| `ch-syn-vector-neither` | 0 | UNION.after_change |
+| `ch-syn-long-n` | 113 | UNION.after_change |
+| `ch-syn-long-current` | 109 | UNION.after_change |
+| `ch-syn-long-old` | 2 | UNION.after_change |
+| `ch-syn-long-neither` | 2 | UNION.after_change |
+| `ch-syn-ice-shared-n` | 58 | UNION.after_change |
+| `ch-syn-ice-shared-current` | 55 | UNION.after_change |
+| `ch-syn-ice-shared-old` | 1 | UNION.after_change |
+| `ch-syn-ice-shared-neither` | 2 | UNION.after_change |
+| `ch-syn-vector-shared-n` | 58 | UNION.after_change |
+| `ch-syn-vector-shared-current` | 57 | UNION.after_change |
+| `ch-syn-vector-shared-old` | 1 | UNION.after_change |
+| `ch-syn-vector-shared-neither` | 0 | UNION.after_change |
+| `ch-syn-long-shared-n` | 58 | UNION.after_change |
+| `ch-syn-long-shared-current` | 56 | UNION.after_change |
+| `ch-syn-long-shared-old` | 1 | UNION.after_change |
+| `ch-syn-long-shared-neither` | 1 | UNION.after_change |
+| `ch-syn-mem0-shared-n` | 58 | UNION.after_change |
+| `ch-syn-mem0-shared-current` | 43 | UNION.after_change |
+| `ch-syn-mem0-shared-old` | 12 | UNION.after_change |
+| `ch-syn-mem0-shared-neither` | 3 | UNION.after_change |
+| `ch-syn-amem-shared-n` | 58 | UNION.after_change |
+| `ch-syn-amem-shared-current` | 47 | UNION.after_change |
+| `ch-syn-amem-shared-old` | 7 | UNION.after_change |
+| `ch-syn-amem-shared-neither` | 4 | UNION.after_change |
+| `ch-syn-graphiti-shared-n` | 58 | UNION.after_change |
+| `ch-syn-graphiti-shared-current` | 40 | UNION.after_change |
+| `ch-syn-graphiti-shared-old` | 4 | UNION.after_change |
+| `ch-syn-graphiti-shared-neither` | 14 | UNION.after_change |
+| `ch-all-ice-n` | 203 | UNION.after_change |
+| `ch-all-ice-current` | 147 | UNION.after_change |
+| `ch-all-ice-old` | 29 | UNION.after_change |
+| `ch-all-ice-neither` | 27 | UNION.after_change |
+| `ch-all-vector-n` | 203 | UNION.after_change |
+| `ch-all-vector-current` | 149 | UNION.after_change |
+| `ch-all-vector-old` | 23 | UNION.after_change |
+| `ch-all-vector-neither` | 31 | UNION.after_change |
+| `ch-all-long-n` | 203 | UNION.after_change |
+| `ch-all-long-current` | 156 | UNION.after_change |
+| `ch-all-long-old` | 17 | UNION.after_change |
+| `ch-all-long-neither` | 30 | UNION.after_change |
+| `ch-all-ice-shared-n` | 85 | UNION.after_change |
+| `ch-all-ice-shared-current` | 68 | UNION.after_change |
+| `ch-all-ice-shared-old` | 7 | UNION.after_change |
+| `ch-all-ice-shared-neither` | 10 | UNION.after_change |
+| `ch-all-vector-shared-n` | 85 | UNION.after_change |
+| `ch-all-vector-shared-current` | 74 | UNION.after_change |
+| `ch-all-vector-shared-old` | 3 | UNION.after_change |
+| `ch-all-vector-shared-neither` | 8 | UNION.after_change |
+| `ch-all-long-shared-n` | 85 | UNION.after_change |
+| `ch-all-long-shared-current` | 73 | UNION.after_change |
+| `ch-all-long-shared-old` | 2 | UNION.after_change |
+| `ch-all-long-shared-neither` | 10 | UNION.after_change |
+| `ch-all-mem0-shared-n` | 85 | UNION.after_change |
+| `ch-all-mem0-shared-current` | 49 | UNION.after_change |
+| `ch-all-mem0-shared-old` | 19 | UNION.after_change |
+| `ch-all-mem0-shared-neither` | 17 | UNION.after_change |
+| `ch-all-amem-shared-n` | 85 | UNION.after_change |
+| `ch-all-amem-shared-current` | 61 | UNION.after_change |
+| `ch-all-amem-shared-old` | 10 | UNION.after_change |
+| `ch-all-amem-shared-neither` | 14 | UNION.after_change |
+| `ch-all-graphiti-shared-n` | 85 | UNION.after_change |
+| `ch-all-graphiti-shared-current` | 43 | UNION.after_change |
+| `ch-all-graphiti-shared-old` | 11 | UNION.after_change |
+| `ch-all-graphiti-shared-neither` | 31 | UNION.after_change |
 | `once-real-n` | 11 | UNION.each_history_once |
 | `once-real-ice` | 65.0 | UNION.each_history_once |
 | `once-real-vector` | 54.2 | UNION.each_history_once |
@@ -3380,6 +3522,21 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `dg-priv-vector2k-diff` | +20.2 | ALL_RESULTS.dated_baselines |
 | `dg-priv-vector2k-ci` | [+12.8, +27.6] | ALL_RESULTS.dated_baselines |
 | `dg-priv-vector2k-n` | 346 | ALL_RESULTS.dated_baselines |
+| `kd-asks` | 34 | KEY_DATES |
+| `kd-registered` | 11 | KEY_DATES |
+| `kd-questions` | 16 | KEY_DATES |
+| `kd-ice` | 90.7 | KEY_DATES |
+| `kd-changed-ice` | 93.2 | KEY_DATES |
+| `kd-vector` | 92.4 | KEY_DATES |
+| `kd-changed-vector` | 96.9 | KEY_DATES |
+| `kd-long` | 86.4 | KEY_DATES |
+| `kd-changed-long` | 96.9 | KEY_DATES |
+| `rf39-four-checked` | 980 | UNION.newer_referent |
+| `rf39-four-newer` | 39 | UNION.newer_referent |
+| `rf39-own-checked` | 390 | UNION.newer_referent |
+| `rf39-own-newer` | 9 | UNION.newer_referent |
+| `lcp-diff` | +5.8 | ALL_RESULTS.official_checks.locomo_vector_paired |
+| `lcp-ci` | [+4.2, +7.3] | ALL_RESULTS.official_checks.locomo_vector_paired |
 | `lmev-dated` | 90.0 | ALL_RESULTS.official_checks.lme_vector |
 | `lmev-undated` | 76.0 | ALL_RESULTS.official_checks.lme_vector |
 | `lmev-dated2k` | 87.9 | ALL_RESULTS.official_checks.lme_vector |
@@ -3389,4 +3546,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `lcv-dated-f1` | 48.8 | ALL_RESULTS.official_checks.locomo_vector |
 | `lcv-undated-j` | 64.3 | ALL_RESULTS.official_checks.locomo_vector |
 | `lcv-undated-f1` | 41.4 | ALL_RESULTS.official_checks.locomo_vector |
+| `lmep-only-ice` | 4 | ALL_RESULTS.official_checks.lme_vector_paired |
+| `lmep-only-vector` | 10 | ALL_RESULTS.official_checks.lme_vector_paired |
+| `lmep-p` | 0.18 | ALL_RESULTS.official_checks.lme_vector_paired |
 | `lcv-diff` | +7.6 | ALL_RESULTS.official_checks.locomo_vector |

@@ -88,3 +88,6 @@ gate" (docs/PUBLISHING.md).
   fields and adding tables is not enough: a field can fill in correctly inside a sentence that is no longer true. Every sentence,
   table, caption, citation and appendix of both papers is checked against the current results and marked keep, rewrite or cut;
   the abstract, introduction, results, limitations and conclusion are written fresh. A paper is done when every section is marked.
+- **R14 (maintainer, 2026-12-16) Say when each result was planned, and show which system is ICE.** Every results table, figure and caption carries one of three
+  labels: *registered* (fixed before any answer), *added* (decided later, before its own answers), *exploratory* (worked out from answers already there). Only the
+  first is called pre-registered. ICE's row or column is grey in every table of both papers.
