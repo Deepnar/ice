@@ -86,3 +86,5 @@ Not yet verified (inherited from paper 1; verify before citing): every other pap
 | MemMachine 2604.04853 (Table 12) | 16 configurations, 0.855-0.930; best C15, GPT-5-mini, k=100; GPT-5 best 0.914 (C17) | GPT-5 / GPT-5-mini | "LLM Score" (judge not read here) |
 
 Not matched with ICE's: its 100 of the 500 questions, LongMemEval's own step-by-step reader prompt, official GPT-4o judge.
+
+**WildChat** (`zhao2024wildchat`), read 2026-12-16 from the arXiv record 2405.01470 (title, six authors, "accepted by ICLR 2024") and the dataset cards of allenai/WildChat-1M and -4.8M (licence odc-by).

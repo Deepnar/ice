@@ -1,6 +1,6 @@
 # Papers 2 and 3 — every number (generated; do not edit)
 
-From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-03, commit `7147327`, v3). In the papers: `\R{key}`.
+From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit `28463b6`, v3). In the papers: `\R{key}`.
 
 | key | value | source |
 |---|---|---|
@@ -178,8 +178,8 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-03, commit 
 | `scapt-syn-core-long-p` | 6.6e-5 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['long_context · core'] |
 | `scapt-syn-core-long-n` | 1,032 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['long_context · core'] |
 | `scapt-syn-core-long-detect` | 3.9 | part_d.sca_mechanical.suites['synthetic (S1–S7, S9)'].ice_vs['long_context · core'].detectable |
-| `rk5-syn-ice` | 76.8 | part_b.retrieval_at_k['synthetic (S1–S7, S9)'].full_default.at.5.recall |
-| `ndcg5-syn-ice` | 63.7 | part_b.retrieval_at_k['synthetic (S1–S7, S9)'].full_default.at.5.ndcg |
+| `rk5-syn-ice` | 77.8 | part_b.retrieval_at_k['synthetic (S1–S7, S9)'].full_default.at.5.recall |
+| `ndcg5-syn-ice` | 64.6 | part_b.retrieval_at_k['synthetic (S1–S7, S9)'].full_default.at.5.ndcg |
 | `rk5-syn-vector` | 68.7 | part_b.retrieval_at_k['synthetic (S1–S7, S9)'].bare_vector.at.5.recall |
 | `ndcg5-syn-vector` | 42.6 | part_b.retrieval_at_k['synthetic (S1–S7, S9)'].bare_vector.at.5.ndcg |
 | `rk5-syn-mem0` | 53.1 | part_b.retrieval_at_k['synthetic (S1–S7, S9)'].mem0.at.5.recall |
@@ -583,20 +583,20 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-03, commit 
 | `ctrl-priv-long-worse` | 25.8 | part_b.controls[A,SW,LAP,ICE2,B].long_context (pooled, derived) |
 | `ctrl-priv-long-better` | 43.5 | part_b.controls[A,SW,LAP,ICE2,B].long_context (pooled, derived) |
 | `ctrl-priv-long-fetched` | 100.0 | part_b.controls[A,SW,LAP,ICE2,B].long_context (pooled, derived) |
-| `msr-amem-histories` | 14 | memory_system_runs.amem.histories |
+| `msr-amem-histories` | 20 | memory_system_runs.amem.histories |
 | `msr-amem-skipped` | 0 | memory_system_runs.amem.skipped |
 | `msr-amem-hangs` | 0 | memory_system_runs.amem.hangs |
 | `msr-amem-repairs` | 0 | memory_system_runs.amem.repairs |
 | `msr-amem-modelcalls` | 27,476 | memory_system_runs.amem.model_calls |
 | `msr-amem-fallbacks` | 247 | memory_system_runs.amem.fallbacks |
 | `msr-amem-fallbackrate` | 0.9 | memory_system_runs.amem (derived) |
-| `msr-graphiti-histories` | 14 | memory_system_runs.graphiti.histories |
+| `msr-graphiti-histories` | 20 | memory_system_runs.graphiti.histories |
 | `msr-graphiti-skipped` | 1 | memory_system_runs.graphiti.skipped |
-| `msr-graphiti-hangs` | 1 | memory_system_runs.graphiti.hangs |
+| `msr-graphiti-hangs` | 2 | memory_system_runs.graphiti.hangs |
 | `msr-graphiti-repairs` | 0 | memory_system_runs.graphiti.repairs |
 | `msr-graphiti-modelcalls` | 0 | memory_system_runs.graphiti.model_calls |
 | `msr-graphiti-fallbacks` | 0 | memory_system_runs.graphiti.fallbacks |
-| `msr-mem0-histories` | 14 | memory_system_runs.mem0.histories |
+| `msr-mem0-histories` | 20 | memory_system_runs.mem0.histories |
 | `msr-mem0-skipped` | 0 | memory_system_runs.mem0.skipped |
 | `msr-mem0-hangs` | 0 | memory_system_runs.mem0.hangs |
 | `msr-mem0-repairs` | 0 | memory_system_runs.mem0.repairs |
@@ -792,6 +792,12 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-03, commit 
 | `lj-41mini-ice2k` | 82.0 | official_checks.locomo_j.41mini.report.by_condition.full_b2000.j |
 | `lj-41mini-ice2k-n` | 1,540 | official_checks.locomo_j.41mini.report.by_condition.full_b2000.judged |
 | `lj-41mini-ice2k-tok` | 2,043 | official_checks.locomo_j.41mini.answers.full_b2000.mean_prompt_tokens |
+| `lj-muse-ice2k` | 83.3 | official_checks.locomo_j.muse.report.by_condition.full_b2000.j |
+| `lj-muse-ice2k-n` | 1,540 | official_checks.locomo_j.muse.report.by_condition.full_b2000.judged |
+| `lj-muse-ice2k-tok` | 0 | official_checks.locomo_j.muse.answers.full_b2000.mean_prompt_tokens |
+| `lj-muse-ice` | 86.0 | official_checks.locomo_j.muse.report.by_condition.full_default.j |
+| `lj-muse-ice-n` | 1,538 | official_checks.locomo_j.muse.report.by_condition.full_default.judged |
+| `lj-muse-ice-tok` | 0 | official_checks.locomo_j.muse.answers.full_default.mean_prompt_tokens |
 | `locomo-answer-words` | 286 | locomo_answer_length.answer_median_words |
 | `locomo-gold-words` | 3 | locomo_answer_length.gold_median_words |
 | `gen-turns` | 4,900 | synthetic_generation (summed over S1-S9).turns |
@@ -1799,3 +1805,1588 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-03, commit 
 | `write-lap` | 38 | part_b.costs.LAP.write_cost.median_seconds_per_turn |
 | `write-ice2` | 146 | part_b.costs.ICE2.write_cost.median_seconds_per_turn |
 | `write-b` | 38 | part_b.costs.B.write_cost.median_seconds_per_turn |
+| `u-six-ice` | 61.1 | UNION.six |
+| `u-six-ice-ci` | [56.8, 65.4] | UNION.six |
+| `u-six-ice-tok` | 30,931 | UNION.six |
+| `u-six-ice-obs` | 1,387 | UNION.six |
+| `u-six-vector` | 50.7 | UNION.six |
+| `u-six-vector-ci` | [46.1, 55.3] | UNION.six |
+| `u-six-vector-tok` | 32,060 | UNION.six |
+| `u-six-vector-obs` | 1,388 | UNION.six |
+| `u-six-long` | 44.9 | UNION.six |
+| `u-six-long-ci` | [41.4, 48.6] | UNION.six |
+| `u-six-long-tok` | 239,516 | UNION.six |
+| `u-six-long-obs` | 1,388 | UNION.six |
+| `n-six-all` | 1,390 | UNION.six |
+| `fam-six-all` | 442 | UNION.six |
+| `ud-six-all-vector-diff` | +10.2 | UNION.six |
+| `ud-six-all-vector-ci` | [+5.9, +14.2] | UNION.six |
+| `ud-six-all-vector-p` | 0.0001 | UNION.six |
+| `ud-six-all-long-diff` | +16.0 | UNION.six |
+| `ud-six-all-long-ci` | [+12.5, +19.7] | UNION.six |
+| `ud-six-all-long-p` | 0.0001 | UNION.six |
+| `n-six-in` | 665 | UNION.six |
+| `fam-six-in` | 334 | UNION.six |
+| `u-six-in-ice` | 65.1 | UNION.six |
+| `u-six-in-vector` | 51.9 | UNION.six |
+| `u-six-in-long` | 68.2 | UNION.six |
+| `ud-six-in-vector-diff` | +13.0 | UNION.six |
+| `ud-six-in-vector-ci` | [+8.2, +18.1] | UNION.six |
+| `ud-six-in-vector-p` | 0.0001 | UNION.six |
+| `ud-six-in-long-diff` | -3.3 | UNION.six |
+| `ud-six-in-long-ci` | [-7.5, +0.8] | UNION.six |
+| `ud-six-in-long-p` | 0.137 | UNION.six |
+| `n-six-out` | 571 | UNION.six |
+| `fam-six-out` | 264 | UNION.six |
+| `u-six-out-ice` | 58.2 | UNION.six |
+| `u-six-out-vector` | 47.3 | UNION.six |
+| `u-six-out-long` | 15.1 | UNION.six |
+| `ud-six-out-vector-diff` | +10.7 | UNION.six |
+| `ud-six-out-vector-ci` | [+5.0, +16.6] | UNION.six |
+| `ud-six-out-vector-p` | 0.0005 | UNION.six |
+| `ud-six-out-long-diff` | +43.1 | UNION.six |
+| `ud-six-out-long-ci` | [+37.4, +48.6] | UNION.six |
+| `ud-six-out-long-p` | 0.0001 | UNION.six |
+| `n-six-changed` | 122 | UNION.six |
+| `fam-six-changed` | 54 | UNION.six |
+| `u-six-changed-ice` | 41.8 | UNION.six |
+| `u-six-changed-vector` | 36.1 | UNION.six |
+| `u-six-changed-long` | 38.5 | UNION.six |
+| `ud-six-changed-vector-diff` | +5.7 | UNION.six |
+| `ud-six-changed-vector-ci` | [-4.1, +16.5] | UNION.six |
+| `ud-six-changed-vector-p` | 0.380 | UNION.six |
+| `ud-six-changed-long-diff` | +3.3 | UNION.six |
+| `ud-six-changed-long-ci` | [-5.6, +11.6] | UNION.six |
+| `ud-six-changed-long-p` | 0.599 | UNION.six |
+| `n-six-never` | 154 | UNION.six |
+| `fam-six-never` | 62 | UNION.six |
+| `u-six-never-ice` | 54.5 | UNION.six |
+| `u-six-never-vector` | 58.4 | UNION.six |
+| `u-six-never-long` | 54.9 | UNION.six |
+| `ud-six-never-vector-diff` | -3.9 | UNION.six |
+| `ud-six-never-vector-ci` | [-9.6, +1.3] | UNION.six |
+| `ud-six-never-vector-p` | 0.239 | UNION.six |
+| `ud-six-never-long-diff` | -0.7 | UNION.six |
+| `ud-six-never-long-ci` | [-8.1, +6.4] | UNION.six |
+| `ud-six-never-long-p` | 1.000 | UNION.six |
+| `n-six-strict` | 1,390 | UNION.six |
+| `fam-six-strict` | 442 | UNION.six |
+| `u-six-strict-ice` | 18.8 | UNION.six |
+| `u-six-strict-vector` | 14.9 | UNION.six |
+| `u-six-strict-long` | 10.2 | UNION.six |
+| `ud-six-strict-vector-diff` | +3.9 | UNION.six |
+| `ud-six-strict-vector-ci` | [+1.1, +6.8] | UNION.six |
+| `ud-six-strict-vector-p` | 0.014 | UNION.six |
+| `ud-six-strict-long-diff` | +8.5 | UNION.six |
+| `ud-six-strict-long-ci` | [+5.9, +11.1] | UNION.six |
+| `ud-six-strict-long-p` | 0.0001 | UNION.six |
+| `n-six-outstrict` | 571 | UNION.six |
+| `fam-six-outstrict` | 264 | UNION.six |
+| `u-six-outstrict-ice` | 16.9 | UNION.six |
+| `u-six-outstrict-vector` | 14.0 | UNION.six |
+| `u-six-outstrict-long` | 1.9 | UNION.six |
+| `ud-six-outstrict-vector-diff` | +2.8 | UNION.six |
+| `ud-six-outstrict-vector-ci` | [-1.6, +7.2] | UNION.six |
+| `ud-six-outstrict-vector-p` | 0.245 | UNION.six |
+| `ud-six-outstrict-long-diff` | +14.9 | UNION.six |
+| `ud-six-outstrict-long-ci` | [+11.2, +19.1] | UNION.six |
+| `ud-six-outstrict-long-p` | 0.0001 | UNION.six |
+| `fp-six-ice-25` | 67.1 | UNION.six.four_points |
+| `co-six-ice-25` | 67.1 | UNION.six.four_points |
+| `fptok-six-ice-25` | 22,481 | UNION.six.four_points |
+| `fpn-six-25` | 76 | UNION.six.four_points |
+| `fp-six-ice-50` | 66.7 | UNION.six.four_points |
+| `co-six-ice-50` | 74.3 | UNION.six.four_points |
+| `fptok-six-ice-50` | 28,941 | UNION.six.four_points |
+| `fpn-six-50` | 150 | UNION.six.four_points |
+| `fp-six-ice-75` | 60.1 | UNION.six.four_points |
+| `co-six-ice-75` | 72.5 | UNION.six.four_points |
+| `fptok-six-ice-75` | 31,490 | UNION.six.four_points |
+| `fpn-six-75` | 288 | UNION.six.four_points |
+| `fp-six-ice-100` | 55.9 | UNION.six.four_points |
+| `co-six-ice-100` | 67.2 | UNION.six.four_points |
+| `fptok-six-ice-100` | 33,583 | UNION.six.four_points |
+| `fpn-six-100` | 417 | UNION.six.four_points |
+| `mv-six-ice-lost` | 47 | UNION.six.moves (the three steps together) |
+| `mv-six-ice-right` | 316 | UNION.six.moves (the three steps together) |
+| `mv-six-ice-regained` | 41 | UNION.six.moves (the three steps together) |
+| `mv-six-ice-rate` | 14.9 | UNION.six.moves (lost / right before) |
+| `fp-six-vector-25` | 60.0 | UNION.six.four_points |
+| `co-six-vector-25` | 60.0 | UNION.six.four_points |
+| `fptok-six-vector-25` | 24,256 | UNION.six.four_points |
+| `fp-six-vector-50` | 54.0 | UNION.six.four_points |
+| `co-six-vector-50` | 58.0 | UNION.six.four_points |
+| `fptok-six-vector-50` | 30,873 | UNION.six.four_points |
+| `fp-six-vector-75` | 47.9 | UNION.six.four_points |
+| `co-six-vector-75` | 57.4 | UNION.six.four_points |
+| `fptok-six-vector-75` | 32,704 | UNION.six.four_points |
+| `fp-six-vector-100` | 47.7 | UNION.six.four_points |
+| `co-six-vector-100` | 59.1 | UNION.six.four_points |
+| `fptok-six-vector-100` | 34,466 | UNION.six.four_points |
+| `mv-six-vector-lost` | 24 | UNION.six.moves (the three steps together) |
+| `mv-six-vector-right` | 258 | UNION.six.moves (the three steps together) |
+| `mv-six-vector-regained` | 24 | UNION.six.moves (the three steps together) |
+| `mv-six-vector-rate` | 9.3 | UNION.six.moves (lost / right before) |
+| `fp-six-long-25` | 69.7 | UNION.six.four_points |
+| `co-six-long-25` | 69.7 | UNION.six.four_points |
+| `fptok-six-long-25` | 153,868 | UNION.six.four_points |
+| `fp-six-long-50` | 53.0 | UNION.six.four_points |
+| `co-six-long-50` | 48.6 | UNION.six.four_points |
+| `fptok-six-long-50` | 243,153 | UNION.six.four_points |
+| `fp-six-long-75` | 37.4 | UNION.six.four_points |
+| `co-six-long-75` | 21.7 | UNION.six.four_points |
+| `fptok-six-long-75` | 254,205 | UNION.six.four_points |
+| `fp-six-long-100` | 32.1 | UNION.six.four_points |
+| `co-six-long-100` | 20.9 | UNION.six.four_points |
+| `fptok-six-long-100` | 253,434 | UNION.six.four_points |
+| `mv-six-long-lost` | 122 | UNION.six.moves (the three steps together) |
+| `mv-six-long-right` | 233 | UNION.six.moves (the three steps together) |
+| `mv-six-long-regained` | 22 | UNION.six.moves (the three steps together) |
+| `mv-six-long-rate` | 52.4 | UNION.six.moves (lost / right before) |
+| `u-priv-ice` | 61.8 | UNION.priv |
+| `u-priv-ice-ci` | [55.6, 67.6] | UNION.priv |
+| `u-priv-ice-tok` | 28,728 | UNION.priv |
+| `u-priv-ice-obs` | 748 | UNION.priv |
+| `u-priv-vector` | 49.8 | UNION.priv |
+| `u-priv-vector-ci` | [43.4, 56.2] | UNION.priv |
+| `u-priv-vector-tok` | 29,001 | UNION.priv |
+| `u-priv-vector-obs` | 749 | UNION.priv |
+| `u-priv-long` | 49.6 | UNION.priv |
+| `u-priv-long-ci` | [44.3, 54.7] | UNION.priv |
+| `u-priv-long-tok` | 219,576 | UNION.priv |
+| `u-priv-long-obs` | 748 | UNION.priv |
+| `u-priv-mem0` | 20.7 | UNION.priv |
+| `u-priv-mem0-ci` | [15.6, 25.9] | UNION.priv |
+| `u-priv-mem0-tok` | 5,203 | UNION.priv |
+| `u-priv-mem0-obs` | 752 | UNION.priv |
+| `u-priv-mem0-gap` | +40.9 | UNION.priv |
+| `u-priv-mem0-gapci` | [+34.4, +47.6] | UNION.priv |
+| `u-priv-amem` | 41.3 | UNION.priv |
+| `u-priv-amem-ci` | [35.1, 47.4] | UNION.priv |
+| `u-priv-amem-tok` | 36,184 | UNION.priv |
+| `u-priv-amem-obs` | 346 | UNION.priv |
+| `u-priv-amem-gap` | +21.6 | UNION.priv |
+| `u-priv-amem-gapci` | [+14.8, +28.1] | UNION.priv |
+| `u-priv-graphiti` | 12.8 | UNION.priv |
+| `u-priv-graphiti-ci` | [8.9, 16.5] | UNION.priv |
+| `u-priv-graphiti-tok` | 5,255 | UNION.priv |
+| `u-priv-graphiti-obs` | 345 | UNION.priv |
+| `u-priv-graphiti-gap` | +50.3 | UNION.priv |
+| `u-priv-graphiti-gapci` | [+43.4, +57.1] | UNION.priv |
+| `n-priv-all` | 752 | UNION.priv |
+| `fam-priv-all` | 233 | UNION.priv |
+| `ud-priv-all-vector-diff` | +11.9 | UNION.priv |
+| `ud-priv-all-vector-ci` | [+6.2, +17.5] | UNION.priv |
+| `ud-priv-all-vector-p` | 0.0002 | UNION.priv |
+| `ud-priv-all-long-diff` | +12.1 | UNION.priv |
+| `ud-priv-all-long-ci` | [+6.8, +17.2] | UNION.priv |
+| `ud-priv-all-long-p` | 0.0001 | UNION.priv |
+| `n-priv-in` | 455 | UNION.priv |
+| `fam-priv-in` | 187 | UNION.priv |
+| `u-priv-in-ice` | 69.5 | UNION.priv |
+| `u-priv-in-vector` | 56.7 | UNION.priv |
+| `u-priv-in-long` | 70.4 | UNION.priv |
+| `ud-priv-in-vector-diff` | +12.9 | UNION.priv |
+| `ud-priv-in-vector-ci` | [+6.0, +19.5] | UNION.priv |
+| `ud-priv-in-vector-p` | 0.0003 | UNION.priv |
+| `ud-priv-in-long-diff` | -0.9 | UNION.priv |
+| `ud-priv-in-long-ci` | [-6.2, +4.6] | UNION.priv |
+| `ud-priv-in-long-p` | 0.813 | UNION.priv |
+| `n-priv-out` | 233 | UNION.priv |
+| `fam-priv-out` | 106 | UNION.priv |
+| `u-priv-out-ice` | 54.5 | UNION.priv |
+| `u-priv-out-vector` | 38.4 | UNION.priv |
+| `u-priv-out-long` | 10.8 | UNION.priv |
+| `ud-priv-out-vector-diff` | +16.0 | UNION.priv |
+| `ud-priv-out-vector-ci` | [+6.5, +25.8] | UNION.priv |
+| `ud-priv-out-vector-p` | 0.003 | UNION.priv |
+| `ud-priv-out-long-diff` | +43.7 | UNION.priv |
+| `ud-priv-out-long-ci` | [+34.9, +53.2] | UNION.priv |
+| `ud-priv-out-long-p` | 0.0001 | UNION.priv |
+| `n-priv-changed` | 90 | UNION.priv |
+| `fam-priv-changed` | 36 | UNION.priv |
+| `u-priv-changed-ice` | 52.2 | UNION.priv |
+| `u-priv-changed-vector` | 54.4 | UNION.priv |
+| `u-priv-changed-long` | 52.2 | UNION.priv |
+| `ud-priv-changed-vector-diff` | -2.2 | UNION.priv |
+| `ud-priv-changed-vector-ci` | [-14.0, +8.6] | UNION.priv |
+| `ud-priv-changed-vector-p` | 0.852 | UNION.priv |
+| `ud-priv-changed-long-diff` | +0.0 | UNION.priv |
+| `ud-priv-changed-long-ci` | [-19.3, +17.4] | UNION.priv |
+| `ud-priv-changed-long-p` | 1.000 | UNION.priv |
+| `n-priv-never` | 64 | UNION.priv |
+| `fam-priv-never` | 24 | UNION.priv |
+| `u-priv-never-ice` | 32.8 | UNION.priv |
+| `u-priv-never-vector` | 42.2 | UNION.priv |
+| `u-priv-never-long` | 42.2 | UNION.priv |
+| `ud-priv-never-vector-diff` | -9.4 | UNION.priv |
+| `ud-priv-never-vector-ci` | [-22.5, +1.4] | UNION.priv |
+| `ud-priv-never-vector-p` | 0.260 | UNION.priv |
+| `ud-priv-never-long-diff` | -9.4 | UNION.priv |
+| `ud-priv-never-long-ci` | [-21.4, +1.4] | UNION.priv |
+| `ud-priv-never-long-p` | 0.247 | UNION.priv |
+| `n-priv-strict` | 752 | UNION.priv |
+| `fam-priv-strict` | 233 | UNION.priv |
+| `u-priv-strict-ice` | 22.1 | UNION.priv |
+| `u-priv-strict-vector` | 13.8 | UNION.priv |
+| `u-priv-strict-long` | 11.2 | UNION.priv |
+| `ud-priv-strict-vector-diff` | +8.2 | UNION.priv |
+| `ud-priv-strict-vector-ci` | [+3.7, +12.4] | UNION.priv |
+| `ud-priv-strict-vector-p` | 0.0007 | UNION.priv |
+| `ud-priv-strict-long-diff` | +10.9 | UNION.priv |
+| `ud-priv-strict-long-ci` | [+7.2, +14.6] | UNION.priv |
+| `ud-priv-strict-long-p` | 0.0001 | UNION.priv |
+| `n-priv-outstrict` | 233 | UNION.priv |
+| `fam-priv-outstrict` | 106 | UNION.priv |
+| `u-priv-outstrict-ice` | 13.9 | UNION.priv |
+| `u-priv-outstrict-vector` | 10.3 | UNION.priv |
+| `u-priv-outstrict-long` | 1.7 | UNION.priv |
+| `ud-priv-outstrict-vector-diff` | +3.5 | UNION.priv |
+| `ud-priv-outstrict-vector-ci` | [-3.1, +10.3] | UNION.priv |
+| `ud-priv-outstrict-vector-p` | 0.391 | UNION.priv |
+| `ud-priv-outstrict-long-diff` | +12.2 | UNION.priv |
+| `ud-priv-outstrict-long-ci` | [+7.4, +17.7] | UNION.priv |
+| `ud-priv-outstrict-long-p` | 0.0001 | UNION.priv |
+| `fp-priv-ice-25` | 70.6 | UNION.priv.four_points |
+| `co-priv-ice-25` | 70.6 | UNION.priv.four_points |
+| `fptok-priv-ice-25` | 25,276 | UNION.priv.four_points |
+| `fpn-priv-25` | 34 | UNION.priv.four_points |
+| `fp-priv-ice-50` | 61.7 | UNION.priv.four_points |
+| `co-priv-ice-50` | 63.6 | UNION.priv.four_points |
+| `fptok-priv-ice-50` | 27,253 | UNION.priv.four_points |
+| `fpn-priv-50` | 94 | UNION.priv.four_points |
+| `fp-priv-ice-75` | 63.4 | UNION.priv.four_points |
+| `co-priv-ice-75` | 60.6 | UNION.priv.four_points |
+| `fptok-priv-ice-75` | 28,544 | UNION.priv.four_points |
+| `fpn-priv-75` | 164 | UNION.priv.four_points |
+| `fp-priv-ice-100` | 59.3 | UNION.priv.four_points |
+| `co-priv-ice-100` | 57.6 | UNION.priv.four_points |
+| `fptok-priv-ice-100` | 29,639 | UNION.priv.four_points |
+| `fpn-priv-100` | 226 | UNION.priv.four_points |
+| `mv-priv-ice-lost` | 24 | UNION.priv.moves (the three steps together) |
+| `mv-priv-ice-right` | 185 | UNION.priv.moves (the three steps together) |
+| `mv-priv-ice-regained` | 20 | UNION.priv.moves (the three steps together) |
+| `mv-priv-ice-rate` | 13.0 | UNION.priv.moves (lost / right before) |
+| `fp-priv-vector-25` | 66.7 | UNION.priv.four_points |
+| `co-priv-vector-25` | 66.7 | UNION.priv.four_points |
+| `fptok-priv-vector-25` | 25,417 | UNION.priv.four_points |
+| `fp-priv-vector-50` | 48.4 | UNION.priv.four_points |
+| `co-priv-vector-50` | 59.4 | UNION.priv.four_points |
+| `fptok-priv-vector-50` | 27,271 | UNION.priv.four_points |
+| `fp-priv-vector-75` | 51.5 | UNION.priv.four_points |
+| `co-priv-vector-75` | 58.1 | UNION.priv.four_points |
+| `fptok-priv-vector-75` | 28,793 | UNION.priv.four_points |
+| `fp-priv-vector-100` | 47.6 | UNION.priv.four_points |
+| `co-priv-vector-100` | 56.2 | UNION.priv.four_points |
+| `fptok-priv-vector-100` | 30,019 | UNION.priv.four_points |
+| `mv-priv-vector-lost` | 22 | UNION.priv.moves (the three steps together) |
+| `mv-priv-vector-right` | 148 | UNION.priv.moves (the three steps together) |
+| `mv-priv-vector-regained` | 15 | UNION.priv.moves (the three steps together) |
+| `mv-priv-vector-rate` | 14.9 | UNION.priv.moves (lost / right before) |
+| `fp-priv-long-25` | 64.7 | UNION.priv.four_points |
+| `co-priv-long-25` | 64.7 | UNION.priv.four_points |
+| `fptok-priv-long-25` | 187,516 | UNION.priv.four_points |
+| `fp-priv-long-50` | 46.3 | UNION.priv.four_points |
+| `co-priv-long-50` | 27.3 | UNION.priv.four_points |
+| `fptok-priv-long-50` | 194,491 | UNION.priv.four_points |
+| `fp-priv-long-75` | 48.8 | UNION.priv.four_points |
+| `co-priv-long-75` | 33.3 | UNION.priv.four_points |
+| `fptok-priv-long-75` | 221,444 | UNION.priv.four_points |
+| `fp-priv-long-100` | 39.8 | UNION.priv.four_points |
+| `co-priv-long-100` | 21.2 | UNION.priv.four_points |
+| `fptok-priv-long-100` | 231,348 | UNION.priv.four_points |
+| `mv-priv-long-lost` | 58 | UNION.priv.moves (the three steps together) |
+| `mv-priv-long-right` | 146 | UNION.priv.moves (the three steps together) |
+| `mv-priv-long-regained` | 18 | UNION.priv.moves (the three steps together) |
+| `mv-priv-long-rate` | 39.7 | UNION.priv.moves (lost / right before) |
+| `fp-priv-mem0-25` | 26.5 | UNION.priv.four_points |
+| `co-priv-mem0-25` | 26.5 | UNION.priv.four_points |
+| `fptok-priv-mem0-25` | 6,362 | UNION.priv.four_points |
+| `fp-priv-mem0-50` | 18.9 | UNION.priv.four_points |
+| `co-priv-mem0-50` | 27.3 | UNION.priv.four_points |
+| `fptok-priv-mem0-50` | 5,400 | UNION.priv.four_points |
+| `fp-priv-mem0-75` | 21.3 | UNION.priv.four_points |
+| `co-priv-mem0-75` | 27.3 | UNION.priv.four_points |
+| `fptok-priv-mem0-75` | 5,186 | UNION.priv.four_points |
+| `fp-priv-mem0-100` | 22.9 | UNION.priv.four_points |
+| `co-priv-mem0-100` | 36.4 | UNION.priv.four_points |
+| `fptok-priv-mem0-100` | 4,397 | UNION.priv.four_points |
+| `mv-priv-mem0-lost` | 6 | UNION.priv.moves (the three steps together) |
+| `mv-priv-mem0-right` | 60 | UNION.priv.moves (the three steps together) |
+| `mv-priv-mem0-regained` | 11 | UNION.priv.moves (the three steps together) |
+| `mv-priv-mem0-rate` | 10.0 | UNION.priv.moves (lost / right before) |
+| `u-syn-ice` | 90.1 | UNION.syn |
+| `u-syn-ice-ci` | [88.4, 91.8] | UNION.syn |
+| `u-syn-ice-tok` | 28,719 | UNION.syn |
+| `u-syn-ice-obs` | 2,389 | UNION.syn |
+| `u-syn-vector` | 91.9 | UNION.syn |
+| `u-syn-vector-ci` | [90.2, 93.5] | UNION.syn |
+| `u-syn-vector-tok` | 31,434 | UNION.syn |
+| `u-syn-vector-obs` | 2,391 | UNION.syn |
+| `u-syn-long` | 86.0 | UNION.syn |
+| `u-syn-long-ci` | [83.9, 87.9] | UNION.syn |
+| `u-syn-long-tok` | 148,034 | UNION.syn |
+| `u-syn-long-obs` | 2,375 | UNION.syn |
+| `u-syn-mem0` | 76.1 | UNION.syn |
+| `u-syn-mem0-ci` | [73.1, 78.9] | UNION.syn |
+| `u-syn-mem0-tok` | 5,341 | UNION.syn |
+| `u-syn-mem0-obs` | 1,043 | UNION.syn |
+| `u-syn-mem0-gap` | +12.8 | UNION.syn |
+| `u-syn-mem0-gapci` | [+10.1, +15.5] | UNION.syn |
+| `u-syn-amem` | 80.9 | UNION.syn |
+| `u-syn-amem-ci` | [78.2, 83.4] | UNION.syn |
+| `u-syn-amem-tok` | 10,309 | UNION.syn |
+| `u-syn-amem-obs` | 1,043 | UNION.syn |
+| `u-syn-amem-gap` | +8.1 | UNION.syn |
+| `u-syn-amem-gapci` | [+5.9, +10.3] | UNION.syn |
+| `u-syn-graphiti` | 63.9 | UNION.syn |
+| `u-syn-graphiti-ci` | [60.5, 67.2] | UNION.syn |
+| `u-syn-graphiti-tok` | 5,157 | UNION.syn |
+| `u-syn-graphiti-obs` | 1,043 | UNION.syn |
+| `u-syn-graphiti-gap` | +25.0 | UNION.syn |
+| `u-syn-graphiti-gapci` | [+21.7, +28.3] | UNION.syn |
+| `n-syn-all` | 2,397 | UNION.syn |
+| `fam-syn-all` | 645 | UNION.syn |
+| `ud-syn-all-vector-diff` | -1.8 | UNION.syn |
+| `ud-syn-all-vector-ci` | [-2.9, -0.7] | UNION.syn |
+| `ud-syn-all-vector-p` | 0.001 | UNION.syn |
+| `ud-syn-all-long-diff` | +4.1 | UNION.syn |
+| `ud-syn-all-long-ci` | [+2.5, +5.7] | UNION.syn |
+| `ud-syn-all-long-p` | 0.0001 | UNION.syn |
+| `n-syn-in` | 2,143 | UNION.syn |
+| `fam-syn-in` | 554 | UNION.syn |
+| `u-syn-in-ice` | 92.4 | UNION.syn |
+| `u-syn-in-vector` | 94.2 | UNION.syn |
+| `u-syn-in-long` | 92.6 | UNION.syn |
+| `ud-syn-in-vector-diff` | -1.7 | UNION.syn |
+| `ud-syn-in-vector-ci` | [-2.7, -0.8] | UNION.syn |
+| `ud-syn-in-vector-p` | 0.0005 | UNION.syn |
+| `ud-syn-in-long-diff` | -0.2 | UNION.syn |
+| `ud-syn-in-long-ci` | [-1.5, +1.1] | UNION.syn |
+| `ud-syn-in-long-p` | 0.824 | UNION.syn |
+| `n-syn-out` | 143 | UNION.syn |
+| `fam-syn-out` | 98 | UNION.syn |
+| `u-syn-out-ice` | 79.7 | UNION.syn |
+| `u-syn-out-vector` | 85.3 | UNION.syn |
+| `u-syn-out-long` | 7.8 | UNION.syn |
+| `ud-syn-out-vector-diff` | -5.6 | UNION.syn |
+| `ud-syn-out-vector-ci` | [-12.8, +2.0] | UNION.syn |
+| `ud-syn-out-vector-p` | 0.200 | UNION.syn |
+| `ud-syn-out-long-diff` | +71.6 | UNION.syn |
+| `ud-syn-out-long-ci` | [+62.6, +79.7] | UNION.syn |
+| `ud-syn-out-long-p` | 0.0001 | UNION.syn |
+| `n-syn-changed` | 451 | UNION.syn |
+| `fam-syn-changed` | 129 | UNION.syn |
+| `u-syn-changed-ice` | 89.8 | UNION.syn |
+| `u-syn-changed-vector` | 94.0 | UNION.syn |
+| `u-syn-changed-long` | 93.7 | UNION.syn |
+| `ud-syn-changed-vector-diff` | -4.2 | UNION.syn |
+| `ud-syn-changed-vector-ci` | [-7.4, -1.4] | UNION.syn |
+| `ud-syn-changed-vector-p` | 0.009 | UNION.syn |
+| `ud-syn-changed-long-diff` | -3.8 | UNION.syn |
+| `ud-syn-changed-long-ci` | [-7.0, -0.8] | UNION.syn |
+| `ud-syn-changed-long-p` | 0.024 | UNION.syn |
+| `n-syn-never` | 111 | UNION.syn |
+| `fam-syn-never` | 111 | UNION.syn |
+| `u-syn-never-ice` | 58.6 | UNION.syn |
+| `u-syn-never-vector` | 56.4 | UNION.syn |
+| `u-syn-never-long` | 57.8 | UNION.syn |
+| `ud-syn-never-vector-diff` | +1.8 | UNION.syn |
+| `ud-syn-never-vector-ci` | [-3.6, +7.3] | UNION.syn |
+| `ud-syn-never-vector-p` | 0.750 | UNION.syn |
+| `ud-syn-never-long-diff` | +0.9 | UNION.syn |
+| `ud-syn-never-long-ci` | [-5.5, +6.4] | UNION.syn |
+| `ud-syn-never-long-p` | 1.000 | UNION.syn |
+| `n-syn-strict` | 2,397 | UNION.syn |
+| `fam-syn-strict` | 645 | UNION.syn |
+| `u-syn-strict-ice` | 34.4 | UNION.syn |
+| `u-syn-strict-vector` | 37.0 | UNION.syn |
+| `u-syn-strict-long` | 26.0 | UNION.syn |
+| `ud-syn-strict-vector-diff` | -2.5 | UNION.syn |
+| `ud-syn-strict-vector-ci` | [-4.9, +0.0] | UNION.syn |
+| `ud-syn-strict-vector-p` | 0.052 | UNION.syn |
+| `ud-syn-strict-long-diff` | +8.5 | UNION.syn |
+| `ud-syn-strict-long-ci` | [+5.9, +11.1] | UNION.syn |
+| `ud-syn-strict-long-p` | 0.0001 | UNION.syn |
+| `n-syn-outstrict` | 143 | UNION.syn |
+| `fam-syn-outstrict` | 98 | UNION.syn |
+| `u-syn-outstrict-ice` | 41.3 | UNION.syn |
+| `u-syn-outstrict-vector` | 43.4 | UNION.syn |
+| `u-syn-outstrict-long` | 0.7 | UNION.syn |
+| `ud-syn-outstrict-vector-diff` | -2.1 | UNION.syn |
+| `ud-syn-outstrict-vector-ci` | [-11.7, +7.1] | UNION.syn |
+| `ud-syn-outstrict-vector-p` | 0.785 | UNION.syn |
+| `ud-syn-outstrict-long-diff` | +39.7 | UNION.syn |
+| `ud-syn-outstrict-long-ci` | [+30.6, +48.9] | UNION.syn |
+| `ud-syn-outstrict-long-p` | 0.0001 | UNION.syn |
+| `fp-syn-ice-25` | 94.6 | UNION.syn.four_points |
+| `co-syn-ice-25` | 94.6 | UNION.syn.four_points |
+| `fptok-syn-ice-25` | 22,239 | UNION.syn.four_points |
+| `fpn-syn-25` | 166 | UNION.syn.four_points |
+| `fp-syn-ice-50` | 92.8 | UNION.syn.four_points |
+| `co-syn-ice-50` | 88.4 | UNION.syn.four_points |
+| `fptok-syn-ice-50` | 28,062 | UNION.syn.four_points |
+| `fpn-syn-50` | 346 | UNION.syn.four_points |
+| `fp-syn-ice-75` | 90.2 | UNION.syn.four_points |
+| `co-syn-ice-75` | 92.2 | UNION.syn.four_points |
+| `fptok-syn-ice-75` | 30,503 | UNION.syn.four_points |
+| `fpn-syn-75` | 471 | UNION.syn.four_points |
+| `fp-syn-ice-100` | 86.6 | UNION.syn.four_points |
+| `co-syn-ice-100` | 94.6 | UNION.syn.four_points |
+| `fptok-syn-ice-100` | 31,297 | UNION.syn.four_points |
+| `fpn-syn-100` | 642 | UNION.syn.four_points |
+| `mv-syn-ice-lost` | 45 | UNION.syn.moves (the three steps together) |
+| `mv-syn-ice-right` | 899 | UNION.syn.moves (the three steps together) |
+| `mv-syn-ice-regained` | 32 | UNION.syn.moves (the three steps together) |
+| `mv-syn-ice-rate` | 5.0 | UNION.syn.moves (lost / right before) |
+| `fp-syn-vector-25` | 95.2 | UNION.syn.four_points |
+| `co-syn-vector-25` | 95.2 | UNION.syn.four_points |
+| `fptok-syn-vector-25` | 25,076 | UNION.syn.four_points |
+| `fp-syn-vector-50` | 94.0 | UNION.syn.four_points |
+| `co-syn-vector-50` | 94.0 | UNION.syn.four_points |
+| `fptok-syn-vector-50` | 30,927 | UNION.syn.four_points |
+| `fp-syn-vector-75` | 93.8 | UNION.syn.four_points |
+| `co-syn-vector-75` | 93.9 | UNION.syn.four_points |
+| `fptok-syn-vector-75` | 32,947 | UNION.syn.four_points |
+| `fp-syn-vector-100` | 87.6 | UNION.syn.four_points |
+| `co-syn-vector-100` | 94.6 | UNION.syn.four_points |
+| `fptok-syn-vector-100` | 34,166 | UNION.syn.four_points |
+| `mv-syn-vector-lost` | 28 | UNION.syn.moves (the three steps together) |
+| `mv-syn-vector-right` | 923 | UNION.syn.moves (the three steps together) |
+| `mv-syn-vector-regained` | 19 | UNION.syn.moves (the three steps together) |
+| `mv-syn-vector-rate` | 3.0 | UNION.syn.moves (lost / right before) |
+| `fp-syn-long-25` | 95.7 | UNION.syn.four_points |
+| `co-syn-long-25` | 95.7 | UNION.syn.four_points |
+| `fptok-syn-long-25` | 51,753 | UNION.syn.four_points |
+| `fp-syn-long-50` | 94.5 | UNION.syn.four_points |
+| `co-syn-long-50` | 95.0 | UNION.syn.four_points |
+| `fptok-syn-long-50` | 121,453 | UNION.syn.four_points |
+| `fp-syn-long-75` | 82.9 | UNION.syn.four_points |
+| `co-syn-long-75` | 76.5 | UNION.syn.four_points |
+| `fptok-syn-long-75` | 175,888 | UNION.syn.four_points |
+| `fp-syn-long-100` | 74.6 | UNION.syn.four_points |
+| `co-syn-long-100` | 69.4 | UNION.syn.four_points |
+| `fptok-syn-long-100` | 195,619 | UNION.syn.four_points |
+| `mv-syn-long-lost` | 102 | UNION.syn.moves (the three steps together) |
+| `mv-syn-long-right` | 861 | UNION.syn.moves (the three steps together) |
+| `mv-syn-long-regained` | 24 | UNION.syn.moves (the three steps together) |
+| `mv-syn-long-rate` | 11.8 | UNION.syn.moves (lost / right before) |
+| `u-real-ice` | 61.3 | UNION.real |
+| `u-real-ice-ci` | [57.9, 64.7] | UNION.real |
+| `u-real-ice-tok` | 30,159 | UNION.real |
+| `u-real-ice-obs` | 2,135 | UNION.real |
+| `u-real-vector` | 50.4 | UNION.real |
+| `u-real-vector-ci` | [46.6, 54.1] | UNION.real |
+| `u-real-vector-tok` | 30,988 | UNION.real |
+| `u-real-vector-obs` | 2,137 | UNION.real |
+| `u-real-long` | 46.5 | UNION.real |
+| `u-real-long-ci` | [43.6, 49.5] | UNION.real |
+| `u-real-long-tok` | 232,533 | UNION.real |
+| `u-real-long-obs` | 2,136 | UNION.real |
+| `n-real-all` | 2,142 | UNION.real |
+| `fam-real-all` | 675 | UNION.real |
+| `ud-real-all-vector-diff` | +10.8 | UNION.real |
+| `ud-real-all-vector-ci` | [+7.7, +14.1] | UNION.real |
+| `ud-real-all-vector-p` | 0.0001 | UNION.real |
+| `ud-real-all-long-diff` | +14.6 | UNION.real |
+| `ud-real-all-long-ci` | [+11.6, +17.6] | UNION.real |
+| `ud-real-all-long-p` | 0.0001 | UNION.real |
+| `n-real-in` | 1,120 | UNION.real |
+| `fam-real-in` | 521 | UNION.real |
+| `u-real-in-ice` | 66.9 | UNION.real |
+| `u-real-in-vector` | 53.8 | UNION.real |
+| `u-real-in-long` | 69.1 | UNION.real |
+| `ud-real-in-vector-diff` | +12.9 | UNION.real |
+| `ud-real-in-vector-ci` | [+8.9, +17.0] | UNION.real |
+| `ud-real-in-vector-p` | 0.0001 | UNION.real |
+| `ud-real-in-long-diff` | -2.3 | UNION.real |
+| `ud-real-in-long-ci` | [-5.7, +1.2] | UNION.real |
+| `ud-real-in-long-p` | 0.192 | UNION.real |
+| `n-real-out` | 804 | UNION.real |
+| `fam-real-out` | 370 | UNION.real |
+| `u-real-out-ice` | 57.1 | UNION.real |
+| `u-real-out-vector` | 44.7 | UNION.real |
+| `u-real-out-long` | 13.8 | UNION.real |
+| `ud-real-out-vector-diff` | +12.2 | UNION.real |
+| `ud-real-out-vector-ci` | [+7.2, +17.2] | UNION.real |
+| `ud-real-out-vector-p` | 0.0001 | UNION.real |
+| `ud-real-out-long-diff` | +43.2 | UNION.real |
+| `ud-real-out-long-ci` | [+38.4, +48.2] | UNION.real |
+| `ud-real-out-long-p` | 0.0001 | UNION.real |
+| `n-real-changed` | 212 | UNION.real |
+| `fam-real-changed` | 90 | UNION.real |
+| `u-real-changed-ice` | 46.2 | UNION.real |
+| `u-real-changed-vector` | 43.9 | UNION.real |
+| `u-real-changed-long` | 44.3 | UNION.real |
+| `ud-real-changed-vector-diff` | +2.4 | UNION.real |
+| `ud-real-changed-vector-ci` | [-5.5, +10.3] | UNION.real |
+| `ud-real-changed-vector-p` | 0.634 | UNION.real |
+| `ud-real-changed-long-diff` | +1.9 | UNION.real |
+| `ud-real-changed-long-ci` | [-7.8, +11.1] | UNION.real |
+| `ud-real-changed-long-p` | 0.777 | UNION.real |
+| `n-real-never` | 218 | UNION.real |
+| `fam-real-never` | 86 | UNION.real |
+| `u-real-never-ice` | 48.2 | UNION.real |
+| `u-real-never-vector` | 53.7 | UNION.real |
+| `u-real-never-long` | 51.1 | UNION.real |
+| `ud-real-never-vector-diff` | -5.5 | UNION.real |
+| `ud-real-never-vector-ci` | [-10.8, -0.4] | UNION.real |
+| `ud-real-never-vector-p` | 0.057 | UNION.real |
+| `ud-real-never-long-diff` | -3.2 | UNION.real |
+| `ud-real-never-long-ci` | [-9.5, +3.1] | UNION.real |
+| `ud-real-never-long-p` | 0.409 | UNION.real |
+| `n-real-strict` | 2,142 | UNION.real |
+| `fam-real-strict` | 675 | UNION.real |
+| `u-real-strict-ice` | 20.0 | UNION.real |
+| `u-real-strict-vector` | 14.5 | UNION.real |
+| `u-real-strict-long` | 10.5 | UNION.real |
+| `ud-real-strict-vector-diff` | +5.4 | UNION.real |
+| `ud-real-strict-vector-ci` | [+2.9, +7.9] | UNION.real |
+| `ud-real-strict-vector-p` | 0.0001 | UNION.real |
+| `ud-real-strict-long-diff` | +9.3 | UNION.real |
+| `ud-real-strict-long-ci` | [+7.2, +11.5] | UNION.real |
+| `ud-real-strict-long-p` | 0.0001 | UNION.real |
+| `n-real-outstrict` | 804 | UNION.real |
+| `fam-real-outstrict` | 370 | UNION.real |
+| `u-real-outstrict-ice` | 16.0 | UNION.real |
+| `u-real-outstrict-vector` | 13.0 | UNION.real |
+| `u-real-outstrict-long` | 1.9 | UNION.real |
+| `ud-real-outstrict-vector-diff` | +3.0 | UNION.real |
+| `ud-real-outstrict-vector-ci` | [-0.9, +6.6] | UNION.real |
+| `ud-real-outstrict-vector-p` | 0.127 | UNION.real |
+| `ud-real-outstrict-long-diff` | +14.2 | UNION.real |
+| `ud-real-outstrict-long-ci` | [+11.0, +17.5] | UNION.real |
+| `ud-real-outstrict-long-p` | 0.0001 | UNION.real |
+| `fp-real-ice-25` | 68.2 | UNION.real.four_points |
+| `co-real-ice-25` | 68.2 | UNION.real.four_points |
+| `fptok-real-ice-25` | 23,345 | UNION.real.four_points |
+| `fpn-real-25` | 110 | UNION.real.four_points |
+| `fp-real-ice-50` | 64.8 | UNION.real.four_points |
+| `co-real-ice-50` | 70.9 | UNION.real.four_points |
+| `fptok-real-ice-50` | 28,290 | UNION.real.four_points |
+| `fpn-real-50` | 244 | UNION.real.four_points |
+| `fp-real-ice-75` | 61.3 | UNION.real.four_points |
+| `co-real-ice-75` | 68.6 | UNION.real.four_points |
+| `fptok-real-ice-75` | 30,421 | UNION.real.four_points |
+| `fpn-real-75` | 452 | UNION.real.four_points |
+| `fp-real-ice-100` | 57.1 | UNION.real.four_points |
+| `co-real-ice-100` | 64.0 | UNION.real.four_points |
+| `fptok-real-ice-100` | 32,197 | UNION.real.four_points |
+| `fpn-real-100` | 643 | UNION.real.four_points |
+| `mv-real-ice-lost` | 71 | UNION.real.moves (the three steps together) |
+| `mv-real-ice-right` | 501 | UNION.real.moves (the three steps together) |
+| `mv-real-ice-regained` | 61 | UNION.real.moves (the three steps together) |
+| `mv-real-ice-rate` | 14.2 | UNION.real.moves (lost / right before) |
+| `fp-real-vector-25` | 62.0 | UNION.real.four_points |
+| `co-real-vector-25` | 62.0 | UNION.real.four_points |
+| `fptok-real-vector-25` | 24,611 | UNION.real.four_points |
+| `fp-real-vector-50` | 51.8 | UNION.real.four_points |
+| `co-real-vector-50` | 58.4 | UNION.real.four_points |
+| `fptok-real-vector-50` | 29,477 | UNION.real.four_points |
+| `fp-real-vector-75` | 49.2 | UNION.real.four_points |
+| `co-real-vector-75` | 57.6 | UNION.real.four_points |
+| `fptok-real-vector-75` | 31,297 | UNION.real.four_points |
+| `fp-real-vector-100` | 47.7 | UNION.real.four_points |
+| `co-real-vector-100` | 58.2 | UNION.real.four_points |
+| `fptok-real-vector-100` | 32,899 | UNION.real.four_points |
+| `mv-real-vector-lost` | 46 | UNION.real.moves (the three steps together) |
+| `mv-real-vector-right` | 406 | UNION.real.moves (the three steps together) |
+| `mv-real-vector-regained` | 39 | UNION.real.moves (the three steps together) |
+| `mv-real-vector-rate` | 11.3 | UNION.real.moves (lost / right before) |
+| `fp-real-long-25` | 68.2 | UNION.real.four_points |
+| `co-real-long-25` | 68.2 | UNION.real.four_points |
+| `fptok-real-long-25` | 164,268 | UNION.real.four_points |
+| `fp-real-long-50` | 50.4 | UNION.real.four_points |
+| `co-real-long-50` | 41.8 | UNION.real.four_points |
+| `fptok-real-long-50` | 224,207 | UNION.real.four_points |
+| `fp-real-long-75` | 41.5 | UNION.real.four_points |
+| `co-real-long-75` | 25.5 | UNION.real.four_points |
+| `fptok-real-long-75` | 242,345 | UNION.real.four_points |
+| `fp-real-long-100` | 34.8 | UNION.real.four_points |
+| `co-real-long-100` | 21.0 | UNION.real.four_points |
+| `fptok-real-long-100` | 245,671 | UNION.real.four_points |
+| `mv-real-long-lost` | 180 | UNION.real.moves (the three steps together) |
+| `mv-real-long-right` | 379 | UNION.real.moves (the three steps together) |
+| `mv-real-long-regained` | 40 | UNION.real.moves (the three steps together) |
+| `mv-real-long-rate` | 47.5 | UNION.real.moves (lost / right before) |
+| `u-all-ice` | 76.5 | UNION.all |
+| `u-all-ice-ci` | [74.5, 78.6] | UNION.all |
+| `u-all-ice-tok` | 29,398 | UNION.all |
+| `u-all-ice-obs` | 4,524 | UNION.all |
+| `u-all-vector` | 72.3 | UNION.all |
+| `u-all-vector-ci` | [69.9, 74.7] | UNION.all |
+| `u-all-vector-tok` | 31,224 | UNION.all |
+| `u-all-vector-obs` | 4,528 | UNION.all |
+| `u-all-long` | 67.3 | UNION.all |
+| `u-all-long-ci` | [65.2, 69.4] | UNION.all |
+| `u-all-long-tok` | 188,045 | UNION.all |
+| `u-all-long-obs` | 4,511 | UNION.all |
+| `n-all-all` | 4,539 | UNION.all |
+| `fam-all-all` | 1,320 | UNION.all |
+| `ud-all-all-vector-diff` | +4.1 | UNION.all |
+| `ud-all-all-vector-ci` | [+2.4, +5.8] | UNION.all |
+| `ud-all-all-vector-p` | 0.0001 | UNION.all |
+| `ud-all-all-long-diff` | +9.1 | UNION.all |
+| `ud-all-all-long-ci` | [+7.5, +10.7] | UNION.all |
+| `ud-all-all-long-p` | 0.0001 | UNION.all |
+| `n-all-in` | 3,263 | UNION.all |
+| `fam-all-in` | 1,075 | UNION.all |
+| `u-all-in-ice` | 83.6 | UNION.all |
+| `u-all-in-vector` | 80.3 | UNION.all |
+| `u-all-in-long` | 84.5 | UNION.all |
+| `ud-all-in-vector-diff` | +3.3 | UNION.all |
+| `ud-all-in-vector-ci` | [+1.8, +4.9] | UNION.all |
+| `ud-all-in-vector-p` | 0.0002 | UNION.all |
+| `ud-all-in-long-diff` | -0.9 | UNION.all |
+| `ud-all-in-long-ci` | [-2.3, +0.4] | UNION.all |
+| `ud-all-in-long-p` | 0.220 | UNION.all |
+| `n-all-out` | 947 | UNION.all |
+| `fam-all-out` | 468 | UNION.all |
+| `u-all-out-ice` | 60.6 | UNION.all |
+| `u-all-out-vector` | 50.8 | UNION.all |
+| `u-all-out-long` | 12.9 | UNION.all |
+| `ud-all-out-vector-diff` | +9.5 | UNION.all |
+| `ud-all-out-vector-ci` | [+5.1, +14.1] | UNION.all |
+| `ud-all-out-vector-p` | 0.0001 | UNION.all |
+| `ud-all-out-long-diff` | +47.5 | UNION.all |
+| `ud-all-out-long-ci` | [+43.1, +51.8] | UNION.all |
+| `ud-all-out-long-p` | 0.0001 | UNION.all |
+| `n-all-changed` | 663 | UNION.all |
+| `fam-all-changed` | 219 | UNION.all |
+| `u-all-changed-ice` | 75.8 | UNION.all |
+| `u-all-changed-vector` | 78.0 | UNION.all |
+| `u-all-changed-long` | 77.8 | UNION.all |
+| `ud-all-changed-vector-diff` | -2.1 | UNION.all |
+| `ud-all-changed-vector-ci` | [-5.6, +1.2] | UNION.all |
+| `ud-all-changed-vector-p` | 0.239 | UNION.all |
+| `ud-all-changed-long-diff` | -2.0 | UNION.all |
+| `ud-all-changed-long-ci` | [-5.6, +1.8] | UNION.all |
+| `ud-all-changed-long-p` | 0.331 | UNION.all |
+| `n-all-never` | 329 | UNION.all |
+| `fam-all-never` | 197 | UNION.all |
+| `u-all-never-ice` | 51.7 | UNION.all |
+| `u-all-never-vector` | 54.6 | UNION.all |
+| `u-all-never-long` | 53.4 | UNION.all |
+| `ud-all-never-vector-diff` | -3.0 | UNION.all |
+| `ud-all-never-vector-ci` | [-6.9, +0.9] | UNION.all |
+| `ud-all-never-vector-p` | 0.172 | UNION.all |
+| `ud-all-never-long-diff` | -1.8 | UNION.all |
+| `ud-all-never-long-ci` | [-6.5, +2.9] | UNION.all |
+| `ud-all-never-long-p` | 0.530 | UNION.all |
+| `n-all-strict` | 4,539 | UNION.all |
+| `fam-all-strict` | 1,320 | UNION.all |
+| `u-all-strict-ice` | 27.6 | UNION.all |
+| `u-all-strict-vector` | 26.4 | UNION.all |
+| `u-all-strict-long` | 18.7 | UNION.all |
+| `ud-all-strict-vector-diff` | +1.2 | UNION.all |
+| `ud-all-strict-vector-ci` | [-0.7, +3.0] | UNION.all |
+| `ud-all-strict-vector-p` | 0.187 | UNION.all |
+| `ud-all-strict-long-diff` | +8.9 | UNION.all |
+| `ud-all-strict-long-ci` | [+7.3, +10.6] | UNION.all |
+| `ud-all-strict-long-p` | 0.0001 | UNION.all |
+| `n-all-outstrict` | 947 | UNION.all |
+| `fam-all-outstrict` | 468 | UNION.all |
+| `u-all-outstrict-ice` | 19.8 | UNION.all |
+| `u-all-outstrict-vector` | 17.5 | UNION.all |
+| `u-all-outstrict-long` | 1.7 | UNION.all |
+| `ud-all-outstrict-vector-diff` | +2.2 | UNION.all |
+| `ud-all-outstrict-vector-ci` | [-1.3, +5.7] | UNION.all |
+| `ud-all-outstrict-vector-p` | 0.230 | UNION.all |
+| `ud-all-outstrict-long-diff` | +18.0 | UNION.all |
+| `ud-all-outstrict-long-ci` | [+14.9, +21.2] | UNION.all |
+| `ud-all-outstrict-long-p` | 0.0001 | UNION.all |
+| `fp-all-ice-25` | 84.1 | UNION.all.four_points |
+| `co-all-ice-25` | 84.1 | UNION.all.four_points |
+| `fptok-all-ice-25` | 22,680 | UNION.all.four_points |
+| `fpn-all-25` | 276 | UNION.all.four_points |
+| `fp-all-ice-50` | 81.2 | UNION.all.four_points |
+| `co-all-ice-50` | 81.7 | UNION.all.four_points |
+| `fptok-all-ice-50` | 28,157 | UNION.all.four_points |
+| `fpn-all-50` | 590 | UNION.all.four_points |
+| `fp-all-ice-75` | 76.1 | UNION.all.four_points |
+| `co-all-ice-75` | 83.2 | UNION.all.four_points |
+| `fptok-all-ice-75` | 30,463 | UNION.all.four_points |
+| `fpn-all-75` | 923 | UNION.all.four_points |
+| `fp-all-ice-100` | 71.8 | UNION.all.four_points |
+| `co-all-ice-100` | 83.1 | UNION.all.four_points |
+| `fptok-all-ice-100` | 31,747 | UNION.all.four_points |
+| `fpn-all-100` | 1,285 | UNION.all.four_points |
+| `mv-all-ice-lost` | 116 | UNION.all.moves (the three steps together) |
+| `mv-all-ice-right` | 1,400 | UNION.all.moves (the three steps together) |
+| `mv-all-ice-regained` | 93 | UNION.all.moves (the three steps together) |
+| `mv-all-ice-rate` | 8.3 | UNION.all.moves (lost / right before) |
+| `fp-all-vector-25` | 82.1 | UNION.all.four_points |
+| `co-all-vector-25` | 82.1 | UNION.all.four_points |
+| `fptok-all-vector-25` | 24,893 | UNION.all.four_points |
+| `fp-all-vector-50` | 76.6 | UNION.all.four_points |
+| `co-all-vector-50` | 80.5 | UNION.all.four_points |
+| `fptok-all-vector-50` | 30,328 | UNION.all.four_points |
+| `fp-all-vector-75` | 71.9 | UNION.all.four_points |
+| `co-all-vector-75` | 80.2 | UNION.all.four_points |
+| `fptok-all-vector-75` | 32,136 | UNION.all.four_points |
+| `fp-all-vector-100` | 67.6 | UNION.all.four_points |
+| `co-all-vector-100` | 81.1 | UNION.all.four_points |
+| `fptok-all-vector-100` | 33,532 | UNION.all.four_points |
+| `mv-all-vector-lost` | 74 | UNION.all.moves (the three steps together) |
+| `mv-all-vector-right` | 1,329 | UNION.all.moves (the three steps together) |
+| `mv-all-vector-regained` | 58 | UNION.all.moves (the three steps together) |
+| `mv-all-vector-rate` | 5.6 | UNION.all.moves (lost / right before) |
+| `fp-all-long-25` | 84.6 | UNION.all.four_points |
+| `co-all-long-25` | 84.6 | UNION.all.four_points |
+| `fptok-all-long-25` | 97,089 | UNION.all.four_points |
+| `fp-all-long-50` | 76.2 | UNION.all.four_points |
+| `co-all-long-50` | 74.2 | UNION.all.four_points |
+| `fptok-all-long-50` | 164,020 | UNION.all.four_points |
+| `fp-all-long-75` | 62.5 | UNION.all.four_points |
+| `co-all-long-75` | 56.8 | UNION.all.four_points |
+| `fptok-all-long-75` | 208,575 | UNION.all.four_points |
+| `fp-all-long-100` | 54.6 | UNION.all.four_points |
+| `co-all-long-100` | 50.8 | UNION.all.four_points |
+| `fptok-all-long-100` | 220,743 | UNION.all.four_points |
+| `mv-all-long-lost` | 282 | UNION.all.moves (the three steps together) |
+| `mv-all-long-right` | 1,240 | UNION.all.moves (the three steps together) |
+| `mv-all-long-regained` | 64 | UNION.all.moves (the three steps together) |
+| `mv-all-long-rate` | 22.7 | UNION.all.moves (lost / right before) |
+| `once-real-n` | 11 | UNION.each_history_once |
+| `once-real-ice` | 65.0 | UNION.each_history_once |
+| `once-real-vector` | 54.2 | UNION.each_history_once |
+| `once-real-long` | 51.9 | UNION.each_history_once |
+| `ahead-real-vector` | 9 | UNION.each_history_once |
+| `ahead-real-long` | 9 | UNION.each_history_once |
+| `once-all-n` | 19 | UNION.each_history_once |
+| `once-all-ice` | 76.0 | UNION.each_history_once |
+| `once-all-vector` | 70.5 | UNION.each_history_once |
+| `once-all-long` | 67.3 | UNION.each_history_once |
+| `ahead-all-vector` | 10 | UNION.each_history_once |
+| `ahead-all-long` | 12 | UNION.each_history_once |
+| `bin-real-lt32-n` | 56 | UNION.by_distance |
+| `bin-real-lt32-ice` | 67.9 | UNION.by_distance |
+| `bin-real-lt32-vector` | 62.5 | UNION.by_distance |
+| `bin-real-lt32-long` | 75.0 | UNION.by_distance |
+| `bin-real-lt32-gap` | +5.4 | UNION.by_distance |
+| `bin-real-lt32-gapci` | [-5.8, +16.7] | UNION.by_distance |
+| `bin-real-32to128-n` | 572 | UNION.by_distance |
+| `bin-real-32to128-ice` | 67.0 | UNION.by_distance |
+| `bin-real-32to128-vector` | 56.4 | UNION.by_distance |
+| `bin-real-32to128-long` | 71.6 | UNION.by_distance |
+| `bin-real-32to128-gap` | +10.6 | UNION.by_distance |
+| `bin-real-32to128-gapci` | [+5.9, +15.3] | UNION.by_distance |
+| `bin-real-128to512-n` | 971 | UNION.by_distance |
+| `bin-real-128to512-ice` | 64.0 | UNION.by_distance |
+| `bin-real-128to512-vector` | 48.4 | UNION.by_distance |
+| `bin-real-128to512-long` | 41.4 | UNION.by_distance |
+| `bin-real-128to512-gap` | +15.4 | UNION.by_distance |
+| `bin-real-128to512-gapci` | [+11.2, +19.8] | UNION.by_distance |
+| `bin-real-gt512-n` | 325 | UNION.by_distance |
+| `bin-real-gt512-ice` | 50.9 | UNION.by_distance |
+| `bin-real-gt512-vector` | 41.4 | UNION.by_distance |
+| `bin-real-gt512-long` | 9.6 | UNION.by_distance |
+| `bin-real-gt512-gap` | +9.3 | UNION.by_distance |
+| `bin-real-gt512-gapci` | [+2.2, +16.4] | UNION.by_distance |
+| `bin-syn-lt32-n` | 789 | UNION.by_distance |
+| `bin-syn-lt32-ice` | 93.9 | UNION.by_distance |
+| `bin-syn-lt32-vector` | 95.7 | UNION.by_distance |
+| `bin-syn-lt32-long` | 95.1 | UNION.by_distance |
+| `bin-syn-lt32-gap` | -1.8 | UNION.by_distance |
+| `bin-syn-lt32-gapci` | [-3.2, -0.5] | UNION.by_distance |
+| `bin-syn-32to128-n` | 968 | UNION.by_distance |
+| `bin-syn-32to128-ice` | 93.2 | UNION.by_distance |
+| `bin-syn-32to128-vector` | 94.2 | UNION.by_distance |
+| `bin-syn-32to128-long` | 94.6 | UNION.by_distance |
+| `bin-syn-32to128-gap` | -1.0 | UNION.by_distance |
+| `bin-syn-32to128-gapci` | [-2.3, +0.2] | UNION.by_distance |
+| `bin-syn-128to512-n` | 529 | UNION.by_distance |
+| `bin-syn-128to512-ice` | 85.4 | UNION.by_distance |
+| `bin-syn-128to512-vector` | 89.4 | UNION.by_distance |
+| `bin-syn-128to512-long` | 62.4 | UNION.by_distance |
+| `bin-syn-128to512-gap` | -4.0 | UNION.by_distance |
+| `bin-syn-128to512-gapci` | [-7.2, -0.7] | UNION.by_distance |
+| `ds-story-turns` | 880 | real_people/MANIFEST.json |
+| `ds-story-tokens` | 874K | real_people/MANIFEST.json |
+| `ds-story-days` | 17 | real_people/MANIFEST.json |
+| `ds-novel-turns` | 821 | real_people/MANIFEST.json |
+| `ds-novel-tokens` | 489K | real_people/MANIFEST.json |
+| `ds-novel-days` | 30 | real_people/MANIFEST.json |
+| `ds-video-turns` | 575 | real_people/MANIFEST.json |
+| `ds-video-tokens` | 889K | real_people/MANIFEST.json |
+| `ds-video-days` | 41 | real_people/MANIFEST.json |
+| `ds-circuit-turns` | 661 | real_people/MANIFEST.json |
+| `ds-circuit-tokens` | 897K | real_people/MANIFEST.json |
+| `ds-circuit-days` | 41 | real_people/MANIFEST.json |
+| `ds-student-turns` | 935 | real_people/MANIFEST.json |
+| `ds-student-tokens` | 735K | real_people/MANIFEST.json |
+| `ds-student-days` | 68 | real_people/MANIFEST.json |
+| `ds-demand-turns` | 447 | real_people/MANIFEST.json |
+| `ds-demand-tokens` | 622K | real_people/MANIFEST.json |
+| `ds-demand-days` | 24 | real_people/MANIFEST.json |
+| `ds-six-turns` | 4,319 | real_people/MANIFEST.json (sum) |
+| `old-six-ice` | 37.7 | UNION.rates |
+| `tpr-six-ice` | 50,650 | UNION.rates |
+| `old-six-vector` | 27.9 | UNION.rates |
+| `tpr-six-vector` | 63,209 | UNION.rates |
+| `old-six-long` | 22.9 | UNION.rates |
+| `tpr-six-long` | 533,625 | UNION.rates |
+| `uh-story-n` | 267 | UNION.by_history |
+| `uh-story-fam` | 77 | UNION.by_history |
+| `uh-story-ice` | 52.3 | UNION.by_history |
+| `uh-story-vector` | 30.4 | UNION.by_history |
+| `uh-story-long` | 30.0 | UNION.by_history |
+| `uh-story-gap` | +21.5 | UNION.by_history |
+| `uh-story-gapci` | [+11.2, +32.1] | UNION.by_history |
+| `uh-novel-n` | 264 | UNION.by_history |
+| `uh-novel-fam` | 77 | UNION.by_history |
+| `uh-novel-ice` | 71.9 | UNION.by_history |
+| `uh-novel-vector` | 66.7 | UNION.by_history |
+| `uh-novel-long` | 60.2 | UNION.by_history |
+| `uh-novel-gap` | +4.9 | UNION.by_history |
+| `uh-novel-gapci` | [-1.2, +11.6] | UNION.by_history |
+| `uh-video-n` | 204 | UNION.by_history |
+| `uh-video-fam` | 76 | UNION.by_history |
+| `uh-video-ice` | 62.6 | UNION.by_history |
+| `uh-video-vector` | 52.9 | UNION.by_history |
+| `uh-video-long` | 37.8 | UNION.by_history |
+| `uh-video-gap` | +9.4 | UNION.by_history |
+| `uh-video-gapci` | [-1.5, +21.6] | UNION.by_history |
+| `uh-circuit-n` | 262 | UNION.by_history |
+| `uh-circuit-fam` | 78 | UNION.by_history |
+| `uh-circuit-ice` | 58.0 | UNION.by_history |
+| `uh-circuit-vector` | 58.4 | UNION.by_history |
+| `uh-circuit-long` | 46.7 | UNION.by_history |
+| `uh-circuit-gap` | -0.4 | UNION.by_history |
+| `uh-circuit-gapci` | [-8.6, +7.3] | UNION.by_history |
+| `uh-student-n` | 180 | UNION.by_history |
+| `uh-student-fam` | 64 | UNION.by_history |
+| `uh-student-ice` | 69.4 | UNION.by_history |
+| `uh-student-vector` | 54.8 | UNION.by_history |
+| `uh-student-long` | 57.8 | UNION.by_history |
+| `uh-student-gap` | +14.5 | UNION.by_history |
+| `uh-student-gapci` | [+4.0, +25.7] | UNION.by_history |
+| `uh-demand-n` | 213 | UNION.by_history |
+| `uh-demand-fam` | 70 | UNION.by_history |
+| `uh-demand-ice` | 54.0 | UNION.by_history |
+| `uh-demand-vector` | 41.3 | UNION.by_history |
+| `uh-demand-long` | 38.2 | UNION.by_history |
+| `uh-demand-gap` | +12.7 | UNION.by_history |
+| `uh-demand-gapci` | [+0.5, +24.6] | UNION.by_history |
+| `loo-six-vector-min` | +7.5 | UNION.leave_one_out |
+| `loo-six-vector-max` | +12.6 | UNION.leave_one_out |
+| `loo-six-vector-bound` | +3.3 | UNION.leave_one_out |
+| `loo-six-long-min` | +14.5 | UNION.leave_one_out |
+| `loo-six-long-max` | +17.2 | UNION.leave_one_out |
+| `loo-six-long-bound` | +10.7 | UNION.leave_one_out |
+| `ut-six-aggregation-n` | 58 | UNION.by_type |
+| `ut-six-aggregation-ice` | 29.3 | UNION.by_type |
+| `ut-six-aggregation-vector` | 20.7 | UNION.by_type |
+| `ut-six-aggregation-long` | 22.8 | UNION.by_type |
+| `ut-six-cumulative-n` | 84 | UNION.by_type |
+| `ut-six-cumulative-ice` | 27.7 | UNION.by_type |
+| `ut-six-cumulative-vector` | 15.5 | UNION.by_type |
+| `ut-six-cumulative-long` | 14.3 | UNION.by_type |
+| `ut-six-fact_recall-n` | 267 | UNION.by_type |
+| `ut-six-fact_recall-ice` | 80.2 | UNION.by_type |
+| `ut-six-fact_recall-vector` | 64.0 | UNION.by_type |
+| `ut-six-fact_recall-long` | 55.1 | UNION.by_type |
+| `ut-six-messy_variant-n` | 124 | UNION.by_type |
+| `ut-six-messy_variant-ice` | 61.8 | UNION.by_type |
+| `ut-six-messy_variant-vector` | 59.7 | UNION.by_type |
+| `ut-six-messy_variant-long` | 50.8 | UNION.by_type |
+| `ut-six-multi_hop-n` | 121 | UNION.by_type |
+| `ut-six-multi_hop-ice` | 66.1 | UNION.by_type |
+| `ut-six-multi_hop-vector` | 59.5 | UNION.by_type |
+| `ut-six-multi_hop-long` | 49.6 | UNION.by_type |
+| `ut-six-negative-n` | 154 | UNION.by_type |
+| `ut-six-negative-ice` | 54.5 | UNION.by_type |
+| `ut-six-negative-vector` | 58.4 | UNION.by_type |
+| `ut-six-negative-long` | 54.9 | UNION.by_type |
+| `ut-six-preference-n` | 80 | UNION.by_type |
+| `ut-six-preference-ice` | 84.8 | UNION.by_type |
+| `ut-six-preference-vector` | 87.5 | UNION.by_type |
+| `ut-six-preference-long` | 60.0 | UNION.by_type |
+| `ut-six-procedure_advice-n` | 166 | UNION.by_type |
+| `ut-six-procedure_advice-ice` | 75.3 | UNION.by_type |
+| `ut-six-procedure_advice-vector` | 49.4 | UNION.by_type |
+| `ut-six-procedure_advice-long` | 54.8 | UNION.by_type |
+| `ut-six-temporal-n` | 197 | UNION.by_type |
+| `ut-six-temporal-ice` | 52.8 | UNION.by_type |
+| `ut-six-temporal-vector` | 36.5 | UNION.by_type |
+| `ut-six-temporal-long` | 25.9 | UNION.by_type |
+| `ut-six-update-n` | 139 | UNION.by_type |
+| `ut-six-update-ice` | 41.0 | UNION.by_type |
+| `ut-six-update-vector` | 35.2 | UNION.by_type |
+| `ut-six-update-long` | 38.9 | UNION.by_type |
+| `old-priv-ice` | 16.7 | UNION.rates |
+| `tpr-priv-ice` | 46,512 | UNION.rates |
+| `old-priv-vector` | 13.3 | UNION.rates |
+| `tpr-priv-vector` | 58,236 | UNION.rates |
+| `old-priv-long` | 13.3 | UNION.rates |
+| `tpr-priv-long` | 442,703 | UNION.rates |
+| `uh-a-n` | 201 | UNION.by_history |
+| `uh-a-fam` | 64 | UNION.by_history |
+| `uh-a-ice` | 63.0 | UNION.by_history |
+| `uh-a-vector` | 46.0 | UNION.by_history |
+| `uh-a-long` | 67.5 | UNION.by_history |
+| `uh-a-gap` | +16.6 | UNION.by_history |
+| `uh-a-gapci` | [+6.5, +26.8] | UNION.by_history |
+| `uh-sw-n` | 44 | UNION.by_history |
+| `uh-sw-fam` | 20 | UNION.by_history |
+| `uh-sw-ice` | 84.1 | UNION.by_history |
+| `uh-sw-vector` | 86.4 | UNION.by_history |
+| `uh-sw-long` | 84.1 | UNION.by_history |
+| `uh-sw-gap` | -2.3 | UNION.by_history |
+| `uh-sw-gapci` | [-13.2, +5.9] | UNION.by_history |
+| `uh-lap-n` | 26 | UNION.by_history |
+| `uh-lap-fam` | 14 | UNION.by_history |
+| `uh-lap-ice` | 84.0 | UNION.by_history |
+| `uh-lap-vector` | 65.4 | UNION.by_history |
+| `uh-lap-long` | 73.1 | UNION.by_history |
+| `uh-lap-gap` | +20.0 | UNION.by_history |
+| `uh-lap-gapci` | [+0.0, +45.8] | UNION.by_history |
+| `uh-ice2-n` | 241 | UNION.by_history |
+| `uh-ice2-fam` | 72 | UNION.by_history |
+| `uh-ice2-ice` | 51.4 | UNION.by_history |
+| `uh-ice2-vector` | 39.8 | UNION.by_history |
+| `uh-ice2-long` | 31.8 | UNION.by_history |
+| `uh-ice2-gap` | +11.6 | UNION.by_history |
+| `uh-ice2-gapci` | [+1.4, +22.8] | UNION.by_history |
+| `uh-b-n` | 240 | UNION.by_history |
+| `uh-b-fam` | 63 | UNION.by_history |
+| `uh-b-ice` | 64.7 | UNION.by_history |
+| `uh-b-vector` | 54.6 | UNION.by_history |
+| `uh-b-long` | 43.5 | UNION.by_history |
+| `uh-b-gap` | +10.1 | UNION.by_history |
+| `uh-b-gapci` | [-0.4, +20.9] | UNION.by_history |
+| `loo-priv-vector-min` | +10.2 | UNION.leave_one_out |
+| `loo-priv-vector-max` | +12.8 | UNION.leave_one_out |
+| `loo-priv-vector-bound` | +3.7 | UNION.leave_one_out |
+| `loo-priv-long-min` | +8.1 | UNION.leave_one_out |
+| `loo-priv-long-max` | +18.2 | UNION.leave_one_out |
+| `loo-priv-long-bound` | +2.1 | UNION.leave_one_out |
+| `ut-priv-aggregation-n` | 20 | UNION.by_type |
+| `ut-priv-aggregation-ice` | 20.0 | UNION.by_type |
+| `ut-priv-aggregation-vector` | 15.0 | UNION.by_type |
+| `ut-priv-aggregation-long` | 15.0 | UNION.by_type |
+| `ut-priv-cumulative-n` | 36 | UNION.by_type |
+| `ut-priv-cumulative-ice` | 14.7 | UNION.by_type |
+| `ut-priv-cumulative-vector` | 2.9 | UNION.by_type |
+| `ut-priv-cumulative-long` | 8.6 | UNION.by_type |
+| `ut-priv-fact_recall-n` | 131 | UNION.by_type |
+| `ut-priv-fact_recall-ice` | 94.6 | UNION.by_type |
+| `ut-priv-fact_recall-vector` | 67.9 | UNION.by_type |
+| `ut-priv-fact_recall-long` | 73.3 | UNION.by_type |
+| `ut-priv-messy_variant-n` | 105 | UNION.by_type |
+| `ut-priv-messy_variant-ice` | 69.2 | UNION.by_type |
+| `ut-priv-messy_variant-vector` | 51.4 | UNION.by_type |
+| `ut-priv-messy_variant-long` | 51.4 | UNION.by_type |
+| `ut-priv-multi_hop-n` | 30 | UNION.by_type |
+| `ut-priv-multi_hop-ice` | 63.3 | UNION.by_type |
+| `ut-priv-multi_hop-vector` | 53.3 | UNION.by_type |
+| `ut-priv-multi_hop-long` | 46.7 | UNION.by_type |
+| `ut-priv-negative-n` | 64 | UNION.by_type |
+| `ut-priv-negative-ice` | 32.8 | UNION.by_type |
+| `ut-priv-negative-vector` | 42.2 | UNION.by_type |
+| `ut-priv-negative-long` | 42.2 | UNION.by_type |
+| `ut-priv-preference-n` | 25 | UNION.by_type |
+| `ut-priv-preference-ice` | 88.0 | UNION.by_type |
+| `ut-priv-preference-vector` | 100.0 | UNION.by_type |
+| `ut-priv-preference-long` | 64.0 | UNION.by_type |
+| `ut-priv-procedure_advice-n` | 117 | UNION.by_type |
+| `ut-priv-procedure_advice-ice` | 66.7 | UNION.by_type |
+| `ut-priv-procedure_advice-vector` | 41.4 | UNION.by_type |
+| `ut-priv-procedure_advice-long` | 51.3 | UNION.by_type |
+| `ut-priv-temporal-n` | 124 | UNION.by_type |
+| `ut-priv-temporal-ice` | 53.2 | UNION.by_type |
+| `ut-priv-temporal-vector` | 42.7 | UNION.by_type |
+| `ut-priv-temporal-long` | 40.6 | UNION.by_type |
+| `ut-priv-update-n` | 100 | UNION.by_type |
+| `ut-priv-update-ice` | 52.0 | UNION.by_type |
+| `ut-priv-update-vector` | 57.6 | UNION.by_type |
+| `ut-priv-update-long` | 49.0 | UNION.by_type |
+| `old-syn-ice` | 7.3 | UNION.rates |
+| `tpr-syn-ice` | 31,882 | UNION.rates |
+| `old-syn-vector` | 5.1 | UNION.rates |
+| `tpr-syn-vector` | 34,210 | UNION.rates |
+| `old-syn-long` | 4.7 | UNION.rates |
+| `tpr-syn-long` | 172,174 | UNION.rates |
+| `uh-s1-n` | 271 | UNION.by_history |
+| `uh-s1-fam` | 57 | UNION.by_history |
+| `uh-s1-ice` | 94.1 | UNION.by_history |
+| `uh-s1-vector` | 95.9 | UNION.by_history |
+| `uh-s1-long` | 96.3 | UNION.by_history |
+| `uh-s1-gap` | -1.8 | UNION.by_history |
+| `uh-s1-gapci` | [-4.2, +0.4] | UNION.by_history |
+| `uh-s2-n` | 221 | UNION.by_history |
+| `uh-s2-fam` | 68 | UNION.by_history |
+| `uh-s2-ice` | 92.7 | UNION.by_history |
+| `uh-s2-vector` | 92.8 | UNION.by_history |
+| `uh-s2-long` | 93.6 | UNION.by_history |
+| `uh-s2-gap` | +0.0 | UNION.by_history |
+| `uh-s2-gapci` | [-2.6, +2.5] | UNION.by_history |
+| `uh-s3-n` | 143 | UNION.by_history |
+| `uh-s3-fam` | 51 | UNION.by_history |
+| `uh-s3-ice` | 93.0 | UNION.by_history |
+| `uh-s3-vector` | 92.3 | UNION.by_history |
+| `uh-s3-long` | 92.3 | UNION.by_history |
+| `uh-s3-gap` | +0.7 | UNION.by_history |
+| `uh-s3-gapci` | [-3.1, +4.1] | UNION.by_history |
+| `uh-s4-n` | 381 | UNION.by_history |
+| `uh-s4-fam` | 91 | UNION.by_history |
+| `uh-s4-ice` | 82.9 | UNION.by_history |
+| `uh-s4-vector` | 88.4 | UNION.by_history |
+| `uh-s4-long` | 58.5 | UNION.by_history |
+| `uh-s4-gap` | -5.5 | UNION.by_history |
+| `uh-s4-gapci` | [-10.1, -1.0] | UNION.by_history |
+| `uh-s5-n` | 253 | UNION.by_history |
+| `uh-s5-fam` | 70 | UNION.by_history |
+| `uh-s5-ice` | 94.1 | UNION.by_history |
+| `uh-s5-vector` | 96.0 | UNION.by_history |
+| `uh-s5-long` | 94.9 | UNION.by_history |
+| `uh-s5-gap` | -2.0 | UNION.by_history |
+| `uh-s5-gapci` | [-5.7, +1.5] | UNION.by_history |
+| `uh-s6-n` | 156 | UNION.by_history |
+| `uh-s6-fam` | 39 | UNION.by_history |
+| `uh-s6-ice` | 88.3 | UNION.by_history |
+| `uh-s6-vector` | 90.8 | UNION.by_history |
+| `uh-s6-long` | 91.2 | UNION.by_history |
+| `uh-s6-gap` | -2.7 | UNION.by_history |
+| `uh-s6-gapci` | [-6.7, +0.7] | UNION.by_history |
+| `uh-s7-n` | 310 | UNION.by_history |
+| `uh-s7-fam` | 71 | UNION.by_history |
+| `uh-s7-ice` | 97.7 | UNION.by_history |
+| `uh-s7-vector` | 97.7 | UNION.by_history |
+| `uh-s7-long` | 98.0 | UNION.by_history |
+| `uh-s7-gap` | +0.0 | UNION.by_history |
+| `uh-s7-gapci` | [+0.0, +0.0] | UNION.by_history |
+| `uh-s9-n` | 662 | UNION.by_history |
+| `uh-s9-fam` | 198 | UNION.by_history |
+| `uh-s9-ice` | 86.4 | UNION.by_history |
+| `uh-s9-vector` | 87.8 | UNION.by_history |
+| `uh-s9-long` | 83.5 | UNION.by_history |
+| `uh-s9-gap` | -1.4 | UNION.by_history |
+| `uh-s9-gapci` | [-3.2, +0.5] | UNION.by_history |
+| `loo-syn-vector-min` | -2.1 | UNION.leave_one_out |
+| `loo-syn-vector-max` | -1.1 | UNION.leave_one_out |
+| `loo-syn-vector-bound` | -3.3 | UNION.leave_one_out |
+| `loo-syn-long-min` | +0.3 | UNION.leave_one_out |
+| `loo-syn-long-max` | +5.0 | UNION.leave_one_out |
+| `loo-syn-long-bound` | -0.9 | UNION.leave_one_out |
+| `ut-syn-attribution-n` | 158 | UNION.by_type |
+| `ut-syn-attribution-ice` | 98.1 | UNION.by_type |
+| `ut-syn-attribution-vector` | 98.7 | UNION.by_type |
+| `ut-syn-attribution-long` | 98.7 | UNION.by_type |
+| `ut-syn-fact_recall-n` | 1,072 | UNION.by_type |
+| `ut-syn-fact_recall-ice` | 91.8 | UNION.by_type |
+| `ut-syn-fact_recall-vector` | 93.0 | UNION.by_type |
+| `ut-syn-fact_recall-long` | 81.9 | UNION.by_type |
+| `ut-syn-hypothetical-n` | 66 | UNION.by_type |
+| `ut-syn-hypothetical-ice` | 98.5 | UNION.by_type |
+| `ut-syn-hypothetical-vector` | 98.5 | UNION.by_type |
+| `ut-syn-hypothetical-long` | 95.5 | UNION.by_type |
+| `ut-syn-negative-n` | 88 | UNION.by_type |
+| `ut-syn-negative-ice` | 58.0 | UNION.by_type |
+| `ut-syn-negative-vector` | 57.5 | UNION.by_type |
+| `ut-syn-negative-long` | 56.8 | UNION.by_type |
+| `ut-syn-preference-n` | 226 | UNION.by_type |
+| `ut-syn-preference-ice` | 91.1 | UNION.by_type |
+| `ut-syn-preference-vector` | 96.4 | UNION.by_type |
+| `ut-syn-preference-long` | 91.7 | UNION.by_type |
+| `ut-syn-temporal-n` | 194 | UNION.by_type |
+| `ut-syn-temporal-ice` | 79.9 | UNION.by_type |
+| `ut-syn-temporal-vector` | 80.4 | UNION.by_type |
+| `ut-syn-temporal-long` | 76.2 | UNION.by_type |
+| `ut-syn-update-n` | 593 | UNION.by_type |
+| `ut-syn-update-ice` | 91.7 | UNION.by_type |
+| `ut-syn-update-vector` | 94.4 | UNION.by_type |
+| `ut-syn-update-long` | 94.2 | UNION.by_type |
+| `people-vector-diff` | +10.4 | UNION.by_history (mean of the six people's gaps) |
+| `people-vector-ci` | [+2.4, +18.5] | UNION.by_history (t interval, 5 degrees of freedom) |
+| `people-long-diff` | +16.1 | UNION.by_history (mean of the six people's gaps) |
+| `people-long-ci` | [+9.9, +22.3] | UNION.by_history (t interval, 5 degrees of freedom) |
+| `datok-syn-vector` | 29,844 | UNION.original_asks |
+| `datok-syn-long` | 125,030 | UNION.original_asks |
+| `datok-syn-vector2k` | 6,606 | UNION.original_asks |
+| `datok-priv-vector` | 28,639 | UNION.original_asks |
+| `datok-priv-long` | 211,449 | UNION.original_asks |
+| `datok-priv-vector2k` | 6,766 | UNION.original_asks |
+| `ef-six-n` | 1,236 | EVIDENCE_FOUND |
+| `ef-six-ice` | 89.2 | EVIDENCE_FOUND |
+| `ef-six-ice-ci` | [86.8, 91.3] | EVIDENCE_FOUND |
+| `ef-six-ice-top10` | 59.9 | EVIDENCE_FOUND |
+| `ef-six-ice-pieces` | 61 | EVIDENCE_FOUND |
+| `ef-six-vector` | 70.8 | EVIDENCE_FOUND |
+| `ef-six-vector-ci` | [66.6, 75.0] | EVIDENCE_FOUND |
+| `ef-six-vector-top10` | 35.9 | EVIDENCE_FOUND |
+| `ef-six-vector-pieces` | 80 | EVIDENCE_FOUND |
+| `ef-six-vector-gap` | +18.4 | EVIDENCE_FOUND |
+| `ef-six-vector-gapci` | [+14.2, +22.7] | EVIDENCE_FOUND |
+| `ef-six-vector-gap10` | +24.0 | EVIDENCE_FOUND |
+| `ef-six-vector-gap10ci` | [+19.3, +28.8] | EVIDENCE_FOUND |
+| `ef-six-ice2k` | 63.5 | EVIDENCE_FOUND |
+| `ef-six-ice2k-ci` | [59.3, 67.7] | EVIDENCE_FOUND |
+| `ef-six-ice2k-top10` | 60.0 | EVIDENCE_FOUND |
+| `ef-six-ice2k-pieces` | 12 | EVIDENCE_FOUND |
+| `ef-six-ice2k-gap` | +25.7 | EVIDENCE_FOUND |
+| `ef-six-ice2k-gapci` | [+22.2, +29.5] | EVIDENCE_FOUND |
+| `ef-six-ice2k-gap10` | -0.1 | EVIDENCE_FOUND |
+| `ef-six-ice2k-gap10ci` | [-3.3, +3.0] | EVIDENCE_FOUND |
+| `ef-six-vector2k` | 38.1 | EVIDENCE_FOUND |
+| `ef-six-vector2k-ci` | [33.2, 43.1] | EVIDENCE_FOUND |
+| `ef-six-vector2k-top10` | 31.2 | EVIDENCE_FOUND |
+| `ef-six-vector2k-pieces` | 18 | EVIDENCE_FOUND |
+| `ef-six-vector2k-gap` | +51.1 | EVIDENCE_FOUND |
+| `ef-six-vector2k-gapci` | [+46.3, +56.2] | EVIDENCE_FOUND |
+| `ef-six-vector2k-gap10` | +28.7 | EVIDENCE_FOUND |
+| `ef-six-vector2k-gap10ci` | [+24.0, +33.4] | EVIDENCE_FOUND |
+| `ef-six-mem0` | 50.5 | EVIDENCE_FOUND |
+| `ef-six-mem0-ci` | [45.8, 55.1] | EVIDENCE_FOUND |
+| `ef-six-mem0-top10` | 50.5 | EVIDENCE_FOUND |
+| `ef-six-mem0-pieces` | 10 | EVIDENCE_FOUND |
+| `ef-six-mem0-gap` | +38.7 | EVIDENCE_FOUND |
+| `ef-six-mem0-gapci` | [+34.3, +43.5] | EVIDENCE_FOUND |
+| `ef-six-mem0-gap10` | +9.4 | EVIDENCE_FOUND |
+| `ef-six-mem0-gap10ci` | [+4.6, +14.3] | EVIDENCE_FOUND |
+| `ef-six-amem` | 49.9 | EVIDENCE_FOUND |
+| `ef-six-amem-ci` | [45.2, 54.7] | EVIDENCE_FOUND |
+| `ef-six-amem-top10` | 44.4 | EVIDENCE_FOUND |
+| `ef-six-amem-pieces` | 15 | EVIDENCE_FOUND |
+| `ef-six-amem-gap` | +39.4 | EVIDENCE_FOUND |
+| `ef-six-amem-gapci` | [+35.0, +43.8] | EVIDENCE_FOUND |
+| `ef-six-amem-gap10` | +15.5 | EVIDENCE_FOUND |
+| `ef-six-amem-gap10ci` | [+10.7, +20.1] | EVIDENCE_FOUND |
+| `ef-six-graphiti` | 29.0 | EVIDENCE_FOUND |
+| `ef-six-graphiti-ci` | [24.8, 33.5] | EVIDENCE_FOUND |
+| `ef-six-graphiti-top10` | 29.0 | EVIDENCE_FOUND |
+| `ef-six-graphiti-pieces` | 10 | EVIDENCE_FOUND |
+| `ef-six-graphiti-gap` | +60.2 | EVIDENCE_FOUND |
+| `ef-six-graphiti-gapci` | [+55.5, +64.8] | EVIDENCE_FOUND |
+| `ef-six-graphiti-gap10` | +30.9 | EVIDENCE_FOUND |
+| `ef-six-graphiti-gap10ci` | [+25.4, +36.2] | EVIDENCE_FOUND |
+| `ef-priv-n` | 688 | EVIDENCE_FOUND |
+| `ef-priv-ice` | 89.3 | EVIDENCE_FOUND |
+| `ef-priv-ice-ci` | [86.1, 92.2] | EVIDENCE_FOUND |
+| `ef-priv-ice-top10` | 72.5 | EVIDENCE_FOUND |
+| `ef-priv-ice-pieces` | 48 | EVIDENCE_FOUND |
+| `ef-priv-vector` | 70.8 | EVIDENCE_FOUND |
+| `ef-priv-vector-ci` | [65.5, 76.4] | EVIDENCE_FOUND |
+| `ef-priv-vector-top10` | 38.4 | EVIDENCE_FOUND |
+| `ef-priv-vector-pieces` | 63 | EVIDENCE_FOUND |
+| `ef-priv-vector-gap` | +18.4 | EVIDENCE_FOUND |
+| `ef-priv-vector-gapci` | [+12.7, +24.1] | EVIDENCE_FOUND |
+| `ef-priv-vector-gap10` | +34.1 | EVIDENCE_FOUND |
+| `ef-priv-vector-gap10ci` | [+26.9, +41.0] | EVIDENCE_FOUND |
+| `ef-priv-ice2k` | 72.5 | EVIDENCE_FOUND |
+| `ef-priv-ice2k-ci` | [67.4, 77.7] | EVIDENCE_FOUND |
+| `ef-priv-ice2k-top10` | 70.4 | EVIDENCE_FOUND |
+| `ef-priv-ice2k-pieces` | 11 | EVIDENCE_FOUND |
+| `ef-priv-ice2k-gap` | +16.7 | EVIDENCE_FOUND |
+| `ef-priv-ice2k-gapci` | [+12.5, +21.1] | EVIDENCE_FOUND |
+| `ef-priv-ice2k-gap10` | +2.1 | EVIDENCE_FOUND |
+| `ef-priv-ice2k-gap10ci` | [-1.5, +5.7] | EVIDENCE_FOUND |
+| `ef-priv-vector2k` | 40.4 | EVIDENCE_FOUND |
+| `ef-priv-vector2k-ci` | [34.4, 46.8] | EVIDENCE_FOUND |
+| `ef-priv-vector2k-top10` | 33.1 | EVIDENCE_FOUND |
+| `ef-priv-vector2k-pieces` | 14 | EVIDENCE_FOUND |
+| `ef-priv-vector2k-gap` | +48.9 | EVIDENCE_FOUND |
+| `ef-priv-vector2k-gapci` | [+42.4, +55.3] | EVIDENCE_FOUND |
+| `ef-priv-vector2k-gap10` | +39.4 | EVIDENCE_FOUND |
+| `ef-priv-vector2k-gap10ci` | [+32.1, +46.7] | EVIDENCE_FOUND |
+| `ef-priv-mem0` | 51.9 | EVIDENCE_FOUND |
+| `ef-priv-mem0-ci` | [45.6, 58.3] | EVIDENCE_FOUND |
+| `ef-priv-mem0-top10` | 51.9 | EVIDENCE_FOUND |
+| `ef-priv-mem0-pieces` | 10 | EVIDENCE_FOUND |
+| `ef-priv-mem0-gap` | +37.4 | EVIDENCE_FOUND |
+| `ef-priv-mem0-gapci` | [+31.2, +44.0] | EVIDENCE_FOUND |
+| `ef-priv-mem0-gap10` | +20.6 | EVIDENCE_FOUND |
+| `ef-priv-mem0-gap10ci` | [+13.8, +27.8] | EVIDENCE_FOUND |
+| `ef-priv-amem` | 48.8 | EVIDENCE_FOUND |
+| `ef-priv-amem-ci` | [42.8, 55.1] | EVIDENCE_FOUND |
+| `ef-priv-amem-top10` | 39.7 | EVIDENCE_FOUND |
+| `ef-priv-amem-pieces` | 19 | EVIDENCE_FOUND |
+| `ef-priv-amem-gap` | +40.5 | EVIDENCE_FOUND |
+| `ef-priv-amem-gapci` | [+34.4, +46.6] | EVIDENCE_FOUND |
+| `ef-priv-amem-gap10` | +32.8 | EVIDENCE_FOUND |
+| `ef-priv-amem-gap10ci` | [+25.9, +39.8] | EVIDENCE_FOUND |
+| `ef-priv-graphiti` | 38.5 | EVIDENCE_FOUND |
+| `ef-priv-graphiti-ci` | [33.3, 43.5] | EVIDENCE_FOUND |
+| `ef-priv-graphiti-top10` | 38.5 | EVIDENCE_FOUND |
+| `ef-priv-graphiti-pieces` | 10 | EVIDENCE_FOUND |
+| `ef-priv-graphiti-gap` | +50.7 | EVIDENCE_FOUND |
+| `ef-priv-graphiti-gapci` | [+45.0, +56.6] | EVIDENCE_FOUND |
+| `ef-priv-graphiti-gap10` | +34.0 | EVIDENCE_FOUND |
+| `ef-priv-graphiti-gap10ci` | [+26.7, +41.0] | EVIDENCE_FOUND |
+| `ef-syn-n` | 2,286 | EVIDENCE_FOUND |
+| `ef-syn-ice` | 94.7 | EVIDENCE_FOUND |
+| `ef-syn-ice-ci` | [93.2, 96.1] | EVIDENCE_FOUND |
+| `ef-syn-ice-top10` | 83.2 | EVIDENCE_FOUND |
+| `ef-syn-ice-pieces` | 94 | EVIDENCE_FOUND |
+| `ef-syn-vector` | 97.8 | EVIDENCE_FOUND |
+| `ef-syn-vector-ci` | [96.8, 98.6] | EVIDENCE_FOUND |
+| `ef-syn-vector-top10` | 76.7 | EVIDENCE_FOUND |
+| `ef-syn-vector-pieces` | 191 | EVIDENCE_FOUND |
+| `ef-syn-vector-gap` | -3.0 | EVIDENCE_FOUND |
+| `ef-syn-vector-gapci` | [-4.4, -1.8] | EVIDENCE_FOUND |
+| `ef-syn-vector-gap10` | +6.5 | EVIDENCE_FOUND |
+| `ef-syn-vector-gap10ci` | [+3.8, +9.2] | EVIDENCE_FOUND |
+| `ef-syn-ice2k` | 83.8 | EVIDENCE_FOUND |
+| `ef-syn-ice2k-ci` | [81.1, 86.4] | EVIDENCE_FOUND |
+| `ef-syn-ice2k-top10` | 82.3 | EVIDENCE_FOUND |
+| `ef-syn-ice2k-pieces` | 10 | EVIDENCE_FOUND |
+| `ef-syn-ice2k-gap` | +10.9 | EVIDENCE_FOUND |
+| `ef-syn-ice2k-gapci` | [+8.9, +12.9] | EVIDENCE_FOUND |
+| `ef-syn-ice2k-gap10` | +0.9 | EVIDENCE_FOUND |
+| `ef-syn-ice2k-gap10ci` | [-0.3, +2.1] | EVIDENCE_FOUND |
+| `ef-syn-vector2k` | 80.0 | EVIDENCE_FOUND |
+| `ef-syn-vector2k-ci` | [77.2, 82.9] | EVIDENCE_FOUND |
+| `ef-syn-vector2k-top10` | 74.8 | EVIDENCE_FOUND |
+| `ef-syn-vector2k-pieces` | 14 | EVIDENCE_FOUND |
+| `ef-syn-vector2k-gap` | +14.8 | EVIDENCE_FOUND |
+| `ef-syn-vector2k-gapci` | [+11.8, +17.5] | EVIDENCE_FOUND |
+| `ef-syn-vector2k-gap10` | +8.5 | EVIDENCE_FOUND |
+| `ef-syn-vector2k-gap10ci` | [+5.8, +11.2] | EVIDENCE_FOUND |
+| `ef-syn-mem0` | 65.9 | EVIDENCE_FOUND |
+| `ef-syn-mem0-ci` | [62.5, 69.2] | EVIDENCE_FOUND |
+| `ef-syn-mem0-top10` | 65.9 | EVIDENCE_FOUND |
+| `ef-syn-mem0-pieces` | 10 | EVIDENCE_FOUND |
+| `ef-syn-mem0-gap` | +28.8 | EVIDENCE_FOUND |
+| `ef-syn-mem0-gapci` | [+25.7, +32.0] | EVIDENCE_FOUND |
+| `ef-syn-mem0-gap10` | +17.4 | EVIDENCE_FOUND |
+| `ef-syn-mem0-gap10ci` | [+14.5, +20.3] | EVIDENCE_FOUND |
+| `ef-syn-amem` | 73.6 | EVIDENCE_FOUND |
+| `ef-syn-amem-ci` | [70.4, 76.8] | EVIDENCE_FOUND |
+| `ef-syn-amem-top10` | 69.1 | EVIDENCE_FOUND |
+| `ef-syn-amem-pieces` | 14 | EVIDENCE_FOUND |
+| `ef-syn-amem-gap` | +21.1 | EVIDENCE_FOUND |
+| `ef-syn-amem-gapci` | [+18.1, +24.1] | EVIDENCE_FOUND |
+| `ef-syn-amem-gap10` | +14.2 | EVIDENCE_FOUND |
+| `ef-syn-amem-gap10ci` | [+11.1, +17.1] | EVIDENCE_FOUND |
+| `ef-syn-graphiti` | 60.7 | EVIDENCE_FOUND |
+| `ef-syn-graphiti-ci` | [57.3, 64.1] | EVIDENCE_FOUND |
+| `ef-syn-graphiti-top10` | 60.7 | EVIDENCE_FOUND |
+| `ef-syn-graphiti-pieces` | 10 | EVIDENCE_FOUND |
+| `ef-syn-graphiti-gap` | +34.0 | EVIDENCE_FOUND |
+| `ef-syn-graphiti-gapci` | [+30.7, +37.1] | EVIDENCE_FOUND |
+| `ef-syn-graphiti-gap10` | +22.5 | EVIDENCE_FOUND |
+| `ef-syn-graphiti-gap10ci` | [+19.2, +25.8] | EVIDENCE_FOUND |
+| `ef-real-n` | 1,924 | EVIDENCE_FOUND |
+| `ef-real-ice` | 89.2 | EVIDENCE_FOUND |
+| `ef-real-ice-ci` | [87.3, 91.0] | EVIDENCE_FOUND |
+| `ef-real-ice-top10` | 64.4 | EVIDENCE_FOUND |
+| `ef-real-ice-pieces` | 56 | EVIDENCE_FOUND |
+| `ef-real-vector` | 70.8 | EVIDENCE_FOUND |
+| `ef-real-vector-ci` | [67.5, 74.2] | EVIDENCE_FOUND |
+| `ef-real-vector-top10` | 36.8 | EVIDENCE_FOUND |
+| `ef-real-vector-pieces` | 75 | EVIDENCE_FOUND |
+| `ef-real-vector-gap` | +18.4 | EVIDENCE_FOUND |
+| `ef-real-vector-gapci` | [+14.8, +21.8] | EVIDENCE_FOUND |
+| `ef-real-vector-gap10` | +27.6 | EVIDENCE_FOUND |
+| `ef-real-vector-gap10ci` | [+23.8, +31.5] | EVIDENCE_FOUND |
+| `ef-real-ice2k` | 66.7 | EVIDENCE_FOUND |
+| `ef-real-ice2k-ci` | [63.5, 70.0] | EVIDENCE_FOUND |
+| `ef-real-ice2k-top10` | 63.7 | EVIDENCE_FOUND |
+| `ef-real-ice2k-pieces` | 11 | EVIDENCE_FOUND |
+| `ef-real-ice2k-gap` | +22.5 | EVIDENCE_FOUND |
+| `ef-real-ice2k-gapci` | [+19.7, +25.2] | EVIDENCE_FOUND |
+| `ef-real-ice2k-gap10` | +0.7 | EVIDENCE_FOUND |
+| `ef-real-ice2k-gap10ci` | [-1.8, +3.2] | EVIDENCE_FOUND |
+| `ef-real-vector2k` | 39.0 | EVIDENCE_FOUND |
+| `ef-real-vector2k-ci` | [34.8, 42.9] | EVIDENCE_FOUND |
+| `ef-real-vector2k-top10` | 31.9 | EVIDENCE_FOUND |
+| `ef-real-vector2k-pieces` | 16 | EVIDENCE_FOUND |
+| `ef-real-vector2k-gap` | +50.3 | EVIDENCE_FOUND |
+| `ef-real-vector2k-gapci` | [+46.5, +54.2] | EVIDENCE_FOUND |
+| `ef-real-vector2k-gap10` | +32.5 | EVIDENCE_FOUND |
+| `ef-real-vector2k-gap10ci` | [+28.6, +36.5] | EVIDENCE_FOUND |
+| `ef-real-mem0` | 51.0 | EVIDENCE_FOUND |
+| `ef-real-mem0-ci` | [47.2, 55.0] | EVIDENCE_FOUND |
+| `ef-real-mem0-top10` | 51.0 | EVIDENCE_FOUND |
+| `ef-real-mem0-pieces` | 10 | EVIDENCE_FOUND |
+| `ef-real-mem0-gap` | +38.2 | EVIDENCE_FOUND |
+| `ef-real-mem0-gapci` | [+34.4, +41.9] | EVIDENCE_FOUND |
+| `ef-real-mem0-gap10` | +13.4 | EVIDENCE_FOUND |
+| `ef-real-mem0-gap10ci` | [+9.6, +17.6] | EVIDENCE_FOUND |
+| `ef-real-amem` | 49.5 | EVIDENCE_FOUND |
+| `ef-real-amem-ci` | [45.6, 53.1] | EVIDENCE_FOUND |
+| `ef-real-amem-top10` | 42.7 | EVIDENCE_FOUND |
+| `ef-real-amem-pieces` | 16 | EVIDENCE_FOUND |
+| `ef-real-amem-gap` | +39.8 | EVIDENCE_FOUND |
+| `ef-real-amem-gapci` | [+36.0, +43.4] | EVIDENCE_FOUND |
+| `ef-real-amem-gap10` | +21.7 | EVIDENCE_FOUND |
+| `ef-real-amem-gap10ci` | [+17.8, +25.7] | EVIDENCE_FOUND |
+| `ef-real-graphiti` | 32.4 | EVIDENCE_FOUND |
+| `ef-real-graphiti-ci` | [28.9, 35.8] | EVIDENCE_FOUND |
+| `ef-real-graphiti-top10` | 32.4 | EVIDENCE_FOUND |
+| `ef-real-graphiti-pieces` | 10 | EVIDENCE_FOUND |
+| `ef-real-graphiti-gap` | +56.8 | EVIDENCE_FOUND |
+| `ef-real-graphiti-gapci` | [+53.1, +60.6] | EVIDENCE_FOUND |
+| `ef-real-graphiti-gap10` | +32.0 | EVIDENCE_FOUND |
+| `ef-real-graphiti-gap10ci` | [+27.8, +36.2] | EVIDENCE_FOUND |
+| `ef-all-n` | 4,210 | EVIDENCE_FOUND |
+| `ef-all-ice` | 92.2 | EVIDENCE_FOUND |
+| `ef-all-ice-ci` | [91.0, 93.3] | EVIDENCE_FOUND |
+| `ef-all-ice-top10` | 74.6 | EVIDENCE_FOUND |
+| `ef-all-ice-pieces` | 74 | EVIDENCE_FOUND |
+| `ef-all-vector` | 85.5 | EVIDENCE_FOUND |
+| `ef-all-vector-ci` | [83.6, 87.1] | EVIDENCE_FOUND |
+| `ef-all-vector-top10` | 58.5 | EVIDENCE_FOUND |
+| `ef-all-vector-pieces` | 160 | EVIDENCE_FOUND |
+| `ef-all-vector-gap` | +6.8 | EVIDENCE_FOUND |
+| `ef-all-vector-gapci` | [+5.0, +8.6] | EVIDENCE_FOUND |
+| `ef-all-vector-gap10` | +16.2 | EVIDENCE_FOUND |
+| `ef-all-vector-gap10ci` | [+13.8, +18.5] | EVIDENCE_FOUND |
+| `ef-all-ice2k` | 76.0 | EVIDENCE_FOUND |
+| `ef-all-ice2k-ci` | [73.9, 78.0] | EVIDENCE_FOUND |
+| `ef-all-ice2k-top10` | 73.8 | EVIDENCE_FOUND |
+| `ef-all-ice2k-pieces` | 10 | EVIDENCE_FOUND |
+| `ef-all-ice2k-gap` | +16.2 | EVIDENCE_FOUND |
+| `ef-all-ice2k-gapci` | [+14.6, +17.9] | EVIDENCE_FOUND |
+| `ef-all-ice2k-gap10` | +0.8 | EVIDENCE_FOUND |
+| `ef-all-ice2k-gap10ci` | [-0.4, +2.1] | EVIDENCE_FOUND |
+| `ef-all-vector2k` | 61.2 | EVIDENCE_FOUND |
+| `ef-all-vector2k-ci` | [58.6, 63.6] | EVIDENCE_FOUND |
+| `ef-all-vector2k-top10` | 55.2 | EVIDENCE_FOUND |
+| `ef-all-vector2k-pieces` | 15 | EVIDENCE_FOUND |
+| `ef-all-vector2k-gap` | +31.0 | EVIDENCE_FOUND |
+| `ef-all-vector2k-gapci` | [+28.6, +33.6] | EVIDENCE_FOUND |
+| `ef-all-vector2k-gap10` | +19.5 | EVIDENCE_FOUND |
+| `ef-all-vector2k-gap10ci` | [+17.1, +22.0] | EVIDENCE_FOUND |
+| `ef-all-mem0` | 59.1 | EVIDENCE_FOUND |
+| `ef-all-mem0-ci` | [56.5, 61.5] | EVIDENCE_FOUND |
+| `ef-all-mem0-top10` | 59.1 | EVIDENCE_FOUND |
+| `ef-all-mem0-pieces` | 10 | EVIDENCE_FOUND |
+| `ef-all-mem0-gap` | +33.1 | EVIDENCE_FOUND |
+| `ef-all-mem0-gapci` | [+30.8, +35.6] | EVIDENCE_FOUND |
+| `ef-all-mem0-gap10` | +15.6 | EVIDENCE_FOUND |
+| `ef-all-mem0-gap10ci` | [+13.2, +18.0] | EVIDENCE_FOUND |
+| `ef-all-amem` | 62.6 | EVIDENCE_FOUND |
+| `ef-all-amem-ci` | [60.1, 65.1] | EVIDENCE_FOUND |
+| `ef-all-amem-top10` | 57.0 | EVIDENCE_FOUND |
+| `ef-all-amem-pieces` | 15 | EVIDENCE_FOUND |
+| `ef-all-amem-gap` | +29.6 | EVIDENCE_FOUND |
+| `ef-all-amem-gapci` | [+27.2, +32.0] | EVIDENCE_FOUND |
+| `ef-all-amem-gap10` | +17.6 | EVIDENCE_FOUND |
+| `ef-all-amem-gap10ci` | [+15.1, +20.1] | EVIDENCE_FOUND |
+| `ef-all-graphiti` | 47.8 | EVIDENCE_FOUND |
+| `ef-all-graphiti-ci` | [45.1, 50.3] | EVIDENCE_FOUND |
+| `ef-all-graphiti-top10` | 47.8 | EVIDENCE_FOUND |
+| `ef-all-graphiti-pieces` | 10 | EVIDENCE_FOUND |
+| `ef-all-graphiti-gap` | +44.4 | EVIDENCE_FOUND |
+| `ef-all-graphiti-gapci` | [+41.9, +47.0] | EVIDENCE_FOUND |
+| `ef-all-graphiti-gap10` | +26.9 | EVIDENCE_FOUND |
+| `ef-all-graphiti-gap10ci` | [+24.2, +29.5] | EVIDENCE_FOUND |
+| `ef-realin-n` | 1,120 | EVIDENCE_FOUND |
+| `ef-realin-ice` | 90.9 | EVIDENCE_FOUND |
+| `ef-realin-ice-ci` | [88.9, 92.8] | EVIDENCE_FOUND |
+| `ef-realin-ice-top10` | 69.2 | EVIDENCE_FOUND |
+| `ef-realin-ice-pieces` | 58 | EVIDENCE_FOUND |
+| `ef-realin-vector` | 77.1 | EVIDENCE_FOUND |
+| `ef-realin-vector-ci` | [73.8, 80.6] | EVIDENCE_FOUND |
+| `ef-realin-vector-top10` | 40.1 | EVIDENCE_FOUND |
+| `ef-realin-vector-pieces` | 75 | EVIDENCE_FOUND |
+| `ef-realin-vector-gap` | +13.8 | EVIDENCE_FOUND |
+| `ef-realin-vector-gapci` | [+10.2, +17.0] | EVIDENCE_FOUND |
+| `ef-realin-vector-gap10` | +29.0 | EVIDENCE_FOUND |
+| `ef-realin-vector-gap10ci` | [+24.6, +33.7] | EVIDENCE_FOUND |
+| `ef-realin-ice2k` | 70.0 | EVIDENCE_FOUND |
+| `ef-realin-ice2k-ci` | [66.6, 73.3] | EVIDENCE_FOUND |
+| `ef-realin-ice2k-top10` | 67.6 | EVIDENCE_FOUND |
+| `ef-realin-ice2k-pieces` | 11 | EVIDENCE_FOUND |
+| `ef-realin-ice2k-gap` | +20.9 | EVIDENCE_FOUND |
+| `ef-realin-ice2k-gapci` | [+17.9, +23.9] | EVIDENCE_FOUND |
+| `ef-realin-ice2k-gap10` | +1.6 | EVIDENCE_FOUND |
+| `ef-realin-ice2k-gap10ci` | [-1.1, +4.2] | EVIDENCE_FOUND |
+| `ef-realin-vector2k` | 41.5 | EVIDENCE_FOUND |
+| `ef-realin-vector2k-ci` | [37.6, 46.1] | EVIDENCE_FOUND |
+| `ef-realin-vector2k-top10` | 34.4 | EVIDENCE_FOUND |
+| `ef-realin-vector2k-pieces` | 17 | EVIDENCE_FOUND |
+| `ef-realin-vector2k-gap` | +49.4 | EVIDENCE_FOUND |
+| `ef-realin-vector2k-gapci` | [+44.9, +53.3] | EVIDENCE_FOUND |
+| `ef-realin-vector2k-gap10` | +34.8 | EVIDENCE_FOUND |
+| `ef-realin-vector2k-gap10ci` | [+30.1, +39.5] | EVIDENCE_FOUND |
+| `ef-realin-mem0` | 54.8 | EVIDENCE_FOUND |
+| `ef-realin-mem0-ci` | [50.9, 58.7] | EVIDENCE_FOUND |
+| `ef-realin-mem0-top10` | 54.8 | EVIDENCE_FOUND |
+| `ef-realin-mem0-pieces` | 10 | EVIDENCE_FOUND |
+| `ef-realin-mem0-gap` | +36.1 | EVIDENCE_FOUND |
+| `ef-realin-mem0-gapci` | [+32.4, +40.2] | EVIDENCE_FOUND |
+| `ef-realin-mem0-gap10` | +14.3 | EVIDENCE_FOUND |
+| `ef-realin-mem0-gap10ci` | [+10.2, +18.7] | EVIDENCE_FOUND |
+| `ef-realin-amem` | 50.7 | EVIDENCE_FOUND |
+| `ef-realin-amem-ci` | [46.7, 55.0] | EVIDENCE_FOUND |
+| `ef-realin-amem-top10` | 43.9 | EVIDENCE_FOUND |
+| `ef-realin-amem-pieces` | 16 | EVIDENCE_FOUND |
+| `ef-realin-amem-gap` | +40.2 | EVIDENCE_FOUND |
+| `ef-realin-amem-gapci` | [+36.1, +44.3] | EVIDENCE_FOUND |
+| `ef-realin-amem-gap10` | +25.3 | EVIDENCE_FOUND |
+| `ef-realin-amem-gap10ci` | [+20.7, +29.8] | EVIDENCE_FOUND |
+| `ef-realin-graphiti` | 36.8 | EVIDENCE_FOUND |
+| `ef-realin-graphiti-ci` | [33.0, 40.7] | EVIDENCE_FOUND |
+| `ef-realin-graphiti-top10` | 36.8 | EVIDENCE_FOUND |
+| `ef-realin-graphiti-pieces` | 10 | EVIDENCE_FOUND |
+| `ef-realin-graphiti-gap` | +54.1 | EVIDENCE_FOUND |
+| `ef-realin-graphiti-gapci` | [+49.9, +58.2] | EVIDENCE_FOUND |
+| `ef-realin-graphiti-gap10` | +32.4 | EVIDENCE_FOUND |
+| `ef-realin-graphiti-gap10ci` | [+27.6, +37.2] | EVIDENCE_FOUND |
+| `ef-realout-n` | 804 | EVIDENCE_FOUND |
+| `ef-realout-ice` | 86.9 | EVIDENCE_FOUND |
+| `ef-realout-ice-ci` | [84.0, 89.5] | EVIDENCE_FOUND |
+| `ef-realout-ice-top10` | 57.8 | EVIDENCE_FOUND |
+| `ef-realout-ice-pieces` | 54 | EVIDENCE_FOUND |
+| `ef-realout-vector` | 62.0 | EVIDENCE_FOUND |
+| `ef-realout-vector-ci` | [57.3, 66.6] | EVIDENCE_FOUND |
+| `ef-realout-vector-top10` | 32.2 | EVIDENCE_FOUND |
+| `ef-realout-vector-pieces` | 74 | EVIDENCE_FOUND |
+| `ef-realout-vector-gap` | +24.9 | EVIDENCE_FOUND |
+| `ef-realout-vector-gapci` | [+19.5, +30.0] | EVIDENCE_FOUND |
+| `ef-realout-vector-gap10` | +25.6 | EVIDENCE_FOUND |
+| `ef-realout-vector-gap10ci` | [+20.9, +30.5] | EVIDENCE_FOUND |
+| `ef-realout-ice2k` | 62.2 | EVIDENCE_FOUND |
+| `ef-realout-ice2k-ci` | [58.2, 66.3] | EVIDENCE_FOUND |
+| `ef-realout-ice2k-top10` | 58.3 | EVIDENCE_FOUND |
+| `ef-realout-ice2k-pieces` | 12 | EVIDENCE_FOUND |
+| `ef-realout-ice2k-gap` | +24.7 | EVIDENCE_FOUND |
+| `ef-realout-ice2k-gapci` | [+21.1, +28.3] | EVIDENCE_FOUND |
+| `ef-realout-ice2k-gap10` | -0.5 | EVIDENCE_FOUND |
+| `ef-realout-ice2k-gap10ci` | [-3.7, +2.8] | EVIDENCE_FOUND |
+| `ef-realout-vector2k` | 35.3 | EVIDENCE_FOUND |
+| `ef-realout-vector2k-ci` | [30.5, 40.0] | EVIDENCE_FOUND |
+| `ef-realout-vector2k-top10` | 28.4 | EVIDENCE_FOUND |
+| `ef-realout-vector2k-pieces` | 15 | EVIDENCE_FOUND |
+| `ef-realout-vector2k-gap` | +51.5 | EVIDENCE_FOUND |
+| `ef-realout-vector2k-gapci` | [+46.6, +56.3] | EVIDENCE_FOUND |
+| `ef-realout-vector2k-gap10` | +29.4 | EVIDENCE_FOUND |
+| `ef-realout-vector2k-gap10ci` | [+24.6, +34.1] | EVIDENCE_FOUND |
+| `ef-realout-mem0` | 45.7 | EVIDENCE_FOUND |
+| `ef-realout-mem0-ci` | [41.2, 50.2] | EVIDENCE_FOUND |
+| `ef-realout-mem0-top10` | 45.7 | EVIDENCE_FOUND |
+| `ef-realout-mem0-pieces` | 10 | EVIDENCE_FOUND |
+| `ef-realout-mem0-gap` | +41.1 | EVIDENCE_FOUND |
+| `ef-realout-mem0-gapci` | [+36.2, +45.9] | EVIDENCE_FOUND |
+| `ef-realout-mem0-gap10` | +12.1 | EVIDENCE_FOUND |
+| `ef-realout-mem0-gap10ci` | [+6.8, +17.7] | EVIDENCE_FOUND |
+| `ef-realout-amem` | 47.7 | EVIDENCE_FOUND |
+| `ef-realout-amem-ci` | [43.1, 52.1] | EVIDENCE_FOUND |
+| `ef-realout-amem-top10` | 41.1 | EVIDENCE_FOUND |
+| `ef-realout-amem-pieces` | 16 | EVIDENCE_FOUND |
+| `ef-realout-amem-gap` | +39.2 | EVIDENCE_FOUND |
+| `ef-realout-amem-gapci` | [+34.7, +43.9] | EVIDENCE_FOUND |
+| `ef-realout-amem-gap10` | +16.7 | EVIDENCE_FOUND |
+| `ef-realout-amem-gap10ci` | [+11.7, +21.6] | EVIDENCE_FOUND |
+| `ef-realout-graphiti` | 26.3 | EVIDENCE_FOUND |
+| `ef-realout-graphiti-ci` | [22.3, 30.2] | EVIDENCE_FOUND |
+| `ef-realout-graphiti-top10` | 26.3 | EVIDENCE_FOUND |
+| `ef-realout-graphiti-pieces` | 10 | EVIDENCE_FOUND |
+| `ef-realout-graphiti-gap` | +60.6 | EVIDENCE_FOUND |
+| `ef-realout-graphiti-gapci` | [+56.0, +65.2] | EVIDENCE_FOUND |
+| `ef-realout-graphiti-gap10` | +31.6 | EVIDENCE_FOUND |
+| `ef-realout-graphiti-gap10ci` | [+26.4, +37.2] | EVIDENCE_FOUND |
+| `rf-six-ice-all` | 68.5 | EVIDENCE_FOUND.right_when_found |
+| `rf-six-ice-all-n` | 1,013 | EVIDENCE_FOUND.right_when_found |
+| `rf-six-ice-none` | 28.4 | EVIDENCE_FOUND.right_when_found |
+| `rf-six-ice-none-n` | 74 | EVIDENCE_FOUND.right_when_found |
+| `rf-six-vector-all` | 63.1 | EVIDENCE_FOUND.right_when_found |
+| `rf-six-vector-all-n` | 777 | EVIDENCE_FOUND.right_when_found |
+| `rf-six-vector-none` | 24.9 | EVIDENCE_FOUND.right_when_found |
+| `rf-six-vector-none-n` | 273 | EVIDENCE_FOUND.right_when_found |
+| `rf-priv-ice-all` | 76.1 | EVIDENCE_FOUND.right_when_found |
+| `rf-priv-ice-all-n` | 564 | EVIDENCE_FOUND.right_when_found |
+| `rf-priv-ice-none` | 8.6 | EVIDENCE_FOUND.right_when_found |
+| `rf-priv-ice-none-n` | 35 | EVIDENCE_FOUND.right_when_found |
+| `rf-priv-vector-all` | 69.5 | EVIDENCE_FOUND.right_when_found |
+| `rf-priv-vector-all-n` | 440 | EVIDENCE_FOUND.right_when_found |
+| `rf-priv-vector-none` | 18.4 | EVIDENCE_FOUND.right_when_found |
+| `rf-priv-vector-none-n` | 152 | EVIDENCE_FOUND.right_when_found |
+| `rf-priv-mem0-all` | 28.2 | EVIDENCE_FOUND.right_when_found |
+| `rf-priv-mem0-all-n` | 277 | EVIDENCE_FOUND.right_when_found |
+| `rf-priv-mem0-none` | 15.3 | EVIDENCE_FOUND.right_when_found |
+| `rf-priv-mem0-none-n` | 249 | EVIDENCE_FOUND.right_when_found |
+| `rf-priv-amem-all` | 79.7 | EVIDENCE_FOUND.right_when_found |
+| `rf-priv-amem-all-n` | 128 | EVIDENCE_FOUND.right_when_found |
+| `rf-priv-amem-none` | 13.3 | EVIDENCE_FOUND.right_when_found |
+| `rf-priv-amem-none-n` | 128 | EVIDENCE_FOUND.right_when_found |
+| `rf-priv-graphiti-all` | 12.6 | EVIDENCE_FOUND.right_when_found |
+| `rf-priv-graphiti-all-n` | 111 | EVIDENCE_FOUND.right_when_found |
+| `rf-priv-graphiti-none` | 7.2 | EVIDENCE_FOUND.right_when_found |
+| `rf-priv-graphiti-none-n` | 152 | EVIDENCE_FOUND.right_when_found |
+| `rf-syn-ice-all` | 93.8 | EVIDENCE_FOUND.right_when_found |
+| `rf-syn-ice-all-n` | 2,137 | EVIDENCE_FOUND.right_when_found |
+| `rf-syn-ice-none` | 46.5 | EVIDENCE_FOUND.right_when_found |
+| `rf-syn-ice-none-n` | 99 | EVIDENCE_FOUND.right_when_found |
+| `rf-syn-vector-all` | 94.5 | EVIDENCE_FOUND.right_when_found |
+| `rf-syn-vector-all-n` | 2,216 | EVIDENCE_FOUND.right_when_found |
+| `rf-syn-vector-none` | 36.8 | EVIDENCE_FOUND.right_when_found |
+| `rf-syn-vector-none-n` | 38 | EVIDENCE_FOUND.right_when_found |
+| `rf-syn-mem0-all` | 87.6 | EVIDENCE_FOUND.right_when_found |
+| `rf-syn-mem0-all-n` | 599 | EVIDENCE_FOUND.right_when_found |
+| `rf-syn-mem0-none` | 58.2 | EVIDENCE_FOUND.right_when_found |
+| `rf-syn-mem0-none-n` | 263 | EVIDENCE_FOUND.right_when_found |
+| `rf-syn-amem-all` | 95.5 | EVIDENCE_FOUND.right_when_found |
+| `rf-syn-amem-all-n` | 671 | EVIDENCE_FOUND.right_when_found |
+| `rf-syn-amem-none` | 47.2 | EVIDENCE_FOUND.right_when_found |
+| `rf-syn-amem-none-n` | 197 | EVIDENCE_FOUND.right_when_found |
+| `rf-syn-graphiti-all` | 79.3 | EVIDENCE_FOUND.right_when_found |
+| `rf-syn-graphiti-all-n` | 546 | EVIDENCE_FOUND.right_when_found |
+| `rf-syn-graphiti-none` | 39.6 | EVIDENCE_FOUND.right_when_found |
+| `rf-syn-graphiti-none-n` | 313 | EVIDENCE_FOUND.right_when_found |
+| `da-syn-vector-dated` | 90.3 | ALL_RESULTS.dated_baselines |
+| `da-syn-vector-undated` | 87.6 | ALL_RESULTS.dated_baselines |
+| `da-syn-vector-diff` | +2.7 | ALL_RESULTS.dated_baselines |
+| `da-syn-vector-ci` | [+1.1, +4.3] | ALL_RESULTS.dated_baselines |
+| `dg-syn-vector-ice` | 88.9 | ALL_RESULTS.dated_baselines |
+| `dg-syn-vector-base` | 90.3 | ALL_RESULTS.dated_baselines |
+| `dg-syn-vector-diff` | -1.4 | ALL_RESULTS.dated_baselines |
+| `dg-syn-vector-ci` | [-2.8, +0.1] | ALL_RESULTS.dated_baselines |
+| `dg-syn-vector-n` | 1,038 | ALL_RESULTS.dated_baselines |
+| `da-syn-long-dated` | 88.9 | ALL_RESULTS.dated_baselines |
+| `da-syn-long-undated` | 85.2 | ALL_RESULTS.dated_baselines |
+| `da-syn-long-diff` | +3.7 | ALL_RESULTS.dated_baselines |
+| `da-syn-long-ci` | [+2.2, +5.3] | ALL_RESULTS.dated_baselines |
+| `dg-syn-long-ice` | 89.0 | ALL_RESULTS.dated_baselines |
+| `dg-syn-long-base` | 88.9 | ALL_RESULTS.dated_baselines |
+| `dg-syn-long-diff` | +0.1 | ALL_RESULTS.dated_baselines |
+| `dg-syn-long-ci` | [-1.6, +1.8] | ALL_RESULTS.dated_baselines |
+| `dg-syn-long-n` | 1,034 | ALL_RESULTS.dated_baselines |
+| `da-syn-vector2k-dated` | 84.3 | ALL_RESULTS.dated_baselines |
+| `da-syn-vector2k-undated` | 82.2 | ALL_RESULTS.dated_baselines |
+| `da-syn-vector2k-diff` | +2.1 | ALL_RESULTS.dated_baselines |
+| `da-syn-vector2k-ci` | [+0.4, +3.9] | ALL_RESULTS.dated_baselines |
+| `dg-syn-vector2k-ice` | 85.6 | ALL_RESULTS.dated_baselines |
+| `dg-syn-vector2k-base` | 84.3 | ALL_RESULTS.dated_baselines |
+| `dg-syn-vector2k-diff` | +1.2 | ALL_RESULTS.dated_baselines |
+| `dg-syn-vector2k-ci` | [-1.0, +3.4] | ALL_RESULTS.dated_baselines |
+| `dg-syn-vector2k-n` | 1,041 | ALL_RESULTS.dated_baselines |
+| `da-priv-vector-dated` | 50.9 | ALL_RESULTS.dated_baselines |
+| `da-priv-vector-undated` | 52.0 | ALL_RESULTS.dated_baselines |
+| `da-priv-vector-diff` | -1.2 | ALL_RESULTS.dated_baselines |
+| `da-priv-vector-ci` | [-4.8, +2.4] | ALL_RESULTS.dated_baselines |
+| `dg-priv-vector-ice` | 63.0 | ALL_RESULTS.dated_baselines |
+| `dg-priv-vector-base` | 50.7 | ALL_RESULTS.dated_baselines |
+| `dg-priv-vector-diff` | +12.2 | ALL_RESULTS.dated_baselines |
+| `dg-priv-vector-ci` | [+6.2, +18.3] | ALL_RESULTS.dated_baselines |
+| `dg-priv-vector-n` | 343 | ALL_RESULTS.dated_baselines |
+| `da-priv-long-dated` | 57.0 | ALL_RESULTS.dated_baselines |
+| `da-priv-long-undated` | 57.3 | ALL_RESULTS.dated_baselines |
+| `da-priv-long-diff` | -0.3 | ALL_RESULTS.dated_baselines |
+| `da-priv-long-ci` | [-3.9, +3.4] | ALL_RESULTS.dated_baselines |
+| `dg-priv-long-ice` | 62.6 | ALL_RESULTS.dated_baselines |
+| `dg-priv-long-base` | 57.1 | ALL_RESULTS.dated_baselines |
+| `dg-priv-long-diff` | +5.6 | ALL_RESULTS.dated_baselines |
+| `dg-priv-long-ci` | [+0.3, +10.9] | ALL_RESULTS.dated_baselines |
+| `dg-priv-long-n` | 340 | ALL_RESULTS.dated_baselines |
+| `da-priv-vector2k-dated` | 30.3 | ALL_RESULTS.dated_baselines |
+| `da-priv-vector2k-undated` | 33.5 | ALL_RESULTS.dated_baselines |
+| `da-priv-vector2k-diff` | -3.2 | ALL_RESULTS.dated_baselines |
+| `da-priv-vector2k-ci` | [-6.4, -0.3] | ALL_RESULTS.dated_baselines |
+| `dg-priv-vector2k-ice` | 50.6 | ALL_RESULTS.dated_baselines |
+| `dg-priv-vector2k-base` | 30.3 | ALL_RESULTS.dated_baselines |
+| `dg-priv-vector2k-diff` | +20.2 | ALL_RESULTS.dated_baselines |
+| `dg-priv-vector2k-ci` | [+12.8, +27.6] | ALL_RESULTS.dated_baselines |
+| `dg-priv-vector2k-n` | 346 | ALL_RESULTS.dated_baselines |
+| `lmev-dated` | 90.0 | ALL_RESULTS.official_checks.lme_vector |
+| `lmev-undated` | 76.0 | ALL_RESULTS.official_checks.lme_vector |
+| `lmev-dated2k` | 87.9 | ALL_RESULTS.official_checks.lme_vector |
+| `lmev-undated2k` | 79.0 | ALL_RESULTS.official_checks.lme_vector |
+| `lmev-diff` | +14.0 | ALL_RESULTS.official_checks.lme_vector |
+| `lcv-dated-j` | 71.9 | ALL_RESULTS.official_checks.locomo_vector |
+| `lcv-dated-f1` | 48.8 | ALL_RESULTS.official_checks.locomo_vector |
+| `lcv-undated-j` | 64.3 | ALL_RESULTS.official_checks.locomo_vector |
+| `lcv-undated-f1` | 41.4 | ALL_RESULTS.official_checks.locomo_vector |
+| `lcv-diff` | +7.6 | ALL_RESULTS.official_checks.locomo_vector |

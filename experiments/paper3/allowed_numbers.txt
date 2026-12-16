@@ -28,3 +28,8 @@
 81.06    # external, cited (hu2026evermemos Table 1, GPT-4o-mini answering): Zep's LoCoMo J
 85.22    # external, cited (hu2026evermemos Table 1, GPT-4.1-mini answering): Zep's LoCoMo J
 80%     # design constant: the power at which the detectable difference was stated
+100%    # design: the four points are 25, 50, 75 and 100% of a history's turns (revision 38)
+30,000  # design constant: the fixed-budget vector baseline (revision 38)
+11,750  # design: vector search's ceiling at turn 25 (revision 38)
+28,500  # design: the same at turn 400 (revision 38)
+34,300  # design: the same from about turn 600 (revision 38)
