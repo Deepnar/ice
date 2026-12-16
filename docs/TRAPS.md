@@ -3325,3 +3325,10 @@ the four comparisons set different questions against each other. Proof: Mem0's p
 had read the text for how natural it sounded; nobody had compared its lengths with real chats.
 
 **Rule.** Before trusting generated data, compare its plain counts (length by speaker, turns, gaps, who holds the facts) with real data, not only how it reads.
+
+### 180. A correction to the paper was made from a one-line label, and corrected it wrong
+
+**What happened (2026-12-16).** A reviewer asked who had checked the questions. The saved decisions of two histories said `reviewed_by: maintainer-delegated`, so the paper was changed to say a model had reviewed them, not the author. The maintainer read it and said no. The exchanges of that day show that the maintainer had brought
+three lists of decisions and the model had only settled the disputed ones.
+
+**Rule.** A label on a file says how someone summed up the work, not who did it. Before the paper says who did what, read the exchange, and ask the person.

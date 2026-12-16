@@ -10246,7 +10246,7 @@ judge for the missing parts.
   - **Why real and synthetic differ: who said it.** Real conversations, evidence only in the user's message: ICE minus dated vector +1.4 [-5.4, +8.6] (503); only in the assistant's reply: +18.5
     [+13.6, +23.2] (1,130). 58.7% of real questions rest on a reply alone, 6.8% of synthetic. 87% of vector's pieces on real histories are user messages.
   - **Not history length:** at 64K to 128K tokens read, +12.8 real and -0.5 synthetic; the same at 128K to 256K and 256K to 512K.
-  - Corrected claims: the questions of A, ICE2 and the six people were reviewed by a Claude model at the maintainer's request, not by the maintainer; the repeated-question check was run by MiMo, one of the
+  - Corrected claims: (⚑ wrong for A and ICE2, see the question-review line under "Paper 3 asks" below) the questions of A, ICE2 and the six people were reviewed by a Claude model at the maintainer's request, not by the maintainer; the repeated-question check was run by MiMo, one of the
     two key-writing families, not a third; dates were compared with the registered result on another weighting (now +5.7 to +0.4 and +8.4 to +9.2, both per different question).
   - The followed questions are now one set for all three systems at all four points (251 of 277).
 
@@ -10259,3 +10259,7 @@ No model call; saved prompts, answers and grades only. Exploratory.
 - `experiments/final/who_is_asked.py` → `results/WHO_IS_ASKED.json`: LongMemEval's evidence is the assistant's alone in 10.7 % of 479 marked questions; median words user / assistant: real 34 / 426, our synthetic 127 / 76, LongMemEval 42 / 356, LoCoMo 20 either way. Vector search finds 96–100 % of the evidence in replies under 400 words, 67 % at 400–800, 58 % above.
 - Read from the systems' own papers (arXiv 2504.19413, 2502.12110, 2501.13956): LongMemEval is only in Zep's, BEAM in none. Overall F1 is computed from their printed categories; they print none.
 - LoCoMo's category names differ between Mem0's and A-Mem's tables (TRAPS #178). Paper 2's `locomo_published` table and the sentence built on it still use Mem0's names: to correct when paper 2 is rewritten.
+- **Who reviewed the questions, from the exchanges themselves (2026-12-16):** the maintainer ran the review of all five of their own histories' original questions: drop lists for SW and LAP (28 Oct) and findings for B (19 Oct), applied; for A and ICE2 (4 Nov) three separate drop lists, which disagreed, and a Claude model checked each
+  disputed question against the conversation and decided. A Claude model alone reviewed the six people's questions and the repeats at the four points that a check had flagged. Paper 3 now says this.
+- `experiments/final/what_is_asked.py` → `results/WHAT_IS_ASKED.json`: counts of the test itself. 4,539 questions asked, 1,320 different, each asked 3.4 times on average (at most 9); a key requires 1.3 items and cites 1.4 turns (means); 28 % cite more than one turn.
+- The 2,000-token cut, read across benchmarks (no new run): LoCoMo J 77.2 → 77.7 with GPT-4o-mini, 91.0 → 88.4 in this study's own set-up; LSREP −3.4 [−5.1, −1.7] synthetic and −12.6 [−17.8, −7.5] on the maintainer's histories.
