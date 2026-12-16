@@ -5,32 +5,32 @@
 \cmidrule(l){3-11}
 System & Here & \rotatebox{60}{Mem0} & \rotatebox{60}{ENGRAM} & \rotatebox{60}{Mem++} & \rotatebox{60}{Lychee} & \rotatebox{60}{MemPursuit} & \rotatebox{60}{MemPro} & \rotatebox{60}{EverMemOS} & \rotatebox{60}{MemMachine} & \rotatebox{60}{T-Mem} \\
 \midrule
-\OursRow ICE, 2K & \R{lj-4omini-ice2k} &  &  &  &  &  &  &  &  &  \\
-\OursRow ICE, its own budget & \R{lj-4omini-ice} &  &  &  &  &  &  &  &  &  \\
-Plain vector, 2K, with dates & \R{lcv-dated-j} &  &  &  &  &  &  &  &  &  \\
-Plain vector, 2K, no dates & \R{lcv-undated-j} &  &  &  &  &  &  &  &  &  \\
+\OursRow ICE, 2K & \Best{\R{lj-4omini-ice2k}} &  &  &  &  &  &  &  &  & \\
+\OursRow ICE, its own budget & \R{lj-4omini-ice} &  &  &  &  &  &  &  &  & \\
+Plain vector, 2K, with dates & \R{lcv-dated-j} &  &  &  &  &  &  &  &  & \\
+Plain vector, 2K, no dates & \R{lcv-undated-j} &  &  &  &  &  &  &  &  & \\
 \midrule
-The paper's own system &  & 66.88 & 77.55 & 77.4 & 78.90 & 87.08 & 84.93 & 86.76 & 88.12 & 80.26 \\
+The paper's own system &  & 66.88 & \Best{77.55} & \Best{77.4} & \Best{78.90} & \Best{87.08} & \Best{84.93} & \Best{86.76} & \Best{88.12} & \Best{80.26} \\
 \addlinespace
-Whole conversation &  & 72.90 & 72.60 & 72.3 & 76.43 & 73.83 & 73.83 &  &  &  \\
-Plain retrieval &  & 60.97 &  & 70.3 & 49.68 & 78.25 & 63.64 &  &  &  \\
-Mem0 &  & 66.88 & 64.73 & 61.3 & 58.64 & 65.78 & 36.49 & 61.00 &  &  \\
-Mem0, with graph &  & 68.44 &  &  &  &  &  &  &  &  \\
-A-Mem &  & 48.38 &  & 52.5 & 60.84 & 65.71 & 64.16 &  &  &  \\
+Whole conversation &  & \Best{72.90} & 72.60 & 72.3 & 76.43 & 73.83 & 73.83 &  &  & \\
+Plain retrieval &  & 60.97 &  & 70.3 & 49.68 & 78.25 & 63.64 &  &  & \\
+Mem0 &  & 66.88 & 64.73 & 61.3 & 58.64 & 65.78 & 36.49 & 61.00 &  & \\
+Mem0, with graph &  & 68.44 &  &  &  &  &  &  &  & \\
+A-Mem &  & 48.38 &  & 52.5 & 60.84 & 65.71 & 64.16 &  &  & \\
 Zep &  & 65.99 & 42.29 & 58.5 &  &  &  & 81.06 & 75.14 & 59.22 \\
-LangMem &  & 58.10 & 55.28 &  &  &  & 55.45 &  &  &  \\
-OpenAI memory &  & 52.90 & 52.81 &  &  &  &  &  &  &  \\
-MemOS &  &  & 72.99 &  & 75.97 & 84.48 &  & 75.87 &  &  \\
-MemoryOS &  &  &  &  & 63.64 & 56.75 & 58.25 &  &  &  \\
-Nemori &  &  &  & 74.4 & 74.40 &  &  &  &  &  \\
-LightMem &  &  &  &  & 72.87 & 81.04 & 70.26 &  &  &  \\
-SimpleMem &  &  &  &  &  & 76.82 & 72.08 &  &  &  \\
-MemU &  &  &  &  & 61.17 &  &  &  &  &  \\
-TiMem &  &  &  &  & 75.30 &  &  &  &  &  \\
-GAM &  &  &  &  &  &  & 80.45 &  &  &  \\
-GEPA &  &  &  &  &  &  & 79.50 &  &  &  \\
-MemoryBank &  &  &  &  &  & 39.74 &  &  &  &  \\
-Memobase &  &  &  &  &  &  &  &  & 75.78 &  \\
+LangMem &  & 58.10 & 55.28 &  &  &  & 55.45 &  &  & \\
+OpenAI memory &  & 52.90 & 52.81 &  &  &  &  &  &  & \\
+MemOS &  &  & 72.99 &  & 75.97 & 84.48 &  & 75.87 &  & \\
+MemoryOS &  &  &  &  & 63.64 & 56.75 & 58.25 &  &  & \\
+Nemori &  &  &  & 74.4 & 74.40 &  &  &  &  & \\
+LightMem &  &  &  &  & 72.87 & 81.04 & 70.26 &  &  & \\
+SimpleMem &  &  &  &  &  & 76.82 & 72.08 &  &  & \\
+MemU &  &  &  &  & 61.17 &  &  &  &  & \\
+TiMem &  &  &  &  & 75.30 &  &  &  &  & \\
+GAM &  &  &  &  &  &  & 80.45 &  &  & \\
+GEPA &  &  &  &  &  &  & 79.50 &  &  & \\
+MemoryBank &  &  &  &  &  & 39.74 &  &  &  & \\
+Memobase &  &  &  &  &  &  &  &  & 75.78 & \\
 HyperMem &  &  &  &  &  &  &  &  &  & 77.01 \\
 \bottomrule
 \end{tabular}

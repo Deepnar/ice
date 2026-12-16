@@ -1006,8 +1006,7 @@ def cloud_2k_table(n):
 # ── table marks (maintainer 2026-12-02) ───────────────────────────────────────────────────────────────────
 # \Best{..}: the best value of a column (of a row, where systems are the columns), whoever holds it, ties
 # together, compared at the precision printed. \OursRow / \OursCell: ICE's row or column — each paper's main
-# file defines them (paper 2 shades; paper 3, where every system is a test case, does not). Not marked: prompt
-# tokens, reference rows (an oracle), and tables beside other papers' published numbers.
+# file defines them. Not marked: prompt tokens and reference rows (an oracle).
 # name: (axis, {column index: "max"|"min"}, rows that are references, {header text: header text with an arrow})
 MARKS = {
     "lsrep_main": ("col", {1: "max", 2: "max", 4: "max", 5: "max"}, (), {}),
@@ -1037,6 +1036,64 @@ def _cell_value(cell, plain):
 def _bold(cell):
     m = re.search(r"\\R\{[^}]*\}|\d[\d{},]*(?:\.\d+)?", cell)
     return cell[:m.start()] + r"\Best{" + m.group(0) + "}" + cell[m.end():]
+
+
+# The best value bold in the tables built by full_lsrep.py and published_scores.py, other papers' scores included
+# (maintainer, 2026-12-16). "col": {column: "max"|"min"}, the best of each block of rows; a block ends at a line that matches
+# the pattern (None: one block). "row": groups of columns, the best of each row's group. "same": rows compare only when the
+# cells named are equal (prompt, answering model, judge), and a ceiling is never marked.
+HEADING = r"^\\multicolumn"
+BEST_OF = {
+    "pub_locomo_j": ("col", {c: "max" for c in range(1, 11)}, None), "pub_lme": ("col", {c: "max" for c in range(1, 9)}, None),
+    "pub_locomo_f1": ("col", {2: "max"}, None), "pub_locomo_cat": ("col", {c: "max" for c in range(2, 6)}, None),
+    "pub_stronger": ("col", {4: "max"}, HEADING), "pub_beam": ("col", {c: "max" for c in range(2, 6)}, HEADING),
+    "ice_bench": ("col", {2: "max", 3: "max", 4: "max"}, r"^\\addlinespace"), "public_runs": ("same", (1, 2, 3), (5, 6)),
+    "published": ("col", {3: "max", 4: "max", 6: "max"}, None), "two_benchmarks": ("col", {1: "max", 2: "max", 3: "max", 4: "max", 5: "min", 6: "min"}, None),
+    "right_when_found": ("col", {2: "max", 4: "max"}, HEADING), "everyday": ("col", {1: "max", 2: "max", 3: "max"}, None),
+    "after_change": ("col", {1: "max", 2: "min", 4: "max", 5: "min", 7: "max", 8: "min"}, None),
+    "after_change_shared": ("col", {1: "max", 2: "min", 4: "max", 5: "min"}, None),
+    "dates": ("row", ((1, 2),), None), "ice_parts": ("col", {1: "max", 3: "max", 4: "max"}, None),
+    "speaker": ("row", ((2, 3, 4), (6, 7)), None), "so_far": ("row", ((2, 3, 4), (6, 7)), None), "reply_length": ("row", ((2, 3), (4, 5)), None),
+}
+NO_WINNER = ("Only the evidence", "Highest we found, any system")
+
+
+def bold_best(name, body, plain):
+    kind, spec, extra = BEST_OF[name]
+    lines = body.split("\n")
+    start = lines.index(r"\midrule") + 1
+    rows, block, at = {}, {}, 0
+    for i in range(start, len(lines)):
+        if re.match(extra if kind == "col" and extra else HEADING, lines[i]) and (extra or kind == "same"):
+            at += 1
+        if " & " in lines[i] and lines[i].endswith(r"\\") and r"\multicolumn" not in lines[i]:
+            rows[i], block[i] = lines[i][:-2].rstrip().split(" & "), at
+    value = lambda i, c: None if rows[i][0].strip() in NO_WINNER or c >= len(rows[i]) or " to " in rows[i][c] else _cell_value(rows[i][c], plain)
+
+    def mark(cells, how):
+        vals = {cell: v for cell in cells if (v := value(*cell)) is not None}
+        if len(vals) > 1 and len(set(vals.values())) > 1:
+            best = (max if how == "max" else min)(vals.values())
+            for (i, c), v in vals.items():
+                if v == best:
+                    rows[i][c] = _bold(rows[i][c])
+    if kind == "col":
+        for b in sorted(set(block.values())):
+            for c, how in spec.items():
+                mark([(i, c) for i in rows if block[i] == b], how)
+    elif kind == "row":
+        for i in rows:
+            for group in spec:
+                mark([(i, c) for c in group], "max")
+    else:
+        for key in {(block[i], *(rows[i][c] for c in spec)) for i in rows}:
+            here = [i for i in rows if (block[i], *(rows[i][c] for c in spec)) == key]
+            if len({re.sub(r"^\\OursRow ", "", rows[i][0]).split(",")[0] for i in here}) > 1:          # more than one system
+                for c in extra:
+                    mark([(i, c) for i in here], "max")
+    for i, r in rows.items():
+        lines[i] = " & ".join(r) + r" \\"
+    return "\n".join(lines)
 
 
 def mark_table(name, body, plain):
@@ -1117,6 +1174,8 @@ def main():
         raise ValueError(f"tables without a marking rule: {sorted(unknown)}")
     tabs = {k: mark_table(k, b, plain) if k in MARKS else b for k, b in tabs.items()}
     tabs.update(full)
+    for k in BEST_OF:
+        tabs[k] = bold_best(k, tabs[k], plain)
     for k in LEGACY_NAMES:
         tabs[k] = named(tabs[k])
     for dest in PAPERS:

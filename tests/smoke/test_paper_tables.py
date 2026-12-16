@@ -42,3 +42,19 @@ def test_the_category_table_reads_mem0s_headings_by_what_they_mean(monkeypatch):
 
 def test_a_history_is_named_in_the_first_cell_only():
     assert G.named("A & 1 & A \\\\\nB & 2 \\\\\nBest & 3") == "FICTION & 1 & A \\\\\nWORLD & 2 \\\\\nBest & 3"
+
+
+def test_every_comparison_table_names_its_winner(monkeypatch):
+    """The best of each block is bold; a ceiling is not, and runs with different prompts or judges are not ranked together."""
+    monkeypatch.setitem(G.BEST_OF, "x", ("col", {1: "max"}, G.HEADING))
+    out = G.bold_best("x", _table(r"\multicolumn{4}{l}{one} \\", r"ICE & 50.1 & & \\", r"Other & 60.2 & & \\",
+                                  r"\multicolumn{4}{l}{two} \\", r"ICE & 40.0 & & \\", r"Only the evidence & 99.0 & & \\", r"Third & 30.0 & & \\"), {})
+    assert out.count(r"\Best") == 2 and r"\Best{60.2}" in out and r"\Best{40.0}" in out
+    monkeypatch.setitem(G.BEST_OF, "y", ("same", (1, 2), (3,)))
+    out = G.bold_best("y", _table(r"ICE & p & j & 70.0 \\", r"Vector & p & j & 80.0 \\", r"ICE & q & j & 90.0 \\", r"ICE, 2K & q & j & 91.0 \\"), {})
+    assert out.count(r"\Best") == 1 and r"\Best{80.0}" in out                # one system alone has no winner
+
+
+def test_no_table_of_systems_is_left_without_a_winner():
+    for name in G.BEST_OF:
+        assert r"\Best" in (G.ROOT / f"experiments/paper2/generated/tables/{name}.tex").read_text(), name

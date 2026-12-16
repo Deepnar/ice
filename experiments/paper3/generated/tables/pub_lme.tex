@@ -5,32 +5,32 @@
 \cmidrule(l){3-9}
 System & Here & \rotatebox{60}{Zep} & \rotatebox{60}{ENGRAM} & \rotatebox{60}{Mem++} & \rotatebox{60}{Lychee} & \rotatebox{60}{MemPursuit} & \rotatebox{60}{MemPro} & \rotatebox{60}{EvalMem} \\
 \midrule
-Plain vector, with dates & \R{lmev-dated} &  &  &  &  &  &  &  \\
-Plain vector, 2K, with dates & \R{lmev-dated2k} &  &  &  &  &  &  &  \\
-\OursRow ICE, its own budget & \R{lmeoff-ice-decided} &  &  &  &  &  &  &  \\
-Plain vector, 2K, no dates & \R{lmev-undated2k} &  &  &  &  &  &  &  \\
-\OursRow ICE, 2K & \R{lmeoff-ice2k-decided} &  &  &  &  &  &  &  \\
-Plain vector, no dates & \R{lmev-undated} &  &  &  &  &  &  &  \\
+Plain vector, with dates & \Best{\R{lmev-dated}} &  &  &  &  &  &  & \\
+Plain vector, 2K, with dates & \R{lmev-dated2k} &  &  &  &  &  &  & \\
+\OursRow ICE, its own budget & \R{lmeoff-ice-decided} &  &  &  &  &  &  & \\
+Plain vector, 2K, no dates & \R{lmev-undated2k} &  &  &  &  &  &  & \\
+\OursRow ICE, 2K & \R{lmeoff-ice2k-decided} &  &  &  &  &  &  & \\
+Plain vector, no dates & \R{lmev-undated} &  &  &  &  &  &  & \\
 \midrule
-The paper's own system &  & 63.8 & 71.40 & 72.4 & 78.80 & 71.20 & 79.00 &  \\
+The paper's own system &  & \Best{63.8} & \Best{71.40} & \Best{72.4} & \Best{78.80} & \Best{71.20} & \Best{79.00} & \\
 \addlinespace
-Whole history &  & 55.4 & 56.20 & 55.0 & 45.60 &  & 56.89 &  \\
-Plain retrieval &  &  &  &  & 59.40 & 57.20 & 60.90 &  \\
-Mem0 &  &  &  &  & 64.40 & 70.40 & 53.51 &  \\
-A-Mem &  &  &  &  & 63.20 & 67.20 & 62.20 &  \\
-Zep &  & 63.8 &  & 68.0 &  &  &  &  \\
-LangMem &  &  &  &  &  &  & 37.20 &  \\
+Whole history &  & 55.4 & 56.20 & 55.0 & 45.60 &  & 56.89 & \\
+Plain retrieval &  &  &  &  & 59.40 & 57.20 & 60.90 & \\
+Mem0 &  &  &  &  & 64.40 & 70.40 & 53.51 & \\
+A-Mem &  &  &  &  & 63.20 & 67.20 & 62.20 & \\
+Zep &  & \Best{63.8} &  & 68.0 &  &  &  & \\
+LangMem &  &  &  &  &  &  & 37.20 & \\
 MemOS &  &  &  &  & 77.80 & 65.40 &  & 65.0 \\
 MemoryOS &  &  &  &  & 67.80 & 62.60 & 44.66 & 55.4 \\
-Nemori &  &  &  & 64.2 & 64.20 &  &  &  \\
-LightMem &  &  &  &  & 69.81 & 69.20 & 69.81 &  \\
-SimpleMem &  &  &  &  &  & 45.80 & 71.60 &  \\
+Nemori &  &  &  & 64.2 & 64.20 &  &  & \\
+LightMem &  &  &  &  & 69.81 & 69.20 & 69.81 & \\
+SimpleMem &  &  &  &  &  & 45.80 & 71.60 & \\
 TiMem &  &  &  &  & 76.88 &  &  & 76.0 \\
 GAM &  &  &  &  &  &  & 72.40 & 76.6 \\
-GEPA &  &  &  &  &  &  & 75.60 &  \\
-MetaMem &  &  &  &  &  &  & 74.47 &  \\
-MemoryBank &  &  &  &  &  & 40.20 &  &  \\
-EverMemOS &  &  &  &  &  &  &  & 82.6 \\
+GEPA &  &  &  &  &  &  & 75.60 & \\
+MetaMem &  &  &  &  &  &  & 74.47 & \\
+MemoryBank &  &  &  &  &  & 40.20 &  & \\
+EverMemOS &  &  &  &  &  &  &  & \Best{82.6} \\
 O-Mem &  &  &  &  &  &  &  & 81.4 \\
 MemBox &  &  &  &  &  &  &  & 77.0 \\
 \bottomrule

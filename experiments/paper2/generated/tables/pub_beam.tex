@@ -4,18 +4,18 @@
 System & Answering model & 100K & 500K & 1M & 10M \\
 \midrule
 \multicolumn{6}{@{}l}{\emph{This study (judge: Muse Spark 1.3)}} \\
-\OursRow \quad ICE & Muse Spark 1.2 & \R{beam100k-ice} & \R{beam500k-ice} &  &  \\
-\quad Plain vector, no dates & Muse Spark 1.2 & \R{beam100k-vector} & \R{beam500k-vector} &  &  \\
-\quad Long context, newest 256K & Muse Spark 1.2 & \R{beam100k-long} & \R{beam500k-long} &  &  \\
-\quad Whole history & Muse Spark 1.2 & -- & \R{beam500k-fullhistory} &  &  \\
+\OursRow \quad ICE & Muse Spark 1.2 & \R{beam100k-ice} & \R{beam500k-ice} &  & \\
+\quad Plain vector, no dates & Muse Spark 1.2 & \Best{\R{beam100k-vector}} & \Best{\R{beam500k-vector}} &  & \\
+\quad Long context, newest 256K & Muse Spark 1.2 & \R{beam100k-long} & \R{beam500k-long} &  & \\
+\quad Whole history & Muse Spark 1.2 & -- & \R{beam500k-fullhistory} &  & \\
 \addlinespace
 \multicolumn{6}{@{}l}{\emph{In the benchmark's paper~\citep{tavakoli2026beam}}} \\
 \quad Long context & Llama 4 Maverick & 0.240 & 0.283 & 0.259 & 0.104 \\
 \quad Plain retrieval & Llama 4 Maverick & 0.323 & 0.330 & 0.307 & 0.249 \\
-\quad LIGHT & Llama 4 Maverick & 0.358 & 0.359 & 0.336 & 0.266 \\
+\quad LIGHT & Llama 4 Maverick & \Best{0.358} & \Best{0.359} & \Best{0.336} & \Best{0.266} \\
 \quad Long context & GPT-4.1-nano & 0.239 & 0.194 & 0.191 & 0.109 \\
 \quad Plain retrieval & GPT-4.1-nano & 0.309 & 0.314 & 0.302 & 0.218 \\
-\quad LIGHT & GPT-4.1-nano & 0.345 & 0.335 & 0.336 & 0.226 \\
+\quad LIGHT & GPT-4.1-nano & 0.345 & 0.335 & \Best{0.336} & 0.226 \\
 \quad Long context & Qwen 2.5 32B & 0.280 & 0.200 & 0.193 & 0.133 \\
 \quad Plain retrieval & Qwen 2.5 32B & 0.269 & 0.291 & 0.285 & 0.211 \\
 \quad LIGHT & Qwen 2.5 32B & 0.311 & 0.316 & 0.309 & 0.238 \\
@@ -24,20 +24,20 @@ System & Answering model & 100K & 500K & 1M & 10M \\
 \quad LIGHT & Gemini 2.0 Flash & 0.294 & 0.292 & 0.284 & 0.192 \\
 \addlinespace
 \multicolumn{6}{@{}l}{\emph{In MemPursuit's paper~\citep{feng2026mempursuit}, conversations of 500K tokens on average}} \\
-\quad MemPursuit & GPT-4o-mini &  & 0.438 &  &  \\
-\quad LightMem & GPT-4o-mini &  & 0.414 &  &  \\
-\quad A-Mem & GPT-4o-mini &  & 0.388 &  &  \\
-\quad Plain retrieval & GPT-4o-mini &  & 0.382 &  &  \\
-\quad SimpleMem & GPT-4o-mini &  & 0.364 &  &  \\
-\quad Mem0 & GPT-4o-mini &  & 0.361 &  &  \\
-\quad MemOS & GPT-4o-mini &  & 0.358 &  &  \\
-\quad MemoryBank & GPT-4o-mini &  & 0.347 &  &  \\
-\quad MemoryOS & GPT-4o-mini &  & 0.311 &  &  \\
+\quad MemPursuit & GPT-4o-mini &  & \Best{0.438} &  & \\
+\quad LightMem & GPT-4o-mini &  & 0.414 &  & \\
+\quad A-Mem & GPT-4o-mini &  & 0.388 &  & \\
+\quad Plain retrieval & GPT-4o-mini &  & 0.382 &  & \\
+\quad SimpleMem & GPT-4o-mini &  & 0.364 &  & \\
+\quad Mem0 & GPT-4o-mini &  & 0.361 &  & \\
+\quad MemOS & GPT-4o-mini &  & 0.358 &  & \\
+\quad MemoryBank & GPT-4o-mini &  & 0.347 &  & \\
+\quad MemoryOS & GPT-4o-mini &  & 0.311 &  & \\
 \addlinespace
 \multicolumn{6}{@{}l}{\emph{On the makers' own pages, not in papers}} \\
-\quad Exabase M-1~\citep{exabase2026beam} & Gemini 3 Flash & 0.769 &  & 0.750 & 0.680 \\
-\quad Hindsight~\citep{vectorize2026beam} & not named there & 0.734 & 0.711 & 0.739 & 0.641 \\
+\quad Exabase M-1~\citep{exabase2026beam} & Gemini 3 Flash & \Best{0.769} &  & \Best{0.750} & \Best{0.680} \\
+\quad Hindsight~\citep{vectorize2026beam} & not named there & 0.734 & \Best{0.711} & 0.739 & 0.641 \\
 \quad Honcho~\citep{plasticlabs2025honcho} & Claude Haiku 4.5 & 0.630 & 0.649 & 0.631 & 0.406 \\
-\quad No memory~\citep{plasticlabs2025honcho} & Claude Haiku 4.5 & 0.53 &  &  &  \\
+\quad No memory~\citep{plasticlabs2025honcho} & Claude Haiku 4.5 & 0.53 &  &  & \\
 \bottomrule
 \end{tabular}
