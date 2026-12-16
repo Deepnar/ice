@@ -98,3 +98,18 @@ Not matched with ICE's: its 100 of the 500 questions, LongMemEval's own step-by-
 - `pakhomov2025convomem` 2511.10523: "assistant recall" among its categories (abstract).
 - `chhikara2025mem0`, `xu2025amem`, `rasmussen2025zep`: what each tests. Mem0: LoCoMo only. A-Mem: LoCoMo, DialSim. Zep: DMR, LongMemEval-S (63.8 against 55.4 whole history, GPT-4o-mini). LoCoMo tokens: Mem0's Table 2, A-Mem's Table 1.
 - `guo2026tmem` 2606.15405: Zep 59.22 (PDF, table of LoCoMo results).
+
+**Published scores collected for paper 2's tables, read 2026-12-16** (the values live in `experiments/paper_shared/published_scores.py`; GPT-4o-mini answers unless the table says otherwise):
+
+| source | what was read | judge, as the paper says | where |
+|---|---|---|---|
+| `li2026lycheememory` 2608.12990 v1 | title, 9 authors; Table 1 (LoCoMo J) and Table 2 (LongMemEval-S), GPT-4o-mini and GPT-4.1-mini blocks | GPT-4o-mini | arXiv HTML |
+| `feng2026mempursuit` 2610.15642 | title, 2 authors; Table 2: LoCoMo, LongMemEval-S and BEAM (printed 0-100, conversations of about 500K tokens on average), GPT-4o-mini and Qwen3-30B | not named for that table | arXiv HTML |
+| `liu2026mempro` 2606.00619 | title, 8 authors, EMNLP 2026 Main; Table 1: LoCoMo J and LongMemEval-S, GPT-4o-mini and Qwen3-30B | GPT-4o-mini | arXiv HTML |
+| `liu2026evalmem` 2609.22231 | title, 15 authors, EMNLP 2026 Findings; LongMemEval-S accuracy. Its LoCoMo score is over 1,986 questions, the adversarial ones included, so it is left out | not named | arXiv HTML |
+| `yehia2026mempp` 2610.02002 v1 | Tables 2 and 3 in full: J, F1 and LongMemEval-S of every system listed | GPT-4o-mini | arXiv HTML |
+| `tavakoli2026beam` | Table 1, all answering models and tiers, checked against the PDF; nuggets scored 0, 0.5 or 1; 100 conversations, 2,000 questions | the judge model is not named | PDF |
+| `plasticlabs2025honcho` | LoCoMo 89.9 (Claude Haiku 4.5 alone 83.9), LongMemEval-S 90.4 (92.6 with Gemini 3 Pro; Gemini alone 92.0), BEAM .630 .649 .631 .406 (Haiku alone .53 at 100K) | LongMemEval: GPT-4o; LoCoMo: not named | the maker's blog |
+| `vectorize2026beam`, `exabase2026beam` | BEAM by tier | see the page | the makers' pages, not papers |
+
+LoCoMo's own paper (`maharana2024locomo`, arXiv 2402.17753): question answering is "a direct examination of their memory"; answers use the conversations' words as far as possible; the gain from retrieval falters as more observations are retrieved; no rule on answer length is stated.

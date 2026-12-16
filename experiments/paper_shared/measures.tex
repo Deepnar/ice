@@ -1,0 +1,14 @@
+% The measures of papers 2 and 3, one table for both, so that they cannot differ.
+\begin{tabular}{@{}L{2.6cm}L{12.2cm}@{}}\toprule
+Measure & What it counts\\\midrule
+ACC & accuracy: share of answers the judge calls fully correct (partial counts as wrong; uncertain is left out)\\
+SCA & supported current accuracy: correct, no outdated value, no invented claim, and a decline when the thing was never said\\
+SCA-BW & SCA on questions whose evidence lies beyond the long-context window\\
+SCA@d & SCA by evidence distance: tokens between the farthest current evidence and the question, in bins below 32K, 32K--128K, 128K--512K and above 512K\\
+UA & update accuracy: SCA on questions whose answer changed, asked after the change\\
+Evidence found & share of the cited turns that reached the prompt; \emph{whole}: share of questions with all of them\\
+MDM / MDF & memory-decision misses / false alarms: questions needing memory whose prompt got none; no-memory controls where memory was fetched\\
+NMH & no-memory harm: controls whose answer the judge finds worse than the recent-only answer\\
+ICR / NSR / OVR / AER & invented claims, confident answers to never-said questions, outdated values, errors about who said what\\
+Top ten & evidence found within the ten best pieces\\\bottomrule
+\end{tabular}

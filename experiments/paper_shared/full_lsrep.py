@@ -203,12 +203,12 @@ def numbers(n, j):
         r, src = pay[name], "PAYLOAD"
         n.int(f"py-{k}-tok", r["prompt_tokens"], src)
         for b, x in (("recent", "recent_turns"), ("memory", "evidence"), ("system", "system_prompt"), ("slots", "slots")):
-            n.int(f"py-{k}-{b}", r["blocks"][x]["tokens"], src)
+            n.int(f"py-{k}-{b}", round(r["blocks"][x]["tokens"]), src)
             n.pct(f"py-{k}-{b}-share", r["blocks"][x]["share"], src)
         legs = (r.get("evidence") or {}).get("legs") or {}
         for leg, v in r["legs"].items():
             key = leg.replace("+", "")
-            n.int(f"py-{k}-{key}-tok", v["tokens"], src)
+            n.int(f"py-{k}-{key}-tok", round(v["tokens"]), src)
             n.pct(f"py-{k}-{key}-prompt", v["share_of_prompt"], src)
             n.pct(f"py-{k}-{key}-memory", v["share_of_memory"], src)
             if leg in legs:
@@ -556,10 +556,10 @@ def evaluation_tables(R, line):
     rows += [run(f"Plain vector, 2K, {t} dates", mem, mini, mini, "2K", R(f"lcv-{k}-f1"), R(f"lcv-{k}-j")) for k, t in (("undated", "no"), ("dated", "with"))]
     rows += [r"\addlinespace", r"\multicolumn{7}{@{}l}{\emph{LongMemEval-S, 100 questions; the judge's score stands under J}} \\"]
     rows += [run(t, own, spark, muse, R(f"lmetok-{k}"), "", R(f"lme-{k}"), k == "ice") for k, t in (("ice", "ICE"), ("vector", "Plain vector, no dates"), ("fullctx", "Whole history"), ("oracle", "Only the evidence"))]
-    rows += [run("ICE", own, spark, "GPT-4o", R("lmetok-ice"), "", R("lmemuse-decided"), True)]
+    rows += [run("ICE", own, spark, "GPT-4o (official)", R("lmetok-ice"), "", R("lmemuse-decided"), True)]
     theirs = "LongMemEval's"
-    rows += [run(t, theirs, mini, "GPT-4o", R(f"lmeoff-{k}-tok"), "", R(f"lmeoff-{k}-decided"), True) for k, t in (("ice", "ICE"), ("ice2k", "ICE, 2K"))]
-    rows += [run(t, theirs, mini, "GPT-4o", tok, "", R(f"lmev-{k}")) for k, t, tok in (("undated", "Plain vector, no dates", R("lmetok-vector")), ("undated2k", "Plain vector, 2K, no dates", "2K"),
+    rows += [run(t, theirs, mini, "GPT-4o (official)", R(f"lmeoff-{k}-tok"), "", R(f"lmeoff-{k}-decided"), True) for k, t in (("ice", "ICE"), ("ice2k", "ICE, 2K"))]
+    rows += [run(t, theirs, mini, "GPT-4o (official)", tok, "", R(f"lmev-{k}")) for k, t, tok in (("undated", "Plain vector, no dates", R("lmetok-vector")), ("undated2k", "Plain vector, 2K, no dates", "2K"),
                                                                                 ("dated", "Plain vector, with dates", R("lmetok-vector")), ("dated2k", "Plain vector, 2K, with dates", "2K"))]
     out["public_runs"] = grid("@{}llllrrr@{}", r"System & Answer prompt & Answering model & Judge & Tokens & F1 (\%) & J (\%)", rows)
     cols = ("six", "priv", "syn", "all")

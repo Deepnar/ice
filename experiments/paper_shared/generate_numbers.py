@@ -22,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from experiments.paper_shared import full_lsrep  # noqa: E402
+from experiments.paper_shared import full_lsrep, published_scores  # noqa: E402
 
 SRC = ROOT / "experiments/final/results/ALL_RESULTS.json"
 SHARED = ROOT / "experiments/paper_shared/generated"
@@ -702,115 +702,44 @@ COND_NAME = {"full_default": "ICE", "bare_vector": "Plain vector", "long_context
 MEM0_TABLE1_F1 = {"Mem0": (38.72, 28.64, 47.65, 48.93), "Mem0 (graph)": (38.09, 24.32, 49.27, 51.55),
                   "Zep": (35.74, 19.37, 49.56, 42.00), "LangMem": (35.51, 26.04, 40.91, 30.75),
                   "OpenAI memory": (34.30, 20.09, 39.31, 14.04), "A-Mem (re-run)": (20.76, 9.22, 33.34, 35.40)}
-# The answering model as the paper states it (verified 2026-12-02, §2.1, §2.2, §3.3): GPT-4o-mini is named for
-# Mem0 ("All language model operations"), Mem0g's extractors, LangMem and the OpenAI-memory baseline; for Zep
-# and the A-Mem re-run the paper names none (its evaluation code answers every baseline with one MODEL
-# setting, README example gpt-4o-mini) — shown as "not stated".
-MEM0_TABLE1_MODEL = {"Mem0": "GPT-4o-mini (all operations)", "Mem0 (graph)": "GPT-4o-mini (extraction)",
-                     "Zep": "none named", "LangMem": "GPT-4o-mini (its LLM)",
-                     "OpenAI memory": "GPT-4o-mini (role unclear)", "A-Mem (re-run)": "none named"}
-
-
 # 2026 LoCoMo results under GPT-4o-mini answering, F1 as printed in each paper (verified 2026-12-02 from the
 # arXiv HTML tables): (overall, single-hop, multi-hop, temporal, open-domain). Their answer prompts are not
 # printed; their category labels are their own.
 LOCOMO_2026_4OMINI = {
-    r"Zero-Mem~\citep{xiao2026zeromem}": ("59.15", "66.65", "41.61", "61.97", "35.52"),
-    r"Membox, trace~\citep{tao2026membox}": ("55.28", "61.18", "41.19", "59.63", "30.36"),
-    r"Mem++~\citep{yehia2026mempp}": ("53.1", "59.7", "39.0", "56.9", "24.2"),
+    r"Zero-Mem & \citet{xiao2026zeromem}": ("59.15", "66.65", "41.61", "61.97", "35.52"),
+    r"Membox & \citet{tao2026membox}": ("55.28", "61.18", "41.19", "59.63", "30.36"),
+    r"Mem++ & \citet{yehia2026mempp}": ("53.1", "59.7", "39.0", "56.9", "24.2"),
 }
 
 
-# LoCoMo J (LLM judge, categories 1-4) as each paper prints it, by answering model (CITATIONS_VERIFIED.md, read
-# 2026-12-02 and 2026-12-03): (GPT-4o-mini answering, GPT-4.1-mini answering, judge).
-LOCOMO_J_PUBLISHED = {
-    r"MemMachine~\citep{wang2026memmachine}": ("88.12", "91.69", "GPT-4o-mini"),
-    r"EverMemOS~\citep{hu2026evermemos}": ("86.76", "93.05", "GPT-4o-mini and two more, averaged"),
-    r"T-Mem~\citep{guo2026tmem}": ("80.26", "--", "GPT-4o-mini"),
-    r"ENGRAM~\citep{patel2025engram}": ("77.55", "--", "GPT-4o-mini"),
-    r"Mem++~\citep{yehia2026mempp}": ("77.4", "81.5", "GPT-4o-mini"),
-    r"Nemori~\citep{ma2025nemori}": ("73.0", "80.8", "GPT-4o-mini"),
-    r"Whole conversation~\citep{yehia2026mempp}": ("72.3", "80.6", "GPT-4o-mini"),
-    r"Mem0~\citep{chhikara2025mem0}": ("66.88", "--", "not named"),
-    r"Zep~\citep{chhikara2025mem0}": ("65.99", "--", "not named"),
-}
-# LongMemEval-S, average over question types as each paper prints it (read from the arXiv HTML tables 2026-12-03):
-# (reader, judge, memory tokens, score, questions).
-LME_PUBLISHED = [
-    (r"Mem$^g$++~\citep{yehia2026mempp}", "GPT-4o-mini", "GPT-4o-mini", "--", "72.4", "470"),
-    (r"ENGRAM~\citep{patel2025engram}", "GPT-4o-mini", "GPT-4o-mini", "1.0--1.2K", "71.4", "500"),
-    (r"Nemori~\citep{ma2025nemori}", "GPT-4o-mini", "GPT-4o-mini", "3.7--4.8K", "64.2", "500"),
-    (r"Zep~\citep{rasmussen2025zep}", "GPT-4o-mini", "GPT-4o", "1.6K", "63.8", "500"),
-    (r"Full history~\citep{rasmussen2025zep}", "GPT-4o-mini", "GPT-4o", "115K", "55.4", "500"),
-    None,
-    (r"EverMemOS~\citep{hu2026evermemos}", "GPT-4.1-mini", "three, averaged", "2.8K", "83.0", "500"),
-    (r"Nemori~\citep{ma2025nemori}", "GPT-4.1-mini", "GPT-4o-mini", "3.7--4.8K", "74.6", "500"),
-    (r"Zep~\citep{rasmussen2025zep}", "GPT-4o", "GPT-4o", "1.6K", "71.2", "500"),
-    (r"MemMachine, best configuration~\citep{wang2026memmachine}", "GPT-5-mini", "--", "--", "93.0", "500"),
-]
+SHARED_TEXT = ("terms.tex", "measures.tex")
+HISTORY_NAMES = {"A": "FICTION", "SW": "SOFTWARE", "LAP": "PURCHASE", "ICE2": "PLANNING", "B": "WORLD"}
+LEGACY_NAMES = ("app_decision", "app_cloud_2k", "app_costs", "app_token_position", "token_efficiency", "fig_tokens", "cloud_2k",
+                "failure_taxonomy_syn", "failure_taxonomy_priv")
 
 
-def locomo_j_published_table(n):
-    """ICE's LoCoMo J beside published J, by answering model — a reference: prompts differ, and so does ICE's GPT-4.1-mini judge."""
-    have = {k for k, *_ in n.rows}
-    R = lambda k: f"\\R{{{k}}}" if k in have else "--"
-    ice = [f"ICE (this study) & {R('lj-4omini-ice')} & -- & GPT-4o-mini \\\\",
-           f"ICE, 2K budget (this study) & {R('lj-4omini-ice2k')} & {R('lj-41mini-ice2k')} & GPT-4o-mini; GPT-4.1-mini \\\\"]
-    rows = [f"{k} & {a} & {b} & {j} \\\\" for k, (a, b, j) in LOCOMO_J_PUBLISHED.items()]
-    return "\n".join([r"\begin{tabular}{lrrl}", r"\toprule", r"System & GPT-4o-mini & GPT-4.1-mini & Judge \\", r"\midrule",
-                      *ice, r"\midrule", *rows, r"\bottomrule", r"\end{tabular}"])
+def named(body):
+    """The papers' names in the tables of the registered run: a history by its name, "private" as "the author's"."""
+    body = re.sub(r"^(A|SW|LAP|ICE2|B)(?= &)", lambda m: HISTORY_NAMES[m[1]], body, flags=re.M)
+    return (body.replace("(private)", "(the author's)").replace("Private suite", "The author's").replace("{Private}", "{The author's}")
+            .replace("Synthetic suite", "Synthetic"))
 
 
-def lme_published_table(n):
-    """ICE on LongMemEval-S (100 of the 500 questions) beside published scores, by reader model."""
-    have = {k for k, *_ in n.rows}
-    R = lambda k: f"\\R{{{k}}}" if k in have else "--"
-    ice = [f"ICE, as it runs (this study) & GPT-4o-mini & GPT-4o, official & {R('lmeoff-ice-tok')} & {R('lmeoff-ice-decided')} {R('lmeoff-ice-decided-ci')} & 100 \\\\",
-           f"ICE, 2K budget (this study) & GPT-4o-mini & GPT-4o, official & {R('lmeoff-ice2k-tok')} & {R('lmeoff-ice2k-decided')} {R('lmeoff-ice2k-decided-ci')} & 100 \\\\"]
-    muse = f"ICE, as it runs (this study) & Muse Spark 1.2 & GPT-4o, official & {R('lmetok-ice')} & {R('lmemuse-decided')} {R('lmemuse-decided-ci')} & 100 \\\\"
-    rows, other = [], False
-    for r in LME_PUBLISHED:
-        if r is None:
-            rows += [r"\midrule", muse]
-            continue
-        rows.append(" & ".join(r) + r" \\")
-    return "\n".join([r"\begin{tabular}{lllrlr}", r"\toprule",
-                      r"System & Reader & Judge & Tokens & Score & Questions \\", r"\midrule",
-                      *ice, *rows, r"\bottomrule", r"\end{tabular}"])
-
-
-def locomo_4omini_table(n):
-    """ICE under GPT-4o-mini (revision 23, third run) beside 2026 systems' published GPT-4o-mini F1."""
-    have = {k for k, *_ in n.rows}
-    R = lambda k: f"\\R{{{k}}}" if k in have else "--"
-    ice = [f"ICE{lbl} (this study) & " + " & ".join(R(f"lsf1-zep4omini-{k}{c}") for c in
-           ("", "-singlehop", "-multihop", "-temporal", "-opendomain")) + " \\\\"
-           for k, lbl in (("ice", ""), ("ice2k", ", 2K budget"))]
-    pub = [f"{name} & " + " & ".join(vals) + " \\\\" for name, vals in LOCOMO_2026_4OMINI.items()]
-    return "\n".join([r"\begin{tabular}{lrrrrr}", r"\toprule",
-                      r"System & Overall & Single-hop & Multi-hop & Temporal & Open-domain \\", r"\midrule",
-                      *ice, r"\midrule", *pub, r"\bottomrule", r"\end{tabular}"])
-
-
-def locomo_published_table(n):
-    """ICE's short-answer F1 (Mem0's memory prompt, revision 23) beside Mem0's published Table 1 — a
-    reference point, not a matched comparison (different answering model)."""
-    have = {k for k, *_ in n.rows}
-    R = lambda k: f"\\R{{{k}}}" if k in have else "--"
-    rows = [f"ICE (this study) & {R('lsf1-zep-ice-singlehop')} & {R('lsf1-zep-ice-multihop')} & "
-            f"{R('lsf1-zep-ice-opendomain')} & {R('lsf1-zep-ice-temporal')} & Muse Spark 1.2 (answering) \\\\",
-            f"ICE, 2K budget (this study) & {R('lsf1-zep-ice2k-singlehop')} & {R('lsf1-zep-ice2k-multihop')} & "
-            f"{R('lsf1-zep-ice2k-opendomain')} & {R('lsf1-zep-ice2k-temporal')} & Muse Spark 1.2 (answering) \\\\",
-            f"ICE (this study) & {R('lsf1-zep4omini-ice-singlehop')} & {R('lsf1-zep4omini-ice-multihop')} & "
-            f"{R('lsf1-zep4omini-ice-opendomain')} & {R('lsf1-zep4omini-ice-temporal')} & GPT-4o-mini (answering) \\\\",
-            f"ICE, 2K budget (this study) & {R('lsf1-zep4omini-ice2k-singlehop')} & {R('lsf1-zep4omini-ice2k-multihop')} & "
-            f"{R('lsf1-zep4omini-ice2k-opendomain')} & {R('lsf1-zep4omini-ice2k-temporal')} & GPT-4o-mini (answering) \\\\",
-            r"\midrule"]
-    rows += [f"{name} (published) & " + " & ".join(f"{v:.2f}" for v in vals) + f" & {MEM0_TABLE1_MODEL[name]} " + "\\\\"
-             for name, vals in MEM0_TABLE1_F1.items()]
-    return "\n".join([r"\begin{tabular}{lrrrrl}", r"\toprule",
-                      r"System & Single-hop & Multi-hop & Open-domain & Temporal & Model the paper names \\", r"\midrule",
-                      *rows, r"\bottomrule", r"\end{tabular}"])
+def locomo_category_table(n):
+    """F1 by LoCoMo's category number, GPT-4o-mini answering. Mem0's Table 1 names three of the four wrongly (its overall J
+    follows from the categories only under A-Mem's names; experiments/final/score_moves.py MEANT, TRAPS #178), so its columns
+    are read here as single-hop -> 1, temporal -> 2, multi-hop -> 3, open-domain -> 4."""
+    R = lambda k: f"\\R{{{k}}}"
+    cols = ("multihop", "temporal", "opendomain", "singlehop")
+    ours = [f"\\OursRow ICE{label} & this study & " + " & ".join(R(f"lsf1-zep4omini-{k}-{c}") for c in cols) + r" \\"
+            for k, label in (("ice2k", ", 2K"), ("ice", ", its own budget"))]
+    rows = [f"{name} & " + " & ".join((v[2], v[3], v[4], v[1])) + r" \\" for name, v in LOCOMO_2026_4OMINI.items()]
+    for name, (single, multi, openq, temporal) in MEM0_TABLE1_F1.items():
+        rows.append(f"{name} & \\citet{{chhikara2025mem0}} & " + " & ".join(f"{v:.2f}" for v in (single, temporal, multi, openq)) + r" \\")
+    return "\n".join([r"\begin{tabular}{@{}llrrrr@{}}", r"\toprule",
+                      r" & & 1: several turns & 2: time & 3: inference & 4: one turn \\",
+                      r"System & Printed in & (multi-hop) & (temporal) & (open-domain) & (single-hop) \\", r"\midrule",
+                      *ours, r"\addlinespace", *rows, r"\bottomrule", r"\end{tabular}"])
 
 
 SCA_RULE = {"judged": r"\shortstack[r]{every flag\\counts}", "details": r"\shortstack[r]{names, numbers\\found}",
@@ -1006,56 +935,6 @@ def everyday_table(n):
     return "\n".join([r"\begin{tabular}{lrrr}", r"\toprule", r"System & Answers & Consistent & Fits \\", r"\midrule", *rows, r"\bottomrule", r"\end{tabular}"])
 
 
-def bench_ledger_table(n):
-    """Every LoCoMo and LongMemEval number ICE has, and what produced it — one row per set-up, so two values for one
-    benchmark are never mistaken for an inconsistency. A row appears once its run has finished."""
-    have = {k for k, *_ in n.rows}
-    R = lambda k: f"\\R{{{k}}}" if k in have else "--"
-    own = "this study's frame"
-    mem = "memory only"
-    rows = [  # (id, needs key, metric, answer prompt, memory shown, answered by, scored by, who ran it, ICE, ICE 2K)
-        ("L1", "locomo-j-ice", "LoCoMo J", own, "memory, recent turns", "Muse Spark 1.2",
-         "Mem0's judge, Muse Spark 1.3", "all seven systems, here", "locomo-j-ice", "locomo-j-ice2k"),
-        ("L2", "lsf1-rag-ice", "LoCoMo F1", "Mem0's plain-retrieval", mem, "Muse Spark 1.2", "Mem0's F1 code",
-         "ICE, here", "lsf1-rag-ice", "lsf1-rag-ice2k"),
-        ("L3", "lsf1-zep-ice", "LoCoMo F1", "Mem0's memory-system", mem, "Muse Spark 1.2", "Mem0's F1 code",
-         "ICE, here", "lsf1-zep-ice", "lsf1-zep-ice2k"),
-        ("L4", "lsf1-zep4omini-ice", "LoCoMo F1", "as L3", mem, "GPT-4o-mini", "Mem0's F1 code", "ICE, here",
-         "lsf1-zep4omini-ice", "lsf1-zep4omini-ice2k"),
-        ("L5", "lj-4omini-ice", "LoCoMo J", "L4's answers", mem, "GPT-4o-mini", "Mem0's judge, GPT-4o-mini",
-         "ICE, here", "lj-4omini-ice", "lj-4omini-ice2k"),
-        ("L6", "lj-41mini-ice2k", "LoCoMo J", "as L3", mem, "GPT-4.1-mini", "Mem0's judge, GPT-4.1-mini",
-         "ICE, here", "lj-41mini-ice", "lj-41mini-ice2k"),
-        ("L7", "lj-muse-ice", "LoCoMo J", "L3's answers", mem, "Muse Spark 1.2", "Mem0's judge, GPT-4o-mini",
-         "ICE, here", "lj-muse-ice", "lj-muse-ice2k"),
-        ("M1", "lme-ice", "LongMemEval", own, "as ICE decided: none on 8", "Muse Spark 1.2",
-         "its judge prompts, Muse Spark 1.3", "four settings, here", "lme-ice", None),
-        ("M1b", "lmeown-shown", "LongMemEval", own, "shown on all 100", "Muse Spark 1.2", "as M1", "ICE, here", "lmeown-shown", None),
-        ("M2", "lmeoff-ice", "LongMemEval", "LongMemEval's own", "memory only; shown on all 100", "GPT-4o-mini",
-         "its official judge, GPT-4o", "ICE, here", "lmeoff-ice", "lmeoff-ice2k"),
-        ("M3", "lmeoff-ice-decided", "LongMemEval", "LongMemEval's own", "memory only; as ICE decided", "GPT-4o-mini",
-         "its official judge, GPT-4o", "ICE, here", "lmeoff-ice-decided", "lmeoff-ice2k-decided"),
-        ("M4", "lmemuse-shown", "LongMemEval", own, "shown on all 100", "Muse Spark 1.2", "its official judge, GPT-4o",
-         "ICE, here", "lmemuse-shown", None),
-        ("M5", "lmemuse-decided", "LongMemEval", "M1's answers", "as ICE decided", "Muse Spark 1.2", "its official judge, GPT-4o",
-         "ICE, here", "lmemuse-decided", None)]
-    order = ("L5", "L6", "L7", "L4", "L3", "L2", "L1", "M3", "M2", "M5", "M4", "M1", "M1b")      # published protocols first, this study's frame last
-    rows.sort(key=lambda r: order.index(r[0]))
-    body, last = [], None
-    for rid, need, metric, prompt, shown, answered, scored, _run, ice, ice2k in rows:     # who ran it is in the caption
-        if need not in have:
-            continue
-        if rid[0] != last:
-            body += ([r"\midrule"] if last else []) + [r"\multicolumn{8}{@{}l}{\emph{" + metric.split()[0] + r"}}\\"]
-        last = rid[0]
-        body.append(" & ".join([rf"\SetupRow{{{rid}}}", (metric.split() + ["accuracy"])[1], prompt, shown, answered, scored,
-                                R(ice) if ice in have else "--", (R(ice2k) if ice2k else "--")]) + r" \\")
-    return "\n".join([r"\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}"
-                      r"\begin{tabular}{@{}llL{3.1cm}L{2.75cm}lL{3.2cm}rr@{}}", r"\toprule",
-                      r" & Metric & Answer prompt & Memory shown & Answered by & Scored by & ICE & ICE, 2K \\", r"\midrule",
-                      *body, r"\bottomrule", r"\end{tabular}"])
-
-
 def cloud_2k_history_table(j):
     """Every history and question type at 2K (revision 29), ICE and plain vector beside their full budgets."""
     c = j.get("cloud_2k") or {}
@@ -1144,8 +1023,6 @@ MARKS = {
     "app_locomo_cat": ("col", "max", (), {}),
     "app_acc_history": ("row", "max", (), {}), 
     "app_costs": ("row", None, (), {}),
-    "locomo_published": ("col", {}, (), {}), "locomo_4omini": ("col", {}, (), {}),
-    "locomo_j_published": ("col", {}, (), {}), "lme_published": ("col", {}, (), {}),
 }
 
 
@@ -1209,6 +1086,8 @@ def main():
     j = json.loads(SRC.read_text())
     n = build(j)
     full_lsrep.numbers(n, j)
+    published_scores.numbers(n, full_lsrep.load)
+    published_scores.spreads(n)
     tex = ["% Generated by experiments/paper_shared/generate_numbers.py from experiments/final/results/ALL_RESULTS.json",
            f"% ALL_RESULTS generated {j['generated']} at commit {j['commit']} (v3). Do not edit.",
            r"\makeatletter",
@@ -1227,22 +1106,25 @@ def main():
     md += [f"| `{k}` | {p} | {s} |" for k, _, p, s in n.rows]
     SHARED.mkdir(parents=True, exist_ok=True)
     (SHARED / "numbers.md").write_text("\n".join(md) + "\n")
-    tabs = {**tables(n), **appendix_tables(j), "locomo_published": locomo_published_table(n),
-            "locomo_4omini": locomo_4omini_table(n), "bench_ledger": bench_ledger_table(n), "locomo_j_published": locomo_j_published_table(n), "lme_published": lme_published_table(n), "fig_distance": distance_figure(j),
+    tabs = {**tables(n), **appendix_tables(j), "pub_locomo_cat": locomo_category_table(n), "fig_distance": distance_figure(j),
             "histories": histories_table(j), "token_efficiency": token_efficiency_table(n), "everyday": everyday_table(n), "app_token_position": token_position_table(j), "fig_tokens": token_figure(j)}
     if cloud_2k_table(n):
         tabs["cloud_2k"], tabs["app_cloud_2k"] = cloud_2k_table(n), cloud_2k_history_table(j)
-    full = full_lsrep.tables(n)                                # marked where built
+    full = {**full_lsrep.tables(n), **published_scores.tables(n)}                                # marked where built
     plain = {k: pl for k, _, pl, _ in n.rows}
-    unknown = set(tabs) - set(MARKS) - {"app_decision", "app_decay", "bench_ledger", "cloud_2k", "app_cloud_2k", "app_beam", "fig_distance", "histories", "app_token_position", "fig_tokens", "token_efficiency", "everyday"}   # ICE only, or marked where built
+    unknown = set(tabs) - set(MARKS) - {"app_decision", "app_decay", "pub_locomo_cat", "cloud_2k", "app_cloud_2k", "app_beam", "fig_distance", "histories", "app_token_position", "fig_tokens", "token_efficiency", "everyday"}   # ICE only, or marked where built
     if unknown:
         raise ValueError(f"tables without a marking rule: {sorted(unknown)}")
     tabs = {k: mark_table(k, b, plain) if k in MARKS else b for k, b in tabs.items()}
     tabs.update(full)
+    for k in LEGACY_NAMES:
+        tabs[k] = named(tabs[k])
     for dest in PAPERS:
         if dest.exists():
             shutil.rmtree(dest)
         (dest / "tables").mkdir(parents=True)
+        for name in SHARED_TEXT:                                       # one source for both papers, and the anonymous copies take it along
+            shutil.copy(ROOT / "experiments/paper_shared" / name, dest / name)
         (dest / "numbers.tex").write_text("\n".join(tex) + "\n")
         for name, body in tabs.items():
             (dest / "tables" / f"{name}.tex").write_text(f"% Generated by generate_numbers.py; do not edit.\n{body}\n")

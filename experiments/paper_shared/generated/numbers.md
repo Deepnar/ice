@@ -3623,291 +3623,291 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `lm-ice2k-jnone` | 26.8 | LOCOMO_MEMORY |
 | `lm-ice2k-jnone-n` | 138 | LOCOMO_MEMORY |
 | `py-six-tok` | 30,938 | PAYLOAD |
-| `py-six-recent` | 2,165.7 | PAYLOAD |
+| `py-six-recent` | 2,166 | PAYLOAD |
 | `py-six-recent-share` | 7.0 | PAYLOAD |
-| `py-six-memory` | 28,410.5 | PAYLOAD |
+| `py-six-memory` | 28,410 | PAYLOAD |
 | `py-six-memory-share` | 91.8 | PAYLOAD |
-| `py-six-system` | 270.0 | PAYLOAD |
+| `py-six-system` | 270 | PAYLOAD |
 | `py-six-system-share` | 0.9 | PAYLOAD |
-| `py-six-slots` | 68.8 | PAYLOAD |
+| `py-six-slots` | 69 | PAYLOAD |
 | `py-six-slots-share` | 0.2 | PAYLOAD |
-| `py-six-bm25-tok` | 10,147.9 | PAYLOAD |
+| `py-six-bm25-tok` | 10,148 | PAYLOAD |
 | `py-six-bm25-prompt` | 32.8 | PAYLOAD |
 | `py-six-bm25-memory` | 35.8 | PAYLOAD |
 | `py-six-bm25-reach` | 19.1 | PAYLOAD |
 | `py-six-bm25-only` | 16.2 | PAYLOAD |
-| `py-six-bm25vector-tok` | 9,556.1 | PAYLOAD |
+| `py-six-bm25vector-tok` | 9,556 | PAYLOAD |
 | `py-six-bm25vector-prompt` | 30.9 | PAYLOAD |
 | `py-six-bm25vector-memory` | 33.7 | PAYLOAD |
 | `py-six-bm25vector-reach` | 37.9 | PAYLOAD |
 | `py-six-bm25vector-only` | 35.9 | PAYLOAD |
-| `py-six-cold-tok` | 6.8 | PAYLOAD |
+| `py-six-cold-tok` | 7 | PAYLOAD |
 | `py-six-cold-prompt` | 0.0 | PAYLOAD |
 | `py-six-cold-memory` | 0.0 | PAYLOAD |
 | `py-six-cold-reach` | 0.1 | PAYLOAD |
 | `py-six-cold-only` | 0.1 | PAYLOAD |
-| `py-six-facts-tok` | 1,491.3 | PAYLOAD |
+| `py-six-facts-tok` | 1,491 | PAYLOAD |
 | `py-six-facts-prompt` | 4.8 | PAYLOAD |
 | `py-six-facts-memory` | 5.3 | PAYLOAD |
 | `py-six-facts-reach` | 28.8 | PAYLOAD |
 | `py-six-facts-only` | 6.6 | PAYLOAD |
-| `py-six-vector-tok` | 7,173.2 | PAYLOAD |
+| `py-six-vector-tok` | 7,173 | PAYLOAD |
 | `py-six-vector-prompt` | 23.2 | PAYLOAD |
 | `py-six-vector-memory` | 25.3 | PAYLOAD |
 | `py-six-vector-reach` | 26.1 | PAYLOAD |
 | `py-six-vector-only` | 8.2 | PAYLOAD |
 | `py-priv-tok` | 28,728 | PAYLOAD |
-| `py-priv-recent` | 4,300.3 | PAYLOAD |
+| `py-priv-recent` | 4,300 | PAYLOAD |
 | `py-priv-recent-share` | 15.0 | PAYLOAD |
-| `py-priv-memory` | 24,077.4 | PAYLOAD |
+| `py-priv-memory` | 24,077 | PAYLOAD |
 | `py-priv-memory-share` | 83.8 | PAYLOAD |
-| `py-priv-system` | 270.0 | PAYLOAD |
+| `py-priv-system` | 270 | PAYLOAD |
 | `py-priv-system-share` | 0.9 | PAYLOAD |
-| `py-priv-slots` | 54.1 | PAYLOAD |
+| `py-priv-slots` | 54 | PAYLOAD |
 | `py-priv-slots-share` | 0.2 | PAYLOAD |
-| `py-priv-bm25-tok` | 6,139.4 | PAYLOAD |
+| `py-priv-bm25-tok` | 6,139 | PAYLOAD |
 | `py-priv-bm25-prompt` | 21.4 | PAYLOAD |
 | `py-priv-bm25-memory` | 25.5 | PAYLOAD |
 | `py-priv-bm25-reach` | 16.7 | PAYLOAD |
 | `py-priv-bm25-only` | 9.6 | PAYLOAD |
-| `py-priv-bm25vector-tok` | 9,790.3 | PAYLOAD |
+| `py-priv-bm25vector-tok` | 9,790 | PAYLOAD |
 | `py-priv-bm25vector-prompt` | 34.1 | PAYLOAD |
 | `py-priv-bm25vector-memory` | 40.7 | PAYLOAD |
 | `py-priv-bm25vector-reach` | 31.7 | PAYLOAD |
 | `py-priv-bm25vector-only` | 31.0 | PAYLOAD |
-| `py-priv-facts-tok` | 1,164.4 | PAYLOAD |
+| `py-priv-facts-tok` | 1,164 | PAYLOAD |
 | `py-priv-facts-prompt` | 4.0 | PAYLOAD |
 | `py-priv-facts-memory` | 4.8 | PAYLOAD |
 | `py-priv-facts-reach` | 34.7 | PAYLOAD |
 | `py-priv-facts-only` | 3.0 | PAYLOAD |
-| `py-priv-vector-tok` | 6,949.2 | PAYLOAD |
+| `py-priv-vector-tok` | 6,949 | PAYLOAD |
 | `py-priv-vector-prompt` | 24.2 | PAYLOAD |
 | `py-priv-vector-memory` | 28.9 | PAYLOAD |
 | `py-priv-vector-reach` | 39.4 | PAYLOAD |
 | `py-priv-vector-only` | 13.9 | PAYLOAD |
 | `py-syn-tok` | 28,709 | PAYLOAD |
-| `py-syn-recent` | 4,190.3 | PAYLOAD |
+| `py-syn-recent` | 4,190 | PAYLOAD |
 | `py-syn-recent-share` | 14.6 | PAYLOAD |
-| `py-syn-memory` | 24,153.2 | PAYLOAD |
+| `py-syn-memory` | 24,153 | PAYLOAD |
 | `py-syn-memory-share` | 84.1 | PAYLOAD |
-| `py-syn-system` | 270.0 | PAYLOAD |
+| `py-syn-system` | 270 | PAYLOAD |
 | `py-syn-system-share` | 0.9 | PAYLOAD |
-| `py-syn-slots` | 75.5 | PAYLOAD |
+| `py-syn-slots` | 76 | PAYLOAD |
 | `py-syn-slots-share` | 0.3 | PAYLOAD |
-| `py-syn-bm25-tok` | 7,534.3 | PAYLOAD |
+| `py-syn-bm25-tok` | 7,534 | PAYLOAD |
 | `py-syn-bm25-prompt` | 26.2 | PAYLOAD |
 | `py-syn-bm25-memory` | 31.2 | PAYLOAD |
 | `py-syn-bm25-reach` | 15.7 | PAYLOAD |
 | `py-syn-bm25-only` | 15.6 | PAYLOAD |
-| `py-syn-bm25vector-tok` | 8,578.6 | PAYLOAD |
+| `py-syn-bm25vector-tok` | 8,579 | PAYLOAD |
 | `py-syn-bm25vector-prompt` | 29.9 | PAYLOAD |
 | `py-syn-bm25vector-memory` | 35.6 | PAYLOAD |
 | `py-syn-bm25vector-reach` | 66.1 | PAYLOAD |
 | `py-syn-bm25vector-only` | 65.0 | PAYLOAD |
-| `py-syn-cold-tok` | 77.6 | PAYLOAD |
+| `py-syn-cold-tok` | 78 | PAYLOAD |
 | `py-syn-cold-prompt` | 0.3 | PAYLOAD |
 | `py-syn-cold-memory` | 0.3 | PAYLOAD |
 | `py-syn-cold-reach` | 1.3 | PAYLOAD |
 | `py-syn-cold-only` | 1.3 | PAYLOAD |
-| `py-syn-facts-tok` | 988.4 | PAYLOAD |
+| `py-syn-facts-tok` | 988 | PAYLOAD |
 | `py-syn-facts-prompt` | 3.4 | PAYLOAD |
 | `py-syn-facts-memory` | 4.1 | PAYLOAD |
 | `py-syn-facts-reach` | 8.4 | PAYLOAD |
 | `py-syn-facts-only` | 3.2 | PAYLOAD |
-| `py-syn-vector-tok` | 6,938.8 | PAYLOAD |
+| `py-syn-vector-tok` | 6,939 | PAYLOAD |
 | `py-syn-vector-prompt` | 24.2 | PAYLOAD |
 | `py-syn-vector-memory` | 28.8 | PAYLOAD |
 | `py-syn-vector-reach` | 8.4 | PAYLOAD |
 | `py-syn-vector-only` | 4.4 | PAYLOAD |
 | `py-all-tok` | 29,395 | PAYLOAD |
-| `py-all-recent` | 3,588.5 | PAYLOAD |
+| `py-all-recent` | 3,588 | PAYLOAD |
 | `py-all-recent-share` | 12.2 | PAYLOAD |
-| `py-all-memory` | 25,444.4 | PAYLOAD |
+| `py-all-memory` | 25,444 | PAYLOAD |
 | `py-all-memory-share` | 86.6 | PAYLOAD |
-| `py-all-system` | 270.0 | PAYLOAD |
+| `py-all-system` | 270 | PAYLOAD |
 | `py-all-system-share` | 0.9 | PAYLOAD |
-| `py-all-slots` | 69.9 | PAYLOAD |
+| `py-all-slots` | 70 | PAYLOAD |
 | `py-all-slots-share` | 0.2 | PAYLOAD |
-| `py-all-bm25-tok` | 8,103.6 | PAYLOAD |
+| `py-all-bm25-tok` | 8,104 | PAYLOAD |
 | `py-all-bm25-prompt` | 27.6 | PAYLOAD |
 | `py-all-bm25-memory` | 31.9 | PAYLOAD |
 | `py-all-bm25-reach` | 16.9 | PAYLOAD |
 | `py-all-bm25-only` | 14.8 | PAYLOAD |
-| `py-all-bm25vector-tok` | 9,078.7 | PAYLOAD |
+| `py-all-bm25vector-tok` | 9,079 | PAYLOAD |
 | `py-all-bm25vector-prompt` | 30.9 | PAYLOAD |
 | `py-all-bm25vector-memory` | 35.7 | PAYLOAD |
 | `py-all-bm25vector-reach` | 52.2 | PAYLOAD |
 | `py-all-bm25vector-only` | 50.9 | PAYLOAD |
-| `py-all-cold-tok` | 43.1 | PAYLOAD |
+| `py-all-cold-tok` | 43 | PAYLOAD |
 | `py-all-cold-prompt` | 0.1 | PAYLOAD |
 | `py-all-cold-memory` | 0.2 | PAYLOAD |
 | `py-all-cold-reach` | 0.8 | PAYLOAD |
 | `py-all-cold-only` | 0.8 | PAYLOAD |
-| `py-all-facts-tok` | 1,171.6 | PAYLOAD |
+| `py-all-facts-tok` | 1,172 | PAYLOAD |
 | `py-all-facts-prompt` | 4.0 | PAYLOAD |
 | `py-all-facts-memory` | 4.6 | PAYLOAD |
 | `py-all-facts-reach` | 18.7 | PAYLOAD |
 | `py-all-facts-only` | 4.2 | PAYLOAD |
-| `py-all-vector-tok` | 7,012.3 | PAYLOAD |
+| `py-all-vector-tok` | 7,012 | PAYLOAD |
 | `py-all-vector-prompt` | 23.9 | PAYLOAD |
 | `py-all-vector-memory` | 27.6 | PAYLOAD |
 | `py-all-vector-reach` | 18.7 | PAYLOAD |
 | `py-all-vector-only` | 7.1 | PAYLOAD |
 | `py-real-tok` | 30,162 | PAYLOAD |
-| `py-real-recent` | 2,915.1 | PAYLOAD |
+| `py-real-recent` | 2,915 | PAYLOAD |
 | `py-real-recent-share` | 9.7 | PAYLOAD |
-| `py-real-memory` | 26,889.3 | PAYLOAD |
+| `py-real-memory` | 26,889 | PAYLOAD |
 | `py-real-memory-share` | 89.1 | PAYLOAD |
-| `py-real-system` | 270.0 | PAYLOAD |
+| `py-real-system` | 270 | PAYLOAD |
 | `py-real-system-share` | 0.9 | PAYLOAD |
-| `py-real-slots` | 63.7 | PAYLOAD |
+| `py-real-slots` | 64 | PAYLOAD |
 | `py-real-slots-share` | 0.2 | PAYLOAD |
-| `py-real-bm25-tok` | 8,740.6 | PAYLOAD |
+| `py-real-bm25-tok` | 8,741 | PAYLOAD |
 | `py-real-bm25-prompt` | 29.0 | PAYLOAD |
 | `py-real-bm25-memory` | 32.6 | PAYLOAD |
 | `py-real-bm25-reach` | 18.2 | PAYLOAD |
 | `py-real-bm25-only` | 13.8 | PAYLOAD |
-| `py-real-bm25vector-tok` | 9,638.3 | PAYLOAD |
+| `py-real-bm25vector-tok` | 9,638 | PAYLOAD |
 | `py-real-bm25vector-prompt` | 31.9 | PAYLOAD |
 | `py-real-bm25vector-memory` | 35.9 | PAYLOAD |
 | `py-real-bm25vector-reach` | 35.7 | PAYLOAD |
 | `py-real-bm25vector-only` | 34.1 | PAYLOAD |
-| `py-real-cold-tok` | 4.4 | PAYLOAD |
+| `py-real-cold-tok` | 4 | PAYLOAD |
 | `py-real-cold-prompt` | 0.0 | PAYLOAD |
 | `py-real-cold-memory` | 0.0 | PAYLOAD |
 | `py-real-cold-reach` | 0.1 | PAYLOAD |
 | `py-real-cold-only` | 0.1 | PAYLOAD |
-| `py-real-facts-tok` | 1,376.5 | PAYLOAD |
+| `py-real-facts-tok` | 1,376 | PAYLOAD |
 | `py-real-facts-prompt` | 4.6 | PAYLOAD |
 | `py-real-facts-memory` | 5.1 | PAYLOAD |
 | `py-real-facts-reach` | 30.9 | PAYLOAD |
 | `py-real-facts-only` | 5.3 | PAYLOAD |
-| `py-real-vector-tok` | 7,094.6 | PAYLOAD |
+| `py-real-vector-tok` | 7,095 | PAYLOAD |
 | `py-real-vector-prompt` | 23.5 | PAYLOAD |
 | `py-real-vector-memory` | 26.4 | PAYLOAD |
 | `py-real-vector-reach` | 30.9 | PAYLOAD |
 | `py-real-vector-only` | 10.3 | PAYLOAD |
 | `py-real2k-tok` | 5,204 | PAYLOAD |
-| `py-real2k-recent` | 2,915.1 | PAYLOAD |
+| `py-real2k-recent` | 2,915 | PAYLOAD |
 | `py-real2k-recent-share` | 56.0 | PAYLOAD |
-| `py-real2k-memory` | 1,930.9 | PAYLOAD |
+| `py-real2k-memory` | 1,931 | PAYLOAD |
 | `py-real2k-memory-share` | 37.1 | PAYLOAD |
-| `py-real2k-system` | 270.0 | PAYLOAD |
+| `py-real2k-system` | 270 | PAYLOAD |
 | `py-real2k-system-share` | 5.2 | PAYLOAD |
-| `py-real2k-slots` | 63.7 | PAYLOAD |
+| `py-real2k-slots` | 64 | PAYLOAD |
 | `py-real2k-slots-share` | 1.2 | PAYLOAD |
-| `py-real2k-bm25-tok` | 240.0 | PAYLOAD |
+| `py-real2k-bm25-tok` | 240 | PAYLOAD |
 | `py-real2k-bm25-prompt` | 4.6 | PAYLOAD |
 | `py-real2k-bm25-memory` | 12.6 | PAYLOAD |
 | `py-real2k-bm25-reach` | 5.9 | PAYLOAD |
 | `py-real2k-bm25-only` | 4.4 | PAYLOAD |
-| `py-real2k-bm25vector-tok` | 471.0 | PAYLOAD |
+| `py-real2k-bm25vector-tok` | 471 | PAYLOAD |
 | `py-real2k-bm25vector-prompt` | 9.0 | PAYLOAD |
 | `py-real2k-bm25vector-memory` | 24.8 | PAYLOAD |
 | `py-real2k-bm25vector-reach` | 18.7 | PAYLOAD |
 | `py-real2k-bm25vector-only` | 18.2 | PAYLOAD |
-| `py-real2k-cold-tok` | 0.8 | PAYLOAD |
+| `py-real2k-cold-tok` | 1 | PAYLOAD |
 | `py-real2k-cold-prompt` | 0.0 | PAYLOAD |
 | `py-real2k-cold-memory` | 0.0 | PAYLOAD |
 | `py-real2k-cold-reach` | 0.1 | PAYLOAD |
 | `py-real2k-cold-only` | 0.1 | PAYLOAD |
-| `py-real2k-facts-tok` | 520.7 | PAYLOAD |
+| `py-real2k-facts-tok` | 521 | PAYLOAD |
 | `py-real2k-facts-prompt` | 10.0 | PAYLOAD |
 | `py-real2k-facts-memory` | 27.4 | PAYLOAD |
 | `py-real2k-facts-reach` | 36.1 | PAYLOAD |
 | `py-real2k-facts-only` | 21.1 | PAYLOAD |
-| `py-real2k-vector-tok` | 666.2 | PAYLOAD |
+| `py-real2k-vector-tok` | 666 | PAYLOAD |
 | `py-real2k-vector-prompt` | 12.8 | PAYLOAD |
 | `py-real2k-vector-memory` | 35.1 | PAYLOAD |
 | `py-real2k-vector-reach` | 21.2 | PAYLOAD |
 | `py-real2k-vector-only` | 8.0 | PAYLOAD |
 | `py-syn2k-tok` | 6,287 | PAYLOAD |
-| `py-syn2k-recent` | 4,190.3 | PAYLOAD |
+| `py-syn2k-recent` | 4,190 | PAYLOAD |
 | `py-syn2k-recent-share` | 66.6 | PAYLOAD |
-| `py-syn2k-memory` | 1,731.5 | PAYLOAD |
+| `py-syn2k-memory` | 1,732 | PAYLOAD |
 | `py-syn2k-memory-share` | 27.5 | PAYLOAD |
-| `py-syn2k-system` | 270.0 | PAYLOAD |
+| `py-syn2k-system` | 270 | PAYLOAD |
 | `py-syn2k-system-share` | 4.3 | PAYLOAD |
-| `py-syn2k-slots` | 75.5 | PAYLOAD |
+| `py-syn2k-slots` | 76 | PAYLOAD |
 | `py-syn2k-slots-share` | 1.2 | PAYLOAD |
-| `py-syn2k-bm25-tok` | 235.2 | PAYLOAD |
+| `py-syn2k-bm25-tok` | 235 | PAYLOAD |
 | `py-syn2k-bm25-prompt` | 3.7 | PAYLOAD |
 | `py-syn2k-bm25-memory` | 13.8 | PAYLOAD |
 | `py-syn2k-bm25-reach` | 12.4 | PAYLOAD |
 | `py-syn2k-bm25-only` | 12.1 | PAYLOAD |
-| `py-syn2k-bm25vector-tok` | 912.5 | PAYLOAD |
+| `py-syn2k-bm25vector-tok` | 912 | PAYLOAD |
 | `py-syn2k-bm25vector-prompt` | 14.5 | PAYLOAD |
 | `py-syn2k-bm25vector-memory` | 53.7 | PAYLOAD |
 | `py-syn2k-bm25vector-reach` | 54.4 | PAYLOAD |
 | `py-syn2k-bm25vector-only` | 52.5 | PAYLOAD |
-| `py-syn2k-cold-tok` | 9.6 | PAYLOAD |
+| `py-syn2k-cold-tok` | 10 | PAYLOAD |
 | `py-syn2k-cold-prompt` | 0.1 | PAYLOAD |
 | `py-syn2k-cold-memory` | 0.6 | PAYLOAD |
 | `py-syn2k-cold-reach` | 1.3 | PAYLOAD |
 | `py-syn2k-cold-only` | 1.3 | PAYLOAD |
-| `py-syn2k-facts-tok` | 390.1 | PAYLOAD |
+| `py-syn2k-facts-tok` | 390 | PAYLOAD |
 | `py-syn2k-facts-prompt` | 6.2 | PAYLOAD |
 | `py-syn2k-facts-memory` | 22.9 | PAYLOAD |
 | `py-syn2k-facts-reach` | 15.9 | PAYLOAD |
 | `py-syn2k-facts-only` | 10.6 | PAYLOAD |
-| `py-syn2k-vector-tok` | 152.5 | PAYLOAD |
+| `py-syn2k-vector-tok` | 152 | PAYLOAD |
 | `py-syn2k-vector-prompt` | 2.4 | PAYLOAD |
 | `py-syn2k-vector-memory` | 9.0 | PAYLOAD |
 | `py-syn2k-vector-reach` | 5.1 | PAYLOAD |
 | `py-syn2k-vector-only` | 2.0 | PAYLOAD |
 | `py-loco-tok` | 18,477 | PAYLOAD |
-| `py-loco-recent` | 1,172.5 | PAYLOAD |
+| `py-loco-recent` | 1,172 | PAYLOAD |
 | `py-loco-recent-share` | 6.3 | PAYLOAD |
-| `py-loco-memory` | 16,975.8 | PAYLOAD |
+| `py-loco-memory` | 16,976 | PAYLOAD |
 | `py-loco-memory-share` | 91.9 | PAYLOAD |
-| `py-loco-system` | 270.0 | PAYLOAD |
+| `py-loco-system` | 270 | PAYLOAD |
 | `py-loco-system-share` | 1.5 | PAYLOAD |
-| `py-loco-slots` | 42.2 | PAYLOAD |
+| `py-loco-slots` | 42 | PAYLOAD |
 | `py-loco-slots-share` | 0.2 | PAYLOAD |
-| `py-loco-bm25-tok` | 5,794.7 | PAYLOAD |
+| `py-loco-bm25-tok` | 5,795 | PAYLOAD |
 | `py-loco-bm25-prompt` | 31.4 | PAYLOAD |
 | `py-loco-bm25-memory` | 34.2 | PAYLOAD |
 | `py-loco-bm25-reach` | 9.5 | PAYLOAD |
 | `py-loco-bm25-only` | 9.5 | PAYLOAD |
-| `py-loco-bm25vector-tok` | 5,893.8 | PAYLOAD |
+| `py-loco-bm25vector-tok` | 5,894 | PAYLOAD |
 | `py-loco-bm25vector-prompt` | 31.9 | PAYLOAD |
 | `py-loco-bm25vector-memory` | 34.8 | PAYLOAD |
 | `py-loco-bm25vector-reach` | 76.7 | PAYLOAD |
 | `py-loco-bm25vector-only` | 76.6 | PAYLOAD |
-| `py-loco-facts-tok` | 656.7 | PAYLOAD |
+| `py-loco-facts-tok` | 657 | PAYLOAD |
 | `py-loco-facts-prompt` | 3.5 | PAYLOAD |
 | `py-loco-facts-memory` | 3.9 | PAYLOAD |
 | `py-loco-facts-reach` | 0.9 | PAYLOAD |
 | `py-loco-facts-only` | 0.8 | PAYLOAD |
-| `py-loco-fallback-tok` | 8.2 | PAYLOAD |
+| `py-loco-fallback-tok` | 8 | PAYLOAD |
 | `py-loco-fallback-prompt` | 0.0 | PAYLOAD |
 | `py-loco-fallback-memory` | 0.1 | PAYLOAD |
 | `py-loco-fallback-reach` | 0.1 | PAYLOAD |
 | `py-loco-fallback-only` | 0.1 | PAYLOAD |
-| `py-loco-vector-tok` | 4,589.8 | PAYLOAD |
+| `py-loco-vector-tok` | 4,590 | PAYLOAD |
 | `py-loco-vector-prompt` | 24.8 | PAYLOAD |
 | `py-loco-vector-memory` | 27.1 | PAYLOAD |
 | `py-loco-vector-reach` | 5.8 | PAYLOAD |
 | `py-loco-vector-only` | 5.8 | PAYLOAD |
 | `py-lme-tok` | 6,704 | PAYLOAD |
-| `py-lme-recent` | 0.0 | PAYLOAD |
+| `py-lme-recent` | 0 | PAYLOAD |
 | `py-lme-recent-share` | 0.0 | PAYLOAD |
-| `py-lme-memory` | 6,412.4 | PAYLOAD |
+| `py-lme-memory` | 6,412 | PAYLOAD |
 | `py-lme-memory-share` | 95.7 | PAYLOAD |
-| `py-lme-system` | 270.0 | PAYLOAD |
+| `py-lme-system` | 270 | PAYLOAD |
 | `py-lme-system-share` | 4.0 | PAYLOAD |
-| `py-lme-slots` | 0.0 | PAYLOAD |
+| `py-lme-slots` | 0 | PAYLOAD |
 | `py-lme-slots-share` | 0.0 | PAYLOAD |
-| `py-lme-bm25-tok` | 370.3 | PAYLOAD |
+| `py-lme-bm25-tok` | 370 | PAYLOAD |
 | `py-lme-bm25-prompt` | 5.5 | PAYLOAD |
 | `py-lme-bm25-memory` | 5.8 | PAYLOAD |
-| `py-lme-bm25vector-tok` | 3,957.8 | PAYLOAD |
+| `py-lme-bm25vector-tok` | 3,958 | PAYLOAD |
 | `py-lme-bm25vector-prompt` | 59.0 | PAYLOAD |
 | `py-lme-bm25vector-memory` | 62.0 | PAYLOAD |
-| `py-lme-facts-tok` | 891.8 | PAYLOAD |
+| `py-lme-facts-tok` | 892 | PAYLOAD |
 | `py-lme-facts-prompt` | 13.3 | PAYLOAD |
 | `py-lme-facts-memory` | 14.0 | PAYLOAD |
-| `py-lme-vector-tok` | 1,162.4 | PAYLOAD |
+| `py-lme-vector-tok` | 1,162 | PAYLOAD |
 | `py-lme-vector-prompt` | 17.3 | PAYLOAD |
 | `py-lme-vector-memory` | 18.2 | PAYLOAD |
 | `kd-asks` | 34 | KEY_DATES |
@@ -5827,3 +5827,252 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `pb-all-fixed` | 292 | PAYLOAD.blocks |
 | `pb-all-recent` | 3,588 | PAYLOAD.blocks |
 | `pb-all-memory` | 25,514 | PAYLOAD.blocks |
+| `pa-asks` | 260 | PARTS |
+| `pa-left` | 11 | PARTS |
+| `pa-full` | 90.3 | PARTS.full |
+| `pa-full-tok` | 30,603 | PARTS.full |
+| `pa-full-n` | 259 | PARTS.full |
+| `pa-full-found` | 99.2 | PARTS.full |
+| `pa-full-top10` | 89.1 | PARTS.full |
+| `pa-loorerank` | 81.5 | PARTS.loo_rerank |
+| `pa-loorerank-tok` | 28,542 | PARTS.loo_rerank |
+| `pa-loorerank-n` | 259 | PARTS.loo_rerank |
+| `pa-loorerank-found` | 90.4 | PARTS.loo_rerank |
+| `pa-loorerank-top10` | 73.6 | PARTS.loo_rerank |
+| `pa-loorerank-diff` | -8.9 | PARTS.loo_rerank |
+| `pa-loorerank-diffci` | [-12.9, -5.4] | PARTS.loo_rerank |
+| `pa-loorerank-fdiff` | -8.8 | PARTS.loo_rerank |
+| `pa-loorerank-fdiffci` | [-12.3, -5.5] | PARTS.loo_rerank |
+| `pa-loorerank-tdiff` | -15.5 | PARTS.loo_rerank |
+| `pa-loorerank-tdiffci` | [-21.6, -9.4] | PARTS.loo_rerank |
+| `pa-loobm25` | 88.8 | PARTS.loo_bm25 |
+| `pa-loobm25-tok` | 30,306 | PARTS.loo_bm25 |
+| `pa-loobm25-n` | 258 | PARTS.loo_bm25 |
+| `pa-loobm25-found` | 98.7 | PARTS.loo_bm25 |
+| `pa-loobm25-top10` | 88.7 | PARTS.loo_bm25 |
+| `pa-loobm25-diff` | -1.6 | PARTS.loo_bm25 |
+| `pa-loobm25-diffci` | [-4.0, +0.8] | PARTS.loo_bm25 |
+| `pa-loobm25-fdiff` | -0.4 | PARTS.loo_bm25 |
+| `pa-loobm25-fdiffci` | [-1.3, +0.0] | PARTS.loo_bm25 |
+| `pa-loobm25-tdiff` | -0.4 | PARTS.loo_bm25 |
+| `pa-loobm25-tdiffci` | [-1.3, +0.0] | PARTS.loo_bm25 |
+| `pa-loocodex` | 89.6 | PARTS.loo_codex |
+| `pa-loocodex-tok` | 33,064 | PARTS.loo_codex |
+| `pa-loocodex-n` | 259 | PARTS.loo_codex |
+| `pa-loocodex-found` | 98.7 | PARTS.loo_codex |
+| `pa-loocodex-top10` | 90.4 | PARTS.loo_codex |
+| `pa-loocodex-diff` | -0.8 | PARTS.loo_codex |
+| `pa-loocodex-diffci` | [-3.0, +1.2] | PARTS.loo_codex |
+| `pa-loocodex-fdiff` | -0.4 | PARTS.loo_codex |
+| `pa-loocodex-fdiffci` | [-1.3, +0.0] | PARTS.loo_codex |
+| `pa-loocodex-tdiff` | +1.3 | PARTS.loo_codex |
+| `pa-loocodex-tdiffci` | [-0.4, +3.3] | PARTS.loo_codex |
+| `pa-loogate` | 90.7 | PARTS.loo_gate |
+| `pa-loogate-tok` | 31,151 | PARTS.loo_gate |
+| `pa-loogate-n` | 259 | PARTS.loo_gate |
+| `pa-loogate-found` | 99.2 | PARTS.loo_gate |
+| `pa-loogate-top10` | 89.1 | PARTS.loo_gate |
+| `pa-loogate-diff` | +0.4 | PARTS.loo_gate |
+| `pa-loogate-diffci` | [+0.0, +1.2] | PARTS.loo_gate |
+| `pa-loogate-fdiff` | +0.0 | PARTS.loo_gate |
+| `pa-loogate-fdiffci` | [+0.0, +0.0] | PARTS.loo_gate |
+| `pa-loogate-tdiff` | +0.0 | PARTS.loo_gate |
+| `pa-loogate-tdiffci` | [+0.0, +0.0] | PARTS.loo_gate |
+| `pa-lootemporal` | 90.7 | PARTS.loo_temporal |
+| `pa-lootemporal-tok` | 30,603 | PARTS.loo_temporal |
+| `pa-lootemporal-n` | 259 | PARTS.loo_temporal |
+| `pa-lootemporal-found` | 99.6 | PARTS.loo_temporal |
+| `pa-lootemporal-top10` | 89.1 | PARTS.loo_temporal |
+| `pa-lootemporal-diff` | +0.4 | PARTS.loo_temporal |
+| `pa-lootemporal-diffci` | [+0.0, +1.2] | PARTS.loo_temporal |
+| `pa-lootemporal-fdiff` | +0.4 | PARTS.loo_temporal |
+| `pa-lootemporal-fdiffci` | [+0.0, +1.3] | PARTS.loo_temporal |
+| `pa-lootemporal-tdiff` | +0.0 | PARTS.loo_temporal |
+| `pa-lootemporal-tdiffci` | [+0.0, +0.0] | PARTS.loo_temporal |
+| `pa-loomaintenance` | 90.7 | PARTS.loo_maintenance |
+| `pa-loomaintenance-tok` | 30,521 | PARTS.loo_maintenance |
+| `pa-loomaintenance-n` | 259 | PARTS.loo_maintenance |
+| `pa-loomaintenance-found` | 99.2 | PARTS.loo_maintenance |
+| `pa-loomaintenance-top10` | 89.1 | PARTS.loo_maintenance |
+| `pa-loomaintenance-diff` | +0.4 | PARTS.loo_maintenance |
+| `pa-loomaintenance-diffci` | [-2.4, +3.3] | PARTS.loo_maintenance |
+| `pa-loomaintenance-fdiff` | +0.0 | PARTS.loo_maintenance |
+| `pa-loomaintenance-fdiffci` | [+0.0, +0.0] | PARTS.loo_maintenance |
+| `pa-loomaintenance-tdiff` | +0.0 | PARTS.loo_maintenance |
+| `pa-loomaintenance-tdiffci` | [+0.0, +0.0] | PARTS.loo_maintenance |
+| `pa-addbacksummaries` | 90.8 | PARTS.addback_summaries |
+| `pa-addbacksummaries-tok` | 30,751 | PARTS.addback_summaries |
+| `pa-addbacksummaries-n` | 260 | PARTS.addback_summaries |
+| `pa-addbacksummaries-found` | 99.2 | PARTS.addback_summaries |
+| `pa-addbacksummaries-top10` | 88.3 | PARTS.addback_summaries |
+| `pa-addbacksummaries-diff` | +0.4 | PARTS.addback_summaries |
+| `pa-addbacksummaries-diffci` | [-2.1, +3.1] | PARTS.addback_summaries |
+| `pa-addbacksummaries-fdiff` | +0.0 | PARTS.addback_summaries |
+| `pa-addbacksummaries-fdiffci` | [+0.0, +0.0] | PARTS.addback_summaries |
+| `pa-addbacksummaries-tdiff` | -0.8 | PARTS.addback_summaries |
+| `pa-addbacksummaries-tdiffci` | [-2.1, +0.0] | PARTS.addback_summaries |
+| `pa-instrrelevance` | 90.7 | PARTS.instr_relevance |
+| `pa-instrrelevance-tok` | 30,664 | PARTS.instr_relevance |
+| `pa-instrrelevance-n` | 259 | PARTS.instr_relevance |
+| `pa-instrrelevance-found` | 99.2 | PARTS.instr_relevance |
+| `pa-instrrelevance-top10` | 89.1 | PARTS.instr_relevance |
+| `pa-instrrelevance-diff` | +0.4 | PARTS.instr_relevance |
+| `pa-instrrelevance-diffci` | [-2.6, +3.5] | PARTS.instr_relevance |
+| `pa-instrrelevance-fdiff` | +0.0 | PARTS.instr_relevance |
+| `pa-instrrelevance-fdiffci` | [+0.0, +0.0] | PARTS.instr_relevance |
+| `pa-instrrelevance-tdiff` | +0.0 | PARTS.instr_relevance |
+| `pa-instrrelevance-tdiffci` | [+0.0, +0.0] | PARTS.instr_relevance |
+| `pa-fulldefault` | 90.7 | PARTS.full_default |
+| `pa-fulldefault-tok` | 30,676 | PARTS.full_default |
+| `pa-fulldefault-n` | 259 | PARTS.full_default |
+| `pa-fulldefault-found` | 99.2 | PARTS.full_default |
+| `pa-fulldefault-top10` | 89.1 | PARTS.full_default |
+| `pa-fulldefault-diff` | +0.4 | PARTS.full_default |
+| `pa-fulldefault-diffci` | [-2.3, +3.1] | PARTS.full_default |
+| `pa-fulldefault-fdiff` | +0.0 | PARTS.full_default |
+| `pa-fulldefault-fdiffci` | [+0.0, +0.0] | PARTS.full_default |
+| `pa-fulldefault-tdiff` | +0.0 | PARTS.full_default |
+| `pa-fulldefault-tdiffci` | [+0.0, +0.0] | PARTS.full_default |
+| `pa-warmvector` | 88.8 | PARTS.warm_vector |
+| `pa-warmvector-tok` | 31,376 | PARTS.warm_vector |
+| `pa-warmvector-n` | 259 | PARTS.warm_vector |
+| `pa-warmvector-found` | 98.3 | PARTS.warm_vector |
+| `pa-warmvector-top10` | 90.8 | PARTS.warm_vector |
+| `pa-warmvector-diff` | -1.6 | PARTS.warm_vector |
+| `pa-warmvector-diffci` | [-4.5, +1.1] | PARTS.warm_vector |
+| `pa-warmvector-fdiff` | -0.8 | PARTS.warm_vector |
+| `pa-warmvector-fdiffci` | [-2.1, +0.0] | PARTS.warm_vector |
+| `pa-warmvector-tdiff` | +1.7 | PARTS.warm_vector |
+| `pa-warmvector-tdiffci` | [+0.0, +3.8] | PARTS.warm_vector |
+| `pa-add1bm25` | 89.6 | PARTS.add_1_bm25 |
+| `pa-add1bm25-tok` | 33,665 | PARTS.add_1_bm25 |
+| `pa-add1bm25-n` | 260 | PARTS.add_1_bm25 |
+| `pa-add1bm25-found` | 99.2 | PARTS.add_1_bm25 |
+| `pa-add1bm25-top10` | 81.6 | PARTS.add_1_bm25 |
+| `pa-add1bm25-diff` | -0.8 | PARTS.add_1_bm25 |
+| `pa-add1bm25-diffci` | [-3.8, +2.4] | PARTS.add_1_bm25 |
+| `pa-add1bm25-fdiff` | +0.0 | PARTS.add_1_bm25 |
+| `pa-add1bm25-fdiffci` | [-1.2, +1.2] | PARTS.add_1_bm25 |
+| `pa-add1bm25-tdiff` | -7.5 | PARTS.add_1_bm25 |
+| `pa-add1bm25-tdiffci` | [-12.5, -2.6] | PARTS.add_1_bm25 |
+| `pa-add2rerank` | 91.5 | PARTS.add_2_rerank |
+| `pa-add2rerank-tok` | 33,617 | PARTS.add_2_rerank |
+| `pa-add2rerank-n` | 259 | PARTS.add_2_rerank |
+| `pa-add2rerank-found` | 99.6 | PARTS.add_2_rerank |
+| `pa-add2rerank-top10` | 90.8 | PARTS.add_2_rerank |
+| `pa-add2rerank-diff` | +1.2 | PARTS.add_2_rerank |
+| `pa-add2rerank-diffci` | [-1.6, +3.8] | PARTS.add_2_rerank |
+| `pa-add2rerank-fdiff` | +0.4 | PARTS.add_2_rerank |
+| `pa-add2rerank-fdiffci` | [+0.0, +1.3] | PARTS.add_2_rerank |
+| `pa-add2rerank-tdiff` | +1.7 | PARTS.add_2_rerank |
+| `pa-add2rerank-tdiffci` | [+0.4, +3.5] | PARTS.add_2_rerank |
+| `pa-add3codex` | 91.5 | PARTS.add_3_codex |
+| `pa-add3codex-tok` | 31,069 | PARTS.add_3_codex |
+| `pa-add3codex-n` | 259 | PARTS.add_3_codex |
+| `pa-add3codex-found` | 99.6 | PARTS.add_3_codex |
+| `pa-add3codex-top10` | 89.1 | PARTS.add_3_codex |
+| `pa-add3codex-diff` | +1.2 | PARTS.add_3_codex |
+| `pa-add3codex-diffci` | [-1.5, +4.2] | PARTS.add_3_codex |
+| `pa-add3codex-fdiff` | +0.4 | PARTS.add_3_codex |
+| `pa-add3codex-fdiffci` | [+0.0, +1.3] | PARTS.add_3_codex |
+| `pa-add3codex-tdiff` | +0.0 | PARTS.add_3_codex |
+| `pa-add3codex-tdiffci` | [+0.0, +0.0] | PARTS.add_3_codex |
+| `pa-add7gate` | 91.1 | PARTS.add_7_gate |
+| `pa-add7gate-tok` | 30,521 | PARTS.add_7_gate |
+| `pa-add7gate-n` | 259 | PARTS.add_7_gate |
+| `pa-add7gate-found` | 99.6 | PARTS.add_7_gate |
+| `pa-add7gate-top10` | 89.1 | PARTS.add_7_gate |
+| `pa-add7gate-diff` | +0.8 | PARTS.add_7_gate |
+| `pa-add7gate-diffci` | [-2.0, +3.8] | PARTS.add_7_gate |
+| `pa-add7gate-fdiff` | +0.4 | PARTS.add_7_gate |
+| `pa-add7gate-fdiffci` | [+0.0, +1.3] | PARTS.add_7_gate |
+| `pa-add7gate-tdiff` | +0.0 | PARTS.add_7_gate |
+| `pa-add7gate-tdiffci` | [+0.0, +0.0] | PARTS.add_7_gate |
+| `pa-add9temporal` | 90.7 | PARTS.add_9_temporal |
+| `pa-add9temporal-tok` | 30,521 | PARTS.add_9_temporal |
+| `pa-add9temporal-n` | 259 | PARTS.add_9_temporal |
+| `pa-add9temporal-found` | 99.2 | PARTS.add_9_temporal |
+| `pa-add9temporal-top10` | 89.1 | PARTS.add_9_temporal |
+| `pa-add9temporal-diff` | +0.4 | PARTS.add_9_temporal |
+| `pa-add9temporal-diffci` | [-2.4, +3.3] | PARTS.add_9_temporal |
+| `pa-add9temporal-fdiff` | +0.0 | PARTS.add_9_temporal |
+| `pa-add9temporal-fdiffci` | [+0.0, +0.0] | PARTS.add_9_temporal |
+| `pa-add9temporal-tdiff` | +0.0 | PARTS.add_9_temporal |
+| `pa-add9temporal-tdiffci` | [+0.0, +0.0] | PARTS.add_9_temporal |
+| `pa-barevector` | 86.9 | PARTS.bare_vector |
+| `pa-barevector-tok` | 34,002 | PARTS.bare_vector |
+| `pa-barevector-n` | 259 | PARTS.bare_vector |
+| `pa-barevector-diff` | -3.5 | PARTS.bare_vector |
+| `pa-barevector-diffci` | [-6.7, -0.8] | PARTS.bare_vector |
+| `pa-longcontext` | 87.2 | PARTS.long_context |
+| `pa-longcontext-tok` | 167,128 | PARTS.long_context |
+| `pa-longcontext-n` | 258 | PARTS.long_context |
+| `pa-longcontext-diff` | -3.5 | PARTS.long_context |
+| `pa-longcontext-diffci` | [-6.6, -0.8] | PARTS.long_context |
+| `pa-recentonly` | 10.4 | PARTS.recent_only |
+| `pa-recentonly-tok` | 4,133 | PARTS.recent_only |
+| `pa-recentonly-n` | 260 | PARTS.recent_only |
+| `pa-recentonly-diff` | -79.9 | PARTS.recent_only |
+| `pa-recentonly-diffci` | [-85.0, -74.4] | PARTS.recent_only |
+| `s2-syn-dated-ice` | 85.6 | PARTS.small |
+| `s2-syn-dated-vector` | 84.3 | PARTS.small |
+| `s2-syn-dated-diff` | +1.2 | PARTS.small |
+| `s2-syn-dated-ci` | [-1.0, +3.5] | PARTS.small |
+| `s2-syn-dated-n` | 1,041 | PARTS.small |
+| `s2-syn-undated-ice` | 85.6 | PARTS.small |
+| `s2-syn-undated-vector` | 82.2 | PARTS.small |
+| `s2-syn-undated-diff` | +3.4 | PARTS.small |
+| `s2-syn-undated-ci` | [+1.1, +5.7] | PARTS.small |
+| `s2-syn-undated-n` | 1,040 | PARTS.small |
+| `s2-syn-datednotime-ice` | 86.1 | PARTS.small |
+| `s2-syn-datednotime-vector` | 84.8 | PARTS.small |
+| `s2-syn-datednotime-diff` | +1.3 | PARTS.small |
+| `s2-syn-datednotime-ci` | [-0.9, +3.7] | PARTS.small |
+| `s2-syn-datednotime-n` | 978 | PARTS.small |
+| `s2-priv-dated-ice` | 50.6 | PARTS.small |
+| `s2-priv-dated-vector` | 30.3 | PARTS.small |
+| `s2-priv-dated-diff` | +20.2 | PARTS.small |
+| `s2-priv-dated-ci` | [+12.6, +27.3] | PARTS.small |
+| `s2-priv-dated-n` | 346 | PARTS.small |
+| `s2-priv-undated-ice` | 50.6 | PARTS.small |
+| `s2-priv-undated-vector` | 33.5 | PARTS.small |
+| `s2-priv-undated-diff` | +17.1 | PARTS.small |
+| `s2-priv-undated-ci` | [+9.3, +24.7] | PARTS.small |
+| `s2-priv-undated-n` | 346 | PARTS.small |
+| `s2-priv-datednotime-ice` | 54.7 | PARTS.small |
+| `s2-priv-datednotime-vector` | 30.2 | PARTS.small |
+| `s2-priv-datednotime-diff` | +24.6 | PARTS.small |
+| `s2-priv-datednotime-ci` | [+16.5, +32.9] | PARTS.small |
+| `s2-priv-datednotime-n` | 285 | PARTS.small |
+| `lmep2k-p` | 0.043 | ALL_RESULTS.official_checks.lme_vector_paired |
+| `lmep2k-n` | 99 | ALL_RESULTS.official_checks.lme_vector_paired |
+| `pj-mem0-low` | 36.5 | published_scores.py (as printed by the papers) |
+| `pj-mem0-high` | 66.9 | published_scores.py (as printed by the papers) |
+| `pj-mem0-papers` | 7 | published_scores.py |
+| `pj-zep-low` | 42.3 | published_scores.py (as printed by the papers) |
+| `pj-zep-high` | 81.1 | published_scores.py (as printed by the papers) |
+| `pj-zep-papers` | 6 | published_scores.py |
+| `pj-amem-low` | 48.4 | published_scores.py (as printed by the papers) |
+| `pj-amem-high` | 65.7 | published_scores.py (as printed by the papers) |
+| `pj-amem-papers` | 5 | published_scores.py |
+| `pj-rag-low` | 49.7 | published_scores.py (as printed by the papers) |
+| `pj-rag-high` | 78.3 | published_scores.py (as printed by the papers) |
+| `pj-rag-papers` | 5 | published_scores.py |
+| `pj-memos-low` | 73.0 | published_scores.py (as printed by the papers) |
+| `pj-memos-high` | 84.5 | published_scores.py (as printed by the papers) |
+| `pj-memos-papers` | 4 | published_scores.py |
+| `pj-own-low` | 66.9 | published_scores.py (as printed by the papers) |
+| `pj-own-high` | 88.1 | published_scores.py (as printed by the papers) |
+| `pj-own-papers` | 9 | published_scores.py |
+| `pl-mem0-low` | 53.5 | published_scores.py (as printed by the papers) |
+| `pl-mem0-high` | 70.4 | published_scores.py (as printed by the papers) |
+| `pl-mem0-papers` | 3 | published_scores.py |
+| `pl-rag-low` | 57.2 | published_scores.py (as printed by the papers) |
+| `pl-rag-high` | 60.9 | published_scores.py (as printed by the papers) |
+| `pl-rag-papers` | 3 | published_scores.py |
+| `pl-own-low` | 63.8 | published_scores.py (as printed by the papers) |
+| `pl-own-high` | 79.0 | published_scores.py (as printed by the papers) |
+| `pl-own-papers` | 6 | published_scores.py |
+| `pl-simplemem-low` | 45.8 | published_scores.py (as printed by the papers) |
+| `pl-simplemem-high` | 71.6 | published_scores.py (as printed by the papers) |
+| `pl-simplemem-papers` | 2 | published_scores.py |

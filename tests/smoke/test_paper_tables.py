@@ -31,5 +31,14 @@ def test_systems_as_columns_shade_ice_and_bold_per_row(monkeypatch):
     assert r"S4 & \OursCell 84.9 & \Best{91.9} & 78.0" in G.mark_table("x", body, {})
 
 
-def test_tables_beside_published_numbers_have_no_bold_rule():
-    assert G.MARKS["locomo_published"][1] == {} and G.MARKS["locomo_4omini"][1] == {}
+def test_the_category_table_reads_mem0s_headings_by_what_they_mean(monkeypatch):
+    class N:
+        rows = []
+    out = G.locomo_category_table(N)
+    mem0 = next(line for line in out.splitlines() if line.startswith("Mem0 &"))
+    # printed as single-hop 38.72, multi-hop 28.64, open-domain 47.65, temporal 48.93; columns here are 1 multi, 2 time, 3 open, 4 single
+    assert mem0.endswith(r"& 38.72 & 48.93 & 28.64 & 47.65 \\")
+
+
+def test_a_history_is_named_in_the_first_cell_only():
+    assert G.named("A & 1 & A \\\\\nB & 2 \\\\\nBest & 3") == "FICTION & 1 & A \\\\\nWORLD & 2 \\\\\nBest & 3"
