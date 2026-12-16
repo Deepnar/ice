@@ -3294,3 +3294,12 @@ resumed at the same turn ten times, ~16 h lost, and the meter only showed "resta
 **Rule.** Every way a step can end — error, hang, **death by signal** — must leave a record keyed by the step before anything
 restarts it, and the retry limit must count all three. A resume point should be as close to the failure as is cheap to save
 (measure the save; here 0.4 s against 60–160 s a step).
+
+### 176. The answer key moved on for a question about the past
+
+**What happened (found 2026-12-16, after every score was in).** S9 asks "what was the storage quota in April?" before and after the quota changes in June. Every key is computed from the
+facts valid when the question is ASKED, so after June it required June's value and listed April's as superseded: the right answer was graded "outdated". 34 synthetic asks, 16 questions, 11
+asks in FINAL's registered run and in the parts test. ICE gave the old value 10 times on synthetic changes as first counted, 3 times without these. No comparison changed (`KEY_DATES.md`).
+Plan checks, hashes, a blind sample of 162 and a forward walk had all passed; reading one "failure" to use as an example found it.
+
+**Rule.** A question that names a time has its key computed for THAT time. And before counting a failure type, read ten of its answers beside their keys.

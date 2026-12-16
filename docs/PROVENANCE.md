@@ -10226,3 +10226,9 @@ judge for the missing parts.
   from the piece's label. Part B2b changed in one row, ICE synthetic (R@10 84.4 to 85.4, R@50 93.0 to 94.0).
 - `experiments/final/human_sample.py build-six`: 60 blind answers of the six people for two graders. Not graded yet.
 - Paper 3 was rewritten in full on these results (`experiments/paper3/body.tex`).
+- `experiments/final/key_dates.py`: 34 synthetic asks (16 questions, all S9) about a past month carry a key that moved on to a later value; 11 of them in the registered run. Found from the
+  plan's dates, no model. The grades stay as run; `results/KEY_DATES.md` gives every comparison with and without them, none changes sign or significance. The changed questions of the eleven real
+  histories were read: none asks about the past.
+- `experiments/final/union.py`: the first answer after a fact changed (current value, old value, neither), graded counts, asks beyond the window per history, revision 39's counts.
+- `experiments/final/all_results.py`: paired tests on the public benchmarks. LongMemEval, ICE against dated vector on the same 100 questions: 4 right only for ICE, 10 only for vector,
+  McNemar p 0.18 (at 2,000 tokens 7 and 18, p 0.043). LoCoMo at 2,000 tokens, ICE minus dated vector +5.8 J [+4.2, +7.3], ten conversations resampled whole.
