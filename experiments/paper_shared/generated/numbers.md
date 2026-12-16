@@ -6079,3 +6079,51 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `pl-simplemem-low` | 45.8 | published_scores.py (as printed by the papers) |
 | `pl-simplemem-high` | 71.6 | published_scores.py (as printed by the papers) |
 | `pl-simplemem-papers` | 2 | published_scores.py |
+| `sc-n` | 63 | SUBSET_CHECK.questions |
+| `sc-families` | 60 | SUBSET_CHECK.families |
+| `sc-muse-muse-ice` | 56 | SUBSET_CHECK.cells.muse-muse |
+| `sc-muse-muse-vector` | 51 | SUBSET_CHECK.cells.muse-muse |
+| `sc-muse-muse-long` | 48 | SUBSET_CHECK.cells.muse-muse |
+| `sc-muse-muse-vector-diff` | +7.9 | SUBSET_CHECK.cells.muse-muse.ice_vector |
+| `sc-muse-muse-vector-ci` | [+1.6, +15.2] | SUBSET_CHECK.cells.muse-muse.ice_vector |
+| `sc-muse-muse-long-diff` | +12.7 | SUBSET_CHECK.cells.muse-muse.ice_long |
+| `sc-muse-muse-long-ci` | [+3.2, +23.1] | SUBSET_CHECK.cells.muse-muse.ice_long |
+| `sc-muse-haiku-ice` | 54 | SUBSET_CHECK.cells.muse-haiku |
+| `sc-muse-haiku-vector` | 51 | SUBSET_CHECK.cells.muse-haiku |
+| `sc-muse-haiku-long` | 46 | SUBSET_CHECK.cells.muse-haiku |
+| `sc-muse-haiku-vector-diff` | +4.8 | SUBSET_CHECK.cells.muse-haiku.ice_vector |
+| `sc-muse-haiku-vector-ci` | [-3.2, +12.9] | SUBSET_CHECK.cells.muse-haiku.ice_vector |
+| `sc-muse-haiku-long-diff` | +12.7 | SUBSET_CHECK.cells.muse-haiku.ice_long |
+| `sc-muse-haiku-long-ci` | [+1.6, +23.5] | SUBSET_CHECK.cells.muse-haiku.ice_long |
+| `sc-luna-muse-ice` | 42 | SUBSET_CHECK.cells.luna-muse |
+| `sc-luna-muse-vector` | 41 | SUBSET_CHECK.cells.luna-muse |
+| `sc-luna-muse-long` | 35 | SUBSET_CHECK.cells.luna-muse |
+| `sc-luna-muse-vector-diff` | +1.6 | SUBSET_CHECK.cells.luna-muse.ice_vector |
+| `sc-luna-muse-vector-ci` | [-5.0, +8.3] | SUBSET_CHECK.cells.luna-muse.ice_vector |
+| `sc-luna-muse-long-diff` | +11.1 | SUBSET_CHECK.cells.luna-muse.ice_long |
+| `sc-luna-muse-long-ci` | [+4.4, +19.4] | SUBSET_CHECK.cells.luna-muse.ice_long |
+| `sc-luna-haiku-ice` | 39 | SUBSET_CHECK.cells.luna-haiku |
+| `sc-luna-haiku-vector` | 40 | SUBSET_CHECK.cells.luna-haiku |
+| `sc-luna-haiku-long` | 36 | SUBSET_CHECK.cells.luna-haiku |
+| `sc-luna-haiku-vector-diff` | -1.6 | SUBSET_CHECK.cells.luna-haiku.ice_vector |
+| `sc-luna-haiku-vector-ci` | [-11.1, +7.9] | SUBSET_CHECK.cells.luna-haiku.ice_vector |
+| `sc-luna-haiku-long-diff` | +4.8 | SUBSET_CHECK.cells.luna-haiku.ice_long |
+| `sc-luna-haiku-long-ci` | [-4.7, +14.3] | SUBSET_CHECK.cells.luna-haiku.ice_long |
+| `sc-judge-most` | 3 | SUBSET_CHECK.cells, largest change of judge |
+| `tr-classifier-p` | 5 | TRACE_EXAMPLE.classifier_p |
+| `tr-rule-p` | 62 | TRACE_EXAMPLE.rule_p |
+| `tr-history-tokens` | 378,847 | TRACE_EXAMPLE.history_tokens |
+| `tr-reranked` | 171 | TRACE_EXAMPLE.reranked |
+| `tr-selected` | 120 | TRACE_EXAMPLE.selected |
+| `tr-memory-budget` | 32,531 | TRACE_EXAMPLE.memory_budget |
+| `tr-memory-tokens` | 31,906 | TRACE_EXAMPLE.memory_tokens |
+| `tr-recent-tokens` | 3,659 | TRACE_EXAMPLE.recent_tokens |
+| `tr-prompt-tokens` | 35,929 | TRACE_EXAMPLE.prompt_tokens |
+| `tr-facts` | 64 | TRACE_EXAMPLE.legs.facts |
+| `tr-facts-rank` | 1 | TRACE_EXAMPLE.legs.facts |
+| `tr-keywords` | 7 | TRACE_EXAMPLE.legs.keywords |
+| `tr-keywords-rank` | 6 | TRACE_EXAMPLE.legs.keywords |
+| `tr-meaning` | 102 | TRACE_EXAMPLE.legs.meaning |
+| `tr-meaning-rank` | not found | TRACE_EXAMPLE.legs.meaning |
+| `tr-archive` | 5 | TRACE_EXAMPLE.legs.archive |
+| `tr-archive-rank` | not found | TRACE_EXAMPLE.legs.archive |

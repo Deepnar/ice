@@ -94,6 +94,9 @@ BEAM = [                                             # 0-1, BEAM's rubric: (syst
         ("Exabase M-1~\\citep{exabase2026beam}", "Gemini 3 Flash", "0.769", "", "0.750", "0.680"), ("Hindsight~\\citep{vectorize2026beam}", "not named there", "0.734", "0.711", "0.739", "0.641"),
         ("Honcho~\\citep{plasticlabs2025honcho}", "Claude Haiku 4.5", "0.630", "0.649", "0.631", "0.406"), ("No memory~\\citep{plasticlabs2025honcho}", "Claude Haiku 4.5", "0.53", "", "", "")]),
 ]
+# Whose score the highest one of each column is (tests/smoke/test_paper_tables.py checks it against the lists above).
+TOP_SYSTEM = ("MemMachine", "Zero-Mem", "EverMemOS")
+TOP_SOURCE = (r"\citet{wang2026memmachine}", r"\citet{xiao2026zeromem}", r"\citet{liu2026evalmem}")
 LEGS = (("bm25vector", "Found by keywords and by meaning"), ("vector", "Found by meaning only"), ("bm25", "Found by keywords only"), ("facts", "Facts"), ("cold", "Archived turns"), ("fallback", "Wider search, when the message is unclear"))
 PARTS = (("full", "ICE, every part on, no fading"), None, ("loo_rerank", "without the reranking model"), ("loo_codex", "without the facts"), ("loo_bm25", "without keyword search"),
          ("loo_gate", "always fetching memory"), ("loo_temporal", "without handling of dates asked for"), ("loo_maintenance", "without background upkeep"), None,
@@ -134,6 +137,28 @@ def numbers(n, load):
     pair = load("ALL_RESULTS.json")["official_checks"]["lme_vector_paired"]["full_b2000 vs bare_dated_b2000"]
     n.put("lmep2k-p", f"{pair['p']:.3f}", "ALL_RESULTS.official_checks.lme_vector_paired")
     n.int("lmep2k-n", pair["n"], "ALL_RESULTS.official_checks.lme_vector_paired")
+
+
+def checks(n, load):
+    """The second-model checks side by side, and one question followed through ICE (subset_check.py, trace_example.py)."""
+    d = load("SUBSET_CHECK.json")
+    n.int("sc-n", d["questions"], "SUBSET_CHECK.questions")
+    n.int("sc-families", d["families"], "SUBSET_CHECK.families")
+    for cell, v in d["cells"].items():
+        for s in ("ice", "vector", "long"):
+            n.int(f"sc-{cell}-{s}", v[s], f"SUBSET_CHECK.cells.{cell}")
+        for b in ("vector", "long"):
+            n.diff(f"sc-{cell}-{b}-diff", v[f"ice_{b}"]["diff"], f"SUBSET_CHECK.cells.{cell}.ice_{b}")
+            n.interval(f"sc-{cell}-{b}-ci", v[f"ice_{b}"]["ci95"], f"SUBSET_CHECK.cells.{cell}.ice_{b}")
+    n.int("sc-judge-most", max(abs(d["cells"][f"{a}-muse"][s] - d["cells"][f"{a}-haiku"][s]) for a in ("muse", "luna") for s in ("ice", "vector", "long")), "SUBSET_CHECK.cells, largest change of judge")
+    d = load("TRACE_EXAMPLE.json")
+    for k in ("classifier_p", "rule_p"):
+        n.pct(f"tr-{k.replace('_', '-')}", d[k], f"TRACE_EXAMPLE.{k}", 0)
+    for k in ("history_tokens", "reranked", "selected", "memory_budget", "memory_tokens", "recent_tokens", "prompt_tokens"):
+        n.int(f"tr-{k.replace('_', '-')}", d[k], f"TRACE_EXAMPLE.{k}")
+    for leg, v in d["legs"].items():
+        n.int(f"tr-{leg}", v["returned"], f"TRACE_EXAMPLE.legs.{leg}")
+        n.put(f"tr-{leg}-rank", str(v["rank"]) if v["rank"] else "not found", f"TRACE_EXAMPLE.legs.{leg}")
 
 
 def spread(table, name):
@@ -215,15 +240,23 @@ def tables(n):
         k = f"pa-{p[0].replace('_', '')}"
         rows.append(line(p[1], [R(k), f"{R(k + '-diff')} {R(k + '-diffci')}" if f"{k}-diff" in plain else "", R(f"{k}-found"), R(f"{k}-top10"), R(f"{k}-tok")], p[0] == "full"))
     out["ice_parts"] = grid("@{}lrlrrr@{}", r"Version & ACC (\%) & Change (points) & Found (\%) & Top ten (\%) & Prompt tokens", rows)
-    rows = []
-    for title, members in (
-            ("ICE's own budget, and reading the newest 256K tokens", (("ICE", "acc-priv-ice", "acc-syn-ice", "tok-priv-ice"), ("Plain vector", "da-priv-vector-dated", "da-syn-vector-dated", "datok-priv-vector"),
-                                                                      ("Long context", "da-priv-long-dated", "da-syn-long-dated", "datok-priv-long"))),
-            ("2,000 tokens of memory", (("ICE", "s2-priv-dated-ice", "s2-syn-dated-ice", "c2k-priv-tok-ice2k"), ("Plain vector", "s2-priv-dated-vector", "s2-syn-dated-vector", "datok-priv-vector2k"))),
-            ("Other memory systems, as their authors ship them", (("A-Mem", "acc-priv-amem", "acc-syn-amem", "tok-priv-amem"), ("Mem0", "acc-priv-mem0", "acc-syn-mem0", "tok-priv-mem0"),
-                                                                  ("Graphiti", "acc-priv-graphiti", "acc-syn-graphiti", "tok-priv-graphiti")))):
-        rows += [rf"\multicolumn{{4}}{{@{{}}l}}{{\emph{{{title}}}}} \\"] + [line(r"\quad " + t, [R(a), R(b), R(k)], t == "ICE") for t, a, b, k in members]
-    out["ice_rivals"] = grid("@{}lrrr@{}", r"System & The author's (\%) & Synthetic (\%) & Tokens a prompt", rows)
+    systems = (("ICE", "ice", ("acc-priv-ice", "acc-syn-ice", "tok-priv-ice")), ("Plain vector", "vector", ("da-priv-vector-dated", "da-syn-vector-dated", "datok-priv-vector")),
+               ("A-Mem", "amem", ("acc-priv-amem", "acc-syn-amem", "tok-priv-amem")), ("Mem0", "mem0", ("acc-priv-mem0", "acc-syn-mem0", "tok-priv-mem0")),
+               ("Graphiti", "graphiti", ("acc-priv-graphiti", "acc-syn-graphiti", "tok-priv-graphiti")))
+    out["ice_others"] = grid("@{}lrrrrrrrrrr@{}", r"System & The author's & Synthetic & Six people & The author's & Synthetic & 25\% & 50\% & 75\% & 100\% & Tokens",
+                             [line(t, [R(a), R(b), *[R(f"ef-{g}-{k}") for g in ("six", "priv", "syn")], *[R(f"eq-real-{k}-{p}") for p in (25, 50, 75, 100)], R(tok)], k == "ice") for t, k, (a, b, tok) in systems],
+                             [r" & \multicolumn{2}{c}{Right answers (\%)} & \multicolumn{3}{c}{Evidence found (\%)} & \multicolumn{4}{c}{Evidence found as it grows (\%)} & \\",
+                              r"\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(lr){7-10}"])
+    out["ice_little"] = grid("@{}lrrrrrrrr@{}", r"System & Own budget & 2K & Own budget & 2K & Own budget & 2K & Own budget & 2K", [line(t, [R(k) for k in ks], t == "ICE") for t, *ks in (
+        ("ICE", "acc-priv-ice", "s2-priv-dated-ice", "acc-syn-ice", "s2-syn-dated-ice", "ef-six-ice", "ef-six-ice2k", "tok-priv-ice", "c2k-priv-tok-ice2k"),
+        ("Plain vector", "da-priv-vector-dated", "s2-priv-dated-vector", "da-syn-vector-dated", "s2-syn-dated-vector", "ef-six-vector", "ef-six-vector2k", "datok-priv-vector", "datok-priv-vector2k"))],
+        [r" & \multicolumn{2}{c}{The author's, right (\%)} & \multicolumn{2}{c}{Synthetic, right (\%)} & \multicolumn{2}{c}{Six people, found (\%)} & \multicolumn{2}{c}{Tokens a prompt} \\",
+         r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}"])
+    out["second_models"] = grid("@{}llrrrll@{}", r"Answers & Judge & \OursCell ICE & Vector & Long & Vector & Long context",
+                                [line(a, [j, r"\OursCell " + R(f"sc-{c}-ice"), R(f"sc-{c}-vector"), R(f"sc-{c}-long"), diff(f"sc-{c}-vector"), diff(f"sc-{c}-long")]) for c, a, j in (
+                                    ("muse-muse", "Muse Spark 1.2", "Muse Spark 1.3"), ("muse-haiku", "Muse Spark 1.2", "Claude Haiku 5.5"),
+                                    ("luna-muse", "GPT-6 Luna", "Muse Spark 1.3"), ("luna-haiku", "GPT-6 Luna", "Claude Haiku 5.5"))],
+                                [r" & & \multicolumn{3}{c}{Right answers, of \R{sc-n}} & \multicolumn{2}{c}{ICE minus (points, 95\%)} \\", r"\cmidrule(lr){3-5}\cmidrule(l){6-7}"])
 
     def span(values):
         v = sorted(float(x) for x in values if x)
@@ -241,7 +274,8 @@ def tables(n):
     rows += [line(t, [both(span(printed(LOCOMO_J, j))), both(span(f1(t))), both(span(printed(LME, w)))]) for t, j, w in (
         ("Mem0", "Mem0", "Mem0"), ("A-Mem", "A-Mem", "A-Mem"), ("Zep", "Zep", "Zep"), ("Whole conversation", "Whole conversation", "Whole history"), ("Plain retrieval", "Plain retrieval", "Plain retrieval"))]
     top = lambda table: one(max(float(x) for r in table if r for x in r[1:] if x))
-    rows += [line("Highest we found, any system", [both(top(LOCOMO_J)), both(one(max(num(v) for _, _, v in F1))), both(top(LME))])]
+    rows += [line("Highest we found", [both(x) for x in (top(LOCOMO_J), one(max(num(v) for _, _, v in F1)), top(LME))]),
+             line(r"\quad the system", [both(x) for x in TOP_SYSTEM]), line(r"\quad printed in", [both(x) for x in TOP_SOURCE])]
     out["ice_bench"] = grid("@{}lrrrrrr@{}", r" & Own budget & 2K & Own budget & 2K & Own budget & 2K", rows,
                             [r" & \multicolumn{2}{c}{LoCoMo, J (\%)} & \multicolumn{2}{c}{LoCoMo, F1 (\%)} & \multicolumn{2}{c}{LongMemEval-S (\%)} \\", r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}"])
     return out

@@ -58,3 +58,14 @@ def test_every_comparison_table_names_its_winner(monkeypatch):
 def test_no_table_of_systems_is_left_without_a_winner():
     for name in G.BEST_OF:
         assert r"\Best" in (G.ROOT / f"experiments/paper2/generated/tables/{name}.tex").read_text(), name
+
+
+def test_the_highest_published_score_is_under_the_name_of_its_system():
+    """A reader must see whose score it is: the named system and source hold the maximum of each list."""
+    from experiments.paper_shared import published_scores as P
+    def holder(table, papers):
+        best = max((float(x), r[0], c) for r in table if r for c, x in enumerate(r[1:]) if x)
+        return papers[best[2]][0] if best[1].startswith("The paper's own") else best[1], papers[best[2]][1]
+    f1 = max((float(v), s, c) for s, c, v in P.F1 if v[0].isdigit())[1:]
+    for i, (system, source) in enumerate((holder(P.LOCOMO_J, P.J_PAPERS), f1, holder(P.LME, P.LME_PAPERS))):
+        assert P.TOP_SYSTEM[i] == system and source in P.TOP_SOURCE[i]

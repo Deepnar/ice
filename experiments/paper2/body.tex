@@ -4,7 +4,7 @@
 Long conversations with an assistant outgrow any context window, yet what was said in them still matters. ICE is a memory layer between a chat client and a language model. It keeps every exchange word for word on the user's machine, writes short dated facts beside it, and
 builds each prompt from a small selection that a reranking model has put in order. We ask how good it is, and why. \textbf{On \R{n-real-all} questions over eleven long conversations of real people, ICE answers \R{u-real-ice}\%,} vector search with the same budget and the same dates \R{u-real-vector}\%, and the newest 256K tokens read whole \R{u-real-long}\%. Where the
 evidence lies in those 256K tokens, ICE and reading them do not differ firmly (\R{u-real-in-ice} and \R{u-real-in-long}\%), and ICE uses about a sixth of the tokens; farther back ICE answers \R{u-real-out-ice}\% and the long prompt \R{u-real-out-long}\%. The lead over vector search comes from questions about what the \emph{assistant} said, whose long replies ICE finds
-far more often (\R{sp-real-assistant-found-ice} against \R{sp-real-assistant-found-vector}\%). With only 2,000 tokens of retrieved memory the lead on the author's conversations is larger (\R{s2-priv-dated-ice} against \R{s2-priv-dated-vector}\%). On tests we did not write the picture is mixed: at that size ICE is ahead on LoCoMo (\R{lj-4omini-ice2k} against \R{lcv-dated-j}\% accepted by the judge most papers use) and behind on LongMemEval, whose questions are nearly all about the user's own words, and it is slightly behind on BEAM. Of ICE's parts, only the reranking model changes
+far more often (\R{sp-real-assistant-found-ice} against \R{sp-real-assistant-found-vector}\%). On the author's conversations Mem0, A-Mem and Graphiti answer \R{acc-priv-graphiti} to \R{acc-priv-amem}\% of the questions of which ICE answers \R{acc-priv-ice}\%, and with only 2,000 tokens of retrieved memory ICE's lead over vector search there is larger (\R{s2-priv-dated-ice} against \R{s2-priv-dated-vector}\%). On tests we did not write the picture is mixed: with 2,000 tokens ICE is ahead on LoCoMo (\R{lj-4omini-ice2k} against \R{lcv-dated-j}\% accepted by the judge most papers use) and behind on LongMemEval, whose questions are nearly all about the user's own words, and it is slightly behind on BEAM. Of ICE's parts, only the reranking model changes
 accuracy when switched off (\RA{pa-loorerank-diff} points). ICE is not ahead everywhere: vector search is \RA{ud-syn-all-vector-diff} points better on synthetic conversations, and ICE more often gives a value that has since been replaced and adds memory to messages that need none. We print its scores beside those of other systems' papers on all three benchmarks.
 \end{abstract}
 
@@ -29,7 +29,8 @@ LongMemEval~\citep{wu2025longmemeval} and BEAM~\citep{tavakoli2026beam}. A short
 \begin{itemize}[nosep]
 \item \textbf{On real conversations ICE answers more questions than vector search, on synthetic ones fewer} (\cref{sec:main}). Where the newest 256K tokens hold the evidence, it does not differ firmly from reading them all; where they do not, it answers many more.
 \item \textbf{The reason is mostly replies} (\cref{sec:replies}). Real assistants write long answers, people ask about them later, and a search over single messages misses them.
-\item \textbf{The lead is wider when little memory may be shown} (\cref{sec:small}), and ICE is ahead of three other memory systems on the same questions.
+\item \textbf{Three other memory systems are behind both} (\cref{sec:others}). On the author's conversations A-Mem answers \R{acc-priv-amem}\%, Mem0 \R{acc-priv-mem0}\% and Graphiti \R{acc-priv-graphiti}\%, ICE \R{acc-priv-ice}\%. On the six people they find \R{ef-six-graphiti} to \R{ef-six-mem0}\% of the evidence, ICE \R{ef-six-ice}\%.
+\item \textbf{The lead over vector search is wider when little memory may be shown} (\cref{sec:small}).
 \item \textbf{On public benchmarks the picture is mixed} (\cref{sec:public}): ahead on LoCoMo, behind vector search on LongMemEval, level or slightly behind on BEAM.
 \item \textbf{One part does most of the work} (\cref{sec:parts}), the reranking model. The facts make up \R{py-real-facts-prompt}\% of a prompt and change accuracy by nothing we can detect.
 \item \textbf{ICE has weaknesses of its own} (\cref{sec:fails}): replaced values, memory where none is needed, a standing preference it did not look up.
@@ -48,25 +49,66 @@ fusion~\citep{cormack2009rrf} and reordered by a reranking model, a standard pip
 
 \section{ICE}\label{sec:ice}
 ICE sits between an OpenAI-compatible chat client and a model server (\cref{fig:ice}). A request passes through it twice. Before the model answers, ICE decides whether memory is needed and builds the prompt. After the reply has streamed, it writes the exchange into memory in the background. An embedding model and a reranking model of 0.6B parameters each and a small
-background model (Gemma~4 E4B) run on the user's machine and do all memory work; any model can answer. With a hosted answering model, as in most of our tests, the prompt built for one message leaves the machine and the store does not. \Cref{app:ice} gives every formula and setting.
+background model (Gemma~4 E4B) run on the user's machine and do all memory work; any model can answer. With a hosted answering model, as in most of our tests, the prompt built for one message leaves the machine and the store does not.
+
+The design follows from one decision: \textbf{keep the words, and spend the effort on choosing among them.} This section goes through the system in the order in which a message meets it; \cref{app:ice} gives every formula and setting.
 
 \begin{figure*}[t]\centering
 \resizebox{\linewidth}{!}{\input{figure_ice.tex}}
 \caption{\textbf{ICE as tested.} Solid arrows are the path of one message; dashed arrows are background work or conditional. When the rule says no memory is needed, ICE still searches and keeps the result only if the reranking model rates its best piece at even odds or better.}\label{fig:ice}
 \end{figure*}
 
-\paragraph{What is stored.} An \emph{exchange}, the user's message with its reply, is stored word for word with its time, an embedding and a score that fades with age and rises each time the exchange is shown. Beside it stand \emph{facts}: single sentences written by the background model, each resting on an exact quote, with a speaker, a date and a period of validity,
-for example \emph{``[Fact; user, asserted; 2025-01-15; current] The user said they moved to Lisbon in March.''} There is no fixed list of relations, and names stay as the conversation has them. \emph{Standing notes} are a few lines shown in every prompt: what the conversation is about now, and what is still open.
+\subsection{What is stored}\label{sec:stores}
+\paragraph{Exchanges.} An \emph{exchange} is the user's message with the reply to it. It is stored word for word, with its time, an embedding and a score that fades with age and rises each time the exchange is shown. Message and reply stay together on purpose: a question that resembles the short message also brings the long reply. An exchange too long to be judged as a whole is also cut into
+overlapping excerpts, which can be found and shown on their own.
 
-\paragraph{Writing.} After each reply the background model reads the exchange once and proposes facts. A fact is kept only if its quote is in the text, its speaker took part, and an entailment model agrees that the text supports it. It is then compared with the current facts closest to it. The same information adds a source to the older fact; a contradiction ends the older fact's validity
-and links the two. Nothing is deleted, so a replaced value can still be shown as the earlier one.
+\paragraph{Facts.} Beside the exchanges stand \emph{facts}, single sentences written by the background model. Each rests on an exact quote and carries its speaker, its date, a period of validity, and whether the speaker asserted, suggested or only asked something. There is no fixed list of relations, and names stay as the conversation has them. A fact is a digest and a signpost, not a replacement: if it is wrong or
+leaves something out, the exchange behind it is still there.
 
-\paragraph{Deciding whether to search.} A small classifier on top of the embedding model estimates how likely the message is to need memory. One rule combines that with how much conversation lies beyond the recent turns and with signs such as a time named in the question. If the rule says no, ICE searches anyway and adds what it finds only if the reranking model rates the best piece
-at even odds or better. Recent turns and standing notes are in every prompt.
+\paragraph{Standing notes} are a few lines shown in every prompt: what the conversation is about now, and what is still open. \Cref{tab:ice-stores} lists every store.
 
-\paragraph{Searching and choosing.} Four searches run side by side: by keywords, by meaning, over the facts, and over old exchanges that have been archived. Their results are merged by rank, and the reranking model, which reads the question and one piece together, orders up to 256 of them. Pieces enter the prompt in that order, each with its date, until the budget is full.
+\subsection{Reading: from a message to a prompt}\label{sec:read}
+\begin{table}[t]\centering\small\AiryRows
+\begin{tabular}{@{}L{3.5cm}L{11.3cm}@{}}\toprule
+Step & What happened\\\midrule
+Is memory needed? & The classifier alone gives the message \R{tr-classifier-p}\%. With \R{tr-history-tokens} tokens of conversation behind it, the rule gives \R{tr-rule-p}\%, more than half: search.\\
+Four searches & Facts: \R{tr-facts} found, the fact written from turn 158 is number \R{tr-facts-rank}. Keywords: \R{tr-keywords} found, the exchange is number \R{tr-keywords-rank}. Meaning: \R{tr-meaning} found, \emph{the exchange is not among them.} Archive: \R{tr-archive} found, not among them.\\
+One order & \R{tr-reranked} different candidates. The reranking model reads each beside the question and puts the exchange first.\\
+Filling the budget & \R{tr-selected} pieces, \R{tr-memory-tokens} of \R{tr-memory-budget} tokens allowed. The fact is left out, because the exchange it came from is in.\\
+The prompt & \R{tr-prompt-tokens} tokens: instructions, standing notes, \R{tr-recent-tokens} tokens of recent turns, the memory, the question.\\\bottomrule
+\end{tabular}
+\caption{\textbf{One question, step by step:} ``Which poet do I admire most?'', the question of \cref{fig:poet}, as recorded in the test.}\label{tab:trace}
+\end{table}
+\paragraph{Is memory needed?} A small classifier on top of the embedding model reads the message and estimates how likely it is to need memory. One rule then combines that estimate with how much conversation lies beyond the recent turns and with signs in the message, such as a time it names or a word that points back. The same words can need nothing in a new chat and a great deal after a year, which is why
+the length counts; in \cref{tab:trace} it decides. The rule leans towards searching, because a search that finds nothing costs little and a search not made cannot be repaired. And a ``no'' is checked: ICE searches anyway and keeps the result if the reranking model rates the best piece at even odds or better. \Cref{sec:fails} shows where both the rule and the check go wrong.
 
-\paragraph{The budget.} It comes from the window of the model that will answer: three quarters of it, between 4,000 and 40,000 tokens, shared between recent turns and memory, with memory's part growing with the length of the conversation. A run can also be given a fixed cap.
+\paragraph{Four searches run side by side,} because they miss different things (\cref{tab:ice-legs}). The \emph{keyword} search looks for the message's words in all exchanges, and for the other names of the people and things the facts search recognised in it. The \emph{meaning} search compares embeddings of the message with those of exchanges and excerpts, and it also weighs age, through the
+fading score and a small bonus for recent exchanges; when the message names a time, the bonus moves there. The \emph{facts} search goes by words, by meaning and by the entities named. The \emph{archive} search covers exchanges that have faded out of the main store. In \cref{tab:trace} the meaning search misses the exchange altogether, and the other two find it.
+
+\paragraph{One order.} The four lists are merged by rank: a piece earns more the higher it stands in a list and the more lists it stands in, and how much each search counts depends on the kind of message. This merged order has one use, to pick the 256 candidates that go further. Then the \emph{reranking model} reads the question and one piece together, scores how well they fit, and its order replaces the first. It is the
+only step before the answer in which a model sees question and memory side by side, and the part that matters most in our tests (\cref{sec:parts}).
+
+\paragraph{Filling the budget.} The budget comes from the window of the model that will answer: three quarters of it, but at least 4,000 and at most 40,000 tokens. Recent turns get a share that shrinks as the conversation grows; memory gets the rest, up to a cap that grows with the conversation and goes away after 500 turns. Pieces enter in the reranked order, each with its date, until the budget is full, and a piece that is already there in
+full, as part of another, is skipped. What a short conversation does not need stays unused. A run can also be given a fixed cap, as in \cref{sec:small}.
+
+\subsection{Writing: from a reply to a fact}\label{sec:write}
+\begin{figure}[t]\centering\small
+\fbox{\parbox{0.94\linewidth}{%
+\textbf{Stored earlier:} The user asserted that the print run should be 750 copies, noting it is not a final decision pending the quote.\\[2pt]
+\textbf{A later exchange gives:} The user asserted that the print run should be 1,000 copies, not 750, because the expo requires stock on the table, \ldots\\[2pt]
+\textbf{Same information?} No. \textbf{Does the newer contradict the older?} Yes. The older fact ends on that day and is linked to the newer.\\[2pt]
+\textbf{Turn 225, asked:} \emph{``what's the print run number now, like the copies i've got locked in \ldots''}\\[2pt]
+\textbf{First piece in the prompt:} [Fact; user, asserted; 2026-03-18; current] The user asserted that the print run should be 1,000 copies, not 750, \ldots\ (earlier: The user asserted that the print run should be 750 copies, \ldots\ --- until 2026-03-18). ICE's answer was judged correct.}}
+\caption{\textbf{A fact that changed} (synthetic history S2).}\label{fig:change}
+\end{figure}
+Nothing in this part delays an answer: it starts after the reply has streamed. The background model reads the exchange once and proposes facts. \textbf{A proposal has to pass three checks:} its quote must stand in the text, its speaker must have taken part, and an entailment model must agree that the cited text supports the sentence.
+
+\textbf{A new fact is then compared with the old ones.} ICE takes the current facts of the same speaker that name the same things or lie closest in meaning, and asks the background model two questions about each pair: is this the same information, and does the newer contradict the older? The same information adds a source to the older fact. A contradiction ends the older fact's validity and links the two (\cref{fig:change}). In any
+other case both stay current. A suggestion or a question never replaces an assertion, an older statement never replaces a newer one, and when the model fails to answer, nothing changes. ICE deletes no fact by itself, so the model that answers can be told both what holds now and what held before.
+
+\subsection{Ageing and upkeep}\label{sec:upkeep}
+An exchange fades by a few percent a day, more slowly once it has been shown, and being shown restores some of its score. One that has faded far enough moves to the archive. It is not forgotten: the archive has its own search, and an exchange found there returns. Other jobs run on a schedule in the background: they group exchanges by topic, rewrite the standing notes, and let the background model
+settle duplicate names and contradictions that were left open. It chooses from a fixed list of actions and does nothing when it is unsure.
 
 \paragraph{What was left out.} Several parts that exist in the code did not help in development and were off in every run here: learned procedures, summaries in place of exchanges, notes on whole conversations, and limiting a search to one topic (\cref{tab:ice-off}). The knowledge graph of the second version was replaced by the facts above.
 
@@ -84,15 +126,15 @@ Synthetic (8) & written by models from a plan; each aims at one difficulty & \R{
 \end{table}
 
 \paragraph{LSREP.} A recorded conversation is fed to the memory system turn by turn, with the system's own writing running as in use. At checkpoints the store is frozen and every system answers the same questions from that state (\cref{tab:suites}). Each question has a \emph{key}: what a right answer must hold \emph{at that moment}, the older values it replaced, and the turns
-that say so. A question is asked again later, also near 25, 50, 75 and 100\% of the history, and if the fact has changed, so has the key. The keys of real conversations were built by two model families that must agree, and the questions were then reviewed; those of synthetic ones come from the plan. \Cref{app:lsrep} says more, and the companion paper is the full reference~\citep{sonar2026answerkey}.
+that say so. A question is asked again later, also near 25, 50, 75 and 100\% of the history, and if the fact has changed, so has the key. The keys of real conversations were built by two model families that must agree, and the questions were then reviewed; those of synthetic ones come from the plan. \Cref{app:lsrep} says more (what the questions are made of is in \cref{tab:asks}), and the companion paper is the full reference~\citep{sonar2026answerkey}.
 
-\paragraph{Two scores.} \emph{ACC} is the share of answers the judge calls fully correct; giving a replaced value as the current one is wrong. \emph{Evidence found} is the share of the turns holding the answer that reached the prompt, which needs no model to answer or judge. Muse Spark 1.2 answers and Muse Spark 1.3 judges; two people agree with that judge on \R{ha-all-pct}\% of \R{ha-all-verdicts} verdicts~\citep{sonar2026answerkey}.
+\paragraph{Two scores.} \emph{ACC} is the share of answers the judge calls fully correct; giving a replaced value as the current one is wrong. \emph{Evidence found} is the share of the turns holding the answer that reached the prompt, which needs no model to answer or judge. Muse Spark 1.2 answers and Muse Spark 1.3 judges; two people, the author one of them, agree with that judge on \R{ha-all-pct}\% of \R{ha-all-verdicts} verdicts (\R{ha-six-pct}\% on the six people, \R{ha-priv-pct}\% on the author's own histories)~\citep{sonar2026answerkey}.
 
 \paragraph{What ICE is compared with.} All systems get the same recent turns and prompt. \emph{Plain vector search} returns the stored messages most similar to the question, with ICE's embedding model and up to ICE's budget. \emph{Long context} is the newest 256K tokens and no memory; the cap is ours, and the answering model would accept more. In both, the day each message was said is printed in front of it, as ICE
 does for its own pieces, unless a table says \emph{no dates}. Mem0, A-Mem and Graphiti, the open-source engine behind Zep, ran as their authors ship them, with the small local model ICE also uses for writing.
 
-\paragraph{When a result was planned.} \Stage{Registered} results were fixed before any answer existed, \Stage{Added} ones were decided later but before their own answers or grades existed, and \Stage{Exploratory} ones were worked out from answers already there. The registered run covers the 13 older histories with baselines that had no dates, and its tests are in \cref{app:registered}: ICE won two of four accuracy tests and lost none, and
-one of the two wins disappeared when the baselines were given dates. Intervals are 95\% bootstraps over different questions, each with all its repeats. A difference is \emph{firm} when its interval leaves out zero.
+\paragraph{When a result was planned.} \Stage{Registered} results were fixed before any answer existed, \Stage{Added} ones were decided later but before their own answers or grades existed, and \Stage{Exploratory} ones were worked out from answers already there. The registered run covers the 13 older histories with baselines that had no dates, and its tests and scores are in \cref{app:registered,tab:first}: ICE won two of four accuracy tests and lost none, and
+one of the two wins disappeared when the baselines were given dates (\cref{tab:dates}). Intervals are 95\% bootstraps over different questions, each with all its repeats. A difference is \emph{firm} when its interval leaves out zero.
 
 \section{Long conversations}\label{sec:results}
 \subsection{Is ICE better than searching, or than reading everything?}\label{sec:main}
@@ -104,7 +146,7 @@ one of the two wins disappeared when the baselines were given dates. Intervals a
 everyone: from \R{uh-story-gap} on STORY to \R{uh-circuit-gap} on CIRCUIT, and firm for three of the six (\cref{tab:byhistory}).
 
 \textbf{Against the long prompt, it depends on where the answer lies.} The long prompt holds the newest 256K tokens, and what is older is not in it. Where the evidence is inside, ICE and the long prompt do not differ firmly on real conversations (\R{ud-real-in-long-diff} points, \R{ud-real-in-long-ci}) nor on synthetic ones, \textbf{and ICE gets there with \R{u-all-ice-tok} tokens a prompt instead of \R{u-all-long-tok}.}
-Where it is farther back, the long prompt answers \R{u-real-out-long}\% of the real questions, ICE \R{u-real-out-ice}\% and vector search \R{u-real-out-vector}\%. That part of the gap is not the model reading badly; the text was never there. A user with a million-token window would meet the same edge later.
+Where it is farther back, the long prompt answers \R{u-real-out-long}\% of the real questions, ICE \R{u-real-out-ice}\% and vector search \R{u-real-out-vector}\%. That part of the gap is not the model reading badly; the text was never there. A user with a million-token window would meet the same edge later. \textbf{The same questions show it as a history grows:} of the \R{fo-six-n} questions about the six people that were asked after a quarter of the history and again at its end, the long prompt answers \R{fo-six-long-25}\% the first time and \R{fo-six-long-100}\% the last, ICE \R{fo-six-ice-25} and \R{fo-six-ice-100}\%, vector search \R{fo-six-vector-25} and \R{fo-six-vector-100}\% (\cref{tab:points}; the differences with their intervals are in \cref{tab:gaps}, the kinds of question in \cref{tab:bytype}).
 
 \textbf{On synthetic conversations vector search is ahead,} by \RA{ud-syn-all-vector-diff} points (\R{ud-syn-all-vector-ci}), with both near the ceiling. So the two kinds of conversation disagree about the same two systems, and the next section looks for the reason.
 
@@ -114,27 +156,35 @@ Where it is farther back, the long prompt answers \R{u-real-out-long}\% of the r
 \caption{\Stage{Exploratory} \textbf{By who said the thing asked about.} Accuracy, and the share of the evidence that reached the prompt, on the questions of \cref{tab:main} that have evidence. \ByMuse}\label{tab:speaker}
 \end{table}
 \textbf{ICE's lead comes from questions about what the assistant said} (\cref{tab:speaker}). When the answer is in the user's own words, ICE and vector search are close (\R{sp-real-user-ice} and \R{sp-real-user-vector}\%, no firm difference). When it is in a reply, ICE answers \R{sp-real-assistant-ice}\% and vector search \R{sp-real-assistant-vector}\%. Such questions are \R{sp-real-assistant-share}\% of
-the real ones and \R{sp-syn-assistant-share}\% of the synthetic ones, so a synthetic test hardly sees the difference. The rest of vector search's synthetic lead has a cause of its own: about half of it comes from one history, S4 (\cref{sec:fails}).
+the real ones that have evidence and \R{sp-syn-assistant-share}\% of the synthetic ones, so a synthetic test hardly sees the difference. The rest of vector search's synthetic lead has a cause of its own: about half of it comes from one history, S4 (\cref{sec:fails}).
 
 The reason behind it is length. A real user's message has \R{wl-real-user} words in the median and the reply \R{wl-real-assistant}. A short question resembles a short message more than a long reply, so a search over single messages returns mostly what the user wrote: in the replies longer than 800 words it finds \R{rl-real-800-found-vector}\% of the evidence. ICE stores the reply with the message it answers, and the
 message brings the reply along; it finds \R{rl-real-800-found-ice}\%. The reranking model then reads question and reply together. We did not switch these two off one by one on real conversations, so how they share the credit is open.
 
-\subsection{With little room, and beside other memory systems}\label{sec:small}\label{sec:others}
+\subsection{What do other memory systems do with the same conversations?}\label{sec:others}
 \begin{table}[t]\centering\footnotesize
-\input{generated/tables/ice_rivals.tex}
-\caption{\textbf{One set of questions, every system we ran:} the original questions of the 13 older histories, ACC (\%) and mean prompt tokens on the author's. These are part of the questions of \cref{tab:main}, so ICE's scores differ a little from there. ICE at its own budget and the other memory systems \Stage{Registered}, the rest \Stage{Added}. Bold: the best of each block. \ByMuse}\label{tab:rivals}
+\Fit{\input{generated/tables/ice_others.tex}}
+\caption{\textbf{Every memory we ran, on the same conversations.} \emph{Right answers}: ACC on the original questions of the 13 older histories (\R{q-priv} on the author's, \R{q-syn} synthetic), a part of the questions of \cref{tab:main}; vector search \Stage{Added}, the others \Stage{Registered}. \emph{Evidence found}: the share of the turns holding the answer that reached the prompt, on the questions of all 19 histories; no model answers or judges it. \emph{As it grows}: the same
+\R{ep-real-followed} questions from the eleven real histories, asked at four points. Both \Stage{Exploratory}. \emph{Tokens}: a prompt on the author's histories. \ByMuse}\label{tab:others}
 \end{table}
-So far ICE handed the model about \R{py-all-memory} tokens of memory, and a strong model can find an answer in much of that. \textbf{Does the lead survive when the choice has to be right?} We capped retrieved memory at 2,000 tokens (\emph{2K} from here on; recent turns, instructions and question come on top) and asked the original questions of the older histories again (\cref{tab:rivals}). \textbf{On the author's conversations the lead
-grows to \RA{s2-priv-dated-diff} points} (\R{s2-priv-dated-ci}); on the synthetic ones it is not firm. Small memory is not free: ICE itself falls from \R{acc-priv-ice} to \R{s2-priv-dated-ice}\% on the author's conversations and from \R{acc-syn-ice} to \R{s2-syn-dated-ice}\% on the synthetic.
+We replayed the same conversations through Mem0, A-Mem and Graphiti (\cref{tab:others}). \textbf{On the author's histories ICE answers \R{acc-priv-ice}\% of the questions, A-Mem \R{acc-priv-amem}\%, Mem0 \R{acc-priv-mem0}\% and Graphiti \R{acc-priv-graphiti}\%.} The smallest of these leads is \RA{pt-priv-acc-amem-diff} points (\R{pt-priv-acc-amem-ci}). On the synthetic histories the three come closer, and the smallest lead is
+\RA{pt-syn-acc-amem-diff} points (\R{pt-syn-acc-amem-ci}). Size does not explain it. A-Mem hands the model more text than ICE and answers less; Mem0 and Graphiti hand it far less, but ICE held to a prompt of about their size still answers more (\cref{sec:small}). ICE is ahead of all three on each of the 13 histories, though on S6 by less than a point (\cref{tab:systems-history}).
 
-\textbf{On the same questions ICE is ahead of Mem0, A-Mem and Graphiti,} by \RA{pt-priv-acc-amem-diff} points or more on the author's histories and \RA{pt-syn-acc-amem-diff} or more on the synthetic. It also hands the model more text than Mem0 and Graphiti do, but with 2K of memory, at a prompt size close to theirs, it still answers more. The three ran with a small local model where their papers use larger ones, so these are not their best scores.
+\textbf{What they keep is not what is asked.} All three store something shorter than the conversation, notes, statements or a graph, and search that. Plain vector search over the raw messages is ahead of all three on both suites, as others have found~\citep{bao2026rawrag}. The same order shows in the evidence, before any model answers. On the six people ICE finds \R{ef-six-ice}\%, vector search \R{ef-six-vector}\%, and the three between
+\R{ef-six-graphiti} and \R{ef-six-mem0}\%.
 
+\textbf{Everything finds less as a conversation grows, and ICE loses least.} On the same questions, from a quarter of the history to its end, ICE goes from \R{eq-real-ice-25} to \R{eq-real-ice-100}\% of the evidence, vector search from \R{eq-real-vector-25} to \R{eq-real-vector-100}\%, Mem0 from \R{eq-real-mem0-25} to \R{eq-real-mem0-100}\%, A-Mem from \R{eq-real-amem-25} to \R{eq-real-amem-100}\%, and Graphiti from \R{eq-real-graphiti-25} to
+\R{eq-real-graphiti-100}\% (by kind of history in \cref{tab:evpoints}).
+
+Two things limit this. The answers of the three on the six people were never made, because the provider withdrew the answering model first~\citep{sonar2026answerkey}; evidence found says what a memory brought back, not what a model would have made of it. And the three ran with a small local model where their papers use larger ones, so these are not their best scores.
+
+\subsection{Does the lead survive with little room?}\label{sec:small}
 \begin{table}[t]\centering\footnotesize
-\Fit{\input{generated/tables/evidence_main.tex}}
-\caption{\Stage{Exploratory} \textbf{Evidence found by every system that retrieves, on all 19 histories:} the share of the turns holding the answer that reached the prompt, on the same questions for all. Right: one set of questions from the eleven real histories, asked at four points. No model answers or judges, so this is not accuracy.}\label{tab:evmain}
+\Fit{\input{generated/tables/ice_little.tex}}
+\caption{\Stage{Added}, ICE at its own budget \Stage{Registered}, evidence \Stage{Exploratory} \textbf{The same questions with 2,000 tokens of memory.} \emph{Right}: ACC on the questions of \cref{tab:others}. \emph{Found}: evidence that reached the prompt; the six people's questions were not answered at this size. Tokens on the author's histories. \ByMuse}\label{tab:little}
 \end{table}
-\textbf{The six people are missing from that table.} Neither the other memory systems nor the 2K runs could be answered there before the provider withdrew the answering model~\citep{sonar2026answerkey}. What each system \emph{found} can still be counted, and on all 19 histories (\cref{tab:evmain}): ICE brings back \R{ef-all-ice}\% of the evidence, vector search \R{ef-all-vector}\%, and the other three between \R{ef-all-graphiti} and \R{ef-all-mem0}\%. On the six
-people alone, ICE's 2K hold \R{ef-six-ice2k}\% and vector search's \R{ef-six-vector2k}\%, the same direction as on the author's conversations. All systems find less as a history grows.
+So far ICE handed the model about \R{py-all-memory} tokens of memory, and a strong model can find an answer in much of that. Is it still ahead when the choice has to be right? We capped retrieved memory at 2,000 tokens (\emph{2K} from here on; recent turns, instructions and question come on top) and asked the same questions again (\cref{tab:little}). \textbf{On the author's conversations the lead grows to \RA{s2-priv-dated-diff} points}
+(\R{s2-priv-dated-ci}); on the synthetic ones it is not firm. Evidence found on the six people points the same way, \R{ef-six-ice2k} against \R{ef-six-vector2k}\%. Small memory is not free: ICE itself falls from \R{acc-priv-ice} to \R{s2-priv-dated-ice}\% on the author's conversations and from \R{acc-syn-ice} to \R{s2-syn-dated-ice}\% on the synthetic (\cref{tab:rivals-history}).
 
 \subsection{What it costs}\label{sec:cost}
 \begin{figure}[t]\centering
@@ -142,7 +192,7 @@ people alone, ICE's 2K hold \R{ef-six-ice2k}\% and vector search's \R{ef-six-vec
 \caption{\Stage{Registered} \textbf{What grows with the conversation.} Mean prompt tokens, counted by the answering model's provider, by quarter of each history (Q1 the first). Log scale. The 13 older histories; baselines without dates.}\label{fig:tokens}
 \end{figure}
 \textbf{A long prompt grows with the conversation; ICE's levels off} (\cref{fig:tokens}). From the first to the last quarter of the author's histories the long prompt goes from \R{tokq1-priv-long} to \R{tokq4-priv-long} tokens and ICE's from \R{tokq1-priv-ice} to \R{tokq4-priv-ice}. Dividing all prompt tokens by the right answers they bought, a right answer about the six people costs \R{tpr-six-ice} tokens with ICE, \R{tpr-six-vector}
-with vector search and \R{tpr-six-long} with the long prompt.
+with vector search and \R{tpr-six-long} with the long prompt (early and late in each history: \cref{tab:token-position}).
 
 Memory has a second cost, writing. On one laptop GPU the background work after a reply takes \R{write-s6} to \R{write-a} seconds in the median, depending on the history, and \R{write-ice2} for PLANNING, whose messages hold long pasted documents (\cref{tab:costs}). No reply waits for it, but someone who writes faster than that will be ahead of their memory for a while.
 
@@ -156,14 +206,14 @@ prompt and judge, so theirs are ranges and not a ranking; \cref{tab:pubj,tab:pub
 \end{table}
 
 \paragraph{LoCoMo: ahead.} With 2K each, ICE is \RA{lcp-diff} J above vector search (\R{lcp-ci}). ICE's own larger budget changes nothing, because LoCoMo's answers are \R{lm-words} words long in the median and rest on one or two short messages: 2K hold those many times over if the search puts them near the top. \textbf{Among published scores, ICE's J is above every one we found for Mem0 and A-Mem and above reading the whole conversation;
-six of the nine systems we found are higher in their own authors' papers,} the best at \R{pj-own-high}. Its F1 is above that of every system in Mem0's and A-Mem's papers and below three newer ones (\cref{tab:pubf}; by kind of question in \cref{tab:cat}). Run by us under one set-up, with a stronger answering model, ICE is also ahead of Mem0, A-Mem and Graphiti (\cref{tab:locomo-cat}).
+six of the nine systems we found are higher in their own authors' papers,} the best at \R{pj-own-high}. Its F1 is above that of every system in Mem0's and A-Mem's papers and below three newer ones (\cref{tab:pubf}; by kind of question in \cref{tab:cat}). Run by us under one set-up, with a stronger answering model, ICE is also ahead of Mem0, A-Mem and Graphiti (\cref{tab:locomo-cat}). Every run is in \cref{tab:publicruns}.
 
 \paragraph{LongMemEval: behind vector search.} ICE scores \R{lmeoff-ice-decided}\% with its own budget and \R{lmeoff-ice2k-decided}\% with 2K; vector search with dates \R{lmev-dated} and \R{lmev-dated2k}. The first difference is not firm ($p$ \R{lmep-p}), the second is ($p$ \R{lmep2k-p}). \textbf{This is \cref{sec:replies} seen from the other side:} only \R{who-lme-assistant}\% of LongMemEval's questions rest on something the assistant said, and
-short messages by the user are what vector search finds best. Both our systems are above every published row of \cref{tab:bench} but the last, and the set-up plainly carries a good part of that: the same vector search without dates gives \R{lmev-undated}\%, and other papers' plain retrieval \R{pl-rag-low} to \R{pl-rag-high}. With 100 questions, ICE's \R{lmeoff-ice-decided} has an interval of \R{lmeoff-ice-decided-ci}.
+short messages by the user are what vector search finds best. Both our systems are above every published row of \cref{tab:bench} but the last, and the set-up plainly carries a good part of that: the same vector search without dates gives \R{lmev-undated}\%, and other papers' plain retrieval \R{pl-rag-low} to \R{pl-rag-high}. With 100 questions, ICE's \R{lmeoff-ice-decided} has an interval of \R{lmeoff-ice-decided-ci} (by kind of question: \cref{tab:lme-type}).
 
 \paragraph{BEAM: level or slightly behind.} BEAM scores from 0 to 1, by a rubric, on conversations of fixed lengths; here Muse Spark 1.2 answers and 1.3 judges, and the baselines have no dates. At 100K tokens, where the whole conversation fits, ICE scores \R{beam100k-ice}, vector search \R{beam100k-vector} (\R{iv-beam100k-vector-ci} for the difference) and long context \R{beam100k-long}. At 500K they score \R{beam500k-ice}, \R{beam500k-vector}
 (\R{iv-beam500k-vector-ci}) and \R{beam500k-long}. Given all 500K tokens, the answering model scores \R{beam500k-fullhistory} on \R{beamtok500k-fullhistory} tokens a prompt; ICE needs \R{beamtok500k-ice}, and the difference is not firm (\R{beam500k-ice-full-ci}). Our scores are far above those in BEAM's paper, where reading the whole conversation gives 0.10 to 0.28, so most of that distance must come from the
-answering model and the judge (\cref{tab:pubbeam}).
+answering model and the judge (\cref{tab:pubbeam}; by ability in \cref{tab:beam}).
 
 \paragraph{How much a published gap means.} One system's score depends on who ran it: with the same answering model, A-Mem's J is anywhere from \R{pj-amem-low} to \R{pj-amem-high} in \R{pj-amem-papers} papers and Zep's from \R{pj-zep-low} to \R{pj-zep-high} in \R{pj-zep-papers}. It depends as much on the model that answers. ICE's 2K memory on LoCoMo, unchanged, goes from \R{lj-4omini-ice2k} J to \R{lj-muse-ice2k} when Muse Spark 1.2 answers instead
 of GPT-4o-mini (\cref{tab:pubstrong} sets such runs beside other papers' best). We would not read a gap of a few points between two papers as a difference between two memories.
@@ -191,11 +241,19 @@ Being in the prompt is not the same as being needed, so we switched parts off on
 
 Some parts save tokens instead. With the facts a prompt has \R{pa-full-tok} tokens, without them \R{pa-loocodex-tok}, at the same accuracy. An instruction to say when the memory holds no answer made no difference we can detect either. This is a test on one synthetic history with short replies, and it cannot show what a part is worth on real ones, where ICE's lead is. That test is the one we would run next.
 
-\subsection{Replacing the model that answers}\label{sec:local}
-A memory only supplies the text; a model still has to read it. We answered ICE's saved prompts again with a quantised local model, Nemotron 3.5 Lightning, so that nothing left the laptop. Accuracy falls by \RA{localans-syn-diff} points on the synthetic histories and \RA{localans-priv-diff} on the author's, where it answers \R{localans-priv-local}\% (\cref{app:local}). A fully local stack runs; today its answering model is the weak part, not the memory.
+\subsection{Replacing the model that answers, and the one that judges}\label{sec:local}
+\begin{table}[t]\centering\footnotesize
+\Fit{\input{generated/tables/second_models.tex}}
+\caption{\Stage{Registered} \textbf{Two answering models and two judges on the same \R{sc-n} questions} (25 messages drawn from each of S5, S9 and WORLD, less the 12 that ask nothing). Number of right answers, and the difference with a 95\% interval. The saved prompts are the same in all rows; vector search and long context have no dates.}\label{tab:second}
+\end{table}
+A memory only supplies the text; a model still has to read it, and another to judge. \textbf{We changed both on a small set} (\cref{tab:second}): GPT-6 Luna answered the same prompts as Muse Spark, and Claude Haiku 5.5 judged the answers of both. The judge matters little, at most \R{sc-judge-most} answers of \R{sc-n} for any system. The answering model matters more: every system loses with Luna. Against the long prompt ICE is ahead in all four rows, firmly in three. Against vector
+search it is ahead in three and one answer behind in the fourth, and \textbf{\R{sc-n} questions cannot say whether that lead holds under another model.} The long real conversations, where it is largest, have so far one answering model.
+
+\textbf{With a small local model the memory works and the answers suffer.} We answered ICE's saved prompts again with a quantised model, Nemotron 3.5 Lightning, so that nothing left the laptop. Accuracy falls by \RA{localans-syn-diff} points on the synthetic histories and \RA{localans-priv-diff} on the author's, where it answers \R{localans-priv-local}\% (\cref{app:local}). A fully local stack runs; with this model the answering is its weak part. A newer
+local model has answered ICE's and vector search's prompts on all 19 histories, and those answers are not graded yet.
 
 \section{Where ICE fails}\label{sec:fails}
-\textbf{Most wrong answers had the text.} On real conversations ICE gave \R{ww-real-ice-n} answers that were not fully correct to questions with evidence. In \R{ww-real-ice-all}\% of them every turn that holds the answer was in the prompt, in \R{ww-real-ice-part}\% part of it and in \R{ww-real-ice-none}\% none. Finding more would help with about a third. The rest is long prompts, contradicting passages and the model reading them; the companion
+\textbf{Most wrong answers had the text.} On real conversations ICE gave \R{ww-real-ice-n} answers that were not fully correct to questions with evidence. In \R{ww-real-ice-all}\% of them every turn that holds the answer was in the prompt, in \R{ww-real-ice-part}\% part of it and in \R{ww-real-ice-none}\% none. Finding more would help with about a third (\cref{tab:rightfound}). The rest is long prompts, contradicting passages and the model reading them; the companion
 paper compares the systems on this~\citep{sonar2026answerkey}.
 
 \begin{figure}[t]\centering\small
@@ -209,11 +267,11 @@ paper compares the systems on this~\citep{sonar2026answerkey}.
 \end{figure}
 
 \begin{itemize}[nosep]
-\item \textbf{A preference nobody mentions.} \Cref{fig:guacamole} is typical of S6, where ICE fetched no memory for \R{mdm-s6}\% of the questions that needed some. Elsewhere this hardly happens: on the author's \R{q-priv} original questions it always fetched, and on no other synthetic history did it miss more than \R{mdm-s1}\%.
+\item \textbf{A preference nobody mentions.} \Cref{fig:guacamole} is typical of S6, where ICE fetched no memory for \R{mdm-s6}\% of the questions that needed some. Elsewhere this hardly happens: on the author's \R{q-priv} original questions it always fetched, and on no other synthetic history did it miss more than \R{mdm-s1}\% (\cref{tab:decision}).
 \item \textbf{Memory where none is needed.} The opposite mistake is common. Of the messages that need no memory, such as small talk and general questions, ICE fetched some for \R{ctrl-syn-ice-fetched}\% of the synthetic ones, and its reply was judged worse than the reply without memory on \R{ctrl-syn-ice-worse}\% (vector search \R{ctrl-syn-vector-worse}, long context \R{ctrl-syn-long-worse}). On the author's it was \R{ctrl-priv-ice-worse}\%
   (\R{ctrl-priv-vector-worse} and \R{ctrl-priv-long-worse}).
-\item \textbf{Values that have been replaced.} After a fact changed, ICE gave the old value as current in \R{ov-real-every-ice}\% of answers on real conversations, vector search in \R{ov-real-every-vector}\% (\R{ov-real-every-vector-gap} points, \R{ov-real-every-vector-gapci}). In \R{ww-real-ice-oldthere} of those \R{ww-real-ice-old} answers the new value's turn was in the prompt as well. A memory that finds more brings back old and new together, and
-  ICE's dates and its facts' validity were not enough to stop the model from picking the old one.
+\item \textbf{Values that have been replaced.} After a fact changed, ICE gave the old value as current in \R{ov-real-every-ice}\% of answers on real conversations, vector search in \R{ov-real-every-vector}\% (\R{ov-real-every-vector-gap} points, \R{ov-real-every-vector-gapci}; the first answer after a change is in \cref{tab:change}). In \R{ww-real-ice-oldthere} of those \R{ww-real-ice-old} answers the new value's turn was in the prompt. A memory that finds more also brings back old and new together: on the \R{ly-real-ice-asks} of these questions where we know the turns of both values, ICE showed both on \R{ly-real-ice-both} and vector search on \R{ly-real-vector-both}.
+  With both on the page ICE gave the old one \R{ly-real-ice-both-old} times;  ICE's dates and its facts' validity were not enough to stop the model from picking the old one.
 \item \textbf{Things never said.} ICE says that something was never mentioned on \R{u-real-never-ice}\% of such questions on real conversations, vector search on \R{u-real-never-vector}\% (\R{ud-real-never-vector-diff} points, \R{ud-real-never-vector-ci}). Both are poor; with more material in front of it the model finds something to say.
 \item \textbf{Fading.} On S4, where facts are said once and asked about hundreds of turns later, ICE is \RA{decay-s4-acc-diff} points worse (\R{decay-s4-acc-ci}) than the same system without fading. S4 is also the one history on which vector search is firmly ahead of ICE (\R{uh-s4-gap}, \R{uh-s4-gapci}).
 \item \textbf{Wording.} When the questions and the conversation of S1 were rewritten in formal language, \R{flip-ice}\% of ICE's verdicts flipped, against \R{flipfloor-ice}\% when the same history is simply run twice. The baselines stayed closer to their floor (\R{flip-vector} against \R{flipfloor-vector}\% for vector search).
@@ -221,14 +279,18 @@ paper compares the systems on this~\citep{sonar2026answerkey}.
 The figures on unneeded memory, fading and wording are from the registered run, where the baselines had no dates.
 
 \section{Limitations}\label{sec:limits}
-\textbf{What could favour ICE.} Its author built the test. The answering prompt is ICE's own, used for every system. ICE's classifier was trained on messages from the author's histories, though on none of the questions (\cref{app:ice}); the six people's histories share no text with it beyond stock phrases, and ICE's lead there is about the same. The author reviewed the questions on the author's own histories and is one of the two people who checked the judge. On
-the author's histories the judge is too strict: people accept more answers than it does, for every system~\citep{sonar2026answerkey}.
+\textbf{ICE and LSREP have the same author,} so a bias we did not notice is possible. Two things limit it. The three public benchmarks are not ours, and they put ICE ahead of vector search on one, behind it on another and slightly behind on the third. LSREP does not only flatter ICE either: it puts vector search ahead on synthetic conversations, and \cref{sec:fails} comes from it. But the benchmarks hold no long conversations of real users with long replies, so the lead on
+those rests on our test alone. The check that would settle it is for others to run LSREP on ICE with their own conversations and questions; ICE, the replay and the grading harness are released for that.
 
-\textbf{What we did not test.} The eleven real histories come from seven people. ICE's parts were switched off on one synthetic history only. We compare with one form of vector search, without a reranking model; the row \emph{Search by meaning, reranked} of \cref{tab:parts} suggests that one with it, over whole exchanges, would come close, at least on synthetic data. Mem0, A-Mem and Graphiti have no accuracy on the six people, and no system was answered there with 2K of memory. LongMemEval
-is 100 questions, and BEAM's 500K tier five conversations. Each system ran once on each history, apart from one synthetic history that ran twice. The comparisons with vector search and long context on LSREP rest on one answering model. GPT-6 Luna answered a subset of three histories, 19 to 25 paired questions each, too few to show a difference; a local model answered ICE's and vector search's prompts on all 19, but those answers are not graded (\cref{app:local}). The models that answered and judged LSREP have been withdrawn by their provider, so a repeat would need a new pair for all systems.
+\textbf{What else could favour ICE.} The answering prompt is ICE's own, used for every system. ICE's classifier was trained on messages from the author's histories, though on none of the questions (\cref{app:ice}); the six people's histories share no text with it beyond stock phrases, and ICE's lead there is about the same. The author reviewed the questions on the author's own histories and is one of the two people who checked the judge. On
+the author's histories the judge is too strict: the author accepted more of the sampled answers than it did~\citep{sonar2026answerkey}. S9, written so that its questions need the parts of ICE, gives \R{uh-s9-n} of the \R{n-syn-all} synthetic questions. The author's histories carry set dates, not the real ones, in the prompts of every system. The questions about real conversations were written by models from the facts they
+found there, so they show what can be asked about such conversations and not how often people ask it.
+
+\textbf{What we did not test.} The eleven real histories come from seven people. ICE's parts were switched off on one synthetic history only. We compare with one form of vector search, without a reranking model; the row \emph{Search by meaning, reranked} of \cref{tab:parts} suggests that one with it, over whole exchanges, would come close, at least on synthetic data. Mem0, A-Mem and Graphiti have no accuracy on the six people, and no system was answered there with 2K of memory. Vector search stores each message alone and ICE the exchange, and how much of the lead is due to that choice we did not measure on real conversations. LongMemEval
+is 100 questions (99 with both answers graded in the 2K comparison), and BEAM's 500K tier five conversations. Each system ran once on each history, apart from one synthetic history that ran twice. The comparisons on whole histories rest on one answering model; the second one covers \R{sc-n} questions (\cref{sec:local}). The models that answered and judged LSREP have been withdrawn by their provider, so a repeat would need a new pair for all systems.
 
 \section{Conclusion}\label{sec:conclusion}
-ICE keeps the whole conversation, searches it in several ways and lets a small model decide what comes first. On real conversations this answers about eleven points more questions than vector search with the same budget and dates. It needs about a sixth of the tokens of a prompt with the newest 256K, with no firm difference where that prompt holds the evidence, and it goes on answering where the prompt ends. The lead comes
+ICE keeps the whole conversation, searches it in several ways and lets a small model decide what comes first. On real conversations this answers about eleven points more questions than vector search with the same budget and dates. It needs about a sixth of the tokens of a prompt with the newest 256K, with no firm difference where that prompt holds the evidence, and it goes on answering where the prompt ends. Three memory systems that keep something shorter than the conversation answer fewer of the same questions than either search. The lead over vector search comes
 mainly from finding long replies, which synthetic tests hardly ask about, and which is why they do not show it. Public benchmarks agree with that reading: ICE is ahead on LoCoMo, but behind vector search on LongMemEval, where nearly every question is about the user's own short messages, and level or slightly behind on BEAM. The part that matters most is the reranking model; much of the rest of the machinery saves tokens or has yet to prove itself.
 
 What to repair next follows from the failures. Two thirds of the wrong answers had the text in the prompt, so fewer and better ordered pieces may help more than further searches. Old and new values need to be told apart before the model sees them. And the decision when to use memory is wrong in both directions: it lets a preference pass and it talks over a greeting.
@@ -292,6 +354,14 @@ A key lists the items \emph{required} at that checkpoint and the \emph{supersede
 \Fit{\input{generated/tables/four_points.tex}}
 \caption{\Stage{Added} \textbf{Accuracy (\%) at four points of the history.} Left: every question that could be asked by that point. Right: the questions of the first point, followed to the end. \ByMuse}\label{tab:points}
 \end{table}
+\begin{table}[H]\centering\footnotesize
+\Fit{\input{generated/tables/app_acc_history.tex}}
+\caption{\Stage{Registered} \textbf{Every system on every older history,} ACC (\%) on the original questions. Vector search and long context have no dates here. S8 is S1 in formal language and is not in the suite's totals. SW and LAP have \R{mdm-sw-n} and \R{mdm-lap-n} questions, so one answer is five and seven points. \ByMuse}\label{tab:systems-history}
+\end{table}
+\begin{table}[H]\centering\footnotesize
+\Fit{\input{generated/tables/evidence_points.tex}}
+\caption{\Stage{Exploratory} \textbf{Evidence found (\%) at four points of the history, every system that retrieves,} on the same questions for all. No model answers or judges.}\label{tab:evpoints}
+\end{table}
 \begin{table}[H]\centering\small
 \Fit{\input{generated/tables/after_change.tex}}
 \caption{\Stage{Exploratory} \textbf{The first answer after a fact changed:} current value, old value given as if it were current, or wrong in another way (number of questions in brackets). \ByMuse}\label{tab:change}
@@ -303,7 +373,7 @@ A key lists the items \emph{required} at that checkpoint and the \emph{supersede
 
 \section{Small budgets and costs, history by history}\label{app:costs}
 \begin{table}[H]\centering\footnotesize\Fit{\input{generated/tables/app_cloud_2k.tex}}
-\caption{\Stage{Added} \textbf{ICE and plain vector search at 2,000 tokens of memory and at ICE's budget,} ACC (\%) by history and by kind of question (groups of at least ten). Vector search \emph{without} dates here, which costs it most on questions about time; with dates only the totals of \cref{tab:rivals} were computed. Bold: the better of each pair. \ByMuse}\label{tab:rivals-history}\end{table}
+\caption{\Stage{Added} \textbf{ICE and plain vector search at 2,000 tokens of memory and at ICE's budget,} ACC (\%) by history and by kind of question (groups of at least ten). Vector search \emph{without} dates here, which costs it most on questions about time; with dates only the totals of \cref{tab:little} were computed. Bold: the better of each pair. \ByMuse}\label{tab:rivals-history}\end{table}
 \begin{table}[H]\centering\footnotesize\Fit{\input{generated/tables/app_costs.tex}}
 \caption{\Stage{Registered} \textbf{Tokens and writing time.} Mean prompt tokens per answer, and the median time ICE's background work takes for one turn, in seconds, on one laptop GPU (RTX 5090, 24 GB).}\label{tab:costs}\end{table}
 \begin{table}[H]\centering\footnotesize\Fit{\input{generated/tables/app_decision.tex}}
