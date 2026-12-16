@@ -105,3 +105,6 @@ gate" (docs/PUBLISHING.md).
 - **R14 (maintainer, 2026-12-16) Say when each result was planned, and show which system is ICE.** Every results table, figure and caption carries one of three
   labels: *registered* (fixed before any answer), *added* (decided later, before its own answers), *exploratory* (worked out from answers already there). Only the
   first is called pre-registered. ICE's row or column is grey in every table of both papers.
+- **R15 (maintainer, 2026-12-16) Visit each test once.** A reader who meets a benchmark's score in one section and another score of the same benchmark two sections
+  later is lost, even when both are right. Each test has one section and one table; where it has two numbers (two budgets, two answering models) they stand side by
+  side with the reason. Each section answers the question the one before it raised.
