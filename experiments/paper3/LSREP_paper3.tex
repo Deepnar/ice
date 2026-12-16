@@ -35,9 +35,6 @@
 \input{shared_preamble}
 % Table marks: the best value bold, whoever holds it; ICE's row or column grey, as in paper 2 (maintainer, 2026-12-16).
 \newcommand{\Best}[1]{\textbf{#1}}
-% Set-up labels (bench_ledger): \Setup{L1} links to the row \SetupRow{L1} of the set-up table.
-\DeclareRobustCommand{\SetupRow}[1]{\hypertarget{setup-#1}{\textbf{#1}}}
-\DeclareRobustCommand{\Setup}[1]{\hyperlink{setup-#1}{\textbf{#1}}}
 \newcommand{\OursRow}{\rowcolor{black!8}}
 \newcommand{\OursCell}{\cellcolor{black!8}}
 
