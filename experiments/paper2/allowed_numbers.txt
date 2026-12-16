@@ -13,3 +13,5 @@
 2,000   # the 2K memory budget, a design constant
 1,000   # quoted from a stored fact of synthetic history S2 (fig:change), not a result
 5.5     # a model name (Claude Haiku 5.5, the second judge)
+14,000  # design constant: where the fetch rule's length term reaches its cap (2,000 + 3 x 4,000 tokens; config ltm_pressure_*)
+6%  # design constant: the classifier output above which the rule fetches once the length term is capped (1/(1+e^2.8) = 5.7%)

@@ -1,7 +1,7 @@
 % ICE v3 in detail. Every value is the frozen system's (git tag v3-z3-freeze, src/api/config.py and the code named);
 % tests/smoke/test_paper_ice_appendix.py checks each setting below against the tag. Design constants, not results.
 \section{ICE v3 in detail}\label{app:ice}
-This appendix describes the evaluated system at its frozen tag, part by part, with the values it ran. \Cref{tab:ice-settings}
+This appendix describes the evaluated system at its frozen tag, part by part, with the values it ran. It leaves out some small adjustments, such as the weight of every intent; the released code has them. \Cref{tab:ice-settings}
 lists the settings under their names in the code. The code's names are used here: a \emph{turn} is the main text's exchange, a \emph{leg} one of its searches, \emph{decay} its fading, and the \emph{standing slots} its standing notes. \Cref{tab:ice-off} lists what exists in the code and was switched off.
 
 \subsection{Stores}
@@ -9,7 +9,7 @@ lists the settings under their names in the code. The code's names are used here
 \begin{tabular}{@{}L{2.5cm}L{12.6cm}@{}}\toprule
 Store & One record holds\\\midrule
 Episodic turns & the user message and its reply verbatim, when they were said and stored, a 1024-dimension embedding of the turn, a decay score, how often it was shown\\
-Excerpts & overlapping windows of a long turn, each with its own embedding, so part of a long turn can be found and shown\\
+Excerpts & overlapping windows (550 tokens, 50 words shared) of a turn of more than 600 words, each with its own embedding, so part of a long turn can be found and shown\\
 Facts & one self-contained sentence; its speaker and the act it reports (asserted, shared, suggested, hypothetical, asked); subject, relation and object in the source's own words; the exact quote and turn of every source; its validity, and the fact that replaced it\\
 Entities & names that facts are about, with their spellings, linked to facts as subject or object\\
 Standing slots & short notes of at most 300 tokens shown in every prompt; in a conversation, its current focus and its open items\\
@@ -46,7 +46,7 @@ recent turns. ICE fetches memory when $P>0.5$, where
 \end{equation}
 and $c,r,u,t\in\{0,1\}$ mark a creative topic, a word referring to something earlier, an uncertain classification (no
 output above 0.75), and a question about a time. The length term was unbounded before the cap of 3, and then every prompt of a long
-conversation fetched memory. When the rule says no, ICE searches anyway and admits what it finds if the reranker scores its best
+conversation fetched memory. With it, the term is at its limit once $H$ reaches 14,000 tokens, and from there any message with $p$ above 5.7\% is searched for even with no other sign. For the question of \cref{tab:trace}, $p$ is 4.7\%; the length alone brings it to 45\%, and the creative topic (0.7) to the \R{tr-rule-p}\% of the table. When the rule says no, ICE searches anyway and admits what it finds if the reranker scores its best
 piece at even odds or better (score at least 0): a \emph{rescue}.
 
 \paragraph{What the classifier was trained on.} The head was trained on \R{cl-rows} prompts: public chat logs (WildChat, ShareGPT, LMSYS), the
@@ -69,7 +69,7 @@ Keyword & full-text search of turns, up to 100\\
 Vector & similarity of the message to turns and excerpts, times the decay score, times a recency factor $1+0.25\,e^{-\text{days}/30}$ (dropped for creative topics; moved to the asked time when the message names one); up to 100 turns and 30 excerpts\\
 Archive & archived turns by up to six keywords and by meaning; a time the message names restricts all legs to it\\\bottomrule
 \end{tabular}
-\caption{The retrieval legs that were on. If no topic and no intent is above 0.75, one wider vector search over 30\% of the memory budget replaces them.}
+\caption{The retrieval legs that were on. If no topic and no intent is above 0.75, one wider vector search over 30\% of the memory budget replaces them; in the tests that happened once in some 4,900 reads.}
 \label{tab:ice-legs}
 \end{table}
 \textbf{Fusion.} A piece found at rank $i$ in a leg of weight $w$ scores $w/(60+i)$, summed over legs. The weights depend on the
@@ -93,7 +93,7 @@ paper replaces the memory cap with 2,000 and changes nothing else.
 
 \subsection{Ageing and maintenance}
 A turn's decay score starts at 1 and falls by 5\% a day, by 2\% if it has been shown before and by 1\% if it is creative (never below
-0.3); each showing adds 0.15, up to 1. Below 0.1 the turn is archived and below 0.05 it moves to the archive store. On their own schedule
+0.3); each showing adds 0.15, up to 1. Below 0.1 the turn is marked as faded, and below 0.05 a marked turn moves from the main store to the archive, which has its own search. In the tests these jobs ran on the clock of the replayed conversation, catching up between two sittings. On their own schedule
 run the decay (every 90 minutes), topic clustering (30 minutes) and its merging (3 hours), reflection, which writes the standing slots
 (2 hours), and the maintenance agent, which lets the background model settle open conflicts and duplicate entities from a fixed
 list of answers and does nothing when it is unsure (12 hours); most also run when a sitting ends.

@@ -27,19 +27,18 @@
 \node[draw=teal!50!black, dashed, rounded corners=3pt, inner sep=4pt, fit=(s1)(s5), ] (db) {};
 \node[font=\scriptsize, teal!50!black, anchor=south east, inner sep=2pt] at (db.north east) {one PostgreSQL database on the user's machine};
 \end{scope}
-\draw[iceflowd] (db.north -| l3) -- (l4.south) node[midway, left, font=\scriptsize] {search};
+\draw[iceflowd] (db.north -| l3) -- (l4.south) node[midway, left, font=\scriptsize] {each search reads its own stores};
 % write path
 \node[icebox, below=12mm of s1, xshift=-2mm] (w1) {store turn};
 \node[icebox, right=5mm of w1] (w2) {propose facts\\(background model)};
 \node[icebox, right=5mm of w2] (w3) {quote and\\entailment check};
 \node[icecore, right=5mm of w3] (w4) {reconcile: same /\\replaces / both};
 \node[icebox, right=6mm of w4] (m) {upkeep: fading,\\clustering, reflection, agent};
-\draw[iceflow] (w1)--(w2); \draw[iceflow] (w2)--(w3); \draw[iceflow] (w3)--(w4);
-\draw[iceflow] (w1.north) -- (w1.north |- db.south); \draw[iceflow] (w4.north) -- (w4.north |- db.south);
+\draw[iceflowd] (w1)--(w2); \draw[iceflowd] (w2)--(w3); \draw[iceflowd] (w3)--(w4);
+\draw[iceflowd] (w1.north) -- (w1.north |- s1.south); \draw[iceflowd] (w4.north) -- ++(0,3.2mm) -| (s2.south);
 \draw[iceflowd] (m.north) |- (db.east);
 \draw[iceflowd] (ans.east) -- ++(3mm,0) |- ([yshift=-5mm]w2.south) -| (w1.south);
-\node[font=\scriptsize, anchor=south] at ([yshift=-5mm]w3.south) {the turn, after the reply has streamed};
 % lanes
 \node[font=\scriptsize\bfseries, gray!70!black, above=12mm of msg.north west, anchor=west] {Read path: before the answer};
-\node[font=\scriptsize\bfseries, gray!70!black, anchor=west] at ([yshift=3.5mm, xshift=14mm]w1.north west) {Write path: after the answer, in the background};
+\node[font=\scriptsize\bfseries, gray!70!black, anchor=west] at ([yshift=-3mm, xshift=10mm]w1.south west) {Write path: after the reply has streamed, in the background};
 \end{tikzpicture}
