@@ -58,12 +58,21 @@ def cited(o):
     return {int(c["turn"]) for c in (o.get("reference") or {}).get("citations") or [] if c.get("turn") is not None}
 
 
+ORDER = re.compile(r"\[Verified conversation order: (\d+)")
+
+
+def source_turns(piece):
+    """The turns a piece comes from. ICE's cold-storage pieces were saved with an empty source_turns and name their
+    turn in the label the answering model read; without it they counted as finding nothing (found 2026-12-16)."""
+    return set(piece.get("source_turns") or ()) or {int(n) for n in ORDER.findall(piece.get("text") or "")}
+
+
 def ranking(units, cond, ask):
     for path in (units / "units" / cond / (hashlib.sha256(ask.encode()).hexdigest()[:24] + ".json"),
                  units / "units" / cond / f"{ask}.json"):
         if path.exists():
             sel = (json.loads(path.read_text()).get("stage") or {}).get("selected") or []
-            return [set(p.get("source_turns") or ()) for p in sel]
+            return [source_turns(p) for p in sel]
     return None
 
 

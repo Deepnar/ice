@@ -1,6 +1,6 @@
 # ALL RESULTS — FINAL (LSREP, LongMemEval-S, LoCoMo, BEAM) and Z4 (Mem0, A-Mem, Graphiti)
 
-Generated 2026-12-08 at commit `1c4b234` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
+Generated 2026-12-16 at commit `28463b6` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
 
 Grades: judge Muse 1.3, rubric grade-2 (correct / partial / incorrect / uncertain; ACC counts only 'correct'); synthetic grades re-graded with SOURCES filled (pre-registration revision 21). Second-model checks: GPT-6 Luna answers, Claude Haiku 5.5 judges (revision 20).
 
@@ -1007,7 +1007,7 @@ From the saved contexts (`retrieval_at_k.py`): a piece is relevant when one of i
 
 | system | questions | pieces (median) | R@5 | R@10 | R@20 | R@50 | P@5 | P@10 | NDCG@5 | NDCG@10 | NDCG@20 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| ICE | 933 | 90 | 76.8 | 84.4 | 89.1 | 93.0 | 19.0 | 11.0 | 63.7 | 66.5 | 68.3 |
+| ICE | 933 | 90 | 77.8 | 85.4 | 90.1 | 94.0 | 19.2 | 11.1 | 64.6 | 67.4 | 69.2 |
 | plain vector | 933 | 222 | 68.7 | 79.9 | 86.6 | 93.9 | 20.3 | 13.3 | 42.6 | 48.1 | 51.5 |
 | Mem0 | 933 | 10 | 53.1 | 68.0 | 68.0 | 68.0 | 17.3 | 13.5 | 35.0 | 44.7 | 44.7 |
 | A-Mem | 933 | 14 | 60.7 | 71.1 | 74.9 | 75.4 | 20.8 | 14.2 | 41.8 | 48.8 | 52.2 |
@@ -1855,9 +1855,9 @@ Measured on the 35,319 LSREP claim-check calls already made (FINAL + Z4, retries
 
 | system | histories | exchanges skipped | hangs | list repairs | model calls | fallbacks |
 |---|---|---|---|---|---|---|
-| amem | 14 | 0 | 0 | 0 | 27476 | 247 |
-| graphiti | 14 | 1 | 1 | 0 | — | 0 |
-| mem0 | 14 | 0 | 0 | 0 | — | 0 |
+| amem | 20 | 0 | 0 | 0 | 27476 | 247 |
+| graphiti | 20 | 1 | 2 | 0 | — | 0 |
+| mem0 | 20 | 0 | 0 | 0 | — | 0 |
 
 ## F3. LoCoMo answer length (why F1 / BLEU-1 are near zero)
 

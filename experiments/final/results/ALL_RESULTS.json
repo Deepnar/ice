@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-08",
- "commit": "1c4b234",
+ "generated": "2026-12-16",
+ "commit": "28463b6",
  "version": "v3",
  "part_a": {
   "final-report": {
@@ -20599,28 +20599,28 @@
      "pieces_median": 90,
      "at": {
       "5": {
-       "recall": 0.7681,
-       "hit": 0.8071,
-       "precision": 0.1904,
-       "ndcg": 0.6366
+       "recall": 0.7777,
+       "hit": 0.8167,
+       "precision": 0.1923,
+       "ndcg": 0.6459
       },
       "10": {
-       "recall": 0.8444,
-       "hit": 0.8703,
-       "precision": 0.1103,
-       "ndcg": 0.6652
+       "recall": 0.8541,
+       "hit": 0.88,
+       "precision": 0.1113,
+       "ndcg": 0.6744
       },
       "20": {
-       "recall": 0.8912,
-       "hit": 0.911,
-       "precision": 0.0615,
-       "ndcg": 0.6826
+       "recall": 0.9009,
+       "hit": 0.9207,
+       "precision": 0.062,
+       "ndcg": 0.6919
       },
       "50": {
-       "recall": 0.93,
-       "hit": 0.94,
-       "precision": 0.0276,
-       "ndcg": 0.694
+       "recall": 0.9396,
+       "hit": 0.9496,
+       "precision": 0.0278,
+       "ndcg": 0.7032
       }
      }
     },
@@ -30977,9 +30977,9 @@
    "not_answered": 39,
    "no_verdict": 0,
    "by_history": {
-    "SW": 1,
-    "A": 1,
     "B": 4,
+    "A": 1,
+    "SW": 1,
     "ICE2": 2,
     "LAP": 1
    },
@@ -31495,7 +31495,7 @@
  },
  "memory_system_runs": {
   "amem": {
-   "histories": 14,
+   "histories": 20,
    "skipped": 0,
    "hangs": 0,
    "repairs": 0,
@@ -31503,15 +31503,15 @@
    "fallbacks": 247
   },
   "graphiti": {
-   "histories": 14,
+   "histories": 20,
    "skipped": 1,
-   "hangs": 1,
+   "hangs": 2,
    "repairs": 0,
    "model_calls": 0,
    "fallbacks": 0
   },
   "mem0": {
-   "histories": 14,
+   "histories": 20,
    "skipped": 0,
    "hangs": 0,
    "repairs": 0,
