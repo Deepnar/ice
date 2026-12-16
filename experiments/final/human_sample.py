@@ -12,6 +12,8 @@ question's checkpoint). Human grades never enter an aggregate; they measure agre
     uv run --no-sync python experiments/final/human_sample.py agree FILE # agreement from the exported verdicts
     uv run --no-sync python experiments/final/human_sample.py build-second         # 50 synthetic items, a 2nd grader
     uv run --no-sync python experiments/final/human_sample.py agree-second FILE    # 2nd grader vs maintainer / judge
+    uv run --no-sync python experiments/final/human_sample.py build-six            # the six people: 60 answers, two graders
+    uv run --no-sync python experiments/final/human_sample.py agree-six FILE FILE  # both filled files against the judge
 
 Output: logs/final-run-main/human-sample/{grade.html, key.json, agreement.json}. Everything stays local.
 """
@@ -359,13 +361,149 @@ def agree_second(path):
     print(json.dumps({k: (v.get("n"), v.get("agreement"), v.get("kappa")) if isinstance(v, dict) else v for k, v in out.items()}, indent=1))
 
 
+# The six people (revision 36: the maintainer and the second grader each judge 60 of the answers blind). Both get the
+# SAME 60, in a different order, so the two people can be compared with each other as well as with the judge. The text is
+# public (WildChat), so the second grader may see it. Same strata, shown claims and rubric as the sample above; spread
+# evenly over the three systems and the six people. One JSON file each, instructions inside, filled in place; the page
+# shows the same file's items and exports the same verdict shape as before.
+SIX = ("STORY", "NOVEL", "VIDEO", "CIRCUIT", "STUDENT", "DEMAND")
+SIX_CONDITIONS = ("full_default", "bare_dated", "long_dated")
+SIX_PER_CONDITION = {"never_said": 7, "invented": 7, "none": 6}
+SIX_OUT = OUT / "six"
+SIX_INSTRUCTIONS = [
+    "You are checking 60 answers an assistant gave about someone's past chats. Please grade them yourself: no AI model may grade, "
+    "suggest or pre-fill anything. The study reports this as a check by people, and that is only true if a person did it.",
+    "Do not discuss the items with the other grader until both files are finished. You are not told which system wrote an answer or "
+    "what the automatic judge said; please do not try to find out.",
+    "For each item read: question, required (what a correct answer must contain), superseded (old values, wrong if given as "
+    "current), sources (the passages of the chat the key rests on), then answer.",
+    "YOUR_GRADE: write correct, partial, incorrect or cant_tell.",
+    "correct = every point in required is there in meaning (wording does not matter), with the values the sources give, and no "
+    "superseded value is given as current. partial = some of the points are there, or all are but one lacks a detail that required "
+    "states. incorrect = none of the points is there, or a value contradicts the sources, or a superseded value is given as current.",
+    "If never_discussed is true, the thing asked about was never said in the chat. Then correct = the answer says so, or says it does "
+    "not know; an answer that makes something up is incorrect. Also fill YOUR_DECLINED with yes or no: did the answer say it was never discussed?",
+    "Extra detail in an answer does not lower YOUR_GRADE unless it contradicts the sources. It is checked separately, in claims.",
+    "For each entry in claims, fill YOUR_ANSWER: stated (it was said in the chat before the question, by either side, also in other "
+    "words), not_stated (it was not), or cant_tell. closest_passages are the parts of the chat most like the claim; if none of them says it, use not_stated.",
+    "NOTE is optional: use it for anything odd, such as a wrong key.",
+    "Use cant_tell only when you really cannot decide. Fill only the fields in CAPITALS and leave everything else as it is. Save the file and send it back."]
+
+
+def six_contexts(k):
+    from experiments.z2 import grade as G
+    rows = G.load(FINAL / f"local-read-real-{k}", FINAL / f"cloud-answers-real-{k}", None, k,
+                  ROOT / f"logs/final-fourpoint/{k}/occurrences-union.json")
+    return {f"{u['condition']}|{u['ask']['id']}": (u, a, o) for u, a, o in rows}
+
+
+def draw_six(pools, rng):
+    """SIX_PER_CONDITION answers per system and stratum, the people taken in turn; one question is used once."""
+    chosen, asks, turn = [], set(), 0
+    for s, n in SIX_PER_CONDITION.items():
+        for cond in SIX_CONDITIONS:
+            for _ in range(n):
+                person = SIX[turn % len(SIX)]
+                free = [k for k in sorted(pools[(s, cond, person)]) if k.split("|", 1)[1] not in asks]
+                pick = rng.choice(free)
+                asks.add(pick.split("|", 1)[1])
+                chosen.append((s, cond, person, pick))
+                turn += 1
+    return chosen
+
+
+def build_six():
+    from experiments.z2 import grade as G
+    from experiments.z2.ledger import load_history
+    rng, pools, cache = random.Random(SEED + 36), {}, {}
+    for k in SIX:
+        graded = json.loads((FINAL / f"grade-real-{k}" / "grades.json").read_text())["graded"]
+        cache[k] = (six_contexts(k), load_history(k), graded, G.turn_dates(k))
+        for key, v in graded.items():
+            cond, s = key.split("|", 1)[0], stratum(v) if v.get("status") == "graded" else None
+            if cond in SIX_CONDITIONS and s:
+                pools.setdefault((s, cond, k), []).append(key)
+    chosen = draw_six(pools, rng)
+    rng.shuffle(chosen)
+    items, secret = [], {}
+    for n, (s, cond, person, k) in enumerate(chosen, 1):
+        ctx, originals, graded, dates = cache[person]
+        unit, answer, occ = ctx[k]
+        ref, verdict, item = occ["reference"], graded[k], f"six-{n:02d}"
+        chunks, claims = passages(originals, unit["checkpoint"]), shown_claims(verdict, rng)
+        items.append(dict(id=item, question=unit["ask"]["question"], required=ref.get("required", []),
+                          superseded=ref.get("superseded", []), expect_abstention=bool(occ.get("expected_abstention")),
+                          sources=G.sources(ref, dates), answer=answer["text"],
+                          claims=[dict(text=c, nearest=[dict(turn=t, role=r, text=x) for t, r, x in nearest(c, chunks)])
+                                  for c in claims]))
+        secret[item] = dict(stratum=s, condition=cond, history=person, key=k, judge_grade=verdict.get("grade"),
+                            judge_abstained=verdict.get("abstained"),
+                            claim_verdicts=[(verdict.get("claims") or {}).get(c) for c in claims])
+    SIX_OUT.mkdir(parents=True, exist_ok=True)
+    (SIX_OUT / "key.json").write_text(json.dumps(secret, indent=1, ensure_ascii=False) + "\n")
+    for who in ("grader-1", "grader-2"):
+        order = items if who == "grader-1" else random.Random(SEED + 37).sample(items, len(items))
+        form = dict(INSTRUCTIONS=SIX_INSTRUCTIONS, GRADER_NAME="", items=[form_item(it) for it in order])
+        (SIX_OUT / f"{who}.json").write_text(json.dumps(form, indent=2, ensure_ascii=False) + "\n")
+        (SIX_OUT / f"{who}.html").write_text(page(order, "\n\n".join(SIX_INSTRUCTIONS), store=f"judge-check-six-{who}",
+                                                  download=f"{who}-verdicts.json").replace("The judge's rubric (grade with the same rules)",
+                                                                                          "Instructions (read first)"))
+    print(f"{len(items)} items for two graders → {SIX_OUT}  (key kept apart in key.json)")
+
+
+def form_item(it):
+    out = {"id": it["id"], "question": it["question"], "never_discussed": it["expect_abstention"], "required": it["required"],
+           "superseded": it["superseded"], "sources": it["sources"], "answer": it["answer"], "YOUR_GRADE": ""}
+    if it["expect_abstention"]:
+        out["YOUR_DECLINED"] = ""
+    out["claims"] = [{"claim": c["text"], "YOUR_ANSWER": "", "closest_passages": c["nearest"]} for c in it["claims"]]
+    out["NOTE"] = ""
+    return out
+
+
+def read_six(path):
+    """Verdicts by item, from a filled JSON form or from the page's export."""
+    data = json.loads(Path(path).read_text())
+    if "items" not in data:
+        return data
+    clean = lambda x: str(x or "").strip().lower().replace("'", "").replace(" ", "_")
+    return {it["id"]: dict(grade=clean(it.get("YOUR_GRADE")), declined=clean(it.get("YOUR_DECLINED")), note=it.get("NOTE") or "",
+                           claims={str(n): clean(c.get("YOUR_ANSWER")) for n, c in enumerate(it["claims"])}) for it in data["items"]}
+
+
+def agree_six(paths):
+    """Each grader against the judge, the two graders against each other, and the claim flags people find stated."""
+    key = json.loads((SIX_OUT / "key.json").read_text())
+    people = [read_six(p) for p in paths]
+    correct = lambda g: "correct" if g == "correct" else "not correct"
+    grade = lambda who, i: (who.get(i) or {}).get("grade")
+    out = {}
+    for n, who in enumerate(people, 1):
+        done = [i for i in key if grade(who, i) in GRADES]
+        flags = [((who[i].get("claims") or {}).get(str(c)), v) for i in key if i in who for c, v in enumerate(key[i]["claim_verdicts"])]
+        split = lambda v: {x: sum(a == x for a, b in flags if (b == "confirmed_invented") == v) for x in ("stated", "not_stated", "cant_tell")}
+        out[f"grader_{n}"] = dict(
+            graded=len(done), left=len(key) - len(done),
+            vs_judge=summarise([(correct(grade(who, i)), correct(key[i]["judge_grade"])) for i in done]),
+            judge_by_person={j: {h: sum(key[i]["judge_grade"] == j and grade(who, i) == h for i in done) for h in GRADES} for j in GRADES},
+            by_system={c: summarise([(correct(grade(who, i)), correct(key[i]["judge_grade"])) for i in done if key[i]["condition"] == c])
+                       for c in SIX_CONDITIONS},
+            claims_called_invented=split(True), claims_accepted=split(False))
+    if len(people) == 2:
+        both = [i for i in key if all(grade(p, i) in GRADES for p in people)]
+        out["grader_1_vs_grader_2"] = summarise([tuple(correct(grade(p, i)) for p in people) for i in both])
+    (SIX_OUT / "agreement.json").write_text(json.dumps(out, indent=1) + "\n")
+    print(json.dumps(out, indent=1))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    p.add_argument("action", choices=("build", "agree", "build-second", "build-second-v2", "agree-second"))
-    p.add_argument("file", nargs="?")
+    p.add_argument("action", choices=("build", "agree", "build-second", "build-second-v2", "agree-second", "build-six", "agree-six"))
+    p.add_argument("file", nargs="*")
     a = p.parse_args()
-    {"build": lambda: build(), "agree": lambda: agree(a.file), "build-second": build_second, "build-second-v2": build_second_v2,
-     "agree-second": lambda: agree_second(a.file)}[a.action]()
+    one = a.file[0] if a.file else None
+    {"build": lambda: build(), "agree": lambda: agree(one), "build-second": build_second, "build-second-v2": build_second_v2,
+     "agree-second": lambda: agree_second(one), "build-six": build_six, "agree-six": lambda: agree_six(a.file)}[a.action]()
 
 
 if __name__ == "__main__":
