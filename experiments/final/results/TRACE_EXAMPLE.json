@@ -1,0 +1,34 @@
+{
+ "question": "Which poet do I admire most?",
+ "asked_at": 1175,
+ "classifier_p": 0.047271355986595154,
+ "rule_p": 0.6216539668306104,
+ "history_tokens": 378847,
+ "legs": {
+  "facts": {
+   "returned": 64,
+   "rank": 1
+  },
+  "keywords": {
+   "returned": 7,
+   "rank": 6
+  },
+  "meaning": {
+   "returned": 102,
+   "rank": null
+  },
+  "archive": {
+   "returned": 5,
+   "rank": null
+  }
+ },
+ "reranked": 171,
+ "rank_after": 1,
+ "top_leg": "bm25",
+ "top_score": 3.421875,
+ "selected": 120,
+ "memory_budget": 32531,
+ "memory_tokens": 31906,
+ "recent_tokens": 3659,
+ "prompt_tokens": 35929
+}

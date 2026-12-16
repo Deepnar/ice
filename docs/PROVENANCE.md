@@ -10264,6 +10264,13 @@ No model call; saved prompts, answers and grades only. Exploratory.
 - `experiments/final/what_is_asked.py` → `results/WHAT_IS_ASKED.json`: counts of the test itself. 4,539 questions asked, 1,320 different, each asked 3.4 times on average (at most 9); a key requires 1.3 items and cites 1.4 turns (means); 28 % cite more than one turn.
 - The 2,000-token cut, read across benchmarks (no new run): LoCoMo J 77.2 → 77.7 with GPT-4o-mini, 91.0 → 88.4 in this study's own set-up; LSREP −3.4 [−5.1, −1.7] synthetic and −12.6 [−17.8, −7.5] on the maintainer's histories.
 
+## 2026-12-16 — The second-model checks read as one table, and one question traced through ICE (v3)
+No model call; FINAL's saved grades and prompts.
+- `experiments/final/subset_check.py` → `results/SUBSET_CHECK.json`: 63 questions (S5, S9, B) under two answering models (Muse Spark 1.2, GPT-6 Luna) and two judges (Muse Spark 1.3, Claude Haiku 5.5). ICE minus vector search
+  without dates: +7.9 [+1.6, +15.2], +4.8, +1.6, -1.6; only the first is firm. ICE minus long context: +12.7, +12.7, +11.1 (firm), +4.8 (not). Changing the judge moves at most 3 answers of 63. The script checks its totals against FINAL's own report.
+  ⚑ Both papers said the subset showed no difference; that holds per history, not for long context over the three together.
+- `experiments/final/trace_example.py` → `results/TRACE_EXAMPLE.json`: S4, "Which poet do I admire most?", turn 1175. The meaning search missed the exchange among 102 results; keywords had it sixth, facts first; the reranker put it first of 171.
+
 ## 2026-12-16 — A judge for the second answering model, tested against people (v3, revisions 41 to 43)
 `experiments/final/mini_judge.py` → `logs/final-run-main/mini-judge-test/`, `results/MINI_JUDGE.json`. Five small OpenAI models graded the 220 answers people had graded (327 verdicts, LSREP's
 prompt unchanged), on the free daily allowance (2.5M group, Build tier; nothing paid). Agreement, correct or not: Muse 1.3 90.5%; GPT-4o-mini 80.7; GPT-4.1-mini 78.3; GPT-5.4-mini 84.1; GPT-5.6-luna 88.9; GPT-5.6-terra 90.8.
