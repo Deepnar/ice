@@ -1,23 +1,13 @@
 # Numbers allowed in body.tex outside \R{} — one per line, each with a reason after #
 95%     # interval level, a design constant (every interval in the paper is 95%)
+100%    # the last of the four points of a history, a design constant
 4,000   # ICE setting default at the freeze: context_budget_min
 40,000  # ICE setting default at the freeze: context_budget_max
-20%     # development measurement (docs/ICE_Architecture.md §6.7): the old token estimate's overcount on prose
-1.68    # development measurement (docs/ICE_Architecture.md §6.7): the old estimate's undercount factor on ICE's stamped format
+0.6     # a model size (the 0.6B embedding and reranking models)
+0.10    # external, cited: BEAM's paper, Table 1, long context, lowest
+0.28    # external, cited: BEAM's paper, Table 1, long context, highest
 3.5     # a model name (NVIDIA Nemotron 3.5 Lightning, the local answering model)
 1.2     # a model name (Muse Spark 1.2, the answering model of record)
-2,000   # the 2K memory-budget preset, a design constant
-1,540   # external, cited: LoCoMo's question count in categories 1-4 (a design constant)
 1.3     # a model name (Muse Spark 1.3, the judge of record)
-27,000  # rounded: the full-budget prompt size, exact keys in tab:lsrep-main
-6,400   # rounded from c2k-syn-tok-ice2k
-6,800   # rounded from c2k-priv-tok-ice2k
-5,200   # rounded from tok-priv-graphiti / tok-syn-graphiti (the memory systems smallest prompts)
-36,200  # rounded from tok-priv-amem (the memory systems largest prompts)
 4.1     # a model name (GPT-4.1-mini)
-55.4    # external, cited (rasmussen2025zep Table 2): full context, GPT-4o-mini
-72.4    # external, cited (yehia2026mempp Table 3): Mem^g++, GPT-4o-mini
-30,000  # illustrative window size in an argument, not a result
-7%     # ratio of the harness's token counter to the provider's (docs/PROVENANCE 2026-12-03), measured 1.02-1.07
-5,000   # rounded from tok-syn-mem0 / tok-syn-graphiti and their private counterparts
-2,000   # revision 29's memory cap, a design constant
+2,000   # the 2K memory budget, a design constant

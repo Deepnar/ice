@@ -122,6 +122,7 @@ def numbers(n, j):
         n.put(f"ds-{h.lower()}-tokens", f"{round(m['tokens'] / 1000)}K", "real_people/MANIFEST.json")
         n.int(f"ds-{h.lower()}-days", m["days"], "real_people/MANIFEST.json")
     n.int("ds-six-turns", sum(m["pairs"] for m in manifest.values()), "real_people/MANIFEST.json (sum)")
+    n.put("ds-six-tokens", f"{round(sum(m['tokens'] for m in manifest.values()) / 1000):,}K", "real_people/MANIFEST.json (sum)")
     for k in SUITES:
         for s, r in u[SUITES[k]]["rates"].items():
             n.pct(f"old-{k}-{S[s]}", r["outdated_on_changed"], "UNION.rates")

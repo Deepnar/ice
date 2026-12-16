@@ -2810,6 +2810,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `ds-demand-tokens` | 622K | real_people/MANIFEST.json |
 | `ds-demand-days` | 24 | real_people/MANIFEST.json |
 | `ds-six-turns` | 4,319 | real_people/MANIFEST.json (sum) |
+| `ds-six-tokens` | 4,506K | real_people/MANIFEST.json (sum) |
 | `old-six-ice` | 37.7 | UNION.rates |
 | `tpr-six-ice` | 50,650 | UNION.rates |
 | `old-six-vector` | 27.9 | UNION.rates |
