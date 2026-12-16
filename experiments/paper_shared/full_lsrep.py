@@ -183,6 +183,37 @@ def numbers(n, j):
             n.diff(f"dg-{k}-{b}-diff", t["diff"], src)
             n.interval(f"dg-{k}-{b}-ci", t["ci95"], src)
             n.int(f"dg-{k}-{b}-n", t["questions"], src)
+    lm, src = load("LOCOMO_MEMORY.json"), "LOCOMO_MEMORY"                     # why LoCoMo hardly notices a small memory
+    n.put("lm-words", f"{lm['answer_words']:.0f}", src)
+    n.pct("lm-five", lm["answer_words_at_most_five"], src)
+    n.int("lm-evidence", lm["evidence_tokens"]["median"], src)
+    n.int("lm-evidence95", lm["evidence_tokens"]["p95"], src)
+    for s, key in (("ICE", "ice"), ("ICE, 2K", "ice2k")):
+        r = lm[s]
+        for x in ("found", "all_found", "none_found"):
+            n.pct(f"lm-{key}-{x.replace('_', '')}", r[x], src)
+        for k in ("1", "5", "10"):
+            n.pct(f"lm-{key}-top{k}", r["first_in_top"][k], src)
+        for x in ("all", "part", "none"):
+            n.pct(f"lm-{key}-j{x}", r[f"j_{x}"]["j"], src)
+            n.int(f"lm-{key}-j{x}-n", r[f"j_{x}"]["n"], src)
+    pay = load("PAYLOAD.json")                                               # what fills ICE's prompts
+    for k, name in (("six", "six people"), ("priv", "private"), ("syn", "synthetic"), ("all", "all 19 histories"), ("real", "real people (six + private)"),
+                    ("real2k", "real people, 2,000 tokens"), ("syn2k", "synthetic, 2,000 tokens"), ("loco", "LoCoMo"), ("lme", "LongMemEval-S")):
+        r, src = pay[name], "PAYLOAD"
+        n.int(f"py-{k}-tok", r["prompt_tokens"], src)
+        for b, x in (("recent", "recent_turns"), ("memory", "evidence"), ("system", "system_prompt"), ("slots", "slots")):
+            n.int(f"py-{k}-{b}", r["blocks"][x]["tokens"], src)
+            n.pct(f"py-{k}-{b}-share", r["blocks"][x]["share"], src)
+        legs = (r.get("evidence") or {}).get("legs") or {}
+        for leg, v in r["legs"].items():
+            key = leg.replace("+", "")
+            n.int(f"py-{k}-{key}-tok", v["tokens"], src)
+            n.pct(f"py-{k}-{key}-prompt", v["share_of_prompt"], src)
+            n.pct(f"py-{k}-{key}-memory", v["share_of_memory"], src)
+            if leg in legs:
+                n.pct(f"py-{k}-{key}-reach", legs[leg]["reached"], src)
+                n.pct(f"py-{k}-{key}-only", legs[leg]["only_this_leg"], src)
     kd = load("KEY_DATES.json")
     n.int("kd-asks", kd["every ask"]["affected"], "KEY_DATES")
     n.int("kd-registered", kd["the registered run"]["affected"], "KEY_DATES")
@@ -618,6 +649,12 @@ def tables(n):
     rows = [line(NAME[s], [*[marks[k][s] for k in cols], R(f"ef-real-{s}-top10"), R(f"ef-syn-{s}-top10"), R(f"ef-all-{s}-pieces")], s.startswith("ice")) for s in order]
     out["evidence_found"] = grid("lrrrrrrr", r"System & All 19 & Six people & The author's & Synthetic & Real & Synthetic & Pieces (count)", rows,
                                  [r" & \multicolumn{4}{c}{Evidence found (\%)} & \multicolumn{2}{c}{in the top ten pieces (\%)} & \\", r"\cmidrule(lr){2-5}\cmidrule(lr){6-7}"])
+    short = [s for s in order if not s.endswith("2k")]                      # the main text's version: every history, then the same real questions at four points
+    marks = {k: dict(zip(short, best([f"ef-{k}-{s}" for s in short]))) for k in cols} | {p: dict(zip(short, best([f"eq-real-{s}-{p}" for s in short]))) for p in POINTS}
+    rows = [line(NAME[s], [marks[k][s] for k in (*cols, *POINTS)], s == "ice") for s in short]
+    rows += [r"\midrule", line("Questions (count)", [*[R(f"ef-{k}-n") for k in cols], rf"\multicolumn{{4}}{{c}}{{the same {R('ep-real-followed')}}}"])]
+    out["evidence_main"] = grid("@{}lrrrrrrrr@{}", r"System & All 19 & Six people & The author's & Synthetic & " + " & ".join(rf"{p}\%" for p in POINTS), rows,
+                                [r" & \multicolumn{4}{c}{Every question (\% found)} & \multicolumn{4}{c}{Real people, followed (\% found)} \\", r"\cmidrule(lr){2-5}\cmidrule(l){6-9}"])
     per = {h: dict(zip(order, best([f"efh-{h.lower()}-{s}" for s in order]))) for h in SIX}
     tail = {x: dict(zip(order, best([f"ef-six-{s}{x}" for s in order]))) for x in ("", "-whole", "-top10")}
     rows = [line(NAME[s], [*[per[h][s] for h in SIX], *[tail[x][s] for x in tail]], s.startswith("ice")) for s in order]

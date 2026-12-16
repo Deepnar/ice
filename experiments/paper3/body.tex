@@ -87,13 +87,14 @@ before and after its answer changes, and again at \textbf{four points}: the chec
 \textbf{ICE} keeps every exchange, the user's message with its reply, and beside it short dated sentences stating the facts in it. It searches by meaning, by keywords and by facts, reorders what it finds with a reranking model and fills a token budget. \textbf{Plain vector search} stores every
 message, the user's and the assistant's apart, and returns the ones most similar to the question, with ICE's embedding model and up to ICE's budget. \textbf{Long context} gives the newest 256K tokens; the answering model accepts about a million, and the cap is ours, a size many providers offer, so that histories can outgrow it.
 \textbf{Mem0}~\citep{chhikara2025mem0}, \textbf{A-Mem}~\citep{xu2025amem} and \textbf{Graphiti}~\citep{rasmussen2025zep}, the open-source engine behind Zep, write and search their own stores, with the same small local model ICE uses for its own writing, not the larger models of their papers (\cref{app:systems}). ICE and the three memory systems show dates; vector
-search and long context do too, unless a table says otherwise. The prompt is ICE's own (\cref{app:prompts}): it explains ICE's date labels, asks for detail and for the earlier version of a changed fact, and does not say what to do when the memory holds no answer.
+search and long context do too, unless a table says otherwise. \emph{Vector search with dates} is the same search returning the same messages, with the day each was said printed in front of it; without dates the model sees only the text. \emph{2K} always means at most 2,000 tokens of \emph{retrieved memory}, not a prompt of 2,000: on LSREP the recent turns (about \R{py-syn-recent} tokens), the system prompt
+and the question come on top, about \R{c2k-syn-tok-ice2k} tokens in all; on LoCoMo and LongMemEval with GPT-4o-mini the prompt holds the memory and little else (\cref{tab:publicruns} gives whole prompts). The prompt is ICE's own (\cref{app:prompts}): it explains ICE's date labels, asks for detail and for the earlier version of a changed fact, and does not say what to do when the memory holds no answer.
 
 \paragraph{Grading and statistics.}\label{sec:grading}\label{sec:stats}\label{sec:measures} Muse Spark 1.2 answers and Muse Spark 1.3 judges, both at temperature 0 (\cref{tab:models} lists every model). The judge sees the question, the answer, the key and the cited turns, not the system's name, and calls an answer correct, partial or incorrect; an old value
 given as current is incorrect (the prompts are in \cref{app:prompts}, every measure in \cref{tab:measures}). Our score, \textbf{ACC}, is the share of fully correct answers. Answers that could not be graded, \R{ungraded-all-ice}, \R{ungraded-all-vector} and \R{ungraded-all-long} of \R{n-all-all} for ICE, vector search and long context, are left out. Repeats of one question are not
 independent, so intervals are 95\% bootstraps over different questions, each with all its repeats, unless we say otherwise. Differences are taken on questions both systems have graded, so they can differ slightly from the subtraction of two printed scores.
 
-\paragraph{Evidence found.}\label{sec:r-found} Every key cites its turns, so one measure needs no answering model and no judge: the share of cited turns that reached the prompt. We have it for all five systems that retrieve, on all 19 histories (\cref{tab:found}).
+\paragraph{Evidence found.}\label{sec:r-found} Every key cites its turns, so one measure needs no answering model and no judge: the share of cited turns that reached the prompt. We have it for all five systems that retrieve, on all 19 histories and at all four points (\cref{tab:evmain}; by suite and at 2K in \cref{tab:found,tab:evpoints}). It is what we can say about Mem0, A-Mem and Graphiti where their answers were never graded (\cref{sec:notrun}).
 
 \section{What is asked decides who looks better}\label{sec:results}
 \subsection{Whose conversation}\label{sec:r-all}\label{sec:r-kinds}
@@ -143,8 +144,12 @@ later.}\label{fig:points}
 \caption{\Stage{Added} \textbf{Accuracy by how far back the evidence is,} counted to the farthest turn the key cites. Real conversations: \R{bin-real-lt32-n}, \R{bin-real-32to128-n}, \R{bin-real-128to512-n} and \R{bin-real-gt512-n} questions; synthetic: \R{bin-syn-lt32-n}, \R{bin-syn-32to128-n} and \R{bin-syn-128to512-n}, none beyond 512K.}\label{fig:bins}
 \end{figure}
 
-\textbf{The systems that search fade too, less steeply.} Of the evidence for the same questions on the six people, from the first quarter to the end, ICE goes from \R{eq-six-ice-25} to \R{eq-six-ice-100}\% found, vector search from \R{eq-six-vector-25} to \R{eq-six-vector-100}, Mem0 from \R{eq-six-mem0-25} to \R{eq-six-mem0-100}, A-Mem from
-\R{eq-six-amem-25} to \R{eq-six-amem-100} and Graphiti from \R{eq-six-graphiti-25} to \R{eq-six-graphiti-100} (\cref{tab:evpoints}). The more a store holds, the more there is that resembles the question.
+\begin{table}[t]\centering\footnotesize
+\Fit{\input{generated/tables/evidence_main.tex}}
+\caption{\Stage{Exploratory} \textbf{Evidence found by every system that retrieves,} on the same questions for all: the share of the turns a key cites that reached the prompt. Left, all 19 histories; right, the eleven real ones, the first point's questions followed to the end. No model answers or judges, so this is not accuracy.}\label{tab:evmain}
+\end{table}
+\textbf{The systems that search fade too, less steeply.} \Cref{tab:evmain} follows the evidence for one set of questions through the eleven real histories. Every system finds less of it at the end than at the first quarter: the more a store holds, the more there is that resembles the question. It also covers what no score of ours does, Mem0, A-Mem and Graphiti on all 19 histories. On real people
+each of the three brings back about half of the evidence or less.
 
 \subsection{Which benchmark}\label{sec:two}
 \begin{table}[t]\centering\footnotesize
@@ -156,6 +161,10 @@ detail asked for was often no longer in the statement kept from it. A-Mem also r
 
 \textbf{LoCoMo hardly notices how much memory the model is shown.} Cut to 2,000 tokens, an eighth of its usual text there, ICE scores \R{lj-4omini-ice2k} J instead of \R{lj-4omini-ice} with GPT-4o-mini answering, and \R{locomo-j-ice2k} instead of \R{locomo-j-ice} in the set-up of \cref{tab:two} (\cref{tab:publicruns}). The same cut on the original LSREP questions costs ICE \RA{c2k-syn-icedrop-diff} points on the synthetic histories (\R{c2k-syn-icedrop-ci}) and
 \RA{c2k-priv-icedrop-diff} on the author's (\R{c2k-priv-icedrop-ci}), and vector search without dates \RA{c2k-syn-vecdrop-diff} and \RA{c2k-priv-vecdrop-diff}. A test whose whole conversation fits in \R{locomo-tok-long} tokens has little to say about how much a memory should bring back.
+
+The questions are the likely reason. LoCoMo's keys are \R{lm-words} words long in the median, \R{lm-five}\% have five or fewer, and the messages they rest on come to \R{lm-evidence} tokens in the median and fewer than \R{lm-evidence95} for 95\% of questions. Two thousand tokens hold that many times over, \textbf{if the search puts it near the top:} ICE has a cited message among its first ten pieces on \R{lm-ice2k-top10}\% of
+questions at either size. With the whole evidence in the small prompt it scores \R{lm-ice2k-jall} J, with none of it \R{lm-ice2k-jnone}. So at this size LoCoMo tests mainly whether a short fact is found and ranked high. Its authors present it as a test of recall, with answers taken from the conversation's own words where possible~\citep{maharana2024locomo}, and already saw the gain from retrieval shrink as more was
+retrieved. That is a fair aim, but it makes LoCoMo a test of finding and ranking, not of how much to show.
 
 The last columns show what asking once leaves out. Of the answers Graphiti had right on the synthetic histories, \R{lost-syn-graphiti}\% were wrong when the same question came back, against \R{lost-syn-vector}\% for vector search. A system can hold a fact at one checkpoint and lose it by the next, and a single ask sees only one side.
 
@@ -779,17 +788,7 @@ each.}\label{tab:pitfalls}
 
 \section{Terms}\label{app:terms}
 \begin{table}[H]\centering\small
-\begin{tabular}{@{}L{3.4cm}L{11.6cm}@{}}\toprule
-Term & Meaning here\\\midrule
-Answering model, judge \emph{of record} & the one model whose answers, and the one judge whose verdicts, every number rests on unless the text names another\\
-Registered, added, exploratory & when a result was planned: \cref{sec:prereg}\\
-Flag & a claim the claim check calls invented\\
-Frame & everything in a prompt that is not memory: the system prompt, the recent turns and the question\\
-Memory budget & the number of tokens of retrieved memory a prompt may hold; the frame comes on top of it\\
-Pair & one question answered under two conditions and compared\\
-Revision & a dated change to the pre-registration (\cref{tab:revisions})\\
-Suite & the synthetic histories S1--S7 and S9 together, or the author's five histories together, or the six people's\\\bottomrule
-\end{tabular}
+\input{../paper_shared/terms.tex}
 \caption{Terms used in the tables and the released files. The histories are in
 \cref{tab:histories} and the measures in \cref{tab:measures}.}
 \end{table}
