@@ -10292,6 +10292,30 @@ No model call; saved prompts, answers and grades only. Exploratory. Prompted by 
   People against the judge, weighted to the suites' mix of answers: 85.0 % (90.5 % on the stratified sample); the author gave 218 of 327 verdicts. LongMemEval, ICE minus dated vector: −6.0 [−13, +1], at 2K −11.1 [−21.2, −2.0] (n 99).
 - `breakdowns.building`: WORLD's ledger was in the development records after all (8,513 facts, 6,927 agreed); questions dropped in review now count only those the code had passed.
 
+## 2026-12-17 — Plain search by messages, windows and whole exchanges, with and without ICE's reranker (v3, Added)
+
+`search_unit.py`, stages `search-unit-<h>` and `search-rerank-<h>`, finished 17 Dec 20:59; report
+`experiments/final/results/SEARCH_UNIT.{json,md}`. The same encoder, questions and budgets as the saved reads; found
+evidence only, nothing answered. Two measures: cited turns reached, and the key's quoted words present in the prompt.
+Reranked on the real histories only, not the synthetic ones; windows are not reranked.
+
+**Real histories, 11, 1,924 questions, ICE's own budget (turns / quoted words; ICE minus it in words):**
+ICE 89.2 / 80.9 · messages 71.4 / 55.8 · messages reranked 71.2 / 59.5 (+21.5 [+17.6, +25.2]) · 400-word windows
+81.2 / 59.0 · exchanges 54.8 / 59.6 · **exchanges reranked 71.8 / 75.9 (+5.0 [+2.3, +7.9])**; in turns ICE is
++17.4 [+14.6, +20.2] ahead of it.
+
+- **Keeping the reply with its question AND reranking closes most of the gap in words** (four fifths: 55.8 to 75.9 of
+  80.9); either alone closes 15%. The six people 77.3 against 81.0 (+3.7 [+0.3, +7.2]); the author's 73.4 against
+  80.8 (+7.4 [+2.4, +12.4]).
+- **The assistant's words:** messages 43.7, exchanges reranked 74.1, ICE 80.7 (+6.6 [+2.7, +10.8]). The user's words:
+  77.8 against 82.3 (+4.5 [-0.5, +9.4]).
+- **At 2,000 tokens** ICE stays further ahead of reranked exchanges (47.6 against 37.3, +10.3 [+7.1, +13.6]), but for the
+  user's own words short pieces beat ICE: messages reranked 61.3 against 46.4 (-14.8 [-22.8, -7.0]).
+- **Synthetic, 8, 2,286 questions (turns only):** ICE 94.7, messages 97.8, exchanges 95.7; plain messages are ahead
+  (-3.0 [-4.4, -1.8]).
+- **Limits:** found evidence, not right answers; "quoted words there" counts a shortened copy as missing. The reranker is ICE's own.
+  Reranked messages fill less of the budget (six people: 23,351 tokens against about 29,000), so their row is a little low.
+
 ## 2026-12-17 — Paper 2 after a cold review: how ICE reads, and what its reranker is worth (v3)
 No model call; saved reads and grades only. Exploratory. `experiments/final/ice_read.py` → `results/ICE_READ.json`.
 - **Time before an answer, never reported before:** ICE's whole read took a median of 6.6 s on synthetic histories, 18.9 s on the maintainer's and 45.8 s on the six people's (history medians 3.5 to 80.8 s), one RTX 5090 laptop GPU, other jobs beside it at times. The reranker alone reads 11 to 21 pieces a second there (four samples of 128).
