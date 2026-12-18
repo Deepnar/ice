@@ -10292,6 +10292,32 @@ No model call; saved prompts, answers and grades only. Exploratory. Prompted by 
   People against the judge, weighted to the suites' mix of answers: 85.0 % (90.5 % on the stratified sample); the author gave 218 of 327 verdicts. LongMemEval, ICE minus dated vector: −6.0 [−13, +1], at 2K −11.1 [−21.2, −2.0] (n 99).
 - `breakdowns.building`: WORLD's ledger was in the development records after all (8,513 facts, 6,927 agreed); questions dropped in review now count only those the code had passed.
 
+## 2026-12-18 — ICE's simpler versions on the six people: evidence found (v3, Added; run 21)
+
+`parts_real.py`, stages `parts-real-<h>`, 17 Dec 21:02 to 18 Dec 20:39 (stopped once at 00:30 in CIRCUIT and
+resumed; every unit present). 380 questions, each different question once at its last point; each version fills
+the budget ICE sets itself (about 31,000 tokens). Whole ICE and plain vector are the saved FINAL reads.
+Report `experiments/final/results/PARTS_REAL.{json,md}`. Evidence found, nothing answered.
+
+| version | found | in its first ten pieces | in its first 2,000 tokens |
+|---|---|---|---|
+| whole ICE | 85.5 | 51.9 | 43.3 |
+| meaning alone | 70.1 | 54.4 | 40.6 |
+| meaning + keywords | 52.4 | 35.3 | 14.0 |
+| **meaning + keywords + reranker** | **82.5** (-2.9 [-5.4, -0.7]) | **61.4** (+9.5 [+6.0, +13.1]) | 41.0 (-2.3 [-6.0, +1.7]) |
+| whole ICE without its reranker | 57.0 | 29.6 | 27.9 |
+| plain vector search, messages (dated) | 64.0 | 28.0 | 29.8 |
+
+- **Two searches and the reranker come within 3 points of whole ICE** in what reaches the prompt, and put more of it
+  at the top. The rest of ICE (facts, the fetch rule, fading, time search, standing notes) adds 2.9 points, firm and small.
+- **Adding keyword search WITHOUT the reranker makes it worse** (70.1 to 52.4): fusion puts first the long exchanges
+  both searches find, so a piece's median size doubles (528 to 1,083 tokens) and half as many fit (47 to 22). The
+  reranker repairs it (median 561 tokens, 39 pieces). The same in whole ICE: without its reranker 57.0.
+- Per person, simple against whole: NOVEL -4.3, STUDENT -9.1 (partly Arabic), DEMAND +1.3, STORY -4.5, CIRCUIT +1.2,
+  VIDEO -3.3. The user's words: 79.0 against 78.3; the assistant's: 84.0 against 88.3 (-4.4 [-7.8, -1.2]).
+- Agrees with S9's answered parts test (+ reranker 91.5, whole 90.3, not firm), now on real chats, as found evidence.
+- **Limits:** found evidence, not right answers; one reranker (ICE's own); fixed order of adding parts.
+
 ## 2026-12-17 — Plain search by messages, windows and whole exchanges, with and without ICE's reranker (v3, Added)
 
 `search_unit.py`, stages `search-unit-<h>` and `search-rerank-<h>`, finished 17 Dec 20:59; report
