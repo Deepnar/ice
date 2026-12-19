@@ -95,6 +95,9 @@ def report():
             row[NAMES[cond]] = round(100 * sum(mine.values()) / len(mine), 1) if mine else None
             if who != "muse":
                 row[f"{NAMES[cond]}_minus_muse"] = paired(mine, {k: v for k, v in every["muse"].items() if k.startswith(cond + "|")}, rng)
+        ice = {k.split("|", 1)[1]: v for k, v in verdicts.items() if k.startswith("full_default|")}
+        vec = {k.split("|", 1)[1]: v for k, v in verdicts.items() if k.startswith("bare_dated|")}
+        row["ice_minus_vector"] = paired(ice, vec, rng)          # the gap the paper measures: does this reader keep Muse's?
         if who != "muse":
             row.update(tokens(who), cost_usd=round(spend().get(R.MODELS[who], 0.0), 4), family=R.FAMILY[who], model=R.MODELS[who])
         res[who] = row
@@ -104,12 +107,13 @@ def report():
     lines = ["# Cheap answerers on 100 of the six people's asks (Z4, exploratory; judge gpt56terra)", "",
              "Written by `experiments/final/cheap_test.py`; do not edit by hand. The same prompts Muse 1.2 answered in FINAL (ICE and dated "
              "vector search, full budget). Share graded correct.", "",
-             "| answerer | graded | ICE | vector | ICE minus Muse | vector minus Muse | tokens in / out | cost |", "|---|---|---|---|---|---|---|---|"]
+             "| answerer | graded | ICE | vector | ICE minus vector | ICE minus Muse | vector minus Muse | tokens in / out | cost |",
+             "|---|---|---|---|---|---|---|---|---|"]
     for who, r in res.items():
         cost = "" if who == "muse" else f"${r['cost_usd']:.3f}"
         toks = "" if who == "muse" else f"{r['input_tokens']:,} / {r['output_tokens']:,}"
         lines.append(f"| {'Muse 1.2 (FINAL)' if who == 'muse' else r['model']} | {r['graded']} | {r['ICE']} | {r['vector']} | "
-                     f"{fmt(r.get('ICE_minus_muse'))} | {fmt(r.get('vector_minus_muse'))} | {toks} | {cost} |")
+                     f"{fmt(r.get('ice_minus_vector'))} | {fmt(r.get('ICE_minus_muse'))} | {fmt(r.get('vector_minus_muse'))} | {toks} | {cost} |")
     OUT.with_suffix(".md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
