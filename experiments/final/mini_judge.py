@@ -68,6 +68,18 @@ def judge(role, rows):
     return out, pending
 
 
+def _saved_only(role):
+    """Round 3's report from the verdicts already saved: a judge whose reply was cut is not asked again (it costs and is cut
+    the same way); those answers are reported as `unfinished`, the judge's failures, not hidden."""
+    from experiments.z2 import profiles
+
+    class _NoCall:
+        def generate(self, *a, **k):
+            raise RuntimeError(f"{role}: saved verdicts only (ICE_MINI_JUDGE_SAVED_ONLY)")
+    globals()["generator"] = lambda r: _NoCall()
+    profiles.generator = globals()["generator"]
+
+
 def agreement(rows, verdicts):
     """Share of human verdicts the judge matches (correct or not), with Muse's on the same ones; answers resampled."""
     rows = [(CORRECT(verdicts[(h, k)]), CORRECT(muse), [CORRECT(g) for g in people]) for h, k, _, muse, people in rows if (h, k) in verdicts]
@@ -126,15 +138,19 @@ def main(number):
     rows = sample()
     if number == 3:
         rows = [r for r in rows if r[0] not in H.PRIVATE]
-    by_role, pending = {}, 0
+    by_role, pending, unfinished = {}, 0, {}
     for role in ROUNDS[number]:
+        if number == 3 and os.environ.get("ICE_MINI_JUDGE_SAVED_ONLY"):
+            _saved_only(role)
         by_role[role], p = judge(role, rows)
         pending += p
+        unfinished[role] = p
     res = dict(report(rows, by_role), pending=pending)
     print(json.dumps(res, indent=1))
-    if pending:
+    if pending and not (number == 3 and os.environ.get("ICE_MINI_JUDGE_SAVED_ONLY")):
         return 3
     if number == 3:
+        res["unfinished"] = unfinished          # answers a judge left without a verdict (reply cut by its output cap): its failures
         muse = {(h, k): m for h, k, _, m, _ in rows}
         CHEAP_RESULT.write_text(json.dumps(dict(sample=len(rows), note="synthetic + six people only (the author's left out)",
                                                 margin_points=100 * MARGIN, round=res,
