@@ -3369,3 +3369,16 @@ number looked plausible; only two runs side by side showed it.
 **Rule.** Anything that feeds a seeded resample or a sign-flip test iterates in a fixed order: `sorted(...)` around every set. Prove it the
 cheap way, by running the report under two `PYTHONHASHSEED` values and comparing the outputs byte for byte.
 
+
+### 185. A version named "meaning alone" had the reranker on
+
+**What happened (2026-12-19).** The parts runs on the six people, LoCoMo and LongMemEval named the build-up's first version `warm_vector`
+"meaning alone", and paper 2's draft read the next step (`add_1_bm25`) as "keyword search added". A cold reviewer asked for the missing
+"meaning + reranker" row. It was there: `warm_vector` is the seed_v3 arm `vector_only`, which switches the other legs off and leaves the
+reranking model ON (saved units: ranked scores about 3 to 5.6, the reranker's scale; `add_1_bm25` has fused scores about 0.03). The
+build-up's group order puts the reranker second, so `add_1_bm25` adds keyword search AND switches the reranker off. S9's own table had
+the right label ("search by meaning, reranked") all along; the new scripts, PROVENANCE 18-19 Dec, DEV_EVIDENCE's first step and the draft
+did not. The development finding "keyword search +10.4 on WORLD" is the same two-change step.
+
+**Rule.** Name a version from what its read actually ran (the saved unit's scores and legs), not from its condition name or its place in
+an order. A build-up step that changes two switches is reported as both.

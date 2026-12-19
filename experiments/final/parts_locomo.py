@@ -2,8 +2,8 @@
 
 The same versions and measures as parts_real.py (the six people), on LoCoMo's saved stores (FINAL's LoCoMo replays):
 
-  warm_vector     ICE's search by meaning over its own stored exchanges, alone
-  add_1_bm25      and search by keywords
+  warm_vector     ICE's search by meaning over its own stored exchanges, ordered by the reranking model (arm vector_only: the other legs off, reranker on; TRAPS 185)
+  add_1_bm25      and search by keywords, fused, with the reranking model OFF (group 2 of the build-up order)
   add_2_rerank    and the reranking model: two searches and a reranker. No facts, no fetch rule, no fading, no time search, no standing notes
   live_loo_rerank the whole system as tested, without its reranking model (which also loses the rescue of held-back questions, TRAPS #183)
   live_loo_rerank_fetch  the same with memory always fetched, read only where live_loo_rerank came back empty and on a few others
@@ -39,7 +39,7 @@ from experiments.final.parts_real import FIX, VERSIONS, first_tokens, fix_check,
 CONVERSATIONS = ("conv-26", "conv-30", "conv-41", "conv-42", "conv-43", "conv-44", "conv-47", "conv-48", "conv-49", "conv-50")
 MEASURES = ("found", "top10", "first2k")
 WHOLE, SMALL, PLAIN = "full_default", "full_b2000", "bare_vector"
-NAMES = {WHOLE: "ICE, whole", "warm_vector": "meaning alone", "add_1_bm25": "meaning + keywords", "add_2_rerank": "meaning + keywords + reranker",
+NAMES = {WHOLE: "ICE, whole", "warm_vector": "meaning, reranked", "add_1_bm25": "meaning + keywords, not reranked", "add_2_rerank": "meaning + keywords + reranker",
          "live_loo_rerank": "ICE without its reranker (and so without its rescue)", FIX: "ICE without its reranker, memory always fetched", SMALL: "ICE, whole, its own 2K reads", PLAIN: "plain vector search (messages, undated)"}
 SAVED = (WHOLE, SMALL, PLAIN)
 

@@ -10336,6 +10336,15 @@ ICE 2K 92.0 / 58.6, A-Mem 77.1 / 31.3, Mem0 85.6 / 35.1, Graphiti 67.1 / 28.2.
   multi-hop (263) is where the three lose most: ICE 2K 68.8, A-Mem 57.4, Mem0 46.8, Graphiti 36.9 (single-hop, 833: 97.0 / 89.7 /
   85.6 / 79.6). These measure only what was returned, so they are the same in every LoCoMo answer setup.
 
+## 2026-12-19 — CORRECTION: "meaning alone" was reranked (v3; TRAPS 185)
+The build-up's first version `warm_vector` (run 21, run 22, the S9 parts test, and Z2's development build-up) is ICE's meaning search
+ORDERED BY THE RERANKING MODEL (arm `vector_only`: other legs off, reranker on; saved units carry reranker scores). Its next step
+`add_1_bm25` adds keyword search and switches the reranker off. Labels fixed in parts_real/parts_lme/parts_locomo ("meaning, reranked";
+"meaning + keywords, not reranked") and dev_evidence (first step "keyword search in, reranker off"; keys dv-*-add-keywordsearchinrerankeroff).
+No number changes. What changes: the entries below that say "meaning alone", "adding keyword search without the reranker makes it worse"
+and "keyword search +10.4 on WORLD" read as "one reranked search vs two searches fused without the reranker". A meaning search with no
+reranker was never run in any build-up.
+
 ## 2026-12-19 — ICE's parts on LoCoMo and LongMemEval, the reranker fix, intervals made order-proof, development recomputed (v3, Added)
 
 **Runs** (`logs/run-commands/22-parts-more.sh`, runner lane `parts_locomo`, 19 Dec 13:44 to 17:10; every stage done, no failures).

@@ -37,7 +37,7 @@ from experiments.z2.retest_coverage import read as coverage_read  # noqa: E402
 LOGS = ROOT / "logs"
 FIXPASS = ROOT.parent / "ice-worktrees" / "fix-pass" / "logs"                 # where Z3 judging, R2 and R7 ran
 HISTORIES = ("B", "C")
-STEPS = (("add_1_bm25", "warm_vector", "keyword search"), ("add_2_rerank", "add_1_bm25", "reranker"),
+STEPS = (("add_1_bm25", "warm_vector", "keyword search in, reranker off"), ("add_2_rerank", "add_1_bm25", "reranker"),   # warm_vector is reranked (TRAPS 185)
          ("add_3_codex", "add_2_rerank", "facts"), ("add_4_summaries", "add_3_codex", "turn summaries"),
          ("add_5_notes", "add_4_summaries", "conversation notes"), ("add_6_procedural", "add_5_notes", "procedures"),
          ("add_7_gate", "add_6_procedural", "source check (fault, fixed later)"), ("add_8_clusters", "add_7_gate", "clusters"),

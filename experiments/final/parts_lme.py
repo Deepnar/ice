@@ -47,7 +47,7 @@ READ = (*VERSIONS, FIX)
 MEASURES = ("found", "top10", "first2k")
 WHOLE, SMALL, PLAIN = "full", "full_b2000", "bare_vector"
 SAVED = {WHOLE: J.LME_FINAL, SMALL: J.REREAD["b2000"], PLAIN: J.LME_FINAL}
-NAMES = {WHOLE: "ICE, whole", "warm_vector": "meaning alone", "add_1_bm25": "meaning + keywords", "add_2_rerank": "meaning + keywords + reranker",
+NAMES = {WHOLE: "ICE, whole", "warm_vector": "meaning, reranked", "add_1_bm25": "meaning + keywords, not reranked", "add_2_rerank": "meaning + keywords + reranker",
          "live_loo_rerank": "ICE without its reranker (and so without its rescue)", FIX: "ICE without its reranker, memory always fetched",
          SMALL: "ICE, whole, its own 2K reads", PLAIN: "plain vector search"}
 

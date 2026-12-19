@@ -8,7 +8,7 @@ Per-point score agrees with the fixed judge on 208 of 230 checked answers; a tru
 
 | part added (fixed order) | per point | judge's correct |
 |---|---|---|
-| keyword search | +10.4 [+2.2, +18.6] | +6.4 [-2.4, +14.7] |
+| keyword search in, reranker off | +10.4 [+2.2, +18.6] | +6.4 [-2.4, +14.7] |
 | reranker | +5.2 [-0.6, +11.4] | +1.2 [-5.7, +8.8] |
 | facts | +0.0 [-4.4, +4.7] | -2.3 [-7.4, +2.8] |
 | turn summaries | -5.8 [-12.0, +0.0] | -2.3 [-9.4, +4.4] |
@@ -65,7 +65,7 @@ Per-point score agrees with the fixed judge on 48 of 52 checked answers; a true 
 
 | part added (fixed order) | per point | judge's correct |
 |---|---|---|
-| keyword search | -5.4 [-16.2, +4.4] | -2.7 [-11.0, +4.7] |
+| keyword search in, reranker off | -5.4 [-16.2, +4.4] | -2.7 [-11.0, +4.7] |
 | reranker | +4.0 [-6.9, +15.3] | +5.4 [-2.8, +14.1] |
 | facts | -5.3 [-11.2, -1.3] | -1.3 [-9.7, +5.6] |
 | turn summaries | +6.7 [-1.4, +15.1] | +5.3 [-4.0, +15.7] |

@@ -2,8 +2,8 @@
 
 The parts test of the papers is on one synthetic history (parts.py, S9). Here the versions build up on the six people's saved stores:
 
-  warm_vector     ICE's search by meaning over its own stored exchanges, alone
-  add_1_bm25      and search by keywords
+  warm_vector     ICE's search by meaning over its own stored exchanges, ordered by the reranking model (arm vector_only: the other legs off, reranker on; TRAPS 185)
+  add_1_bm25      and search by keywords, fused, with the reranking model OFF (group 2 of the build-up order)
   add_2_rerank    and the reranking model: two searches and a reranker. No facts, no fetch rule, no fading, no time search, no standing notes
   live_loo_rerank the whole system as tested, without its reranking model (which also loses the rescue of held-back questions, TRAPS #183)
   live_loo_rerank_fetch  the same with memory always fetched: the reranker's ranking alone. Read only where live_loo_rerank came back
@@ -38,7 +38,7 @@ VERSIONS = ("warm_vector", "add_1_bm25", "add_2_rerank", "live_loo_rerank")
 MEASURES = ("found", "top10", "first2k")
 FIX, LOO, CHECKS = "live_loo_rerank_fetch", "live_loo_rerank", 3
 WHOLE, PLAIN = "full_default", "bare_dated"
-NAMES = {WHOLE: "ICE, whole", "warm_vector": "meaning alone", "add_1_bm25": "meaning + keywords", "add_2_rerank": "meaning + keywords + reranker",
+NAMES = {WHOLE: "ICE, whole", "warm_vector": "meaning, reranked", "add_1_bm25": "meaning + keywords, not reranked", "add_2_rerank": "meaning + keywords + reranker",
          "live_loo_rerank": "ICE without its reranker (and so without its rescue)", FIX: "ICE without its reranker, memory always fetched", PLAIN: "plain vector search (messages)"}
 
 

@@ -9,8 +9,8 @@ Memory always fetched, where ICE fetched it anyway: 30 of 30 reads identical to 
 | version | evidence found (%) | in ten pieces (%) | in 2,000 tokens (%) | memory tokens | found, minus whole ICE | ten pieces, minus whole ICE | 2,000 tokens, minus whole ICE |
 |---|---|---|---|---|---|---|---|
 | ICE, whole | 92.9 | 83.5 | 86.4 | 16,946 | — | — | — |
-| meaning alone | 82.1 | 76.2 | 78.0 | 10,432 | -10.8 [-12.2, -9.3] | -7.3 [-8.7, -6.0] | -8.3 [-9.7, -7.0] |
-| meaning + keywords | 93.5 | 46.9 | 55.7 | 16,517 | +0.7 [-0.0, +1.4] | -36.6 [-38.9, -34.3] | -30.6 [-32.9, -28.5] |
+| meaning, reranked | 82.1 | 76.2 | 78.0 | 10,432 | -10.8 [-12.2, -9.3] | -7.3 [-8.7, -6.0] | -8.3 [-9.7, -7.0] |
+| meaning + keywords, not reranked | 93.5 | 46.9 | 55.7 | 16,517 | +0.7 [-0.0, +1.4] | -36.6 [-38.9, -34.3] | -30.6 [-32.9, -28.5] |
 | meaning + keywords + reranker | 93.5 | 84.4 | 86.9 | 16,517 | +0.7 [-0.0, +1.4] | +0.9 [+0.3, +1.5] | +0.6 [-0.0, +1.3] |
 | ICE without its reranker (and so without its rescue) | 51.3 | 26.7 | 30.3 | 9,481 | -41.6 [-44.0, -39.1] | -56.8 [-59.1, -54.4] | -56.0 [-58.3, -53.6] |
 | ICE without its reranker, memory always fetched | 94.3 | 45.6 | 53.9 | 17,218 | +1.4 [+0.9, +2.0] | -37.9 [-40.2, -35.5] | -32.5 [-34.7, -30.3] |
@@ -22,8 +22,8 @@ Memory always fetched, where ICE fetched it anyway: 30 of 30 reads identical to 
 | version | evidence found (%) | in ten pieces (%) | in 2,000 tokens (%) | memory tokens | found, minus whole ICE | ten pieces, minus whole ICE | 2,000 tokens, minus whole ICE |
 |---|---|---|---|---|---|---|---|
 | ICE, whole | 91.6 | 67.1 | 74.1 | 16,823 | — | — | — |
-| meaning alone | 74.4 | 58.8 | 63.6 | 10,295 | -17.2 [-20.2, -14.3] | -8.3 [-11.2, -5.9] | -10.5 [-13.5, -7.9] |
-| meaning + keywords | 92.0 | 33.4 | 41.1 | 16,539 | +0.4 [-0.9, +2.0] | -33.6 [-38.5, -29.1] | -33.0 [-37.9, -28.3] |
+| meaning, reranked | 74.4 | 58.8 | 63.6 | 10,295 | -17.2 [-20.2, -14.3] | -8.3 [-11.2, -5.9] | -10.5 [-13.5, -7.9] |
+| meaning + keywords, not reranked | 92.0 | 33.4 | 41.1 | 16,539 | +0.4 [-0.9, +2.0] | -33.6 [-38.5, -29.1] | -33.0 [-37.9, -28.3] |
 | meaning + keywords + reranker | 92.0 | 67.8 | 74.1 | 16,539 | +0.4 [-0.9, +2.0] | +0.7 [-0.1, +1.6] | +0.0 [-0.9, +1.1] |
 | ICE without its reranker (and so without its rescue) | 37.8 | 15.5 | 18.8 | 7,062 | -53.8 [-59.2, -48.3] | -51.6 [-56.5, -46.8] | -55.3 [-60.2, -50.4] |
 | ICE without its reranker, memory always fetched | 93.4 | 31.0 | 40.0 | 17,169 | +1.8 [+0.4, +3.5] | -36.0 [-40.8, -31.4] | -34.1 [-38.9, -29.3] |
@@ -35,8 +35,8 @@ Memory always fetched, where ICE fetched it anyway: 30 of 30 reads identical to 
 | version | evidence found (%) | in ten pieces (%) | in 2,000 tokens (%) | memory tokens | found, minus whole ICE | ten pieces, minus whole ICE | 2,000 tokens, minus whole ICE |
 |---|---|---|---|---|---|---|---|
 | ICE, whole | 72.0 | 47.5 | 54.5 | 15,580 | — | — | — |
-| meaning alone | 59.9 | 43.8 | 48.6 | 8,873 | -12.2 [-18.1, -7.0] | -3.7 [-8.9, +0.9] | -5.9 [-11.1, -1.5] |
-| meaning + keywords | 81.7 | 20.2 | 30.5 | 16,696 | +9.7 [+3.9, +16.5] | -27.3 [-37.3, -17.5] | -24.0 [-33.8, -14.0] |
+| meaning, reranked | 59.9 | 43.8 | 48.6 | 8,873 | -12.2 [-18.1, -7.0] | -3.7 [-8.9, +0.9] | -5.9 [-11.1, -1.5] |
+| meaning + keywords, not reranked | 81.7 | 20.2 | 30.5 | 16,696 | +9.7 [+3.9, +16.5] | -27.3 [-37.3, -17.5] | -24.0 [-33.8, -14.0] |
 | meaning + keywords + reranker | 81.7 | 54.0 | 61.8 | 16,696 | +9.7 [+3.9, +16.5] | +6.6 [+2.3, +11.3] | +7.3 [+2.2, +12.9] |
 | ICE without its reranker (and so without its rescue) | 21.9 | 9.0 | 9.6 | 4,695 | -50.1 [-60.0, -40.6] | -38.5 [-47.9, -29.4] | -44.9 [-54.4, -35.7] |
 | ICE without its reranker, memory always fetched | 82.1 | 23.3 | 32.9 | 17,423 | +10.1 [+4.5, +16.9] | -24.2 [-34.3, -14.3] | -21.6 [-31.1, -12.0] |
@@ -48,8 +48,8 @@ Memory always fetched, where ICE fetched it anyway: 30 of 30 reads identical to 
 | version | evidence found (%) | in ten pieces (%) | in 2,000 tokens (%) | memory tokens | found, minus whole ICE | ten pieces, minus whole ICE | 2,000 tokens, minus whole ICE |
 |---|---|---|---|---|---|---|---|
 | ICE, whole | 95.9 | 91.6 | 93.4 | 17,337 | — | — | — |
-| meaning alone | 86.8 | 84.2 | 85.2 | 10,749 | -9.1 [-11.1, -7.3] | -7.4 [-9.4, -5.7] | -8.2 [-10.0, -6.4] |
-| meaning + keywords | 95.6 | 52.0 | 61.1 | 16,619 | -0.4 [-0.8, +0.0] | -39.7 [-43.2, -36.2] | -32.3 [-35.6, -29.2] |
+| meaning, reranked | 86.8 | 84.2 | 85.2 | 10,749 | -9.1 [-11.1, -7.3] | -7.4 [-9.4, -5.7] | -8.2 [-10.0, -6.4] |
+| meaning + keywords, not reranked | 95.6 | 52.0 | 61.1 | 16,619 | -0.4 [-0.8, +0.0] | -39.7 [-43.2, -36.2] | -32.3 [-35.6, -29.2] |
 | meaning + keywords + reranker | 95.6 | 91.9 | 93.2 | 16,619 | -0.4 [-0.8, +0.0] | +0.2 [-0.2, +0.7] | -0.1 [-0.6, +0.2] |
 | ICE without its reranker (and so without its rescue) | 54.0 | 29.8 | 33.4 | 9,992 | -41.9 [-45.2, -38.8] | -61.9 [-65.3, -58.6] | -59.9 [-63.2, -56.8] |
 | ICE without its reranker, memory always fetched | 95.9 | 50.4 | 58.5 | 17,337 | +0.0 [+0.0, +0.0] | -41.2 [-44.6, -37.8] | -34.9 [-38.2, -31.5] |
@@ -61,8 +61,8 @@ Memory always fetched, where ICE fetched it anyway: 30 of 30 reads identical to 
 | version | evidence found (%) | in ten pieces (%) | in 2,000 tokens (%) | memory tokens | found, minus whole ICE | ten pieces, minus whole ICE | 2,000 tokens, minus whole ICE |
 |---|---|---|---|---|---|---|---|
 | ICE, whole | 91.8 | 86.6 | 87.5 | 16,405 | — | — | — |
-| meaning alone | 82.8 | 79.6 | 80.1 | 10,153 | -9.0 [-12.1, -6.1] | -7.0 [-9.7, -4.4] | -7.4 [-10.5, -4.7] |
-| meaning + keywords | 92.9 | 52.7 | 61.7 | 16,180 | +1.1 [-0.9, +3.4] | -34.0 [-39.2, -28.6] | -25.9 [-31.1, -20.8] |
+| meaning, reranked | 82.8 | 79.6 | 80.1 | 10,153 | -9.0 [-12.1, -6.1] | -7.0 [-9.7, -4.4] | -7.4 [-10.5, -4.7] |
+| meaning + keywords, not reranked | 92.9 | 52.7 | 61.7 | 16,180 | +1.1 [-0.9, +3.4] | -34.0 [-39.2, -28.6] | -25.9 [-31.1, -20.8] |
 | meaning + keywords + reranker | 92.9 | 87.8 | 88.7 | 16,180 | +1.1 [-0.9, +3.4] | +1.1 [-0.9, +3.2] | +1.1 [-0.9, +3.2] |
 | ICE without its reranker (and so without its rescue) | 64.1 | 33.7 | 38.2 | 11,603 | -27.7 [-32.6, -22.9] | -53.0 [-58.7, -47.5] | -49.4 [-55.1, -43.9] |
 | ICE without its reranker, memory always fetched | 94.3 | 51.9 | 59.9 | 16,891 | +2.5 [+0.9, +4.4] | -34.7 [-40.1, -29.4] | -27.7 [-33.1, -22.3] |
