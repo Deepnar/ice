@@ -35,12 +35,14 @@ ENV_FILE = ROOT / ".env.openrouter"
 LEDGER = ROOT / "logs" / "openrouter-spend.json"
 # role -> OpenRouter model id (the maintainer's screenshots, 20 Dec 2026)
 MODELS = {"or-qwen37flash": "qwen/qwen3.7-flash", "or-hy4flash": "tencent/hy4-flash", "or-qwen4a3b": "qwen/qwen4-35b-a3b",
-          "or-glm53flash": "z-ai/glm-5.3-flash"}   # judge candidate only (maintainer, 20 Dec)
-FAMILY = {"or-qwen37flash": "qwen", "or-hy4flash": "tencent", "or-qwen4a3b": "qwen", "or-glm53flash": "zai"}
+          "or-glm53flash": "z-ai/glm-5.3-flash", "or-qwen4a3b-nothink": "qwen/qwen4-35b-a3b"}   # judge candidate only (maintainer, 20 Dec)
+FAMILY = {"or-qwen37flash": "qwen", "or-hy4flash": "tencent", "or-qwen4a3b": "qwen", "or-glm53flash": "zai", "or-qwen4a3b-nothink": "qwen"}
 # USD per 1M tokens, (prompt, completion): the dearest provider allowed. Listed 20 Dec: Qwen3.7 Flash 0.03/0.13 (US region
 # 0.0345/0.1495); Hy4 flash 0.035/0.1405 (Fireworks Spot) to 0.07/0.281; Qwen4 35B A3B 0.02-0.06/0.15-0.36 (the 0.12/0.72 "Fast" tier excluded).
 # GLM 5.3 Flash 20 Dec: from 0.042/0.184; Hyperbolic 0.064/0.218, Cohere 0.074/0.24, Pearl 0.07/0.24, Fireworks Spot and KT 0.075/0.25.
-PRICES = {"or-qwen37flash": (0.035, 0.15), "or-hy4flash": (0.07, 0.281), "or-qwen4a3b": (0.06, 0.36), "or-glm53flash": (0.075, 0.25)}
+PRICES = {"or-qwen37flash": (0.035, 0.15), "or-hy4flash": (0.07, 0.281), "or-qwen4a3b": (0.06, 0.36), "or-glm53flash": (0.075, 0.25),
+          "or-qwen4a3b-nothink": (0.06, 0.36)}
+NO_THINKING = {"or-qwen4a3b-nothink"}   # thinking switched off (OpenRouter's reasoning.enabled=false): is it as good and cheaper?
 DEFAULT_CAP, HARD_CAP = 1.5, 22.0  # the maintainer's limit for the deferred runs
 RPM = (30, 240)                     # calls a minute per model: start, most
 WAITS = (5, 10, 20, 40, 60)
@@ -64,8 +66,11 @@ def extra_body(role):
     ICE_OPENROUTER_DATA=deny: only public and synthetic text is sent; deny may leave a model with no provider)."""
     p_in, p_out = PRICES[role]
     data = "deny" if os.environ.get("ICE_OPENROUTER_DATA", "").strip() == "deny" else "allow"
-    return {"provider": {"max_price": {"prompt": p_in, "completion": p_out}, "allow_fallbacks": True, "data_collection": data},
+    body = {"provider": {"max_price": {"prompt": p_in, "completion": p_out}, "allow_fallbacks": True, "data_collection": data},
             "usage": {"include": True}}
+    if role in NO_THINKING:
+        body["reasoning"] = {"enabled": False}
+    return body
 
 
 class Ledger:
@@ -238,7 +243,8 @@ def main():
             out = generator(role).generate([{"role": "user", "content": "Reply with the word ok."}], temperature=0,
                                            max_output_tokens=2000)
             print(f"{role} ({model}): answered {out.text[:20]!r}, served as {(out.usage or {}).get('served_model')}, "
-                  f"cost ${cost(role, out.usage) or 0:.6f}")
+                  f"cost ${cost(role, out.usage) or 0:.6f}, reasoning tokens "
+                  f"{((out.usage or {}).get('completion_tokens_details') or {}).get('reasoning_tokens')}")
     elif what == "reset":                       # clear a stop (credit added, cap raised); the spent count stays
         Ledger()._edit(lambda d: d.update(stopped=None, rpm={}, next={}))
     elif what != "status":

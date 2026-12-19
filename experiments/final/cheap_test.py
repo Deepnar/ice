@@ -59,6 +59,26 @@ def grade_key(who, h):
     return f"grade-cheap-{who}-{h}" + ("" if j == "gpt56terra" else f"-by-{j}")
 
 
+PLAN20 = RUN / "cheap20-units-plan.json"
+NOTHINK = "or-qwen4a3b-nothink"
+
+
+def plan20():
+    """The thinking-off check (maintainer, 20 Dec): 20 of the 100 asks (seed 13; 4 of NOVEL and STORY, 3 of the others), ICE's and
+    vector's prompts, into cheap20-units-<h>: answered by Qwen4 with thinking off and read by hand beside its thinking answers."""
+    rng, chosen = random.Random(13), {}
+    for h in SIX:
+        names = sorted(p.name for p in (units_dir(h) / "units" / "full_default").glob("*.json"))
+        chosen[h] = sorted(rng.sample(names, 4 if h in ("NOVEL", "STORY") else 3))
+        for cond in CONDITIONS:
+            dest = RUN / f"cheap20-units-{h}" / "units" / cond
+            dest.mkdir(parents=True, exist_ok=True)
+            for name in chosen[h]:
+                shutil.copy2(units_dir(h) / "units" / cond / name, dest / name)
+    PLAN20.write_text(json.dumps(dict(seed=13, conditions=CONDITIONS, units=chosen), indent=1) + "\n")
+    print(f"{sum(map(len, chosen.values()))} asks x {len(CONDITIONS)} prompts: {PLAN20.relative_to(ROOT)}")
+
+
 def grades(who, h):
     path = RUN / grade_key(who, h) / "grades.json"
     if not path.exists():
@@ -130,4 +150,4 @@ def report():
 
 
 if __name__ == "__main__":
-    {"plan": plan, "report": report}[sys.argv[1] if len(sys.argv) > 1 else "report"]()
+    {"plan": plan, "plan20": plan20, "report": report}[sys.argv[1] if len(sys.argv) > 1 else "report"]()

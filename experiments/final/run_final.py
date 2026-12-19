@@ -836,7 +836,15 @@ def cheap_test_stages():
     report = Once("cheap-report", "cheap test: report (local)", [C.OUT.with_suffix(".md")],
                   lambda: subprocess.run([sys.executable, "experiments/final/cheap_test.py", "report"], cwd=ROOT, check=True))
     report.needs = tuple(f"cheap-grade-{w}" for w in ("muse", *C.ROLES))
-    return out + [judge, report]
+    plan20 = Once("cheap20-plan", "thinking-off check: 20 asks, ICE + vector prompts copied (local)", [C.PLAN20],
+                  lambda: subprocess.run([sys.executable, "experiments/final/cheap_test.py", "plan20"], cwd=ROOT, check=True))
+    plan20.needs = ("cheap-plan",)
+    nothink = [Z.Answers(h, key=f"cheap20-answers-{C.NOTHINK}-{h}", title=f"thinking-off check {h}", units_key=f"cheap20-units-{h}",
+                         needs=("cheap20-plan",), planned=2 * (4 if h in ("NOVEL", "STORY") else 3), answerer=C.NOTHINK,
+                         conditions=C.CONDITIONS) for h in C.SIX]
+    return out + [judge, report, plan20,
+                  Group("cheap20-answer-nothink", "thinking-off check: Qwen4 35B A3B, thinking off, 40 prompts (OpenRouter, capped)",
+                        nothink, "answers", needs=("cheap20-plan",))]
 
 
 def second_model_stages():
