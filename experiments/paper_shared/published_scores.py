@@ -145,6 +145,43 @@ def numbers(n, load):
     n.int("lmep2k-n", pair["n"], "ALL_RESULTS.official_checks.lme_vector_paired")
 
 
+FLAT = (("SEARCH_UNIT.json", "su"), ("PARTS_REAL.json", "prs"), ("PARTS_LME.json", "plm"), ("PARTS_LOCOMO.json", "plc"), ("SYSTEMS_AUDIT.json", "sa"))
+
+
+def flat(n, key, x, src):
+    """Every number of a results file as a key named by its path: shares as %, {diff, ci95} as a signed difference with its
+    interval, {n, share, ci95} as %, count and interval; text and lists are skipped."""
+    slug = lambda s: re.sub(r"[^a-z0-9]+", "", str(s).lower())
+    if isinstance(x, dict):
+        if "diff" in x and "ci95" in x:
+            n.diff(f"{key}-diff", x["diff"], src)
+            n.interval(f"{key}-ci", x["ci95"], src)
+            rest = {k: v for k, v in x.items() if k not in ("diff", "ci95")}
+        elif "share" in x and "ci95" in x:
+            n.pct(key, x["share"], src)
+            n.rate_interval(f"{key}-ci", x["ci95"], src)
+            rest = {k: v for k, v in x.items() if k not in ("share", "ci95")}
+        else:
+            rest = x
+        for k, v in rest.items():
+            if k == "p" and isinstance(v, float):
+                n.p(f"{key}-p", v, f"{src}.p")
+            else:
+                flat(n, f"{key}-{slug(k)}", v, f"{src}.{k}")
+    elif isinstance(x, bool) or x is None or isinstance(x, (str, list)):
+        return
+    elif isinstance(x, int):
+        n.int(key, x, src)
+    elif isinstance(x, float):
+        n.pct(key, x, src) if -1 <= x <= 1 else n.put(key, f"{x:,.1f}".replace(",", "{,}"), src, plain=f"{x:,.1f}")
+
+
+def results_keys(n, load):
+    """Runs 20 and 21, ICE's parts on LongMemEval and LoCoMo, and the systems' audit (paper 2), every number by its path."""
+    for name, prefix in FLAT:
+        flat(n, prefix, load(name), name.removesuffix(".json"))
+
+
 def development(n, load):
     """ICE's development evidence about its parts (dev_evidence.py): keys dv-<history>-..., dv-cl-..., dv-cx-...; labelled development."""
     d, slug = load("DEV_EVIDENCE.json"), lambda s: re.sub(r"[^a-z0-9]+", "", s.lower())
