@@ -10292,6 +10292,45 @@ No model call; saved prompts, answers and grades only. Exploratory. Prompted by 
   People against the judge, weighted to the suites' mix of answers: 85.0 % (90.5 % on the stratified sample); the author gave 218 of 327 verdicts. LongMemEval, ICE minus dated vector: −6.0 [−13, +1], at 2K −11.1 [−21.2, −2.0] (n 99).
 - `breakdowns.building`: WORLD's ledger was in the development records after all (8,513 facts, 6,927 agreed); questions dropped in review now count only those the code had passed.
 
+## 2026-12-19 — Where each memory loses what an answer needs: the systems' audit (v3, Added, exploratory)
+
+`experiments/final/baselines/dump_stores.py` read every final store of Mem0, A-Mem and Graphiti with their own formats (19 LSREP
+histories, 57 stores, every record traced to its exchanges, none unmapped; `--locomo`: the ten LoCoMo conversations, every record
+with its session, none missing). `experiments/final/systems_audit.py` -> `results/SYSTEMS_AUDIT.{json,md}`. Saved data, no model.
+Same questions for all five systems within a suite; a question is placed at the first step it fails.
+
+**LSREP, every cited turn (written / returned / in the first ten pieces / the key's quoted words in the prompt):**
+
+| six people, 1,236 | written | returned | first ten | words kept |
+|---|---|---|---|---|
+| ICE | by design | 82.1 | 48.7 | 70.6 |
+| plain vector | by design | 62.9 | 29.2 | 46.3 |
+| A-Mem | 100.0 | 40.2 | 35.0 | 36.7 |
+| Mem0 | 94.1 | 41.9 | 41.9 | 0.8 |
+| Graphiti | 63.3 | 22.5 | 22.5 | 0.2 |
+
+The author's (688): written A-Mem 100, Mem0 92.9, Graphiti 88.4; returned ICE 82.3, vector 64.1, A-Mem 39.1, Mem0 40.3,
+Graphiti 30.2; right 64.5 / 50.5 / 40.7 / 17.9 / 9.0. Synthetic (2,286, keys without quotes): returned 94.4 / 97.3 / 73.0 / 65.6 / 60.7.
+- **For all three the largest loss is the search, not the writing:** written but not returned, six people: A-Mem 59.8%, Mem0 52.2%,
+  Graphiti 40.9% of questions. Mem0 writes 94% and returns 42%. EvalMem finds the same on LoCoMo (2609.22231).
+- **Mem0 and Graphiti keep almost none of the words** (under 1%), by design: they write short statements. Where Mem0 returned the
+  turn without the words, it was right 27.9% on the author's (ICE in the same cell 37.2%).
+- **Graphiti wrote no fact from 16 to 60% of the six people's exchanges** (DEMAND 60%, NOVEL 44%); the harness skipped 0 to 4 each,
+  so most are empty extractions: on DEMAND 57% of its model calls returned 10 tokens or fewer, no errors. With the shared local model.
+- Hand-checked: two Mem0 "written, not returned" questions (both turns written; it returned the neighbouring turns) and one
+  "words not kept" (the record is a rewrite of the turn).
+
+**LoCoMo, 1,492 questions (every evidence session returned / by chance / every evidence turn / right; Muse 1.2 and 1.3):**
+ICE 95.6 / 95.3 / 90.2 / 91.3; ICE 2K 89.5 / 34.2 / 81.6 / 88.5; vector (undated) 97.0 / 97.0 / 96.9 / 80.0; A-Mem 82.4 / 37.5 /
+61.1 / 69.0; Mem0 77.1 / 24.7 / — / 74.0; Graphiti 71.0 / 23.1 / — / 55.8. Right when the evidence session was returned / not:
+ICE 2K 92.0 / 58.6, A-Mem 77.1 / 31.3, Mem0 85.6 / 35.1, Graphiti 67.1 / 28.2.
+- At their own budget ICE and vector hold nearly the whole LoCoMo conversation (the session chance is 95 to 97%), so ICE 2K is the
+  fair row beside the three. Every returned Mem0 and Graphiti piece (48,919) and every A-Mem note checked (11,253) traced to a record.
+- **The answer's words are a weak measure:** another question's answer is in vector's memory 70.5% of the time, ICE's 51.2%. P50's
+  first look (words) is replaced by these rows.
+- **Limits:** found is not right; session is coarse (Mem0 and Graphiti cannot be traced to the turn); the three return their search's
+  first ten; one shared local model wrote every memory; exploratory.
+
 ## 2026-12-18 — ICE's simpler versions on the six people: evidence found (v3, Added; run 21)
 
 `parts_real.py`, stages `parts-real-<h>`, 17 Dec 21:02 to 18 Dec 20:39 (stopped once at 00:30 in CIRCUIT and

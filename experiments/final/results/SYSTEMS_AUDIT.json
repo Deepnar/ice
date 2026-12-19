@@ -1,0 +1,1457 @@
+{
+ "six people": {
+  "ICE": {
+   "questions": 1236,
+   "graded": 1233,
+   "written": "every exchange, by design",
+   "returned": {
+    "n": 1236,
+    "share": 0.8212,
+    "ci95": [
+     0.7854,
+     0.8553
+    ]
+   },
+   "returned_top10": {
+    "n": 1236,
+    "share": 0.4871,
+    "ci95": [
+     0.4354,
+     0.5377
+    ]
+   },
+   "kept": {
+    "n": 1236,
+    "share": 0.7063,
+    "ci95": [
+     0.6631,
+     0.7487
+    ]
+   },
+   "kept_when_written": "by design",
+   "stages": {
+    "not written": 0.0,
+    "written, not returned": 0.1788,
+    "returned, words not kept": 0.1327,
+    "words kept": 0.6885,
+    "returned, the key has no quotes": 0.0
+   },
+   "right": {
+    "n": 1233,
+    "share": 0.6188,
+    "ci95": [
+     0.5729,
+     0.6624
+    ]
+   },
+   "right_by_stage": {
+    "not written": null,
+    "written, not returned": {
+     "n": 220,
+     "share": 0.3136,
+     "ci95": [
+      0.2314,
+      0.4048
+     ]
+    },
+    "returned, words not kept": {
+     "n": 164,
+     "share": 0.3293,
+     "ci95": [
+      0.227,
+      0.4378
+     ]
+    },
+    "words kept": {
+     "n": 849,
+     "share": 0.7538,
+     "ci95": [
+      0.7046,
+      0.7963
+     ]
+    },
+    "returned, the key has no quotes": null
+   }
+  },
+  "vector": {
+   "questions": 1236,
+   "graded": 1234,
+   "written": "every exchange, by design",
+   "returned": {
+    "n": 1236,
+    "share": 0.6294,
+    "ci95": [
+     0.5801,
+     0.6776
+    ]
+   },
+   "returned_top10": {
+    "n": 1236,
+    "share": 0.2921,
+    "ci95": [
+     0.2427,
+     0.3416
+    ]
+   },
+   "kept": {
+    "n": 1236,
+    "share": 0.4628,
+    "ci95": [
+     0.4103,
+     0.5171
+    ]
+   },
+   "kept_when_written": "by design",
+   "stages": {
+    "not written": 0.0,
+    "written, not returned": 0.3706,
+    "returned, words not kept": 0.216,
+    "words kept": 0.4134,
+    "returned, the key has no quotes": 0.0
+   },
+   "right": {
+    "n": 1234,
+    "share": 0.4976,
+    "ci95": [
+     0.4494,
+     0.548
+    ]
+   },
+   "right_by_stage": {
+    "not written": null,
+    "written, not returned": {
+     "n": 457,
+     "share": 0.2713,
+     "ci95": [
+      0.2049,
+      0.3437
+     ]
+    },
+    "returned, words not kept": {
+     "n": 266,
+     "share": 0.282,
+     "ci95": [
+      0.1913,
+      0.3816
+     ]
+    },
+    "words kept": {
+     "n": 511,
+     "share": 0.8121,
+     "ci95": [
+      0.7545,
+      0.8679
+     ]
+    },
+    "returned, the key has no quotes": null
+   }
+  },
+  "A-Mem": {
+   "questions": 1236,
+   "graded": 0,
+   "written": {
+    "n": 1236,
+    "share": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "returned": {
+    "n": 1236,
+    "share": 0.4021,
+    "ci95": [
+     0.3504,
+     0.4538
+    ]
+   },
+   "returned_top10": {
+    "n": 1236,
+    "share": 0.3503,
+    "ci95": [
+     0.2977,
+     0.402
+    ]
+   },
+   "kept": {
+    "n": 1236,
+    "share": 0.3673,
+    "ci95": [
+     0.3154,
+     0.4195
+    ]
+   },
+   "kept_when_written": {
+    "n": 1236,
+    "share": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "stages": {
+    "not written": 0.0,
+    "written, not returned": 0.5979,
+    "returned, words not kept": 0.0672,
+    "words kept": 0.335,
+    "returned, the key has no quotes": 0.0
+   },
+   "right": null,
+   "right_by_stage": {
+    "not written": null,
+    "written, not returned": null,
+    "returned, words not kept": null,
+    "words kept": null,
+    "returned, the key has no quotes": null
+   }
+  },
+  "Mem0": {
+   "questions": 1236,
+   "graded": 0,
+   "written": {
+    "n": 1236,
+    "share": 0.9409,
+    "ci95": [
+     0.9163,
+     0.9644
+    ]
+   },
+   "returned": {
+    "n": 1236,
+    "share": 0.4191,
+    "ci95": [
+     0.3678,
+     0.4708
+    ]
+   },
+   "returned_top10": {
+    "n": 1236,
+    "share": 0.4191,
+    "ci95": [
+     0.3678,
+     0.4708
+    ]
+   },
+   "kept": {
+    "n": 1236,
+    "share": 0.0081,
+    "ci95": [
+     0.0,
+     0.0182
+    ]
+   },
+   "kept_when_written": {
+    "n": 1236,
+    "share": 0.0065,
+    "ci95": [
+     0.0,
+     0.0163
+    ]
+   },
+   "stages": {
+    "not written": 0.0591,
+    "written, not returned": 0.5218,
+    "returned, words not kept": 0.4126,
+    "words kept": 0.0065,
+    "returned, the key has no quotes": 0.0
+   },
+   "right": null,
+   "right_by_stage": {
+    "not written": null,
+    "written, not returned": null,
+    "returned, words not kept": null,
+    "words kept": null,
+    "returned, the key has no quotes": null
+   }
+  },
+  "Graphiti": {
+   "questions": 1236,
+   "graded": 0,
+   "written": {
+    "n": 1236,
+    "share": 0.6335,
+    "ci95": [
+     0.5793,
+     0.6874
+    ]
+   },
+   "returned": {
+    "n": 1236,
+    "share": 0.2249,
+    "ci95": [
+     0.1834,
+     0.2717
+    ]
+   },
+   "returned_top10": {
+    "n": 1236,
+    "share": 0.2249,
+    "ci95": [
+     0.1834,
+     0.2717
+    ]
+   },
+   "kept": {
+    "n": 1236,
+    "share": 0.0024,
+    "ci95": [
+     0.0,
+     0.0075
+    ]
+   },
+   "kept_when_written": {
+    "n": 1236,
+    "share": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "stages": {
+    "not written": 0.3665,
+    "written, not returned": 0.4086,
+    "returned, words not kept": 0.2241,
+    "words kept": 0.0008,
+    "returned, the key has no quotes": 0.0
+   },
+   "right": null,
+   "right_by_stage": {
+    "not written": null,
+    "written, not returned": null,
+    "returned, words not kept": null,
+    "words kept": null,
+    "returned, the key has no quotes": null
+   }
+  }
+ },
+ "the author's": {
+  "ICE": {
+   "questions": 688,
+   "graded": 684,
+   "written": "every exchange, by design",
+   "returned": {
+    "n": 688,
+    "share": 0.8227,
+    "ci95": [
+     0.773,
+     0.8678
+    ]
+   },
+   "returned_top10": {
+    "n": 688,
+    "share": 0.6134,
+    "ci95": [
+     0.5453,
+     0.6783
+    ]
+   },
+   "kept": {
+    "n": 688,
+    "share": 0.7108,
+    "ci95": [
+     0.6481,
+     0.7677
+    ]
+   },
+   "kept_when_written": "by design",
+   "stages": {
+    "not written": 0.0,
+    "written, not returned": 0.1773,
+    "returned, words not kept": 0.1134,
+    "words kept": 0.7093,
+    "returned, the key has no quotes": 0.0
+   },
+   "right": {
+    "n": 684,
+    "share": 0.6447,
+    "ci95": [
+     0.5843,
+     0.7029
+    ]
+   },
+   "right_by_stage": {
+    "not written": null,
+    "written, not returned": {
+     "n": 120,
+     "share": 0.1,
+     "ci95": [
+      0.0427,
+      0.1654
+     ]
+    },
+    "returned, words not kept": {
+     "n": 78,
+     "share": 0.3718,
+     "ci95": [
+      0.2024,
+      0.5488
+     ]
+    },
+    "words kept": {
+     "n": 486,
+     "share": 0.823,
+     "ci95": [
+      0.7695,
+      0.8719
+     ]
+    },
+    "returned, the key has no quotes": null
+   }
+  },
+  "vector": {
+   "questions": 688,
+   "graded": 685,
+   "written": "every exchange, by design",
+   "returned": {
+    "n": 688,
+    "share": 0.641,
+    "ci95": [
+     0.5805,
+     0.7062
+    ]
+   },
+   "returned_top10": {
+    "n": 688,
+    "share": 0.3125,
+    "ci95": [
+     0.2533,
+     0.3771
+    ]
+   },
+   "kept": {
+    "n": 688,
+    "share": 0.4898,
+    "ci95": [
+     0.4229,
+     0.5608
+    ]
+   },
+   "kept_when_written": "by design",
+   "stages": {
+    "not written": 0.0,
+    "written, not returned": 0.359,
+    "returned, words not kept": 0.1526,
+    "words kept": 0.4884,
+    "returned, the key has no quotes": 0.0
+   },
+   "right": {
+    "n": 685,
+    "share": 0.5051,
+    "ci95": [
+     0.4438,
+     0.5723
+    ]
+   },
+   "right_by_stage": {
+    "not written": null,
+    "written, not returned": {
+     "n": 245,
+     "share": 0.1633,
+     "ci95": [
+      0.1025,
+      0.2338
+     ]
+    },
+    "returned, words not kept": {
+     "n": 105,
+     "share": 0.2286,
+     "ci95": [
+      0.1071,
+      0.3626
+     ]
+    },
+    "words kept": {
+     "n": 335,
+     "share": 0.8418,
+     "ci95": [
+      0.7745,
+      0.9027
+     ]
+    },
+    "returned, the key has no quotes": null
+   }
+  },
+  "A-Mem": {
+   "questions": 688,
+   "graded": 322,
+   "written": {
+    "n": 688,
+    "share": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "returned": {
+    "n": 688,
+    "share": 0.391,
+    "ci95": [
+     0.3287,
+     0.4572
+    ]
+   },
+   "returned_top10": {
+    "n": 688,
+    "share": 0.3212,
+    "ci95": [
+     0.2589,
+     0.3888
+    ]
+   },
+   "kept": {
+    "n": 688,
+    "share": 0.3517,
+    "ci95": [
+     0.2883,
+     0.4177
+    ]
+   },
+   "kept_when_written": {
+    "n": 688,
+    "share": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "stages": {
+    "not written": 0.0,
+    "written, not returned": 0.609,
+    "returned, words not kept": 0.0509,
+    "words kept": 0.3401,
+    "returned, the key has no quotes": 0.0
+   },
+   "right": {
+    "n": 322,
+    "share": 0.4068,
+    "ci95": [
+     0.3418,
+     0.4742
+    ]
+   },
+   "right_by_stage": {
+    "not written": null,
+    "written, not returned": {
+     "n": 194,
+     "share": 0.1495,
+     "ci95": [
+      0.0928,
+      0.2097
+     ]
+    },
+    "returned, words not kept": {
+     "n": 19,
+     "share": 0.3684,
+     "ci95": [
+      0.1579,
+      0.5882
+     ]
+    },
+    "words kept": {
+     "n": 109,
+     "share": 0.8716,
+     "ci95": [
+      0.8,
+      0.9298
+     ]
+    },
+    "returned, the key has no quotes": null
+   }
+  },
+  "Mem0": {
+   "questions": 688,
+   "graded": 688,
+   "written": {
+    "n": 688,
+    "share": 0.9288,
+    "ci95": [
+     0.8864,
+     0.9658
+    ]
+   },
+   "returned": {
+    "n": 688,
+    "share": 0.4026,
+    "ci95": [
+     0.3338,
+     0.4743
+    ]
+   },
+   "returned_top10": {
+    "n": 688,
+    "share": 0.4026,
+    "ci95": [
+     0.3338,
+     0.4743
+    ]
+   },
+   "kept": {
+    "n": 688,
+    "share": 0.0044,
+    "ci95": [
+     0.0,
+     0.0136
+    ]
+   },
+   "kept_when_written": {
+    "n": 688,
+    "share": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "stages": {
+    "not written": 0.0712,
+    "written, not returned": 0.5262,
+    "returned, words not kept": 0.4012,
+    "words kept": 0.0015,
+    "returned, the key has no quotes": 0.0
+   },
+   "right": {
+    "n": 688,
+    "share": 0.1788,
+    "ci95": [
+     0.1295,
+     0.2301
+    ]
+   },
+   "right_by_stage": {
+    "not written": {
+     "n": 49,
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "written, not returned": {
+     "n": 362,
+     "share": 0.1243,
+     "ci95": [
+      0.0676,
+      0.187
+     ]
+    },
+    "returned, words not kept": {
+     "n": 276,
+     "share": 0.279,
+     "ci95": [
+      0.1931,
+      0.3716
+     ]
+    },
+    "words kept": {
+     "n": 1,
+     "share": 1.0,
+     "ci95": null
+    },
+    "returned, the key has no quotes": null
+   }
+  },
+  "Graphiti": {
+   "questions": 688,
+   "graded": 321,
+   "written": {
+    "n": 688,
+    "share": 0.8837,
+    "ci95": [
+     0.8307,
+     0.9303
+    ]
+   },
+   "returned": {
+    "n": 688,
+    "share": 0.3023,
+    "ci95": [
+     0.25,
+     0.3568
+    ]
+   },
+   "returned_top10": {
+    "n": 688,
+    "share": 0.3023,
+    "ci95": [
+     0.25,
+     0.3568
+    ]
+   },
+   "kept": {
+    "n": 688,
+    "share": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "kept_when_written": {
+    "n": 688,
+    "share": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "stages": {
+    "not written": 0.1163,
+    "written, not returned": 0.5872,
+    "returned, words not kept": 0.2965,
+    "words kept": 0.0,
+    "returned, the key has no quotes": 0.0
+   },
+   "right": {
+    "n": 321,
+    "share": 0.0903,
+    "ci95": [
+     0.0561,
+     0.1266
+    ]
+   },
+   "right_by_stage": {
+    "not written": {
+     "n": 37,
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "written, not returned": {
+     "n": 177,
+     "share": 0.0847,
+     "ci95": [
+      0.0437,
+      0.1317
+     ]
+    },
+    "returned, words not kept": {
+     "n": 107,
+     "share": 0.1308,
+     "ci95": [
+      0.0577,
+      0.2121
+     ]
+    },
+    "words kept": null,
+    "returned, the key has no quotes": null
+   }
+  }
+ },
+ "synthetic": {
+  "ICE": {
+   "questions": 2286,
+   "graded": 2278,
+   "written": "every exchange, by design",
+   "returned": {
+    "n": 2286,
+    "share": 0.9436,
+    "ci95": [
+     0.928,
+     0.9577
+    ]
+   },
+   "returned_top10": {
+    "n": 2286,
+    "share": 0.8255,
+    "ci95": [
+     0.7986,
+     0.8531
+    ]
+   },
+   "kept": null,
+   "kept_when_written": "by design",
+   "stages": {
+    "not written": 0.0,
+    "written, not returned": 0.0564,
+    "returned, words not kept": 0.0,
+    "words kept": 0.0,
+    "returned, the key has no quotes": 0.9436
+   },
+   "right": {
+    "n": 2278,
+    "share": 0.9162,
+    "ci95": [
+     0.8981,
+     0.9328
+    ]
+   },
+   "right_by_stage": {
+    "not written": null,
+    "written, not returned": {
+     "n": 128,
+     "share": 0.5547,
+     "ci95": [
+      0.4462,
+      0.6667
+     ]
+    },
+    "returned, words not kept": null,
+    "words kept": null,
+    "returned, the key has no quotes": {
+     "n": 2150,
+     "share": 0.9377,
+     "ci95": [
+      0.921,
+      0.9536
+     ]
+    }
+   }
+  },
+  "vector": {
+   "questions": 2286,
+   "graded": 2281,
+   "written": "every exchange, by design",
+   "returned": {
+    "n": 2286,
+    "share": 0.9733,
+    "ci95": [
+     0.9638,
+     0.9821
+    ]
+   },
+   "returned_top10": {
+    "n": 2286,
+    "share": 0.7603,
+    "ci95": [
+     0.73,
+     0.791
+    ]
+   },
+   "kept": null,
+   "kept_when_written": "by design",
+   "stages": {
+    "not written": 0.0,
+    "written, not returned": 0.0267,
+    "returned, words not kept": 0.0,
+    "words kept": 0.0,
+    "returned, the key has no quotes": 0.9733
+   },
+   "right": {
+    "n": 2281,
+    "share": 0.936,
+    "ci95": [
+     0.9184,
+     0.9515
+    ]
+   },
+   "right_by_stage": {
+    "not written": null,
+    "written, not returned": {
+     "n": 61,
+     "share": 0.6066,
+     "ci95": [
+      0.4386,
+      0.8036
+     ]
+    },
+    "returned, words not kept": null,
+    "words kept": null,
+    "returned, the key has no quotes": {
+     "n": 2220,
+     "share": 0.945,
+     "ci95": [
+      0.929,
+      0.9597
+     ]
+    }
+   }
+  },
+  "A-Mem": {
+   "questions": 2286,
+   "graded": 932,
+   "written": {
+    "n": 2286,
+    "share": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "returned": {
+    "n": 2286,
+    "share": 0.7305,
+    "ci95": [
+     0.6969,
+     0.762
+    ]
+   },
+   "returned_top10": {
+    "n": 2286,
+    "share": 0.6859,
+    "ci95": [
+     0.6511,
+     0.7198
+    ]
+   },
+   "kept": null,
+   "kept_when_written": null,
+   "stages": {
+    "not written": 0.0,
+    "written, not returned": 0.2695,
+    "returned, words not kept": 0.0,
+    "words kept": 0.0,
+    "returned, the key has no quotes": 0.7305
+   },
+   "right": {
+    "n": 932,
+    "share": 0.8348,
+    "ci95": [
+     0.8079,
+     0.8601
+    ]
+   },
+   "right_by_stage": {
+    "not written": null,
+    "written, not returned": {
+     "n": 232,
+     "share": 0.4741,
+     "ci95": [
+      0.3957,
+      0.5485
+     ]
+    },
+    "returned, words not kept": null,
+    "words kept": null,
+    "returned, the key has no quotes": {
+     "n": 700,
+     "share": 0.9543,
+     "ci95": [
+      0.9374,
+      0.9697
+     ]
+    }
+   }
+  },
+  "Mem0": {
+   "questions": 2286,
+   "graded": 932,
+   "written": {
+    "n": 2286,
+    "share": 0.9908,
+    "ci95": [
+     0.9825,
+     0.9974
+    ]
+   },
+   "returned": {
+    "n": 2286,
+    "share": 0.6562,
+    "ci95": [
+     0.6218,
+     0.6902
+    ]
+   },
+   "returned_top10": {
+    "n": 2286,
+    "share": 0.6562,
+    "ci95": [
+     0.6218,
+     0.6902
+    ]
+   },
+   "kept": null,
+   "kept_when_written": null,
+   "stages": {
+    "not written": 0.0092,
+    "written, not returned": 0.3346,
+    "returned, words not kept": 0.0,
+    "words kept": 0.0,
+    "returned, the key has no quotes": 0.6562
+   },
+   "right": {
+    "n": 932,
+    "share": 0.7833,
+    "ci95": [
+     0.7511,
+     0.8133
+    ]
+   },
+   "right_by_stage": {
+    "not written": {
+     "n": 10,
+     "share": 0.7,
+     "ci95": [
+      0.3636,
+      1.0
+     ]
+    },
+    "written, not returned": {
+     "n": 285,
+     "share": 0.5754,
+     "ci95": [
+      0.5034,
+      0.6389
+     ]
+    },
+    "returned, words not kept": null,
+    "words kept": null,
+    "returned, the key has no quotes": {
+     "n": 637,
+     "share": 0.8776,
+     "ci95": [
+      0.8483,
+      0.9035
+     ]
+    }
+   }
+  },
+  "Graphiti": {
+   "questions": 2286,
+   "graded": 932,
+   "written": {
+    "n": 2286,
+    "share": 0.8876,
+    "ci95": [
+     0.8608,
+     0.9139
+    ]
+   },
+   "returned": {
+    "n": 2286,
+    "share": 0.6067,
+    "ci95": [
+     0.5721,
+     0.6415
+    ]
+   },
+   "returned_top10": {
+    "n": 2286,
+    "share": 0.6067,
+    "ci95": [
+     0.5721,
+     0.6415
+    ]
+   },
+   "kept": null,
+   "kept_when_written": null,
+   "stages": {
+    "not written": 0.1124,
+    "written, not returned": 0.2975,
+    "returned, words not kept": 0.0,
+    "words kept": 0.0,
+    "returned, the key has no quotes": 0.5901
+   },
+   "right": {
+    "n": 932,
+    "share": 0.647,
+    "ci95": [
+     0.6119,
+     0.6819
+    ]
+   },
+   "right_by_stage": {
+    "not written": {
+     "n": 108,
+     "share": 0.6667,
+     "ci95": [
+      0.5577,
+      0.7767
+     ]
+    },
+    "written, not returned": {
+     "n": 281,
+     "share": 0.3594,
+     "ci95": [
+      0.2941,
+      0.4252
+     ]
+    },
+    "returned, words not kept": null,
+    "words kept": null,
+    "returned, the key has no quotes": {
+     "n": 543,
+     "share": 0.7919,
+     "ci95": [
+      0.7546,
+      0.8264
+     ]
+    }
+   }
+  }
+ },
+ "LoCoMo": {
+  "questions": 1492,
+  "ICE": {
+   "session": {
+    "n": 1492,
+    "share": 0.9558,
+    "ci95": [
+     0.9444,
+     0.9658
+    ]
+   },
+   "session_chance": {
+    "n": 1492,
+    "share": 0.9531,
+    "ci95": [
+     0.9417,
+     0.9638
+    ]
+   },
+   "turn": {
+    "n": 1492,
+    "share": 0.9021,
+    "ci95": [
+     0.8867,
+     0.9169
+    ]
+   },
+   "words": {
+    "n": 1492,
+    "share": 0.6917,
+    "ci95": [
+     0.6682,
+     0.7145
+    ]
+   },
+   "chance": {
+    "n": 1472,
+    "share": 0.5122,
+    "ci95": [
+     0.4871,
+     0.5387
+    ]
+   },
+   "right": {
+    "n": 1492,
+    "share": 0.9129,
+    "ci95": [
+     0.8981,
+     0.9263
+    ]
+   },
+   "right_if_session": {
+    "n": 1426,
+    "share": 0.9236,
+    "ci95": [
+     0.9095,
+     0.9369
+    ]
+   },
+   "right_if_not": {
+    "n": 66,
+    "share": 0.6818,
+    "ci95": [
+     0.5758,
+     0.7879
+    ]
+   }
+  },
+  "ICE 2K": {
+   "session": {
+    "n": 1492,
+    "share": 0.8948,
+    "ci95": [
+     0.8794,
+     0.9095
+    ]
+   },
+   "session_chance": {
+    "n": 1492,
+    "share": 0.3418,
+    "ci95": [
+     0.317,
+     0.3666
+    ]
+   },
+   "turn": {
+    "n": 1492,
+    "share": 0.8164,
+    "ci95": [
+     0.7962,
+     0.8358
+    ]
+   },
+   "words": {
+    "n": 1492,
+    "share": 0.5979,
+    "ci95": [
+     0.5724,
+     0.622
+    ]
+   },
+   "chance": {
+    "n": 1472,
+    "share": 0.0951,
+    "ci95": [
+     0.0802,
+     0.1101
+    ]
+   },
+   "right": {
+    "n": 1492,
+    "share": 0.8847,
+    "ci95": [
+     0.8686,
+     0.9001
+    ]
+   },
+   "right_if_session": {
+    "n": 1335,
+    "share": 0.9199,
+    "ci95": [
+     0.9041,
+     0.9333
+    ]
+   },
+   "right_if_not": {
+    "n": 157,
+    "share": 0.586,
+    "ci95": [
+     0.5096,
+     0.6624
+    ]
+   }
+  },
+  "vector": {
+   "session": {
+    "n": 1492,
+    "share": 0.9705,
+    "ci95": [
+     0.9618,
+     0.9786
+    ]
+   },
+   "session_chance": {
+    "n": 1492,
+    "share": 0.9705,
+    "ci95": [
+     0.9611,
+     0.9792
+    ]
+   },
+   "turn": {
+    "n": 1492,
+    "share": 0.9692,
+    "ci95": [
+     0.9605,
+     0.9772
+    ]
+   },
+   "words": {
+    "n": 1492,
+    "share": 0.695,
+    "ci95": [
+     0.6723,
+     0.7178
+    ]
+   },
+   "chance": {
+    "n": 1472,
+    "share": 0.7052,
+    "ci95": [
+     0.6814,
+     0.7283
+    ]
+   },
+   "right": {
+    "n": 1492,
+    "share": 0.8003,
+    "ci95": [
+     0.7795,
+     0.821
+    ]
+   },
+   "right_if_session": {
+    "n": 1448,
+    "share": 0.7956,
+    "ci95": [
+     0.7749,
+     0.8163
+    ]
+   },
+   "right_if_not": {
+    "n": 44,
+    "share": 0.9545,
+    "ci95": [
+     0.8864,
+     1.0
+    ]
+   }
+  },
+  "A-Mem": {
+   "session": {
+    "n": 1492,
+    "share": 0.8244,
+    "ci95": [
+     0.8056,
+     0.8432
+    ]
+   },
+   "session_chance": {
+    "n": 1492,
+    "share": 0.3753,
+    "ci95": [
+     0.3505,
+     0.3995
+    ]
+   },
+   "turn": {
+    "n": 1492,
+    "share": 0.6113,
+    "ci95": [
+     0.5878,
+     0.6361
+    ]
+   },
+   "words": {
+    "n": 1492,
+    "share": 0.4471,
+    "ci95": [
+     0.4216,
+     0.4718
+    ]
+   },
+   "chance": {
+    "n": 1472,
+    "share": 0.1026,
+    "ci95": [
+     0.0883,
+     0.1189
+    ]
+   },
+   "right": {
+    "n": 1492,
+    "share": 0.6903,
+    "ci95": [
+     0.6669,
+     0.7131
+    ]
+   },
+   "right_if_session": {
+    "n": 1230,
+    "share": 0.7707,
+    "ci95": [
+     0.7463,
+     0.7943
+    ]
+   },
+   "right_if_not": {
+    "n": 262,
+    "share": 0.313,
+    "ci95": [
+     0.2557,
+     0.3702
+    ]
+   }
+  },
+  "Mem0": {
+   "session": {
+    "n": 1492,
+    "share": 0.7708,
+    "ci95": [
+     0.7493,
+     0.7916
+    ]
+   },
+   "session_chance": {
+    "n": 1492,
+    "share": 0.2466,
+    "ci95": [
+     0.2252,
+     0.2688
+    ]
+   },
+   "turn": null,
+   "words": {
+    "n": 1492,
+    "share": 0.4591,
+    "ci95": [
+     0.435,
+     0.4839
+    ]
+   },
+   "chance": {
+    "n": 1472,
+    "share": 0.0605,
+    "ci95": [
+     0.0482,
+     0.0727
+    ]
+   },
+   "right": {
+    "n": 1492,
+    "share": 0.7399,
+    "ci95": [
+     0.7185,
+     0.7614
+    ]
+   },
+   "right_if_session": {
+    "n": 1150,
+    "share": 0.8557,
+    "ci95": [
+     0.8348,
+     0.8757
+    ]
+   },
+   "right_if_not": {
+    "n": 342,
+    "share": 0.3509,
+    "ci95": [
+     0.3012,
+     0.4035
+    ]
+   }
+  },
+  "Graphiti": {
+   "session": {
+    "n": 1492,
+    "share": 0.7105,
+    "ci95": [
+     0.6877,
+     0.7346
+    ]
+   },
+   "session_chance": {
+    "n": 1492,
+    "share": 0.2306,
+    "ci95": [
+     0.2098,
+     0.2507
+    ]
+   },
+   "turn": null,
+   "words": {
+    "n": 1492,
+    "share": 0.3117,
+    "ci95": [
+     0.2889,
+     0.3345
+    ]
+   },
+   "chance": {
+    "n": 1472,
+    "share": 0.0476,
+    "ci95": [
+     0.0374,
+     0.0584
+    ]
+   },
+   "right": {
+    "n": 1492,
+    "share": 0.5583,
+    "ci95": [
+     0.5328,
+     0.5831
+    ]
+   },
+   "right_if_session": {
+    "n": 1060,
+    "share": 0.6708,
+    "ci95": [
+     0.6415,
+     0.6991
+    ]
+   },
+   "right_if_not": {
+    "n": 432,
+    "share": 0.2824,
+    "ci95": [
+     0.2407,
+     0.3241
+    ]
+   }
+  }
+ }
+}
