@@ -48,8 +48,19 @@ def plan():
     print(f"{sum(map(len, chosen.values()))} asks x {len(CONDITIONS)} prompts copied: {PLAN.relative_to(ROOT)}")
 
 
+def judge():
+    """The judge of the answerer test: ICE_CHEAP_JUDGE (a cheap judge that passed round 3), else gpt56terra."""
+    import os
+    return os.environ.get("ICE_CHEAP_JUDGE", "").strip() or "gpt56terra"
+
+
+def grade_key(who, h):
+    j = judge()
+    return f"grade-cheap-{who}-{h}" + ("" if j == "gpt56terra" else f"-by-{j}")
+
+
 def grades(who, h):
-    path = RUN / f"grade-cheap-{who}-{h}" / "grades.json"
+    path = RUN / grade_key(who, h) / "grades.json"
     if not path.exists():
         return {}
     return {k: v.get("grade") for k, v in json.loads(path.read_text())["graded"].items() if v.get("status") == "graded"}
@@ -101,10 +112,10 @@ def report():
         if who != "muse":
             row.update(tokens(who), cost_usd=round(spend().get(R.MODELS[who], 0.0), 4), family=R.FAMILY[who], model=R.MODELS[who])
         res[who] = row
-    data = dict(plan=json.loads(PLAN.read_text()) if PLAN.exists() else None, judge="gpt56terra", systems=res)
+    data = dict(plan=json.loads(PLAN.read_text()) if PLAN.exists() else None, judge=judge(), systems=res)
     OUT.with_suffix(".json").write_text(json.dumps(data, indent=1) + "\n")
     fmt = lambda p: "—" if not p else f"{p['diff']:+.1f} [{p['ci95'][0]:+.1f}, {p['ci95'][1]:+.1f}]"
-    lines = ["# Cheap answerers on 100 of the six people's asks (Z4, exploratory; judge gpt56terra)", "",
+    lines = [f"# Cheap answerers on 100 of the six people's asks (Z4, exploratory; judge {judge()})", "",
              "Written by `experiments/final/cheap_test.py`; do not edit by hand. The same prompts Muse 1.2 answered in FINAL (ICE and dated "
              "vector search, full budget). Share graded correct.", "",
              "| answerer | graded | ICE | vector | ICE minus vector | ICE minus Muse | vector minus Muse | tokens in / out | cost |",

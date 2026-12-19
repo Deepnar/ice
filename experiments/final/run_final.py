@@ -823,12 +823,13 @@ def cheap_test_stages():
                              needs=("cheap-plan",), planned=2 * share[h], answerer=role, conditions=C.CONDITIONS) for h in C.SIX]
         out.append(Group(f"cheap-answer-{role}", f"cheap test: {role} answers 200 prompts (OpenRouter, capped)", answers, "answers",
                          needs=("cheap-plan",)))
+    judge_role = C.judge()                       # ICE_CHEAP_JUDGE: the cheap judge round 3 passes; gpt56terra (free, slow) only as fallback
     for who in ("muse", *C.ROLES):
-        grades = [grade_stage(h, judge="gpt56terra", units=f"cheap-units-{h}",
+        grades = [grade_stage(h, judge=judge_role, units=f"cheap-units-{h}",
                               answers_dir=f"cloud-answers-real-{h}" if who == "muse" else f"cheap-answers-{who}-{h}",
-                              key=f"grade-cheap-{who}-{h}", verdicts_only=True, replay=False, refs=refs(h),
+                              key=C.grade_key(who, h), verdicts_only=True, replay=False, refs=refs(h),
                               needs=("cheap-plan",) if who == "muse" else (f"cheap-answers-{who}-{h}",)) for h in C.SIX]
-        out.append(Group(f"cheap-grade-{who}", f"cheap test: {who}'s answers graded by gpt56terra (OpenAI, free)", grades, "calls",
+        out.append(Group(f"cheap-grade-{who}", f"cheap test: {who}'s answers graded by {judge_role}", grades, "calls",
                          needs=("cheap-plan",) if who == "muse" else (f"cheap-answer-{who}",)))
     judge = Once("cheap-judge", "cheap test: the three as judges on the human verdicts, author's left out (OpenRouter + free)",
                  [MJ.CHEAP_RESULT], lambda: subprocess.run([sys.executable, "experiments/final/mini_judge.py", "3"], cwd=ROOT, check=True))
