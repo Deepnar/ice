@@ -31,6 +31,7 @@ Reads: full_default: re-packed 380, warm_vector: re-packed 380, add_1_bm25: re-p
 | meaning, reranked | 69.3 | 75.3 | 78.1 | 80.5 | 81.9 | 82.2 |
 | meaning + keywords, not reranked | 25.9 | 39.3 | 55.8 | 71.1 | 84.7 | 93.0 |
 | meaning + keywords + reranker | 75.3 | 82.8 | 87.0 | 90.4 | 92.2 | 93.5 |
+| meaning, not reranked, always fetched | 19.5 | 32.1 | 47.7 | 65.3 | 78.4 | 83.8 |
 
 Minus whole ICE:
 
@@ -39,5 +40,6 @@ Minus whole ICE:
 | meaning, reranked | -6.4 [-7.9, -4.9] | -6.8 [-8.1, -5.5] | -8.4 [-9.8, -7.1] | -9.2 [-10.6, -7.9] | -9.5 [-11.0, -8.2] | -10.5 [-11.9, -9.2] |
 | meaning + keywords, not reranked | -49.8 [-52.2, -47.3] | -42.7 [-45.0, -40.2] | -30.7 [-33.0, -28.4] | -18.6 [-20.6, -16.5] | -6.7 [-8.0, -5.4] | +0.4 [-0.4, +1.1] |
 | meaning + keywords + reranker | -0.4 [-1.4, +0.7] | +0.8 [-0.1, +1.6] | +0.5 [-0.2, +1.3] | +0.8 [+0.0, +1.5] | +0.8 [+0.1, +1.5] | +0.9 [+0.2, +1.6] |
+| meaning, not reranked, always fetched | -56.2 [-58.6, -53.7] | -49.9 [-52.2, -47.5] | -38.8 [-41.1, -36.5] | -24.4 [-26.6, -22.1] | -13.0 [-14.7, -11.2] | -8.8 [-10.3, -7.4] |
 
-Reads: full_default: re-packed 1530, warm_vector: re-packed 1532, add_1_bm25: re-packed 1530, add_2_rerank: re-packed 1530, meaning_norerank_fetch: re-packed 383, full_default: own-budget packing differs from the saved packing 2, add_1_bm25: own-budget packing differs from the saved packing 2, add_2_rerank: own-budget packing differs from the saved packing 2
+Reads: full_default: re-packed 1530, warm_vector: re-packed 1532, add_1_bm25: re-packed 1530, add_2_rerank: re-packed 1530, meaning_norerank_fetch: re-packed 1532, full_default: own-budget packing differs from the saved packing 2, add_1_bm25: own-budget packing differs from the saved packing 2, add_2_rerank: own-budget packing differs from the saved packing 2
