@@ -43,13 +43,17 @@ WHOLE, PLAIN = "full_default", "bare_dated"
 MEANING = ("meaning_norerank_fetch",)
 ADD_ONE = ("add_3_codex", "base_plus_gate", "base_plus_temporal", "base_plus_maintenance", "full")
 MORE = (*MEANING, *ADD_ONE)
+# Real 2,000-token reads (review 2, 2026-12-19): "in 2,000 tokens" is a cut of each version's full selection, and ICE at a real 2K budget swaps
+# a long exchange that does not fit for its summary instead of dropping it, so the cut understates ICE (380 questions: cut 43.3, real 56.7).
+# Plain vector search's cut equals its real 2K read (29.8, 29.8). These are FINAL's saved 2K reads; their "found" is the real 2K figure.
+REAL2K = {"full_b2000": "local-read-2kr-{}", "bare_dated_b2000": "local-read-dated-{}"}
 MEANING_NAMES = {"meaning_fetch": "meaning, reranked, always fetched", "meaning_norerank_fetch": "meaning, not reranked, always fetched"}
 NAMES = {WHOLE: "ICE, whole", "warm_vector": "meaning, reranked", "add_1_bm25": "meaning + keywords, not reranked", "add_2_rerank": "meaning + keywords + reranker",
          "live_loo_rerank": "ICE without its reranker (and so without its rescue)", FIX: "ICE without its reranker, memory always fetched", PLAIN: "plain vector search (messages)",
          **MEANING_NAMES,
          "add_3_codex": "meaning + keywords, reranked, + facts", "base_plus_gate": "meaning + keywords, reranked, + fetch decision",
          "base_plus_temporal": "meaning + keywords, reranked, + time search", "base_plus_maintenance": "meaning + keywords, reranked, + standing notes and merges",
-         "full": "ICE, whole, without fading"}
+         "full": "ICE, whole, without fading", "full_b2000": "ICE, whole, a real 2,000-token read", "bare_dated_b2000": "plain vector search, a real 2,000-token read"}
 
 
 def out_dir(h):
@@ -159,9 +163,12 @@ def merge_more(merged, parts, versions):
 
 
 def compare_more(cell, pick, more, n):
-    """One part added to the small version, and the 2 x 2 of meaning / meaning + keywords, reranked or not, all paired."""
+    """One part added to the small version, the 2 x 2 of meaning / meaning + keywords, reranked or not, and plain vector search minus whole ICE
+    in real 2,000-token reads, all paired."""
     if n < 2:
         return
+    if {"full_b2000", "bare_dated_b2000"} <= set(more):
+        cell["real2k_plain_minus_whole"] = paired(pick("bare_dated_b2000", 0), pick("full_b2000", 0))
     added = {c: {m: paired(pick(c, i), pick("add_2_rerank", i)) for i, m in enumerate(MEASURES)} for c in more if c in ADD_ONE}
     if added:
         cell["added"] = added
@@ -177,6 +184,9 @@ def more_md(cell, iv):
     pairs += [(label, cell[k]) for k, label in (("reranker_on_meaning", "meaning: reranked minus not reranked"),
                                                 ("keywords_without_reranker", "not reranked: meaning + keywords minus meaning"),
                                                 ("keywords_with_reranker", "reranked: meaning + keywords minus meaning")) if k in cell]
+    if "real2k_plain_minus_whole" in cell:
+        t = cell["real2k_plain_minus_whole"]
+        pairs.append(("real 2,000-token reads: plain vector search minus whole ICE (found)", {m: (t if m == "found" else None) for m in MEASURES}))
     if not pairs:
         return []
     return ["| comparison | found | in ten pieces | in 2,000 tokens |", "|---|---|---|---|"] + \
@@ -197,6 +207,8 @@ def rows(h):
             row[c] = measure(json.loads(path.read_text())["stage"].get("selected") or [], ev)
         else:
             read_more(row, out_dir(h), ask, ev, MORE)
+            for c, folder in REAL2K.items():
+                read_more(row, U.FINAL / folder.format(h), ask, ev, (c,))
             sides[f"{h}|{ask}"] = side(occ[ask])
             for c, v in row.items():
                 got[c][f"{h}|{ask}"] = v
@@ -216,7 +228,7 @@ def report():
         sides.update(s)
     done = [h for h in PEOPLE if data[h]]
     merged = {c: {k: v for h in done for k, v in data[h][c].items()} for c in (WHOLE, PLAIN, *VERSIONS, FIX)}
-    more = merge_more(merged, [data[h] for h in done], MORE)
+    more = merge_more(merged, [data[h] for h in done], (*MORE, *REAL2K))
     cuts = {"six people" if len(done) == len(PEOPLE) else "so far: " + ", ".join(done): set(merged[WHOLE])}
     cuts |= {f"about the {x}'s words": {k for k in merged[WHOLE] if sides[k] == x} for x in ("user", "assistant")}
     cuts |= {h: set(data[h][WHOLE]) for h in done}

@@ -130,6 +130,8 @@ def report():
             cell["versions"][c] = v
         cell["steps"] = {b: paired(pick(b, 0), pick(a, 0)) for a, b in zip(VERSIONS[:3], VERSIONS[1:3])}
         compare_more(cell, pick, more, len(keys))
+        if len(keys) > 1:                  # ICE's real 2K read against vector search's 2K cut, which equals its real read (parts_real.REAL2K)
+            cell["real2k_plain_minus_whole"] = paired(pick(PLAIN, 2), pick(SMALL, 0))
     whole = set(merged[WHOLE])
     res["curve"] = {c: {str(b): round(sum(merged[c][k][4 + j] for k in whole) / len(whole), 4) for j, b in enumerate(CURVE)}
                     | {"2000": round(sum(merged[c][k][2] for k in whole) / len(whole), 4)} for c in merged}

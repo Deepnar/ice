@@ -199,6 +199,8 @@ def report():
                 v |= {f"{m}_minus_whole": paired(pick(c, i), pick(WHOLE, i)) for i, m in enumerate(MEASURES)}
             res["versions"][c] = v
         compare_more(res, pick, more, len(keys))
+        if len(keys) > 1:                  # ICE's real 2K read against vector search's 2K cut, which equals its real read (parts_real.REAL2K)
+            res["real2k_plain_minus_whole"] = paired(pick(PLAIN, 2), pick(SMALL, 0))
     (U.OUT / "PARTS_LME.json").write_text(json.dumps(res, indent=1) + "\n")
     iv = lambda t: f"{100 * t['diff']:+.1f} [{100 * t['ci95'][0]:+.1f}, {100 * t['ci95'][1]:+.1f}]" if t and t["ci95"] else "—"
     md = ["# ICE's parts on LongMemEval-S: evidence found", "",

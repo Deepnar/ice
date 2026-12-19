@@ -14,3 +14,7 @@ Written by `experiments/final/parts_lme.py --report`; do not edit by hand. Evide
 | ICE without its reranker, memory always fetched | 90.1 | 81.3 | 61.4 | 7,415 | -0.8 [-7.3, +6.0] | -4.2 [-12.6, +4.0] | -13.0 [-21.5, -4.3] |
 | ICE, whole, its own 2K reads | 70.8 | 70.3 | 70.8 | 1,622 | -20.0 [-26.0, -14.2] | -15.2 [-20.3, -10.4] | -3.6 [-7.0, -0.6] |
 | plain vector search | 99.3 | 88.4 | 95.9 | 7,996 | +8.4 [+4.1, +13.4] | +2.9 [-2.6, +8.8] | +21.5 [+14.0, +29.1] |
+
+| comparison | found | in ten pieces | in 2,000 tokens |
+|---|---|---|---|
+| real 2,000-token reads: plain vector search minus whole ICE (found) | +25.1 [+17.7, +32.4] | — | — |

@@ -1,0 +1,28 @@
+{
+ "asked": 270,
+ "newly_empty": 21,
+ "newly_empty_right_whole": 20,
+ "newly_empty_right_off": 3,
+ "empty_off": 27,
+ "empty_whole": 6,
+ "all": {
+  "asks": 270,
+  "questions": 197,
+  "diff": -0.0815,
+  "ci95": [
+   -0.125,
+   -0.0438
+  ],
+  "p": 0.0003
+ },
+ "with_memory": {
+  "asks": 249,
+  "questions": 187,
+  "diff": -0.0201,
+  "ci95": [
+   -0.0526,
+   0.0082
+  ],
+  "p": 0.2998
+ }
+}

@@ -3382,3 +3382,28 @@ did not. The development finding "keyword search +10.4 on WORLD" is the same two
 
 **Rule.** Name a version from what its read actually ran (the saved unit's scores and legs), not from its condition name or its place in
 an order. A build-up step that changes two switches is reported as both.
+
+### 186. "In the first 2,000 tokens" as a cut of the full selection understated ICE by 13 points
+
+**What happened (2026-12-19).** Paper 2's "in 2K" column, its budget table and paper 3's no-model flip took each version's full-budget
+selection and kept the pieces that fit in 2,000 tokens. Two cold reviewers flagged that ICE's own 2K run found more. On the same 380 six-people
+questions: cut 43.3%, ICE's real 2K read 56.7%. Plain vector search: cut 29.8, real 29.8. The candidate lists are identical in both reads and
+the selection is in rank order; the difference is ICE's budget step, which swaps a long exchange that does not fit for its summary instead
+of dropping it. The cut skips it. An offline re-pack cannot reproduce this: the saved candidates do not keep the summary texts, and 445
+packed pieces carry no turns. Fixed where real 2K reads exist (whole ICE on three tests; vector's cut is exact): parts_real.REAL2K, the
+`real2k_plain_minus_whole` comparison. The build-up versions' "in 2K" and the curve below 16K remain cuts, understated for any version
+that degrades long pieces.
+
+**Rule.** A budget is measured by running at that budget. A cut of a larger read is a stand-in only after it is shown to equal a real read
+for THAT system; a system that summarises what does not fit is exactly where it will not.
+
+### 187. S9's one firm answered parts result was mostly the lost rescue, not the reranker's order
+
+**What happened (2026-12-19).** "Without the reranking model, ICE answers 8.9 points less" (S9, `loo_rerank`) was paper 2's only firm answered
+parts result. TRAPS 183 had shown that switching the reranker off also switches off the rescue of held-back questions, but only the
+evidence-found reads were repaired (`live_loo_rerank_fetch`); S9's answered row was never checked. Saved reads: 27 of 271 questions got no
+memory without the reranker against 6 for whole ICE; 21 newly empty, of which whole ICE answered 20 right and the reranker-off version 3.
+On all paired questions -8.2 [-12.5, -4.4]; on those that still got memory -2.0 [-5.3, +0.8], not firm (s9_gate.py, results/S9_GATE.json).
+
+**Rule.** When a switch is found to change a second thing (TRAPS 183), re-check EVERY result that used the switch, answered ones too,
+not only the measure that exposed it.

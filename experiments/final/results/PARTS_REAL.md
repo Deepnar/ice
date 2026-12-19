@@ -15,6 +15,12 @@ Memory always fetched, where ICE fetched it anyway: 18 of 18 reads identical to 
 | ICE without its reranker (and so without its rescue) | 57.0 | 29.6 | 27.9 | 27,483 | -28.4 [-32.7, -24.2] | -22.2 [-27.0, -17.5] | -15.4 [-20.5, -10.3] |
 | ICE without its reranker, memory always fetched | 65.2 | 33.5 | 31.2 | 31,495 | -20.3 [-24.1, -16.4] | -18.3 [-23.2, -13.6] | -12.1 [-17.0, -7.1] |
 | plain vector search (messages) | 64.0 | 28.0 | 29.8 | 31,475 | -21.4 [-26.2, -16.5] | -23.9 [-29.0, -18.9] | -13.6 [-18.1, -8.7] |
+| ICE, whole, a real 2,000-token read | 56.7 | 52.7 | 56.7 | 1,930 | -28.8 [-32.6, -24.9] | +0.8 [-3.1, +4.6] | +13.4 [+9.9, +16.9] |
+| plain vector search, a real 2,000-token read | 29.8 | 23.1 | 29.8 | 1,968 | -55.7 [-60.5, -50.7] | -28.8 [-33.6, -24.1] | -13.6 [-18.1, -8.7] |
+
+| comparison | found | in ten pieces | in 2,000 tokens |
+|---|---|---|---|
+| real 2,000-token reads: plain vector search minus whole ICE (found) | -26.9 [-31.6, -22.0] | — | — |
 
 ## about the user's words (93 questions)
 
@@ -27,6 +33,12 @@ Memory always fetched, where ICE fetched it anyway: 18 of 18 reads identical to 
 | ICE without its reranker (and so without its rescue) | 51.4 | 28.5 | 27.2 | 26,108 | -26.9 [-36.4, -17.9] | -26.5 [-36.6, -16.7] | -18.8 [-29.6, -8.2] |
 | ICE without its reranker, memory always fetched | 64.2 | 38.0 | 34.6 | 30,783 | -14.2 [-22.2, -6.6] | -17.0 [-28.0, -5.9] | -11.5 [-23.3, +0.4] |
 | plain vector search (messages) | 71.9 | 41.2 | 42.6 | 30,764 | -6.5 [-16.5, +3.0] | -13.8 [-24.4, -3.9] | -3.4 [-13.4, +5.6] |
+| ICE, whole, a real 2,000-token read | 59.3 | 57.7 | 59.3 | 1,908 | -19.0 [-26.5, -12.5] | +2.7 [-4.1, +9.5] | +13.3 [+7.3, +19.5] |
+| plain vector search, a real 2,000-token read | 42.6 | 35.1 | 42.6 | 1,973 | -35.7 [-46.2, -25.8] | -19.9 [-30.1, -10.2] | -3.4 [-13.4, +5.6] |
+
+| comparison | found | in ten pieces | in 2,000 tokens |
+|---|---|---|---|
+| real 2,000-token reads: plain vector search minus whole ICE (found) | -16.7 [-26.0, -8.1] | — | — |
 
 ## about the assistant's words (226 questions)
 
@@ -39,6 +51,12 @@ Memory always fetched, where ICE fetched it anyway: 18 of 18 reads identical to 
 | ICE without its reranker (and so without its rescue) | 58.4 | 30.6 | 27.4 | 27,389 | -29.9 [-35.7, -24.4] | -21.4 [-27.8, -14.9] | -15.5 [-22.0, -9.2] |
 | ICE without its reranker, memory always fetched | 66.0 | 32.7 | 29.8 | 31,800 | -22.3 [-27.8, -17.1] | -19.3 [-25.5, -12.9] | -13.1 [-19.6, -6.7] |
 | plain vector search (messages) | 59.1 | 23.0 | 25.0 | 31,724 | -29.2 [-35.4, -23.0] | -29.0 [-35.2, -22.2] | -17.9 [-24.0, -11.8] |
+| ICE, whole, a real 2,000-token read | 57.3 | 52.6 | 57.3 | 1,939 | -31.0 [-36.7, -25.4] | +0.6 [-5.2, +6.3] | +14.4 [+9.3, +19.6] |
+| plain vector search, a real 2,000-token read | 25.0 | 19.0 | 25.0 | 1,961 | -63.3 [-69.1, -57.0] | -33.0 [-39.3, -26.8] | -17.9 [-24.0, -11.8] |
+
+| comparison | found | in ten pieces | in 2,000 tokens |
+|---|---|---|---|
+| real 2,000-token reads: plain vector search minus whole ICE (found) | -32.3 [-39.0, -25.3] | — | — |
 
 ## NOVEL (66 questions)
 
@@ -51,6 +69,12 @@ Memory always fetched, where ICE fetched it anyway: 18 of 18 reads identical to 
 | ICE without its reranker (and so without its rescue) | 66.1 | 37.3 | 35.3 | 26,846 | -31.1 [-40.9, -21.7] | -25.7 [-37.9, -12.7] | -18.4 [-32.5, -3.5] |
 | ICE without its reranker, memory always fetched | 73.7 | 40.4 | 38.3 | 29,587 | -23.5 [-32.4, -15.3] | -22.6 [-34.7, -10.4] | -15.3 [-28.9, -1.1] |
 | plain vector search (messages) | 72.5 | 34.6 | 33.9 | 29,903 | -24.7 [-34.4, -15.8] | -28.4 [-40.0, -16.9] | -19.7 [-30.2, -9.5] |
+| ICE, whole, a real 2,000-token read | 61.0 | 55.5 | 61.0 | 1,916 | -36.3 [-46.2, -26.4] | -7.5 [-16.7, +1.1] | +7.3 [+1.9, +13.7] |
+| plain vector search, a real 2,000-token read | 33.9 | 27.4 | 33.9 | 1,986 | -63.3 [-73.8, -52.2] | -35.6 [-47.2, -24.1] | -19.7 [-30.2, -9.5] |
+
+| comparison | found | in ten pieces | in 2,000 tokens |
+|---|---|---|---|
+| real 2,000-token reads: plain vector search minus whole ICE (found) | -27.0 [-37.4, -17.2] | — | — |
 
 ## STUDENT (54 questions)
 
@@ -63,6 +87,12 @@ Memory always fetched, where ICE fetched it anyway: 18 of 18 reads identical to 
 | ICE without its reranker (and so without its rescue) | 38.0 | 15.9 | 9.2 | 20,505 | -42.4 [-55.3, -29.6] | -35.0 [-49.0, -21.1] | -32.3 [-43.0, -21.9] |
 | ICE without its reranker, memory always fetched | 56.8 | 20.2 | 15.3 | 32,114 | -23.7 [-36.3, -10.5] | -30.7 [-44.4, -17.1] | -26.2 [-37.6, -16.1] |
 | plain vector search (messages) | 67.3 | 14.6 | 28.5 | 31,957 | -13.1 [-26.7, +0.9] | -36.3 [-47.7, -24.7] | -13.0 [-26.9, +0.7] |
+| ICE, whole, a real 2,000-token read | 49.6 | 47.1 | 49.6 | 1,947 | -30.8 [-41.8, -20.4] | -3.8 [-12.6, +4.3] | +8.1 [+1.8, +15.5] |
+| plain vector search, a real 2,000-token read | 28.5 | 13.5 | 28.5 | 1,984 | -51.9 [-65.3, -37.5] | -37.4 [-49.0, -25.8] | -13.0 [-26.9, +0.7] |
+
+| comparison | found | in ten pieces | in 2,000 tokens |
+|---|---|---|---|
+| real 2,000-token reads: plain vector search minus whole ICE (found) | -21.1 [-35.6, -6.1] | — | — |
 
 ## DEMAND (62 questions)
 
@@ -75,6 +105,12 @@ Memory always fetched, where ICE fetched it anyway: 18 of 18 reads identical to 
 | ICE without its reranker (and so without its rescue) | 37.4 | 20.7 | 24.5 | 21,354 | -48.1 [-59.3, -35.6] | -33.7 [-44.6, -23.2] | -15.4 [-28.5, -1.9] |
 | ICE without its reranker, memory always fetched | 53.3 | 32.8 | 31.7 | 29,310 | -32.2 [-42.8, -21.9] | -21.6 [-33.1, -9.8] | -8.1 [-21.5, +5.1] |
 | plain vector search (messages) | 66.5 | 34.2 | 30.5 | 29,199 | -19.0 [-30.1, -8.3] | -20.2 [-30.8, -10.3] | -9.3 [-20.7, +1.5] |
+| ICE, whole, a real 2,000-token read | 54.4 | 53.1 | 54.4 | 1,907 | -31.1 [-40.7, -22.2] | -1.3 [-10.2, +7.8] | +14.5 [+6.3, +23.9] |
+| plain vector search, a real 2,000-token read | 30.5 | 23.4 | 30.5 | 1,983 | -55.0 [-67.0, -43.1] | -31.1 [-42.2, -20.6] | -9.3 [-20.7, +1.5] |
+
+| comparison | found | in ten pieces | in 2,000 tokens |
+|---|---|---|---|
+| real 2,000-token reads: plain vector search minus whole ICE (found) | -23.8 [-36.2, -12.4] | — | — |
 
 ## STORY (65 questions)
 
@@ -87,6 +123,12 @@ Memory always fetched, where ICE fetched it anyway: 18 of 18 reads identical to 
 | ICE without its reranker (and so without its rescue) | 77.2 | 39.0 | 27.8 | 29,898 | -15.8 [-23.7, -8.5] | -17.0 [-30.5, -4.6] | -26.1 [-38.5, -13.6] |
 | ICE without its reranker, memory always fetched | 80.3 | 40.5 | 27.8 | 30,894 | -12.7 [-20.3, -6.0] | -15.4 [-28.3, -3.3] | -26.1 [-38.5, -13.6] |
 | plain vector search (messages) | 56.6 | 36.5 | 34.0 | 30,651 | -36.4 [-47.6, -25.4] | -19.5 [-31.0, -8.6] | -19.9 [-29.8, -9.7] |
+| ICE, whole, a real 2,000-token read | 60.8 | 56.5 | 60.8 | 1,933 | -32.2 [-42.4, -22.9] | +0.5 [-8.7, +9.9] | +6.9 [-1.4, +15.4] |
+| plain vector search, a real 2,000-token read | 34.0 | 30.9 | 34.0 | 1,886 | -59.0 [-70.4, -47.6] | -25.1 [-36.0, -15.3] | -19.9 [-29.8, -9.7] |
+
+| comparison | found | in ten pieces | in 2,000 tokens |
+|---|---|---|---|
+| real 2,000-token reads: plain vector search minus whole ICE (found) | -26.8 [-37.8, -16.2] | — | — |
 
 ## CIRCUIT (68 questions)
 
@@ -99,6 +141,12 @@ Memory always fetched, where ICE fetched it anyway: 18 of 18 reads identical to 
 | ICE without its reranker (and so without its rescue) | 66.7 | 34.2 | 32.3 | 31,414 | -10.5 [-17.6, -4.4] | -5.5 [-14.7, +3.3] | -3.2 [-11.8, +5.6] |
 | ICE without its reranker, memory always fetched | 71.1 | 37.1 | 36.7 | 33,249 | -6.1 [-12.8, +0.0] | -2.6 [-12.9, +7.3] | +1.2 [-8.3, +11.0] |
 | plain vector search (messages) | 62.5 | 29.5 | 30.0 | 33,208 | -14.7 [-25.9, -4.1] | -10.2 [-22.9, +2.9] | -5.5 [-17.2, +6.7] |
+| ICE, whole, a real 2,000-token read | 63.9 | 59.0 | 63.9 | 1,926 | -13.3 [-20.0, -7.1] | +19.4 [+8.1, +31.6] | +28.4 [+17.2, +39.7] |
+| plain vector search, a real 2,000-token read | 30.0 | 25.8 | 30.0 | 1,987 | -47.2 [-58.8, -36.0] | -13.9 [-25.6, -1.6] | -5.5 [-17.2, +6.7] |
+
+| comparison | found | in ten pieces | in 2,000 tokens |
+|---|---|---|---|
+| real 2,000-token reads: plain vector search minus whole ICE (found) | -33.9 [-46.6, -21.2] | — | — |
 
 ## VIDEO (65 questions)
 
@@ -111,3 +159,9 @@ Memory always fetched, where ICE fetched it anyway: 18 of 18 reads identical to 
 | ICE without its reranker (and so without its rescue) | 52.0 | 27.7 | 34.5 | 33,246 | -26.7 [-37.6, -16.3] | -20.0 [-31.4, -8.6] | -0.7 [-13.5, +11.5] |
 | ICE without its reranker, memory always fetched | 53.6 | 27.7 | 34.5 | 33,767 | -25.2 [-36.1, -14.7] | -20.0 [-31.4, -8.6] | -0.7 [-13.5, +11.5] |
 | plain vector search (messages) | 59.4 | 16.2 | 21.2 | 33,853 | -19.4 [-32.8, -6.5] | -31.4 [-43.6, -19.2] | -13.9 [-24.1, -4.1] |
+| ICE, whole, a real 2,000-token read | 48.7 | 43.7 | 48.7 | 1,950 | -30.0 [-40.7, -20.0] | -4.0 [-12.9, +4.2] | +13.5 [+6.6, +21.1] |
+| plain vector search, a real 2,000-token read | 21.2 | 15.8 | 21.2 | 1,985 | -57.5 [-68.6, -45.9] | -31.9 [-44.0, -19.7] | -13.9 [-24.1, -4.1] |
+
+| comparison | found | in ten pieces | in 2,000 tokens |
+|---|---|---|---|
+| real 2,000-token reads: plain vector search minus whole ICE (found) | -27.5 [-38.1, -17.1] | — | — |

@@ -17,6 +17,10 @@ Memory always fetched, where ICE fetched it anyway: 30 of 30 reads identical to 
 | ICE, whole, its own 2K reads | 86.4 | 83.6 | 86.4 | 1,741 | -6.5 [-7.5, -5.5] | +0.1 [-0.5, +0.8] | +0.1 [-0.5, +0.6] |
 | plain vector search (messages, undated) | 97.3 | 67.4 | 84.8 | 24,121 | +4.4 [+3.5, +5.3] | -16.1 [-17.9, -14.3] | -1.6 [-3.1, -0.2] |
 
+| comparison | found | in ten pieces | in 2,000 tokens |
+|---|---|---|---|
+| real 2,000-token reads: plain vector search minus whole ICE (found) | -1.7 [-3.1, -0.2] | — | — |
+
 ## multi_hop questions (282 questions)
 
 | version | evidence found (%) | in ten pieces (%) | in 2,000 tokens (%) | memory tokens | found, minus whole ICE | ten pieces, minus whole ICE | 2,000 tokens, minus whole ICE |
@@ -29,6 +33,10 @@ Memory always fetched, where ICE fetched it anyway: 30 of 30 reads identical to 
 | ICE without its reranker, memory always fetched | 93.4 | 31.0 | 40.0 | 17,169 | +1.8 [+0.4, +3.5] | -36.0 [-40.8, -31.4] | -34.1 [-38.9, -29.3] |
 | ICE, whole, its own 2K reads | 73.7 | 67.7 | 73.7 | 1,741 | -17.9 [-21.0, -14.9] | +0.7 [-0.9, +2.0] | -0.4 [-2.0, +1.1] |
 | plain vector search (messages, undated) | 99.0 | 44.5 | 73.3 | 23,981 | +7.4 [+5.3, +9.8] | -22.6 [-26.5, -18.8] | -0.8 [-4.5, +3.1] |
+
+| comparison | found | in ten pieces | in 2,000 tokens |
+|---|---|---|---|
+| real 2,000-token reads: plain vector search minus whole ICE (found) | -0.3 [-4.1, +3.3] | — | — |
 
 ## open_domain questions (89 questions)
 
@@ -43,6 +51,10 @@ Memory always fetched, where ICE fetched it anyway: 30 of 30 reads identical to 
 | ICE, whole, its own 2K reads | 53.1 | 48.0 | 53.1 | 1,598 | -18.9 [-25.5, -12.5] | +0.6 [-0.6, +2.0] | -1.3 [-5.0, +1.9] |
 | plain vector search (messages, undated) | 96.4 | 44.0 | 64.3 | 24,583 | +24.3 [+16.7, +32.6] | -3.5 [-11.7, +3.9] | +9.8 [+2.6, +17.4] |
 
+| comparison | found | in ten pieces | in 2,000 tokens |
+|---|---|---|---|
+| real 2,000-token reads: plain vector search minus whole ICE (found) | +11.2 [+3.3, +19.2] | — | — |
+
 ## single_hop questions (841 questions)
 
 | version | evidence found (%) | in ten pieces (%) | in 2,000 tokens (%) | memory tokens | found, minus whole ICE | ten pieces, minus whole ICE | 2,000 tokens, minus whole ICE |
@@ -56,6 +68,10 @@ Memory always fetched, where ICE fetched it anyway: 30 of 30 reads identical to 
 | ICE, whole, its own 2K reads | 93.5 | 91.6 | 93.5 | 1,755 | -2.4 [-3.6, -1.5] | +0.0 [-0.8, +0.8] | +0.1 [-0.6, +0.8] |
 | plain vector search (messages, undated) | 97.3 | 74.5 | 89.7 | 24,280 | +1.4 [+0.7, +2.1] | -17.1 [-19.8, -14.3] | -3.7 [-5.5, -1.9] |
 
+| comparison | found | in ten pieces | in 2,000 tokens |
+|---|---|---|---|
+| real 2,000-token reads: plain vector search minus whole ICE (found) | -3.8 [-5.6, -2.1] | — | — |
+
 ## temporal questions (320 questions)
 
 | version | evidence found (%) | in ten pieces (%) | in 2,000 tokens (%) | memory tokens | found, minus whole ICE | ten pieces, minus whole ICE | 2,000 tokens, minus whole ICE |
@@ -68,3 +84,7 @@ Memory always fetched, where ICE fetched it anyway: 30 of 30 reads identical to 
 | ICE without its reranker, memory always fetched | 94.3 | 51.9 | 59.9 | 16,891 | +2.5 [+0.9, +4.4] | -34.7 [-40.1, -29.4] | -27.7 [-33.1, -22.3] |
 | ICE, whole, its own 2K reads | 88.4 | 86.5 | 88.4 | 1,743 | -3.4 [-5.3, -1.7] | -0.1 [-1.5, +1.1] | +0.8 [+0.1, +1.6] |
 | plain vector search (messages, undated) | 96.0 | 75.2 | 87.6 | 23,695 | +4.2 [+2.2, +6.5] | -11.5 [-15.5, -7.3] | +0.1 [-3.0, +3.1] |
+
+| comparison | found | in ten pieces | in 2,000 tokens |
+|---|---|---|---|
+| real 2,000-token reads: plain vector search minus whole ICE (found) | -0.8 [-3.9, +2.3] | — | — |

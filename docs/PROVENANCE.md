@@ -10336,6 +10336,14 @@ ICE 2K 92.0 / 58.6, A-Mem 77.1 / 31.3, Mem0 85.6 / 35.1, Graphiti 67.1 / 28.2.
   multi-hop (263) is where the three lose most: ICE 2K 68.8, A-Mem 57.4, Mem0 46.8, Graphiti 36.9 (single-hop, 833: 97.0 / 89.7 /
   85.6 / 79.6). These measure only what was returned, so they are the same in every LoCoMo answer setup.
 
+## 2026-12-19 — Reviews 2 and 3: real 2K reads, and S9's reranker row (v3, exploratory; no model; TRAPS 186, 187)
+- "In 2K" as a cut understates ICE: 380 six-people questions, cut 43.3 vs FINAL's real 2K read 56.7 (vector 29.8 both). Real 2K reads,
+  plain vector minus whole ICE (parts_* `real2k_plain_minus_whole`; vector's cut stands for its read): six people -26.9 [-31.6, -22.0]
+  (user's words -16.7, assistant's -32.3), LoCoMo -1.7 [-3.1, -0.2], LongMemEval +25.1 [+17.7, +32.4]. Paper 3's flip now uses these.
+  The build-up versions' 2K and the budget curve are still cuts (no real reads at those budgets).
+- S9 without the reranker (s9_gate.py): 21 questions newly without memory (20 right with whole ICE, 3 without); -8.2 [-12.5, -4.4] on all,
+  -2.0 [-5.3, +0.8] on those that kept memory.
+
 ## 2026-12-19 — After paper 2's first review: without WORLD, budget curves, exact empties (v3, exploratory; no model)
 Saved grades and prompts only.
 - `without_world.py` -> results/WITHOUT_WORLD.json: the author's four histories without WORLD: ICE minus vector +12.8 [+6.5, +19.6]

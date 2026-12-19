@@ -282,6 +282,16 @@
     ],
     "p": 1.0
    }
+  },
+  "real2k_plain_minus_whole": {
+   "asks": 1532,
+   "questions": 1532,
+   "diff": -0.0167,
+   "ci95": [
+    -0.0312,
+    -0.0019
+   ],
+   "p": 0.0256
   }
  },
  "multi_hop questions": {
@@ -567,6 +577,16 @@
     ],
     "p": 1.0
    }
+  },
+  "real2k_plain_minus_whole": {
+   "asks": 282,
+   "questions": 282,
+   "diff": -0.0033,
+   "ci95": [
+    -0.0412,
+    0.0333
+   ],
+   "p": 0.863
   }
  },
  "open_domain questions": {
@@ -852,6 +872,16 @@
     ],
     "p": 1.0
    }
+  },
+  "real2k_plain_minus_whole": {
+   "asks": 89,
+   "questions": 89,
+   "diff": 0.1116,
+   "ci95": [
+    0.0328,
+    0.1919
+   ],
+   "p": 0.0091
   }
  },
  "single_hop questions": {
@@ -1137,6 +1167,16 @@
     ],
     "p": 1.0
    }
+  },
+  "real2k_plain_minus_whole": {
+   "asks": 841,
+   "questions": 841,
+   "diff": -0.0382,
+   "ci95": [
+    -0.0561,
+    -0.0206
+   ],
+   "p": 0.0001
   }
  },
  "temporal questions": {
@@ -1422,6 +1462,16 @@
     ],
     "p": 1.0
    }
+  },
+  "real2k_plain_minus_whole": {
+   "asks": 320,
+   "questions": 320,
+   "diff": -0.0078,
+   "ci95": [
+    -0.0385,
+    0.0229
+   ],
+   "p": 0.6546
   }
  },
  "curve": {
