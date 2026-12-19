@@ -145,6 +145,33 @@ def numbers(n, load):
     n.int("lmep2k-n", pair["n"], "ALL_RESULTS.official_checks.lme_vector_paired")
 
 
+# Other papers' tests of their own parts, and of plain retrieval beside them (paper 2, section 9). As printed; read at source
+# 2026-12-19 (CITATIONS_VERIFIED.md, "Systems' own part tests").
+OWN_PARTS = {
+    "mem0-base": "66.88", "mem0-graph": "68.44", "mem0-base-tok": "1{,}764", "mem0-graph-tok": "3{,}616", "mem0-full": "72.90", "mem0-rag": "60.97",
+    "amem-mh-full": "27.02", "amem-mh-none": "9.65", "amem-sh-full": "44.65", "amem-sh-none": "13.28",
+    "lychee-full": "89.22", "lychee-nofusion": "66.62", "lychee-vectoronly": "81.75", "lychee-summaries": "80.78", "lychee-rag": "54.42",
+    "evermem-own": "89.16", "evermem-fixed": "88.05",
+    "mempp-full-locomo": "85.7", "mempp-full-lme": "87.9", "mempp-novector-locomo": "76.7", "mempp-novector-lme": "11.9",
+    "mempp-nolexical-locomo": "85.2", "mempp-nolexical-lme": "88.7", "mempp-consolidation-locomo": "85.4", "mempp-consolidation-lme": "86.9",
+    "mempp-facts-locomo": "83.1",
+    "engram-full": "77.55", "engram-onestore": "46.56", "engram-episodic": "66.60",
+    "memmachine-memory": "90.5", "memmachine-agent": "90.2", "memmachine-full": "91.7",
+    "rawrag": "89.07", "rawrag-full": "72.30", "rawrag-mem0": "66.88", "rawrag-mem0-addonly": "69.42", "rawrag-mem0-policy": "67.36",
+    "yuan-raw": "81.1", "yuan-facts": "77.3", "yuan-episodes": "73.3", "yuan-raw-cosine": "77.9", "yuan-raw-bm25": "59.2",
+    "wu-contriever": "40.33", "wu-amem": "40.81", "wu-hippo": "45.62", "wu-own": "48.84",
+    "rk-flat": ".611", "rk-set": ".620", "rk-diff": "+.009", "rk-ci": "[$-$.058, .074]", "rk-lostcut": "22", "rk-never": "45", "rk-n": "108",
+    "zep-full": "55.4", "zep-zep": "63.8", "zep-ssa-full": "81.8", "zep-ssa-zep": "75.0",
+    "evalmem-ret": "22.1", "evalmem-enc": "7.7", "evalmem-gen": "6.5",
+}
+
+
+def own_parts(n):
+    """Other papers' part tests as printed: keys op-<paper>-<row>."""
+    for k, v in OWN_PARTS.items():
+        n.put(f"op-{k}", v, "published (CITATIONS_VERIFIED, read 2026-12-19)", plain=v.replace("{,}", ",").replace("$-$", "-"))
+
+
 FLAT = (("SEARCH_UNIT.json", "su"), ("PARTS_REAL.json", "prs"), ("PARTS_LME.json", "plm"), ("PARTS_LOCOMO.json", "plc"), ("SYSTEMS_AUDIT.json", "sa"))
 
 
@@ -156,6 +183,9 @@ def flat(n, key, x, src):
         if "diff" in x and "ci95" in x:
             n.diff(f"{key}-diff", x["diff"], src)
             n.interval(f"{key}-ci", x["ci95"], src)
+            if "minuswhole" in key:                                    # the papers read whole ICE minus the version
+                n.diff(f"{key}-neg", -x["diff"], f"{src} (negated)")
+                n.interval(f"{key}-negci", [-x["ci95"][1], -x["ci95"][0]], f"{src} (negated)")
             rest = {k: v for k, v in x.items() if k not in ("diff", "ci95")}
         elif "share" in x and "ci95" in x:
             n.pct(key, x["share"], src)
@@ -180,6 +210,7 @@ def results_keys(n, load):
     """Runs 20 and 21, ICE's parts on LongMemEval and LoCoMo, and the systems' audit (paper 2), every number by its path."""
     for name, prefix in FLAT:
         flat(n, prefix, load(name), name.removesuffix(".json"))
+    own_parts(n)
 
 
 def development(n, load):

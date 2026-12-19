@@ -8313,16 +8313,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-sixpeople-versions-warmvector-tokens` | 31,774 | PARTS_REAL.six people.versions.warm_vector.tokens |
 | `prs-sixpeople-versions-warmvector-foundminuswhole-diff` | -15.3 | PARTS_REAL.six people.versions.warm_vector.found_minus_whole |
 | `prs-sixpeople-versions-warmvector-foundminuswhole-ci` | [-19.3, -11.2] | PARTS_REAL.six people.versions.warm_vector.found_minus_whole |
+| `prs-sixpeople-versions-warmvector-foundminuswhole-neg` | +15.3 | PARTS_REAL.six people.versions.warm_vector.found_minus_whole (negated) |
+| `prs-sixpeople-versions-warmvector-foundminuswhole-negci` | [+11.2, +19.3] | PARTS_REAL.six people.versions.warm_vector.found_minus_whole (negated) |
 | `prs-sixpeople-versions-warmvector-foundminuswhole-asks` | 380 | PARTS_REAL.six people.versions.warm_vector.found_minus_whole.asks |
 | `prs-sixpeople-versions-warmvector-foundminuswhole-questions` | 380 | PARTS_REAL.six people.versions.warm_vector.found_minus_whole.questions |
 | `prs-sixpeople-versions-warmvector-foundminuswhole-p` | 1.0e-4 | PARTS_REAL.six people.versions.warm_vector.found_minus_whole.p |
 | `prs-sixpeople-versions-warmvector-top10minuswhole-diff` | +2.5 | PARTS_REAL.six people.versions.warm_vector.top10_minus_whole |
 | `prs-sixpeople-versions-warmvector-top10minuswhole-ci` | [-1.9, +6.8] | PARTS_REAL.six people.versions.warm_vector.top10_minus_whole |
+| `prs-sixpeople-versions-warmvector-top10minuswhole-neg` | -2.5 | PARTS_REAL.six people.versions.warm_vector.top10_minus_whole (negated) |
+| `prs-sixpeople-versions-warmvector-top10minuswhole-negci` | [-6.8, +1.9] | PARTS_REAL.six people.versions.warm_vector.top10_minus_whole (negated) |
 | `prs-sixpeople-versions-warmvector-top10minuswhole-asks` | 380 | PARTS_REAL.six people.versions.warm_vector.top10_minus_whole.asks |
 | `prs-sixpeople-versions-warmvector-top10minuswhole-questions` | 380 | PARTS_REAL.six people.versions.warm_vector.top10_minus_whole.questions |
 | `prs-sixpeople-versions-warmvector-top10minuswhole-p` | 0.266 | PARTS_REAL.six people.versions.warm_vector.top10_minus_whole.p |
 | `prs-sixpeople-versions-warmvector-first2kminuswhole-diff` | -2.7 | PARTS_REAL.six people.versions.warm_vector.first2k_minus_whole |
 | `prs-sixpeople-versions-warmvector-first2kminuswhole-ci` | [-6.6, +1.1] | PARTS_REAL.six people.versions.warm_vector.first2k_minus_whole |
+| `prs-sixpeople-versions-warmvector-first2kminuswhole-neg` | +2.7 | PARTS_REAL.six people.versions.warm_vector.first2k_minus_whole (negated) |
+| `prs-sixpeople-versions-warmvector-first2kminuswhole-negci` | [-1.1, +6.6] | PARTS_REAL.six people.versions.warm_vector.first2k_minus_whole (negated) |
 | `prs-sixpeople-versions-warmvector-first2kminuswhole-asks` | 380 | PARTS_REAL.six people.versions.warm_vector.first2k_minus_whole.asks |
 | `prs-sixpeople-versions-warmvector-first2kminuswhole-questions` | 380 | PARTS_REAL.six people.versions.warm_vector.first2k_minus_whole.questions |
 | `prs-sixpeople-versions-warmvector-first2kminuswhole-p` | 0.166 | PARTS_REAL.six people.versions.warm_vector.first2k_minus_whole.p |
@@ -8332,16 +8338,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-sixpeople-versions-add1bm25-tokens` | 31,833 | PARTS_REAL.six people.versions.add_1_bm25.tokens |
 | `prs-sixpeople-versions-add1bm25-foundminuswhole-diff` | -33.0 | PARTS_REAL.six people.versions.add_1_bm25.found_minus_whole |
 | `prs-sixpeople-versions-add1bm25-foundminuswhole-ci` | [-37.5, -28.3] | PARTS_REAL.six people.versions.add_1_bm25.found_minus_whole |
+| `prs-sixpeople-versions-add1bm25-foundminuswhole-neg` | +33.0 | PARTS_REAL.six people.versions.add_1_bm25.found_minus_whole (negated) |
+| `prs-sixpeople-versions-add1bm25-foundminuswhole-negci` | [+28.3, +37.5] | PARTS_REAL.six people.versions.add_1_bm25.found_minus_whole (negated) |
 | `prs-sixpeople-versions-add1bm25-foundminuswhole-asks` | 380 | PARTS_REAL.six people.versions.add_1_bm25.found_minus_whole.asks |
 | `prs-sixpeople-versions-add1bm25-foundminuswhole-questions` | 380 | PARTS_REAL.six people.versions.add_1_bm25.found_minus_whole.questions |
 | `prs-sixpeople-versions-add1bm25-foundminuswhole-p` | 1.0e-4 | PARTS_REAL.six people.versions.add_1_bm25.found_minus_whole.p |
 | `prs-sixpeople-versions-add1bm25-top10minuswhole-diff` | -16.6 | PARTS_REAL.six people.versions.add_1_bm25.top10_minus_whole |
 | `prs-sixpeople-versions-add1bm25-top10minuswhole-ci` | [-21.5, -11.6] | PARTS_REAL.six people.versions.add_1_bm25.top10_minus_whole |
+| `prs-sixpeople-versions-add1bm25-top10minuswhole-neg` | +16.6 | PARTS_REAL.six people.versions.add_1_bm25.top10_minus_whole (negated) |
+| `prs-sixpeople-versions-add1bm25-top10minuswhole-negci` | [+11.6, +21.5] | PARTS_REAL.six people.versions.add_1_bm25.top10_minus_whole (negated) |
 | `prs-sixpeople-versions-add1bm25-top10minuswhole-asks` | 380 | PARTS_REAL.six people.versions.add_1_bm25.top10_minus_whole.asks |
 | `prs-sixpeople-versions-add1bm25-top10minuswhole-questions` | 380 | PARTS_REAL.six people.versions.add_1_bm25.top10_minus_whole.questions |
 | `prs-sixpeople-versions-add1bm25-top10minuswhole-p` | 1.0e-4 | PARTS_REAL.six people.versions.add_1_bm25.top10_minus_whole.p |
 | `prs-sixpeople-versions-add1bm25-first2kminuswhole-diff` | -29.3 | PARTS_REAL.six people.versions.add_1_bm25.first2k_minus_whole |
 | `prs-sixpeople-versions-add1bm25-first2kminuswhole-ci` | [-34.1, -24.8] | PARTS_REAL.six people.versions.add_1_bm25.first2k_minus_whole |
+| `prs-sixpeople-versions-add1bm25-first2kminuswhole-neg` | +29.3 | PARTS_REAL.six people.versions.add_1_bm25.first2k_minus_whole (negated) |
+| `prs-sixpeople-versions-add1bm25-first2kminuswhole-negci` | [+24.8, +34.1] | PARTS_REAL.six people.versions.add_1_bm25.first2k_minus_whole (negated) |
 | `prs-sixpeople-versions-add1bm25-first2kminuswhole-asks` | 380 | PARTS_REAL.six people.versions.add_1_bm25.first2k_minus_whole.asks |
 | `prs-sixpeople-versions-add1bm25-first2kminuswhole-questions` | 380 | PARTS_REAL.six people.versions.add_1_bm25.first2k_minus_whole.questions |
 | `prs-sixpeople-versions-add1bm25-first2kminuswhole-p` | 1.0e-4 | PARTS_REAL.six people.versions.add_1_bm25.first2k_minus_whole.p |
@@ -8351,16 +8363,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-sixpeople-versions-add2rerank-tokens` | 31,706 | PARTS_REAL.six people.versions.add_2_rerank.tokens |
 | `prs-sixpeople-versions-add2rerank-foundminuswhole-diff` | -2.9 | PARTS_REAL.six people.versions.add_2_rerank.found_minus_whole |
 | `prs-sixpeople-versions-add2rerank-foundminuswhole-ci` | [-5.2, -0.7] | PARTS_REAL.six people.versions.add_2_rerank.found_minus_whole |
+| `prs-sixpeople-versions-add2rerank-foundminuswhole-neg` | +2.9 | PARTS_REAL.six people.versions.add_2_rerank.found_minus_whole (negated) |
+| `prs-sixpeople-versions-add2rerank-foundminuswhole-negci` | [+0.7, +5.2] | PARTS_REAL.six people.versions.add_2_rerank.found_minus_whole (negated) |
 | `prs-sixpeople-versions-add2rerank-foundminuswhole-asks` | 380 | PARTS_REAL.six people.versions.add_2_rerank.found_minus_whole.asks |
 | `prs-sixpeople-versions-add2rerank-foundminuswhole-questions` | 380 | PARTS_REAL.six people.versions.add_2_rerank.found_minus_whole.questions |
 | `prs-sixpeople-versions-add2rerank-foundminuswhole-p` | 0.011 | PARTS_REAL.six people.versions.add_2_rerank.found_minus_whole.p |
 | `prs-sixpeople-versions-add2rerank-top10minuswhole-diff` | +9.5 | PARTS_REAL.six people.versions.add_2_rerank.top10_minus_whole |
 | `prs-sixpeople-versions-add2rerank-top10minuswhole-ci` | [+5.9, +13.1] | PARTS_REAL.six people.versions.add_2_rerank.top10_minus_whole |
+| `prs-sixpeople-versions-add2rerank-top10minuswhole-neg` | -9.5 | PARTS_REAL.six people.versions.add_2_rerank.top10_minus_whole (negated) |
+| `prs-sixpeople-versions-add2rerank-top10minuswhole-negci` | [-13.1, -5.9] | PARTS_REAL.six people.versions.add_2_rerank.top10_minus_whole (negated) |
 | `prs-sixpeople-versions-add2rerank-top10minuswhole-asks` | 380 | PARTS_REAL.six people.versions.add_2_rerank.top10_minus_whole.asks |
 | `prs-sixpeople-versions-add2rerank-top10minuswhole-questions` | 380 | PARTS_REAL.six people.versions.add_2_rerank.top10_minus_whole.questions |
 | `prs-sixpeople-versions-add2rerank-top10minuswhole-p` | 1.0e-4 | PARTS_REAL.six people.versions.add_2_rerank.top10_minus_whole.p |
 | `prs-sixpeople-versions-add2rerank-first2kminuswhole-diff` | -2.3 | PARTS_REAL.six people.versions.add_2_rerank.first2k_minus_whole |
 | `prs-sixpeople-versions-add2rerank-first2kminuswhole-ci` | [-6.1, +1.3] | PARTS_REAL.six people.versions.add_2_rerank.first2k_minus_whole |
+| `prs-sixpeople-versions-add2rerank-first2kminuswhole-neg` | +2.3 | PARTS_REAL.six people.versions.add_2_rerank.first2k_minus_whole (negated) |
+| `prs-sixpeople-versions-add2rerank-first2kminuswhole-negci` | [-1.3, +6.1] | PARTS_REAL.six people.versions.add_2_rerank.first2k_minus_whole (negated) |
 | `prs-sixpeople-versions-add2rerank-first2kminuswhole-asks` | 380 | PARTS_REAL.six people.versions.add_2_rerank.first2k_minus_whole.asks |
 | `prs-sixpeople-versions-add2rerank-first2kminuswhole-questions` | 380 | PARTS_REAL.six people.versions.add_2_rerank.first2k_minus_whole.questions |
 | `prs-sixpeople-versions-add2rerank-first2kminuswhole-p` | 0.238 | PARTS_REAL.six people.versions.add_2_rerank.first2k_minus_whole.p |
@@ -8370,16 +8388,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-sixpeople-versions-liveloorerank-tokens` | 27,483 | PARTS_REAL.six people.versions.live_loo_rerank.tokens |
 | `prs-sixpeople-versions-liveloorerank-foundminuswhole-diff` | -28.4 | PARTS_REAL.six people.versions.live_loo_rerank.found_minus_whole |
 | `prs-sixpeople-versions-liveloorerank-foundminuswhole-ci` | [-32.7, -24.2] | PARTS_REAL.six people.versions.live_loo_rerank.found_minus_whole |
+| `prs-sixpeople-versions-liveloorerank-foundminuswhole-neg` | +28.4 | PARTS_REAL.six people.versions.live_loo_rerank.found_minus_whole (negated) |
+| `prs-sixpeople-versions-liveloorerank-foundminuswhole-negci` | [+24.2, +32.7] | PARTS_REAL.six people.versions.live_loo_rerank.found_minus_whole (negated) |
 | `prs-sixpeople-versions-liveloorerank-foundminuswhole-asks` | 380 | PARTS_REAL.six people.versions.live_loo_rerank.found_minus_whole.asks |
 | `prs-sixpeople-versions-liveloorerank-foundminuswhole-questions` | 380 | PARTS_REAL.six people.versions.live_loo_rerank.found_minus_whole.questions |
 | `prs-sixpeople-versions-liveloorerank-foundminuswhole-p` | 1.0e-4 | PARTS_REAL.six people.versions.live_loo_rerank.found_minus_whole.p |
 | `prs-sixpeople-versions-liveloorerank-top10minuswhole-diff` | -22.2 | PARTS_REAL.six people.versions.live_loo_rerank.top10_minus_whole |
 | `prs-sixpeople-versions-liveloorerank-top10minuswhole-ci` | [-27.0, -17.5] | PARTS_REAL.six people.versions.live_loo_rerank.top10_minus_whole |
+| `prs-sixpeople-versions-liveloorerank-top10minuswhole-neg` | +22.2 | PARTS_REAL.six people.versions.live_loo_rerank.top10_minus_whole (negated) |
+| `prs-sixpeople-versions-liveloorerank-top10minuswhole-negci` | [+17.5, +27.0] | PARTS_REAL.six people.versions.live_loo_rerank.top10_minus_whole (negated) |
 | `prs-sixpeople-versions-liveloorerank-top10minuswhole-asks` | 380 | PARTS_REAL.six people.versions.live_loo_rerank.top10_minus_whole.asks |
 | `prs-sixpeople-versions-liveloorerank-top10minuswhole-questions` | 380 | PARTS_REAL.six people.versions.live_loo_rerank.top10_minus_whole.questions |
 | `prs-sixpeople-versions-liveloorerank-top10minuswhole-p` | 1.0e-4 | PARTS_REAL.six people.versions.live_loo_rerank.top10_minus_whole.p |
 | `prs-sixpeople-versions-liveloorerank-first2kminuswhole-diff` | -15.4 | PARTS_REAL.six people.versions.live_loo_rerank.first2k_minus_whole |
 | `prs-sixpeople-versions-liveloorerank-first2kminuswhole-ci` | [-20.5, -10.3] | PARTS_REAL.six people.versions.live_loo_rerank.first2k_minus_whole |
+| `prs-sixpeople-versions-liveloorerank-first2kminuswhole-neg` | +15.4 | PARTS_REAL.six people.versions.live_loo_rerank.first2k_minus_whole (negated) |
+| `prs-sixpeople-versions-liveloorerank-first2kminuswhole-negci` | [+10.3, +20.5] | PARTS_REAL.six people.versions.live_loo_rerank.first2k_minus_whole (negated) |
 | `prs-sixpeople-versions-liveloorerank-first2kminuswhole-asks` | 380 | PARTS_REAL.six people.versions.live_loo_rerank.first2k_minus_whole.asks |
 | `prs-sixpeople-versions-liveloorerank-first2kminuswhole-questions` | 380 | PARTS_REAL.six people.versions.live_loo_rerank.first2k_minus_whole.questions |
 | `prs-sixpeople-versions-liveloorerank-first2kminuswhole-p` | 1.0e-4 | PARTS_REAL.six people.versions.live_loo_rerank.first2k_minus_whole.p |
@@ -8389,16 +8413,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-sixpeople-versions-liveloorerankfetch-tokens` | 31,495 | PARTS_REAL.six people.versions.live_loo_rerank_fetch.tokens |
 | `prs-sixpeople-versions-liveloorerankfetch-foundminuswhole-diff` | -20.3 | PARTS_REAL.six people.versions.live_loo_rerank_fetch.found_minus_whole |
 | `prs-sixpeople-versions-liveloorerankfetch-foundminuswhole-ci` | [-24.1, -16.4] | PARTS_REAL.six people.versions.live_loo_rerank_fetch.found_minus_whole |
+| `prs-sixpeople-versions-liveloorerankfetch-foundminuswhole-neg` | +20.3 | PARTS_REAL.six people.versions.live_loo_rerank_fetch.found_minus_whole (negated) |
+| `prs-sixpeople-versions-liveloorerankfetch-foundminuswhole-negci` | [+16.4, +24.1] | PARTS_REAL.six people.versions.live_loo_rerank_fetch.found_minus_whole (negated) |
 | `prs-sixpeople-versions-liveloorerankfetch-foundminuswhole-asks` | 380 | PARTS_REAL.six people.versions.live_loo_rerank_fetch.found_minus_whole.asks |
 | `prs-sixpeople-versions-liveloorerankfetch-foundminuswhole-questions` | 380 | PARTS_REAL.six people.versions.live_loo_rerank_fetch.found_minus_whole.questions |
 | `prs-sixpeople-versions-liveloorerankfetch-foundminuswhole-p` | 1.0e-4 | PARTS_REAL.six people.versions.live_loo_rerank_fetch.found_minus_whole.p |
 | `prs-sixpeople-versions-liveloorerankfetch-top10minuswhole-diff` | -18.3 | PARTS_REAL.six people.versions.live_loo_rerank_fetch.top10_minus_whole |
 | `prs-sixpeople-versions-liveloorerankfetch-top10minuswhole-ci` | [-23.2, -13.6] | PARTS_REAL.six people.versions.live_loo_rerank_fetch.top10_minus_whole |
+| `prs-sixpeople-versions-liveloorerankfetch-top10minuswhole-neg` | +18.3 | PARTS_REAL.six people.versions.live_loo_rerank_fetch.top10_minus_whole (negated) |
+| `prs-sixpeople-versions-liveloorerankfetch-top10minuswhole-negci` | [+13.6, +23.2] | PARTS_REAL.six people.versions.live_loo_rerank_fetch.top10_minus_whole (negated) |
 | `prs-sixpeople-versions-liveloorerankfetch-top10minuswhole-asks` | 380 | PARTS_REAL.six people.versions.live_loo_rerank_fetch.top10_minus_whole.asks |
 | `prs-sixpeople-versions-liveloorerankfetch-top10minuswhole-questions` | 380 | PARTS_REAL.six people.versions.live_loo_rerank_fetch.top10_minus_whole.questions |
 | `prs-sixpeople-versions-liveloorerankfetch-top10minuswhole-p` | 1.0e-4 | PARTS_REAL.six people.versions.live_loo_rerank_fetch.top10_minus_whole.p |
 | `prs-sixpeople-versions-liveloorerankfetch-first2kminuswhole-diff` | -12.1 | PARTS_REAL.six people.versions.live_loo_rerank_fetch.first2k_minus_whole |
 | `prs-sixpeople-versions-liveloorerankfetch-first2kminuswhole-ci` | [-17.0, -7.1] | PARTS_REAL.six people.versions.live_loo_rerank_fetch.first2k_minus_whole |
+| `prs-sixpeople-versions-liveloorerankfetch-first2kminuswhole-neg` | +12.1 | PARTS_REAL.six people.versions.live_loo_rerank_fetch.first2k_minus_whole (negated) |
+| `prs-sixpeople-versions-liveloorerankfetch-first2kminuswhole-negci` | [+7.1, +17.0] | PARTS_REAL.six people.versions.live_loo_rerank_fetch.first2k_minus_whole (negated) |
 | `prs-sixpeople-versions-liveloorerankfetch-first2kminuswhole-asks` | 380 | PARTS_REAL.six people.versions.live_loo_rerank_fetch.first2k_minus_whole.asks |
 | `prs-sixpeople-versions-liveloorerankfetch-first2kminuswhole-questions` | 380 | PARTS_REAL.six people.versions.live_loo_rerank_fetch.first2k_minus_whole.questions |
 | `prs-sixpeople-versions-liveloorerankfetch-first2kminuswhole-p` | 2.0e-4 | PARTS_REAL.six people.versions.live_loo_rerank_fetch.first2k_minus_whole.p |
@@ -8408,16 +8438,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-sixpeople-versions-baredated-tokens` | 31,475 | PARTS_REAL.six people.versions.bare_dated.tokens |
 | `prs-sixpeople-versions-baredated-foundminuswhole-diff` | -21.4 | PARTS_REAL.six people.versions.bare_dated.found_minus_whole |
 | `prs-sixpeople-versions-baredated-foundminuswhole-ci` | [-26.2, -16.5] | PARTS_REAL.six people.versions.bare_dated.found_minus_whole |
+| `prs-sixpeople-versions-baredated-foundminuswhole-neg` | +21.4 | PARTS_REAL.six people.versions.bare_dated.found_minus_whole (negated) |
+| `prs-sixpeople-versions-baredated-foundminuswhole-negci` | [+16.5, +26.2] | PARTS_REAL.six people.versions.bare_dated.found_minus_whole (negated) |
 | `prs-sixpeople-versions-baredated-foundminuswhole-asks` | 380 | PARTS_REAL.six people.versions.bare_dated.found_minus_whole.asks |
 | `prs-sixpeople-versions-baredated-foundminuswhole-questions` | 380 | PARTS_REAL.six people.versions.bare_dated.found_minus_whole.questions |
 | `prs-sixpeople-versions-baredated-foundminuswhole-p` | 1.0e-4 | PARTS_REAL.six people.versions.bare_dated.found_minus_whole.p |
 | `prs-sixpeople-versions-baredated-top10minuswhole-diff` | -23.9 | PARTS_REAL.six people.versions.bare_dated.top10_minus_whole |
 | `prs-sixpeople-versions-baredated-top10minuswhole-ci` | [-29.0, -18.9] | PARTS_REAL.six people.versions.bare_dated.top10_minus_whole |
+| `prs-sixpeople-versions-baredated-top10minuswhole-neg` | +23.9 | PARTS_REAL.six people.versions.bare_dated.top10_minus_whole (negated) |
+| `prs-sixpeople-versions-baredated-top10minuswhole-negci` | [+18.9, +29.0] | PARTS_REAL.six people.versions.bare_dated.top10_minus_whole (negated) |
 | `prs-sixpeople-versions-baredated-top10minuswhole-asks` | 380 | PARTS_REAL.six people.versions.bare_dated.top10_minus_whole.asks |
 | `prs-sixpeople-versions-baredated-top10minuswhole-questions` | 380 | PARTS_REAL.six people.versions.bare_dated.top10_minus_whole.questions |
 | `prs-sixpeople-versions-baredated-top10minuswhole-p` | 1.0e-4 | PARTS_REAL.six people.versions.bare_dated.top10_minus_whole.p |
 | `prs-sixpeople-versions-baredated-first2kminuswhole-diff` | -13.6 | PARTS_REAL.six people.versions.bare_dated.first2k_minus_whole |
 | `prs-sixpeople-versions-baredated-first2kminuswhole-ci` | [-18.1, -8.7] | PARTS_REAL.six people.versions.bare_dated.first2k_minus_whole |
+| `prs-sixpeople-versions-baredated-first2kminuswhole-neg` | +13.6 | PARTS_REAL.six people.versions.bare_dated.first2k_minus_whole (negated) |
+| `prs-sixpeople-versions-baredated-first2kminuswhole-negci` | [+8.7, +18.1] | PARTS_REAL.six people.versions.bare_dated.first2k_minus_whole (negated) |
 | `prs-sixpeople-versions-baredated-first2kminuswhole-asks` | 380 | PARTS_REAL.six people.versions.bare_dated.first2k_minus_whole.asks |
 | `prs-sixpeople-versions-baredated-first2kminuswhole-questions` | 380 | PARTS_REAL.six people.versions.bare_dated.first2k_minus_whole.questions |
 | `prs-sixpeople-versions-baredated-first2kminuswhole-p` | 1.0e-4 | PARTS_REAL.six people.versions.bare_dated.first2k_minus_whole.p |
@@ -8442,16 +8478,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-abouttheuserswords-versions-warmvector-tokens` | 30,890 | PARTS_REAL.about the user's words.versions.warm_vector.tokens |
 | `prs-abouttheuserswords-versions-warmvector-foundminuswhole-diff` | -5.6 | PARTS_REAL.about the user's words.versions.warm_vector.found_minus_whole |
 | `prs-abouttheuserswords-versions-warmvector-foundminuswhole-ci` | [-13.6, +2.1] | PARTS_REAL.about the user's words.versions.warm_vector.found_minus_whole |
+| `prs-abouttheuserswords-versions-warmvector-foundminuswhole-neg` | +5.6 | PARTS_REAL.about the user's words.versions.warm_vector.found_minus_whole (negated) |
+| `prs-abouttheuserswords-versions-warmvector-foundminuswhole-negci` | [-2.1, +13.6] | PARTS_REAL.about the user's words.versions.warm_vector.found_minus_whole (negated) |
 | `prs-abouttheuserswords-versions-warmvector-foundminuswhole-asks` | 93 | PARTS_REAL.about the user's words.versions.warm_vector.found_minus_whole.asks |
 | `prs-abouttheuserswords-versions-warmvector-foundminuswhole-questions` | 93 | PARTS_REAL.about the user's words.versions.warm_vector.found_minus_whole.questions |
 | `prs-abouttheuserswords-versions-warmvector-foundminuswhole-p` | 0.194 | PARTS_REAL.about the user's words.versions.warm_vector.found_minus_whole.p |
 | `prs-abouttheuserswords-versions-warmvector-top10minuswhole-diff` | +4.3 | PARTS_REAL.about the user's words.versions.warm_vector.top10_minus_whole |
 | `prs-abouttheuserswords-versions-warmvector-top10minuswhole-ci` | [-4.8, +12.7] | PARTS_REAL.about the user's words.versions.warm_vector.top10_minus_whole |
+| `prs-abouttheuserswords-versions-warmvector-top10minuswhole-neg` | -4.3 | PARTS_REAL.about the user's words.versions.warm_vector.top10_minus_whole (negated) |
+| `prs-abouttheuserswords-versions-warmvector-top10minuswhole-negci` | [-12.7, +4.8] | PARTS_REAL.about the user's words.versions.warm_vector.top10_minus_whole (negated) |
 | `prs-abouttheuserswords-versions-warmvector-top10minuswhole-asks` | 93 | PARTS_REAL.about the user's words.versions.warm_vector.top10_minus_whole.asks |
 | `prs-abouttheuserswords-versions-warmvector-top10minuswhole-questions` | 93 | PARTS_REAL.about the user's words.versions.warm_vector.top10_minus_whole.questions |
 | `prs-abouttheuserswords-versions-warmvector-top10minuswhole-p` | 0.364 | PARTS_REAL.about the user's words.versions.warm_vector.top10_minus_whole.p |
 | `prs-abouttheuserswords-versions-warmvector-first2kminuswhole-diff` | -0.9 | PARTS_REAL.about the user's words.versions.warm_vector.first2k_minus_whole |
 | `prs-abouttheuserswords-versions-warmvector-first2kminuswhole-ci` | [-9.3, +7.3] | PARTS_REAL.about the user's words.versions.warm_vector.first2k_minus_whole |
+| `prs-abouttheuserswords-versions-warmvector-first2kminuswhole-neg` | +0.9 | PARTS_REAL.about the user's words.versions.warm_vector.first2k_minus_whole (negated) |
+| `prs-abouttheuserswords-versions-warmvector-first2kminuswhole-negci` | [-7.3, +9.3] | PARTS_REAL.about the user's words.versions.warm_vector.first2k_minus_whole (negated) |
 | `prs-abouttheuserswords-versions-warmvector-first2kminuswhole-asks` | 93 | PARTS_REAL.about the user's words.versions.warm_vector.first2k_minus_whole.asks |
 | `prs-abouttheuserswords-versions-warmvector-first2kminuswhole-questions` | 93 | PARTS_REAL.about the user's words.versions.warm_vector.first2k_minus_whole.questions |
 | `prs-abouttheuserswords-versions-warmvector-first2kminuswhole-p` | 0.864 | PARTS_REAL.about the user's words.versions.warm_vector.first2k_minus_whole.p |
@@ -8461,16 +8503,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-abouttheuserswords-versions-add1bm25-tokens` | 31,044 | PARTS_REAL.about the user's words.versions.add_1_bm25.tokens |
 | `prs-abouttheuserswords-versions-add1bm25-foundminuswhole-diff` | -24.0 | PARTS_REAL.about the user's words.versions.add_1_bm25.found_minus_whole |
 | `prs-abouttheuserswords-versions-add1bm25-foundminuswhole-ci` | [-33.1, -15.8] | PARTS_REAL.about the user's words.versions.add_1_bm25.found_minus_whole |
+| `prs-abouttheuserswords-versions-add1bm25-foundminuswhole-neg` | +24.0 | PARTS_REAL.about the user's words.versions.add_1_bm25.found_minus_whole (negated) |
+| `prs-abouttheuserswords-versions-add1bm25-foundminuswhole-negci` | [+15.8, +33.1] | PARTS_REAL.about the user's words.versions.add_1_bm25.found_minus_whole (negated) |
 | `prs-abouttheuserswords-versions-add1bm25-foundminuswhole-asks` | 93 | PARTS_REAL.about the user's words.versions.add_1_bm25.found_minus_whole.asks |
 | `prs-abouttheuserswords-versions-add1bm25-foundminuswhole-questions` | 93 | PARTS_REAL.about the user's words.versions.add_1_bm25.found_minus_whole.questions |
 | `prs-abouttheuserswords-versions-add1bm25-foundminuswhole-p` | 1.0e-4 | PARTS_REAL.about the user's words.versions.add_1_bm25.found_minus_whole.p |
 | `prs-abouttheuserswords-versions-add1bm25-top10minuswhole-diff` | -10.9 | PARTS_REAL.about the user's words.versions.add_1_bm25.top10_minus_whole |
 | `prs-abouttheuserswords-versions-add1bm25-top10minuswhole-ci` | [-21.9, -0.2] | PARTS_REAL.about the user's words.versions.add_1_bm25.top10_minus_whole |
+| `prs-abouttheuserswords-versions-add1bm25-top10minuswhole-neg` | +10.9 | PARTS_REAL.about the user's words.versions.add_1_bm25.top10_minus_whole (negated) |
+| `prs-abouttheuserswords-versions-add1bm25-top10minuswhole-negci` | [+0.2, +21.9] | PARTS_REAL.about the user's words.versions.add_1_bm25.top10_minus_whole (negated) |
 | `prs-abouttheuserswords-versions-add1bm25-top10minuswhole-asks` | 93 | PARTS_REAL.about the user's words.versions.add_1_bm25.top10_minus_whole.asks |
 | `prs-abouttheuserswords-versions-add1bm25-top10minuswhole-questions` | 93 | PARTS_REAL.about the user's words.versions.add_1_bm25.top10_minus_whole.questions |
 | `prs-abouttheuserswords-versions-add1bm25-top10minuswhole-p` | 0.063 | PARTS_REAL.about the user's words.versions.add_1_bm25.top10_minus_whole.p |
 | `prs-abouttheuserswords-versions-add1bm25-first2kminuswhole-diff` | -26.5 | PARTS_REAL.about the user's words.versions.add_1_bm25.first2k_minus_whole |
 | `prs-abouttheuserswords-versions-add1bm25-first2kminuswhole-ci` | [-37.6, -16.0] | PARTS_REAL.about the user's words.versions.add_1_bm25.first2k_minus_whole |
+| `prs-abouttheuserswords-versions-add1bm25-first2kminuswhole-neg` | +26.5 | PARTS_REAL.about the user's words.versions.add_1_bm25.first2k_minus_whole (negated) |
+| `prs-abouttheuserswords-versions-add1bm25-first2kminuswhole-negci` | [+16.0, +37.6] | PARTS_REAL.about the user's words.versions.add_1_bm25.first2k_minus_whole (negated) |
 | `prs-abouttheuserswords-versions-add1bm25-first2kminuswhole-asks` | 93 | PARTS_REAL.about the user's words.versions.add_1_bm25.first2k_minus_whole.asks |
 | `prs-abouttheuserswords-versions-add1bm25-first2kminuswhole-questions` | 93 | PARTS_REAL.about the user's words.versions.add_1_bm25.first2k_minus_whole.questions |
 | `prs-abouttheuserswords-versions-add1bm25-first2kminuswhole-p` | 1.0e-4 | PARTS_REAL.about the user's words.versions.add_1_bm25.first2k_minus_whole.p |
@@ -8480,16 +8528,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-abouttheuserswords-versions-add2rerank-tokens` | 30,972 | PARTS_REAL.about the user's words.versions.add_2_rerank.tokens |
 | `prs-abouttheuserswords-versions-add2rerank-foundminuswhole-diff` | +0.7 | PARTS_REAL.about the user's words.versions.add_2_rerank.found_minus_whole |
 | `prs-abouttheuserswords-versions-add2rerank-foundminuswhole-ci` | [-3.8, +5.2] | PARTS_REAL.about the user's words.versions.add_2_rerank.found_minus_whole |
+| `prs-abouttheuserswords-versions-add2rerank-foundminuswhole-neg` | -0.7 | PARTS_REAL.about the user's words.versions.add_2_rerank.found_minus_whole (negated) |
+| `prs-abouttheuserswords-versions-add2rerank-foundminuswhole-negci` | [-5.2, +3.8] | PARTS_REAL.about the user's words.versions.add_2_rerank.found_minus_whole (negated) |
 | `prs-abouttheuserswords-versions-add2rerank-foundminuswhole-asks` | 93 | PARTS_REAL.about the user's words.versions.add_2_rerank.found_minus_whole.asks |
 | `prs-abouttheuserswords-versions-add2rerank-foundminuswhole-questions` | 93 | PARTS_REAL.about the user's words.versions.add_2_rerank.found_minus_whole.questions |
 | `prs-abouttheuserswords-versions-add2rerank-foundminuswhole-p` | 0.828 | PARTS_REAL.about the user's words.versions.add_2_rerank.found_minus_whole.p |
 | `prs-abouttheuserswords-versions-add2rerank-top10minuswhole-diff` | +9.1 | PARTS_REAL.about the user's words.versions.add_2_rerank.top10_minus_whole |
 | `prs-abouttheuserswords-versions-add2rerank-top10minuswhole-ci` | [+2.1, +16.3] | PARTS_REAL.about the user's words.versions.add_2_rerank.top10_minus_whole |
+| `prs-abouttheuserswords-versions-add2rerank-top10minuswhole-neg` | -9.1 | PARTS_REAL.about the user's words.versions.add_2_rerank.top10_minus_whole (negated) |
+| `prs-abouttheuserswords-versions-add2rerank-top10minuswhole-negci` | [-16.3, -2.1] | PARTS_REAL.about the user's words.versions.add_2_rerank.top10_minus_whole (negated) |
 | `prs-abouttheuserswords-versions-add2rerank-top10minuswhole-asks` | 93 | PARTS_REAL.about the user's words.versions.add_2_rerank.top10_minus_whole.asks |
 | `prs-abouttheuserswords-versions-add2rerank-top10minuswhole-questions` | 93 | PARTS_REAL.about the user's words.versions.add_2_rerank.top10_minus_whole.questions |
 | `prs-abouttheuserswords-versions-add2rerank-top10minuswhole-p` | 0.015 | PARTS_REAL.about the user's words.versions.add_2_rerank.top10_minus_whole.p |
 | `prs-abouttheuserswords-versions-add2rerank-first2kminuswhole-diff` | -0.9 | PARTS_REAL.about the user's words.versions.add_2_rerank.first2k_minus_whole |
 | `prs-abouttheuserswords-versions-add2rerank-first2kminuswhole-ci` | [-9.1, +7.3] | PARTS_REAL.about the user's words.versions.add_2_rerank.first2k_minus_whole |
+| `prs-abouttheuserswords-versions-add2rerank-first2kminuswhole-neg` | +0.9 | PARTS_REAL.about the user's words.versions.add_2_rerank.first2k_minus_whole (negated) |
+| `prs-abouttheuserswords-versions-add2rerank-first2kminuswhole-negci` | [-7.3, +9.1] | PARTS_REAL.about the user's words.versions.add_2_rerank.first2k_minus_whole (negated) |
 | `prs-abouttheuserswords-versions-add2rerank-first2kminuswhole-asks` | 93 | PARTS_REAL.about the user's words.versions.add_2_rerank.first2k_minus_whole.asks |
 | `prs-abouttheuserswords-versions-add2rerank-first2kminuswhole-questions` | 93 | PARTS_REAL.about the user's words.versions.add_2_rerank.first2k_minus_whole.questions |
 | `prs-abouttheuserswords-versions-add2rerank-first2kminuswhole-p` | 0.863 | PARTS_REAL.about the user's words.versions.add_2_rerank.first2k_minus_whole.p |
@@ -8499,16 +8553,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-abouttheuserswords-versions-liveloorerank-tokens` | 26,108 | PARTS_REAL.about the user's words.versions.live_loo_rerank.tokens |
 | `prs-abouttheuserswords-versions-liveloorerank-foundminuswhole-diff` | -26.9 | PARTS_REAL.about the user's words.versions.live_loo_rerank.found_minus_whole |
 | `prs-abouttheuserswords-versions-liveloorerank-foundminuswhole-ci` | [-36.4, -17.9] | PARTS_REAL.about the user's words.versions.live_loo_rerank.found_minus_whole |
+| `prs-abouttheuserswords-versions-liveloorerank-foundminuswhole-neg` | +26.9 | PARTS_REAL.about the user's words.versions.live_loo_rerank.found_minus_whole (negated) |
+| `prs-abouttheuserswords-versions-liveloorerank-foundminuswhole-negci` | [+17.9, +36.4] | PARTS_REAL.about the user's words.versions.live_loo_rerank.found_minus_whole (negated) |
 | `prs-abouttheuserswords-versions-liveloorerank-foundminuswhole-asks` | 93 | PARTS_REAL.about the user's words.versions.live_loo_rerank.found_minus_whole.asks |
 | `prs-abouttheuserswords-versions-liveloorerank-foundminuswhole-questions` | 93 | PARTS_REAL.about the user's words.versions.live_loo_rerank.found_minus_whole.questions |
 | `prs-abouttheuserswords-versions-liveloorerank-foundminuswhole-p` | 1.0e-4 | PARTS_REAL.about the user's words.versions.live_loo_rerank.found_minus_whole.p |
 | `prs-abouttheuserswords-versions-liveloorerank-top10minuswhole-diff` | -26.5 | PARTS_REAL.about the user's words.versions.live_loo_rerank.top10_minus_whole |
 | `prs-abouttheuserswords-versions-liveloorerank-top10minuswhole-ci` | [-36.6, -16.7] | PARTS_REAL.about the user's words.versions.live_loo_rerank.top10_minus_whole |
+| `prs-abouttheuserswords-versions-liveloorerank-top10minuswhole-neg` | +26.5 | PARTS_REAL.about the user's words.versions.live_loo_rerank.top10_minus_whole (negated) |
+| `prs-abouttheuserswords-versions-liveloorerank-top10minuswhole-negci` | [+16.7, +36.6] | PARTS_REAL.about the user's words.versions.live_loo_rerank.top10_minus_whole (negated) |
 | `prs-abouttheuserswords-versions-liveloorerank-top10minuswhole-asks` | 93 | PARTS_REAL.about the user's words.versions.live_loo_rerank.top10_minus_whole.asks |
 | `prs-abouttheuserswords-versions-liveloorerank-top10minuswhole-questions` | 93 | PARTS_REAL.about the user's words.versions.live_loo_rerank.top10_minus_whole.questions |
 | `prs-abouttheuserswords-versions-liveloorerank-top10minuswhole-p` | 1.0e-4 | PARTS_REAL.about the user's words.versions.live_loo_rerank.top10_minus_whole.p |
 | `prs-abouttheuserswords-versions-liveloorerank-first2kminuswhole-diff` | -18.8 | PARTS_REAL.about the user's words.versions.live_loo_rerank.first2k_minus_whole |
 | `prs-abouttheuserswords-versions-liveloorerank-first2kminuswhole-ci` | [-29.6, -8.2] | PARTS_REAL.about the user's words.versions.live_loo_rerank.first2k_minus_whole |
+| `prs-abouttheuserswords-versions-liveloorerank-first2kminuswhole-neg` | +18.8 | PARTS_REAL.about the user's words.versions.live_loo_rerank.first2k_minus_whole (negated) |
+| `prs-abouttheuserswords-versions-liveloorerank-first2kminuswhole-negci` | [+8.2, +29.6] | PARTS_REAL.about the user's words.versions.live_loo_rerank.first2k_minus_whole (negated) |
 | `prs-abouttheuserswords-versions-liveloorerank-first2kminuswhole-asks` | 93 | PARTS_REAL.about the user's words.versions.live_loo_rerank.first2k_minus_whole.asks |
 | `prs-abouttheuserswords-versions-liveloorerank-first2kminuswhole-questions` | 93 | PARTS_REAL.about the user's words.versions.live_loo_rerank.first2k_minus_whole.questions |
 | `prs-abouttheuserswords-versions-liveloorerank-first2kminuswhole-p` | 0.002 | PARTS_REAL.about the user's words.versions.live_loo_rerank.first2k_minus_whole.p |
@@ -8518,16 +8578,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-abouttheuserswords-versions-liveloorerankfetch-tokens` | 30,783 | PARTS_REAL.about the user's words.versions.live_loo_rerank_fetch.tokens |
 | `prs-abouttheuserswords-versions-liveloorerankfetch-foundminuswhole-diff` | -14.2 | PARTS_REAL.about the user's words.versions.live_loo_rerank_fetch.found_minus_whole |
 | `prs-abouttheuserswords-versions-liveloorerankfetch-foundminuswhole-ci` | [-22.2, -6.6] | PARTS_REAL.about the user's words.versions.live_loo_rerank_fetch.found_minus_whole |
+| `prs-abouttheuserswords-versions-liveloorerankfetch-foundminuswhole-neg` | +14.2 | PARTS_REAL.about the user's words.versions.live_loo_rerank_fetch.found_minus_whole (negated) |
+| `prs-abouttheuserswords-versions-liveloorerankfetch-foundminuswhole-negci` | [+6.6, +22.2] | PARTS_REAL.about the user's words.versions.live_loo_rerank_fetch.found_minus_whole (negated) |
 | `prs-abouttheuserswords-versions-liveloorerankfetch-foundminuswhole-asks` | 93 | PARTS_REAL.about the user's words.versions.live_loo_rerank_fetch.found_minus_whole.asks |
 | `prs-abouttheuserswords-versions-liveloorerankfetch-foundminuswhole-questions` | 93 | PARTS_REAL.about the user's words.versions.live_loo_rerank_fetch.found_minus_whole.questions |
 | `prs-abouttheuserswords-versions-liveloorerankfetch-foundminuswhole-p` | 0.001 | PARTS_REAL.about the user's words.versions.live_loo_rerank_fetch.found_minus_whole.p |
 | `prs-abouttheuserswords-versions-liveloorerankfetch-top10minuswhole-diff` | -17.0 | PARTS_REAL.about the user's words.versions.live_loo_rerank_fetch.top10_minus_whole |
 | `prs-abouttheuserswords-versions-liveloorerankfetch-top10minuswhole-ci` | [-28.0, -5.9] | PARTS_REAL.about the user's words.versions.live_loo_rerank_fetch.top10_minus_whole |
+| `prs-abouttheuserswords-versions-liveloorerankfetch-top10minuswhole-neg` | +17.0 | PARTS_REAL.about the user's words.versions.live_loo_rerank_fetch.top10_minus_whole (negated) |
+| `prs-abouttheuserswords-versions-liveloorerankfetch-top10minuswhole-negci` | [+5.9, +28.0] | PARTS_REAL.about the user's words.versions.live_loo_rerank_fetch.top10_minus_whole (negated) |
 | `prs-abouttheuserswords-versions-liveloorerankfetch-top10minuswhole-asks` | 93 | PARTS_REAL.about the user's words.versions.live_loo_rerank_fetch.top10_minus_whole.asks |
 | `prs-abouttheuserswords-versions-liveloorerankfetch-top10minuswhole-questions` | 93 | PARTS_REAL.about the user's words.versions.live_loo_rerank_fetch.top10_minus_whole.questions |
 | `prs-abouttheuserswords-versions-liveloorerankfetch-top10minuswhole-p` | 0.005 | PARTS_REAL.about the user's words.versions.live_loo_rerank_fetch.top10_minus_whole.p |
 | `prs-abouttheuserswords-versions-liveloorerankfetch-first2kminuswhole-diff` | -11.5 | PARTS_REAL.about the user's words.versions.live_loo_rerank_fetch.first2k_minus_whole |
 | `prs-abouttheuserswords-versions-liveloorerankfetch-first2kminuswhole-ci` | [-23.3, +0.4] | PARTS_REAL.about the user's words.versions.live_loo_rerank_fetch.first2k_minus_whole |
+| `prs-abouttheuserswords-versions-liveloorerankfetch-first2kminuswhole-neg` | +11.5 | PARTS_REAL.about the user's words.versions.live_loo_rerank_fetch.first2k_minus_whole (negated) |
+| `prs-abouttheuserswords-versions-liveloorerankfetch-first2kminuswhole-negci` | [-0.4, +23.3] | PARTS_REAL.about the user's words.versions.live_loo_rerank_fetch.first2k_minus_whole (negated) |
 | `prs-abouttheuserswords-versions-liveloorerankfetch-first2kminuswhole-asks` | 93 | PARTS_REAL.about the user's words.versions.live_loo_rerank_fetch.first2k_minus_whole.asks |
 | `prs-abouttheuserswords-versions-liveloorerankfetch-first2kminuswhole-questions` | 93 | PARTS_REAL.about the user's words.versions.live_loo_rerank_fetch.first2k_minus_whole.questions |
 | `prs-abouttheuserswords-versions-liveloorerankfetch-first2kminuswhole-p` | 0.067 | PARTS_REAL.about the user's words.versions.live_loo_rerank_fetch.first2k_minus_whole.p |
@@ -8537,16 +8603,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-abouttheuserswords-versions-baredated-tokens` | 30,764 | PARTS_REAL.about the user's words.versions.bare_dated.tokens |
 | `prs-abouttheuserswords-versions-baredated-foundminuswhole-diff` | -6.5 | PARTS_REAL.about the user's words.versions.bare_dated.found_minus_whole |
 | `prs-abouttheuserswords-versions-baredated-foundminuswhole-ci` | [-16.5, +3.0] | PARTS_REAL.about the user's words.versions.bare_dated.found_minus_whole |
+| `prs-abouttheuserswords-versions-baredated-foundminuswhole-neg` | +6.5 | PARTS_REAL.about the user's words.versions.bare_dated.found_minus_whole (negated) |
+| `prs-abouttheuserswords-versions-baredated-foundminuswhole-negci` | [-3.0, +16.5] | PARTS_REAL.about the user's words.versions.bare_dated.found_minus_whole (negated) |
 | `prs-abouttheuserswords-versions-baredated-foundminuswhole-asks` | 93 | PARTS_REAL.about the user's words.versions.bare_dated.found_minus_whole.asks |
 | `prs-abouttheuserswords-versions-baredated-foundminuswhole-questions` | 93 | PARTS_REAL.about the user's words.versions.bare_dated.found_minus_whole.questions |
 | `prs-abouttheuserswords-versions-baredated-foundminuswhole-p` | 0.234 | PARTS_REAL.about the user's words.versions.bare_dated.found_minus_whole.p |
 | `prs-abouttheuserswords-versions-baredated-top10minuswhole-diff` | -13.8 | PARTS_REAL.about the user's words.versions.bare_dated.top10_minus_whole |
 | `prs-abouttheuserswords-versions-baredated-top10minuswhole-ci` | [-24.4, -3.9] | PARTS_REAL.about the user's words.versions.bare_dated.top10_minus_whole |
+| `prs-abouttheuserswords-versions-baredated-top10minuswhole-neg` | +13.8 | PARTS_REAL.about the user's words.versions.bare_dated.top10_minus_whole (negated) |
+| `prs-abouttheuserswords-versions-baredated-top10minuswhole-negci` | [+3.9, +24.4] | PARTS_REAL.about the user's words.versions.bare_dated.top10_minus_whole (negated) |
 | `prs-abouttheuserswords-versions-baredated-top10minuswhole-asks` | 93 | PARTS_REAL.about the user's words.versions.bare_dated.top10_minus_whole.asks |
 | `prs-abouttheuserswords-versions-baredated-top10minuswhole-questions` | 93 | PARTS_REAL.about the user's words.versions.bare_dated.top10_minus_whole.questions |
 | `prs-abouttheuserswords-versions-baredated-top10minuswhole-p` | 0.015 | PARTS_REAL.about the user's words.versions.bare_dated.top10_minus_whole.p |
 | `prs-abouttheuserswords-versions-baredated-first2kminuswhole-diff` | -3.4 | PARTS_REAL.about the user's words.versions.bare_dated.first2k_minus_whole |
 | `prs-abouttheuserswords-versions-baredated-first2kminuswhole-ci` | [-13.4, +5.6] | PARTS_REAL.about the user's words.versions.bare_dated.first2k_minus_whole |
+| `prs-abouttheuserswords-versions-baredated-first2kminuswhole-neg` | +3.4 | PARTS_REAL.about the user's words.versions.bare_dated.first2k_minus_whole (negated) |
+| `prs-abouttheuserswords-versions-baredated-first2kminuswhole-negci` | [-5.6, +13.4] | PARTS_REAL.about the user's words.versions.bare_dated.first2k_minus_whole (negated) |
 | `prs-abouttheuserswords-versions-baredated-first2kminuswhole-asks` | 93 | PARTS_REAL.about the user's words.versions.bare_dated.first2k_minus_whole.asks |
 | `prs-abouttheuserswords-versions-baredated-first2kminuswhole-questions` | 93 | PARTS_REAL.about the user's words.versions.bare_dated.first2k_minus_whole.questions |
 | `prs-abouttheuserswords-versions-baredated-first2kminuswhole-p` | 0.506 | PARTS_REAL.about the user's words.versions.bare_dated.first2k_minus_whole.p |
@@ -8571,16 +8643,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-abouttheassistantswords-versions-warmvector-tokens` | 32,151 | PARTS_REAL.about the assistant's words.versions.warm_vector.tokens |
 | `prs-abouttheassistantswords-versions-warmvector-foundminuswhole-diff` | -19.8 | PARTS_REAL.about the assistant's words.versions.warm_vector.found_minus_whole |
 | `prs-abouttheassistantswords-versions-warmvector-foundminuswhole-ci` | [-25.6, -14.2] | PARTS_REAL.about the assistant's words.versions.warm_vector.found_minus_whole |
+| `prs-abouttheassistantswords-versions-warmvector-foundminuswhole-neg` | +19.8 | PARTS_REAL.about the assistant's words.versions.warm_vector.found_minus_whole (negated) |
+| `prs-abouttheassistantswords-versions-warmvector-foundminuswhole-negci` | [+14.2, +25.6] | PARTS_REAL.about the assistant's words.versions.warm_vector.found_minus_whole (negated) |
 | `prs-abouttheassistantswords-versions-warmvector-foundminuswhole-asks` | 226 | PARTS_REAL.about the assistant's words.versions.warm_vector.found_minus_whole.asks |
 | `prs-abouttheassistantswords-versions-warmvector-foundminuswhole-questions` | 226 | PARTS_REAL.about the assistant's words.versions.warm_vector.found_minus_whole.questions |
 | `prs-abouttheassistantswords-versions-warmvector-foundminuswhole-p` | 1.0e-4 | PARTS_REAL.about the assistant's words.versions.warm_vector.found_minus_whole.p |
 | `prs-abouttheassistantswords-versions-warmvector-top10minuswhole-diff` | +0.8 | PARTS_REAL.about the assistant's words.versions.warm_vector.top10_minus_whole |
 | `prs-abouttheassistantswords-versions-warmvector-top10minuswhole-ci` | [-5.8, +6.8] | PARTS_REAL.about the assistant's words.versions.warm_vector.top10_minus_whole |
+| `prs-abouttheassistantswords-versions-warmvector-top10minuswhole-neg` | -0.8 | PARTS_REAL.about the assistant's words.versions.warm_vector.top10_minus_whole (negated) |
+| `prs-abouttheassistantswords-versions-warmvector-top10minuswhole-negci` | [-6.8, +5.8] | PARTS_REAL.about the assistant's words.versions.warm_vector.top10_minus_whole (negated) |
 | `prs-abouttheassistantswords-versions-warmvector-top10minuswhole-asks` | 226 | PARTS_REAL.about the assistant's words.versions.warm_vector.top10_minus_whole.asks |
 | `prs-abouttheassistantswords-versions-warmvector-top10minuswhole-questions` | 226 | PARTS_REAL.about the assistant's words.versions.warm_vector.top10_minus_whole.questions |
 | `prs-abouttheassistantswords-versions-warmvector-top10minuswhole-p` | 0.803 | PARTS_REAL.about the assistant's words.versions.warm_vector.top10_minus_whole.p |
 | `prs-abouttheassistantswords-versions-warmvector-first2kminuswhole-diff` | -3.4 | PARTS_REAL.about the assistant's words.versions.warm_vector.first2k_minus_whole |
 | `prs-abouttheassistantswords-versions-warmvector-first2kminuswhole-ci` | [-8.6, +1.9] | PARTS_REAL.about the assistant's words.versions.warm_vector.first2k_minus_whole |
+| `prs-abouttheassistantswords-versions-warmvector-first2kminuswhole-neg` | +3.4 | PARTS_REAL.about the assistant's words.versions.warm_vector.first2k_minus_whole (negated) |
+| `prs-abouttheassistantswords-versions-warmvector-first2kminuswhole-negci` | [-1.9, +8.6] | PARTS_REAL.about the assistant's words.versions.warm_vector.first2k_minus_whole (negated) |
 | `prs-abouttheassistantswords-versions-warmvector-first2kminuswhole-asks` | 226 | PARTS_REAL.about the assistant's words.versions.warm_vector.first2k_minus_whole.asks |
 | `prs-abouttheassistantswords-versions-warmvector-first2kminuswhole-questions` | 226 | PARTS_REAL.about the assistant's words.versions.warm_vector.first2k_minus_whole.questions |
 | `prs-abouttheassistantswords-versions-warmvector-first2kminuswhole-p` | 0.212 | PARTS_REAL.about the assistant's words.versions.warm_vector.first2k_minus_whole.p |
@@ -8590,16 +8668,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-abouttheassistantswords-versions-add1bm25-tokens` | 32,180 | PARTS_REAL.about the assistant's words.versions.add_1_bm25.tokens |
 | `prs-abouttheassistantswords-versions-add1bm25-foundminuswhole-diff` | -36.4 | PARTS_REAL.about the assistant's words.versions.add_1_bm25.found_minus_whole |
 | `prs-abouttheassistantswords-versions-add1bm25-foundminuswhole-ci` | [-43.1, -30.0] | PARTS_REAL.about the assistant's words.versions.add_1_bm25.found_minus_whole |
+| `prs-abouttheassistantswords-versions-add1bm25-foundminuswhole-neg` | +36.4 | PARTS_REAL.about the assistant's words.versions.add_1_bm25.found_minus_whole (negated) |
+| `prs-abouttheassistantswords-versions-add1bm25-foundminuswhole-negci` | [+30.0, +43.1] | PARTS_REAL.about the assistant's words.versions.add_1_bm25.found_minus_whole (negated) |
 | `prs-abouttheassistantswords-versions-add1bm25-foundminuswhole-asks` | 226 | PARTS_REAL.about the assistant's words.versions.add_1_bm25.found_minus_whole.asks |
 | `prs-abouttheassistantswords-versions-add1bm25-foundminuswhole-questions` | 226 | PARTS_REAL.about the assistant's words.versions.add_1_bm25.found_minus_whole.questions |
 | `prs-abouttheassistantswords-versions-add1bm25-foundminuswhole-p` | 1.0e-4 | PARTS_REAL.about the assistant's words.versions.add_1_bm25.found_minus_whole.p |
 | `prs-abouttheassistantswords-versions-add1bm25-top10minuswhole-diff` | -19.8 | PARTS_REAL.about the assistant's words.versions.add_1_bm25.top10_minus_whole |
 | `prs-abouttheassistantswords-versions-add1bm25-top10minuswhole-ci` | [-26.6, -12.5] | PARTS_REAL.about the assistant's words.versions.add_1_bm25.top10_minus_whole |
+| `prs-abouttheassistantswords-versions-add1bm25-top10minuswhole-neg` | +19.8 | PARTS_REAL.about the assistant's words.versions.add_1_bm25.top10_minus_whole (negated) |
+| `prs-abouttheassistantswords-versions-add1bm25-top10minuswhole-negci` | [+12.5, +26.6] | PARTS_REAL.about the assistant's words.versions.add_1_bm25.top10_minus_whole (negated) |
 | `prs-abouttheassistantswords-versions-add1bm25-top10minuswhole-asks` | 226 | PARTS_REAL.about the assistant's words.versions.add_1_bm25.top10_minus_whole.asks |
 | `prs-abouttheassistantswords-versions-add1bm25-top10minuswhole-questions` | 226 | PARTS_REAL.about the assistant's words.versions.add_1_bm25.top10_minus_whole.questions |
 | `prs-abouttheassistantswords-versions-add1bm25-top10minuswhole-p` | 1.0e-4 | PARTS_REAL.about the assistant's words.versions.add_1_bm25.top10_minus_whole.p |
 | `prs-abouttheassistantswords-versions-add1bm25-first2kminuswhole-diff` | -30.7 | PARTS_REAL.about the assistant's words.versions.add_1_bm25.first2k_minus_whole |
 | `prs-abouttheassistantswords-versions-add1bm25-first2kminuswhole-ci` | [-36.9, -24.5] | PARTS_REAL.about the assistant's words.versions.add_1_bm25.first2k_minus_whole |
+| `prs-abouttheassistantswords-versions-add1bm25-first2kminuswhole-neg` | +30.7 | PARTS_REAL.about the assistant's words.versions.add_1_bm25.first2k_minus_whole (negated) |
+| `prs-abouttheassistantswords-versions-add1bm25-first2kminuswhole-negci` | [+24.5, +36.9] | PARTS_REAL.about the assistant's words.versions.add_1_bm25.first2k_minus_whole (negated) |
 | `prs-abouttheassistantswords-versions-add1bm25-first2kminuswhole-asks` | 226 | PARTS_REAL.about the assistant's words.versions.add_1_bm25.first2k_minus_whole.asks |
 | `prs-abouttheassistantswords-versions-add1bm25-first2kminuswhole-questions` | 226 | PARTS_REAL.about the assistant's words.versions.add_1_bm25.first2k_minus_whole.questions |
 | `prs-abouttheassistantswords-versions-add1bm25-first2kminuswhole-p` | 1.0e-4 | PARTS_REAL.about the assistant's words.versions.add_1_bm25.first2k_minus_whole.p |
@@ -8609,16 +8693,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-abouttheassistantswords-versions-add2rerank-tokens` | 32,064 | PARTS_REAL.about the assistant's words.versions.add_2_rerank.tokens |
 | `prs-abouttheassistantswords-versions-add2rerank-foundminuswhole-diff` | -4.4 | PARTS_REAL.about the assistant's words.versions.add_2_rerank.found_minus_whole |
 | `prs-abouttheassistantswords-versions-add2rerank-foundminuswhole-ci` | [-7.7, -1.3] | PARTS_REAL.about the assistant's words.versions.add_2_rerank.found_minus_whole |
+| `prs-abouttheassistantswords-versions-add2rerank-foundminuswhole-neg` | +4.4 | PARTS_REAL.about the assistant's words.versions.add_2_rerank.found_minus_whole (negated) |
+| `prs-abouttheassistantswords-versions-add2rerank-foundminuswhole-negci` | [+1.3, +7.7] | PARTS_REAL.about the assistant's words.versions.add_2_rerank.found_minus_whole (negated) |
 | `prs-abouttheassistantswords-versions-add2rerank-foundminuswhole-asks` | 226 | PARTS_REAL.about the assistant's words.versions.add_2_rerank.found_minus_whole.asks |
 | `prs-abouttheassistantswords-versions-add2rerank-foundminuswhole-questions` | 226 | PARTS_REAL.about the assistant's words.versions.add_2_rerank.found_minus_whole.questions |
 | `prs-abouttheassistantswords-versions-add2rerank-foundminuswhole-p` | 0.007 | PARTS_REAL.about the assistant's words.versions.add_2_rerank.found_minus_whole.p |
 | `prs-abouttheassistantswords-versions-add2rerank-top10minuswhole-diff` | +9.5 | PARTS_REAL.about the assistant's words.versions.add_2_rerank.top10_minus_whole |
 | `prs-abouttheassistantswords-versions-add2rerank-top10minuswhole-ci` | [+4.4, +14.5] | PARTS_REAL.about the assistant's words.versions.add_2_rerank.top10_minus_whole |
+| `prs-abouttheassistantswords-versions-add2rerank-top10minuswhole-neg` | -9.5 | PARTS_REAL.about the assistant's words.versions.add_2_rerank.top10_minus_whole (negated) |
+| `prs-abouttheassistantswords-versions-add2rerank-top10minuswhole-negci` | [-14.5, -4.4] | PARTS_REAL.about the assistant's words.versions.add_2_rerank.top10_minus_whole (negated) |
 | `prs-abouttheassistantswords-versions-add2rerank-top10minuswhole-asks` | 226 | PARTS_REAL.about the assistant's words.versions.add_2_rerank.top10_minus_whole.asks |
 | `prs-abouttheassistantswords-versions-add2rerank-top10minuswhole-questions` | 226 | PARTS_REAL.about the assistant's words.versions.add_2_rerank.top10_minus_whole.questions |
 | `prs-abouttheassistantswords-versions-add2rerank-top10minuswhole-p` | 4.0e-4 | PARTS_REAL.about the assistant's words.versions.add_2_rerank.top10_minus_whole.p |
 | `prs-abouttheassistantswords-versions-add2rerank-first2kminuswhole-diff` | -2.4 | PARTS_REAL.about the assistant's words.versions.add_2_rerank.first2k_minus_whole |
 | `prs-abouttheassistantswords-versions-add2rerank-first2kminuswhole-ci` | [-7.7, +2.9] | PARTS_REAL.about the assistant's words.versions.add_2_rerank.first2k_minus_whole |
+| `prs-abouttheassistantswords-versions-add2rerank-first2kminuswhole-neg` | +2.4 | PARTS_REAL.about the assistant's words.versions.add_2_rerank.first2k_minus_whole (negated) |
+| `prs-abouttheassistantswords-versions-add2rerank-first2kminuswhole-negci` | [-2.9, +7.7] | PARTS_REAL.about the assistant's words.versions.add_2_rerank.first2k_minus_whole (negated) |
 | `prs-abouttheassistantswords-versions-add2rerank-first2kminuswhole-asks` | 226 | PARTS_REAL.about the assistant's words.versions.add_2_rerank.first2k_minus_whole.asks |
 | `prs-abouttheassistantswords-versions-add2rerank-first2kminuswhole-questions` | 226 | PARTS_REAL.about the assistant's words.versions.add_2_rerank.first2k_minus_whole.questions |
 | `prs-abouttheassistantswords-versions-add2rerank-first2kminuswhole-p` | 0.364 | PARTS_REAL.about the assistant's words.versions.add_2_rerank.first2k_minus_whole.p |
@@ -8628,16 +8718,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-abouttheassistantswords-versions-liveloorerank-tokens` | 27,389 | PARTS_REAL.about the assistant's words.versions.live_loo_rerank.tokens |
 | `prs-abouttheassistantswords-versions-liveloorerank-foundminuswhole-diff` | -29.9 | PARTS_REAL.about the assistant's words.versions.live_loo_rerank.found_minus_whole |
 | `prs-abouttheassistantswords-versions-liveloorerank-foundminuswhole-ci` | [-35.7, -24.4] | PARTS_REAL.about the assistant's words.versions.live_loo_rerank.found_minus_whole |
+| `prs-abouttheassistantswords-versions-liveloorerank-foundminuswhole-neg` | +29.9 | PARTS_REAL.about the assistant's words.versions.live_loo_rerank.found_minus_whole (negated) |
+| `prs-abouttheassistantswords-versions-liveloorerank-foundminuswhole-negci` | [+24.4, +35.7] | PARTS_REAL.about the assistant's words.versions.live_loo_rerank.found_minus_whole (negated) |
 | `prs-abouttheassistantswords-versions-liveloorerank-foundminuswhole-asks` | 226 | PARTS_REAL.about the assistant's words.versions.live_loo_rerank.found_minus_whole.asks |
 | `prs-abouttheassistantswords-versions-liveloorerank-foundminuswhole-questions` | 226 | PARTS_REAL.about the assistant's words.versions.live_loo_rerank.found_minus_whole.questions |
 | `prs-abouttheassistantswords-versions-liveloorerank-foundminuswhole-p` | 1.0e-4 | PARTS_REAL.about the assistant's words.versions.live_loo_rerank.found_minus_whole.p |
 | `prs-abouttheassistantswords-versions-liveloorerank-top10minuswhole-diff` | -21.4 | PARTS_REAL.about the assistant's words.versions.live_loo_rerank.top10_minus_whole |
 | `prs-abouttheassistantswords-versions-liveloorerank-top10minuswhole-ci` | [-27.8, -14.9] | PARTS_REAL.about the assistant's words.versions.live_loo_rerank.top10_minus_whole |
+| `prs-abouttheassistantswords-versions-liveloorerank-top10minuswhole-neg` | +21.4 | PARTS_REAL.about the assistant's words.versions.live_loo_rerank.top10_minus_whole (negated) |
+| `prs-abouttheassistantswords-versions-liveloorerank-top10minuswhole-negci` | [+14.9, +27.8] | PARTS_REAL.about the assistant's words.versions.live_loo_rerank.top10_minus_whole (negated) |
 | `prs-abouttheassistantswords-versions-liveloorerank-top10minuswhole-asks` | 226 | PARTS_REAL.about the assistant's words.versions.live_loo_rerank.top10_minus_whole.asks |
 | `prs-abouttheassistantswords-versions-liveloorerank-top10minuswhole-questions` | 226 | PARTS_REAL.about the assistant's words.versions.live_loo_rerank.top10_minus_whole.questions |
 | `prs-abouttheassistantswords-versions-liveloorerank-top10minuswhole-p` | 1.0e-4 | PARTS_REAL.about the assistant's words.versions.live_loo_rerank.top10_minus_whole.p |
 | `prs-abouttheassistantswords-versions-liveloorerank-first2kminuswhole-diff` | -15.5 | PARTS_REAL.about the assistant's words.versions.live_loo_rerank.first2k_minus_whole |
 | `prs-abouttheassistantswords-versions-liveloorerank-first2kminuswhole-ci` | [-22.0, -9.2] | PARTS_REAL.about the assistant's words.versions.live_loo_rerank.first2k_minus_whole |
+| `prs-abouttheassistantswords-versions-liveloorerank-first2kminuswhole-neg` | +15.5 | PARTS_REAL.about the assistant's words.versions.live_loo_rerank.first2k_minus_whole (negated) |
+| `prs-abouttheassistantswords-versions-liveloorerank-first2kminuswhole-negci` | [+9.2, +22.0] | PARTS_REAL.about the assistant's words.versions.live_loo_rerank.first2k_minus_whole (negated) |
 | `prs-abouttheassistantswords-versions-liveloorerank-first2kminuswhole-asks` | 226 | PARTS_REAL.about the assistant's words.versions.live_loo_rerank.first2k_minus_whole.asks |
 | `prs-abouttheassistantswords-versions-liveloorerank-first2kminuswhole-questions` | 226 | PARTS_REAL.about the assistant's words.versions.live_loo_rerank.first2k_minus_whole.questions |
 | `prs-abouttheassistantswords-versions-liveloorerank-first2kminuswhole-p` | 1.0e-4 | PARTS_REAL.about the assistant's words.versions.live_loo_rerank.first2k_minus_whole.p |
@@ -8647,16 +8743,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-abouttheassistantswords-versions-liveloorerankfetch-tokens` | 31,800 | PARTS_REAL.about the assistant's words.versions.live_loo_rerank_fetch.tokens |
 | `prs-abouttheassistantswords-versions-liveloorerankfetch-foundminuswhole-diff` | -22.3 | PARTS_REAL.about the assistant's words.versions.live_loo_rerank_fetch.found_minus_whole |
 | `prs-abouttheassistantswords-versions-liveloorerankfetch-foundminuswhole-ci` | [-27.8, -17.1] | PARTS_REAL.about the assistant's words.versions.live_loo_rerank_fetch.found_minus_whole |
+| `prs-abouttheassistantswords-versions-liveloorerankfetch-foundminuswhole-neg` | +22.3 | PARTS_REAL.about the assistant's words.versions.live_loo_rerank_fetch.found_minus_whole (negated) |
+| `prs-abouttheassistantswords-versions-liveloorerankfetch-foundminuswhole-negci` | [+17.1, +27.8] | PARTS_REAL.about the assistant's words.versions.live_loo_rerank_fetch.found_minus_whole (negated) |
 | `prs-abouttheassistantswords-versions-liveloorerankfetch-foundminuswhole-asks` | 226 | PARTS_REAL.about the assistant's words.versions.live_loo_rerank_fetch.found_minus_whole.asks |
 | `prs-abouttheassistantswords-versions-liveloorerankfetch-foundminuswhole-questions` | 226 | PARTS_REAL.about the assistant's words.versions.live_loo_rerank_fetch.found_minus_whole.questions |
 | `prs-abouttheassistantswords-versions-liveloorerankfetch-foundminuswhole-p` | 1.0e-4 | PARTS_REAL.about the assistant's words.versions.live_loo_rerank_fetch.found_minus_whole.p |
 | `prs-abouttheassistantswords-versions-liveloorerankfetch-top10minuswhole-diff` | -19.3 | PARTS_REAL.about the assistant's words.versions.live_loo_rerank_fetch.top10_minus_whole |
 | `prs-abouttheassistantswords-versions-liveloorerankfetch-top10minuswhole-ci` | [-25.5, -12.9] | PARTS_REAL.about the assistant's words.versions.live_loo_rerank_fetch.top10_minus_whole |
+| `prs-abouttheassistantswords-versions-liveloorerankfetch-top10minuswhole-neg` | +19.3 | PARTS_REAL.about the assistant's words.versions.live_loo_rerank_fetch.top10_minus_whole (negated) |
+| `prs-abouttheassistantswords-versions-liveloorerankfetch-top10minuswhole-negci` | [+12.9, +25.5] | PARTS_REAL.about the assistant's words.versions.live_loo_rerank_fetch.top10_minus_whole (negated) |
 | `prs-abouttheassistantswords-versions-liveloorerankfetch-top10minuswhole-asks` | 226 | PARTS_REAL.about the assistant's words.versions.live_loo_rerank_fetch.top10_minus_whole.asks |
 | `prs-abouttheassistantswords-versions-liveloorerankfetch-top10minuswhole-questions` | 226 | PARTS_REAL.about the assistant's words.versions.live_loo_rerank_fetch.top10_minus_whole.questions |
 | `prs-abouttheassistantswords-versions-liveloorerankfetch-top10minuswhole-p` | 1.0e-4 | PARTS_REAL.about the assistant's words.versions.live_loo_rerank_fetch.top10_minus_whole.p |
 | `prs-abouttheassistantswords-versions-liveloorerankfetch-first2kminuswhole-diff` | -13.1 | PARTS_REAL.about the assistant's words.versions.live_loo_rerank_fetch.first2k_minus_whole |
 | `prs-abouttheassistantswords-versions-liveloorerankfetch-first2kminuswhole-ci` | [-19.6, -6.7] | PARTS_REAL.about the assistant's words.versions.live_loo_rerank_fetch.first2k_minus_whole |
+| `prs-abouttheassistantswords-versions-liveloorerankfetch-first2kminuswhole-neg` | +13.1 | PARTS_REAL.about the assistant's words.versions.live_loo_rerank_fetch.first2k_minus_whole (negated) |
+| `prs-abouttheassistantswords-versions-liveloorerankfetch-first2kminuswhole-negci` | [+6.7, +19.6] | PARTS_REAL.about the assistant's words.versions.live_loo_rerank_fetch.first2k_minus_whole (negated) |
 | `prs-abouttheassistantswords-versions-liveloorerankfetch-first2kminuswhole-asks` | 226 | PARTS_REAL.about the assistant's words.versions.live_loo_rerank_fetch.first2k_minus_whole.asks |
 | `prs-abouttheassistantswords-versions-liveloorerankfetch-first2kminuswhole-questions` | 226 | PARTS_REAL.about the assistant's words.versions.live_loo_rerank_fetch.first2k_minus_whole.questions |
 | `prs-abouttheassistantswords-versions-liveloorerankfetch-first2kminuswhole-p` | 2.0e-4 | PARTS_REAL.about the assistant's words.versions.live_loo_rerank_fetch.first2k_minus_whole.p |
@@ -8666,16 +8768,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-abouttheassistantswords-versions-baredated-tokens` | 31,724 | PARTS_REAL.about the assistant's words.versions.bare_dated.tokens |
 | `prs-abouttheassistantswords-versions-baredated-foundminuswhole-diff` | -29.2 | PARTS_REAL.about the assistant's words.versions.bare_dated.found_minus_whole |
 | `prs-abouttheassistantswords-versions-baredated-foundminuswhole-ci` | [-35.4, -23.0] | PARTS_REAL.about the assistant's words.versions.bare_dated.found_minus_whole |
+| `prs-abouttheassistantswords-versions-baredated-foundminuswhole-neg` | +29.2 | PARTS_REAL.about the assistant's words.versions.bare_dated.found_minus_whole (negated) |
+| `prs-abouttheassistantswords-versions-baredated-foundminuswhole-negci` | [+23.0, +35.4] | PARTS_REAL.about the assistant's words.versions.bare_dated.found_minus_whole (negated) |
 | `prs-abouttheassistantswords-versions-baredated-foundminuswhole-asks` | 226 | PARTS_REAL.about the assistant's words.versions.bare_dated.found_minus_whole.asks |
 | `prs-abouttheassistantswords-versions-baredated-foundminuswhole-questions` | 226 | PARTS_REAL.about the assistant's words.versions.bare_dated.found_minus_whole.questions |
 | `prs-abouttheassistantswords-versions-baredated-foundminuswhole-p` | 1.0e-4 | PARTS_REAL.about the assistant's words.versions.bare_dated.found_minus_whole.p |
 | `prs-abouttheassistantswords-versions-baredated-top10minuswhole-diff` | -29.0 | PARTS_REAL.about the assistant's words.versions.bare_dated.top10_minus_whole |
 | `prs-abouttheassistantswords-versions-baredated-top10minuswhole-ci` | [-35.2, -22.2] | PARTS_REAL.about the assistant's words.versions.bare_dated.top10_minus_whole |
+| `prs-abouttheassistantswords-versions-baredated-top10minuswhole-neg` | +29.0 | PARTS_REAL.about the assistant's words.versions.bare_dated.top10_minus_whole (negated) |
+| `prs-abouttheassistantswords-versions-baredated-top10minuswhole-negci` | [+22.2, +35.2] | PARTS_REAL.about the assistant's words.versions.bare_dated.top10_minus_whole (negated) |
 | `prs-abouttheassistantswords-versions-baredated-top10minuswhole-asks` | 226 | PARTS_REAL.about the assistant's words.versions.bare_dated.top10_minus_whole.asks |
 | `prs-abouttheassistantswords-versions-baredated-top10minuswhole-questions` | 226 | PARTS_REAL.about the assistant's words.versions.bare_dated.top10_minus_whole.questions |
 | `prs-abouttheassistantswords-versions-baredated-top10minuswhole-p` | 1.0e-4 | PARTS_REAL.about the assistant's words.versions.bare_dated.top10_minus_whole.p |
 | `prs-abouttheassistantswords-versions-baredated-first2kminuswhole-diff` | -17.9 | PARTS_REAL.about the assistant's words.versions.bare_dated.first2k_minus_whole |
 | `prs-abouttheassistantswords-versions-baredated-first2kminuswhole-ci` | [-24.0, -11.8] | PARTS_REAL.about the assistant's words.versions.bare_dated.first2k_minus_whole |
+| `prs-abouttheassistantswords-versions-baredated-first2kminuswhole-neg` | +17.9 | PARTS_REAL.about the assistant's words.versions.bare_dated.first2k_minus_whole (negated) |
+| `prs-abouttheassistantswords-versions-baredated-first2kminuswhole-negci` | [+11.8, +24.0] | PARTS_REAL.about the assistant's words.versions.bare_dated.first2k_minus_whole (negated) |
 | `prs-abouttheassistantswords-versions-baredated-first2kminuswhole-asks` | 226 | PARTS_REAL.about the assistant's words.versions.bare_dated.first2k_minus_whole.asks |
 | `prs-abouttheassistantswords-versions-baredated-first2kminuswhole-questions` | 226 | PARTS_REAL.about the assistant's words.versions.bare_dated.first2k_minus_whole.questions |
 | `prs-abouttheassistantswords-versions-baredated-first2kminuswhole-p` | 1.0e-4 | PARTS_REAL.about the assistant's words.versions.bare_dated.first2k_minus_whole.p |
@@ -8700,16 +8808,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-novel-versions-warmvector-tokens` | 29,790 | PARTS_REAL.NOVEL.versions.warm_vector.tokens |
 | `prs-novel-versions-warmvector-foundminuswhole-diff` | -22.3 | PARTS_REAL.NOVEL.versions.warm_vector.found_minus_whole |
 | `prs-novel-versions-warmvector-foundminuswhole-ci` | [-32.3, -13.5] | PARTS_REAL.NOVEL.versions.warm_vector.found_minus_whole |
+| `prs-novel-versions-warmvector-foundminuswhole-neg` | +22.3 | PARTS_REAL.NOVEL.versions.warm_vector.found_minus_whole (negated) |
+| `prs-novel-versions-warmvector-foundminuswhole-negci` | [+13.5, +32.3] | PARTS_REAL.NOVEL.versions.warm_vector.found_minus_whole (negated) |
 | `prs-novel-versions-warmvector-foundminuswhole-asks` | 66 | PARTS_REAL.NOVEL.versions.warm_vector.found_minus_whole.asks |
 | `prs-novel-versions-warmvector-foundminuswhole-questions` | 66 | PARTS_REAL.NOVEL.versions.warm_vector.found_minus_whole.questions |
 | `prs-novel-versions-warmvector-foundminuswhole-p` | 2.0e-4 | PARTS_REAL.NOVEL.versions.warm_vector.found_minus_whole.p |
 | `prs-novel-versions-warmvector-top10minuswhole-diff` | +0.2 | PARTS_REAL.NOVEL.versions.warm_vector.top10_minus_whole |
 | `prs-novel-versions-warmvector-top10minuswhole-ci` | [-9.1, +9.3] | PARTS_REAL.NOVEL.versions.warm_vector.top10_minus_whole |
+| `prs-novel-versions-warmvector-top10minuswhole-neg` | -0.2 | PARTS_REAL.NOVEL.versions.warm_vector.top10_minus_whole (negated) |
+| `prs-novel-versions-warmvector-top10minuswhole-negci` | [-9.3, +9.1] | PARTS_REAL.NOVEL.versions.warm_vector.top10_minus_whole (negated) |
 | `prs-novel-versions-warmvector-top10minuswhole-asks` | 66 | PARTS_REAL.NOVEL.versions.warm_vector.top10_minus_whole.asks |
 | `prs-novel-versions-warmvector-top10minuswhole-questions` | 66 | PARTS_REAL.NOVEL.versions.warm_vector.top10_minus_whole.questions |
 | `prs-novel-versions-warmvector-top10minuswhole-p` | 0.984 | PARTS_REAL.NOVEL.versions.warm_vector.top10_minus_whole.p |
 | `prs-novel-versions-warmvector-first2kminuswhole-diff` | -4.7 | PARTS_REAL.NOVEL.versions.warm_vector.first2k_minus_whole |
 | `prs-novel-versions-warmvector-first2kminuswhole-ci` | [-12.5, +3.3] | PARTS_REAL.NOVEL.versions.warm_vector.first2k_minus_whole |
+| `prs-novel-versions-warmvector-first2kminuswhole-neg` | +4.7 | PARTS_REAL.NOVEL.versions.warm_vector.first2k_minus_whole (negated) |
+| `prs-novel-versions-warmvector-first2kminuswhole-negci` | [-3.3, +12.5] | PARTS_REAL.NOVEL.versions.warm_vector.first2k_minus_whole (negated) |
 | `prs-novel-versions-warmvector-first2kminuswhole-asks` | 66 | PARTS_REAL.NOVEL.versions.warm_vector.first2k_minus_whole.asks |
 | `prs-novel-versions-warmvector-first2kminuswhole-questions` | 66 | PARTS_REAL.NOVEL.versions.warm_vector.first2k_minus_whole.questions |
 | `prs-novel-versions-warmvector-first2kminuswhole-p` | 0.277 | PARTS_REAL.NOVEL.versions.warm_vector.first2k_minus_whole.p |
@@ -8719,16 +8833,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-novel-versions-add1bm25-tokens` | 29,963 | PARTS_REAL.NOVEL.versions.add_1_bm25.tokens |
 | `prs-novel-versions-add1bm25-foundminuswhole-diff` | -37.9 | PARTS_REAL.NOVEL.versions.add_1_bm25.found_minus_whole |
 | `prs-novel-versions-add1bm25-foundminuswhole-ci` | [-48.9, -27.5] | PARTS_REAL.NOVEL.versions.add_1_bm25.found_minus_whole |
+| `prs-novel-versions-add1bm25-foundminuswhole-neg` | +37.9 | PARTS_REAL.NOVEL.versions.add_1_bm25.found_minus_whole (negated) |
+| `prs-novel-versions-add1bm25-foundminuswhole-negci` | [+27.5, +48.9] | PARTS_REAL.NOVEL.versions.add_1_bm25.found_minus_whole (negated) |
 | `prs-novel-versions-add1bm25-foundminuswhole-asks` | 66 | PARTS_REAL.NOVEL.versions.add_1_bm25.found_minus_whole.asks |
 | `prs-novel-versions-add1bm25-foundminuswhole-questions` | 66 | PARTS_REAL.NOVEL.versions.add_1_bm25.found_minus_whole.questions |
 | `prs-novel-versions-add1bm25-foundminuswhole-p` | 1.0e-4 | PARTS_REAL.NOVEL.versions.add_1_bm25.found_minus_whole.p |
 | `prs-novel-versions-add1bm25-top10minuswhole-diff` | -18.3 | PARTS_REAL.NOVEL.versions.add_1_bm25.top10_minus_whole |
 | `prs-novel-versions-add1bm25-top10minuswhole-ci` | [-27.5, -9.1] | PARTS_REAL.NOVEL.versions.add_1_bm25.top10_minus_whole |
+| `prs-novel-versions-add1bm25-top10minuswhole-neg` | +18.3 | PARTS_REAL.NOVEL.versions.add_1_bm25.top10_minus_whole (negated) |
+| `prs-novel-versions-add1bm25-top10minuswhole-negci` | [+9.1, +27.5] | PARTS_REAL.NOVEL.versions.add_1_bm25.top10_minus_whole (negated) |
 | `prs-novel-versions-add1bm25-top10minuswhole-asks` | 66 | PARTS_REAL.NOVEL.versions.add_1_bm25.top10_minus_whole.asks |
 | `prs-novel-versions-add1bm25-top10minuswhole-questions` | 66 | PARTS_REAL.NOVEL.versions.add_1_bm25.top10_minus_whole.questions |
 | `prs-novel-versions-add1bm25-top10minuswhole-p` | 5.0e-4 | PARTS_REAL.NOVEL.versions.add_1_bm25.top10_minus_whole.p |
 | `prs-novel-versions-add1bm25-first2kminuswhole-diff` | -32.5 | PARTS_REAL.NOVEL.versions.add_1_bm25.first2k_minus_whole |
 | `prs-novel-versions-add1bm25-first2kminuswhole-ci` | [-43.9, -21.7] | PARTS_REAL.NOVEL.versions.add_1_bm25.first2k_minus_whole |
+| `prs-novel-versions-add1bm25-first2kminuswhole-neg` | +32.5 | PARTS_REAL.NOVEL.versions.add_1_bm25.first2k_minus_whole (negated) |
+| `prs-novel-versions-add1bm25-first2kminuswhole-negci` | [+21.7, +43.9] | PARTS_REAL.NOVEL.versions.add_1_bm25.first2k_minus_whole (negated) |
 | `prs-novel-versions-add1bm25-first2kminuswhole-asks` | 66 | PARTS_REAL.NOVEL.versions.add_1_bm25.first2k_minus_whole.asks |
 | `prs-novel-versions-add1bm25-first2kminuswhole-questions` | 66 | PARTS_REAL.NOVEL.versions.add_1_bm25.first2k_minus_whole.questions |
 | `prs-novel-versions-add1bm25-first2kminuswhole-p` | 1.0e-4 | PARTS_REAL.NOVEL.versions.add_1_bm25.first2k_minus_whole.p |
@@ -8738,16 +8858,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-novel-versions-add2rerank-tokens` | 29,475 | PARTS_REAL.NOVEL.versions.add_2_rerank.tokens |
 | `prs-novel-versions-add2rerank-foundminuswhole-diff` | -4.3 | PARTS_REAL.NOVEL.versions.add_2_rerank.found_minus_whole |
 | `prs-novel-versions-add2rerank-foundminuswhole-ci` | [-9.8, +0.0] | PARTS_REAL.NOVEL.versions.add_2_rerank.found_minus_whole |
+| `prs-novel-versions-add2rerank-foundminuswhole-neg` | +4.3 | PARTS_REAL.NOVEL.versions.add_2_rerank.found_minus_whole (negated) |
+| `prs-novel-versions-add2rerank-foundminuswhole-negci` | [-0.0, +9.8] | PARTS_REAL.NOVEL.versions.add_2_rerank.found_minus_whole (negated) |
 | `prs-novel-versions-add2rerank-foundminuswhole-asks` | 66 | PARTS_REAL.NOVEL.versions.add_2_rerank.found_minus_whole.asks |
 | `prs-novel-versions-add2rerank-foundminuswhole-questions` | 66 | PARTS_REAL.NOVEL.versions.add_2_rerank.found_minus_whole.questions |
 | `prs-novel-versions-add2rerank-foundminuswhole-p` | 0.127 | PARTS_REAL.NOVEL.versions.add_2_rerank.found_minus_whole.p |
 | `prs-novel-versions-add2rerank-top10minuswhole-diff` | +7.2 | PARTS_REAL.NOVEL.versions.add_2_rerank.top10_minus_whole |
 | `prs-novel-versions-add2rerank-top10minuswhole-ci` | [+0.2, +14.6] | PARTS_REAL.NOVEL.versions.add_2_rerank.top10_minus_whole |
+| `prs-novel-versions-add2rerank-top10minuswhole-neg` | -7.2 | PARTS_REAL.NOVEL.versions.add_2_rerank.top10_minus_whole (negated) |
+| `prs-novel-versions-add2rerank-top10minuswhole-negci` | [-14.6, -0.2] | PARTS_REAL.NOVEL.versions.add_2_rerank.top10_minus_whole (negated) |
 | `prs-novel-versions-add2rerank-top10minuswhole-asks` | 66 | PARTS_REAL.NOVEL.versions.add_2_rerank.top10_minus_whole.asks |
 | `prs-novel-versions-add2rerank-top10minuswhole-questions` | 66 | PARTS_REAL.NOVEL.versions.add_2_rerank.top10_minus_whole.questions |
 | `prs-novel-versions-add2rerank-top10minuswhole-p` | 0.067 | PARTS_REAL.NOVEL.versions.add_2_rerank.top10_minus_whole.p |
 | `prs-novel-versions-add2rerank-first2kminuswhole-diff` | -4.0 | PARTS_REAL.NOVEL.versions.add_2_rerank.first2k_minus_whole |
 | `prs-novel-versions-add2rerank-first2kminuswhole-ci` | [-13.1, +5.3] | PARTS_REAL.NOVEL.versions.add_2_rerank.first2k_minus_whole |
+| `prs-novel-versions-add2rerank-first2kminuswhole-neg` | +4.0 | PARTS_REAL.NOVEL.versions.add_2_rerank.first2k_minus_whole (negated) |
+| `prs-novel-versions-add2rerank-first2kminuswhole-negci` | [-5.3, +13.1] | PARTS_REAL.NOVEL.versions.add_2_rerank.first2k_minus_whole (negated) |
 | `prs-novel-versions-add2rerank-first2kminuswhole-asks` | 66 | PARTS_REAL.NOVEL.versions.add_2_rerank.first2k_minus_whole.asks |
 | `prs-novel-versions-add2rerank-first2kminuswhole-questions` | 66 | PARTS_REAL.NOVEL.versions.add_2_rerank.first2k_minus_whole.questions |
 | `prs-novel-versions-add2rerank-first2kminuswhole-p` | 0.431 | PARTS_REAL.NOVEL.versions.add_2_rerank.first2k_minus_whole.p |
@@ -8757,16 +8883,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-novel-versions-liveloorerank-tokens` | 26,846 | PARTS_REAL.NOVEL.versions.live_loo_rerank.tokens |
 | `prs-novel-versions-liveloorerank-foundminuswhole-diff` | -31.1 | PARTS_REAL.NOVEL.versions.live_loo_rerank.found_minus_whole |
 | `prs-novel-versions-liveloorerank-foundminuswhole-ci` | [-40.9, -21.7] | PARTS_REAL.NOVEL.versions.live_loo_rerank.found_minus_whole |
+| `prs-novel-versions-liveloorerank-foundminuswhole-neg` | +31.1 | PARTS_REAL.NOVEL.versions.live_loo_rerank.found_minus_whole (negated) |
+| `prs-novel-versions-liveloorerank-foundminuswhole-negci` | [+21.7, +40.9] | PARTS_REAL.NOVEL.versions.live_loo_rerank.found_minus_whole (negated) |
 | `prs-novel-versions-liveloorerank-foundminuswhole-asks` | 66 | PARTS_REAL.NOVEL.versions.live_loo_rerank.found_minus_whole.asks |
 | `prs-novel-versions-liveloorerank-foundminuswhole-questions` | 66 | PARTS_REAL.NOVEL.versions.live_loo_rerank.found_minus_whole.questions |
 | `prs-novel-versions-liveloorerank-foundminuswhole-p` | 1.0e-4 | PARTS_REAL.NOVEL.versions.live_loo_rerank.found_minus_whole.p |
 | `prs-novel-versions-liveloorerank-top10minuswhole-diff` | -25.7 | PARTS_REAL.NOVEL.versions.live_loo_rerank.top10_minus_whole |
 | `prs-novel-versions-liveloorerank-top10minuswhole-ci` | [-37.9, -12.7] | PARTS_REAL.NOVEL.versions.live_loo_rerank.top10_minus_whole |
+| `prs-novel-versions-liveloorerank-top10minuswhole-neg` | +25.7 | PARTS_REAL.NOVEL.versions.live_loo_rerank.top10_minus_whole (negated) |
+| `prs-novel-versions-liveloorerank-top10minuswhole-negci` | [+12.7, +37.9] | PARTS_REAL.NOVEL.versions.live_loo_rerank.top10_minus_whole (negated) |
 | `prs-novel-versions-liveloorerank-top10minuswhole-asks` | 66 | PARTS_REAL.NOVEL.versions.live_loo_rerank.top10_minus_whole.asks |
 | `prs-novel-versions-liveloorerank-top10minuswhole-questions` | 66 | PARTS_REAL.NOVEL.versions.live_loo_rerank.top10_minus_whole.questions |
 | `prs-novel-versions-liveloorerank-top10minuswhole-p` | 4.0e-4 | PARTS_REAL.NOVEL.versions.live_loo_rerank.top10_minus_whole.p |
 | `prs-novel-versions-liveloorerank-first2kminuswhole-diff` | -18.4 | PARTS_REAL.NOVEL.versions.live_loo_rerank.first2k_minus_whole |
 | `prs-novel-versions-liveloorerank-first2kminuswhole-ci` | [-32.5, -3.5] | PARTS_REAL.NOVEL.versions.live_loo_rerank.first2k_minus_whole |
+| `prs-novel-versions-liveloorerank-first2kminuswhole-neg` | +18.4 | PARTS_REAL.NOVEL.versions.live_loo_rerank.first2k_minus_whole (negated) |
+| `prs-novel-versions-liveloorerank-first2kminuswhole-negci` | [+3.5, +32.5] | PARTS_REAL.NOVEL.versions.live_loo_rerank.first2k_minus_whole (negated) |
 | `prs-novel-versions-liveloorerank-first2kminuswhole-asks` | 66 | PARTS_REAL.NOVEL.versions.live_loo_rerank.first2k_minus_whole.asks |
 | `prs-novel-versions-liveloorerank-first2kminuswhole-questions` | 66 | PARTS_REAL.NOVEL.versions.live_loo_rerank.first2k_minus_whole.questions |
 | `prs-novel-versions-liveloorerank-first2kminuswhole-p` | 0.014 | PARTS_REAL.NOVEL.versions.live_loo_rerank.first2k_minus_whole.p |
@@ -8776,16 +8908,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-novel-versions-liveloorerankfetch-tokens` | 29,587 | PARTS_REAL.NOVEL.versions.live_loo_rerank_fetch.tokens |
 | `prs-novel-versions-liveloorerankfetch-foundminuswhole-diff` | -23.5 | PARTS_REAL.NOVEL.versions.live_loo_rerank_fetch.found_minus_whole |
 | `prs-novel-versions-liveloorerankfetch-foundminuswhole-ci` | [-32.4, -15.3] | PARTS_REAL.NOVEL.versions.live_loo_rerank_fetch.found_minus_whole |
+| `prs-novel-versions-liveloorerankfetch-foundminuswhole-neg` | +23.5 | PARTS_REAL.NOVEL.versions.live_loo_rerank_fetch.found_minus_whole (negated) |
+| `prs-novel-versions-liveloorerankfetch-foundminuswhole-negci` | [+15.3, +32.4] | PARTS_REAL.NOVEL.versions.live_loo_rerank_fetch.found_minus_whole (negated) |
 | `prs-novel-versions-liveloorerankfetch-foundminuswhole-asks` | 66 | PARTS_REAL.NOVEL.versions.live_loo_rerank_fetch.found_minus_whole.asks |
 | `prs-novel-versions-liveloorerankfetch-foundminuswhole-questions` | 66 | PARTS_REAL.NOVEL.versions.live_loo_rerank_fetch.found_minus_whole.questions |
 | `prs-novel-versions-liveloorerankfetch-foundminuswhole-p` | 1.0e-4 | PARTS_REAL.NOVEL.versions.live_loo_rerank_fetch.found_minus_whole.p |
 | `prs-novel-versions-liveloorerankfetch-top10minuswhole-diff` | -22.6 | PARTS_REAL.NOVEL.versions.live_loo_rerank_fetch.top10_minus_whole |
 | `prs-novel-versions-liveloorerankfetch-top10minuswhole-ci` | [-34.7, -10.4] | PARTS_REAL.NOVEL.versions.live_loo_rerank_fetch.top10_minus_whole |
+| `prs-novel-versions-liveloorerankfetch-top10minuswhole-neg` | +22.6 | PARTS_REAL.NOVEL.versions.live_loo_rerank_fetch.top10_minus_whole (negated) |
+| `prs-novel-versions-liveloorerankfetch-top10minuswhole-negci` | [+10.4, +34.7] | PARTS_REAL.NOVEL.versions.live_loo_rerank_fetch.top10_minus_whole (negated) |
 | `prs-novel-versions-liveloorerankfetch-top10minuswhole-asks` | 66 | PARTS_REAL.NOVEL.versions.live_loo_rerank_fetch.top10_minus_whole.asks |
 | `prs-novel-versions-liveloorerankfetch-top10minuswhole-questions` | 66 | PARTS_REAL.NOVEL.versions.live_loo_rerank_fetch.top10_minus_whole.questions |
 | `prs-novel-versions-liveloorerankfetch-top10minuswhole-p` | 4.0e-4 | PARTS_REAL.NOVEL.versions.live_loo_rerank_fetch.top10_minus_whole.p |
 | `prs-novel-versions-liveloorerankfetch-first2kminuswhole-diff` | -15.3 | PARTS_REAL.NOVEL.versions.live_loo_rerank_fetch.first2k_minus_whole |
 | `prs-novel-versions-liveloorerankfetch-first2kminuswhole-ci` | [-28.9, -1.1] | PARTS_REAL.NOVEL.versions.live_loo_rerank_fetch.first2k_minus_whole |
+| `prs-novel-versions-liveloorerankfetch-first2kminuswhole-neg` | +15.3 | PARTS_REAL.NOVEL.versions.live_loo_rerank_fetch.first2k_minus_whole (negated) |
+| `prs-novel-versions-liveloorerankfetch-first2kminuswhole-negci` | [+1.1, +28.9] | PARTS_REAL.NOVEL.versions.live_loo_rerank_fetch.first2k_minus_whole (negated) |
 | `prs-novel-versions-liveloorerankfetch-first2kminuswhole-asks` | 66 | PARTS_REAL.NOVEL.versions.live_loo_rerank_fetch.first2k_minus_whole.asks |
 | `prs-novel-versions-liveloorerankfetch-first2kminuswhole-questions` | 66 | PARTS_REAL.NOVEL.versions.live_loo_rerank_fetch.first2k_minus_whole.questions |
 | `prs-novel-versions-liveloorerankfetch-first2kminuswhole-p` | 0.032 | PARTS_REAL.NOVEL.versions.live_loo_rerank_fetch.first2k_minus_whole.p |
@@ -8795,16 +8933,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-novel-versions-baredated-tokens` | 29,903 | PARTS_REAL.NOVEL.versions.bare_dated.tokens |
 | `prs-novel-versions-baredated-foundminuswhole-diff` | -24.7 | PARTS_REAL.NOVEL.versions.bare_dated.found_minus_whole |
 | `prs-novel-versions-baredated-foundminuswhole-ci` | [-34.4, -15.8] | PARTS_REAL.NOVEL.versions.bare_dated.found_minus_whole |
+| `prs-novel-versions-baredated-foundminuswhole-neg` | +24.7 | PARTS_REAL.NOVEL.versions.bare_dated.found_minus_whole (negated) |
+| `prs-novel-versions-baredated-foundminuswhole-negci` | [+15.8, +34.4] | PARTS_REAL.NOVEL.versions.bare_dated.found_minus_whole (negated) |
 | `prs-novel-versions-baredated-foundminuswhole-asks` | 66 | PARTS_REAL.NOVEL.versions.bare_dated.found_minus_whole.asks |
 | `prs-novel-versions-baredated-foundminuswhole-questions` | 66 | PARTS_REAL.NOVEL.versions.bare_dated.found_minus_whole.questions |
 | `prs-novel-versions-baredated-foundminuswhole-p` | 1.0e-4 | PARTS_REAL.NOVEL.versions.bare_dated.found_minus_whole.p |
 | `prs-novel-versions-baredated-top10minuswhole-diff` | -28.4 | PARTS_REAL.NOVEL.versions.bare_dated.top10_minus_whole |
 | `prs-novel-versions-baredated-top10minuswhole-ci` | [-40.0, -16.9] | PARTS_REAL.NOVEL.versions.bare_dated.top10_minus_whole |
+| `prs-novel-versions-baredated-top10minuswhole-neg` | +28.4 | PARTS_REAL.NOVEL.versions.bare_dated.top10_minus_whole (negated) |
+| `prs-novel-versions-baredated-top10minuswhole-negci` | [+16.9, +40.0] | PARTS_REAL.NOVEL.versions.bare_dated.top10_minus_whole (negated) |
 | `prs-novel-versions-baredated-top10minuswhole-asks` | 66 | PARTS_REAL.NOVEL.versions.bare_dated.top10_minus_whole.asks |
 | `prs-novel-versions-baredated-top10minuswhole-questions` | 66 | PARTS_REAL.NOVEL.versions.bare_dated.top10_minus_whole.questions |
 | `prs-novel-versions-baredated-top10minuswhole-p` | 1.0e-4 | PARTS_REAL.NOVEL.versions.bare_dated.top10_minus_whole.p |
 | `prs-novel-versions-baredated-first2kminuswhole-diff` | -19.7 | PARTS_REAL.NOVEL.versions.bare_dated.first2k_minus_whole |
 | `prs-novel-versions-baredated-first2kminuswhole-ci` | [-30.2, -9.5] | PARTS_REAL.NOVEL.versions.bare_dated.first2k_minus_whole |
+| `prs-novel-versions-baredated-first2kminuswhole-neg` | +19.7 | PARTS_REAL.NOVEL.versions.bare_dated.first2k_minus_whole (negated) |
+| `prs-novel-versions-baredated-first2kminuswhole-negci` | [+9.5, +30.2] | PARTS_REAL.NOVEL.versions.bare_dated.first2k_minus_whole (negated) |
 | `prs-novel-versions-baredated-first2kminuswhole-asks` | 66 | PARTS_REAL.NOVEL.versions.bare_dated.first2k_minus_whole.asks |
 | `prs-novel-versions-baredated-first2kminuswhole-questions` | 66 | PARTS_REAL.NOVEL.versions.bare_dated.first2k_minus_whole.questions |
 | `prs-novel-versions-baredated-first2kminuswhole-p` | 3.0e-4 | PARTS_REAL.NOVEL.versions.bare_dated.first2k_minus_whole.p |
@@ -8829,16 +8973,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-student-versions-warmvector-tokens` | 32,338 | PARTS_REAL.STUDENT.versions.warm_vector.tokens |
 | `prs-student-versions-warmvector-foundminuswhole-diff` | -19.3 | PARTS_REAL.STUDENT.versions.warm_vector.found_minus_whole |
 | `prs-student-versions-warmvector-foundminuswhole-ci` | [-29.4, -10.1] | PARTS_REAL.STUDENT.versions.warm_vector.found_minus_whole |
+| `prs-student-versions-warmvector-foundminuswhole-neg` | +19.3 | PARTS_REAL.STUDENT.versions.warm_vector.found_minus_whole (negated) |
+| `prs-student-versions-warmvector-foundminuswhole-negci` | [+10.1, +29.4] | PARTS_REAL.STUDENT.versions.warm_vector.found_minus_whole (negated) |
 | `prs-student-versions-warmvector-foundminuswhole-asks` | 54 | PARTS_REAL.STUDENT.versions.warm_vector.found_minus_whole.asks |
 | `prs-student-versions-warmvector-foundminuswhole-questions` | 54 | PARTS_REAL.STUDENT.versions.warm_vector.found_minus_whole.questions |
 | `prs-student-versions-warmvector-foundminuswhole-p` | 1.0e-4 | PARTS_REAL.STUDENT.versions.warm_vector.found_minus_whole.p |
 | `prs-student-versions-warmvector-top10minuswhole-diff` | -8.0 | PARTS_REAL.STUDENT.versions.warm_vector.top10_minus_whole |
 | `prs-student-versions-warmvector-top10minuswhole-ci` | [-19.4, +3.4] | PARTS_REAL.STUDENT.versions.warm_vector.top10_minus_whole |
+| `prs-student-versions-warmvector-top10minuswhole-neg` | +8.0 | PARTS_REAL.STUDENT.versions.warm_vector.top10_minus_whole (negated) |
+| `prs-student-versions-warmvector-top10minuswhole-negci` | [-3.4, +19.4] | PARTS_REAL.STUDENT.versions.warm_vector.top10_minus_whole (negated) |
 | `prs-student-versions-warmvector-top10minuswhole-asks` | 54 | PARTS_REAL.STUDENT.versions.warm_vector.top10_minus_whole.asks |
 | `prs-student-versions-warmvector-top10minuswhole-questions` | 54 | PARTS_REAL.STUDENT.versions.warm_vector.top10_minus_whole.questions |
 | `prs-student-versions-warmvector-top10minuswhole-p` | 0.224 | PARTS_REAL.STUDENT.versions.warm_vector.top10_minus_whole.p |
 | `prs-student-versions-warmvector-first2kminuswhole-diff` | -5.8 | PARTS_REAL.STUDENT.versions.warm_vector.first2k_minus_whole |
 | `prs-student-versions-warmvector-first2kminuswhole-ci` | [-16.6, +4.4] | PARTS_REAL.STUDENT.versions.warm_vector.first2k_minus_whole |
+| `prs-student-versions-warmvector-first2kminuswhole-neg` | +5.8 | PARTS_REAL.STUDENT.versions.warm_vector.first2k_minus_whole (negated) |
+| `prs-student-versions-warmvector-first2kminuswhole-negci` | [-4.4, +16.6] | PARTS_REAL.STUDENT.versions.warm_vector.first2k_minus_whole (negated) |
 | `prs-student-versions-warmvector-first2kminuswhole-asks` | 54 | PARTS_REAL.STUDENT.versions.warm_vector.first2k_minus_whole.asks |
 | `prs-student-versions-warmvector-first2kminuswhole-questions` | 54 | PARTS_REAL.STUDENT.versions.warm_vector.first2k_minus_whole.questions |
 | `prs-student-versions-warmvector-first2kminuswhole-p` | 0.321 | PARTS_REAL.STUDENT.versions.warm_vector.first2k_minus_whole.p |
@@ -8848,16 +8998,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-student-versions-add1bm25-tokens` | 32,357 | PARTS_REAL.STUDENT.versions.add_1_bm25.tokens |
 | `prs-student-versions-add1bm25-foundminuswhole-diff` | -45.8 | PARTS_REAL.STUDENT.versions.add_1_bm25.found_minus_whole |
 | `prs-student-versions-add1bm25-foundminuswhole-ci` | [-59.3, -31.4] | PARTS_REAL.STUDENT.versions.add_1_bm25.found_minus_whole |
+| `prs-student-versions-add1bm25-foundminuswhole-neg` | +45.8 | PARTS_REAL.STUDENT.versions.add_1_bm25.found_minus_whole (negated) |
+| `prs-student-versions-add1bm25-foundminuswhole-negci` | [+31.4, +59.3] | PARTS_REAL.STUDENT.versions.add_1_bm25.found_minus_whole (negated) |
 | `prs-student-versions-add1bm25-foundminuswhole-asks` | 54 | PARTS_REAL.STUDENT.versions.add_1_bm25.found_minus_whole.asks |
 | `prs-student-versions-add1bm25-foundminuswhole-questions` | 54 | PARTS_REAL.STUDENT.versions.add_1_bm25.found_minus_whole.questions |
 | `prs-student-versions-add1bm25-foundminuswhole-p` | 1.0e-4 | PARTS_REAL.STUDENT.versions.add_1_bm25.found_minus_whole.p |
 | `prs-student-versions-add1bm25-top10minuswhole-diff` | -34.2 | PARTS_REAL.STUDENT.versions.add_1_bm25.top10_minus_whole |
 | `prs-student-versions-add1bm25-top10minuswhole-ci` | [-49.0, -19.9] | PARTS_REAL.STUDENT.versions.add_1_bm25.top10_minus_whole |
+| `prs-student-versions-add1bm25-top10minuswhole-neg` | +34.2 | PARTS_REAL.STUDENT.versions.add_1_bm25.top10_minus_whole (negated) |
+| `prs-student-versions-add1bm25-top10minuswhole-negci` | [+19.9, +49.0] | PARTS_REAL.STUDENT.versions.add_1_bm25.top10_minus_whole (negated) |
 | `prs-student-versions-add1bm25-top10minuswhole-asks` | 54 | PARTS_REAL.STUDENT.versions.add_1_bm25.top10_minus_whole.asks |
 | `prs-student-versions-add1bm25-top10minuswhole-questions` | 54 | PARTS_REAL.STUDENT.versions.add_1_bm25.top10_minus_whole.questions |
 | `prs-student-versions-add1bm25-top10minuswhole-p` | 1.0e-4 | PARTS_REAL.STUDENT.versions.add_1_bm25.top10_minus_whole.p |
 | `prs-student-versions-add1bm25-first2kminuswhole-diff` | -38.9 | PARTS_REAL.STUDENT.versions.add_1_bm25.first2k_minus_whole |
 | `prs-student-versions-add1bm25-first2kminuswhole-ci` | [-50.3, -27.5] | PARTS_REAL.STUDENT.versions.add_1_bm25.first2k_minus_whole |
+| `prs-student-versions-add1bm25-first2kminuswhole-neg` | +38.9 | PARTS_REAL.STUDENT.versions.add_1_bm25.first2k_minus_whole (negated) |
+| `prs-student-versions-add1bm25-first2kminuswhole-negci` | [+27.5, +50.3] | PARTS_REAL.STUDENT.versions.add_1_bm25.first2k_minus_whole (negated) |
 | `prs-student-versions-add1bm25-first2kminuswhole-asks` | 54 | PARTS_REAL.STUDENT.versions.add_1_bm25.first2k_minus_whole.asks |
 | `prs-student-versions-add1bm25-first2kminuswhole-questions` | 54 | PARTS_REAL.STUDENT.versions.add_1_bm25.first2k_minus_whole.questions |
 | `prs-student-versions-add1bm25-first2kminuswhole-p` | 1.0e-4 | PARTS_REAL.STUDENT.versions.add_1_bm25.first2k_minus_whole.p |
@@ -8867,16 +9023,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-student-versions-add2rerank-tokens` | 32,330 | PARTS_REAL.STUDENT.versions.add_2_rerank.tokens |
 | `prs-student-versions-add2rerank-foundminuswhole-diff` | -9.1 | PARTS_REAL.STUDENT.versions.add_2_rerank.found_minus_whole |
 | `prs-student-versions-add2rerank-foundminuswhole-ci` | [-16.8, -3.2] | PARTS_REAL.STUDENT.versions.add_2_rerank.found_minus_whole |
+| `prs-student-versions-add2rerank-foundminuswhole-neg` | +9.1 | PARTS_REAL.STUDENT.versions.add_2_rerank.found_minus_whole (negated) |
+| `prs-student-versions-add2rerank-foundminuswhole-negci` | [+3.2, +16.8] | PARTS_REAL.STUDENT.versions.add_2_rerank.found_minus_whole (negated) |
 | `prs-student-versions-add2rerank-foundminuswhole-asks` | 54 | PARTS_REAL.STUDENT.versions.add_2_rerank.found_minus_whole.asks |
 | `prs-student-versions-add2rerank-foundminuswhole-questions` | 54 | PARTS_REAL.STUDENT.versions.add_2_rerank.found_minus_whole.questions |
 | `prs-student-versions-add2rerank-foundminuswhole-p` | 0.013 | PARTS_REAL.STUDENT.versions.add_2_rerank.found_minus_whole.p |
 | `prs-student-versions-add2rerank-top10minuswhole-diff` | -0.9 | PARTS_REAL.STUDENT.versions.add_2_rerank.top10_minus_whole |
 | `prs-student-versions-add2rerank-top10minuswhole-ci` | [-9.6, +8.0] | PARTS_REAL.STUDENT.versions.add_2_rerank.top10_minus_whole |
+| `prs-student-versions-add2rerank-top10minuswhole-neg` | +0.9 | PARTS_REAL.STUDENT.versions.add_2_rerank.top10_minus_whole (negated) |
+| `prs-student-versions-add2rerank-top10minuswhole-negci` | [-8.0, +9.6] | PARTS_REAL.STUDENT.versions.add_2_rerank.top10_minus_whole (negated) |
 | `prs-student-versions-add2rerank-top10minuswhole-asks` | 54 | PARTS_REAL.STUDENT.versions.add_2_rerank.top10_minus_whole.asks |
 | `prs-student-versions-add2rerank-top10minuswhole-questions` | 54 | PARTS_REAL.STUDENT.versions.add_2_rerank.top10_minus_whole.questions |
 | `prs-student-versions-add2rerank-top10minuswhole-p` | 0.924 | PARTS_REAL.STUDENT.versions.add_2_rerank.top10_minus_whole.p |
 | `prs-student-versions-add2rerank-first2kminuswhole-diff` | -4.2 | PARTS_REAL.STUDENT.versions.add_2_rerank.first2k_minus_whole |
 | `prs-student-versions-add2rerank-first2kminuswhole-ci` | [-12.9, +4.4] | PARTS_REAL.STUDENT.versions.add_2_rerank.first2k_minus_whole |
+| `prs-student-versions-add2rerank-first2kminuswhole-neg` | +4.2 | PARTS_REAL.STUDENT.versions.add_2_rerank.first2k_minus_whole (negated) |
+| `prs-student-versions-add2rerank-first2kminuswhole-negci` | [-4.4, +12.9] | PARTS_REAL.STUDENT.versions.add_2_rerank.first2k_minus_whole (negated) |
 | `prs-student-versions-add2rerank-first2kminuswhole-asks` | 54 | PARTS_REAL.STUDENT.versions.add_2_rerank.first2k_minus_whole.asks |
 | `prs-student-versions-add2rerank-first2kminuswhole-questions` | 54 | PARTS_REAL.STUDENT.versions.add_2_rerank.first2k_minus_whole.questions |
 | `prs-student-versions-add2rerank-first2kminuswhole-p` | 0.383 | PARTS_REAL.STUDENT.versions.add_2_rerank.first2k_minus_whole.p |
@@ -8886,16 +9048,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-student-versions-liveloorerank-tokens` | 20,505 | PARTS_REAL.STUDENT.versions.live_loo_rerank.tokens |
 | `prs-student-versions-liveloorerank-foundminuswhole-diff` | -42.4 | PARTS_REAL.STUDENT.versions.live_loo_rerank.found_minus_whole |
 | `prs-student-versions-liveloorerank-foundminuswhole-ci` | [-55.3, -29.6] | PARTS_REAL.STUDENT.versions.live_loo_rerank.found_minus_whole |
+| `prs-student-versions-liveloorerank-foundminuswhole-neg` | +42.4 | PARTS_REAL.STUDENT.versions.live_loo_rerank.found_minus_whole (negated) |
+| `prs-student-versions-liveloorerank-foundminuswhole-negci` | [+29.6, +55.3] | PARTS_REAL.STUDENT.versions.live_loo_rerank.found_minus_whole (negated) |
 | `prs-student-versions-liveloorerank-foundminuswhole-asks` | 54 | PARTS_REAL.STUDENT.versions.live_loo_rerank.found_minus_whole.asks |
 | `prs-student-versions-liveloorerank-foundminuswhole-questions` | 54 | PARTS_REAL.STUDENT.versions.live_loo_rerank.found_minus_whole.questions |
 | `prs-student-versions-liveloorerank-foundminuswhole-p` | 1.0e-4 | PARTS_REAL.STUDENT.versions.live_loo_rerank.found_minus_whole.p |
 | `prs-student-versions-liveloorerank-top10minuswhole-diff` | -35.0 | PARTS_REAL.STUDENT.versions.live_loo_rerank.top10_minus_whole |
 | `prs-student-versions-liveloorerank-top10minuswhole-ci` | [-49.0, -21.1] | PARTS_REAL.STUDENT.versions.live_loo_rerank.top10_minus_whole |
+| `prs-student-versions-liveloorerank-top10minuswhole-neg` | +35.0 | PARTS_REAL.STUDENT.versions.live_loo_rerank.top10_minus_whole (negated) |
+| `prs-student-versions-liveloorerank-top10minuswhole-negci` | [+21.1, +49.0] | PARTS_REAL.STUDENT.versions.live_loo_rerank.top10_minus_whole (negated) |
 | `prs-student-versions-liveloorerank-top10minuswhole-asks` | 54 | PARTS_REAL.STUDENT.versions.live_loo_rerank.top10_minus_whole.asks |
 | `prs-student-versions-liveloorerank-top10minuswhole-questions` | 54 | PARTS_REAL.STUDENT.versions.live_loo_rerank.top10_minus_whole.questions |
 | `prs-student-versions-liveloorerank-top10minuswhole-p` | 1.0e-4 | PARTS_REAL.STUDENT.versions.live_loo_rerank.top10_minus_whole.p |
 | `prs-student-versions-liveloorerank-first2kminuswhole-diff` | -32.3 | PARTS_REAL.STUDENT.versions.live_loo_rerank.first2k_minus_whole |
 | `prs-student-versions-liveloorerank-first2kminuswhole-ci` | [-43.0, -21.9] | PARTS_REAL.STUDENT.versions.live_loo_rerank.first2k_minus_whole |
+| `prs-student-versions-liveloorerank-first2kminuswhole-neg` | +32.3 | PARTS_REAL.STUDENT.versions.live_loo_rerank.first2k_minus_whole (negated) |
+| `prs-student-versions-liveloorerank-first2kminuswhole-negci` | [+21.9, +43.0] | PARTS_REAL.STUDENT.versions.live_loo_rerank.first2k_minus_whole (negated) |
 | `prs-student-versions-liveloorerank-first2kminuswhole-asks` | 54 | PARTS_REAL.STUDENT.versions.live_loo_rerank.first2k_minus_whole.asks |
 | `prs-student-versions-liveloorerank-first2kminuswhole-questions` | 54 | PARTS_REAL.STUDENT.versions.live_loo_rerank.first2k_minus_whole.questions |
 | `prs-student-versions-liveloorerank-first2kminuswhole-p` | 1.0e-4 | PARTS_REAL.STUDENT.versions.live_loo_rerank.first2k_minus_whole.p |
@@ -8905,16 +9073,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-student-versions-liveloorerankfetch-tokens` | 32,114 | PARTS_REAL.STUDENT.versions.live_loo_rerank_fetch.tokens |
 | `prs-student-versions-liveloorerankfetch-foundminuswhole-diff` | -23.7 | PARTS_REAL.STUDENT.versions.live_loo_rerank_fetch.found_minus_whole |
 | `prs-student-versions-liveloorerankfetch-foundminuswhole-ci` | [-36.3, -10.5] | PARTS_REAL.STUDENT.versions.live_loo_rerank_fetch.found_minus_whole |
+| `prs-student-versions-liveloorerankfetch-foundminuswhole-neg` | +23.7 | PARTS_REAL.STUDENT.versions.live_loo_rerank_fetch.found_minus_whole (negated) |
+| `prs-student-versions-liveloorerankfetch-foundminuswhole-negci` | [+10.5, +36.3] | PARTS_REAL.STUDENT.versions.live_loo_rerank_fetch.found_minus_whole (negated) |
 | `prs-student-versions-liveloorerankfetch-foundminuswhole-asks` | 54 | PARTS_REAL.STUDENT.versions.live_loo_rerank_fetch.found_minus_whole.asks |
 | `prs-student-versions-liveloorerankfetch-foundminuswhole-questions` | 54 | PARTS_REAL.STUDENT.versions.live_loo_rerank_fetch.found_minus_whole.questions |
 | `prs-student-versions-liveloorerankfetch-foundminuswhole-p` | 8.0e-4 | PARTS_REAL.STUDENT.versions.live_loo_rerank_fetch.found_minus_whole.p |
 | `prs-student-versions-liveloorerankfetch-top10minuswhole-diff` | -30.7 | PARTS_REAL.STUDENT.versions.live_loo_rerank_fetch.top10_minus_whole |
 | `prs-student-versions-liveloorerankfetch-top10minuswhole-ci` | [-44.4, -17.1] | PARTS_REAL.STUDENT.versions.live_loo_rerank_fetch.top10_minus_whole |
+| `prs-student-versions-liveloorerankfetch-top10minuswhole-neg` | +30.7 | PARTS_REAL.STUDENT.versions.live_loo_rerank_fetch.top10_minus_whole (negated) |
+| `prs-student-versions-liveloorerankfetch-top10minuswhole-negci` | [+17.1, +44.4] | PARTS_REAL.STUDENT.versions.live_loo_rerank_fetch.top10_minus_whole (negated) |
 | `prs-student-versions-liveloorerankfetch-top10minuswhole-asks` | 54 | PARTS_REAL.STUDENT.versions.live_loo_rerank_fetch.top10_minus_whole.asks |
 | `prs-student-versions-liveloorerankfetch-top10minuswhole-questions` | 54 | PARTS_REAL.STUDENT.versions.live_loo_rerank_fetch.top10_minus_whole.questions |
 | `prs-student-versions-liveloorerankfetch-top10minuswhole-p` | 1.0e-4 | PARTS_REAL.STUDENT.versions.live_loo_rerank_fetch.top10_minus_whole.p |
 | `prs-student-versions-liveloorerankfetch-first2kminuswhole-diff` | -26.2 | PARTS_REAL.STUDENT.versions.live_loo_rerank_fetch.first2k_minus_whole |
 | `prs-student-versions-liveloorerankfetch-first2kminuswhole-ci` | [-37.6, -16.1] | PARTS_REAL.STUDENT.versions.live_loo_rerank_fetch.first2k_minus_whole |
+| `prs-student-versions-liveloorerankfetch-first2kminuswhole-neg` | +26.2 | PARTS_REAL.STUDENT.versions.live_loo_rerank_fetch.first2k_minus_whole (negated) |
+| `prs-student-versions-liveloorerankfetch-first2kminuswhole-negci` | [+16.1, +37.6] | PARTS_REAL.STUDENT.versions.live_loo_rerank_fetch.first2k_minus_whole (negated) |
 | `prs-student-versions-liveloorerankfetch-first2kminuswhole-asks` | 54 | PARTS_REAL.STUDENT.versions.live_loo_rerank_fetch.first2k_minus_whole.asks |
 | `prs-student-versions-liveloorerankfetch-first2kminuswhole-questions` | 54 | PARTS_REAL.STUDENT.versions.live_loo_rerank_fetch.first2k_minus_whole.questions |
 | `prs-student-versions-liveloorerankfetch-first2kminuswhole-p` | 2.0e-4 | PARTS_REAL.STUDENT.versions.live_loo_rerank_fetch.first2k_minus_whole.p |
@@ -8924,16 +9098,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-student-versions-baredated-tokens` | 31,957 | PARTS_REAL.STUDENT.versions.bare_dated.tokens |
 | `prs-student-versions-baredated-foundminuswhole-diff` | -13.1 | PARTS_REAL.STUDENT.versions.bare_dated.found_minus_whole |
 | `prs-student-versions-baredated-foundminuswhole-ci` | [-26.7, +0.9] | PARTS_REAL.STUDENT.versions.bare_dated.found_minus_whole |
+| `prs-student-versions-baredated-foundminuswhole-neg` | +13.1 | PARTS_REAL.STUDENT.versions.bare_dated.found_minus_whole (negated) |
+| `prs-student-versions-baredated-foundminuswhole-negci` | [-0.9, +26.7] | PARTS_REAL.STUDENT.versions.bare_dated.found_minus_whole (negated) |
 | `prs-student-versions-baredated-foundminuswhole-asks` | 54 | PARTS_REAL.STUDENT.versions.bare_dated.found_minus_whole.asks |
 | `prs-student-versions-baredated-foundminuswhole-questions` | 54 | PARTS_REAL.STUDENT.versions.bare_dated.found_minus_whole.questions |
 | `prs-student-versions-baredated-foundminuswhole-p` | 0.08 | PARTS_REAL.STUDENT.versions.bare_dated.found_minus_whole.p |
 | `prs-student-versions-baredated-top10minuswhole-diff` | -36.3 | PARTS_REAL.STUDENT.versions.bare_dated.top10_minus_whole |
 | `prs-student-versions-baredated-top10minuswhole-ci` | [-47.7, -24.7] | PARTS_REAL.STUDENT.versions.bare_dated.top10_minus_whole |
+| `prs-student-versions-baredated-top10minuswhole-neg` | +36.3 | PARTS_REAL.STUDENT.versions.bare_dated.top10_minus_whole (negated) |
+| `prs-student-versions-baredated-top10minuswhole-negci` | [+24.7, +47.7] | PARTS_REAL.STUDENT.versions.bare_dated.top10_minus_whole (negated) |
 | `prs-student-versions-baredated-top10minuswhole-asks` | 54 | PARTS_REAL.STUDENT.versions.bare_dated.top10_minus_whole.asks |
 | `prs-student-versions-baredated-top10minuswhole-questions` | 54 | PARTS_REAL.STUDENT.versions.bare_dated.top10_minus_whole.questions |
 | `prs-student-versions-baredated-top10minuswhole-p` | 1.0e-4 | PARTS_REAL.STUDENT.versions.bare_dated.top10_minus_whole.p |
 | `prs-student-versions-baredated-first2kminuswhole-diff` | -13.0 | PARTS_REAL.STUDENT.versions.bare_dated.first2k_minus_whole |
 | `prs-student-versions-baredated-first2kminuswhole-ci` | [-26.9, +0.7] | PARTS_REAL.STUDENT.versions.bare_dated.first2k_minus_whole |
+| `prs-student-versions-baredated-first2kminuswhole-neg` | +13.0 | PARTS_REAL.STUDENT.versions.bare_dated.first2k_minus_whole (negated) |
+| `prs-student-versions-baredated-first2kminuswhole-negci` | [-0.7, +26.9] | PARTS_REAL.STUDENT.versions.bare_dated.first2k_minus_whole (negated) |
 | `prs-student-versions-baredated-first2kminuswhole-asks` | 54 | PARTS_REAL.STUDENT.versions.bare_dated.first2k_minus_whole.asks |
 | `prs-student-versions-baredated-first2kminuswhole-questions` | 54 | PARTS_REAL.STUDENT.versions.bare_dated.first2k_minus_whole.questions |
 | `prs-student-versions-baredated-first2kminuswhole-p` | 0.087 | PARTS_REAL.STUDENT.versions.bare_dated.first2k_minus_whole.p |
@@ -8958,16 +9138,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-demand-versions-warmvector-tokens` | 29,442 | PARTS_REAL.DEMAND.versions.warm_vector.tokens |
 | `prs-demand-versions-warmvector-foundminuswhole-diff` | -10.2 | PARTS_REAL.DEMAND.versions.warm_vector.found_minus_whole |
 | `prs-demand-versions-warmvector-foundminuswhole-ci` | [-20.3, -0.2] | PARTS_REAL.DEMAND.versions.warm_vector.found_minus_whole |
+| `prs-demand-versions-warmvector-foundminuswhole-neg` | +10.2 | PARTS_REAL.DEMAND.versions.warm_vector.found_minus_whole (negated) |
+| `prs-demand-versions-warmvector-foundminuswhole-negci` | [+0.2, +20.3] | PARTS_REAL.DEMAND.versions.warm_vector.found_minus_whole (negated) |
 | `prs-demand-versions-warmvector-foundminuswhole-asks` | 62 | PARTS_REAL.DEMAND.versions.warm_vector.found_minus_whole.asks |
 | `prs-demand-versions-warmvector-foundminuswhole-questions` | 62 | PARTS_REAL.DEMAND.versions.warm_vector.found_minus_whole.questions |
 | `prs-demand-versions-warmvector-foundminuswhole-p` | 0.062 | PARTS_REAL.DEMAND.versions.warm_vector.found_minus_whole.p |
 | `prs-demand-versions-warmvector-top10minuswhole-diff` | +0.1 | PARTS_REAL.DEMAND.versions.warm_vector.top10_minus_whole |
 | `prs-demand-versions-warmvector-top10minuswhole-ci` | [-10.5, +11.5] | PARTS_REAL.DEMAND.versions.warm_vector.top10_minus_whole |
+| `prs-demand-versions-warmvector-top10minuswhole-neg` | -0.1 | PARTS_REAL.DEMAND.versions.warm_vector.top10_minus_whole (negated) |
+| `prs-demand-versions-warmvector-top10minuswhole-negci` | [-11.5, +10.5] | PARTS_REAL.DEMAND.versions.warm_vector.top10_minus_whole (negated) |
 | `prs-demand-versions-warmvector-top10minuswhole-asks` | 62 | PARTS_REAL.DEMAND.versions.warm_vector.top10_minus_whole.asks |
 | `prs-demand-versions-warmvector-top10minuswhole-questions` | 62 | PARTS_REAL.DEMAND.versions.warm_vector.top10_minus_whole.questions |
 | `prs-demand-versions-warmvector-top10minuswhole-p` | 1 | PARTS_REAL.DEMAND.versions.warm_vector.top10_minus_whole.p |
 | `prs-demand-versions-warmvector-first2kminuswhole-diff` | +5.6 | PARTS_REAL.DEMAND.versions.warm_vector.first2k_minus_whole |
 | `prs-demand-versions-warmvector-first2kminuswhole-ci` | [-4.2, +16.1] | PARTS_REAL.DEMAND.versions.warm_vector.first2k_minus_whole |
+| `prs-demand-versions-warmvector-first2kminuswhole-neg` | -5.6 | PARTS_REAL.DEMAND.versions.warm_vector.first2k_minus_whole (negated) |
+| `prs-demand-versions-warmvector-first2kminuswhole-negci` | [-16.1, +4.2] | PARTS_REAL.DEMAND.versions.warm_vector.first2k_minus_whole (negated) |
 | `prs-demand-versions-warmvector-first2kminuswhole-asks` | 62 | PARTS_REAL.DEMAND.versions.warm_vector.first2k_minus_whole.asks |
 | `prs-demand-versions-warmvector-first2kminuswhole-questions` | 62 | PARTS_REAL.DEMAND.versions.warm_vector.first2k_minus_whole.questions |
 | `prs-demand-versions-warmvector-first2kminuswhole-p` | 0.295 | PARTS_REAL.DEMAND.versions.warm_vector.first2k_minus_whole.p |
@@ -8977,16 +9163,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-demand-versions-add1bm25-tokens` | 29,476 | PARTS_REAL.DEMAND.versions.add_1_bm25.tokens |
 | `prs-demand-versions-add1bm25-foundminuswhole-diff` | -30.4 | PARTS_REAL.DEMAND.versions.add_1_bm25.found_minus_whole |
 | `prs-demand-versions-add1bm25-foundminuswhole-ci` | [-40.3, -20.9] | PARTS_REAL.DEMAND.versions.add_1_bm25.found_minus_whole |
+| `prs-demand-versions-add1bm25-foundminuswhole-neg` | +30.4 | PARTS_REAL.DEMAND.versions.add_1_bm25.found_minus_whole (negated) |
+| `prs-demand-versions-add1bm25-foundminuswhole-negci` | [+20.9, +40.3] | PARTS_REAL.DEMAND.versions.add_1_bm25.found_minus_whole (negated) |
 | `prs-demand-versions-add1bm25-foundminuswhole-asks` | 62 | PARTS_REAL.DEMAND.versions.add_1_bm25.found_minus_whole.asks |
 | `prs-demand-versions-add1bm25-foundminuswhole-questions` | 62 | PARTS_REAL.DEMAND.versions.add_1_bm25.found_minus_whole.questions |
 | `prs-demand-versions-add1bm25-foundminuswhole-p` | 1.0e-4 | PARTS_REAL.DEMAND.versions.add_1_bm25.found_minus_whole.p |
 | `prs-demand-versions-add1bm25-top10minuswhole-diff` | -9.2 | PARTS_REAL.DEMAND.versions.add_1_bm25.top10_minus_whole |
 | `prs-demand-versions-add1bm25-top10minuswhole-ci` | [-20.8, +2.3] | PARTS_REAL.DEMAND.versions.add_1_bm25.top10_minus_whole |
+| `prs-demand-versions-add1bm25-top10minuswhole-neg` | +9.2 | PARTS_REAL.DEMAND.versions.add_1_bm25.top10_minus_whole (negated) |
+| `prs-demand-versions-add1bm25-top10minuswhole-negci` | [-2.3, +20.8] | PARTS_REAL.DEMAND.versions.add_1_bm25.top10_minus_whole (negated) |
 | `prs-demand-versions-add1bm25-top10minuswhole-asks` | 62 | PARTS_REAL.DEMAND.versions.add_1_bm25.top10_minus_whole.asks |
 | `prs-demand-versions-add1bm25-top10minuswhole-questions` | 62 | PARTS_REAL.DEMAND.versions.add_1_bm25.top10_minus_whole.questions |
 | `prs-demand-versions-add1bm25-top10minuswhole-p` | 0.134 | PARTS_REAL.DEMAND.versions.add_1_bm25.top10_minus_whole.p |
 | `prs-demand-versions-add1bm25-first2kminuswhole-diff` | -22.9 | PARTS_REAL.DEMAND.versions.add_1_bm25.first2k_minus_whole |
 | `prs-demand-versions-add1bm25-first2kminuswhole-ci` | [-34.7, -10.7] | PARTS_REAL.DEMAND.versions.add_1_bm25.first2k_minus_whole |
+| `prs-demand-versions-add1bm25-first2kminuswhole-neg` | +22.9 | PARTS_REAL.DEMAND.versions.add_1_bm25.first2k_minus_whole (negated) |
+| `prs-demand-versions-add1bm25-first2kminuswhole-negci` | [+10.7, +34.7] | PARTS_REAL.DEMAND.versions.add_1_bm25.first2k_minus_whole (negated) |
 | `prs-demand-versions-add1bm25-first2kminuswhole-asks` | 62 | PARTS_REAL.DEMAND.versions.add_1_bm25.first2k_minus_whole.asks |
 | `prs-demand-versions-add1bm25-first2kminuswhole-questions` | 62 | PARTS_REAL.DEMAND.versions.add_1_bm25.first2k_minus_whole.questions |
 | `prs-demand-versions-add1bm25-first2kminuswhole-p` | 4.0e-4 | PARTS_REAL.DEMAND.versions.add_1_bm25.first2k_minus_whole.p |
@@ -8996,16 +9188,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-demand-versions-add2rerank-tokens` | 29,419 | PARTS_REAL.DEMAND.versions.add_2_rerank.tokens |
 | `prs-demand-versions-add2rerank-foundminuswhole-diff` | +1.3 | PARTS_REAL.DEMAND.versions.add_2_rerank.found_minus_whole |
 | `prs-demand-versions-add2rerank-foundminuswhole-ci` | [-1.8, +5.3] | PARTS_REAL.DEMAND.versions.add_2_rerank.found_minus_whole |
+| `prs-demand-versions-add2rerank-foundminuswhole-neg` | -1.3 | PARTS_REAL.DEMAND.versions.add_2_rerank.found_minus_whole (negated) |
+| `prs-demand-versions-add2rerank-foundminuswhole-negci` | [-5.3, +1.8] | PARTS_REAL.DEMAND.versions.add_2_rerank.found_minus_whole (negated) |
 | `prs-demand-versions-add2rerank-foundminuswhole-asks` | 62 | PARTS_REAL.DEMAND.versions.add_2_rerank.found_minus_whole.asks |
 | `prs-demand-versions-add2rerank-foundminuswhole-questions` | 62 | PARTS_REAL.DEMAND.versions.add_2_rerank.found_minus_whole.questions |
 | `prs-demand-versions-add2rerank-foundminuswhole-p` | 0.681 | PARTS_REAL.DEMAND.versions.add_2_rerank.found_minus_whole.p |
 | `prs-demand-versions-add2rerank-top10minuswhole-diff` | +5.9 | PARTS_REAL.DEMAND.versions.add_2_rerank.top10_minus_whole |
 | `prs-demand-versions-add2rerank-top10minuswhole-ci` | [-1.3, +14.1] | PARTS_REAL.DEMAND.versions.add_2_rerank.top10_minus_whole |
+| `prs-demand-versions-add2rerank-top10minuswhole-neg` | -5.9 | PARTS_REAL.DEMAND.versions.add_2_rerank.top10_minus_whole (negated) |
+| `prs-demand-versions-add2rerank-top10minuswhole-negci` | [-14.1, +1.3] | PARTS_REAL.DEMAND.versions.add_2_rerank.top10_minus_whole (negated) |
 | `prs-demand-versions-add2rerank-top10minuswhole-asks` | 62 | PARTS_REAL.DEMAND.versions.add_2_rerank.top10_minus_whole.asks |
 | `prs-demand-versions-add2rerank-top10minuswhole-questions` | 62 | PARTS_REAL.DEMAND.versions.add_2_rerank.top10_minus_whole.questions |
 | `prs-demand-versions-add2rerank-top10minuswhole-p` | 0.142 | PARTS_REAL.DEMAND.versions.add_2_rerank.top10_minus_whole.p |
 | `prs-demand-versions-add2rerank-first2kminuswhole-diff` | +7.1 | PARTS_REAL.DEMAND.versions.add_2_rerank.first2k_minus_whole |
 | `prs-demand-versions-add2rerank-first2kminuswhole-ci` | [-1.2, +15.9] | PARTS_REAL.DEMAND.versions.add_2_rerank.first2k_minus_whole |
+| `prs-demand-versions-add2rerank-first2kminuswhole-neg` | -7.1 | PARTS_REAL.DEMAND.versions.add_2_rerank.first2k_minus_whole (negated) |
+| `prs-demand-versions-add2rerank-first2kminuswhole-negci` | [-15.9, +1.2] | PARTS_REAL.DEMAND.versions.add_2_rerank.first2k_minus_whole (negated) |
 | `prs-demand-versions-add2rerank-first2kminuswhole-asks` | 62 | PARTS_REAL.DEMAND.versions.add_2_rerank.first2k_minus_whole.asks |
 | `prs-demand-versions-add2rerank-first2kminuswhole-questions` | 62 | PARTS_REAL.DEMAND.versions.add_2_rerank.first2k_minus_whole.questions |
 | `prs-demand-versions-add2rerank-first2kminuswhole-p` | 0.114 | PARTS_REAL.DEMAND.versions.add_2_rerank.first2k_minus_whole.p |
@@ -9015,16 +9213,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-demand-versions-liveloorerank-tokens` | 21,354 | PARTS_REAL.DEMAND.versions.live_loo_rerank.tokens |
 | `prs-demand-versions-liveloorerank-foundminuswhole-diff` | -48.1 | PARTS_REAL.DEMAND.versions.live_loo_rerank.found_minus_whole |
 | `prs-demand-versions-liveloorerank-foundminuswhole-ci` | [-59.3, -35.6] | PARTS_REAL.DEMAND.versions.live_loo_rerank.found_minus_whole |
+| `prs-demand-versions-liveloorerank-foundminuswhole-neg` | +48.1 | PARTS_REAL.DEMAND.versions.live_loo_rerank.found_minus_whole (negated) |
+| `prs-demand-versions-liveloorerank-foundminuswhole-negci` | [+35.6, +59.3] | PARTS_REAL.DEMAND.versions.live_loo_rerank.found_minus_whole (negated) |
 | `prs-demand-versions-liveloorerank-foundminuswhole-asks` | 62 | PARTS_REAL.DEMAND.versions.live_loo_rerank.found_minus_whole.asks |
 | `prs-demand-versions-liveloorerank-foundminuswhole-questions` | 62 | PARTS_REAL.DEMAND.versions.live_loo_rerank.found_minus_whole.questions |
 | `prs-demand-versions-liveloorerank-foundminuswhole-p` | 1.0e-4 | PARTS_REAL.DEMAND.versions.live_loo_rerank.found_minus_whole.p |
 | `prs-demand-versions-liveloorerank-top10minuswhole-diff` | -33.7 | PARTS_REAL.DEMAND.versions.live_loo_rerank.top10_minus_whole |
 | `prs-demand-versions-liveloorerank-top10minuswhole-ci` | [-44.6, -23.2] | PARTS_REAL.DEMAND.versions.live_loo_rerank.top10_minus_whole |
+| `prs-demand-versions-liveloorerank-top10minuswhole-neg` | +33.7 | PARTS_REAL.DEMAND.versions.live_loo_rerank.top10_minus_whole (negated) |
+| `prs-demand-versions-liveloorerank-top10minuswhole-negci` | [+23.2, +44.6] | PARTS_REAL.DEMAND.versions.live_loo_rerank.top10_minus_whole (negated) |
 | `prs-demand-versions-liveloorerank-top10minuswhole-asks` | 62 | PARTS_REAL.DEMAND.versions.live_loo_rerank.top10_minus_whole.asks |
 | `prs-demand-versions-liveloorerank-top10minuswhole-questions` | 62 | PARTS_REAL.DEMAND.versions.live_loo_rerank.top10_minus_whole.questions |
 | `prs-demand-versions-liveloorerank-top10minuswhole-p` | 1.0e-4 | PARTS_REAL.DEMAND.versions.live_loo_rerank.top10_minus_whole.p |
 | `prs-demand-versions-liveloorerank-first2kminuswhole-diff` | -15.4 | PARTS_REAL.DEMAND.versions.live_loo_rerank.first2k_minus_whole |
 | `prs-demand-versions-liveloorerank-first2kminuswhole-ci` | [-28.5, -1.9] | PARTS_REAL.DEMAND.versions.live_loo_rerank.first2k_minus_whole |
+| `prs-demand-versions-liveloorerank-first2kminuswhole-neg` | +15.4 | PARTS_REAL.DEMAND.versions.live_loo_rerank.first2k_minus_whole (negated) |
+| `prs-demand-versions-liveloorerank-first2kminuswhole-negci` | [+1.9, +28.5] | PARTS_REAL.DEMAND.versions.live_loo_rerank.first2k_minus_whole (negated) |
 | `prs-demand-versions-liveloorerank-first2kminuswhole-asks` | 62 | PARTS_REAL.DEMAND.versions.live_loo_rerank.first2k_minus_whole.asks |
 | `prs-demand-versions-liveloorerank-first2kminuswhole-questions` | 62 | PARTS_REAL.DEMAND.versions.live_loo_rerank.first2k_minus_whole.questions |
 | `prs-demand-versions-liveloorerank-first2kminuswhole-p` | 0.028 | PARTS_REAL.DEMAND.versions.live_loo_rerank.first2k_minus_whole.p |
@@ -9034,16 +9238,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-demand-versions-liveloorerankfetch-tokens` | 29,310 | PARTS_REAL.DEMAND.versions.live_loo_rerank_fetch.tokens |
 | `prs-demand-versions-liveloorerankfetch-foundminuswhole-diff` | -32.2 | PARTS_REAL.DEMAND.versions.live_loo_rerank_fetch.found_minus_whole |
 | `prs-demand-versions-liveloorerankfetch-foundminuswhole-ci` | [-42.8, -21.9] | PARTS_REAL.DEMAND.versions.live_loo_rerank_fetch.found_minus_whole |
+| `prs-demand-versions-liveloorerankfetch-foundminuswhole-neg` | +32.2 | PARTS_REAL.DEMAND.versions.live_loo_rerank_fetch.found_minus_whole (negated) |
+| `prs-demand-versions-liveloorerankfetch-foundminuswhole-negci` | [+21.9, +42.8] | PARTS_REAL.DEMAND.versions.live_loo_rerank_fetch.found_minus_whole (negated) |
 | `prs-demand-versions-liveloorerankfetch-foundminuswhole-asks` | 62 | PARTS_REAL.DEMAND.versions.live_loo_rerank_fetch.found_minus_whole.asks |
 | `prs-demand-versions-liveloorerankfetch-foundminuswhole-questions` | 62 | PARTS_REAL.DEMAND.versions.live_loo_rerank_fetch.found_minus_whole.questions |
 | `prs-demand-versions-liveloorerankfetch-foundminuswhole-p` | 1.0e-4 | PARTS_REAL.DEMAND.versions.live_loo_rerank_fetch.found_minus_whole.p |
 | `prs-demand-versions-liveloorerankfetch-top10minuswhole-diff` | -21.6 | PARTS_REAL.DEMAND.versions.live_loo_rerank_fetch.top10_minus_whole |
 | `prs-demand-versions-liveloorerankfetch-top10minuswhole-ci` | [-33.1, -9.8] | PARTS_REAL.DEMAND.versions.live_loo_rerank_fetch.top10_minus_whole |
+| `prs-demand-versions-liveloorerankfetch-top10minuswhole-neg` | +21.6 | PARTS_REAL.DEMAND.versions.live_loo_rerank_fetch.top10_minus_whole (negated) |
+| `prs-demand-versions-liveloorerankfetch-top10minuswhole-negci` | [+9.8, +33.1] | PARTS_REAL.DEMAND.versions.live_loo_rerank_fetch.top10_minus_whole (negated) |
 | `prs-demand-versions-liveloorerankfetch-top10minuswhole-asks` | 62 | PARTS_REAL.DEMAND.versions.live_loo_rerank_fetch.top10_minus_whole.asks |
 | `prs-demand-versions-liveloorerankfetch-top10minuswhole-questions` | 62 | PARTS_REAL.DEMAND.versions.live_loo_rerank_fetch.top10_minus_whole.questions |
 | `prs-demand-versions-liveloorerankfetch-top10minuswhole-p` | 9.0e-4 | PARTS_REAL.DEMAND.versions.live_loo_rerank_fetch.top10_minus_whole.p |
 | `prs-demand-versions-liveloorerankfetch-first2kminuswhole-diff` | -8.1 | PARTS_REAL.DEMAND.versions.live_loo_rerank_fetch.first2k_minus_whole |
 | `prs-demand-versions-liveloorerankfetch-first2kminuswhole-ci` | [-21.5, +5.1] | PARTS_REAL.DEMAND.versions.live_loo_rerank_fetch.first2k_minus_whole |
+| `prs-demand-versions-liveloorerankfetch-first2kminuswhole-neg` | +8.1 | PARTS_REAL.DEMAND.versions.live_loo_rerank_fetch.first2k_minus_whole (negated) |
+| `prs-demand-versions-liveloorerankfetch-first2kminuswhole-negci` | [-5.1, +21.5] | PARTS_REAL.DEMAND.versions.live_loo_rerank_fetch.first2k_minus_whole (negated) |
 | `prs-demand-versions-liveloorerankfetch-first2kminuswhole-asks` | 62 | PARTS_REAL.DEMAND.versions.live_loo_rerank_fetch.first2k_minus_whole.asks |
 | `prs-demand-versions-liveloorerankfetch-first2kminuswhole-questions` | 62 | PARTS_REAL.DEMAND.versions.live_loo_rerank_fetch.first2k_minus_whole.questions |
 | `prs-demand-versions-liveloorerankfetch-first2kminuswhole-p` | 0.249 | PARTS_REAL.DEMAND.versions.live_loo_rerank_fetch.first2k_minus_whole.p |
@@ -9053,16 +9263,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-demand-versions-baredated-tokens` | 29,199 | PARTS_REAL.DEMAND.versions.bare_dated.tokens |
 | `prs-demand-versions-baredated-foundminuswhole-diff` | -19.0 | PARTS_REAL.DEMAND.versions.bare_dated.found_minus_whole |
 | `prs-demand-versions-baredated-foundminuswhole-ci` | [-30.1, -8.3] | PARTS_REAL.DEMAND.versions.bare_dated.found_minus_whole |
+| `prs-demand-versions-baredated-foundminuswhole-neg` | +19.0 | PARTS_REAL.DEMAND.versions.bare_dated.found_minus_whole (negated) |
+| `prs-demand-versions-baredated-foundminuswhole-negci` | [+8.3, +30.1] | PARTS_REAL.DEMAND.versions.bare_dated.found_minus_whole (negated) |
 | `prs-demand-versions-baredated-foundminuswhole-asks` | 62 | PARTS_REAL.DEMAND.versions.bare_dated.found_minus_whole.asks |
 | `prs-demand-versions-baredated-foundminuswhole-questions` | 62 | PARTS_REAL.DEMAND.versions.bare_dated.found_minus_whole.questions |
 | `prs-demand-versions-baredated-foundminuswhole-p` | 8.0e-4 | PARTS_REAL.DEMAND.versions.bare_dated.found_minus_whole.p |
 | `prs-demand-versions-baredated-top10minuswhole-diff` | -20.2 | PARTS_REAL.DEMAND.versions.bare_dated.top10_minus_whole |
 | `prs-demand-versions-baredated-top10minuswhole-ci` | [-30.8, -10.3] | PARTS_REAL.DEMAND.versions.bare_dated.top10_minus_whole |
+| `prs-demand-versions-baredated-top10minuswhole-neg` | +20.2 | PARTS_REAL.DEMAND.versions.bare_dated.top10_minus_whole (negated) |
+| `prs-demand-versions-baredated-top10minuswhole-negci` | [+10.3, +30.8] | PARTS_REAL.DEMAND.versions.bare_dated.top10_minus_whole (negated) |
 | `prs-demand-versions-baredated-top10minuswhole-asks` | 62 | PARTS_REAL.DEMAND.versions.bare_dated.top10_minus_whole.asks |
 | `prs-demand-versions-baredated-top10minuswhole-questions` | 62 | PARTS_REAL.DEMAND.versions.bare_dated.top10_minus_whole.questions |
 | `prs-demand-versions-baredated-top10minuswhole-p` | 3.0e-4 | PARTS_REAL.DEMAND.versions.bare_dated.top10_minus_whole.p |
 | `prs-demand-versions-baredated-first2kminuswhole-diff` | -9.3 | PARTS_REAL.DEMAND.versions.bare_dated.first2k_minus_whole |
 | `prs-demand-versions-baredated-first2kminuswhole-ci` | [-20.7, +1.5] | PARTS_REAL.DEMAND.versions.bare_dated.first2k_minus_whole |
+| `prs-demand-versions-baredated-first2kminuswhole-neg` | +9.3 | PARTS_REAL.DEMAND.versions.bare_dated.first2k_minus_whole (negated) |
+| `prs-demand-versions-baredated-first2kminuswhole-negci` | [-1.5, +20.7] | PARTS_REAL.DEMAND.versions.bare_dated.first2k_minus_whole (negated) |
 | `prs-demand-versions-baredated-first2kminuswhole-asks` | 62 | PARTS_REAL.DEMAND.versions.bare_dated.first2k_minus_whole.asks |
 | `prs-demand-versions-baredated-first2kminuswhole-questions` | 62 | PARTS_REAL.DEMAND.versions.bare_dated.first2k_minus_whole.questions |
 | `prs-demand-versions-baredated-first2kminuswhole-p` | 0.108 | PARTS_REAL.DEMAND.versions.bare_dated.first2k_minus_whole.p |
@@ -9087,16 +9303,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-story-versions-warmvector-tokens` | 31,517 | PARTS_REAL.STORY.versions.warm_vector.tokens |
 | `prs-story-versions-warmvector-foundminuswhole-diff` | -13.0 | PARTS_REAL.STORY.versions.warm_vector.found_minus_whole |
 | `prs-story-versions-warmvector-foundminuswhole-ci` | [-21.4, -5.9] | PARTS_REAL.STORY.versions.warm_vector.found_minus_whole |
+| `prs-story-versions-warmvector-foundminuswhole-neg` | +13.0 | PARTS_REAL.STORY.versions.warm_vector.found_minus_whole (negated) |
+| `prs-story-versions-warmvector-foundminuswhole-negci` | [+5.9, +21.4] | PARTS_REAL.STORY.versions.warm_vector.found_minus_whole (negated) |
 | `prs-story-versions-warmvector-foundminuswhole-asks` | 65 | PARTS_REAL.STORY.versions.warm_vector.found_minus_whole.asks |
 | `prs-story-versions-warmvector-foundminuswhole-questions` | 65 | PARTS_REAL.STORY.versions.warm_vector.found_minus_whole.questions |
 | `prs-story-versions-warmvector-foundminuswhole-p` | 0.001 | PARTS_REAL.STORY.versions.warm_vector.found_minus_whole.p |
 | `prs-story-versions-warmvector-top10minuswhole-diff` | +8.4 | PARTS_REAL.STORY.versions.warm_vector.top10_minus_whole |
 | `prs-story-versions-warmvector-top10minuswhole-ci` | [-2.7, +19.2] | PARTS_REAL.STORY.versions.warm_vector.top10_minus_whole |
+| `prs-story-versions-warmvector-top10minuswhole-neg` | -8.4 | PARTS_REAL.STORY.versions.warm_vector.top10_minus_whole (negated) |
+| `prs-story-versions-warmvector-top10minuswhole-negci` | [-19.2, +2.7] | PARTS_REAL.STORY.versions.warm_vector.top10_minus_whole (negated) |
 | `prs-story-versions-warmvector-top10minuswhole-asks` | 65 | PARTS_REAL.STORY.versions.warm_vector.top10_minus_whole.asks |
 | `prs-story-versions-warmvector-top10minuswhole-questions` | 65 | PARTS_REAL.STORY.versions.warm_vector.top10_minus_whole.questions |
 | `prs-story-versions-warmvector-top10minuswhole-p` | 0.134 | PARTS_REAL.STORY.versions.warm_vector.top10_minus_whole.p |
 | `prs-story-versions-warmvector-first2kminuswhole-diff` | -8.3 | PARTS_REAL.STORY.versions.warm_vector.first2k_minus_whole |
 | `prs-story-versions-warmvector-first2kminuswhole-ci` | [-16.2, -1.3] | PARTS_REAL.STORY.versions.warm_vector.first2k_minus_whole |
+| `prs-story-versions-warmvector-first2kminuswhole-neg` | +8.3 | PARTS_REAL.STORY.versions.warm_vector.first2k_minus_whole (negated) |
+| `prs-story-versions-warmvector-first2kminuswhole-negci` | [+1.3, +16.2] | PARTS_REAL.STORY.versions.warm_vector.first2k_minus_whole (negated) |
 | `prs-story-versions-warmvector-first2kminuswhole-asks` | 65 | PARTS_REAL.STORY.versions.warm_vector.first2k_minus_whole.asks |
 | `prs-story-versions-warmvector-first2kminuswhole-questions` | 65 | PARTS_REAL.STORY.versions.warm_vector.first2k_minus_whole.questions |
 | `prs-story-versions-warmvector-first2kminuswhole-p` | 0.033 | PARTS_REAL.STORY.versions.warm_vector.first2k_minus_whole.p |
@@ -9106,16 +9328,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-story-versions-add1bm25-tokens` | 31,541 | PARTS_REAL.STORY.versions.add_1_bm25.tokens |
 | `prs-story-versions-add1bm25-foundminuswhole-diff` | -21.1 | PARTS_REAL.STORY.versions.add_1_bm25.found_minus_whole |
 | `prs-story-versions-add1bm25-foundminuswhole-ci` | [-30.4, -11.9] | PARTS_REAL.STORY.versions.add_1_bm25.found_minus_whole |
+| `prs-story-versions-add1bm25-foundminuswhole-neg` | +21.1 | PARTS_REAL.STORY.versions.add_1_bm25.found_minus_whole (negated) |
+| `prs-story-versions-add1bm25-foundminuswhole-negci` | [+11.9, +30.4] | PARTS_REAL.STORY.versions.add_1_bm25.found_minus_whole (negated) |
 | `prs-story-versions-add1bm25-foundminuswhole-asks` | 65 | PARTS_REAL.STORY.versions.add_1_bm25.found_minus_whole.asks |
 | `prs-story-versions-add1bm25-foundminuswhole-questions` | 65 | PARTS_REAL.STORY.versions.add_1_bm25.found_minus_whole.questions |
 | `prs-story-versions-add1bm25-foundminuswhole-p` | 1.0e-4 | PARTS_REAL.STORY.versions.add_1_bm25.found_minus_whole.p |
 | `prs-story-versions-add1bm25-top10minuswhole-diff` | -15.1 | PARTS_REAL.STORY.versions.add_1_bm25.top10_minus_whole |
 | `prs-story-versions-add1bm25-top10minuswhole-ci` | [-29.8, -1.5] | PARTS_REAL.STORY.versions.add_1_bm25.top10_minus_whole |
+| `prs-story-versions-add1bm25-top10minuswhole-neg` | +15.1 | PARTS_REAL.STORY.versions.add_1_bm25.top10_minus_whole (negated) |
+| `prs-story-versions-add1bm25-top10minuswhole-negci` | [+1.5, +29.8] | PARTS_REAL.STORY.versions.add_1_bm25.top10_minus_whole (negated) |
 | `prs-story-versions-add1bm25-top10minuswhole-asks` | 65 | PARTS_REAL.STORY.versions.add_1_bm25.top10_minus_whole.asks |
 | `prs-story-versions-add1bm25-top10minuswhole-questions` | 65 | PARTS_REAL.STORY.versions.add_1_bm25.top10_minus_whole.questions |
 | `prs-story-versions-add1bm25-top10minuswhole-p` | 0.037 | PARTS_REAL.STORY.versions.add_1_bm25.top10_minus_whole.p |
 | `prs-story-versions-add1bm25-first2kminuswhole-diff` | -36.4 | PARTS_REAL.STORY.versions.add_1_bm25.first2k_minus_whole |
 | `prs-story-versions-add1bm25-first2kminuswhole-ci` | [-48.1, -24.7] | PARTS_REAL.STORY.versions.add_1_bm25.first2k_minus_whole |
+| `prs-story-versions-add1bm25-first2kminuswhole-neg` | +36.4 | PARTS_REAL.STORY.versions.add_1_bm25.first2k_minus_whole (negated) |
+| `prs-story-versions-add1bm25-first2kminuswhole-negci` | [+24.7, +48.1] | PARTS_REAL.STORY.versions.add_1_bm25.first2k_minus_whole (negated) |
 | `prs-story-versions-add1bm25-first2kminuswhole-asks` | 65 | PARTS_REAL.STORY.versions.add_1_bm25.first2k_minus_whole.asks |
 | `prs-story-versions-add1bm25-first2kminuswhole-questions` | 65 | PARTS_REAL.STORY.versions.add_1_bm25.first2k_minus_whole.questions |
 | `prs-story-versions-add1bm25-first2kminuswhole-p` | 1.0e-4 | PARTS_REAL.STORY.versions.add_1_bm25.first2k_minus_whole.p |
@@ -9125,16 +9353,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-story-versions-add2rerank-tokens` | 31,499 | PARTS_REAL.STORY.versions.add_2_rerank.tokens |
 | `prs-story-versions-add2rerank-foundminuswhole-diff` | -4.5 | PARTS_REAL.STORY.versions.add_2_rerank.found_minus_whole |
 | `prs-story-versions-add2rerank-foundminuswhole-ci` | [-9.5, -0.9] | PARTS_REAL.STORY.versions.add_2_rerank.found_minus_whole |
+| `prs-story-versions-add2rerank-foundminuswhole-neg` | +4.5 | PARTS_REAL.STORY.versions.add_2_rerank.found_minus_whole (negated) |
+| `prs-story-versions-add2rerank-foundminuswhole-negci` | [+0.9, +9.5] | PARTS_REAL.STORY.versions.add_2_rerank.found_minus_whole (negated) |
 | `prs-story-versions-add2rerank-foundminuswhole-asks` | 65 | PARTS_REAL.STORY.versions.add_2_rerank.found_minus_whole.asks |
 | `prs-story-versions-add2rerank-foundminuswhole-questions` | 65 | PARTS_REAL.STORY.versions.add_2_rerank.found_minus_whole.questions |
 | `prs-story-versions-add2rerank-foundminuswhole-p` | 0.061 | PARTS_REAL.STORY.versions.add_2_rerank.found_minus_whole.p |
 | `prs-story-versions-add2rerank-top10minuswhole-diff` | +13.7 | PARTS_REAL.STORY.versions.add_2_rerank.top10_minus_whole |
 | `prs-story-versions-add2rerank-top10minuswhole-ci` | [+4.2, +23.6] | PARTS_REAL.STORY.versions.add_2_rerank.top10_minus_whole |
+| `prs-story-versions-add2rerank-top10minuswhole-neg` | -13.7 | PARTS_REAL.STORY.versions.add_2_rerank.top10_minus_whole (negated) |
+| `prs-story-versions-add2rerank-top10minuswhole-negci` | [-23.6, -4.2] | PARTS_REAL.STORY.versions.add_2_rerank.top10_minus_whole (negated) |
 | `prs-story-versions-add2rerank-top10minuswhole-asks` | 65 | PARTS_REAL.STORY.versions.add_2_rerank.top10_minus_whole.asks |
 | `prs-story-versions-add2rerank-top10minuswhole-questions` | 65 | PARTS_REAL.STORY.versions.add_2_rerank.top10_minus_whole.questions |
 | `prs-story-versions-add2rerank-top10minuswhole-p` | 0.008 | PARTS_REAL.STORY.versions.add_2_rerank.top10_minus_whole.p |
 | `prs-story-versions-add2rerank-first2kminuswhole-diff` | -6.0 | PARTS_REAL.STORY.versions.add_2_rerank.first2k_minus_whole |
 | `prs-story-versions-add2rerank-first2kminuswhole-ci` | [-13.8, +1.4] | PARTS_REAL.STORY.versions.add_2_rerank.first2k_minus_whole |
+| `prs-story-versions-add2rerank-first2kminuswhole-neg` | +6.0 | PARTS_REAL.STORY.versions.add_2_rerank.first2k_minus_whole (negated) |
+| `prs-story-versions-add2rerank-first2kminuswhole-negci` | [-1.4, +13.8] | PARTS_REAL.STORY.versions.add_2_rerank.first2k_minus_whole (negated) |
 | `prs-story-versions-add2rerank-first2kminuswhole-asks` | 65 | PARTS_REAL.STORY.versions.add_2_rerank.first2k_minus_whole.asks |
 | `prs-story-versions-add2rerank-first2kminuswhole-questions` | 65 | PARTS_REAL.STORY.versions.add_2_rerank.first2k_minus_whole.questions |
 | `prs-story-versions-add2rerank-first2kminuswhole-p` | 0.132 | PARTS_REAL.STORY.versions.add_2_rerank.first2k_minus_whole.p |
@@ -9144,16 +9378,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-story-versions-liveloorerank-tokens` | 29,898 | PARTS_REAL.STORY.versions.live_loo_rerank.tokens |
 | `prs-story-versions-liveloorerank-foundminuswhole-diff` | -15.8 | PARTS_REAL.STORY.versions.live_loo_rerank.found_minus_whole |
 | `prs-story-versions-liveloorerank-foundminuswhole-ci` | [-23.7, -8.5] | PARTS_REAL.STORY.versions.live_loo_rerank.found_minus_whole |
+| `prs-story-versions-liveloorerank-foundminuswhole-neg` | +15.8 | PARTS_REAL.STORY.versions.live_loo_rerank.found_minus_whole (negated) |
+| `prs-story-versions-liveloorerank-foundminuswhole-negci` | [+8.5, +23.7] | PARTS_REAL.STORY.versions.live_loo_rerank.found_minus_whole (negated) |
 | `prs-story-versions-liveloorerank-foundminuswhole-asks` | 65 | PARTS_REAL.STORY.versions.live_loo_rerank.found_minus_whole.asks |
 | `prs-story-versions-liveloorerank-foundminuswhole-questions` | 65 | PARTS_REAL.STORY.versions.live_loo_rerank.found_minus_whole.questions |
 | `prs-story-versions-liveloorerank-foundminuswhole-p` | 1.0e-4 | PARTS_REAL.STORY.versions.live_loo_rerank.found_minus_whole.p |
 | `prs-story-versions-liveloorerank-top10minuswhole-diff` | -17.0 | PARTS_REAL.STORY.versions.live_loo_rerank.top10_minus_whole |
 | `prs-story-versions-liveloorerank-top10minuswhole-ci` | [-30.5, -4.6] | PARTS_REAL.STORY.versions.live_loo_rerank.top10_minus_whole |
+| `prs-story-versions-liveloorerank-top10minuswhole-neg` | +17.0 | PARTS_REAL.STORY.versions.live_loo_rerank.top10_minus_whole (negated) |
+| `prs-story-versions-liveloorerank-top10minuswhole-negci` | [+4.6, +30.5] | PARTS_REAL.STORY.versions.live_loo_rerank.top10_minus_whole (negated) |
 | `prs-story-versions-liveloorerank-top10minuswhole-asks` | 65 | PARTS_REAL.STORY.versions.live_loo_rerank.top10_minus_whole.asks |
 | `prs-story-versions-liveloorerank-top10minuswhole-questions` | 65 | PARTS_REAL.STORY.versions.live_loo_rerank.top10_minus_whole.questions |
 | `prs-story-versions-liveloorerank-top10minuswhole-p` | 0.012 | PARTS_REAL.STORY.versions.live_loo_rerank.top10_minus_whole.p |
 | `prs-story-versions-liveloorerank-first2kminuswhole-diff` | -26.1 | PARTS_REAL.STORY.versions.live_loo_rerank.first2k_minus_whole |
 | `prs-story-versions-liveloorerank-first2kminuswhole-ci` | [-38.5, -13.6] | PARTS_REAL.STORY.versions.live_loo_rerank.first2k_minus_whole |
+| `prs-story-versions-liveloorerank-first2kminuswhole-neg` | +26.1 | PARTS_REAL.STORY.versions.live_loo_rerank.first2k_minus_whole (negated) |
+| `prs-story-versions-liveloorerank-first2kminuswhole-negci` | [+13.6, +38.5] | PARTS_REAL.STORY.versions.live_loo_rerank.first2k_minus_whole (negated) |
 | `prs-story-versions-liveloorerank-first2kminuswhole-asks` | 65 | PARTS_REAL.STORY.versions.live_loo_rerank.first2k_minus_whole.asks |
 | `prs-story-versions-liveloorerank-first2kminuswhole-questions` | 65 | PARTS_REAL.STORY.versions.live_loo_rerank.first2k_minus_whole.questions |
 | `prs-story-versions-liveloorerank-first2kminuswhole-p` | 2.0e-4 | PARTS_REAL.STORY.versions.live_loo_rerank.first2k_minus_whole.p |
@@ -9163,16 +9403,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-story-versions-liveloorerankfetch-tokens` | 30,894 | PARTS_REAL.STORY.versions.live_loo_rerank_fetch.tokens |
 | `prs-story-versions-liveloorerankfetch-foundminuswhole-diff` | -12.7 | PARTS_REAL.STORY.versions.live_loo_rerank_fetch.found_minus_whole |
 | `prs-story-versions-liveloorerankfetch-foundminuswhole-ci` | [-20.3, -6.0] | PARTS_REAL.STORY.versions.live_loo_rerank_fetch.found_minus_whole |
+| `prs-story-versions-liveloorerankfetch-foundminuswhole-neg` | +12.7 | PARTS_REAL.STORY.versions.live_loo_rerank_fetch.found_minus_whole (negated) |
+| `prs-story-versions-liveloorerankfetch-foundminuswhole-negci` | [+6.0, +20.3] | PARTS_REAL.STORY.versions.live_loo_rerank_fetch.found_minus_whole (negated) |
 | `prs-story-versions-liveloorerankfetch-foundminuswhole-asks` | 65 | PARTS_REAL.STORY.versions.live_loo_rerank_fetch.found_minus_whole.asks |
 | `prs-story-versions-liveloorerankfetch-foundminuswhole-questions` | 65 | PARTS_REAL.STORY.versions.live_loo_rerank_fetch.found_minus_whole.questions |
 | `prs-story-versions-liveloorerankfetch-foundminuswhole-p` | 5.0e-4 | PARTS_REAL.STORY.versions.live_loo_rerank_fetch.found_minus_whole.p |
 | `prs-story-versions-liveloorerankfetch-top10minuswhole-diff` | -15.4 | PARTS_REAL.STORY.versions.live_loo_rerank_fetch.top10_minus_whole |
 | `prs-story-versions-liveloorerankfetch-top10minuswhole-ci` | [-28.3, -3.3] | PARTS_REAL.STORY.versions.live_loo_rerank_fetch.top10_minus_whole |
+| `prs-story-versions-liveloorerankfetch-top10minuswhole-neg` | +15.4 | PARTS_REAL.STORY.versions.live_loo_rerank_fetch.top10_minus_whole (negated) |
+| `prs-story-versions-liveloorerankfetch-top10minuswhole-negci` | [+3.3, +28.3] | PARTS_REAL.STORY.versions.live_loo_rerank_fetch.top10_minus_whole (negated) |
 | `prs-story-versions-liveloorerankfetch-top10minuswhole-asks` | 65 | PARTS_REAL.STORY.versions.live_loo_rerank_fetch.top10_minus_whole.asks |
 | `prs-story-versions-liveloorerankfetch-top10minuswhole-questions` | 65 | PARTS_REAL.STORY.versions.live_loo_rerank_fetch.top10_minus_whole.questions |
 | `prs-story-versions-liveloorerankfetch-top10minuswhole-p` | 0.019 | PARTS_REAL.STORY.versions.live_loo_rerank_fetch.top10_minus_whole.p |
 | `prs-story-versions-liveloorerankfetch-first2kminuswhole-diff` | -26.1 | PARTS_REAL.STORY.versions.live_loo_rerank_fetch.first2k_minus_whole |
 | `prs-story-versions-liveloorerankfetch-first2kminuswhole-ci` | [-38.5, -13.6] | PARTS_REAL.STORY.versions.live_loo_rerank_fetch.first2k_minus_whole |
+| `prs-story-versions-liveloorerankfetch-first2kminuswhole-neg` | +26.1 | PARTS_REAL.STORY.versions.live_loo_rerank_fetch.first2k_minus_whole (negated) |
+| `prs-story-versions-liveloorerankfetch-first2kminuswhole-negci` | [+13.6, +38.5] | PARTS_REAL.STORY.versions.live_loo_rerank_fetch.first2k_minus_whole (negated) |
 | `prs-story-versions-liveloorerankfetch-first2kminuswhole-asks` | 65 | PARTS_REAL.STORY.versions.live_loo_rerank_fetch.first2k_minus_whole.asks |
 | `prs-story-versions-liveloorerankfetch-first2kminuswhole-questions` | 65 | PARTS_REAL.STORY.versions.live_loo_rerank_fetch.first2k_minus_whole.questions |
 | `prs-story-versions-liveloorerankfetch-first2kminuswhole-p` | 2.0e-4 | PARTS_REAL.STORY.versions.live_loo_rerank_fetch.first2k_minus_whole.p |
@@ -9182,16 +9428,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-story-versions-baredated-tokens` | 30,651 | PARTS_REAL.STORY.versions.bare_dated.tokens |
 | `prs-story-versions-baredated-foundminuswhole-diff` | -36.4 | PARTS_REAL.STORY.versions.bare_dated.found_minus_whole |
 | `prs-story-versions-baredated-foundminuswhole-ci` | [-47.6, -25.4] | PARTS_REAL.STORY.versions.bare_dated.found_minus_whole |
+| `prs-story-versions-baredated-foundminuswhole-neg` | +36.4 | PARTS_REAL.STORY.versions.bare_dated.found_minus_whole (negated) |
+| `prs-story-versions-baredated-foundminuswhole-negci` | [+25.4, +47.6] | PARTS_REAL.STORY.versions.bare_dated.found_minus_whole (negated) |
 | `prs-story-versions-baredated-foundminuswhole-asks` | 65 | PARTS_REAL.STORY.versions.bare_dated.found_minus_whole.asks |
 | `prs-story-versions-baredated-foundminuswhole-questions` | 65 | PARTS_REAL.STORY.versions.bare_dated.found_minus_whole.questions |
 | `prs-story-versions-baredated-foundminuswhole-p` | 1.0e-4 | PARTS_REAL.STORY.versions.bare_dated.found_minus_whole.p |
 | `prs-story-versions-baredated-top10minuswhole-diff` | -19.5 | PARTS_REAL.STORY.versions.bare_dated.top10_minus_whole |
 | `prs-story-versions-baredated-top10minuswhole-ci` | [-31.0, -8.6] | PARTS_REAL.STORY.versions.bare_dated.top10_minus_whole |
+| `prs-story-versions-baredated-top10minuswhole-neg` | +19.5 | PARTS_REAL.STORY.versions.bare_dated.top10_minus_whole (negated) |
+| `prs-story-versions-baredated-top10minuswhole-negci` | [+8.6, +31.0] | PARTS_REAL.STORY.versions.bare_dated.top10_minus_whole (negated) |
 | `prs-story-versions-baredated-top10minuswhole-asks` | 65 | PARTS_REAL.STORY.versions.bare_dated.top10_minus_whole.asks |
 | `prs-story-versions-baredated-top10minuswhole-questions` | 65 | PARTS_REAL.STORY.versions.bare_dated.top10_minus_whole.questions |
 | `prs-story-versions-baredated-top10minuswhole-p` | 8.0e-4 | PARTS_REAL.STORY.versions.bare_dated.top10_minus_whole.p |
 | `prs-story-versions-baredated-first2kminuswhole-diff` | -19.9 | PARTS_REAL.STORY.versions.bare_dated.first2k_minus_whole |
 | `prs-story-versions-baredated-first2kminuswhole-ci` | [-29.8, -9.7] | PARTS_REAL.STORY.versions.bare_dated.first2k_minus_whole |
+| `prs-story-versions-baredated-first2kminuswhole-neg` | +19.9 | PARTS_REAL.STORY.versions.bare_dated.first2k_minus_whole (negated) |
+| `prs-story-versions-baredated-first2kminuswhole-negci` | [+9.7, +29.8] | PARTS_REAL.STORY.versions.bare_dated.first2k_minus_whole (negated) |
 | `prs-story-versions-baredated-first2kminuswhole-asks` | 65 | PARTS_REAL.STORY.versions.bare_dated.first2k_minus_whole.asks |
 | `prs-story-versions-baredated-first2kminuswhole-questions` | 65 | PARTS_REAL.STORY.versions.bare_dated.first2k_minus_whole.questions |
 | `prs-story-versions-baredated-first2kminuswhole-p` | 1.0e-4 | PARTS_REAL.STORY.versions.bare_dated.first2k_minus_whole.p |
@@ -9216,16 +9468,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-circuit-versions-warmvector-tokens` | 33,529 | PARTS_REAL.CIRCUIT.versions.warm_vector.tokens |
 | `prs-circuit-versions-warmvector-foundminuswhole-diff` | -5.6 | PARTS_REAL.CIRCUIT.versions.warm_vector.found_minus_whole |
 | `prs-circuit-versions-warmvector-foundminuswhole-ci` | [-15.9, +4.7] | PARTS_REAL.CIRCUIT.versions.warm_vector.found_minus_whole |
+| `prs-circuit-versions-warmvector-foundminuswhole-neg` | +5.6 | PARTS_REAL.CIRCUIT.versions.warm_vector.found_minus_whole (negated) |
+| `prs-circuit-versions-warmvector-foundminuswhole-negci` | [-4.7, +15.9] | PARTS_REAL.CIRCUIT.versions.warm_vector.found_minus_whole (negated) |
 | `prs-circuit-versions-warmvector-foundminuswhole-asks` | 68 | PARTS_REAL.CIRCUIT.versions.warm_vector.found_minus_whole.asks |
 | `prs-circuit-versions-warmvector-foundminuswhole-questions` | 68 | PARTS_REAL.CIRCUIT.versions.warm_vector.found_minus_whole.questions |
 | `prs-circuit-versions-warmvector-foundminuswhole-p` | 0.329 | PARTS_REAL.CIRCUIT.versions.warm_vector.found_minus_whole.p |
 | `prs-circuit-versions-warmvector-top10minuswhole-diff` | +17.1 | PARTS_REAL.CIRCUIT.versions.warm_vector.top10_minus_whole |
 | `prs-circuit-versions-warmvector-top10minuswhole-ci` | [+6.7, +27.9] | PARTS_REAL.CIRCUIT.versions.warm_vector.top10_minus_whole |
+| `prs-circuit-versions-warmvector-top10minuswhole-neg` | -17.1 | PARTS_REAL.CIRCUIT.versions.warm_vector.top10_minus_whole (negated) |
+| `prs-circuit-versions-warmvector-top10minuswhole-negci` | [-27.9, -6.7] | PARTS_REAL.CIRCUIT.versions.warm_vector.top10_minus_whole (negated) |
 | `prs-circuit-versions-warmvector-top10minuswhole-asks` | 68 | PARTS_REAL.CIRCUIT.versions.warm_vector.top10_minus_whole.asks |
 | `prs-circuit-versions-warmvector-top10minuswhole-questions` | 68 | PARTS_REAL.CIRCUIT.versions.warm_vector.top10_minus_whole.questions |
 | `prs-circuit-versions-warmvector-top10minuswhole-p` | 0.003 | PARTS_REAL.CIRCUIT.versions.warm_vector.top10_minus_whole.p |
 | `prs-circuit-versions-warmvector-first2kminuswhole-diff` | +2.2 | PARTS_REAL.CIRCUIT.versions.warm_vector.first2k_minus_whole |
 | `prs-circuit-versions-warmvector-first2kminuswhole-ci` | [-8.8, +12.9] | PARTS_REAL.CIRCUIT.versions.warm_vector.first2k_minus_whole |
+| `prs-circuit-versions-warmvector-first2kminuswhole-neg` | -2.2 | PARTS_REAL.CIRCUIT.versions.warm_vector.first2k_minus_whole (negated) |
+| `prs-circuit-versions-warmvector-first2kminuswhole-negci` | [-12.9, +8.8] | PARTS_REAL.CIRCUIT.versions.warm_vector.first2k_minus_whole (negated) |
 | `prs-circuit-versions-warmvector-first2kminuswhole-asks` | 68 | PARTS_REAL.CIRCUIT.versions.warm_vector.first2k_minus_whole.asks |
 | `prs-circuit-versions-warmvector-first2kminuswhole-questions` | 68 | PARTS_REAL.CIRCUIT.versions.warm_vector.first2k_minus_whole.questions |
 | `prs-circuit-versions-warmvector-first2kminuswhole-p` | 0.737 | PARTS_REAL.CIRCUIT.versions.warm_vector.first2k_minus_whole.p |
@@ -9235,16 +9493,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-circuit-versions-add1bm25-tokens` | 33,590 | PARTS_REAL.CIRCUIT.versions.add_1_bm25.tokens |
 | `prs-circuit-versions-add1bm25-foundminuswhole-diff` | -19.4 | PARTS_REAL.CIRCUIT.versions.add_1_bm25.found_minus_whole |
 | `prs-circuit-versions-add1bm25-foundminuswhole-ci` | [-30.6, -9.1] | PARTS_REAL.CIRCUIT.versions.add_1_bm25.found_minus_whole |
+| `prs-circuit-versions-add1bm25-foundminuswhole-neg` | +19.4 | PARTS_REAL.CIRCUIT.versions.add_1_bm25.found_minus_whole (negated) |
+| `prs-circuit-versions-add1bm25-foundminuswhole-negci` | [+9.1, +30.6] | PARTS_REAL.CIRCUIT.versions.add_1_bm25.found_minus_whole (negated) |
 | `prs-circuit-versions-add1bm25-foundminuswhole-asks` | 68 | PARTS_REAL.CIRCUIT.versions.add_1_bm25.found_minus_whole.asks |
 | `prs-circuit-versions-add1bm25-foundminuswhole-questions` | 68 | PARTS_REAL.CIRCUIT.versions.add_1_bm25.found_minus_whole.questions |
 | `prs-circuit-versions-add1bm25-foundminuswhole-p` | 8.0e-4 | PARTS_REAL.CIRCUIT.versions.add_1_bm25.found_minus_whole.p |
 | `prs-circuit-versions-add1bm25-top10minuswhole-diff` | +3.6 | PARTS_REAL.CIRCUIT.versions.add_1_bm25.top10_minus_whole |
 | `prs-circuit-versions-add1bm25-top10minuswhole-ci` | [-7.1, +15.3] | PARTS_REAL.CIRCUIT.versions.add_1_bm25.top10_minus_whole |
+| `prs-circuit-versions-add1bm25-top10minuswhole-neg` | -3.6 | PARTS_REAL.CIRCUIT.versions.add_1_bm25.top10_minus_whole (negated) |
+| `prs-circuit-versions-add1bm25-top10minuswhole-negci` | [-15.3, +7.1] | PARTS_REAL.CIRCUIT.versions.add_1_bm25.top10_minus_whole (negated) |
 | `prs-circuit-versions-add1bm25-top10minuswhole-asks` | 68 | PARTS_REAL.CIRCUIT.versions.add_1_bm25.top10_minus_whole.asks |
 | `prs-circuit-versions-add1bm25-top10minuswhole-questions` | 68 | PARTS_REAL.CIRCUIT.versions.add_1_bm25.top10_minus_whole.questions |
 | `prs-circuit-versions-add1bm25-top10minuswhole-p` | 0.55 | PARTS_REAL.CIRCUIT.versions.add_1_bm25.top10_minus_whole.p |
 | `prs-circuit-versions-add1bm25-first2kminuswhole-diff` | -16.5 | PARTS_REAL.CIRCUIT.versions.add_1_bm25.first2k_minus_whole |
 | `prs-circuit-versions-add1bm25-first2kminuswhole-ci` | [-28.3, -4.0] | PARTS_REAL.CIRCUIT.versions.add_1_bm25.first2k_minus_whole |
+| `prs-circuit-versions-add1bm25-first2kminuswhole-neg` | +16.5 | PARTS_REAL.CIRCUIT.versions.add_1_bm25.first2k_minus_whole (negated) |
+| `prs-circuit-versions-add1bm25-first2kminuswhole-negci` | [+4.0, +28.3] | PARTS_REAL.CIRCUIT.versions.add_1_bm25.first2k_minus_whole (negated) |
 | `prs-circuit-versions-add1bm25-first2kminuswhole-asks` | 68 | PARTS_REAL.CIRCUIT.versions.add_1_bm25.first2k_minus_whole.asks |
 | `prs-circuit-versions-add1bm25-first2kminuswhole-questions` | 68 | PARTS_REAL.CIRCUIT.versions.add_1_bm25.first2k_minus_whole.questions |
 | `prs-circuit-versions-add1bm25-first2kminuswhole-p` | 0.01 | PARTS_REAL.CIRCUIT.versions.add_1_bm25.first2k_minus_whole.p |
@@ -9254,16 +9518,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-circuit-versions-add2rerank-tokens` | 33,552 | PARTS_REAL.CIRCUIT.versions.add_2_rerank.tokens |
 | `prs-circuit-versions-add2rerank-foundminuswhole-diff` | +1.2 | PARTS_REAL.CIRCUIT.versions.add_2_rerank.found_minus_whole |
 | `prs-circuit-versions-add2rerank-foundminuswhole-ci` | [-6.6, +8.6] | PARTS_REAL.CIRCUIT.versions.add_2_rerank.found_minus_whole |
+| `prs-circuit-versions-add2rerank-foundminuswhole-neg` | -1.2 | PARTS_REAL.CIRCUIT.versions.add_2_rerank.found_minus_whole (negated) |
+| `prs-circuit-versions-add2rerank-foundminuswhole-negci` | [-8.6, +6.6] | PARTS_REAL.CIRCUIT.versions.add_2_rerank.found_minus_whole (negated) |
 | `prs-circuit-versions-add2rerank-foundminuswhole-asks` | 68 | PARTS_REAL.CIRCUIT.versions.add_2_rerank.found_minus_whole.asks |
 | `prs-circuit-versions-add2rerank-foundminuswhole-questions` | 68 | PARTS_REAL.CIRCUIT.versions.add_2_rerank.found_minus_whole.questions |
 | `prs-circuit-versions-add2rerank-foundminuswhole-p` | 0.812 | PARTS_REAL.CIRCUIT.versions.add_2_rerank.found_minus_whole.p |
 | `prs-circuit-versions-add2rerank-top10minuswhole-diff` | +23.0 | PARTS_REAL.CIRCUIT.versions.add_2_rerank.top10_minus_whole |
 | `prs-circuit-versions-add2rerank-top10minuswhole-ci` | [+12.5, +33.8] | PARTS_REAL.CIRCUIT.versions.add_2_rerank.top10_minus_whole |
+| `prs-circuit-versions-add2rerank-top10minuswhole-neg` | -23.0 | PARTS_REAL.CIRCUIT.versions.add_2_rerank.top10_minus_whole (negated) |
+| `prs-circuit-versions-add2rerank-top10minuswhole-negci` | [-33.8, -12.5] | PARTS_REAL.CIRCUIT.versions.add_2_rerank.top10_minus_whole (negated) |
 | `prs-circuit-versions-add2rerank-top10minuswhole-asks` | 68 | PARTS_REAL.CIRCUIT.versions.add_2_rerank.top10_minus_whole.asks |
 | `prs-circuit-versions-add2rerank-top10minuswhole-questions` | 68 | PARTS_REAL.CIRCUIT.versions.add_2_rerank.top10_minus_whole.questions |
 | `prs-circuit-versions-add2rerank-top10minuswhole-p` | 2.0e-4 | PARTS_REAL.CIRCUIT.versions.add_2_rerank.top10_minus_whole.p |
 | `prs-circuit-versions-add2rerank-first2kminuswhole-diff` | +2.2 | PARTS_REAL.CIRCUIT.versions.add_2_rerank.first2k_minus_whole |
 | `prs-circuit-versions-add2rerank-first2kminuswhole-ci` | [-8.8, +12.9] | PARTS_REAL.CIRCUIT.versions.add_2_rerank.first2k_minus_whole |
+| `prs-circuit-versions-add2rerank-first2kminuswhole-neg` | -2.2 | PARTS_REAL.CIRCUIT.versions.add_2_rerank.first2k_minus_whole (negated) |
+| `prs-circuit-versions-add2rerank-first2kminuswhole-negci` | [-12.9, +8.8] | PARTS_REAL.CIRCUIT.versions.add_2_rerank.first2k_minus_whole (negated) |
 | `prs-circuit-versions-add2rerank-first2kminuswhole-asks` | 68 | PARTS_REAL.CIRCUIT.versions.add_2_rerank.first2k_minus_whole.asks |
 | `prs-circuit-versions-add2rerank-first2kminuswhole-questions` | 68 | PARTS_REAL.CIRCUIT.versions.add_2_rerank.first2k_minus_whole.questions |
 | `prs-circuit-versions-add2rerank-first2kminuswhole-p` | 0.737 | PARTS_REAL.CIRCUIT.versions.add_2_rerank.first2k_minus_whole.p |
@@ -9273,16 +9543,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-circuit-versions-liveloorerank-tokens` | 31,414 | PARTS_REAL.CIRCUIT.versions.live_loo_rerank.tokens |
 | `prs-circuit-versions-liveloorerank-foundminuswhole-diff` | -10.5 | PARTS_REAL.CIRCUIT.versions.live_loo_rerank.found_minus_whole |
 | `prs-circuit-versions-liveloorerank-foundminuswhole-ci` | [-17.6, -4.4] | PARTS_REAL.CIRCUIT.versions.live_loo_rerank.found_minus_whole |
+| `prs-circuit-versions-liveloorerank-foundminuswhole-neg` | +10.5 | PARTS_REAL.CIRCUIT.versions.live_loo_rerank.found_minus_whole (negated) |
+| `prs-circuit-versions-liveloorerank-foundminuswhole-negci` | [+4.4, +17.6] | PARTS_REAL.CIRCUIT.versions.live_loo_rerank.found_minus_whole (negated) |
 | `prs-circuit-versions-liveloorerank-foundminuswhole-asks` | 68 | PARTS_REAL.CIRCUIT.versions.live_loo_rerank.found_minus_whole.asks |
 | `prs-circuit-versions-liveloorerank-foundminuswhole-questions` | 68 | PARTS_REAL.CIRCUIT.versions.live_loo_rerank.found_minus_whole.questions |
 | `prs-circuit-versions-liveloorerank-foundminuswhole-p` | 0.003 | PARTS_REAL.CIRCUIT.versions.live_loo_rerank.found_minus_whole.p |
 | `prs-circuit-versions-liveloorerank-top10minuswhole-diff` | -5.5 | PARTS_REAL.CIRCUIT.versions.live_loo_rerank.top10_minus_whole |
 | `prs-circuit-versions-liveloorerank-top10minuswhole-ci` | [-14.7, +3.3] | PARTS_REAL.CIRCUIT.versions.live_loo_rerank.top10_minus_whole |
+| `prs-circuit-versions-liveloorerank-top10minuswhole-neg` | +5.5 | PARTS_REAL.CIRCUIT.versions.live_loo_rerank.top10_minus_whole (negated) |
+| `prs-circuit-versions-liveloorerank-top10minuswhole-negci` | [-3.3, +14.7] | PARTS_REAL.CIRCUIT.versions.live_loo_rerank.top10_minus_whole (negated) |
 | `prs-circuit-versions-liveloorerank-top10minuswhole-asks` | 68 | PARTS_REAL.CIRCUIT.versions.live_loo_rerank.top10_minus_whole.asks |
 | `prs-circuit-versions-liveloorerank-top10minuswhole-questions` | 68 | PARTS_REAL.CIRCUIT.versions.live_loo_rerank.top10_minus_whole.questions |
 | `prs-circuit-versions-liveloorerank-top10minuswhole-p` | 0.259 | PARTS_REAL.CIRCUIT.versions.live_loo_rerank.top10_minus_whole.p |
 | `prs-circuit-versions-liveloorerank-first2kminuswhole-diff` | -3.2 | PARTS_REAL.CIRCUIT.versions.live_loo_rerank.first2k_minus_whole |
 | `prs-circuit-versions-liveloorerank-first2kminuswhole-ci` | [-11.8, +5.6] | PARTS_REAL.CIRCUIT.versions.live_loo_rerank.first2k_minus_whole |
+| `prs-circuit-versions-liveloorerank-first2kminuswhole-neg` | +3.2 | PARTS_REAL.CIRCUIT.versions.live_loo_rerank.first2k_minus_whole (negated) |
+| `prs-circuit-versions-liveloorerank-first2kminuswhole-negci` | [-5.6, +11.8] | PARTS_REAL.CIRCUIT.versions.live_loo_rerank.first2k_minus_whole (negated) |
 | `prs-circuit-versions-liveloorerank-first2kminuswhole-asks` | 68 | PARTS_REAL.CIRCUIT.versions.live_loo_rerank.first2k_minus_whole.asks |
 | `prs-circuit-versions-liveloorerank-first2kminuswhole-questions` | 68 | PARTS_REAL.CIRCUIT.versions.live_loo_rerank.first2k_minus_whole.questions |
 | `prs-circuit-versions-liveloorerank-first2kminuswhole-p` | 0.526 | PARTS_REAL.CIRCUIT.versions.live_loo_rerank.first2k_minus_whole.p |
@@ -9292,16 +9568,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-circuit-versions-liveloorerankfetch-tokens` | 33,249 | PARTS_REAL.CIRCUIT.versions.live_loo_rerank_fetch.tokens |
 | `prs-circuit-versions-liveloorerankfetch-foundminuswhole-diff` | -6.1 | PARTS_REAL.CIRCUIT.versions.live_loo_rerank_fetch.found_minus_whole |
 | `prs-circuit-versions-liveloorerankfetch-foundminuswhole-ci` | [-12.8, +0.0] | PARTS_REAL.CIRCUIT.versions.live_loo_rerank_fetch.found_minus_whole |
+| `prs-circuit-versions-liveloorerankfetch-foundminuswhole-neg` | +6.1 | PARTS_REAL.CIRCUIT.versions.live_loo_rerank_fetch.found_minus_whole (negated) |
+| `prs-circuit-versions-liveloorerankfetch-foundminuswhole-negci` | [-0.0, +12.8] | PARTS_REAL.CIRCUIT.versions.live_loo_rerank_fetch.found_minus_whole (negated) |
 | `prs-circuit-versions-liveloorerankfetch-foundminuswhole-asks` | 68 | PARTS_REAL.CIRCUIT.versions.live_loo_rerank_fetch.found_minus_whole.asks |
 | `prs-circuit-versions-liveloorerankfetch-foundminuswhole-questions` | 68 | PARTS_REAL.CIRCUIT.versions.live_loo_rerank_fetch.found_minus_whole.questions |
 | `prs-circuit-versions-liveloorerankfetch-foundminuswhole-p` | 0.087 | PARTS_REAL.CIRCUIT.versions.live_loo_rerank_fetch.found_minus_whole.p |
 | `prs-circuit-versions-liveloorerankfetch-top10minuswhole-diff` | -2.6 | PARTS_REAL.CIRCUIT.versions.live_loo_rerank_fetch.top10_minus_whole |
 | `prs-circuit-versions-liveloorerankfetch-top10minuswhole-ci` | [-12.9, +7.3] | PARTS_REAL.CIRCUIT.versions.live_loo_rerank_fetch.top10_minus_whole |
+| `prs-circuit-versions-liveloorerankfetch-top10minuswhole-neg` | +2.6 | PARTS_REAL.CIRCUIT.versions.live_loo_rerank_fetch.top10_minus_whole (negated) |
+| `prs-circuit-versions-liveloorerankfetch-top10minuswhole-negci` | [-7.3, +12.9] | PARTS_REAL.CIRCUIT.versions.live_loo_rerank_fetch.top10_minus_whole (negated) |
 | `prs-circuit-versions-liveloorerankfetch-top10minuswhole-asks` | 68 | PARTS_REAL.CIRCUIT.versions.live_loo_rerank_fetch.top10_minus_whole.asks |
 | `prs-circuit-versions-liveloorerankfetch-top10minuswhole-questions` | 68 | PARTS_REAL.CIRCUIT.versions.live_loo_rerank_fetch.top10_minus_whole.questions |
 | `prs-circuit-versions-liveloorerankfetch-top10minuswhole-p` | 0.663 | PARTS_REAL.CIRCUIT.versions.live_loo_rerank_fetch.top10_minus_whole.p |
 | `prs-circuit-versions-liveloorerankfetch-first2kminuswhole-diff` | +1.2 | PARTS_REAL.CIRCUIT.versions.live_loo_rerank_fetch.first2k_minus_whole |
 | `prs-circuit-versions-liveloorerankfetch-first2kminuswhole-ci` | [-8.3, +11.0] | PARTS_REAL.CIRCUIT.versions.live_loo_rerank_fetch.first2k_minus_whole |
+| `prs-circuit-versions-liveloorerankfetch-first2kminuswhole-neg` | -1.2 | PARTS_REAL.CIRCUIT.versions.live_loo_rerank_fetch.first2k_minus_whole (negated) |
+| `prs-circuit-versions-liveloorerankfetch-first2kminuswhole-negci` | [-11.0, +8.3] | PARTS_REAL.CIRCUIT.versions.live_loo_rerank_fetch.first2k_minus_whole (negated) |
 | `prs-circuit-versions-liveloorerankfetch-first2kminuswhole-asks` | 68 | PARTS_REAL.CIRCUIT.versions.live_loo_rerank_fetch.first2k_minus_whole.asks |
 | `prs-circuit-versions-liveloorerankfetch-first2kminuswhole-questions` | 68 | PARTS_REAL.CIRCUIT.versions.live_loo_rerank_fetch.first2k_minus_whole.questions |
 | `prs-circuit-versions-liveloorerankfetch-first2kminuswhole-p` | 0.89 | PARTS_REAL.CIRCUIT.versions.live_loo_rerank_fetch.first2k_minus_whole.p |
@@ -9311,16 +9593,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-circuit-versions-baredated-tokens` | 33,208 | PARTS_REAL.CIRCUIT.versions.bare_dated.tokens |
 | `prs-circuit-versions-baredated-foundminuswhole-diff` | -14.7 | PARTS_REAL.CIRCUIT.versions.bare_dated.found_minus_whole |
 | `prs-circuit-versions-baredated-foundminuswhole-ci` | [-25.9, -4.1] | PARTS_REAL.CIRCUIT.versions.bare_dated.found_minus_whole |
+| `prs-circuit-versions-baredated-foundminuswhole-neg` | +14.7 | PARTS_REAL.CIRCUIT.versions.bare_dated.found_minus_whole (negated) |
+| `prs-circuit-versions-baredated-foundminuswhole-negci` | [+4.1, +25.9] | PARTS_REAL.CIRCUIT.versions.bare_dated.found_minus_whole (negated) |
 | `prs-circuit-versions-baredated-foundminuswhole-asks` | 68 | PARTS_REAL.CIRCUIT.versions.bare_dated.found_minus_whole.asks |
 | `prs-circuit-versions-baredated-foundminuswhole-questions` | 68 | PARTS_REAL.CIRCUIT.versions.bare_dated.found_minus_whole.questions |
 | `prs-circuit-versions-baredated-foundminuswhole-p` | 0.010 | PARTS_REAL.CIRCUIT.versions.bare_dated.found_minus_whole.p |
 | `prs-circuit-versions-baredated-top10minuswhole-diff` | -10.2 | PARTS_REAL.CIRCUIT.versions.bare_dated.top10_minus_whole |
 | `prs-circuit-versions-baredated-top10minuswhole-ci` | [-22.9, +2.9] | PARTS_REAL.CIRCUIT.versions.bare_dated.top10_minus_whole |
+| `prs-circuit-versions-baredated-top10minuswhole-neg` | +10.2 | PARTS_REAL.CIRCUIT.versions.bare_dated.top10_minus_whole (negated) |
+| `prs-circuit-versions-baredated-top10minuswhole-negci` | [-2.9, +22.9] | PARTS_REAL.CIRCUIT.versions.bare_dated.top10_minus_whole (negated) |
 | `prs-circuit-versions-baredated-top10minuswhole-asks` | 68 | PARTS_REAL.CIRCUIT.versions.bare_dated.top10_minus_whole.asks |
 | `prs-circuit-versions-baredated-top10minuswhole-questions` | 68 | PARTS_REAL.CIRCUIT.versions.bare_dated.top10_minus_whole.questions |
 | `prs-circuit-versions-baredated-top10minuswhole-p` | 0.128 | PARTS_REAL.CIRCUIT.versions.bare_dated.top10_minus_whole.p |
 | `prs-circuit-versions-baredated-first2kminuswhole-diff` | -5.5 | PARTS_REAL.CIRCUIT.versions.bare_dated.first2k_minus_whole |
 | `prs-circuit-versions-baredated-first2kminuswhole-ci` | [-17.2, +6.7] | PARTS_REAL.CIRCUIT.versions.bare_dated.first2k_minus_whole |
+| `prs-circuit-versions-baredated-first2kminuswhole-neg` | +5.5 | PARTS_REAL.CIRCUIT.versions.bare_dated.first2k_minus_whole (negated) |
+| `prs-circuit-versions-baredated-first2kminuswhole-negci` | [-6.7, +17.2] | PARTS_REAL.CIRCUIT.versions.bare_dated.first2k_minus_whole (negated) |
 | `prs-circuit-versions-baredated-first2kminuswhole-asks` | 68 | PARTS_REAL.CIRCUIT.versions.bare_dated.first2k_minus_whole.asks |
 | `prs-circuit-versions-baredated-first2kminuswhole-questions` | 68 | PARTS_REAL.CIRCUIT.versions.bare_dated.first2k_minus_whole.questions |
 | `prs-circuit-versions-baredated-first2kminuswhole-p` | 0.374 | PARTS_REAL.CIRCUIT.versions.bare_dated.first2k_minus_whole.p |
@@ -9345,16 +9633,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-video-versions-warmvector-tokens` | 33,967 | PARTS_REAL.VIDEO.versions.warm_vector.tokens |
 | `prs-video-versions-warmvector-foundminuswhole-diff` | -22.5 | PARTS_REAL.VIDEO.versions.warm_vector.found_minus_whole |
 | `prs-video-versions-warmvector-foundminuswhole-ci` | [-32.9, -12.3] | PARTS_REAL.VIDEO.versions.warm_vector.found_minus_whole |
+| `prs-video-versions-warmvector-foundminuswhole-neg` | +22.5 | PARTS_REAL.VIDEO.versions.warm_vector.found_minus_whole (negated) |
+| `prs-video-versions-warmvector-foundminuswhole-negci` | [+12.3, +32.9] | PARTS_REAL.VIDEO.versions.warm_vector.found_minus_whole (negated) |
 | `prs-video-versions-warmvector-foundminuswhole-asks` | 65 | PARTS_REAL.VIDEO.versions.warm_vector.found_minus_whole.asks |
 | `prs-video-versions-warmvector-foundminuswhole-questions` | 65 | PARTS_REAL.VIDEO.versions.warm_vector.found_minus_whole.questions |
 | `prs-video-versions-warmvector-foundminuswhole-p` | 1.0e-4 | PARTS_REAL.VIDEO.versions.warm_vector.found_minus_whole.p |
 | `prs-video-versions-warmvector-top10minuswhole-diff` | -5.3 | PARTS_REAL.VIDEO.versions.warm_vector.top10_minus_whole |
 | `prs-video-versions-warmvector-top10minuswhole-ci` | [-17.1, +5.8] | PARTS_REAL.VIDEO.versions.warm_vector.top10_minus_whole |
+| `prs-video-versions-warmvector-top10minuswhole-neg` | +5.3 | PARTS_REAL.VIDEO.versions.warm_vector.top10_minus_whole (negated) |
+| `prs-video-versions-warmvector-top10minuswhole-negci` | [-5.8, +17.1] | PARTS_REAL.VIDEO.versions.warm_vector.top10_minus_whole (negated) |
 | `prs-video-versions-warmvector-top10minuswhole-asks` | 65 | PARTS_REAL.VIDEO.versions.warm_vector.top10_minus_whole.asks |
 | `prs-video-versions-warmvector-top10minuswhole-questions` | 65 | PARTS_REAL.VIDEO.versions.warm_vector.top10_minus_whole.questions |
 | `prs-video-versions-warmvector-top10minuswhole-p` | 0.387 | PARTS_REAL.VIDEO.versions.warm_vector.top10_minus_whole.p |
 | `prs-video-versions-warmvector-first2kminuswhole-diff` | -5.7 | PARTS_REAL.VIDEO.versions.warm_vector.first2k_minus_whole |
 | `prs-video-versions-warmvector-first2kminuswhole-ci` | [-14.6, +3.2] | PARTS_REAL.VIDEO.versions.warm_vector.first2k_minus_whole |
+| `prs-video-versions-warmvector-first2kminuswhole-neg` | +5.7 | PARTS_REAL.VIDEO.versions.warm_vector.first2k_minus_whole (negated) |
+| `prs-video-versions-warmvector-first2kminuswhole-negci` | [-3.2, +14.6] | PARTS_REAL.VIDEO.versions.warm_vector.first2k_minus_whole (negated) |
 | `prs-video-versions-warmvector-first2kminuswhole-asks` | 65 | PARTS_REAL.VIDEO.versions.warm_vector.first2k_minus_whole.asks |
 | `prs-video-versions-warmvector-first2kminuswhole-questions` | 65 | PARTS_REAL.VIDEO.versions.warm_vector.first2k_minus_whole.questions |
 | `prs-video-versions-warmvector-first2kminuswhole-p` | 0.221 | PARTS_REAL.VIDEO.versions.warm_vector.first2k_minus_whole.p |
@@ -9364,16 +9658,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-video-versions-add1bm25-tokens` | 33,996 | PARTS_REAL.VIDEO.versions.add_1_bm25.tokens |
 | `prs-video-versions-add1bm25-foundminuswhole-diff` | -46.2 | PARTS_REAL.VIDEO.versions.add_1_bm25.found_minus_whole |
 | `prs-video-versions-add1bm25-foundminuswhole-ci` | [-57.9, -34.2] | PARTS_REAL.VIDEO.versions.add_1_bm25.found_minus_whole |
+| `prs-video-versions-add1bm25-foundminuswhole-neg` | +46.2 | PARTS_REAL.VIDEO.versions.add_1_bm25.found_minus_whole (negated) |
+| `prs-video-versions-add1bm25-foundminuswhole-negci` | [+34.2, +57.9] | PARTS_REAL.VIDEO.versions.add_1_bm25.found_minus_whole (negated) |
 | `prs-video-versions-add1bm25-foundminuswhole-asks` | 65 | PARTS_REAL.VIDEO.versions.add_1_bm25.found_minus_whole.asks |
 | `prs-video-versions-add1bm25-foundminuswhole-questions` | 65 | PARTS_REAL.VIDEO.versions.add_1_bm25.found_minus_whole.questions |
 | `prs-video-versions-add1bm25-foundminuswhole-p` | 1.0e-4 | PARTS_REAL.VIDEO.versions.add_1_bm25.found_minus_whole.p |
 | `prs-video-versions-add1bm25-top10minuswhole-diff` | -29.9 | PARTS_REAL.VIDEO.versions.add_1_bm25.top10_minus_whole |
 | `prs-video-versions-add1bm25-top10minuswhole-ci` | [-42.1, -18.5] | PARTS_REAL.VIDEO.versions.add_1_bm25.top10_minus_whole |
+| `prs-video-versions-add1bm25-top10minuswhole-neg` | +29.9 | PARTS_REAL.VIDEO.versions.add_1_bm25.top10_minus_whole (negated) |
+| `prs-video-versions-add1bm25-top10minuswhole-negci` | [+18.5, +42.1] | PARTS_REAL.VIDEO.versions.add_1_bm25.top10_minus_whole (negated) |
 | `prs-video-versions-add1bm25-top10minuswhole-asks` | 65 | PARTS_REAL.VIDEO.versions.add_1_bm25.top10_minus_whole.asks |
 | `prs-video-versions-add1bm25-top10minuswhole-questions` | 65 | PARTS_REAL.VIDEO.versions.add_1_bm25.top10_minus_whole.questions |
 | `prs-video-versions-add1bm25-top10minuswhole-p` | 1.0e-4 | PARTS_REAL.VIDEO.versions.add_1_bm25.top10_minus_whole.p |
 | `prs-video-versions-add1bm25-first2kminuswhole-diff` | -30.8 | PARTS_REAL.VIDEO.versions.add_1_bm25.first2k_minus_whole |
 | `prs-video-versions-add1bm25-first2kminuswhole-ci` | [-41.7, -21.0] | PARTS_REAL.VIDEO.versions.add_1_bm25.first2k_minus_whole |
+| `prs-video-versions-add1bm25-first2kminuswhole-neg` | +30.8 | PARTS_REAL.VIDEO.versions.add_1_bm25.first2k_minus_whole (negated) |
+| `prs-video-versions-add1bm25-first2kminuswhole-negci` | [+21.0, +41.7] | PARTS_REAL.VIDEO.versions.add_1_bm25.first2k_minus_whole (negated) |
 | `prs-video-versions-add1bm25-first2kminuswhole-asks` | 65 | PARTS_REAL.VIDEO.versions.add_1_bm25.first2k_minus_whole.asks |
 | `prs-video-versions-add1bm25-first2kminuswhole-questions` | 65 | PARTS_REAL.VIDEO.versions.add_1_bm25.first2k_minus_whole.questions |
 | `prs-video-versions-add1bm25-first2kminuswhole-p` | 1.0e-4 | PARTS_REAL.VIDEO.versions.add_1_bm25.first2k_minus_whole.p |
@@ -9383,16 +9683,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-video-versions-add2rerank-tokens` | 33,908 | PARTS_REAL.VIDEO.versions.add_2_rerank.tokens |
 | `prs-video-versions-add2rerank-foundminuswhole-diff` | -3.3 | PARTS_REAL.VIDEO.versions.add_2_rerank.found_minus_whole |
 | `prs-video-versions-add2rerank-foundminuswhole-ci` | [-8.3, +2.1] | PARTS_REAL.VIDEO.versions.add_2_rerank.found_minus_whole |
+| `prs-video-versions-add2rerank-foundminuswhole-neg` | +3.3 | PARTS_REAL.VIDEO.versions.add_2_rerank.found_minus_whole (negated) |
+| `prs-video-versions-add2rerank-foundminuswhole-negci` | [-2.1, +8.3] | PARTS_REAL.VIDEO.versions.add_2_rerank.found_minus_whole (negated) |
 | `prs-video-versions-add2rerank-foundminuswhole-asks` | 65 | PARTS_REAL.VIDEO.versions.add_2_rerank.found_minus_whole.asks |
 | `prs-video-versions-add2rerank-foundminuswhole-questions` | 65 | PARTS_REAL.VIDEO.versions.add_2_rerank.found_minus_whole.questions |
 | `prs-video-versions-add2rerank-foundminuswhole-p` | 0.234 | PARTS_REAL.VIDEO.versions.add_2_rerank.found_minus_whole.p |
 | `prs-video-versions-add2rerank-top10minuswhole-diff` | +5.5 | PARTS_REAL.VIDEO.versions.add_2_rerank.top10_minus_whole |
 | `prs-video-versions-add2rerank-top10minuswhole-ci` | [-1.5, +12.6] | PARTS_REAL.VIDEO.versions.add_2_rerank.top10_minus_whole |
+| `prs-video-versions-add2rerank-top10minuswhole-neg` | -5.5 | PARTS_REAL.VIDEO.versions.add_2_rerank.top10_minus_whole (negated) |
+| `prs-video-versions-add2rerank-top10minuswhole-negci` | [-12.6, +1.5] | PARTS_REAL.VIDEO.versions.add_2_rerank.top10_minus_whole (negated) |
 | `prs-video-versions-add2rerank-top10minuswhole-asks` | 65 | PARTS_REAL.VIDEO.versions.add_2_rerank.top10_minus_whole.asks |
 | `prs-video-versions-add2rerank-top10minuswhole-questions` | 65 | PARTS_REAL.VIDEO.versions.add_2_rerank.top10_minus_whole.questions |
 | `prs-video-versions-add2rerank-top10minuswhole-p` | 0.137 | PARTS_REAL.VIDEO.versions.add_2_rerank.top10_minus_whole.p |
 | `prs-video-versions-add2rerank-first2kminuswhole-diff` | -8.7 | PARTS_REAL.VIDEO.versions.add_2_rerank.first2k_minus_whole |
 | `prs-video-versions-add2rerank-first2kminuswhole-ci` | [-17.7, +0.5] | PARTS_REAL.VIDEO.versions.add_2_rerank.first2k_minus_whole |
+| `prs-video-versions-add2rerank-first2kminuswhole-neg` | +8.7 | PARTS_REAL.VIDEO.versions.add_2_rerank.first2k_minus_whole (negated) |
+| `prs-video-versions-add2rerank-first2kminuswhole-negci` | [-0.5, +17.7] | PARTS_REAL.VIDEO.versions.add_2_rerank.first2k_minus_whole (negated) |
 | `prs-video-versions-add2rerank-first2kminuswhole-asks` | 65 | PARTS_REAL.VIDEO.versions.add_2_rerank.first2k_minus_whole.asks |
 | `prs-video-versions-add2rerank-first2kminuswhole-questions` | 65 | PARTS_REAL.VIDEO.versions.add_2_rerank.first2k_minus_whole.questions |
 | `prs-video-versions-add2rerank-first2kminuswhole-p` | 0.071 | PARTS_REAL.VIDEO.versions.add_2_rerank.first2k_minus_whole.p |
@@ -9402,16 +9708,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-video-versions-liveloorerank-tokens` | 33,246 | PARTS_REAL.VIDEO.versions.live_loo_rerank.tokens |
 | `prs-video-versions-liveloorerank-foundminuswhole-diff` | -26.7 | PARTS_REAL.VIDEO.versions.live_loo_rerank.found_minus_whole |
 | `prs-video-versions-liveloorerank-foundminuswhole-ci` | [-37.6, -16.3] | PARTS_REAL.VIDEO.versions.live_loo_rerank.found_minus_whole |
+| `prs-video-versions-liveloorerank-foundminuswhole-neg` | +26.7 | PARTS_REAL.VIDEO.versions.live_loo_rerank.found_minus_whole (negated) |
+| `prs-video-versions-liveloorerank-foundminuswhole-negci` | [+16.3, +37.6] | PARTS_REAL.VIDEO.versions.live_loo_rerank.found_minus_whole (negated) |
 | `prs-video-versions-liveloorerank-foundminuswhole-asks` | 65 | PARTS_REAL.VIDEO.versions.live_loo_rerank.found_minus_whole.asks |
 | `prs-video-versions-liveloorerank-foundminuswhole-questions` | 65 | PARTS_REAL.VIDEO.versions.live_loo_rerank.found_minus_whole.questions |
 | `prs-video-versions-liveloorerank-foundminuswhole-p` | 1.0e-4 | PARTS_REAL.VIDEO.versions.live_loo_rerank.found_minus_whole.p |
 | `prs-video-versions-liveloorerank-top10minuswhole-diff` | -20.0 | PARTS_REAL.VIDEO.versions.live_loo_rerank.top10_minus_whole |
 | `prs-video-versions-liveloorerank-top10minuswhole-ci` | [-31.4, -8.6] | PARTS_REAL.VIDEO.versions.live_loo_rerank.top10_minus_whole |
+| `prs-video-versions-liveloorerank-top10minuswhole-neg` | +20.0 | PARTS_REAL.VIDEO.versions.live_loo_rerank.top10_minus_whole (negated) |
+| `prs-video-versions-liveloorerank-top10minuswhole-negci` | [+8.6, +31.4] | PARTS_REAL.VIDEO.versions.live_loo_rerank.top10_minus_whole (negated) |
 | `prs-video-versions-liveloorerank-top10minuswhole-asks` | 65 | PARTS_REAL.VIDEO.versions.live_loo_rerank.top10_minus_whole.asks |
 | `prs-video-versions-liveloorerank-top10minuswhole-questions` | 65 | PARTS_REAL.VIDEO.versions.live_loo_rerank.top10_minus_whole.questions |
 | `prs-video-versions-liveloorerank-top10minuswhole-p` | 0.001 | PARTS_REAL.VIDEO.versions.live_loo_rerank.top10_minus_whole.p |
 | `prs-video-versions-liveloorerank-first2kminuswhole-diff` | -0.7 | PARTS_REAL.VIDEO.versions.live_loo_rerank.first2k_minus_whole |
 | `prs-video-versions-liveloorerank-first2kminuswhole-ci` | [-13.5, +11.5] | PARTS_REAL.VIDEO.versions.live_loo_rerank.first2k_minus_whole |
+| `prs-video-versions-liveloorerank-first2kminuswhole-neg` | +0.7 | PARTS_REAL.VIDEO.versions.live_loo_rerank.first2k_minus_whole (negated) |
+| `prs-video-versions-liveloorerank-first2kminuswhole-negci` | [-11.5, +13.5] | PARTS_REAL.VIDEO.versions.live_loo_rerank.first2k_minus_whole (negated) |
 | `prs-video-versions-liveloorerank-first2kminuswhole-asks` | 65 | PARTS_REAL.VIDEO.versions.live_loo_rerank.first2k_minus_whole.asks |
 | `prs-video-versions-liveloorerank-first2kminuswhole-questions` | 65 | PARTS_REAL.VIDEO.versions.live_loo_rerank.first2k_minus_whole.questions |
 | `prs-video-versions-liveloorerank-first2kminuswhole-p` | 0.926 | PARTS_REAL.VIDEO.versions.live_loo_rerank.first2k_minus_whole.p |
@@ -9421,16 +9733,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-video-versions-liveloorerankfetch-tokens` | 33,767 | PARTS_REAL.VIDEO.versions.live_loo_rerank_fetch.tokens |
 | `prs-video-versions-liveloorerankfetch-foundminuswhole-diff` | -25.2 | PARTS_REAL.VIDEO.versions.live_loo_rerank_fetch.found_minus_whole |
 | `prs-video-versions-liveloorerankfetch-foundminuswhole-ci` | [-36.1, -14.7] | PARTS_REAL.VIDEO.versions.live_loo_rerank_fetch.found_minus_whole |
+| `prs-video-versions-liveloorerankfetch-foundminuswhole-neg` | +25.2 | PARTS_REAL.VIDEO.versions.live_loo_rerank_fetch.found_minus_whole (negated) |
+| `prs-video-versions-liveloorerankfetch-foundminuswhole-negci` | [+14.7, +36.1] | PARTS_REAL.VIDEO.versions.live_loo_rerank_fetch.found_minus_whole (negated) |
 | `prs-video-versions-liveloorerankfetch-foundminuswhole-asks` | 65 | PARTS_REAL.VIDEO.versions.live_loo_rerank_fetch.found_minus_whole.asks |
 | `prs-video-versions-liveloorerankfetch-foundminuswhole-questions` | 65 | PARTS_REAL.VIDEO.versions.live_loo_rerank_fetch.found_minus_whole.questions |
 | `prs-video-versions-liveloorerankfetch-foundminuswhole-p` | 1.0e-4 | PARTS_REAL.VIDEO.versions.live_loo_rerank_fetch.found_minus_whole.p |
 | `prs-video-versions-liveloorerankfetch-top10minuswhole-diff` | -20.0 | PARTS_REAL.VIDEO.versions.live_loo_rerank_fetch.top10_minus_whole |
 | `prs-video-versions-liveloorerankfetch-top10minuswhole-ci` | [-31.4, -8.6] | PARTS_REAL.VIDEO.versions.live_loo_rerank_fetch.top10_minus_whole |
+| `prs-video-versions-liveloorerankfetch-top10minuswhole-neg` | +20.0 | PARTS_REAL.VIDEO.versions.live_loo_rerank_fetch.top10_minus_whole (negated) |
+| `prs-video-versions-liveloorerankfetch-top10minuswhole-negci` | [+8.6, +31.4] | PARTS_REAL.VIDEO.versions.live_loo_rerank_fetch.top10_minus_whole (negated) |
 | `prs-video-versions-liveloorerankfetch-top10minuswhole-asks` | 65 | PARTS_REAL.VIDEO.versions.live_loo_rerank_fetch.top10_minus_whole.asks |
 | `prs-video-versions-liveloorerankfetch-top10minuswhole-questions` | 65 | PARTS_REAL.VIDEO.versions.live_loo_rerank_fetch.top10_minus_whole.questions |
 | `prs-video-versions-liveloorerankfetch-top10minuswhole-p` | 0.001 | PARTS_REAL.VIDEO.versions.live_loo_rerank_fetch.top10_minus_whole.p |
 | `prs-video-versions-liveloorerankfetch-first2kminuswhole-diff` | -0.7 | PARTS_REAL.VIDEO.versions.live_loo_rerank_fetch.first2k_minus_whole |
 | `prs-video-versions-liveloorerankfetch-first2kminuswhole-ci` | [-13.5, +11.5] | PARTS_REAL.VIDEO.versions.live_loo_rerank_fetch.first2k_minus_whole |
+| `prs-video-versions-liveloorerankfetch-first2kminuswhole-neg` | +0.7 | PARTS_REAL.VIDEO.versions.live_loo_rerank_fetch.first2k_minus_whole (negated) |
+| `prs-video-versions-liveloorerankfetch-first2kminuswhole-negci` | [-11.5, +13.5] | PARTS_REAL.VIDEO.versions.live_loo_rerank_fetch.first2k_minus_whole (negated) |
 | `prs-video-versions-liveloorerankfetch-first2kminuswhole-asks` | 65 | PARTS_REAL.VIDEO.versions.live_loo_rerank_fetch.first2k_minus_whole.asks |
 | `prs-video-versions-liveloorerankfetch-first2kminuswhole-questions` | 65 | PARTS_REAL.VIDEO.versions.live_loo_rerank_fetch.first2k_minus_whole.questions |
 | `prs-video-versions-liveloorerankfetch-first2kminuswhole-p` | 0.926 | PARTS_REAL.VIDEO.versions.live_loo_rerank_fetch.first2k_minus_whole.p |
@@ -9440,16 +9758,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-video-versions-baredated-tokens` | 33,853 | PARTS_REAL.VIDEO.versions.bare_dated.tokens |
 | `prs-video-versions-baredated-foundminuswhole-diff` | -19.4 | PARTS_REAL.VIDEO.versions.bare_dated.found_minus_whole |
 | `prs-video-versions-baredated-foundminuswhole-ci` | [-32.8, -6.5] | PARTS_REAL.VIDEO.versions.bare_dated.found_minus_whole |
+| `prs-video-versions-baredated-foundminuswhole-neg` | +19.4 | PARTS_REAL.VIDEO.versions.bare_dated.found_minus_whole (negated) |
+| `prs-video-versions-baredated-foundminuswhole-negci` | [+6.5, +32.8] | PARTS_REAL.VIDEO.versions.bare_dated.found_minus_whole (negated) |
 | `prs-video-versions-baredated-foundminuswhole-asks` | 65 | PARTS_REAL.VIDEO.versions.bare_dated.found_minus_whole.asks |
 | `prs-video-versions-baredated-foundminuswhole-questions` | 65 | PARTS_REAL.VIDEO.versions.bare_dated.found_minus_whole.questions |
 | `prs-video-versions-baredated-foundminuswhole-p` | 0.006 | PARTS_REAL.VIDEO.versions.bare_dated.found_minus_whole.p |
 | `prs-video-versions-baredated-top10minuswhole-diff` | -31.4 | PARTS_REAL.VIDEO.versions.bare_dated.top10_minus_whole |
 | `prs-video-versions-baredated-top10minuswhole-ci` | [-43.6, -19.2] | PARTS_REAL.VIDEO.versions.bare_dated.top10_minus_whole |
+| `prs-video-versions-baredated-top10minuswhole-neg` | +31.4 | PARTS_REAL.VIDEO.versions.bare_dated.top10_minus_whole (negated) |
+| `prs-video-versions-baredated-top10minuswhole-negci` | [+19.2, +43.6] | PARTS_REAL.VIDEO.versions.bare_dated.top10_minus_whole (negated) |
 | `prs-video-versions-baredated-top10minuswhole-asks` | 65 | PARTS_REAL.VIDEO.versions.bare_dated.top10_minus_whole.asks |
 | `prs-video-versions-baredated-top10minuswhole-questions` | 65 | PARTS_REAL.VIDEO.versions.bare_dated.top10_minus_whole.questions |
 | `prs-video-versions-baredated-top10minuswhole-p` | 1.0e-4 | PARTS_REAL.VIDEO.versions.bare_dated.top10_minus_whole.p |
 | `prs-video-versions-baredated-first2kminuswhole-diff` | -13.9 | PARTS_REAL.VIDEO.versions.bare_dated.first2k_minus_whole |
 | `prs-video-versions-baredated-first2kminuswhole-ci` | [-24.1, -4.1] | PARTS_REAL.VIDEO.versions.bare_dated.first2k_minus_whole |
+| `prs-video-versions-baredated-first2kminuswhole-neg` | +13.9 | PARTS_REAL.VIDEO.versions.bare_dated.first2k_minus_whole (negated) |
+| `prs-video-versions-baredated-first2kminuswhole-negci` | [+4.1, +24.1] | PARTS_REAL.VIDEO.versions.bare_dated.first2k_minus_whole (negated) |
 | `prs-video-versions-baredated-first2kminuswhole-asks` | 65 | PARTS_REAL.VIDEO.versions.bare_dated.first2k_minus_whole.asks |
 | `prs-video-versions-baredated-first2kminuswhole-questions` | 65 | PARTS_REAL.VIDEO.versions.bare_dated.first2k_minus_whole.questions |
 | `prs-video-versions-baredated-first2kminuswhole-p` | 0.010 | PARTS_REAL.VIDEO.versions.bare_dated.first2k_minus_whole.p |
@@ -9476,16 +9800,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plm-versions-warmvector-tokens` | 7,202 | PARTS_LME.versions.warm_vector.tokens |
 | `plm-versions-warmvector-foundminuswhole-diff` | -1.6 | PARTS_LME.versions.warm_vector.found_minus_whole |
 | `plm-versions-warmvector-foundminuswhole-ci` | [-6.0, +1.8] | PARTS_LME.versions.warm_vector.found_minus_whole |
+| `plm-versions-warmvector-foundminuswhole-neg` | +1.6 | PARTS_LME.versions.warm_vector.found_minus_whole (negated) |
+| `plm-versions-warmvector-foundminuswhole-negci` | [-1.8, +6.0] | PARTS_LME.versions.warm_vector.found_minus_whole (negated) |
 | `plm-versions-warmvector-foundminuswhole-asks` | 95 | PARTS_LME.versions.warm_vector.found_minus_whole.asks |
 | `plm-versions-warmvector-foundminuswhole-questions` | 95 | PARTS_LME.versions.warm_vector.found_minus_whole.questions |
 | `plm-versions-warmvector-foundminuswhole-p` | 0.44 | PARTS_LME.versions.warm_vector.found_minus_whole.p |
 | `plm-versions-warmvector-top10minuswhole-diff` | +0.8 | PARTS_LME.versions.warm_vector.top10_minus_whole |
 | `plm-versions-warmvector-top10minuswhole-ci` | [-3.6, +4.7] | PARTS_LME.versions.warm_vector.top10_minus_whole |
+| `plm-versions-warmvector-top10minuswhole-neg` | -0.8 | PARTS_LME.versions.warm_vector.top10_minus_whole (negated) |
+| `plm-versions-warmvector-top10minuswhole-negci` | [-4.7, +3.6] | PARTS_LME.versions.warm_vector.top10_minus_whole (negated) |
 | `plm-versions-warmvector-top10minuswhole-asks` | 95 | PARTS_LME.versions.warm_vector.top10_minus_whole.asks |
 | `plm-versions-warmvector-top10minuswhole-questions` | 95 | PARTS_LME.versions.warm_vector.top10_minus_whole.questions |
 | `plm-versions-warmvector-top10minuswhole-p` | 0.73 | PARTS_LME.versions.warm_vector.top10_minus_whole.p |
 | `plm-versions-warmvector-first2kminuswhole-diff` | -2.1 | PARTS_LME.versions.warm_vector.first2k_minus_whole |
 | `plm-versions-warmvector-first2kminuswhole-ci` | [-5.8, +1.1] | PARTS_LME.versions.warm_vector.first2k_minus_whole |
+| `plm-versions-warmvector-first2kminuswhole-neg` | +2.1 | PARTS_LME.versions.warm_vector.first2k_minus_whole (negated) |
+| `plm-versions-warmvector-first2kminuswhole-negci` | [-1.1, +5.8] | PARTS_LME.versions.warm_vector.first2k_minus_whole (negated) |
 | `plm-versions-warmvector-first2kminuswhole-asks` | 95 | PARTS_LME.versions.warm_vector.first2k_minus_whole.asks |
 | `plm-versions-warmvector-first2kminuswhole-questions` | 95 | PARTS_LME.versions.warm_vector.first2k_minus_whole.questions |
 | `plm-versions-warmvector-first2kminuswhole-p` | 0.372 | PARTS_LME.versions.warm_vector.first2k_minus_whole.p |
@@ -9495,16 +9825,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plm-versions-add1bm25-tokens` | 7,977 | PARTS_LME.versions.add_1_bm25.tokens |
 | `plm-versions-add1bm25-foundminuswhole-diff` | +2.7 | PARTS_LME.versions.add_1_bm25.found_minus_whole |
 | `plm-versions-add1bm25-foundminuswhole-ci` | [-2.8, +8.7] | PARTS_LME.versions.add_1_bm25.found_minus_whole |
+| `plm-versions-add1bm25-foundminuswhole-neg` | -2.7 | PARTS_LME.versions.add_1_bm25.found_minus_whole (negated) |
+| `plm-versions-add1bm25-foundminuswhole-negci` | [-8.7, +2.8] | PARTS_LME.versions.add_1_bm25.found_minus_whole (negated) |
 | `plm-versions-add1bm25-foundminuswhole-asks` | 95 | PARTS_LME.versions.add_1_bm25.found_minus_whole.asks |
 | `plm-versions-add1bm25-foundminuswhole-questions` | 95 | PARTS_LME.versions.add_1_bm25.found_minus_whole.questions |
 | `plm-versions-add1bm25-foundminuswhole-p` | 0.379 | PARTS_LME.versions.add_1_bm25.found_minus_whole.p |
 | `plm-versions-add1bm25-top10minuswhole-diff` | +1.8 | PARTS_LME.versions.add_1_bm25.top10_minus_whole |
 | `plm-versions-add1bm25-top10minuswhole-ci` | [-5.3, +8.8] | PARTS_LME.versions.add_1_bm25.top10_minus_whole |
+| `plm-versions-add1bm25-top10minuswhole-neg` | -1.8 | PARTS_LME.versions.add_1_bm25.top10_minus_whole (negated) |
+| `plm-versions-add1bm25-top10minuswhole-negci` | [-8.8, +5.3] | PARTS_LME.versions.add_1_bm25.top10_minus_whole (negated) |
 | `plm-versions-add1bm25-top10minuswhole-asks` | 95 | PARTS_LME.versions.add_1_bm25.top10_minus_whole.asks |
 | `plm-versions-add1bm25-top10minuswhole-questions` | 95 | PARTS_LME.versions.add_1_bm25.top10_minus_whole.questions |
 | `plm-versions-add1bm25-top10minuswhole-p` | 0.635 | PARTS_LME.versions.add_1_bm25.top10_minus_whole.p |
 | `plm-versions-add1bm25-first2kminuswhole-diff` | -11.5 | PARTS_LME.versions.add_1_bm25.first2k_minus_whole |
 | `plm-versions-add1bm25-first2kminuswhole-ci` | [-19.5, -3.2] | PARTS_LME.versions.add_1_bm25.first2k_minus_whole |
+| `plm-versions-add1bm25-first2kminuswhole-neg` | +11.5 | PARTS_LME.versions.add_1_bm25.first2k_minus_whole (negated) |
+| `plm-versions-add1bm25-first2kminuswhole-negci` | [+3.2, +19.5] | PARTS_LME.versions.add_1_bm25.first2k_minus_whole (negated) |
 | `plm-versions-add1bm25-first2kminuswhole-asks` | 95 | PARTS_LME.versions.add_1_bm25.first2k_minus_whole.asks |
 | `plm-versions-add1bm25-first2kminuswhole-questions` | 95 | PARTS_LME.versions.add_1_bm25.first2k_minus_whole.questions |
 | `plm-versions-add1bm25-first2kminuswhole-p` | 0.006 | PARTS_LME.versions.add_1_bm25.first2k_minus_whole.p |
@@ -9514,16 +9850,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plm-versions-add2rerank-tokens` | 7,955 | PARTS_LME.versions.add_2_rerank.tokens |
 | `plm-versions-add2rerank-foundminuswhole-diff` | +5.8 | PARTS_LME.versions.add_2_rerank.found_minus_whole |
 | `plm-versions-add2rerank-foundminuswhole-ci` | [+2.0, +10.4] | PARTS_LME.versions.add_2_rerank.found_minus_whole |
+| `plm-versions-add2rerank-foundminuswhole-neg` | -5.8 | PARTS_LME.versions.add_2_rerank.found_minus_whole (negated) |
+| `plm-versions-add2rerank-foundminuswhole-negci` | [-10.4, -2.0] | PARTS_LME.versions.add_2_rerank.found_minus_whole (negated) |
 | `plm-versions-add2rerank-foundminuswhole-asks` | 95 | PARTS_LME.versions.add_2_rerank.found_minus_whole.asks |
 | `plm-versions-add2rerank-foundminuswhole-questions` | 95 | PARTS_LME.versions.add_2_rerank.found_minus_whole.questions |
 | `plm-versions-add2rerank-foundminuswhole-p` | 0.003 | PARTS_LME.versions.add_2_rerank.found_minus_whole.p |
 | `plm-versions-add2rerank-top10minuswhole-diff` | +6.9 | PARTS_LME.versions.add_2_rerank.top10_minus_whole |
 | `plm-versions-add2rerank-top10minuswhole-ci` | [+2.8, +11.5] | PARTS_LME.versions.add_2_rerank.top10_minus_whole |
+| `plm-versions-add2rerank-top10minuswhole-neg` | -6.9 | PARTS_LME.versions.add_2_rerank.top10_minus_whole (negated) |
+| `plm-versions-add2rerank-top10minuswhole-negci` | [-11.5, -2.8] | PARTS_LME.versions.add_2_rerank.top10_minus_whole (negated) |
 | `plm-versions-add2rerank-top10minuswhole-asks` | 95 | PARTS_LME.versions.add_2_rerank.top10_minus_whole.asks |
 | `plm-versions-add2rerank-top10minuswhole-questions` | 95 | PARTS_LME.versions.add_2_rerank.top10_minus_whole.questions |
 | `plm-versions-add2rerank-top10minuswhole-p` | 0.002 | PARTS_LME.versions.add_2_rerank.top10_minus_whole.p |
 | `plm-versions-add2rerank-first2kminuswhole-diff` | +3.3 | PARTS_LME.versions.add_2_rerank.first2k_minus_whole |
 | `plm-versions-add2rerank-first2kminuswhole-ci` | [+0.5, +7.0] | PARTS_LME.versions.add_2_rerank.first2k_minus_whole |
+| `plm-versions-add2rerank-first2kminuswhole-neg` | -3.3 | PARTS_LME.versions.add_2_rerank.first2k_minus_whole (negated) |
+| `plm-versions-add2rerank-first2kminuswhole-negci` | [-7.0, -0.5] | PARTS_LME.versions.add_2_rerank.first2k_minus_whole (negated) |
 | `plm-versions-add2rerank-first2kminuswhole-asks` | 95 | PARTS_LME.versions.add_2_rerank.first2k_minus_whole.asks |
 | `plm-versions-add2rerank-first2kminuswhole-questions` | 95 | PARTS_LME.versions.add_2_rerank.first2k_minus_whole.questions |
 | `plm-versions-add2rerank-first2kminuswhole-p` | 0.062 | PARTS_LME.versions.add_2_rerank.first2k_minus_whole.p |
@@ -9533,16 +9875,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plm-versions-liveloorerank-tokens` | 5,227 | PARTS_LME.versions.live_loo_rerank.tokens |
 | `plm-versions-liveloorerank-foundminuswhole-diff` | -25.9 | PARTS_LME.versions.live_loo_rerank.found_minus_whole |
 | `plm-versions-liveloorerank-foundminuswhole-ci` | [-34.4, -17.3] | PARTS_LME.versions.live_loo_rerank.found_minus_whole |
+| `plm-versions-liveloorerank-foundminuswhole-neg` | +25.9 | PARTS_LME.versions.live_loo_rerank.found_minus_whole (negated) |
+| `plm-versions-liveloorerank-foundminuswhole-negci` | [+17.3, +34.4] | PARTS_LME.versions.live_loo_rerank.found_minus_whole (negated) |
 | `plm-versions-liveloorerank-foundminuswhole-asks` | 95 | PARTS_LME.versions.live_loo_rerank.found_minus_whole.asks |
 | `plm-versions-liveloorerank-foundminuswhole-questions` | 95 | PARTS_LME.versions.live_loo_rerank.found_minus_whole.questions |
 | `plm-versions-liveloorerank-foundminuswhole-p` | 1.0e-4 | PARTS_LME.versions.live_loo_rerank.found_minus_whole.p |
 | `plm-versions-liveloorerank-top10minuswhole-diff` | -27.2 | PARTS_LME.versions.live_loo_rerank.top10_minus_whole |
 | `plm-versions-liveloorerank-top10minuswhole-ci` | [-36.5, -18.0] | PARTS_LME.versions.live_loo_rerank.top10_minus_whole |
+| `plm-versions-liveloorerank-top10minuswhole-neg` | +27.2 | PARTS_LME.versions.live_loo_rerank.top10_minus_whole (negated) |
+| `plm-versions-liveloorerank-top10minuswhole-negci` | [+18.0, +36.5] | PARTS_LME.versions.live_loo_rerank.top10_minus_whole (negated) |
 | `plm-versions-liveloorerank-top10minuswhole-asks` | 95 | PARTS_LME.versions.live_loo_rerank.top10_minus_whole.asks |
 | `plm-versions-liveloorerank-top10minuswhole-questions` | 95 | PARTS_LME.versions.live_loo_rerank.top10_minus_whole.questions |
 | `plm-versions-liveloorerank-top10minuswhole-p` | 1.0e-4 | PARTS_LME.versions.live_loo_rerank.top10_minus_whole.p |
 | `plm-versions-liveloorerank-first2kminuswhole-diff` | -30.4 | PARTS_LME.versions.live_loo_rerank.first2k_minus_whole |
 | `plm-versions-liveloorerank-first2kminuswhole-ci` | [-39.5, -21.4] | PARTS_LME.versions.live_loo_rerank.first2k_minus_whole |
+| `plm-versions-liveloorerank-first2kminuswhole-neg` | +30.4 | PARTS_LME.versions.live_loo_rerank.first2k_minus_whole (negated) |
+| `plm-versions-liveloorerank-first2kminuswhole-negci` | [+21.4, +39.5] | PARTS_LME.versions.live_loo_rerank.first2k_minus_whole (negated) |
 | `plm-versions-liveloorerank-first2kminuswhole-asks` | 95 | PARTS_LME.versions.live_loo_rerank.first2k_minus_whole.asks |
 | `plm-versions-liveloorerank-first2kminuswhole-questions` | 95 | PARTS_LME.versions.live_loo_rerank.first2k_minus_whole.questions |
 | `plm-versions-liveloorerank-first2kminuswhole-p` | 1.0e-4 | PARTS_LME.versions.live_loo_rerank.first2k_minus_whole.p |
@@ -9552,16 +9900,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plm-versions-liveloorerankfetch-tokens` | 7,415 | PARTS_LME.versions.live_loo_rerank_fetch.tokens |
 | `plm-versions-liveloorerankfetch-foundminuswhole-diff` | -0.8 | PARTS_LME.versions.live_loo_rerank_fetch.found_minus_whole |
 | `plm-versions-liveloorerankfetch-foundminuswhole-ci` | [-7.3, +6.0] | PARTS_LME.versions.live_loo_rerank_fetch.found_minus_whole |
+| `plm-versions-liveloorerankfetch-foundminuswhole-neg` | +0.8 | PARTS_LME.versions.live_loo_rerank_fetch.found_minus_whole (negated) |
+| `plm-versions-liveloorerankfetch-foundminuswhole-negci` | [-6.0, +7.3] | PARTS_LME.versions.live_loo_rerank_fetch.found_minus_whole (negated) |
 | `plm-versions-liveloorerankfetch-foundminuswhole-asks` | 95 | PARTS_LME.versions.live_loo_rerank_fetch.found_minus_whole.asks |
 | `plm-versions-liveloorerankfetch-foundminuswhole-questions` | 95 | PARTS_LME.versions.live_loo_rerank_fetch.found_minus_whole.questions |
 | `plm-versions-liveloorerankfetch-foundminuswhole-p` | 0.846 | PARTS_LME.versions.live_loo_rerank_fetch.found_minus_whole.p |
 | `plm-versions-liveloorerankfetch-top10minuswhole-diff` | -4.2 | PARTS_LME.versions.live_loo_rerank_fetch.top10_minus_whole |
 | `plm-versions-liveloorerankfetch-top10minuswhole-ci` | [-12.6, +4.0] | PARTS_LME.versions.live_loo_rerank_fetch.top10_minus_whole |
+| `plm-versions-liveloorerankfetch-top10minuswhole-neg` | +4.2 | PARTS_LME.versions.live_loo_rerank_fetch.top10_minus_whole (negated) |
+| `plm-versions-liveloorerankfetch-top10minuswhole-negci` | [-4.0, +12.6] | PARTS_LME.versions.live_loo_rerank_fetch.top10_minus_whole (negated) |
 | `plm-versions-liveloorerankfetch-top10minuswhole-asks` | 95 | PARTS_LME.versions.live_loo_rerank_fetch.top10_minus_whole.asks |
 | `plm-versions-liveloorerankfetch-top10minuswhole-questions` | 95 | PARTS_LME.versions.live_loo_rerank_fetch.top10_minus_whole.questions |
 | `plm-versions-liveloorerankfetch-top10minuswhole-p` | 0.329 | PARTS_LME.versions.live_loo_rerank_fetch.top10_minus_whole.p |
 | `plm-versions-liveloorerankfetch-first2kminuswhole-diff` | -13.0 | PARTS_LME.versions.live_loo_rerank_fetch.first2k_minus_whole |
 | `plm-versions-liveloorerankfetch-first2kminuswhole-ci` | [-21.5, -4.3] | PARTS_LME.versions.live_loo_rerank_fetch.first2k_minus_whole |
+| `plm-versions-liveloorerankfetch-first2kminuswhole-neg` | +13.0 | PARTS_LME.versions.live_loo_rerank_fetch.first2k_minus_whole (negated) |
+| `plm-versions-liveloorerankfetch-first2kminuswhole-negci` | [+4.3, +21.5] | PARTS_LME.versions.live_loo_rerank_fetch.first2k_minus_whole (negated) |
 | `plm-versions-liveloorerankfetch-first2kminuswhole-asks` | 95 | PARTS_LME.versions.live_loo_rerank_fetch.first2k_minus_whole.asks |
 | `plm-versions-liveloorerankfetch-first2kminuswhole-questions` | 95 | PARTS_LME.versions.live_loo_rerank_fetch.first2k_minus_whole.questions |
 | `plm-versions-liveloorerankfetch-first2kminuswhole-p` | 0.003 | PARTS_LME.versions.live_loo_rerank_fetch.first2k_minus_whole.p |
@@ -9571,16 +9925,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plm-versions-fullb2000-tokens` | 1,622 | PARTS_LME.versions.full_b2000.tokens |
 | `plm-versions-fullb2000-foundminuswhole-diff` | -20.0 | PARTS_LME.versions.full_b2000.found_minus_whole |
 | `plm-versions-fullb2000-foundminuswhole-ci` | [-26.0, -14.2] | PARTS_LME.versions.full_b2000.found_minus_whole |
+| `plm-versions-fullb2000-foundminuswhole-neg` | +20.0 | PARTS_LME.versions.full_b2000.found_minus_whole (negated) |
+| `plm-versions-fullb2000-foundminuswhole-negci` | [+14.2, +26.0] | PARTS_LME.versions.full_b2000.found_minus_whole (negated) |
 | `plm-versions-fullb2000-foundminuswhole-asks` | 95 | PARTS_LME.versions.full_b2000.found_minus_whole.asks |
 | `plm-versions-fullb2000-foundminuswhole-questions` | 95 | PARTS_LME.versions.full_b2000.found_minus_whole.questions |
 | `plm-versions-fullb2000-foundminuswhole-p` | 1.0e-4 | PARTS_LME.versions.full_b2000.found_minus_whole.p |
 | `plm-versions-fullb2000-top10minuswhole-diff` | -15.2 | PARTS_LME.versions.full_b2000.top10_minus_whole |
 | `plm-versions-fullb2000-top10minuswhole-ci` | [-20.3, -10.4] | PARTS_LME.versions.full_b2000.top10_minus_whole |
+| `plm-versions-fullb2000-top10minuswhole-neg` | +15.2 | PARTS_LME.versions.full_b2000.top10_minus_whole (negated) |
+| `plm-versions-fullb2000-top10minuswhole-negci` | [+10.4, +20.3] | PARTS_LME.versions.full_b2000.top10_minus_whole (negated) |
 | `plm-versions-fullb2000-top10minuswhole-asks` | 95 | PARTS_LME.versions.full_b2000.top10_minus_whole.asks |
 | `plm-versions-fullb2000-top10minuswhole-questions` | 95 | PARTS_LME.versions.full_b2000.top10_minus_whole.questions |
 | `plm-versions-fullb2000-top10minuswhole-p` | 1.0e-4 | PARTS_LME.versions.full_b2000.top10_minus_whole.p |
 | `plm-versions-fullb2000-first2kminuswhole-diff` | -3.6 | PARTS_LME.versions.full_b2000.first2k_minus_whole |
 | `plm-versions-fullb2000-first2kminuswhole-ci` | [-7.0, -0.6] | PARTS_LME.versions.full_b2000.first2k_minus_whole |
+| `plm-versions-fullb2000-first2kminuswhole-neg` | +3.6 | PARTS_LME.versions.full_b2000.first2k_minus_whole (negated) |
+| `plm-versions-fullb2000-first2kminuswhole-negci` | [+0.6, +7.0] | PARTS_LME.versions.full_b2000.first2k_minus_whole (negated) |
 | `plm-versions-fullb2000-first2kminuswhole-asks` | 95 | PARTS_LME.versions.full_b2000.first2k_minus_whole.asks |
 | `plm-versions-fullb2000-first2kminuswhole-questions` | 95 | PARTS_LME.versions.full_b2000.first2k_minus_whole.questions |
 | `plm-versions-fullb2000-first2kminuswhole-p` | 0.039 | PARTS_LME.versions.full_b2000.first2k_minus_whole.p |
@@ -9590,16 +9950,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plm-versions-barevector-tokens` | 7,996 | PARTS_LME.versions.bare_vector.tokens |
 | `plm-versions-barevector-foundminuswhole-diff` | +8.4 | PARTS_LME.versions.bare_vector.found_minus_whole |
 | `plm-versions-barevector-foundminuswhole-ci` | [+4.1, +13.4] | PARTS_LME.versions.bare_vector.found_minus_whole |
+| `plm-versions-barevector-foundminuswhole-neg` | -8.4 | PARTS_LME.versions.bare_vector.found_minus_whole (negated) |
+| `plm-versions-barevector-foundminuswhole-negci` | [-13.4, -4.1] | PARTS_LME.versions.bare_vector.found_minus_whole (negated) |
 | `plm-versions-barevector-foundminuswhole-asks` | 95 | PARTS_LME.versions.bare_vector.found_minus_whole.asks |
 | `plm-versions-barevector-foundminuswhole-questions` | 95 | PARTS_LME.versions.bare_vector.found_minus_whole.questions |
 | `plm-versions-barevector-foundminuswhole-p` | 2.0e-4 | PARTS_LME.versions.bare_vector.found_minus_whole.p |
 | `plm-versions-barevector-top10minuswhole-diff` | +2.9 | PARTS_LME.versions.bare_vector.top10_minus_whole |
 | `plm-versions-barevector-top10minuswhole-ci` | [-2.6, +8.8] | PARTS_LME.versions.bare_vector.top10_minus_whole |
+| `plm-versions-barevector-top10minuswhole-neg` | -2.9 | PARTS_LME.versions.bare_vector.top10_minus_whole (negated) |
+| `plm-versions-barevector-top10minuswhole-negci` | [-8.8, +2.6] | PARTS_LME.versions.bare_vector.top10_minus_whole (negated) |
 | `plm-versions-barevector-top10minuswhole-asks` | 95 | PARTS_LME.versions.bare_vector.top10_minus_whole.asks |
 | `plm-versions-barevector-top10minuswhole-questions` | 95 | PARTS_LME.versions.bare_vector.top10_minus_whole.questions |
 | `plm-versions-barevector-top10minuswhole-p` | 0.347 | PARTS_LME.versions.bare_vector.top10_minus_whole.p |
 | `plm-versions-barevector-first2kminuswhole-diff` | +21.5 | PARTS_LME.versions.bare_vector.first2k_minus_whole |
 | `plm-versions-barevector-first2kminuswhole-ci` | [+14.0, +29.1] | PARTS_LME.versions.bare_vector.first2k_minus_whole |
+| `plm-versions-barevector-first2kminuswhole-neg` | -21.5 | PARTS_LME.versions.bare_vector.first2k_minus_whole (negated) |
+| `plm-versions-barevector-first2kminuswhole-negci` | [-29.1, -14.0] | PARTS_LME.versions.bare_vector.first2k_minus_whole (negated) |
 | `plm-versions-barevector-first2kminuswhole-asks` | 95 | PARTS_LME.versions.bare_vector.first2k_minus_whole.asks |
 | `plm-versions-barevector-first2kminuswhole-questions` | 95 | PARTS_LME.versions.bare_vector.first2k_minus_whole.questions |
 | `plm-versions-barevector-first2kminuswhole-p` | 1.0e-4 | PARTS_LME.versions.bare_vector.first2k_minus_whole.p |
@@ -9614,16 +9980,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plc-tenconversations-versions-warmvector-tokens` | 10,432 | PARTS_LOCOMO.ten conversations.versions.warm_vector.tokens |
 | `plc-tenconversations-versions-warmvector-foundminuswhole-diff` | -10.8 | PARTS_LOCOMO.ten conversations.versions.warm_vector.found_minus_whole |
 | `plc-tenconversations-versions-warmvector-foundminuswhole-ci` | [-12.2, -9.3] | PARTS_LOCOMO.ten conversations.versions.warm_vector.found_minus_whole |
+| `plc-tenconversations-versions-warmvector-foundminuswhole-neg` | +10.8 | PARTS_LOCOMO.ten conversations.versions.warm_vector.found_minus_whole (negated) |
+| `plc-tenconversations-versions-warmvector-foundminuswhole-negci` | [+9.3, +12.2] | PARTS_LOCOMO.ten conversations.versions.warm_vector.found_minus_whole (negated) |
 | `plc-tenconversations-versions-warmvector-foundminuswhole-asks` | 1,532 | PARTS_LOCOMO.ten conversations.versions.warm_vector.found_minus_whole.asks |
 | `plc-tenconversations-versions-warmvector-foundminuswhole-questions` | 1,532 | PARTS_LOCOMO.ten conversations.versions.warm_vector.found_minus_whole.questions |
 | `plc-tenconversations-versions-warmvector-foundminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.ten conversations.versions.warm_vector.found_minus_whole.p |
 | `plc-tenconversations-versions-warmvector-top10minuswhole-diff` | -7.3 | PARTS_LOCOMO.ten conversations.versions.warm_vector.top10_minus_whole |
 | `plc-tenconversations-versions-warmvector-top10minuswhole-ci` | [-8.7, -6.0] | PARTS_LOCOMO.ten conversations.versions.warm_vector.top10_minus_whole |
+| `plc-tenconversations-versions-warmvector-top10minuswhole-neg` | +7.3 | PARTS_LOCOMO.ten conversations.versions.warm_vector.top10_minus_whole (negated) |
+| `plc-tenconversations-versions-warmvector-top10minuswhole-negci` | [+6.0, +8.7] | PARTS_LOCOMO.ten conversations.versions.warm_vector.top10_minus_whole (negated) |
 | `plc-tenconversations-versions-warmvector-top10minuswhole-asks` | 1,532 | PARTS_LOCOMO.ten conversations.versions.warm_vector.top10_minus_whole.asks |
 | `plc-tenconversations-versions-warmvector-top10minuswhole-questions` | 1,532 | PARTS_LOCOMO.ten conversations.versions.warm_vector.top10_minus_whole.questions |
 | `plc-tenconversations-versions-warmvector-top10minuswhole-p` | 1.0e-4 | PARTS_LOCOMO.ten conversations.versions.warm_vector.top10_minus_whole.p |
 | `plc-tenconversations-versions-warmvector-first2kminuswhole-diff` | -8.3 | PARTS_LOCOMO.ten conversations.versions.warm_vector.first2k_minus_whole |
 | `plc-tenconversations-versions-warmvector-first2kminuswhole-ci` | [-9.7, -7.0] | PARTS_LOCOMO.ten conversations.versions.warm_vector.first2k_minus_whole |
+| `plc-tenconversations-versions-warmvector-first2kminuswhole-neg` | +8.3 | PARTS_LOCOMO.ten conversations.versions.warm_vector.first2k_minus_whole (negated) |
+| `plc-tenconversations-versions-warmvector-first2kminuswhole-negci` | [+7.0, +9.7] | PARTS_LOCOMO.ten conversations.versions.warm_vector.first2k_minus_whole (negated) |
 | `plc-tenconversations-versions-warmvector-first2kminuswhole-asks` | 1,532 | PARTS_LOCOMO.ten conversations.versions.warm_vector.first2k_minus_whole.asks |
 | `plc-tenconversations-versions-warmvector-first2kminuswhole-questions` | 1,532 | PARTS_LOCOMO.ten conversations.versions.warm_vector.first2k_minus_whole.questions |
 | `plc-tenconversations-versions-warmvector-first2kminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.ten conversations.versions.warm_vector.first2k_minus_whole.p |
@@ -9633,16 +10005,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plc-tenconversations-versions-add1bm25-tokens` | 16,517 | PARTS_LOCOMO.ten conversations.versions.add_1_bm25.tokens |
 | `plc-tenconversations-versions-add1bm25-foundminuswhole-diff` | +0.7 | PARTS_LOCOMO.ten conversations.versions.add_1_bm25.found_minus_whole |
 | `plc-tenconversations-versions-add1bm25-foundminuswhole-ci` | [-0.0, +1.4] | PARTS_LOCOMO.ten conversations.versions.add_1_bm25.found_minus_whole |
+| `plc-tenconversations-versions-add1bm25-foundminuswhole-neg` | -0.7 | PARTS_LOCOMO.ten conversations.versions.add_1_bm25.found_minus_whole (negated) |
+| `plc-tenconversations-versions-add1bm25-foundminuswhole-negci` | [-1.4, +0.0] | PARTS_LOCOMO.ten conversations.versions.add_1_bm25.found_minus_whole (negated) |
 | `plc-tenconversations-versions-add1bm25-foundminuswhole-asks` | 1,532 | PARTS_LOCOMO.ten conversations.versions.add_1_bm25.found_minus_whole.asks |
 | `plc-tenconversations-versions-add1bm25-foundminuswhole-questions` | 1,532 | PARTS_LOCOMO.ten conversations.versions.add_1_bm25.found_minus_whole.questions |
 | `plc-tenconversations-versions-add1bm25-foundminuswhole-p` | 0.055 | PARTS_LOCOMO.ten conversations.versions.add_1_bm25.found_minus_whole.p |
 | `plc-tenconversations-versions-add1bm25-top10minuswhole-diff` | -36.6 | PARTS_LOCOMO.ten conversations.versions.add_1_bm25.top10_minus_whole |
 | `plc-tenconversations-versions-add1bm25-top10minuswhole-ci` | [-38.9, -34.3] | PARTS_LOCOMO.ten conversations.versions.add_1_bm25.top10_minus_whole |
+| `plc-tenconversations-versions-add1bm25-top10minuswhole-neg` | +36.6 | PARTS_LOCOMO.ten conversations.versions.add_1_bm25.top10_minus_whole (negated) |
+| `plc-tenconversations-versions-add1bm25-top10minuswhole-negci` | [+34.3, +38.9] | PARTS_LOCOMO.ten conversations.versions.add_1_bm25.top10_minus_whole (negated) |
 | `plc-tenconversations-versions-add1bm25-top10minuswhole-asks` | 1,532 | PARTS_LOCOMO.ten conversations.versions.add_1_bm25.top10_minus_whole.asks |
 | `plc-tenconversations-versions-add1bm25-top10minuswhole-questions` | 1,532 | PARTS_LOCOMO.ten conversations.versions.add_1_bm25.top10_minus_whole.questions |
 | `plc-tenconversations-versions-add1bm25-top10minuswhole-p` | 1.0e-4 | PARTS_LOCOMO.ten conversations.versions.add_1_bm25.top10_minus_whole.p |
 | `plc-tenconversations-versions-add1bm25-first2kminuswhole-diff` | -30.6 | PARTS_LOCOMO.ten conversations.versions.add_1_bm25.first2k_minus_whole |
 | `plc-tenconversations-versions-add1bm25-first2kminuswhole-ci` | [-32.9, -28.5] | PARTS_LOCOMO.ten conversations.versions.add_1_bm25.first2k_minus_whole |
+| `plc-tenconversations-versions-add1bm25-first2kminuswhole-neg` | +30.6 | PARTS_LOCOMO.ten conversations.versions.add_1_bm25.first2k_minus_whole (negated) |
+| `plc-tenconversations-versions-add1bm25-first2kminuswhole-negci` | [+28.5, +32.9] | PARTS_LOCOMO.ten conversations.versions.add_1_bm25.first2k_minus_whole (negated) |
 | `plc-tenconversations-versions-add1bm25-first2kminuswhole-asks` | 1,532 | PARTS_LOCOMO.ten conversations.versions.add_1_bm25.first2k_minus_whole.asks |
 | `plc-tenconversations-versions-add1bm25-first2kminuswhole-questions` | 1,532 | PARTS_LOCOMO.ten conversations.versions.add_1_bm25.first2k_minus_whole.questions |
 | `plc-tenconversations-versions-add1bm25-first2kminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.ten conversations.versions.add_1_bm25.first2k_minus_whole.p |
@@ -9652,16 +10030,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plc-tenconversations-versions-add2rerank-tokens` | 16,517 | PARTS_LOCOMO.ten conversations.versions.add_2_rerank.tokens |
 | `plc-tenconversations-versions-add2rerank-foundminuswhole-diff` | +0.7 | PARTS_LOCOMO.ten conversations.versions.add_2_rerank.found_minus_whole |
 | `plc-tenconversations-versions-add2rerank-foundminuswhole-ci` | [-0.0, +1.4] | PARTS_LOCOMO.ten conversations.versions.add_2_rerank.found_minus_whole |
+| `plc-tenconversations-versions-add2rerank-foundminuswhole-neg` | -0.7 | PARTS_LOCOMO.ten conversations.versions.add_2_rerank.found_minus_whole (negated) |
+| `plc-tenconversations-versions-add2rerank-foundminuswhole-negci` | [-1.4, +0.0] | PARTS_LOCOMO.ten conversations.versions.add_2_rerank.found_minus_whole (negated) |
 | `plc-tenconversations-versions-add2rerank-foundminuswhole-asks` | 1,532 | PARTS_LOCOMO.ten conversations.versions.add_2_rerank.found_minus_whole.asks |
 | `plc-tenconversations-versions-add2rerank-foundminuswhole-questions` | 1,532 | PARTS_LOCOMO.ten conversations.versions.add_2_rerank.found_minus_whole.questions |
 | `plc-tenconversations-versions-add2rerank-foundminuswhole-p` | 0.055 | PARTS_LOCOMO.ten conversations.versions.add_2_rerank.found_minus_whole.p |
 | `plc-tenconversations-versions-add2rerank-top10minuswhole-diff` | +0.9 | PARTS_LOCOMO.ten conversations.versions.add_2_rerank.top10_minus_whole |
 | `plc-tenconversations-versions-add2rerank-top10minuswhole-ci` | [+0.3, +1.5] | PARTS_LOCOMO.ten conversations.versions.add_2_rerank.top10_minus_whole |
+| `plc-tenconversations-versions-add2rerank-top10minuswhole-neg` | -0.9 | PARTS_LOCOMO.ten conversations.versions.add_2_rerank.top10_minus_whole (negated) |
+| `plc-tenconversations-versions-add2rerank-top10minuswhole-negci` | [-1.5, -0.3] | PARTS_LOCOMO.ten conversations.versions.add_2_rerank.top10_minus_whole (negated) |
 | `plc-tenconversations-versions-add2rerank-top10minuswhole-asks` | 1,532 | PARTS_LOCOMO.ten conversations.versions.add_2_rerank.top10_minus_whole.asks |
 | `plc-tenconversations-versions-add2rerank-top10minuswhole-questions` | 1,532 | PARTS_LOCOMO.ten conversations.versions.add_2_rerank.top10_minus_whole.questions |
 | `plc-tenconversations-versions-add2rerank-top10minuswhole-p` | 0.003 | PARTS_LOCOMO.ten conversations.versions.add_2_rerank.top10_minus_whole.p |
 | `plc-tenconversations-versions-add2rerank-first2kminuswhole-diff` | +0.6 | PARTS_LOCOMO.ten conversations.versions.add_2_rerank.first2k_minus_whole |
 | `plc-tenconversations-versions-add2rerank-first2kminuswhole-ci` | [-0.0, +1.3] | PARTS_LOCOMO.ten conversations.versions.add_2_rerank.first2k_minus_whole |
+| `plc-tenconversations-versions-add2rerank-first2kminuswhole-neg` | -0.6 | PARTS_LOCOMO.ten conversations.versions.add_2_rerank.first2k_minus_whole (negated) |
+| `plc-tenconversations-versions-add2rerank-first2kminuswhole-negci` | [-1.3, +0.0] | PARTS_LOCOMO.ten conversations.versions.add_2_rerank.first2k_minus_whole (negated) |
 | `plc-tenconversations-versions-add2rerank-first2kminuswhole-asks` | 1,532 | PARTS_LOCOMO.ten conversations.versions.add_2_rerank.first2k_minus_whole.asks |
 | `plc-tenconversations-versions-add2rerank-first2kminuswhole-questions` | 1,532 | PARTS_LOCOMO.ten conversations.versions.add_2_rerank.first2k_minus_whole.questions |
 | `plc-tenconversations-versions-add2rerank-first2kminuswhole-p` | 0.068 | PARTS_LOCOMO.ten conversations.versions.add_2_rerank.first2k_minus_whole.p |
@@ -9671,16 +10055,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plc-tenconversations-versions-liveloorerank-tokens` | 9,481 | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank.tokens |
 | `plc-tenconversations-versions-liveloorerank-foundminuswhole-diff` | -41.6 | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank.found_minus_whole |
 | `plc-tenconversations-versions-liveloorerank-foundminuswhole-ci` | [-44.0, -39.1] | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank.found_minus_whole |
+| `plc-tenconversations-versions-liveloorerank-foundminuswhole-neg` | +41.6 | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank.found_minus_whole (negated) |
+| `plc-tenconversations-versions-liveloorerank-foundminuswhole-negci` | [+39.1, +44.0] | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank.found_minus_whole (negated) |
 | `plc-tenconversations-versions-liveloorerank-foundminuswhole-asks` | 1,532 | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank.found_minus_whole.asks |
 | `plc-tenconversations-versions-liveloorerank-foundminuswhole-questions` | 1,532 | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank.found_minus_whole.questions |
 | `plc-tenconversations-versions-liveloorerank-foundminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank.found_minus_whole.p |
 | `plc-tenconversations-versions-liveloorerank-top10minuswhole-diff` | -56.8 | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank.top10_minus_whole |
 | `plc-tenconversations-versions-liveloorerank-top10minuswhole-ci` | [-59.1, -54.4] | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank.top10_minus_whole |
+| `plc-tenconversations-versions-liveloorerank-top10minuswhole-neg` | +56.8 | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank.top10_minus_whole (negated) |
+| `plc-tenconversations-versions-liveloorerank-top10minuswhole-negci` | [+54.4, +59.1] | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank.top10_minus_whole (negated) |
 | `plc-tenconversations-versions-liveloorerank-top10minuswhole-asks` | 1,532 | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank.top10_minus_whole.asks |
 | `plc-tenconversations-versions-liveloorerank-top10minuswhole-questions` | 1,532 | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank.top10_minus_whole.questions |
 | `plc-tenconversations-versions-liveloorerank-top10minuswhole-p` | 1.0e-4 | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank.top10_minus_whole.p |
 | `plc-tenconversations-versions-liveloorerank-first2kminuswhole-diff` | -56.0 | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank.first2k_minus_whole |
 | `plc-tenconversations-versions-liveloorerank-first2kminuswhole-ci` | [-58.3, -53.6] | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank.first2k_minus_whole |
+| `plc-tenconversations-versions-liveloorerank-first2kminuswhole-neg` | +56.0 | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank.first2k_minus_whole (negated) |
+| `plc-tenconversations-versions-liveloorerank-first2kminuswhole-negci` | [+53.6, +58.3] | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank.first2k_minus_whole (negated) |
 | `plc-tenconversations-versions-liveloorerank-first2kminuswhole-asks` | 1,532 | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank.first2k_minus_whole.asks |
 | `plc-tenconversations-versions-liveloorerank-first2kminuswhole-questions` | 1,532 | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank.first2k_minus_whole.questions |
 | `plc-tenconversations-versions-liveloorerank-first2kminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank.first2k_minus_whole.p |
@@ -9690,16 +10080,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plc-tenconversations-versions-liveloorerankfetch-tokens` | 17,218 | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank_fetch.tokens |
 | `plc-tenconversations-versions-liveloorerankfetch-foundminuswhole-diff` | +1.4 | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank_fetch.found_minus_whole |
 | `plc-tenconversations-versions-liveloorerankfetch-foundminuswhole-ci` | [+0.9, +2.0] | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank_fetch.found_minus_whole |
+| `plc-tenconversations-versions-liveloorerankfetch-foundminuswhole-neg` | -1.4 | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank_fetch.found_minus_whole (negated) |
+| `plc-tenconversations-versions-liveloorerankfetch-foundminuswhole-negci` | [-2.0, -0.9] | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank_fetch.found_minus_whole (negated) |
 | `plc-tenconversations-versions-liveloorerankfetch-foundminuswhole-asks` | 1,532 | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank_fetch.found_minus_whole.asks |
 | `plc-tenconversations-versions-liveloorerankfetch-foundminuswhole-questions` | 1,532 | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank_fetch.found_minus_whole.questions |
 | `plc-tenconversations-versions-liveloorerankfetch-foundminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank_fetch.found_minus_whole.p |
 | `plc-tenconversations-versions-liveloorerankfetch-top10minuswhole-diff` | -37.9 | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank_fetch.top10_minus_whole |
 | `plc-tenconversations-versions-liveloorerankfetch-top10minuswhole-ci` | [-40.2, -35.5] | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank_fetch.top10_minus_whole |
+| `plc-tenconversations-versions-liveloorerankfetch-top10minuswhole-neg` | +37.9 | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank_fetch.top10_minus_whole (negated) |
+| `plc-tenconversations-versions-liveloorerankfetch-top10minuswhole-negci` | [+35.5, +40.2] | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank_fetch.top10_minus_whole (negated) |
 | `plc-tenconversations-versions-liveloorerankfetch-top10minuswhole-asks` | 1,532 | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank_fetch.top10_minus_whole.asks |
 | `plc-tenconversations-versions-liveloorerankfetch-top10minuswhole-questions` | 1,532 | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank_fetch.top10_minus_whole.questions |
 | `plc-tenconversations-versions-liveloorerankfetch-top10minuswhole-p` | 1.0e-4 | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank_fetch.top10_minus_whole.p |
 | `plc-tenconversations-versions-liveloorerankfetch-first2kminuswhole-diff` | -32.5 | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank_fetch.first2k_minus_whole |
 | `plc-tenconversations-versions-liveloorerankfetch-first2kminuswhole-ci` | [-34.7, -30.3] | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank_fetch.first2k_minus_whole |
+| `plc-tenconversations-versions-liveloorerankfetch-first2kminuswhole-neg` | +32.5 | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank_fetch.first2k_minus_whole (negated) |
+| `plc-tenconversations-versions-liveloorerankfetch-first2kminuswhole-negci` | [+30.3, +34.7] | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank_fetch.first2k_minus_whole (negated) |
 | `plc-tenconversations-versions-liveloorerankfetch-first2kminuswhole-asks` | 1,532 | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank_fetch.first2k_minus_whole.asks |
 | `plc-tenconversations-versions-liveloorerankfetch-first2kminuswhole-questions` | 1,532 | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank_fetch.first2k_minus_whole.questions |
 | `plc-tenconversations-versions-liveloorerankfetch-first2kminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.ten conversations.versions.live_loo_rerank_fetch.first2k_minus_whole.p |
@@ -9709,16 +10105,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plc-tenconversations-versions-fullb2000-tokens` | 1,741 | PARTS_LOCOMO.ten conversations.versions.full_b2000.tokens |
 | `plc-tenconversations-versions-fullb2000-foundminuswhole-diff` | -6.5 | PARTS_LOCOMO.ten conversations.versions.full_b2000.found_minus_whole |
 | `plc-tenconversations-versions-fullb2000-foundminuswhole-ci` | [-7.5, -5.5] | PARTS_LOCOMO.ten conversations.versions.full_b2000.found_minus_whole |
+| `plc-tenconversations-versions-fullb2000-foundminuswhole-neg` | +6.5 | PARTS_LOCOMO.ten conversations.versions.full_b2000.found_minus_whole (negated) |
+| `plc-tenconversations-versions-fullb2000-foundminuswhole-negci` | [+5.5, +7.5] | PARTS_LOCOMO.ten conversations.versions.full_b2000.found_minus_whole (negated) |
 | `plc-tenconversations-versions-fullb2000-foundminuswhole-asks` | 1,532 | PARTS_LOCOMO.ten conversations.versions.full_b2000.found_minus_whole.asks |
 | `plc-tenconversations-versions-fullb2000-foundminuswhole-questions` | 1,532 | PARTS_LOCOMO.ten conversations.versions.full_b2000.found_minus_whole.questions |
 | `plc-tenconversations-versions-fullb2000-foundminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.ten conversations.versions.full_b2000.found_minus_whole.p |
 | `plc-tenconversations-versions-fullb2000-top10minuswhole-diff` | +0.1 | PARTS_LOCOMO.ten conversations.versions.full_b2000.top10_minus_whole |
 | `plc-tenconversations-versions-fullb2000-top10minuswhole-ci` | [-0.5, +0.8] | PARTS_LOCOMO.ten conversations.versions.full_b2000.top10_minus_whole |
+| `plc-tenconversations-versions-fullb2000-top10minuswhole-neg` | -0.1 | PARTS_LOCOMO.ten conversations.versions.full_b2000.top10_minus_whole (negated) |
+| `plc-tenconversations-versions-fullb2000-top10minuswhole-negci` | [-0.8, +0.5] | PARTS_LOCOMO.ten conversations.versions.full_b2000.top10_minus_whole (negated) |
 | `plc-tenconversations-versions-fullb2000-top10minuswhole-asks` | 1,532 | PARTS_LOCOMO.ten conversations.versions.full_b2000.top10_minus_whole.asks |
 | `plc-tenconversations-versions-fullb2000-top10minuswhole-questions` | 1,532 | PARTS_LOCOMO.ten conversations.versions.full_b2000.top10_minus_whole.questions |
 | `plc-tenconversations-versions-fullb2000-top10minuswhole-p` | 0.683 | PARTS_LOCOMO.ten conversations.versions.full_b2000.top10_minus_whole.p |
 | `plc-tenconversations-versions-fullb2000-first2kminuswhole-diff` | +0.1 | PARTS_LOCOMO.ten conversations.versions.full_b2000.first2k_minus_whole |
 | `plc-tenconversations-versions-fullb2000-first2kminuswhole-ci` | [-0.5, +0.6] | PARTS_LOCOMO.ten conversations.versions.full_b2000.first2k_minus_whole |
+| `plc-tenconversations-versions-fullb2000-first2kminuswhole-neg` | -0.1 | PARTS_LOCOMO.ten conversations.versions.full_b2000.first2k_minus_whole (negated) |
+| `plc-tenconversations-versions-fullb2000-first2kminuswhole-negci` | [-0.6, +0.5] | PARTS_LOCOMO.ten conversations.versions.full_b2000.first2k_minus_whole (negated) |
 | `plc-tenconversations-versions-fullb2000-first2kminuswhole-asks` | 1,532 | PARTS_LOCOMO.ten conversations.versions.full_b2000.first2k_minus_whole.asks |
 | `plc-tenconversations-versions-fullb2000-first2kminuswhole-questions` | 1,532 | PARTS_LOCOMO.ten conversations.versions.full_b2000.first2k_minus_whole.questions |
 | `plc-tenconversations-versions-fullb2000-first2kminuswhole-p` | 0.79 | PARTS_LOCOMO.ten conversations.versions.full_b2000.first2k_minus_whole.p |
@@ -9728,16 +10130,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plc-tenconversations-versions-barevector-tokens` | 24,121 | PARTS_LOCOMO.ten conversations.versions.bare_vector.tokens |
 | `plc-tenconversations-versions-barevector-foundminuswhole-diff` | +4.4 | PARTS_LOCOMO.ten conversations.versions.bare_vector.found_minus_whole |
 | `plc-tenconversations-versions-barevector-foundminuswhole-ci` | [+3.5, +5.3] | PARTS_LOCOMO.ten conversations.versions.bare_vector.found_minus_whole |
+| `plc-tenconversations-versions-barevector-foundminuswhole-neg` | -4.4 | PARTS_LOCOMO.ten conversations.versions.bare_vector.found_minus_whole (negated) |
+| `plc-tenconversations-versions-barevector-foundminuswhole-negci` | [-5.3, -3.5] | PARTS_LOCOMO.ten conversations.versions.bare_vector.found_minus_whole (negated) |
 | `plc-tenconversations-versions-barevector-foundminuswhole-asks` | 1,532 | PARTS_LOCOMO.ten conversations.versions.bare_vector.found_minus_whole.asks |
 | `plc-tenconversations-versions-barevector-foundminuswhole-questions` | 1,532 | PARTS_LOCOMO.ten conversations.versions.bare_vector.found_minus_whole.questions |
 | `plc-tenconversations-versions-barevector-foundminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.ten conversations.versions.bare_vector.found_minus_whole.p |
 | `plc-tenconversations-versions-barevector-top10minuswhole-diff` | -16.1 | PARTS_LOCOMO.ten conversations.versions.bare_vector.top10_minus_whole |
 | `plc-tenconversations-versions-barevector-top10minuswhole-ci` | [-17.9, -14.3] | PARTS_LOCOMO.ten conversations.versions.bare_vector.top10_minus_whole |
+| `plc-tenconversations-versions-barevector-top10minuswhole-neg` | +16.1 | PARTS_LOCOMO.ten conversations.versions.bare_vector.top10_minus_whole (negated) |
+| `plc-tenconversations-versions-barevector-top10minuswhole-negci` | [+14.3, +17.9] | PARTS_LOCOMO.ten conversations.versions.bare_vector.top10_minus_whole (negated) |
 | `plc-tenconversations-versions-barevector-top10minuswhole-asks` | 1,532 | PARTS_LOCOMO.ten conversations.versions.bare_vector.top10_minus_whole.asks |
 | `plc-tenconversations-versions-barevector-top10minuswhole-questions` | 1,532 | PARTS_LOCOMO.ten conversations.versions.bare_vector.top10_minus_whole.questions |
 | `plc-tenconversations-versions-barevector-top10minuswhole-p` | 1.0e-4 | PARTS_LOCOMO.ten conversations.versions.bare_vector.top10_minus_whole.p |
 | `plc-tenconversations-versions-barevector-first2kminuswhole-diff` | -1.6 | PARTS_LOCOMO.ten conversations.versions.bare_vector.first2k_minus_whole |
 | `plc-tenconversations-versions-barevector-first2kminuswhole-ci` | [-3.1, -0.2] | PARTS_LOCOMO.ten conversations.versions.bare_vector.first2k_minus_whole |
+| `plc-tenconversations-versions-barevector-first2kminuswhole-neg` | +1.6 | PARTS_LOCOMO.ten conversations.versions.bare_vector.first2k_minus_whole (negated) |
+| `plc-tenconversations-versions-barevector-first2kminuswhole-negci` | [+0.2, +3.1] | PARTS_LOCOMO.ten conversations.versions.bare_vector.first2k_minus_whole (negated) |
 | `plc-tenconversations-versions-barevector-first2kminuswhole-asks` | 1,532 | PARTS_LOCOMO.ten conversations.versions.bare_vector.first2k_minus_whole.asks |
 | `plc-tenconversations-versions-barevector-first2kminuswhole-questions` | 1,532 | PARTS_LOCOMO.ten conversations.versions.bare_vector.first2k_minus_whole.questions |
 | `plc-tenconversations-versions-barevector-first2kminuswhole-p` | 0.031 | PARTS_LOCOMO.ten conversations.versions.bare_vector.first2k_minus_whole.p |
@@ -9762,16 +10170,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plc-multihopquestions-versions-warmvector-tokens` | 10,295 | PARTS_LOCOMO.multi_hop questions.versions.warm_vector.tokens |
 | `plc-multihopquestions-versions-warmvector-foundminuswhole-diff` | -17.2 | PARTS_LOCOMO.multi_hop questions.versions.warm_vector.found_minus_whole |
 | `plc-multihopquestions-versions-warmvector-foundminuswhole-ci` | [-20.2, -14.3] | PARTS_LOCOMO.multi_hop questions.versions.warm_vector.found_minus_whole |
+| `plc-multihopquestions-versions-warmvector-foundminuswhole-neg` | +17.2 | PARTS_LOCOMO.multi_hop questions.versions.warm_vector.found_minus_whole (negated) |
+| `plc-multihopquestions-versions-warmvector-foundminuswhole-negci` | [+14.3, +20.2] | PARTS_LOCOMO.multi_hop questions.versions.warm_vector.found_minus_whole (negated) |
 | `plc-multihopquestions-versions-warmvector-foundminuswhole-asks` | 282 | PARTS_LOCOMO.multi_hop questions.versions.warm_vector.found_minus_whole.asks |
 | `plc-multihopquestions-versions-warmvector-foundminuswhole-questions` | 282 | PARTS_LOCOMO.multi_hop questions.versions.warm_vector.found_minus_whole.questions |
 | `plc-multihopquestions-versions-warmvector-foundminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.multi_hop questions.versions.warm_vector.found_minus_whole.p |
 | `plc-multihopquestions-versions-warmvector-top10minuswhole-diff` | -8.3 | PARTS_LOCOMO.multi_hop questions.versions.warm_vector.top10_minus_whole |
 | `plc-multihopquestions-versions-warmvector-top10minuswhole-ci` | [-11.2, -5.9] | PARTS_LOCOMO.multi_hop questions.versions.warm_vector.top10_minus_whole |
+| `plc-multihopquestions-versions-warmvector-top10minuswhole-neg` | +8.3 | PARTS_LOCOMO.multi_hop questions.versions.warm_vector.top10_minus_whole (negated) |
+| `plc-multihopquestions-versions-warmvector-top10minuswhole-negci` | [+5.9, +11.2] | PARTS_LOCOMO.multi_hop questions.versions.warm_vector.top10_minus_whole (negated) |
 | `plc-multihopquestions-versions-warmvector-top10minuswhole-asks` | 282 | PARTS_LOCOMO.multi_hop questions.versions.warm_vector.top10_minus_whole.asks |
 | `plc-multihopquestions-versions-warmvector-top10minuswhole-questions` | 282 | PARTS_LOCOMO.multi_hop questions.versions.warm_vector.top10_minus_whole.questions |
 | `plc-multihopquestions-versions-warmvector-top10minuswhole-p` | 1.0e-4 | PARTS_LOCOMO.multi_hop questions.versions.warm_vector.top10_minus_whole.p |
 | `plc-multihopquestions-versions-warmvector-first2kminuswhole-diff` | -10.5 | PARTS_LOCOMO.multi_hop questions.versions.warm_vector.first2k_minus_whole |
 | `plc-multihopquestions-versions-warmvector-first2kminuswhole-ci` | [-13.5, -7.9] | PARTS_LOCOMO.multi_hop questions.versions.warm_vector.first2k_minus_whole |
+| `plc-multihopquestions-versions-warmvector-first2kminuswhole-neg` | +10.5 | PARTS_LOCOMO.multi_hop questions.versions.warm_vector.first2k_minus_whole (negated) |
+| `plc-multihopquestions-versions-warmvector-first2kminuswhole-negci` | [+7.9, +13.5] | PARTS_LOCOMO.multi_hop questions.versions.warm_vector.first2k_minus_whole (negated) |
 | `plc-multihopquestions-versions-warmvector-first2kminuswhole-asks` | 282 | PARTS_LOCOMO.multi_hop questions.versions.warm_vector.first2k_minus_whole.asks |
 | `plc-multihopquestions-versions-warmvector-first2kminuswhole-questions` | 282 | PARTS_LOCOMO.multi_hop questions.versions.warm_vector.first2k_minus_whole.questions |
 | `plc-multihopquestions-versions-warmvector-first2kminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.multi_hop questions.versions.warm_vector.first2k_minus_whole.p |
@@ -9781,16 +10195,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plc-multihopquestions-versions-add1bm25-tokens` | 16,539 | PARTS_LOCOMO.multi_hop questions.versions.add_1_bm25.tokens |
 | `plc-multihopquestions-versions-add1bm25-foundminuswhole-diff` | +0.4 | PARTS_LOCOMO.multi_hop questions.versions.add_1_bm25.found_minus_whole |
 | `plc-multihopquestions-versions-add1bm25-foundminuswhole-ci` | [-0.9, +2.0] | PARTS_LOCOMO.multi_hop questions.versions.add_1_bm25.found_minus_whole |
+| `plc-multihopquestions-versions-add1bm25-foundminuswhole-neg` | -0.4 | PARTS_LOCOMO.multi_hop questions.versions.add_1_bm25.found_minus_whole (negated) |
+| `plc-multihopquestions-versions-add1bm25-foundminuswhole-negci` | [-2.0, +0.9] | PARTS_LOCOMO.multi_hop questions.versions.add_1_bm25.found_minus_whole (negated) |
 | `plc-multihopquestions-versions-add1bm25-foundminuswhole-asks` | 282 | PARTS_LOCOMO.multi_hop questions.versions.add_1_bm25.found_minus_whole.asks |
 | `plc-multihopquestions-versions-add1bm25-foundminuswhole-questions` | 282 | PARTS_LOCOMO.multi_hop questions.versions.add_1_bm25.found_minus_whole.questions |
 | `plc-multihopquestions-versions-add1bm25-foundminuswhole-p` | 0.589 | PARTS_LOCOMO.multi_hop questions.versions.add_1_bm25.found_minus_whole.p |
 | `plc-multihopquestions-versions-add1bm25-top10minuswhole-diff` | -33.6 | PARTS_LOCOMO.multi_hop questions.versions.add_1_bm25.top10_minus_whole |
 | `plc-multihopquestions-versions-add1bm25-top10minuswhole-ci` | [-38.5, -29.1] | PARTS_LOCOMO.multi_hop questions.versions.add_1_bm25.top10_minus_whole |
+| `plc-multihopquestions-versions-add1bm25-top10minuswhole-neg` | +33.6 | PARTS_LOCOMO.multi_hop questions.versions.add_1_bm25.top10_minus_whole (negated) |
+| `plc-multihopquestions-versions-add1bm25-top10minuswhole-negci` | [+29.1, +38.5] | PARTS_LOCOMO.multi_hop questions.versions.add_1_bm25.top10_minus_whole (negated) |
 | `plc-multihopquestions-versions-add1bm25-top10minuswhole-asks` | 282 | PARTS_LOCOMO.multi_hop questions.versions.add_1_bm25.top10_minus_whole.asks |
 | `plc-multihopquestions-versions-add1bm25-top10minuswhole-questions` | 282 | PARTS_LOCOMO.multi_hop questions.versions.add_1_bm25.top10_minus_whole.questions |
 | `plc-multihopquestions-versions-add1bm25-top10minuswhole-p` | 1.0e-4 | PARTS_LOCOMO.multi_hop questions.versions.add_1_bm25.top10_minus_whole.p |
 | `plc-multihopquestions-versions-add1bm25-first2kminuswhole-diff` | -33.0 | PARTS_LOCOMO.multi_hop questions.versions.add_1_bm25.first2k_minus_whole |
 | `plc-multihopquestions-versions-add1bm25-first2kminuswhole-ci` | [-37.9, -28.3] | PARTS_LOCOMO.multi_hop questions.versions.add_1_bm25.first2k_minus_whole |
+| `plc-multihopquestions-versions-add1bm25-first2kminuswhole-neg` | +33.0 | PARTS_LOCOMO.multi_hop questions.versions.add_1_bm25.first2k_minus_whole (negated) |
+| `plc-multihopquestions-versions-add1bm25-first2kminuswhole-negci` | [+28.3, +37.9] | PARTS_LOCOMO.multi_hop questions.versions.add_1_bm25.first2k_minus_whole (negated) |
 | `plc-multihopquestions-versions-add1bm25-first2kminuswhole-asks` | 282 | PARTS_LOCOMO.multi_hop questions.versions.add_1_bm25.first2k_minus_whole.asks |
 | `plc-multihopquestions-versions-add1bm25-first2kminuswhole-questions` | 282 | PARTS_LOCOMO.multi_hop questions.versions.add_1_bm25.first2k_minus_whole.questions |
 | `plc-multihopquestions-versions-add1bm25-first2kminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.multi_hop questions.versions.add_1_bm25.first2k_minus_whole.p |
@@ -9800,16 +10220,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plc-multihopquestions-versions-add2rerank-tokens` | 16,539 | PARTS_LOCOMO.multi_hop questions.versions.add_2_rerank.tokens |
 | `plc-multihopquestions-versions-add2rerank-foundminuswhole-diff` | +0.4 | PARTS_LOCOMO.multi_hop questions.versions.add_2_rerank.found_minus_whole |
 | `plc-multihopquestions-versions-add2rerank-foundminuswhole-ci` | [-0.9, +2.0] | PARTS_LOCOMO.multi_hop questions.versions.add_2_rerank.found_minus_whole |
+| `plc-multihopquestions-versions-add2rerank-foundminuswhole-neg` | -0.4 | PARTS_LOCOMO.multi_hop questions.versions.add_2_rerank.found_minus_whole (negated) |
+| `plc-multihopquestions-versions-add2rerank-foundminuswhole-negci` | [-2.0, +0.9] | PARTS_LOCOMO.multi_hop questions.versions.add_2_rerank.found_minus_whole (negated) |
 | `plc-multihopquestions-versions-add2rerank-foundminuswhole-asks` | 282 | PARTS_LOCOMO.multi_hop questions.versions.add_2_rerank.found_minus_whole.asks |
 | `plc-multihopquestions-versions-add2rerank-foundminuswhole-questions` | 282 | PARTS_LOCOMO.multi_hop questions.versions.add_2_rerank.found_minus_whole.questions |
 | `plc-multihopquestions-versions-add2rerank-foundminuswhole-p` | 0.589 | PARTS_LOCOMO.multi_hop questions.versions.add_2_rerank.found_minus_whole.p |
 | `plc-multihopquestions-versions-add2rerank-top10minuswhole-diff` | +0.7 | PARTS_LOCOMO.multi_hop questions.versions.add_2_rerank.top10_minus_whole |
 | `plc-multihopquestions-versions-add2rerank-top10minuswhole-ci` | [-0.1, +1.6] | PARTS_LOCOMO.multi_hop questions.versions.add_2_rerank.top10_minus_whole |
+| `plc-multihopquestions-versions-add2rerank-top10minuswhole-neg` | -0.7 | PARTS_LOCOMO.multi_hop questions.versions.add_2_rerank.top10_minus_whole (negated) |
+| `plc-multihopquestions-versions-add2rerank-top10minuswhole-negci` | [-1.6, +0.1] | PARTS_LOCOMO.multi_hop questions.versions.add_2_rerank.top10_minus_whole (negated) |
 | `plc-multihopquestions-versions-add2rerank-top10minuswhole-asks` | 282 | PARTS_LOCOMO.multi_hop questions.versions.add_2_rerank.top10_minus_whole.asks |
 | `plc-multihopquestions-versions-add2rerank-top10minuswhole-questions` | 282 | PARTS_LOCOMO.multi_hop questions.versions.add_2_rerank.top10_minus_whole.questions |
 | `plc-multihopquestions-versions-add2rerank-top10minuswhole-p` | 0.124 | PARTS_LOCOMO.multi_hop questions.versions.add_2_rerank.top10_minus_whole.p |
 | `plc-multihopquestions-versions-add2rerank-first2kminuswhole-diff` | +0.0 | PARTS_LOCOMO.multi_hop questions.versions.add_2_rerank.first2k_minus_whole |
 | `plc-multihopquestions-versions-add2rerank-first2kminuswhole-ci` | [-0.9, +1.1] | PARTS_LOCOMO.multi_hop questions.versions.add_2_rerank.first2k_minus_whole |
+| `plc-multihopquestions-versions-add2rerank-first2kminuswhole-neg` | -0.0 | PARTS_LOCOMO.multi_hop questions.versions.add_2_rerank.first2k_minus_whole (negated) |
+| `plc-multihopquestions-versions-add2rerank-first2kminuswhole-negci` | [-1.1, +0.9] | PARTS_LOCOMO.multi_hop questions.versions.add_2_rerank.first2k_minus_whole (negated) |
 | `plc-multihopquestions-versions-add2rerank-first2kminuswhole-asks` | 282 | PARTS_LOCOMO.multi_hop questions.versions.add_2_rerank.first2k_minus_whole.asks |
 | `plc-multihopquestions-versions-add2rerank-first2kminuswhole-questions` | 282 | PARTS_LOCOMO.multi_hop questions.versions.add_2_rerank.first2k_minus_whole.questions |
 | `plc-multihopquestions-versions-add2rerank-first2kminuswhole-p` | 1 | PARTS_LOCOMO.multi_hop questions.versions.add_2_rerank.first2k_minus_whole.p |
@@ -9819,16 +10245,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plc-multihopquestions-versions-liveloorerank-tokens` | 7,062 | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank.tokens |
 | `plc-multihopquestions-versions-liveloorerank-foundminuswhole-diff` | -53.8 | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank.found_minus_whole |
 | `plc-multihopquestions-versions-liveloorerank-foundminuswhole-ci` | [-59.2, -48.3] | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank.found_minus_whole |
+| `plc-multihopquestions-versions-liveloorerank-foundminuswhole-neg` | +53.8 | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank.found_minus_whole (negated) |
+| `plc-multihopquestions-versions-liveloorerank-foundminuswhole-negci` | [+48.3, +59.2] | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank.found_minus_whole (negated) |
 | `plc-multihopquestions-versions-liveloorerank-foundminuswhole-asks` | 282 | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank.found_minus_whole.asks |
 | `plc-multihopquestions-versions-liveloorerank-foundminuswhole-questions` | 282 | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank.found_minus_whole.questions |
 | `plc-multihopquestions-versions-liveloorerank-foundminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank.found_minus_whole.p |
 | `plc-multihopquestions-versions-liveloorerank-top10minuswhole-diff` | -51.6 | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank.top10_minus_whole |
 | `plc-multihopquestions-versions-liveloorerank-top10minuswhole-ci` | [-56.5, -46.8] | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank.top10_minus_whole |
+| `plc-multihopquestions-versions-liveloorerank-top10minuswhole-neg` | +51.6 | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank.top10_minus_whole (negated) |
+| `plc-multihopquestions-versions-liveloorerank-top10minuswhole-negci` | [+46.8, +56.5] | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank.top10_minus_whole (negated) |
 | `plc-multihopquestions-versions-liveloorerank-top10minuswhole-asks` | 282 | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank.top10_minus_whole.asks |
 | `plc-multihopquestions-versions-liveloorerank-top10minuswhole-questions` | 282 | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank.top10_minus_whole.questions |
 | `plc-multihopquestions-versions-liveloorerank-top10minuswhole-p` | 1.0e-4 | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank.top10_minus_whole.p |
 | `plc-multihopquestions-versions-liveloorerank-first2kminuswhole-diff` | -55.3 | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank.first2k_minus_whole |
 | `plc-multihopquestions-versions-liveloorerank-first2kminuswhole-ci` | [-60.2, -50.4] | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank.first2k_minus_whole |
+| `plc-multihopquestions-versions-liveloorerank-first2kminuswhole-neg` | +55.3 | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank.first2k_minus_whole (negated) |
+| `plc-multihopquestions-versions-liveloorerank-first2kminuswhole-negci` | [+50.4, +60.2] | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank.first2k_minus_whole (negated) |
 | `plc-multihopquestions-versions-liveloorerank-first2kminuswhole-asks` | 282 | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank.first2k_minus_whole.asks |
 | `plc-multihopquestions-versions-liveloorerank-first2kminuswhole-questions` | 282 | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank.first2k_minus_whole.questions |
 | `plc-multihopquestions-versions-liveloorerank-first2kminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank.first2k_minus_whole.p |
@@ -9838,16 +10270,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plc-multihopquestions-versions-liveloorerankfetch-tokens` | 17,169 | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank_fetch.tokens |
 | `plc-multihopquestions-versions-liveloorerankfetch-foundminuswhole-diff` | +1.8 | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank_fetch.found_minus_whole |
 | `plc-multihopquestions-versions-liveloorerankfetch-foundminuswhole-ci` | [+0.4, +3.5] | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank_fetch.found_minus_whole |
+| `plc-multihopquestions-versions-liveloorerankfetch-foundminuswhole-neg` | -1.8 | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank_fetch.found_minus_whole (negated) |
+| `plc-multihopquestions-versions-liveloorerankfetch-foundminuswhole-negci` | [-3.5, -0.4] | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank_fetch.found_minus_whole (negated) |
 | `plc-multihopquestions-versions-liveloorerankfetch-foundminuswhole-asks` | 282 | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank_fetch.found_minus_whole.asks |
 | `plc-multihopquestions-versions-liveloorerankfetch-foundminuswhole-questions` | 282 | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank_fetch.found_minus_whole.questions |
 | `plc-multihopquestions-versions-liveloorerankfetch-foundminuswhole-p` | 0.063 | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank_fetch.found_minus_whole.p |
 | `plc-multihopquestions-versions-liveloorerankfetch-top10minuswhole-diff` | -36.0 | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank_fetch.top10_minus_whole |
 | `plc-multihopquestions-versions-liveloorerankfetch-top10minuswhole-ci` | [-40.8, -31.4] | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank_fetch.top10_minus_whole |
+| `plc-multihopquestions-versions-liveloorerankfetch-top10minuswhole-neg` | +36.0 | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank_fetch.top10_minus_whole (negated) |
+| `plc-multihopquestions-versions-liveloorerankfetch-top10minuswhole-negci` | [+31.4, +40.8] | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank_fetch.top10_minus_whole (negated) |
 | `plc-multihopquestions-versions-liveloorerankfetch-top10minuswhole-asks` | 282 | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank_fetch.top10_minus_whole.asks |
 | `plc-multihopquestions-versions-liveloorerankfetch-top10minuswhole-questions` | 282 | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank_fetch.top10_minus_whole.questions |
 | `plc-multihopquestions-versions-liveloorerankfetch-top10minuswhole-p` | 1.0e-4 | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank_fetch.top10_minus_whole.p |
 | `plc-multihopquestions-versions-liveloorerankfetch-first2kminuswhole-diff` | -34.1 | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank_fetch.first2k_minus_whole |
 | `plc-multihopquestions-versions-liveloorerankfetch-first2kminuswhole-ci` | [-38.9, -29.3] | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank_fetch.first2k_minus_whole |
+| `plc-multihopquestions-versions-liveloorerankfetch-first2kminuswhole-neg` | +34.1 | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank_fetch.first2k_minus_whole (negated) |
+| `plc-multihopquestions-versions-liveloorerankfetch-first2kminuswhole-negci` | [+29.3, +38.9] | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank_fetch.first2k_minus_whole (negated) |
 | `plc-multihopquestions-versions-liveloorerankfetch-first2kminuswhole-asks` | 282 | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank_fetch.first2k_minus_whole.asks |
 | `plc-multihopquestions-versions-liveloorerankfetch-first2kminuswhole-questions` | 282 | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank_fetch.first2k_minus_whole.questions |
 | `plc-multihopquestions-versions-liveloorerankfetch-first2kminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.multi_hop questions.versions.live_loo_rerank_fetch.first2k_minus_whole.p |
@@ -9857,16 +10295,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plc-multihopquestions-versions-fullb2000-tokens` | 1,741 | PARTS_LOCOMO.multi_hop questions.versions.full_b2000.tokens |
 | `plc-multihopquestions-versions-fullb2000-foundminuswhole-diff` | -17.9 | PARTS_LOCOMO.multi_hop questions.versions.full_b2000.found_minus_whole |
 | `plc-multihopquestions-versions-fullb2000-foundminuswhole-ci` | [-21.0, -14.9] | PARTS_LOCOMO.multi_hop questions.versions.full_b2000.found_minus_whole |
+| `plc-multihopquestions-versions-fullb2000-foundminuswhole-neg` | +17.9 | PARTS_LOCOMO.multi_hop questions.versions.full_b2000.found_minus_whole (negated) |
+| `plc-multihopquestions-versions-fullb2000-foundminuswhole-negci` | [+14.9, +21.0] | PARTS_LOCOMO.multi_hop questions.versions.full_b2000.found_minus_whole (negated) |
 | `plc-multihopquestions-versions-fullb2000-foundminuswhole-asks` | 282 | PARTS_LOCOMO.multi_hop questions.versions.full_b2000.found_minus_whole.asks |
 | `plc-multihopquestions-versions-fullb2000-foundminuswhole-questions` | 282 | PARTS_LOCOMO.multi_hop questions.versions.full_b2000.found_minus_whole.questions |
 | `plc-multihopquestions-versions-fullb2000-foundminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.multi_hop questions.versions.full_b2000.found_minus_whole.p |
 | `plc-multihopquestions-versions-fullb2000-top10minuswhole-diff` | +0.7 | PARTS_LOCOMO.multi_hop questions.versions.full_b2000.top10_minus_whole |
 | `plc-multihopquestions-versions-fullb2000-top10minuswhole-ci` | [-0.9, +2.0] | PARTS_LOCOMO.multi_hop questions.versions.full_b2000.top10_minus_whole |
+| `plc-multihopquestions-versions-fullb2000-top10minuswhole-neg` | -0.7 | PARTS_LOCOMO.multi_hop questions.versions.full_b2000.top10_minus_whole (negated) |
+| `plc-multihopquestions-versions-fullb2000-top10minuswhole-negci` | [-2.0, +0.9] | PARTS_LOCOMO.multi_hop questions.versions.full_b2000.top10_minus_whole (negated) |
 | `plc-multihopquestions-versions-fullb2000-top10minuswhole-asks` | 282 | PARTS_LOCOMO.multi_hop questions.versions.full_b2000.top10_minus_whole.asks |
 | `plc-multihopquestions-versions-fullb2000-top10minuswhole-questions` | 282 | PARTS_LOCOMO.multi_hop questions.versions.full_b2000.top10_minus_whole.questions |
 | `plc-multihopquestions-versions-fullb2000-top10minuswhole-p` | 0.399 | PARTS_LOCOMO.multi_hop questions.versions.full_b2000.top10_minus_whole.p |
 | `plc-multihopquestions-versions-fullb2000-first2kminuswhole-diff` | -0.4 | PARTS_LOCOMO.multi_hop questions.versions.full_b2000.first2k_minus_whole |
 | `plc-multihopquestions-versions-fullb2000-first2kminuswhole-ci` | [-2.0, +1.1] | PARTS_LOCOMO.multi_hop questions.versions.full_b2000.first2k_minus_whole |
+| `plc-multihopquestions-versions-fullb2000-first2kminuswhole-neg` | +0.4 | PARTS_LOCOMO.multi_hop questions.versions.full_b2000.first2k_minus_whole (negated) |
+| `plc-multihopquestions-versions-fullb2000-first2kminuswhole-negci` | [-1.1, +2.0] | PARTS_LOCOMO.multi_hop questions.versions.full_b2000.first2k_minus_whole (negated) |
 | `plc-multihopquestions-versions-fullb2000-first2kminuswhole-asks` | 282 | PARTS_LOCOMO.multi_hop questions.versions.full_b2000.first2k_minus_whole.asks |
 | `plc-multihopquestions-versions-fullb2000-first2kminuswhole-questions` | 282 | PARTS_LOCOMO.multi_hop questions.versions.full_b2000.first2k_minus_whole.questions |
 | `plc-multihopquestions-versions-fullb2000-first2kminuswhole-p` | 0.585 | PARTS_LOCOMO.multi_hop questions.versions.full_b2000.first2k_minus_whole.p |
@@ -9876,16 +10320,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plc-multihopquestions-versions-barevector-tokens` | 23,981 | PARTS_LOCOMO.multi_hop questions.versions.bare_vector.tokens |
 | `plc-multihopquestions-versions-barevector-foundminuswhole-diff` | +7.4 | PARTS_LOCOMO.multi_hop questions.versions.bare_vector.found_minus_whole |
 | `plc-multihopquestions-versions-barevector-foundminuswhole-ci` | [+5.3, +9.8] | PARTS_LOCOMO.multi_hop questions.versions.bare_vector.found_minus_whole |
+| `plc-multihopquestions-versions-barevector-foundminuswhole-neg` | -7.4 | PARTS_LOCOMO.multi_hop questions.versions.bare_vector.found_minus_whole (negated) |
+| `plc-multihopquestions-versions-barevector-foundminuswhole-negci` | [-9.8, -5.3] | PARTS_LOCOMO.multi_hop questions.versions.bare_vector.found_minus_whole (negated) |
 | `plc-multihopquestions-versions-barevector-foundminuswhole-asks` | 282 | PARTS_LOCOMO.multi_hop questions.versions.bare_vector.found_minus_whole.asks |
 | `plc-multihopquestions-versions-barevector-foundminuswhole-questions` | 282 | PARTS_LOCOMO.multi_hop questions.versions.bare_vector.found_minus_whole.questions |
 | `plc-multihopquestions-versions-barevector-foundminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.multi_hop questions.versions.bare_vector.found_minus_whole.p |
 | `plc-multihopquestions-versions-barevector-top10minuswhole-diff` | -22.6 | PARTS_LOCOMO.multi_hop questions.versions.bare_vector.top10_minus_whole |
 | `plc-multihopquestions-versions-barevector-top10minuswhole-ci` | [-26.5, -18.8] | PARTS_LOCOMO.multi_hop questions.versions.bare_vector.top10_minus_whole |
+| `plc-multihopquestions-versions-barevector-top10minuswhole-neg` | +22.6 | PARTS_LOCOMO.multi_hop questions.versions.bare_vector.top10_minus_whole (negated) |
+| `plc-multihopquestions-versions-barevector-top10minuswhole-negci` | [+18.8, +26.5] | PARTS_LOCOMO.multi_hop questions.versions.bare_vector.top10_minus_whole (negated) |
 | `plc-multihopquestions-versions-barevector-top10minuswhole-asks` | 282 | PARTS_LOCOMO.multi_hop questions.versions.bare_vector.top10_minus_whole.asks |
 | `plc-multihopquestions-versions-barevector-top10minuswhole-questions` | 282 | PARTS_LOCOMO.multi_hop questions.versions.bare_vector.top10_minus_whole.questions |
 | `plc-multihopquestions-versions-barevector-top10minuswhole-p` | 1.0e-4 | PARTS_LOCOMO.multi_hop questions.versions.bare_vector.top10_minus_whole.p |
 | `plc-multihopquestions-versions-barevector-first2kminuswhole-diff` | -0.8 | PARTS_LOCOMO.multi_hop questions.versions.bare_vector.first2k_minus_whole |
 | `plc-multihopquestions-versions-barevector-first2kminuswhole-ci` | [-4.5, +3.1] | PARTS_LOCOMO.multi_hop questions.versions.bare_vector.first2k_minus_whole |
+| `plc-multihopquestions-versions-barevector-first2kminuswhole-neg` | +0.8 | PARTS_LOCOMO.multi_hop questions.versions.bare_vector.first2k_minus_whole (negated) |
+| `plc-multihopquestions-versions-barevector-first2kminuswhole-negci` | [-3.1, +4.5] | PARTS_LOCOMO.multi_hop questions.versions.bare_vector.first2k_minus_whole (negated) |
 | `plc-multihopquestions-versions-barevector-first2kminuswhole-asks` | 282 | PARTS_LOCOMO.multi_hop questions.versions.bare_vector.first2k_minus_whole.asks |
 | `plc-multihopquestions-versions-barevector-first2kminuswhole-questions` | 282 | PARTS_LOCOMO.multi_hop questions.versions.bare_vector.first2k_minus_whole.questions |
 | `plc-multihopquestions-versions-barevector-first2kminuswhole-p` | 0.689 | PARTS_LOCOMO.multi_hop questions.versions.bare_vector.first2k_minus_whole.p |
@@ -9910,16 +10360,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plc-opendomainquestions-versions-warmvector-tokens` | 8,873 | PARTS_LOCOMO.open_domain questions.versions.warm_vector.tokens |
 | `plc-opendomainquestions-versions-warmvector-foundminuswhole-diff` | -12.2 | PARTS_LOCOMO.open_domain questions.versions.warm_vector.found_minus_whole |
 | `plc-opendomainquestions-versions-warmvector-foundminuswhole-ci` | [-18.1, -7.0] | PARTS_LOCOMO.open_domain questions.versions.warm_vector.found_minus_whole |
+| `plc-opendomainquestions-versions-warmvector-foundminuswhole-neg` | +12.2 | PARTS_LOCOMO.open_domain questions.versions.warm_vector.found_minus_whole (negated) |
+| `plc-opendomainquestions-versions-warmvector-foundminuswhole-negci` | [+7.0, +18.1] | PARTS_LOCOMO.open_domain questions.versions.warm_vector.found_minus_whole (negated) |
 | `plc-opendomainquestions-versions-warmvector-foundminuswhole-asks` | 89 | PARTS_LOCOMO.open_domain questions.versions.warm_vector.found_minus_whole.asks |
 | `plc-opendomainquestions-versions-warmvector-foundminuswhole-questions` | 89 | PARTS_LOCOMO.open_domain questions.versions.warm_vector.found_minus_whole.questions |
 | `plc-opendomainquestions-versions-warmvector-foundminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.open_domain questions.versions.warm_vector.found_minus_whole.p |
 | `plc-opendomainquestions-versions-warmvector-top10minuswhole-diff` | -3.7 | PARTS_LOCOMO.open_domain questions.versions.warm_vector.top10_minus_whole |
 | `plc-opendomainquestions-versions-warmvector-top10minuswhole-ci` | [-8.9, +0.9] | PARTS_LOCOMO.open_domain questions.versions.warm_vector.top10_minus_whole |
+| `plc-opendomainquestions-versions-warmvector-top10minuswhole-neg` | +3.7 | PARTS_LOCOMO.open_domain questions.versions.warm_vector.top10_minus_whole (negated) |
+| `plc-opendomainquestions-versions-warmvector-top10minuswhole-negci` | [-0.9, +8.9] | PARTS_LOCOMO.open_domain questions.versions.warm_vector.top10_minus_whole (negated) |
 | `plc-opendomainquestions-versions-warmvector-top10minuswhole-asks` | 89 | PARTS_LOCOMO.open_domain questions.versions.warm_vector.top10_minus_whole.asks |
 | `plc-opendomainquestions-versions-warmvector-top10minuswhole-questions` | 89 | PARTS_LOCOMO.open_domain questions.versions.warm_vector.top10_minus_whole.questions |
 | `plc-opendomainquestions-versions-warmvector-top10minuswhole-p` | 0.173 | PARTS_LOCOMO.open_domain questions.versions.warm_vector.top10_minus_whole.p |
 | `plc-opendomainquestions-versions-warmvector-first2kminuswhole-diff` | -5.9 | PARTS_LOCOMO.open_domain questions.versions.warm_vector.first2k_minus_whole |
 | `plc-opendomainquestions-versions-warmvector-first2kminuswhole-ci` | [-11.1, -1.5] | PARTS_LOCOMO.open_domain questions.versions.warm_vector.first2k_minus_whole |
+| `plc-opendomainquestions-versions-warmvector-first2kminuswhole-neg` | +5.9 | PARTS_LOCOMO.open_domain questions.versions.warm_vector.first2k_minus_whole (negated) |
+| `plc-opendomainquestions-versions-warmvector-first2kminuswhole-negci` | [+1.5, +11.1] | PARTS_LOCOMO.open_domain questions.versions.warm_vector.first2k_minus_whole (negated) |
 | `plc-opendomainquestions-versions-warmvector-first2kminuswhole-asks` | 89 | PARTS_LOCOMO.open_domain questions.versions.warm_vector.first2k_minus_whole.asks |
 | `plc-opendomainquestions-versions-warmvector-first2kminuswhole-questions` | 89 | PARTS_LOCOMO.open_domain questions.versions.warm_vector.first2k_minus_whole.questions |
 | `plc-opendomainquestions-versions-warmvector-first2kminuswhole-p` | 0.017 | PARTS_LOCOMO.open_domain questions.versions.warm_vector.first2k_minus_whole.p |
@@ -9929,16 +10385,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plc-opendomainquestions-versions-add1bm25-tokens` | 16,696 | PARTS_LOCOMO.open_domain questions.versions.add_1_bm25.tokens |
 | `plc-opendomainquestions-versions-add1bm25-foundminuswhole-diff` | +9.7 | PARTS_LOCOMO.open_domain questions.versions.add_1_bm25.found_minus_whole |
 | `plc-opendomainquestions-versions-add1bm25-foundminuswhole-ci` | [+3.9, +16.5] | PARTS_LOCOMO.open_domain questions.versions.add_1_bm25.found_minus_whole |
+| `plc-opendomainquestions-versions-add1bm25-foundminuswhole-neg` | -9.7 | PARTS_LOCOMO.open_domain questions.versions.add_1_bm25.found_minus_whole (negated) |
+| `plc-opendomainquestions-versions-add1bm25-foundminuswhole-negci` | [-16.5, -3.9] | PARTS_LOCOMO.open_domain questions.versions.add_1_bm25.found_minus_whole (negated) |
 | `plc-opendomainquestions-versions-add1bm25-foundminuswhole-asks` | 89 | PARTS_LOCOMO.open_domain questions.versions.add_1_bm25.found_minus_whole.asks |
 | `plc-opendomainquestions-versions-add1bm25-foundminuswhole-questions` | 89 | PARTS_LOCOMO.open_domain questions.versions.add_1_bm25.found_minus_whole.questions |
 | `plc-opendomainquestions-versions-add1bm25-foundminuswhole-p` | 0.004 | PARTS_LOCOMO.open_domain questions.versions.add_1_bm25.found_minus_whole.p |
 | `plc-opendomainquestions-versions-add1bm25-top10minuswhole-diff` | -27.3 | PARTS_LOCOMO.open_domain questions.versions.add_1_bm25.top10_minus_whole |
 | `plc-opendomainquestions-versions-add1bm25-top10minuswhole-ci` | [-37.3, -17.5] | PARTS_LOCOMO.open_domain questions.versions.add_1_bm25.top10_minus_whole |
+| `plc-opendomainquestions-versions-add1bm25-top10minuswhole-neg` | +27.3 | PARTS_LOCOMO.open_domain questions.versions.add_1_bm25.top10_minus_whole (negated) |
+| `plc-opendomainquestions-versions-add1bm25-top10minuswhole-negci` | [+17.5, +37.3] | PARTS_LOCOMO.open_domain questions.versions.add_1_bm25.top10_minus_whole (negated) |
 | `plc-opendomainquestions-versions-add1bm25-top10minuswhole-asks` | 89 | PARTS_LOCOMO.open_domain questions.versions.add_1_bm25.top10_minus_whole.asks |
 | `plc-opendomainquestions-versions-add1bm25-top10minuswhole-questions` | 89 | PARTS_LOCOMO.open_domain questions.versions.add_1_bm25.top10_minus_whole.questions |
 | `plc-opendomainquestions-versions-add1bm25-top10minuswhole-p` | 1.0e-4 | PARTS_LOCOMO.open_domain questions.versions.add_1_bm25.top10_minus_whole.p |
 | `plc-opendomainquestions-versions-add1bm25-first2kminuswhole-diff` | -24.0 | PARTS_LOCOMO.open_domain questions.versions.add_1_bm25.first2k_minus_whole |
 | `plc-opendomainquestions-versions-add1bm25-first2kminuswhole-ci` | [-33.8, -14.0] | PARTS_LOCOMO.open_domain questions.versions.add_1_bm25.first2k_minus_whole |
+| `plc-opendomainquestions-versions-add1bm25-first2kminuswhole-neg` | +24.0 | PARTS_LOCOMO.open_domain questions.versions.add_1_bm25.first2k_minus_whole (negated) |
+| `plc-opendomainquestions-versions-add1bm25-first2kminuswhole-negci` | [+14.0, +33.8] | PARTS_LOCOMO.open_domain questions.versions.add_1_bm25.first2k_minus_whole (negated) |
 | `plc-opendomainquestions-versions-add1bm25-first2kminuswhole-asks` | 89 | PARTS_LOCOMO.open_domain questions.versions.add_1_bm25.first2k_minus_whole.asks |
 | `plc-opendomainquestions-versions-add1bm25-first2kminuswhole-questions` | 89 | PARTS_LOCOMO.open_domain questions.versions.add_1_bm25.first2k_minus_whole.questions |
 | `plc-opendomainquestions-versions-add1bm25-first2kminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.open_domain questions.versions.add_1_bm25.first2k_minus_whole.p |
@@ -9948,16 +10410,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plc-opendomainquestions-versions-add2rerank-tokens` | 16,696 | PARTS_LOCOMO.open_domain questions.versions.add_2_rerank.tokens |
 | `plc-opendomainquestions-versions-add2rerank-foundminuswhole-diff` | +9.7 | PARTS_LOCOMO.open_domain questions.versions.add_2_rerank.found_minus_whole |
 | `plc-opendomainquestions-versions-add2rerank-foundminuswhole-ci` | [+3.9, +16.5] | PARTS_LOCOMO.open_domain questions.versions.add_2_rerank.found_minus_whole |
+| `plc-opendomainquestions-versions-add2rerank-foundminuswhole-neg` | -9.7 | PARTS_LOCOMO.open_domain questions.versions.add_2_rerank.found_minus_whole (negated) |
+| `plc-opendomainquestions-versions-add2rerank-foundminuswhole-negci` | [-16.5, -3.9] | PARTS_LOCOMO.open_domain questions.versions.add_2_rerank.found_minus_whole (negated) |
 | `plc-opendomainquestions-versions-add2rerank-foundminuswhole-asks` | 89 | PARTS_LOCOMO.open_domain questions.versions.add_2_rerank.found_minus_whole.asks |
 | `plc-opendomainquestions-versions-add2rerank-foundminuswhole-questions` | 89 | PARTS_LOCOMO.open_domain questions.versions.add_2_rerank.found_minus_whole.questions |
 | `plc-opendomainquestions-versions-add2rerank-foundminuswhole-p` | 0.004 | PARTS_LOCOMO.open_domain questions.versions.add_2_rerank.found_minus_whole.p |
 | `plc-opendomainquestions-versions-add2rerank-top10minuswhole-diff` | +6.6 | PARTS_LOCOMO.open_domain questions.versions.add_2_rerank.top10_minus_whole |
 | `plc-opendomainquestions-versions-add2rerank-top10minuswhole-ci` | [+2.3, +11.3] | PARTS_LOCOMO.open_domain questions.versions.add_2_rerank.top10_minus_whole |
+| `plc-opendomainquestions-versions-add2rerank-top10minuswhole-neg` | -6.6 | PARTS_LOCOMO.open_domain questions.versions.add_2_rerank.top10_minus_whole (negated) |
+| `plc-opendomainquestions-versions-add2rerank-top10minuswhole-negci` | [-11.3, -2.3] | PARTS_LOCOMO.open_domain questions.versions.add_2_rerank.top10_minus_whole (negated) |
 | `plc-opendomainquestions-versions-add2rerank-top10minuswhole-asks` | 89 | PARTS_LOCOMO.open_domain questions.versions.add_2_rerank.top10_minus_whole.asks |
 | `plc-opendomainquestions-versions-add2rerank-top10minuswhole-questions` | 89 | PARTS_LOCOMO.open_domain questions.versions.add_2_rerank.top10_minus_whole.questions |
 | `plc-opendomainquestions-versions-add2rerank-top10minuswhole-p` | 0.004 | PARTS_LOCOMO.open_domain questions.versions.add_2_rerank.top10_minus_whole.p |
 | `plc-opendomainquestions-versions-add2rerank-first2kminuswhole-diff` | +7.3 | PARTS_LOCOMO.open_domain questions.versions.add_2_rerank.first2k_minus_whole |
 | `plc-opendomainquestions-versions-add2rerank-first2kminuswhole-ci` | [+2.2, +12.9] | PARTS_LOCOMO.open_domain questions.versions.add_2_rerank.first2k_minus_whole |
+| `plc-opendomainquestions-versions-add2rerank-first2kminuswhole-neg` | -7.3 | PARTS_LOCOMO.open_domain questions.versions.add_2_rerank.first2k_minus_whole (negated) |
+| `plc-opendomainquestions-versions-add2rerank-first2kminuswhole-negci` | [-12.9, -2.2] | PARTS_LOCOMO.open_domain questions.versions.add_2_rerank.first2k_minus_whole (negated) |
 | `plc-opendomainquestions-versions-add2rerank-first2kminuswhole-asks` | 89 | PARTS_LOCOMO.open_domain questions.versions.add_2_rerank.first2k_minus_whole.asks |
 | `plc-opendomainquestions-versions-add2rerank-first2kminuswhole-questions` | 89 | PARTS_LOCOMO.open_domain questions.versions.add_2_rerank.first2k_minus_whole.questions |
 | `plc-opendomainquestions-versions-add2rerank-first2kminuswhole-p` | 0.017 | PARTS_LOCOMO.open_domain questions.versions.add_2_rerank.first2k_minus_whole.p |
@@ -9967,16 +10435,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plc-opendomainquestions-versions-liveloorerank-tokens` | 4,695 | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank.tokens |
 | `plc-opendomainquestions-versions-liveloorerank-foundminuswhole-diff` | -50.1 | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank.found_minus_whole |
 | `plc-opendomainquestions-versions-liveloorerank-foundminuswhole-ci` | [-60.0, -40.6] | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank.found_minus_whole |
+| `plc-opendomainquestions-versions-liveloorerank-foundminuswhole-neg` | +50.1 | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank.found_minus_whole (negated) |
+| `plc-opendomainquestions-versions-liveloorerank-foundminuswhole-negci` | [+40.6, +60.0] | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank.found_minus_whole (negated) |
 | `plc-opendomainquestions-versions-liveloorerank-foundminuswhole-asks` | 89 | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank.found_minus_whole.asks |
 | `plc-opendomainquestions-versions-liveloorerank-foundminuswhole-questions` | 89 | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank.found_minus_whole.questions |
 | `plc-opendomainquestions-versions-liveloorerank-foundminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank.found_minus_whole.p |
 | `plc-opendomainquestions-versions-liveloorerank-top10minuswhole-diff` | -38.5 | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank.top10_minus_whole |
 | `plc-opendomainquestions-versions-liveloorerank-top10minuswhole-ci` | [-47.9, -29.4] | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank.top10_minus_whole |
+| `plc-opendomainquestions-versions-liveloorerank-top10minuswhole-neg` | +38.5 | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank.top10_minus_whole (negated) |
+| `plc-opendomainquestions-versions-liveloorerank-top10minuswhole-negci` | [+29.4, +47.9] | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank.top10_minus_whole (negated) |
 | `plc-opendomainquestions-versions-liveloorerank-top10minuswhole-asks` | 89 | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank.top10_minus_whole.asks |
 | `plc-opendomainquestions-versions-liveloorerank-top10minuswhole-questions` | 89 | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank.top10_minus_whole.questions |
 | `plc-opendomainquestions-versions-liveloorerank-top10minuswhole-p` | 1.0e-4 | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank.top10_minus_whole.p |
 | `plc-opendomainquestions-versions-liveloorerank-first2kminuswhole-diff` | -44.9 | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank.first2k_minus_whole |
 | `plc-opendomainquestions-versions-liveloorerank-first2kminuswhole-ci` | [-54.4, -35.7] | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank.first2k_minus_whole |
+| `plc-opendomainquestions-versions-liveloorerank-first2kminuswhole-neg` | +44.9 | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank.first2k_minus_whole (negated) |
+| `plc-opendomainquestions-versions-liveloorerank-first2kminuswhole-negci` | [+35.7, +54.4] | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank.first2k_minus_whole (negated) |
 | `plc-opendomainquestions-versions-liveloorerank-first2kminuswhole-asks` | 89 | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank.first2k_minus_whole.asks |
 | `plc-opendomainquestions-versions-liveloorerank-first2kminuswhole-questions` | 89 | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank.first2k_minus_whole.questions |
 | `plc-opendomainquestions-versions-liveloorerank-first2kminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank.first2k_minus_whole.p |
@@ -9986,16 +10460,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plc-opendomainquestions-versions-liveloorerankfetch-tokens` | 17,423 | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank_fetch.tokens |
 | `plc-opendomainquestions-versions-liveloorerankfetch-foundminuswhole-diff` | +10.1 | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank_fetch.found_minus_whole |
 | `plc-opendomainquestions-versions-liveloorerankfetch-foundminuswhole-ci` | [+4.5, +16.9] | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank_fetch.found_minus_whole |
+| `plc-opendomainquestions-versions-liveloorerankfetch-foundminuswhole-neg` | -10.1 | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank_fetch.found_minus_whole (negated) |
+| `plc-opendomainquestions-versions-liveloorerankfetch-foundminuswhole-negci` | [-16.9, -4.5] | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank_fetch.found_minus_whole (negated) |
 | `plc-opendomainquestions-versions-liveloorerankfetch-foundminuswhole-asks` | 89 | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank_fetch.found_minus_whole.asks |
 | `plc-opendomainquestions-versions-liveloorerankfetch-foundminuswhole-questions` | 89 | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank_fetch.found_minus_whole.questions |
 | `plc-opendomainquestions-versions-liveloorerankfetch-foundminuswhole-p` | 0.004 | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank_fetch.found_minus_whole.p |
 | `plc-opendomainquestions-versions-liveloorerankfetch-top10minuswhole-diff` | -24.2 | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank_fetch.top10_minus_whole |
 | `plc-opendomainquestions-versions-liveloorerankfetch-top10minuswhole-ci` | [-34.3, -14.3] | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank_fetch.top10_minus_whole |
+| `plc-opendomainquestions-versions-liveloorerankfetch-top10minuswhole-neg` | +24.2 | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank_fetch.top10_minus_whole (negated) |
+| `plc-opendomainquestions-versions-liveloorerankfetch-top10minuswhole-negci` | [+14.3, +34.3] | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank_fetch.top10_minus_whole (negated) |
 | `plc-opendomainquestions-versions-liveloorerankfetch-top10minuswhole-asks` | 89 | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank_fetch.top10_minus_whole.asks |
 | `plc-opendomainquestions-versions-liveloorerankfetch-top10minuswhole-questions` | 89 | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank_fetch.top10_minus_whole.questions |
 | `plc-opendomainquestions-versions-liveloorerankfetch-top10minuswhole-p` | 1.0e-4 | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank_fetch.top10_minus_whole.p |
 | `plc-opendomainquestions-versions-liveloorerankfetch-first2kminuswhole-diff` | -21.6 | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank_fetch.first2k_minus_whole |
 | `plc-opendomainquestions-versions-liveloorerankfetch-first2kminuswhole-ci` | [-31.1, -12.0] | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank_fetch.first2k_minus_whole |
+| `plc-opendomainquestions-versions-liveloorerankfetch-first2kminuswhole-neg` | +21.6 | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank_fetch.first2k_minus_whole (negated) |
+| `plc-opendomainquestions-versions-liveloorerankfetch-first2kminuswhole-negci` | [+12.0, +31.1] | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank_fetch.first2k_minus_whole (negated) |
 | `plc-opendomainquestions-versions-liveloorerankfetch-first2kminuswhole-asks` | 89 | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank_fetch.first2k_minus_whole.asks |
 | `plc-opendomainquestions-versions-liveloorerankfetch-first2kminuswhole-questions` | 89 | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank_fetch.first2k_minus_whole.questions |
 | `plc-opendomainquestions-versions-liveloorerankfetch-first2kminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.open_domain questions.versions.live_loo_rerank_fetch.first2k_minus_whole.p |
@@ -10005,16 +10485,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plc-opendomainquestions-versions-fullb2000-tokens` | 1,598 | PARTS_LOCOMO.open_domain questions.versions.full_b2000.tokens |
 | `plc-opendomainquestions-versions-fullb2000-foundminuswhole-diff` | -18.9 | PARTS_LOCOMO.open_domain questions.versions.full_b2000.found_minus_whole |
 | `plc-opendomainquestions-versions-fullb2000-foundminuswhole-ci` | [-25.5, -12.5] | PARTS_LOCOMO.open_domain questions.versions.full_b2000.found_minus_whole |
+| `plc-opendomainquestions-versions-fullb2000-foundminuswhole-neg` | +18.9 | PARTS_LOCOMO.open_domain questions.versions.full_b2000.found_minus_whole (negated) |
+| `plc-opendomainquestions-versions-fullb2000-foundminuswhole-negci` | [+12.5, +25.5] | PARTS_LOCOMO.open_domain questions.versions.full_b2000.found_minus_whole (negated) |
 | `plc-opendomainquestions-versions-fullb2000-foundminuswhole-asks` | 89 | PARTS_LOCOMO.open_domain questions.versions.full_b2000.found_minus_whole.asks |
 | `plc-opendomainquestions-versions-fullb2000-foundminuswhole-questions` | 89 | PARTS_LOCOMO.open_domain questions.versions.full_b2000.found_minus_whole.questions |
 | `plc-opendomainquestions-versions-fullb2000-foundminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.open_domain questions.versions.full_b2000.found_minus_whole.p |
 | `plc-opendomainquestions-versions-fullb2000-top10minuswhole-diff` | +0.6 | PARTS_LOCOMO.open_domain questions.versions.full_b2000.top10_minus_whole |
 | `plc-opendomainquestions-versions-fullb2000-top10minuswhole-ci` | [-0.6, +2.0] | PARTS_LOCOMO.open_domain questions.versions.full_b2000.top10_minus_whole |
+| `plc-opendomainquestions-versions-fullb2000-top10minuswhole-neg` | -0.6 | PARTS_LOCOMO.open_domain questions.versions.full_b2000.top10_minus_whole (negated) |
+| `plc-opendomainquestions-versions-fullb2000-top10minuswhole-negci` | [-2.0, +0.6] | PARTS_LOCOMO.open_domain questions.versions.full_b2000.top10_minus_whole (negated) |
 | `plc-opendomainquestions-versions-fullb2000-top10minuswhole-asks` | 89 | PARTS_LOCOMO.open_domain questions.versions.full_b2000.top10_minus_whole.asks |
 | `plc-opendomainquestions-versions-fullb2000-top10minuswhole-questions` | 89 | PARTS_LOCOMO.open_domain questions.versions.full_b2000.top10_minus_whole.questions |
 | `plc-opendomainquestions-versions-fullb2000-top10minuswhole-p` | 0.747 | PARTS_LOCOMO.open_domain questions.versions.full_b2000.top10_minus_whole.p |
 | `plc-opendomainquestions-versions-fullb2000-first2kminuswhole-diff` | -1.3 | PARTS_LOCOMO.open_domain questions.versions.full_b2000.first2k_minus_whole |
 | `plc-opendomainquestions-versions-fullb2000-first2kminuswhole-ci` | [-5.0, +1.9] | PARTS_LOCOMO.open_domain questions.versions.full_b2000.first2k_minus_whole |
+| `plc-opendomainquestions-versions-fullb2000-first2kminuswhole-neg` | +1.3 | PARTS_LOCOMO.open_domain questions.versions.full_b2000.first2k_minus_whole (negated) |
+| `plc-opendomainquestions-versions-fullb2000-first2kminuswhole-negci` | [-1.9, +5.0] | PARTS_LOCOMO.open_domain questions.versions.full_b2000.first2k_minus_whole (negated) |
 | `plc-opendomainquestions-versions-fullb2000-first2kminuswhole-asks` | 89 | PARTS_LOCOMO.open_domain questions.versions.full_b2000.first2k_minus_whole.asks |
 | `plc-opendomainquestions-versions-fullb2000-first2kminuswhole-questions` | 89 | PARTS_LOCOMO.open_domain questions.versions.full_b2000.first2k_minus_whole.questions |
 | `plc-opendomainquestions-versions-fullb2000-first2kminuswhole-p` | 0.504 | PARTS_LOCOMO.open_domain questions.versions.full_b2000.first2k_minus_whole.p |
@@ -10024,16 +10510,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plc-opendomainquestions-versions-barevector-tokens` | 24,583 | PARTS_LOCOMO.open_domain questions.versions.bare_vector.tokens |
 | `plc-opendomainquestions-versions-barevector-foundminuswhole-diff` | +24.3 | PARTS_LOCOMO.open_domain questions.versions.bare_vector.found_minus_whole |
 | `plc-opendomainquestions-versions-barevector-foundminuswhole-ci` | [+16.7, +32.6] | PARTS_LOCOMO.open_domain questions.versions.bare_vector.found_minus_whole |
+| `plc-opendomainquestions-versions-barevector-foundminuswhole-neg` | -24.3 | PARTS_LOCOMO.open_domain questions.versions.bare_vector.found_minus_whole (negated) |
+| `plc-opendomainquestions-versions-barevector-foundminuswhole-negci` | [-32.6, -16.7] | PARTS_LOCOMO.open_domain questions.versions.bare_vector.found_minus_whole (negated) |
 | `plc-opendomainquestions-versions-barevector-foundminuswhole-asks` | 89 | PARTS_LOCOMO.open_domain questions.versions.bare_vector.found_minus_whole.asks |
 | `plc-opendomainquestions-versions-barevector-foundminuswhole-questions` | 89 | PARTS_LOCOMO.open_domain questions.versions.bare_vector.found_minus_whole.questions |
 | `plc-opendomainquestions-versions-barevector-foundminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.open_domain questions.versions.bare_vector.found_minus_whole.p |
 | `plc-opendomainquestions-versions-barevector-top10minuswhole-diff` | -3.5 | PARTS_LOCOMO.open_domain questions.versions.bare_vector.top10_minus_whole |
 | `plc-opendomainquestions-versions-barevector-top10minuswhole-ci` | [-11.7, +3.9] | PARTS_LOCOMO.open_domain questions.versions.bare_vector.top10_minus_whole |
+| `plc-opendomainquestions-versions-barevector-top10minuswhole-neg` | +3.5 | PARTS_LOCOMO.open_domain questions.versions.bare_vector.top10_minus_whole (negated) |
+| `plc-opendomainquestions-versions-barevector-top10minuswhole-negci` | [-3.9, +11.7] | PARTS_LOCOMO.open_domain questions.versions.bare_vector.top10_minus_whole (negated) |
 | `plc-opendomainquestions-versions-barevector-top10minuswhole-asks` | 89 | PARTS_LOCOMO.open_domain questions.versions.bare_vector.top10_minus_whole.asks |
 | `plc-opendomainquestions-versions-barevector-top10minuswhole-questions` | 89 | PARTS_LOCOMO.open_domain questions.versions.bare_vector.top10_minus_whole.questions |
 | `plc-opendomainquestions-versions-barevector-top10minuswhole-p` | 0.387 | PARTS_LOCOMO.open_domain questions.versions.bare_vector.top10_minus_whole.p |
 | `plc-opendomainquestions-versions-barevector-first2kminuswhole-diff` | +9.8 | PARTS_LOCOMO.open_domain questions.versions.bare_vector.first2k_minus_whole |
 | `plc-opendomainquestions-versions-barevector-first2kminuswhole-ci` | [+2.6, +17.4] | PARTS_LOCOMO.open_domain questions.versions.bare_vector.first2k_minus_whole |
+| `plc-opendomainquestions-versions-barevector-first2kminuswhole-neg` | -9.8 | PARTS_LOCOMO.open_domain questions.versions.bare_vector.first2k_minus_whole (negated) |
+| `plc-opendomainquestions-versions-barevector-first2kminuswhole-negci` | [-17.4, -2.6] | PARTS_LOCOMO.open_domain questions.versions.bare_vector.first2k_minus_whole (negated) |
 | `plc-opendomainquestions-versions-barevector-first2kminuswhole-asks` | 89 | PARTS_LOCOMO.open_domain questions.versions.bare_vector.first2k_minus_whole.asks |
 | `plc-opendomainquestions-versions-barevector-first2kminuswhole-questions` | 89 | PARTS_LOCOMO.open_domain questions.versions.bare_vector.first2k_minus_whole.questions |
 | `plc-opendomainquestions-versions-barevector-first2kminuswhole-p` | 0.016 | PARTS_LOCOMO.open_domain questions.versions.bare_vector.first2k_minus_whole.p |
@@ -10058,16 +10550,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plc-singlehopquestions-versions-warmvector-tokens` | 10,749 | PARTS_LOCOMO.single_hop questions.versions.warm_vector.tokens |
 | `plc-singlehopquestions-versions-warmvector-foundminuswhole-diff` | -9.1 | PARTS_LOCOMO.single_hop questions.versions.warm_vector.found_minus_whole |
 | `plc-singlehopquestions-versions-warmvector-foundminuswhole-ci` | [-11.1, -7.3] | PARTS_LOCOMO.single_hop questions.versions.warm_vector.found_minus_whole |
+| `plc-singlehopquestions-versions-warmvector-foundminuswhole-neg` | +9.1 | PARTS_LOCOMO.single_hop questions.versions.warm_vector.found_minus_whole (negated) |
+| `plc-singlehopquestions-versions-warmvector-foundminuswhole-negci` | [+7.3, +11.1] | PARTS_LOCOMO.single_hop questions.versions.warm_vector.found_minus_whole (negated) |
 | `plc-singlehopquestions-versions-warmvector-foundminuswhole-asks` | 841 | PARTS_LOCOMO.single_hop questions.versions.warm_vector.found_minus_whole.asks |
 | `plc-singlehopquestions-versions-warmvector-foundminuswhole-questions` | 841 | PARTS_LOCOMO.single_hop questions.versions.warm_vector.found_minus_whole.questions |
 | `plc-singlehopquestions-versions-warmvector-foundminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.single_hop questions.versions.warm_vector.found_minus_whole.p |
 | `plc-singlehopquestions-versions-warmvector-top10minuswhole-diff` | -7.4 | PARTS_LOCOMO.single_hop questions.versions.warm_vector.top10_minus_whole |
 | `plc-singlehopquestions-versions-warmvector-top10minuswhole-ci` | [-9.4, -5.7] | PARTS_LOCOMO.single_hop questions.versions.warm_vector.top10_minus_whole |
+| `plc-singlehopquestions-versions-warmvector-top10minuswhole-neg` | +7.4 | PARTS_LOCOMO.single_hop questions.versions.warm_vector.top10_minus_whole (negated) |
+| `plc-singlehopquestions-versions-warmvector-top10minuswhole-negci` | [+5.7, +9.4] | PARTS_LOCOMO.single_hop questions.versions.warm_vector.top10_minus_whole (negated) |
 | `plc-singlehopquestions-versions-warmvector-top10minuswhole-asks` | 841 | PARTS_LOCOMO.single_hop questions.versions.warm_vector.top10_minus_whole.asks |
 | `plc-singlehopquestions-versions-warmvector-top10minuswhole-questions` | 841 | PARTS_LOCOMO.single_hop questions.versions.warm_vector.top10_minus_whole.questions |
 | `plc-singlehopquestions-versions-warmvector-top10minuswhole-p` | 1.0e-4 | PARTS_LOCOMO.single_hop questions.versions.warm_vector.top10_minus_whole.p |
 | `plc-singlehopquestions-versions-warmvector-first2kminuswhole-diff` | -8.2 | PARTS_LOCOMO.single_hop questions.versions.warm_vector.first2k_minus_whole |
 | `plc-singlehopquestions-versions-warmvector-first2kminuswhole-ci` | [-10.0, -6.4] | PARTS_LOCOMO.single_hop questions.versions.warm_vector.first2k_minus_whole |
+| `plc-singlehopquestions-versions-warmvector-first2kminuswhole-neg` | +8.2 | PARTS_LOCOMO.single_hop questions.versions.warm_vector.first2k_minus_whole (negated) |
+| `plc-singlehopquestions-versions-warmvector-first2kminuswhole-negci` | [+6.4, +10.0] | PARTS_LOCOMO.single_hop questions.versions.warm_vector.first2k_minus_whole (negated) |
 | `plc-singlehopquestions-versions-warmvector-first2kminuswhole-asks` | 841 | PARTS_LOCOMO.single_hop questions.versions.warm_vector.first2k_minus_whole.asks |
 | `plc-singlehopquestions-versions-warmvector-first2kminuswhole-questions` | 841 | PARTS_LOCOMO.single_hop questions.versions.warm_vector.first2k_minus_whole.questions |
 | `plc-singlehopquestions-versions-warmvector-first2kminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.single_hop questions.versions.warm_vector.first2k_minus_whole.p |
@@ -10077,16 +10575,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plc-singlehopquestions-versions-add1bm25-tokens` | 16,619 | PARTS_LOCOMO.single_hop questions.versions.add_1_bm25.tokens |
 | `plc-singlehopquestions-versions-add1bm25-foundminuswhole-diff` | -0.4 | PARTS_LOCOMO.single_hop questions.versions.add_1_bm25.found_minus_whole |
 | `plc-singlehopquestions-versions-add1bm25-foundminuswhole-ci` | [-0.8, +0.0] | PARTS_LOCOMO.single_hop questions.versions.add_1_bm25.found_minus_whole |
+| `plc-singlehopquestions-versions-add1bm25-foundminuswhole-neg` | +0.4 | PARTS_LOCOMO.single_hop questions.versions.add_1_bm25.found_minus_whole (negated) |
+| `plc-singlehopquestions-versions-add1bm25-foundminuswhole-negci` | [-0.0, +0.8] | PARTS_LOCOMO.single_hop questions.versions.add_1_bm25.found_minus_whole (negated) |
 | `plc-singlehopquestions-versions-add1bm25-foundminuswhole-asks` | 841 | PARTS_LOCOMO.single_hop questions.versions.add_1_bm25.found_minus_whole.asks |
 | `plc-singlehopquestions-versions-add1bm25-foundminuswhole-questions` | 841 | PARTS_LOCOMO.single_hop questions.versions.add_1_bm25.found_minus_whole.questions |
 | `plc-singlehopquestions-versions-add1bm25-foundminuswhole-p` | 0.254 | PARTS_LOCOMO.single_hop questions.versions.add_1_bm25.found_minus_whole.p |
 | `plc-singlehopquestions-versions-add1bm25-top10minuswhole-diff` | -39.7 | PARTS_LOCOMO.single_hop questions.versions.add_1_bm25.top10_minus_whole |
 | `plc-singlehopquestions-versions-add1bm25-top10minuswhole-ci` | [-43.2, -36.2] | PARTS_LOCOMO.single_hop questions.versions.add_1_bm25.top10_minus_whole |
+| `plc-singlehopquestions-versions-add1bm25-top10minuswhole-neg` | +39.7 | PARTS_LOCOMO.single_hop questions.versions.add_1_bm25.top10_minus_whole (negated) |
+| `plc-singlehopquestions-versions-add1bm25-top10minuswhole-negci` | [+36.2, +43.2] | PARTS_LOCOMO.single_hop questions.versions.add_1_bm25.top10_minus_whole (negated) |
 | `plc-singlehopquestions-versions-add1bm25-top10minuswhole-asks` | 841 | PARTS_LOCOMO.single_hop questions.versions.add_1_bm25.top10_minus_whole.asks |
 | `plc-singlehopquestions-versions-add1bm25-top10minuswhole-questions` | 841 | PARTS_LOCOMO.single_hop questions.versions.add_1_bm25.top10_minus_whole.questions |
 | `plc-singlehopquestions-versions-add1bm25-top10minuswhole-p` | 1.0e-4 | PARTS_LOCOMO.single_hop questions.versions.add_1_bm25.top10_minus_whole.p |
 | `plc-singlehopquestions-versions-add1bm25-first2kminuswhole-diff` | -32.3 | PARTS_LOCOMO.single_hop questions.versions.add_1_bm25.first2k_minus_whole |
 | `plc-singlehopquestions-versions-add1bm25-first2kminuswhole-ci` | [-35.6, -29.2] | PARTS_LOCOMO.single_hop questions.versions.add_1_bm25.first2k_minus_whole |
+| `plc-singlehopquestions-versions-add1bm25-first2kminuswhole-neg` | +32.3 | PARTS_LOCOMO.single_hop questions.versions.add_1_bm25.first2k_minus_whole (negated) |
+| `plc-singlehopquestions-versions-add1bm25-first2kminuswhole-negci` | [+29.2, +35.6] | PARTS_LOCOMO.single_hop questions.versions.add_1_bm25.first2k_minus_whole (negated) |
 | `plc-singlehopquestions-versions-add1bm25-first2kminuswhole-asks` | 841 | PARTS_LOCOMO.single_hop questions.versions.add_1_bm25.first2k_minus_whole.asks |
 | `plc-singlehopquestions-versions-add1bm25-first2kminuswhole-questions` | 841 | PARTS_LOCOMO.single_hop questions.versions.add_1_bm25.first2k_minus_whole.questions |
 | `plc-singlehopquestions-versions-add1bm25-first2kminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.single_hop questions.versions.add_1_bm25.first2k_minus_whole.p |
@@ -10096,16 +10600,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plc-singlehopquestions-versions-add2rerank-tokens` | 16,619 | PARTS_LOCOMO.single_hop questions.versions.add_2_rerank.tokens |
 | `plc-singlehopquestions-versions-add2rerank-foundminuswhole-diff` | -0.4 | PARTS_LOCOMO.single_hop questions.versions.add_2_rerank.found_minus_whole |
 | `plc-singlehopquestions-versions-add2rerank-foundminuswhole-ci` | [-0.8, +0.0] | PARTS_LOCOMO.single_hop questions.versions.add_2_rerank.found_minus_whole |
+| `plc-singlehopquestions-versions-add2rerank-foundminuswhole-neg` | +0.4 | PARTS_LOCOMO.single_hop questions.versions.add_2_rerank.found_minus_whole (negated) |
+| `plc-singlehopquestions-versions-add2rerank-foundminuswhole-negci` | [-0.0, +0.8] | PARTS_LOCOMO.single_hop questions.versions.add_2_rerank.found_minus_whole (negated) |
 | `plc-singlehopquestions-versions-add2rerank-foundminuswhole-asks` | 841 | PARTS_LOCOMO.single_hop questions.versions.add_2_rerank.found_minus_whole.asks |
 | `plc-singlehopquestions-versions-add2rerank-foundminuswhole-questions` | 841 | PARTS_LOCOMO.single_hop questions.versions.add_2_rerank.found_minus_whole.questions |
 | `plc-singlehopquestions-versions-add2rerank-foundminuswhole-p` | 0.254 | PARTS_LOCOMO.single_hop questions.versions.add_2_rerank.found_minus_whole.p |
 | `plc-singlehopquestions-versions-add2rerank-top10minuswhole-diff` | +0.2 | PARTS_LOCOMO.single_hop questions.versions.add_2_rerank.top10_minus_whole |
 | `plc-singlehopquestions-versions-add2rerank-top10minuswhole-ci` | [-0.2, +0.7] | PARTS_LOCOMO.single_hop questions.versions.add_2_rerank.top10_minus_whole |
+| `plc-singlehopquestions-versions-add2rerank-top10minuswhole-neg` | -0.2 | PARTS_LOCOMO.single_hop questions.versions.add_2_rerank.top10_minus_whole (negated) |
+| `plc-singlehopquestions-versions-add2rerank-top10minuswhole-negci` | [-0.7, +0.2] | PARTS_LOCOMO.single_hop questions.versions.add_2_rerank.top10_minus_whole (negated) |
 | `plc-singlehopquestions-versions-add2rerank-top10minuswhole-asks` | 841 | PARTS_LOCOMO.single_hop questions.versions.add_2_rerank.top10_minus_whole.asks |
 | `plc-singlehopquestions-versions-add2rerank-top10minuswhole-questions` | 841 | PARTS_LOCOMO.single_hop questions.versions.add_2_rerank.top10_minus_whole.questions |
 | `plc-singlehopquestions-versions-add2rerank-top10minuswhole-p` | 0.436 | PARTS_LOCOMO.single_hop questions.versions.add_2_rerank.top10_minus_whole.p |
 | `plc-singlehopquestions-versions-add2rerank-first2kminuswhole-diff` | -0.1 | PARTS_LOCOMO.single_hop questions.versions.add_2_rerank.first2k_minus_whole |
 | `plc-singlehopquestions-versions-add2rerank-first2kminuswhole-ci` | [-0.6, +0.2] | PARTS_LOCOMO.single_hop questions.versions.add_2_rerank.first2k_minus_whole |
+| `plc-singlehopquestions-versions-add2rerank-first2kminuswhole-neg` | +0.1 | PARTS_LOCOMO.single_hop questions.versions.add_2_rerank.first2k_minus_whole (negated) |
+| `plc-singlehopquestions-versions-add2rerank-first2kminuswhole-negci` | [-0.2, +0.6] | PARTS_LOCOMO.single_hop questions.versions.add_2_rerank.first2k_minus_whole (negated) |
 | `plc-singlehopquestions-versions-add2rerank-first2kminuswhole-asks` | 841 | PARTS_LOCOMO.single_hop questions.versions.add_2_rerank.first2k_minus_whole.asks |
 | `plc-singlehopquestions-versions-add2rerank-first2kminuswhole-questions` | 841 | PARTS_LOCOMO.single_hop questions.versions.add_2_rerank.first2k_minus_whole.questions |
 | `plc-singlehopquestions-versions-add2rerank-first2kminuswhole-p` | 1 | PARTS_LOCOMO.single_hop questions.versions.add_2_rerank.first2k_minus_whole.p |
@@ -10115,16 +10625,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plc-singlehopquestions-versions-liveloorerank-tokens` | 9,992 | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank.tokens |
 | `plc-singlehopquestions-versions-liveloorerank-foundminuswhole-diff` | -41.9 | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank.found_minus_whole |
 | `plc-singlehopquestions-versions-liveloorerank-foundminuswhole-ci` | [-45.2, -38.8] | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank.found_minus_whole |
+| `plc-singlehopquestions-versions-liveloorerank-foundminuswhole-neg` | +41.9 | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank.found_minus_whole (negated) |
+| `plc-singlehopquestions-versions-liveloorerank-foundminuswhole-negci` | [+38.8, +45.2] | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank.found_minus_whole (negated) |
 | `plc-singlehopquestions-versions-liveloorerank-foundminuswhole-asks` | 841 | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank.found_minus_whole.asks |
 | `plc-singlehopquestions-versions-liveloorerank-foundminuswhole-questions` | 841 | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank.found_minus_whole.questions |
 | `plc-singlehopquestions-versions-liveloorerank-foundminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank.found_minus_whole.p |
 | `plc-singlehopquestions-versions-liveloorerank-top10minuswhole-diff` | -61.9 | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank.top10_minus_whole |
 | `plc-singlehopquestions-versions-liveloorerank-top10minuswhole-ci` | [-65.3, -58.6] | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank.top10_minus_whole |
+| `plc-singlehopquestions-versions-liveloorerank-top10minuswhole-neg` | +61.9 | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank.top10_minus_whole (negated) |
+| `plc-singlehopquestions-versions-liveloorerank-top10minuswhole-negci` | [+58.6, +65.3] | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank.top10_minus_whole (negated) |
 | `plc-singlehopquestions-versions-liveloorerank-top10minuswhole-asks` | 841 | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank.top10_minus_whole.asks |
 | `plc-singlehopquestions-versions-liveloorerank-top10minuswhole-questions` | 841 | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank.top10_minus_whole.questions |
 | `plc-singlehopquestions-versions-liveloorerank-top10minuswhole-p` | 1.0e-4 | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank.top10_minus_whole.p |
 | `plc-singlehopquestions-versions-liveloorerank-first2kminuswhole-diff` | -59.9 | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank.first2k_minus_whole |
 | `plc-singlehopquestions-versions-liveloorerank-first2kminuswhole-ci` | [-63.2, -56.8] | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank.first2k_minus_whole |
+| `plc-singlehopquestions-versions-liveloorerank-first2kminuswhole-neg` | +59.9 | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank.first2k_minus_whole (negated) |
+| `plc-singlehopquestions-versions-liveloorerank-first2kminuswhole-negci` | [+56.8, +63.2] | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank.first2k_minus_whole (negated) |
 | `plc-singlehopquestions-versions-liveloorerank-first2kminuswhole-asks` | 841 | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank.first2k_minus_whole.asks |
 | `plc-singlehopquestions-versions-liveloorerank-first2kminuswhole-questions` | 841 | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank.first2k_minus_whole.questions |
 | `plc-singlehopquestions-versions-liveloorerank-first2kminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank.first2k_minus_whole.p |
@@ -10134,16 +10650,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plc-singlehopquestions-versions-liveloorerankfetch-tokens` | 17,337 | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank_fetch.tokens |
 | `plc-singlehopquestions-versions-liveloorerankfetch-foundminuswhole-diff` | +0.0 | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank_fetch.found_minus_whole |
 | `plc-singlehopquestions-versions-liveloorerankfetch-foundminuswhole-ci` | [+0.0, +0.0] | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank_fetch.found_minus_whole |
+| `plc-singlehopquestions-versions-liveloorerankfetch-foundminuswhole-neg` | -0.0 | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank_fetch.found_minus_whole (negated) |
+| `plc-singlehopquestions-versions-liveloorerankfetch-foundminuswhole-negci` | [-0.0, -0.0] | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank_fetch.found_minus_whole (negated) |
 | `plc-singlehopquestions-versions-liveloorerankfetch-foundminuswhole-asks` | 841 | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank_fetch.found_minus_whole.asks |
 | `plc-singlehopquestions-versions-liveloorerankfetch-foundminuswhole-questions` | 841 | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank_fetch.found_minus_whole.questions |
 | `plc-singlehopquestions-versions-liveloorerankfetch-foundminuswhole-p` | 1 | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank_fetch.found_minus_whole.p |
 | `plc-singlehopquestions-versions-liveloorerankfetch-top10minuswhole-diff` | -41.2 | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank_fetch.top10_minus_whole |
 | `plc-singlehopquestions-versions-liveloorerankfetch-top10minuswhole-ci` | [-44.6, -37.8] | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank_fetch.top10_minus_whole |
+| `plc-singlehopquestions-versions-liveloorerankfetch-top10minuswhole-neg` | +41.2 | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank_fetch.top10_minus_whole (negated) |
+| `plc-singlehopquestions-versions-liveloorerankfetch-top10minuswhole-negci` | [+37.8, +44.6] | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank_fetch.top10_minus_whole (negated) |
 | `plc-singlehopquestions-versions-liveloorerankfetch-top10minuswhole-asks` | 841 | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank_fetch.top10_minus_whole.asks |
 | `plc-singlehopquestions-versions-liveloorerankfetch-top10minuswhole-questions` | 841 | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank_fetch.top10_minus_whole.questions |
 | `plc-singlehopquestions-versions-liveloorerankfetch-top10minuswhole-p` | 1.0e-4 | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank_fetch.top10_minus_whole.p |
 | `plc-singlehopquestions-versions-liveloorerankfetch-first2kminuswhole-diff` | -34.9 | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank_fetch.first2k_minus_whole |
 | `plc-singlehopquestions-versions-liveloorerankfetch-first2kminuswhole-ci` | [-38.2, -31.5] | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank_fetch.first2k_minus_whole |
+| `plc-singlehopquestions-versions-liveloorerankfetch-first2kminuswhole-neg` | +34.9 | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank_fetch.first2k_minus_whole (negated) |
+| `plc-singlehopquestions-versions-liveloorerankfetch-first2kminuswhole-negci` | [+31.5, +38.2] | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank_fetch.first2k_minus_whole (negated) |
 | `plc-singlehopquestions-versions-liveloorerankfetch-first2kminuswhole-asks` | 841 | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank_fetch.first2k_minus_whole.asks |
 | `plc-singlehopquestions-versions-liveloorerankfetch-first2kminuswhole-questions` | 841 | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank_fetch.first2k_minus_whole.questions |
 | `plc-singlehopquestions-versions-liveloorerankfetch-first2kminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.single_hop questions.versions.live_loo_rerank_fetch.first2k_minus_whole.p |
@@ -10153,16 +10675,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plc-singlehopquestions-versions-fullb2000-tokens` | 1,755 | PARTS_LOCOMO.single_hop questions.versions.full_b2000.tokens |
 | `plc-singlehopquestions-versions-fullb2000-foundminuswhole-diff` | -2.4 | PARTS_LOCOMO.single_hop questions.versions.full_b2000.found_minus_whole |
 | `plc-singlehopquestions-versions-fullb2000-foundminuswhole-ci` | [-3.6, -1.5] | PARTS_LOCOMO.single_hop questions.versions.full_b2000.found_minus_whole |
+| `plc-singlehopquestions-versions-fullb2000-foundminuswhole-neg` | +2.4 | PARTS_LOCOMO.single_hop questions.versions.full_b2000.found_minus_whole (negated) |
+| `plc-singlehopquestions-versions-fullb2000-foundminuswhole-negci` | [+1.5, +3.6] | PARTS_LOCOMO.single_hop questions.versions.full_b2000.found_minus_whole (negated) |
 | `plc-singlehopquestions-versions-fullb2000-foundminuswhole-asks` | 841 | PARTS_LOCOMO.single_hop questions.versions.full_b2000.found_minus_whole.asks |
 | `plc-singlehopquestions-versions-fullb2000-foundminuswhole-questions` | 841 | PARTS_LOCOMO.single_hop questions.versions.full_b2000.found_minus_whole.questions |
 | `plc-singlehopquestions-versions-fullb2000-foundminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.single_hop questions.versions.full_b2000.found_minus_whole.p |
 | `plc-singlehopquestions-versions-fullb2000-top10minuswhole-diff` | +0.0 | PARTS_LOCOMO.single_hop questions.versions.full_b2000.top10_minus_whole |
 | `plc-singlehopquestions-versions-fullb2000-top10minuswhole-ci` | [-0.8, +0.8] | PARTS_LOCOMO.single_hop questions.versions.full_b2000.top10_minus_whole |
+| `plc-singlehopquestions-versions-fullb2000-top10minuswhole-neg` | -0.0 | PARTS_LOCOMO.single_hop questions.versions.full_b2000.top10_minus_whole (negated) |
+| `plc-singlehopquestions-versions-fullb2000-top10minuswhole-negci` | [-0.8, +0.8] | PARTS_LOCOMO.single_hop questions.versions.full_b2000.top10_minus_whole (negated) |
 | `plc-singlehopquestions-versions-fullb2000-top10minuswhole-asks` | 841 | PARTS_LOCOMO.single_hop questions.versions.full_b2000.top10_minus_whole.asks |
 | `plc-singlehopquestions-versions-fullb2000-top10minuswhole-questions` | 841 | PARTS_LOCOMO.single_hop questions.versions.full_b2000.top10_minus_whole.questions |
 | `plc-singlehopquestions-versions-fullb2000-top10minuswhole-p` | 1 | PARTS_LOCOMO.single_hop questions.versions.full_b2000.top10_minus_whole.p |
 | `plc-singlehopquestions-versions-fullb2000-first2kminuswhole-diff` | +0.1 | PARTS_LOCOMO.single_hop questions.versions.full_b2000.first2k_minus_whole |
 | `plc-singlehopquestions-versions-fullb2000-first2kminuswhole-ci` | [-0.6, +0.8] | PARTS_LOCOMO.single_hop questions.versions.full_b2000.first2k_minus_whole |
+| `plc-singlehopquestions-versions-fullb2000-first2kminuswhole-neg` | -0.1 | PARTS_LOCOMO.single_hop questions.versions.full_b2000.first2k_minus_whole (negated) |
+| `plc-singlehopquestions-versions-fullb2000-first2kminuswhole-negci` | [-0.8, +0.6] | PARTS_LOCOMO.single_hop questions.versions.full_b2000.first2k_minus_whole (negated) |
 | `plc-singlehopquestions-versions-fullb2000-first2kminuswhole-asks` | 841 | PARTS_LOCOMO.single_hop questions.versions.full_b2000.first2k_minus_whole.asks |
 | `plc-singlehopquestions-versions-fullb2000-first2kminuswhole-questions` | 841 | PARTS_LOCOMO.single_hop questions.versions.full_b2000.first2k_minus_whole.questions |
 | `plc-singlehopquestions-versions-fullb2000-first2kminuswhole-p` | 1 | PARTS_LOCOMO.single_hop questions.versions.full_b2000.first2k_minus_whole.p |
@@ -10172,16 +10700,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plc-singlehopquestions-versions-barevector-tokens` | 24,280 | PARTS_LOCOMO.single_hop questions.versions.bare_vector.tokens |
 | `plc-singlehopquestions-versions-barevector-foundminuswhole-diff` | +1.4 | PARTS_LOCOMO.single_hop questions.versions.bare_vector.found_minus_whole |
 | `plc-singlehopquestions-versions-barevector-foundminuswhole-ci` | [+0.7, +2.1] | PARTS_LOCOMO.single_hop questions.versions.bare_vector.found_minus_whole |
+| `plc-singlehopquestions-versions-barevector-foundminuswhole-neg` | -1.4 | PARTS_LOCOMO.single_hop questions.versions.bare_vector.found_minus_whole (negated) |
+| `plc-singlehopquestions-versions-barevector-foundminuswhole-negci` | [-2.1, -0.7] | PARTS_LOCOMO.single_hop questions.versions.bare_vector.found_minus_whole (negated) |
 | `plc-singlehopquestions-versions-barevector-foundminuswhole-asks` | 841 | PARTS_LOCOMO.single_hop questions.versions.bare_vector.found_minus_whole.asks |
 | `plc-singlehopquestions-versions-barevector-foundminuswhole-questions` | 841 | PARTS_LOCOMO.single_hop questions.versions.bare_vector.found_minus_whole.questions |
 | `plc-singlehopquestions-versions-barevector-foundminuswhole-p` | 3.0e-4 | PARTS_LOCOMO.single_hop questions.versions.bare_vector.found_minus_whole.p |
 | `plc-singlehopquestions-versions-barevector-top10minuswhole-diff` | -17.1 | PARTS_LOCOMO.single_hop questions.versions.bare_vector.top10_minus_whole |
 | `plc-singlehopquestions-versions-barevector-top10minuswhole-ci` | [-19.8, -14.3] | PARTS_LOCOMO.single_hop questions.versions.bare_vector.top10_minus_whole |
+| `plc-singlehopquestions-versions-barevector-top10minuswhole-neg` | +17.1 | PARTS_LOCOMO.single_hop questions.versions.bare_vector.top10_minus_whole (negated) |
+| `plc-singlehopquestions-versions-barevector-top10minuswhole-negci` | [+14.3, +19.8] | PARTS_LOCOMO.single_hop questions.versions.bare_vector.top10_minus_whole (negated) |
 | `plc-singlehopquestions-versions-barevector-top10minuswhole-asks` | 841 | PARTS_LOCOMO.single_hop questions.versions.bare_vector.top10_minus_whole.asks |
 | `plc-singlehopquestions-versions-barevector-top10minuswhole-questions` | 841 | PARTS_LOCOMO.single_hop questions.versions.bare_vector.top10_minus_whole.questions |
 | `plc-singlehopquestions-versions-barevector-top10minuswhole-p` | 1.0e-4 | PARTS_LOCOMO.single_hop questions.versions.bare_vector.top10_minus_whole.p |
 | `plc-singlehopquestions-versions-barevector-first2kminuswhole-diff` | -3.7 | PARTS_LOCOMO.single_hop questions.versions.bare_vector.first2k_minus_whole |
 | `plc-singlehopquestions-versions-barevector-first2kminuswhole-ci` | [-5.5, -1.9] | PARTS_LOCOMO.single_hop questions.versions.bare_vector.first2k_minus_whole |
+| `plc-singlehopquestions-versions-barevector-first2kminuswhole-neg` | +3.7 | PARTS_LOCOMO.single_hop questions.versions.bare_vector.first2k_minus_whole (negated) |
+| `plc-singlehopquestions-versions-barevector-first2kminuswhole-negci` | [+1.9, +5.5] | PARTS_LOCOMO.single_hop questions.versions.bare_vector.first2k_minus_whole (negated) |
 | `plc-singlehopquestions-versions-barevector-first2kminuswhole-asks` | 841 | PARTS_LOCOMO.single_hop questions.versions.bare_vector.first2k_minus_whole.asks |
 | `plc-singlehopquestions-versions-barevector-first2kminuswhole-questions` | 841 | PARTS_LOCOMO.single_hop questions.versions.bare_vector.first2k_minus_whole.questions |
 | `plc-singlehopquestions-versions-barevector-first2kminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.single_hop questions.versions.bare_vector.first2k_minus_whole.p |
@@ -10206,16 +10740,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plc-temporalquestions-versions-warmvector-tokens` | 10,153 | PARTS_LOCOMO.temporal questions.versions.warm_vector.tokens |
 | `plc-temporalquestions-versions-warmvector-foundminuswhole-diff` | -9.0 | PARTS_LOCOMO.temporal questions.versions.warm_vector.found_minus_whole |
 | `plc-temporalquestions-versions-warmvector-foundminuswhole-ci` | [-12.1, -6.1] | PARTS_LOCOMO.temporal questions.versions.warm_vector.found_minus_whole |
+| `plc-temporalquestions-versions-warmvector-foundminuswhole-neg` | +9.0 | PARTS_LOCOMO.temporal questions.versions.warm_vector.found_minus_whole (negated) |
+| `plc-temporalquestions-versions-warmvector-foundminuswhole-negci` | [+6.1, +12.1] | PARTS_LOCOMO.temporal questions.versions.warm_vector.found_minus_whole (negated) |
 | `plc-temporalquestions-versions-warmvector-foundminuswhole-asks` | 320 | PARTS_LOCOMO.temporal questions.versions.warm_vector.found_minus_whole.asks |
 | `plc-temporalquestions-versions-warmvector-foundminuswhole-questions` | 320 | PARTS_LOCOMO.temporal questions.versions.warm_vector.found_minus_whole.questions |
 | `plc-temporalquestions-versions-warmvector-foundminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.temporal questions.versions.warm_vector.found_minus_whole.p |
 | `plc-temporalquestions-versions-warmvector-top10minuswhole-diff` | -7.0 | PARTS_LOCOMO.temporal questions.versions.warm_vector.top10_minus_whole |
 | `plc-temporalquestions-versions-warmvector-top10minuswhole-ci` | [-9.7, -4.4] | PARTS_LOCOMO.temporal questions.versions.warm_vector.top10_minus_whole |
+| `plc-temporalquestions-versions-warmvector-top10minuswhole-neg` | +7.0 | PARTS_LOCOMO.temporal questions.versions.warm_vector.top10_minus_whole (negated) |
+| `plc-temporalquestions-versions-warmvector-top10minuswhole-negci` | [+4.4, +9.7] | PARTS_LOCOMO.temporal questions.versions.warm_vector.top10_minus_whole (negated) |
 | `plc-temporalquestions-versions-warmvector-top10minuswhole-asks` | 320 | PARTS_LOCOMO.temporal questions.versions.warm_vector.top10_minus_whole.asks |
 | `plc-temporalquestions-versions-warmvector-top10minuswhole-questions` | 320 | PARTS_LOCOMO.temporal questions.versions.warm_vector.top10_minus_whole.questions |
 | `plc-temporalquestions-versions-warmvector-top10minuswhole-p` | 1.0e-4 | PARTS_LOCOMO.temporal questions.versions.warm_vector.top10_minus_whole.p |
 | `plc-temporalquestions-versions-warmvector-first2kminuswhole-diff` | -7.4 | PARTS_LOCOMO.temporal questions.versions.warm_vector.first2k_minus_whole |
 | `plc-temporalquestions-versions-warmvector-first2kminuswhole-ci` | [-10.5, -4.7] | PARTS_LOCOMO.temporal questions.versions.warm_vector.first2k_minus_whole |
+| `plc-temporalquestions-versions-warmvector-first2kminuswhole-neg` | +7.4 | PARTS_LOCOMO.temporal questions.versions.warm_vector.first2k_minus_whole (negated) |
+| `plc-temporalquestions-versions-warmvector-first2kminuswhole-negci` | [+4.7, +10.5] | PARTS_LOCOMO.temporal questions.versions.warm_vector.first2k_minus_whole (negated) |
 | `plc-temporalquestions-versions-warmvector-first2kminuswhole-asks` | 320 | PARTS_LOCOMO.temporal questions.versions.warm_vector.first2k_minus_whole.asks |
 | `plc-temporalquestions-versions-warmvector-first2kminuswhole-questions` | 320 | PARTS_LOCOMO.temporal questions.versions.warm_vector.first2k_minus_whole.questions |
 | `plc-temporalquestions-versions-warmvector-first2kminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.temporal questions.versions.warm_vector.first2k_minus_whole.p |
@@ -10225,16 +10765,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plc-temporalquestions-versions-add1bm25-tokens` | 16,180 | PARTS_LOCOMO.temporal questions.versions.add_1_bm25.tokens |
 | `plc-temporalquestions-versions-add1bm25-foundminuswhole-diff` | +1.1 | PARTS_LOCOMO.temporal questions.versions.add_1_bm25.found_minus_whole |
 | `plc-temporalquestions-versions-add1bm25-foundminuswhole-ci` | [-0.9, +3.4] | PARTS_LOCOMO.temporal questions.versions.add_1_bm25.found_minus_whole |
+| `plc-temporalquestions-versions-add1bm25-foundminuswhole-neg` | -1.1 | PARTS_LOCOMO.temporal questions.versions.add_1_bm25.found_minus_whole (negated) |
+| `plc-temporalquestions-versions-add1bm25-foundminuswhole-negci` | [-3.4, +0.9] | PARTS_LOCOMO.temporal questions.versions.add_1_bm25.found_minus_whole (negated) |
 | `plc-temporalquestions-versions-add1bm25-foundminuswhole-asks` | 320 | PARTS_LOCOMO.temporal questions.versions.add_1_bm25.found_minus_whole.asks |
 | `plc-temporalquestions-versions-add1bm25-foundminuswhole-questions` | 320 | PARTS_LOCOMO.temporal questions.versions.add_1_bm25.found_minus_whole.questions |
 | `plc-temporalquestions-versions-add1bm25-foundminuswhole-p` | 0.383 | PARTS_LOCOMO.temporal questions.versions.add_1_bm25.found_minus_whole.p |
 | `plc-temporalquestions-versions-add1bm25-top10minuswhole-diff` | -34.0 | PARTS_LOCOMO.temporal questions.versions.add_1_bm25.top10_minus_whole |
 | `plc-temporalquestions-versions-add1bm25-top10minuswhole-ci` | [-39.2, -28.6] | PARTS_LOCOMO.temporal questions.versions.add_1_bm25.top10_minus_whole |
+| `plc-temporalquestions-versions-add1bm25-top10minuswhole-neg` | +34.0 | PARTS_LOCOMO.temporal questions.versions.add_1_bm25.top10_minus_whole (negated) |
+| `plc-temporalquestions-versions-add1bm25-top10minuswhole-negci` | [+28.6, +39.2] | PARTS_LOCOMO.temporal questions.versions.add_1_bm25.top10_minus_whole (negated) |
 | `plc-temporalquestions-versions-add1bm25-top10minuswhole-asks` | 320 | PARTS_LOCOMO.temporal questions.versions.add_1_bm25.top10_minus_whole.asks |
 | `plc-temporalquestions-versions-add1bm25-top10minuswhole-questions` | 320 | PARTS_LOCOMO.temporal questions.versions.add_1_bm25.top10_minus_whole.questions |
 | `plc-temporalquestions-versions-add1bm25-top10minuswhole-p` | 1.0e-4 | PARTS_LOCOMO.temporal questions.versions.add_1_bm25.top10_minus_whole.p |
 | `plc-temporalquestions-versions-add1bm25-first2kminuswhole-diff` | -25.9 | PARTS_LOCOMO.temporal questions.versions.add_1_bm25.first2k_minus_whole |
 | `plc-temporalquestions-versions-add1bm25-first2kminuswhole-ci` | [-31.1, -20.8] | PARTS_LOCOMO.temporal questions.versions.add_1_bm25.first2k_minus_whole |
+| `plc-temporalquestions-versions-add1bm25-first2kminuswhole-neg` | +25.9 | PARTS_LOCOMO.temporal questions.versions.add_1_bm25.first2k_minus_whole (negated) |
+| `plc-temporalquestions-versions-add1bm25-first2kminuswhole-negci` | [+20.8, +31.1] | PARTS_LOCOMO.temporal questions.versions.add_1_bm25.first2k_minus_whole (negated) |
 | `plc-temporalquestions-versions-add1bm25-first2kminuswhole-asks` | 320 | PARTS_LOCOMO.temporal questions.versions.add_1_bm25.first2k_minus_whole.asks |
 | `plc-temporalquestions-versions-add1bm25-first2kminuswhole-questions` | 320 | PARTS_LOCOMO.temporal questions.versions.add_1_bm25.first2k_minus_whole.questions |
 | `plc-temporalquestions-versions-add1bm25-first2kminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.temporal questions.versions.add_1_bm25.first2k_minus_whole.p |
@@ -10244,16 +10790,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plc-temporalquestions-versions-add2rerank-tokens` | 16,180 | PARTS_LOCOMO.temporal questions.versions.add_2_rerank.tokens |
 | `plc-temporalquestions-versions-add2rerank-foundminuswhole-diff` | +1.1 | PARTS_LOCOMO.temporal questions.versions.add_2_rerank.found_minus_whole |
 | `plc-temporalquestions-versions-add2rerank-foundminuswhole-ci` | [-0.9, +3.4] | PARTS_LOCOMO.temporal questions.versions.add_2_rerank.found_minus_whole |
+| `plc-temporalquestions-versions-add2rerank-foundminuswhole-neg` | -1.1 | PARTS_LOCOMO.temporal questions.versions.add_2_rerank.found_minus_whole (negated) |
+| `plc-temporalquestions-versions-add2rerank-foundminuswhole-negci` | [-3.4, +0.9] | PARTS_LOCOMO.temporal questions.versions.add_2_rerank.found_minus_whole (negated) |
 | `plc-temporalquestions-versions-add2rerank-foundminuswhole-asks` | 320 | PARTS_LOCOMO.temporal questions.versions.add_2_rerank.found_minus_whole.asks |
 | `plc-temporalquestions-versions-add2rerank-foundminuswhole-questions` | 320 | PARTS_LOCOMO.temporal questions.versions.add_2_rerank.found_minus_whole.questions |
 | `plc-temporalquestions-versions-add2rerank-foundminuswhole-p` | 0.383 | PARTS_LOCOMO.temporal questions.versions.add_2_rerank.found_minus_whole.p |
 | `plc-temporalquestions-versions-add2rerank-top10minuswhole-diff` | +1.1 | PARTS_LOCOMO.temporal questions.versions.add_2_rerank.top10_minus_whole |
 | `plc-temporalquestions-versions-add2rerank-top10minuswhole-ci` | [-0.9, +3.2] | PARTS_LOCOMO.temporal questions.versions.add_2_rerank.top10_minus_whole |
+| `plc-temporalquestions-versions-add2rerank-top10minuswhole-neg` | -1.1 | PARTS_LOCOMO.temporal questions.versions.add_2_rerank.top10_minus_whole (negated) |
+| `plc-temporalquestions-versions-add2rerank-top10minuswhole-negci` | [-3.2, +0.9] | PARTS_LOCOMO.temporal questions.versions.add_2_rerank.top10_minus_whole (negated) |
 | `plc-temporalquestions-versions-add2rerank-top10minuswhole-asks` | 320 | PARTS_LOCOMO.temporal questions.versions.add_2_rerank.top10_minus_whole.asks |
 | `plc-temporalquestions-versions-add2rerank-top10minuswhole-questions` | 320 | PARTS_LOCOMO.temporal questions.versions.add_2_rerank.top10_minus_whole.questions |
 | `plc-temporalquestions-versions-add2rerank-top10minuswhole-p` | 0.383 | PARTS_LOCOMO.temporal questions.versions.add_2_rerank.top10_minus_whole.p |
 | `plc-temporalquestions-versions-add2rerank-first2kminuswhole-diff` | +1.1 | PARTS_LOCOMO.temporal questions.versions.add_2_rerank.first2k_minus_whole |
 | `plc-temporalquestions-versions-add2rerank-first2kminuswhole-ci` | [-0.9, +3.2] | PARTS_LOCOMO.temporal questions.versions.add_2_rerank.first2k_minus_whole |
+| `plc-temporalquestions-versions-add2rerank-first2kminuswhole-neg` | -1.1 | PARTS_LOCOMO.temporal questions.versions.add_2_rerank.first2k_minus_whole (negated) |
+| `plc-temporalquestions-versions-add2rerank-first2kminuswhole-negci` | [-3.2, +0.9] | PARTS_LOCOMO.temporal questions.versions.add_2_rerank.first2k_minus_whole (negated) |
 | `plc-temporalquestions-versions-add2rerank-first2kminuswhole-asks` | 320 | PARTS_LOCOMO.temporal questions.versions.add_2_rerank.first2k_minus_whole.asks |
 | `plc-temporalquestions-versions-add2rerank-first2kminuswhole-questions` | 320 | PARTS_LOCOMO.temporal questions.versions.add_2_rerank.first2k_minus_whole.questions |
 | `plc-temporalquestions-versions-add2rerank-first2kminuswhole-p` | 0.383 | PARTS_LOCOMO.temporal questions.versions.add_2_rerank.first2k_minus_whole.p |
@@ -10263,16 +10815,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plc-temporalquestions-versions-liveloorerank-tokens` | 11,603 | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank.tokens |
 | `plc-temporalquestions-versions-liveloorerank-foundminuswhole-diff` | -27.7 | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank.found_minus_whole |
 | `plc-temporalquestions-versions-liveloorerank-foundminuswhole-ci` | [-32.6, -22.9] | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank.found_minus_whole |
+| `plc-temporalquestions-versions-liveloorerank-foundminuswhole-neg` | +27.7 | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank.found_minus_whole (negated) |
+| `plc-temporalquestions-versions-liveloorerank-foundminuswhole-negci` | [+22.9, +32.6] | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank.found_minus_whole (negated) |
 | `plc-temporalquestions-versions-liveloorerank-foundminuswhole-asks` | 320 | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank.found_minus_whole.asks |
 | `plc-temporalquestions-versions-liveloorerank-foundminuswhole-questions` | 320 | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank.found_minus_whole.questions |
 | `plc-temporalquestions-versions-liveloorerank-foundminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank.found_minus_whole.p |
 | `plc-temporalquestions-versions-liveloorerank-top10minuswhole-diff` | -53.0 | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank.top10_minus_whole |
 | `plc-temporalquestions-versions-liveloorerank-top10minuswhole-ci` | [-58.7, -47.5] | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank.top10_minus_whole |
+| `plc-temporalquestions-versions-liveloorerank-top10minuswhole-neg` | +53.0 | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank.top10_minus_whole (negated) |
+| `plc-temporalquestions-versions-liveloorerank-top10minuswhole-negci` | [+47.5, +58.7] | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank.top10_minus_whole (negated) |
 | `plc-temporalquestions-versions-liveloorerank-top10minuswhole-asks` | 320 | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank.top10_minus_whole.asks |
 | `plc-temporalquestions-versions-liveloorerank-top10minuswhole-questions` | 320 | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank.top10_minus_whole.questions |
 | `plc-temporalquestions-versions-liveloorerank-top10minuswhole-p` | 1.0e-4 | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank.top10_minus_whole.p |
 | `plc-temporalquestions-versions-liveloorerank-first2kminuswhole-diff` | -49.4 | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank.first2k_minus_whole |
 | `plc-temporalquestions-versions-liveloorerank-first2kminuswhole-ci` | [-55.1, -43.9] | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank.first2k_minus_whole |
+| `plc-temporalquestions-versions-liveloorerank-first2kminuswhole-neg` | +49.4 | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank.first2k_minus_whole (negated) |
+| `plc-temporalquestions-versions-liveloorerank-first2kminuswhole-negci` | [+43.9, +55.1] | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank.first2k_minus_whole (negated) |
 | `plc-temporalquestions-versions-liveloorerank-first2kminuswhole-asks` | 320 | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank.first2k_minus_whole.asks |
 | `plc-temporalquestions-versions-liveloorerank-first2kminuswhole-questions` | 320 | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank.first2k_minus_whole.questions |
 | `plc-temporalquestions-versions-liveloorerank-first2kminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank.first2k_minus_whole.p |
@@ -10282,16 +10840,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plc-temporalquestions-versions-liveloorerankfetch-tokens` | 16,891 | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank_fetch.tokens |
 | `plc-temporalquestions-versions-liveloorerankfetch-foundminuswhole-diff` | +2.5 | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank_fetch.found_minus_whole |
 | `plc-temporalquestions-versions-liveloorerankfetch-foundminuswhole-ci` | [+0.9, +4.4] | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank_fetch.found_minus_whole |
+| `plc-temporalquestions-versions-liveloorerankfetch-foundminuswhole-neg` | -2.5 | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank_fetch.found_minus_whole (negated) |
+| `plc-temporalquestions-versions-liveloorerankfetch-foundminuswhole-negci` | [-4.4, -0.9] | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank_fetch.found_minus_whole (negated) |
 | `plc-temporalquestions-versions-liveloorerankfetch-foundminuswhole-asks` | 320 | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank_fetch.found_minus_whole.asks |
 | `plc-temporalquestions-versions-liveloorerankfetch-foundminuswhole-questions` | 320 | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank_fetch.found_minus_whole.questions |
 | `plc-temporalquestions-versions-liveloorerankfetch-foundminuswhole-p` | 0.007 | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank_fetch.found_minus_whole.p |
 | `plc-temporalquestions-versions-liveloorerankfetch-top10minuswhole-diff` | -34.7 | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank_fetch.top10_minus_whole |
 | `plc-temporalquestions-versions-liveloorerankfetch-top10minuswhole-ci` | [-40.1, -29.4] | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank_fetch.top10_minus_whole |
+| `plc-temporalquestions-versions-liveloorerankfetch-top10minuswhole-neg` | +34.7 | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank_fetch.top10_minus_whole (negated) |
+| `plc-temporalquestions-versions-liveloorerankfetch-top10minuswhole-negci` | [+29.4, +40.1] | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank_fetch.top10_minus_whole (negated) |
 | `plc-temporalquestions-versions-liveloorerankfetch-top10minuswhole-asks` | 320 | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank_fetch.top10_minus_whole.asks |
 | `plc-temporalquestions-versions-liveloorerankfetch-top10minuswhole-questions` | 320 | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank_fetch.top10_minus_whole.questions |
 | `plc-temporalquestions-versions-liveloorerankfetch-top10minuswhole-p` | 1.0e-4 | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank_fetch.top10_minus_whole.p |
 | `plc-temporalquestions-versions-liveloorerankfetch-first2kminuswhole-diff` | -27.7 | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank_fetch.first2k_minus_whole |
 | `plc-temporalquestions-versions-liveloorerankfetch-first2kminuswhole-ci` | [-33.1, -22.3] | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank_fetch.first2k_minus_whole |
+| `plc-temporalquestions-versions-liveloorerankfetch-first2kminuswhole-neg` | +27.7 | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank_fetch.first2k_minus_whole (negated) |
+| `plc-temporalquestions-versions-liveloorerankfetch-first2kminuswhole-negci` | [+22.3, +33.1] | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank_fetch.first2k_minus_whole (negated) |
 | `plc-temporalquestions-versions-liveloorerankfetch-first2kminuswhole-asks` | 320 | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank_fetch.first2k_minus_whole.asks |
 | `plc-temporalquestions-versions-liveloorerankfetch-first2kminuswhole-questions` | 320 | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank_fetch.first2k_minus_whole.questions |
 | `plc-temporalquestions-versions-liveloorerankfetch-first2kminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.temporal questions.versions.live_loo_rerank_fetch.first2k_minus_whole.p |
@@ -10301,16 +10865,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plc-temporalquestions-versions-fullb2000-tokens` | 1,743 | PARTS_LOCOMO.temporal questions.versions.full_b2000.tokens |
 | `plc-temporalquestions-versions-fullb2000-foundminuswhole-diff` | -3.4 | PARTS_LOCOMO.temporal questions.versions.full_b2000.found_minus_whole |
 | `plc-temporalquestions-versions-fullb2000-foundminuswhole-ci` | [-5.3, -1.7] | PARTS_LOCOMO.temporal questions.versions.full_b2000.found_minus_whole |
+| `plc-temporalquestions-versions-fullb2000-foundminuswhole-neg` | +3.4 | PARTS_LOCOMO.temporal questions.versions.full_b2000.found_minus_whole (negated) |
+| `plc-temporalquestions-versions-fullb2000-foundminuswhole-negci` | [+1.7, +5.3] | PARTS_LOCOMO.temporal questions.versions.full_b2000.found_minus_whole (negated) |
 | `plc-temporalquestions-versions-fullb2000-foundminuswhole-asks` | 320 | PARTS_LOCOMO.temporal questions.versions.full_b2000.found_minus_whole.asks |
 | `plc-temporalquestions-versions-fullb2000-foundminuswhole-questions` | 320 | PARTS_LOCOMO.temporal questions.versions.full_b2000.found_minus_whole.questions |
 | `plc-temporalquestions-versions-fullb2000-foundminuswhole-p` | 1.0e-4 | PARTS_LOCOMO.temporal questions.versions.full_b2000.found_minus_whole.p |
 | `plc-temporalquestions-versions-fullb2000-top10minuswhole-diff` | -0.1 | PARTS_LOCOMO.temporal questions.versions.full_b2000.top10_minus_whole |
 | `plc-temporalquestions-versions-fullb2000-top10minuswhole-ci` | [-1.5, +1.1] | PARTS_LOCOMO.temporal questions.versions.full_b2000.top10_minus_whole |
+| `plc-temporalquestions-versions-fullb2000-top10minuswhole-neg` | +0.1 | PARTS_LOCOMO.temporal questions.versions.full_b2000.top10_minus_whole (negated) |
+| `plc-temporalquestions-versions-fullb2000-top10minuswhole-negci` | [-1.1, +1.5] | PARTS_LOCOMO.temporal questions.versions.full_b2000.top10_minus_whole (negated) |
 | `plc-temporalquestions-versions-fullb2000-top10minuswhole-asks` | 320 | PARTS_LOCOMO.temporal questions.versions.full_b2000.top10_minus_whole.asks |
 | `plc-temporalquestions-versions-fullb2000-top10minuswhole-questions` | 320 | PARTS_LOCOMO.temporal questions.versions.full_b2000.top10_minus_whole.questions |
 | `plc-temporalquestions-versions-fullb2000-top10minuswhole-p` | 0.91 | PARTS_LOCOMO.temporal questions.versions.full_b2000.top10_minus_whole.p |
 | `plc-temporalquestions-versions-fullb2000-first2kminuswhole-diff` | +0.8 | PARTS_LOCOMO.temporal questions.versions.full_b2000.first2k_minus_whole |
 | `plc-temporalquestions-versions-fullb2000-first2kminuswhole-ci` | [+0.1, +1.6] | PARTS_LOCOMO.temporal questions.versions.full_b2000.first2k_minus_whole |
+| `plc-temporalquestions-versions-fullb2000-first2kminuswhole-neg` | -0.8 | PARTS_LOCOMO.temporal questions.versions.full_b2000.first2k_minus_whole (negated) |
+| `plc-temporalquestions-versions-fullb2000-first2kminuswhole-negci` | [-1.6, -0.1] | PARTS_LOCOMO.temporal questions.versions.full_b2000.first2k_minus_whole (negated) |
 | `plc-temporalquestions-versions-fullb2000-first2kminuswhole-asks` | 320 | PARTS_LOCOMO.temporal questions.versions.full_b2000.first2k_minus_whole.asks |
 | `plc-temporalquestions-versions-fullb2000-first2kminuswhole-questions` | 320 | PARTS_LOCOMO.temporal questions.versions.full_b2000.first2k_minus_whole.questions |
 | `plc-temporalquestions-versions-fullb2000-first2kminuswhole-p` | 0.07 | PARTS_LOCOMO.temporal questions.versions.full_b2000.first2k_minus_whole.p |
@@ -10320,16 +10890,22 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plc-temporalquestions-versions-barevector-tokens` | 23,695 | PARTS_LOCOMO.temporal questions.versions.bare_vector.tokens |
 | `plc-temporalquestions-versions-barevector-foundminuswhole-diff` | +4.2 | PARTS_LOCOMO.temporal questions.versions.bare_vector.found_minus_whole |
 | `plc-temporalquestions-versions-barevector-foundminuswhole-ci` | [+2.2, +6.5] | PARTS_LOCOMO.temporal questions.versions.bare_vector.found_minus_whole |
+| `plc-temporalquestions-versions-barevector-foundminuswhole-neg` | -4.2 | PARTS_LOCOMO.temporal questions.versions.bare_vector.found_minus_whole (negated) |
+| `plc-temporalquestions-versions-barevector-foundminuswhole-negci` | [-6.5, -2.2] | PARTS_LOCOMO.temporal questions.versions.bare_vector.found_minus_whole (negated) |
 | `plc-temporalquestions-versions-barevector-foundminuswhole-asks` | 320 | PARTS_LOCOMO.temporal questions.versions.bare_vector.found_minus_whole.asks |
 | `plc-temporalquestions-versions-barevector-foundminuswhole-questions` | 320 | PARTS_LOCOMO.temporal questions.versions.bare_vector.found_minus_whole.questions |
 | `plc-temporalquestions-versions-barevector-foundminuswhole-p` | 2.0e-4 | PARTS_LOCOMO.temporal questions.versions.bare_vector.found_minus_whole.p |
 | `plc-temporalquestions-versions-barevector-top10minuswhole-diff` | -11.5 | PARTS_LOCOMO.temporal questions.versions.bare_vector.top10_minus_whole |
 | `plc-temporalquestions-versions-barevector-top10minuswhole-ci` | [-15.5, -7.3] | PARTS_LOCOMO.temporal questions.versions.bare_vector.top10_minus_whole |
+| `plc-temporalquestions-versions-barevector-top10minuswhole-neg` | +11.5 | PARTS_LOCOMO.temporal questions.versions.bare_vector.top10_minus_whole (negated) |
+| `plc-temporalquestions-versions-barevector-top10minuswhole-negci` | [+7.3, +15.5] | PARTS_LOCOMO.temporal questions.versions.bare_vector.top10_minus_whole (negated) |
 | `plc-temporalquestions-versions-barevector-top10minuswhole-asks` | 320 | PARTS_LOCOMO.temporal questions.versions.bare_vector.top10_minus_whole.asks |
 | `plc-temporalquestions-versions-barevector-top10minuswhole-questions` | 320 | PARTS_LOCOMO.temporal questions.versions.bare_vector.top10_minus_whole.questions |
 | `plc-temporalquestions-versions-barevector-top10minuswhole-p` | 1.0e-4 | PARTS_LOCOMO.temporal questions.versions.bare_vector.top10_minus_whole.p |
 | `plc-temporalquestions-versions-barevector-first2kminuswhole-diff` | +0.1 | PARTS_LOCOMO.temporal questions.versions.bare_vector.first2k_minus_whole |
 | `plc-temporalquestions-versions-barevector-first2kminuswhole-ci` | [-3.0, +3.1] | PARTS_LOCOMO.temporal questions.versions.bare_vector.first2k_minus_whole |
+| `plc-temporalquestions-versions-barevector-first2kminuswhole-neg` | -0.1 | PARTS_LOCOMO.temporal questions.versions.bare_vector.first2k_minus_whole (negated) |
+| `plc-temporalquestions-versions-barevector-first2kminuswhole-negci` | [-3.1, +3.0] | PARTS_LOCOMO.temporal questions.versions.bare_vector.first2k_minus_whole (negated) |
 | `plc-temporalquestions-versions-barevector-first2kminuswhole-asks` | 320 | PARTS_LOCOMO.temporal questions.versions.bare_vector.first2k_minus_whole.asks |
 | `plc-temporalquestions-versions-barevector-first2kminuswhole-questions` | 320 | PARTS_LOCOMO.temporal questions.versions.bare_vector.first2k_minus_whole.questions |
 | `plc-temporalquestions-versions-barevector-first2kminuswhole-p` | 1 | PARTS_LOCOMO.temporal questions.versions.bare_vector.first2k_minus_whole.p |
@@ -11036,6 +11612,66 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `sa-locomo-graphiti-bytype-temporal` | 81.5 | SYSTEMS_AUDIT.LoCoMo.Graphiti.by_type.temporal |
 | `sa-locomo-graphiti-bytype-temporal-ci` | [77.4, 85.7] | SYSTEMS_AUDIT.LoCoMo.Graphiti.by_type.temporal |
 | `sa-locomo-graphiti-bytype-temporal-n` | 314 | SYSTEMS_AUDIT.LoCoMo.Graphiti.by_type.temporal.n |
+| `op-mem0-base` | 66.88 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-mem0-graph` | 68.44 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-mem0-base-tok` | 1,764 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-mem0-graph-tok` | 3,616 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-mem0-full` | 72.90 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-mem0-rag` | 60.97 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-amem-mh-full` | 27.02 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-amem-mh-none` | 9.65 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-amem-sh-full` | 44.65 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-amem-sh-none` | 13.28 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-lychee-full` | 89.22 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-lychee-nofusion` | 66.62 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-lychee-vectoronly` | 81.75 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-lychee-summaries` | 80.78 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-lychee-rag` | 54.42 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-evermem-own` | 89.16 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-evermem-fixed` | 88.05 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-mempp-full-locomo` | 85.7 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-mempp-full-lme` | 87.9 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-mempp-novector-locomo` | 76.7 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-mempp-novector-lme` | 11.9 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-mempp-nolexical-locomo` | 85.2 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-mempp-nolexical-lme` | 88.7 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-mempp-consolidation-locomo` | 85.4 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-mempp-consolidation-lme` | 86.9 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-mempp-facts-locomo` | 83.1 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-engram-full` | 77.55 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-engram-onestore` | 46.56 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-engram-episodic` | 66.60 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-memmachine-memory` | 90.5 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-memmachine-agent` | 90.2 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-memmachine-full` | 91.7 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-rawrag` | 89.07 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-rawrag-full` | 72.30 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-rawrag-mem0` | 66.88 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-rawrag-mem0-addonly` | 69.42 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-rawrag-mem0-policy` | 67.36 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-yuan-raw` | 81.1 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-yuan-facts` | 77.3 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-yuan-episodes` | 73.3 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-yuan-raw-cosine` | 77.9 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-yuan-raw-bm25` | 59.2 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-wu-contriever` | 40.33 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-wu-amem` | 40.81 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-wu-hippo` | 45.62 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-wu-own` | 48.84 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-rk-flat` | .611 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-rk-set` | .620 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-rk-diff` | +.009 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-rk-ci` | [-.058, .074] | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-rk-lostcut` | 22 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-rk-never` | 45 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-rk-n` | 108 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-zep-full` | 55.4 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-zep-zep` | 63.8 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-zep-ssa-full` | 81.8 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-zep-ssa-zep` | 75.0 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-evalmem-ret` | 22.1 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-evalmem-enc` | 7.7 | published (CITATIONS_VERIFIED, read 2026-12-19) |
+| `op-evalmem-gen` | 6.5 | published (CITATIONS_VERIFIED, read 2026-12-19) |
 | `pj-mem0-low` | 36.5 | published_scores.py (as printed by the papers) |
 | `pj-mem0-high` | 66.9 | published_scores.py (as printed by the papers) |
 | `pj-mem0-papers` | 7 | published_scores.py |
