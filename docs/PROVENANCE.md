@@ -10336,6 +10336,44 @@ ICE 2K 92.0 / 58.6, A-Mem 77.1 / 31.3, Mem0 85.6 / 35.1, Graphiti 67.1 / 28.2.
   multi-hop (263) is where the three lose most: ICE 2K 68.8, A-Mem 57.4, Mem0 46.8, Graphiti 36.9 (single-hop, 833: 97.0 / 89.7 /
   85.6 / 79.6). These measure only what was returned, so they are the same in every LoCoMo answer setup.
 
+## 2026-12-19 — ICE's parts on LoCoMo and LongMemEval, the reranker fix, intervals made order-proof, development recomputed (v3, Added)
+
+**Runs** (`logs/run-commands/22-parts-more.sh`, runner lane `parts_locomo`, 19 Dec 13:44 to 17:10; every stage done, no failures).
+Evidence found, nothing answered. Each version fills the budget ICE sets itself; whole ICE, ICE at 2K and plain vector are the saved FINAL reads.
+- **The reranker fix** (`live_loo_rerank_fetch` = without the reranker, memory always fetched; TRAPS 183): read only where the switched-off
+  version returned nothing, plus 3 checks a history. Where ICE fetched anyway the fixed version is identical: 18 of 18 (six people), 30 of 30
+  (LoCoMo). Without the fix the reranker-off version fetched nothing on 49 of 380 six-people questions and 696 of 1,532 LoCoMo questions (45%).
+- **Six people** (380, `results/PARTS_REAL.md`): without the reranker, fetched, found 65.2 (whole 85.5, plain vector 64.0); in 2,000 tokens 31.2.
+- **LongMemEval-S** (95 of FINAL's 100 with evidence, `parts_lme.py`, `results/PARTS_LME.md`; read with the LIVE decay overlay, not neutral,
+  stated in the script): found / in ten / in 2,000 tokens — whole ICE 90.9 / 85.5 / 74.4; meaning + keywords + reranker 96.7 / 92.3 / 77.8;
+  without reranker, fetched 90.1 / 81.3 / 61.4; ICE's own 2K reads 70.8; plain vector 99.3 / 88.4 / 95.9 (2,000 tokens, minus whole ICE
+  +21.5 [+14.0, +29.1]).
+- **LoCoMo** (1,532, ten conversations, `parts_locomo.py`, `results/PARTS_LOCOMO.md`): whole ICE 92.9 / 83.5 / 86.4; meaning alone
+  82.1 / 76.2 / 78.0; meaning + keywords 93.5 / 46.9 / 55.7; + reranker 93.5 / 84.4 / 86.9; without reranker, fetched 94.3 / 45.6 / 53.9;
+  plain vector (undated; dates do not change what is found) 97.3 / 67.4 / 84.8 (2,000 tokens, minus whole ICE -1.6 [-3.1, -0.2]).
+- Plain vector minus whole ICE in the first 2,000 tokens, three tests, no model: LongMemEval +21.5, LoCoMo -1.6, six people -13.6 [-18.1, -8.7].
+
+**Intervals made order-proof.** `parts.paired` collected questions from a set (`a.keys() & b.keys()`), and `who_is_asked.by_reply_length`
+looped over a set: Python's string hashing changes the order per process, so the seeded resampling drew different families each run
+and interval edges moved (TRAPS 184). Both now sort. Checked by running every interval-making report (19 scripts and `all_results.py`)
+under PYTHONHASHSEED 11 and 22: every output identical, ALL_RESULTS's content unchanged (date, commit and the order of two keys only).
+Moved once: PARTS.json (58 values; interval edges at most 0.46 points, p-values in the third decimal; no p crosses 0.05, no interval
+crosses 0) and WHO_IS_ASKED.json (reply-length intervals). 40 paper keys changed, all interval edges. BREAKDOWNS.md caught up with
+53ec790's counting (it had not been regenerated).
+
+**Development evidence recomputed from the raw runs** (`experiments/final/dev_evidence.py` -> `results/DEV_EVIDENCE.{json,md}`; the
+generator registers 533 `dv-*` keys). Development, not FINAL: WORLD (B) and C, which ICE was tuned on. Checked against the old notes
+(FINDINGS F13/F16, RETESTS R4/R7, P52), row by row in the gitignored PAPERS_PENDING P63:
+- Reproduced exactly: Z2's build-up per point (vector leg 48.6 -> keywords 59.2 -> reranker 64.2 ...; plain 60.7), R4's and R7's
+  accuracies, R5's judge check (per-point rescoring agrees with grade-2 on 208/230 B, 48/52 C), A12's clusters (19 of 108 answer turns
+  out of scope), the codex arms (101/101/102 of 108; 54,767 vs 2,981 tokens), S8's audit.
+- Not reproduced: R4's note interval for summaries off (+7.0 [0.0, +13.9]); FINAL's way gives +7.0 [+0.0, +13.8] per question, and
+  per family +6.0 [-0.2, +12.6]: borderline. R7's note numbers were per-family means; FINAL's way gives B +12.1 [+5.7, +19.6].
+- **The two development histories disagree** on the parts added: keywords B +10.4 [+2.2, +18.6] / C -5.4; facts 0.0 / C -5.3 [-11.2, -1.3];
+  turn summaries -5.8 / +6.7. The old "peak after three parts, then down" is B's alone, and part of B's fall is the F1 fault (fixed later).
+- Not usable: "disabling the graph won 36 to 17" (20 Aug; withdrawn by the 21 Aug entry: off the production path); "entity names in the
+  query changed nothing" (no source found).
+
 ## 2026-12-18 — ICE's simpler versions on the six people: evidence found (v3, Added; run 21)
 
 `parts_real.py`, stages `parts-real-<h>`, 17 Dec 21:02 to 18 Dec 20:39 (stopped once at 00:30 in CIRCUIT and

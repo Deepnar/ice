@@ -1,0 +1,1431 @@
+{
+ "ten conversations": {
+  "questions": 1532,
+  "versions": {
+   "full_default": {
+    "found": 0.9288,
+    "top10": 0.835,
+    "first2k": 0.8635,
+    "tokens": 16946
+   },
+   "warm_vector": {
+    "found": 0.8213,
+    "top10": 0.762,
+    "first2k": 0.7803,
+    "tokens": 10432,
+    "found_minus_whole": {
+     "asks": 1532,
+     "questions": 1532,
+     "diff": -0.1075,
+     "ci95": [
+      -0.1215,
+      -0.0935
+     ],
+     "p": 0.0001
+    },
+    "top10_minus_whole": {
+     "asks": 1532,
+     "questions": 1532,
+     "diff": -0.073,
+     "ci95": [
+      -0.087,
+      -0.0602
+     ],
+     "p": 0.0001
+    },
+    "first2k_minus_whole": {
+     "asks": 1532,
+     "questions": 1532,
+     "diff": -0.0832,
+     "ci95": [
+      -0.0967,
+      -0.0704
+     ],
+     "p": 0.0001
+    }
+   },
+   "add_1_bm25": {
+    "found": 0.9355,
+    "top10": 0.4685,
+    "first2k": 0.5574,
+    "tokens": 16517,
+    "found_minus_whole": {
+     "asks": 1532,
+     "questions": 1532,
+     "diff": 0.0067,
+     "ci95": [
+      -0.0,
+      0.0139
+     ],
+     "p": 0.0547
+    },
+    "top10_minus_whole": {
+     "asks": 1532,
+     "questions": 1532,
+     "diff": -0.3665,
+     "ci95": [
+      -0.3893,
+      -0.3434
+     ],
+     "p": 0.0001
+    },
+    "first2k_minus_whole": {
+     "asks": 1532,
+     "questions": 1532,
+     "diff": -0.3061,
+     "ci95": [
+      -0.3292,
+      -0.2846
+     ],
+     "p": 0.0001
+    }
+   },
+   "add_2_rerank": {
+    "found": 0.9355,
+    "top10": 0.8439,
+    "first2k": 0.8694,
+    "tokens": 16517,
+    "found_minus_whole": {
+     "asks": 1532,
+     "questions": 1532,
+     "diff": 0.0067,
+     "ci95": [
+      -0.0,
+      0.0139
+     ],
+     "p": 0.0547
+    },
+    "top10_minus_whole": {
+     "asks": 1532,
+     "questions": 1532,
+     "diff": 0.0089,
+     "ci95": [
+      0.0029,
+      0.015
+     ],
+     "p": 0.0026
+    },
+    "first2k_minus_whole": {
+     "asks": 1532,
+     "questions": 1532,
+     "diff": 0.006,
+     "ci95": [
+      -0.0001,
+      0.0126
+     ],
+     "p": 0.0675
+    }
+   },
+   "live_loo_rerank": {
+    "found": 0.5128,
+    "top10": 0.2673,
+    "first2k": 0.3035,
+    "tokens": 9481,
+    "found_minus_whole": {
+     "asks": 1532,
+     "questions": 1532,
+     "diff": -0.416,
+     "ci95": [
+      -0.4405,
+      -0.3914
+     ],
+     "p": 0.0001
+    },
+    "top10_minus_whole": {
+     "asks": 1532,
+     "questions": 1532,
+     "diff": -0.5677,
+     "ci95": [
+      -0.5905,
+      -0.5444
+     ],
+     "p": 0.0001
+    },
+    "first2k_minus_whole": {
+     "asks": 1532,
+     "questions": 1532,
+     "diff": -0.56,
+     "ci95": [
+      -0.5826,
+      -0.5359
+     ],
+     "p": 0.0001
+    }
+   },
+   "live_loo_rerank_fetch": {
+    "found": 0.9431,
+    "top10": 0.4558,
+    "first2k": 0.539,
+    "tokens": 17218,
+    "found_minus_whole": {
+     "asks": 1532,
+     "questions": 1532,
+     "diff": 0.0144,
+     "ci95": [
+      0.0091,
+      0.0202
+     ],
+     "p": 0.0001
+    },
+    "top10_minus_whole": {
+     "asks": 1532,
+     "questions": 1532,
+     "diff": -0.3792,
+     "ci95": [
+      -0.402,
+      -0.3553
+     ],
+     "p": 0.0001
+    },
+    "first2k_minus_whole": {
+     "asks": 1532,
+     "questions": 1532,
+     "diff": -0.3245,
+     "ci95": [
+      -0.3469,
+      -0.3029
+     ],
+     "p": 0.0001
+    }
+   },
+   "full_b2000": {
+    "found": 0.8642,
+    "top10": 0.8363,
+    "first2k": 0.8642,
+    "tokens": 1741,
+    "found_minus_whole": {
+     "asks": 1532,
+     "questions": 1532,
+     "diff": -0.0645,
+     "ci95": [
+      -0.0751,
+      -0.0548
+     ],
+     "p": 0.0001
+    },
+    "top10_minus_whole": {
+     "asks": 1532,
+     "questions": 1532,
+     "diff": 0.0013,
+     "ci95": [
+      -0.0047,
+      0.0076
+     ],
+     "p": 0.683
+    },
+    "first2k_minus_whole": {
+     "asks": 1532,
+     "questions": 1532,
+     "diff": 0.0008,
+     "ci95": [
+      -0.0046,
+      0.0061
+     ],
+     "p": 0.79
+    }
+   },
+   "bare_vector": {
+    "found": 0.9727,
+    "top10": 0.6736,
+    "first2k": 0.8475,
+    "tokens": 24121,
+    "found_minus_whole": {
+     "asks": 1532,
+     "questions": 1532,
+     "diff": 0.0439,
+     "ci95": [
+      0.0352,
+      0.0535
+     ],
+     "p": 0.0001
+    },
+    "top10_minus_whole": {
+     "asks": 1532,
+     "questions": 1532,
+     "diff": -0.1614,
+     "ci95": [
+      -0.1793,
+      -0.143
+     ],
+     "p": 0.0001
+    },
+    "first2k_minus_whole": {
+     "asks": 1532,
+     "questions": 1532,
+     "diff": -0.016,
+     "ci95": [
+      -0.0307,
+      -0.0017
+     ],
+     "p": 0.0313
+    }
+   }
+  },
+  "steps": {
+   "add_1_bm25": {
+    "asks": 1532,
+    "questions": 1532,
+    "diff": 0.1142,
+    "ci95": [
+     0.1001,
+     0.1297
+    ],
+    "p": 0.0001
+   },
+   "add_2_rerank": {
+    "asks": 1532,
+    "questions": 1532,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0
+   }
+  }
+ },
+ "multi_hop questions": {
+  "questions": 282,
+  "versions": {
+   "full_default": {
+    "found": 0.916,
+    "top10": 0.6707,
+    "first2k": 0.7412,
+    "tokens": 16823
+   },
+   "warm_vector": {
+    "found": 0.7444,
+    "top10": 0.5875,
+    "first2k": 0.6361,
+    "tokens": 10295,
+    "found_minus_whole": {
+     "asks": 282,
+     "questions": 282,
+     "diff": -0.1715,
+     "ci95": [
+      -0.2015,
+      -0.1433
+     ],
+     "p": 0.0001
+    },
+    "top10_minus_whole": {
+     "asks": 282,
+     "questions": 282,
+     "diff": -0.0831,
+     "ci95": [
+      -0.1121,
+      -0.0591
+     ],
+     "p": 0.0001
+    },
+    "first2k_minus_whole": {
+     "asks": 282,
+     "questions": 282,
+     "diff": -0.1051,
+     "ci95": [
+      -0.1346,
+      -0.0791
+     ],
+     "p": 0.0001
+    }
+   },
+   "add_1_bm25": {
+    "found": 0.9201,
+    "top10": 0.3344,
+    "first2k": 0.411,
+    "tokens": 16539,
+    "found_minus_whole": {
+     "asks": 282,
+     "questions": 282,
+     "diff": 0.0042,
+     "ci95": [
+      -0.0087,
+      0.0199
+     ],
+     "p": 0.5888
+    },
+    "top10_minus_whole": {
+     "asks": 282,
+     "questions": 282,
+     "diff": -0.3363,
+     "ci95": [
+      -0.385,
+      -0.2911
+     ],
+     "p": 0.0001
+    },
+    "first2k_minus_whole": {
+     "asks": 282,
+     "questions": 282,
+     "diff": -0.3302,
+     "ci95": [
+      -0.3789,
+      -0.2833
+     ],
+     "p": 0.0001
+    }
+   },
+   "add_2_rerank": {
+    "found": 0.9201,
+    "top10": 0.678,
+    "first2k": 0.7412,
+    "tokens": 16539,
+    "found_minus_whole": {
+     "asks": 282,
+     "questions": 282,
+     "diff": 0.0042,
+     "ci95": [
+      -0.0087,
+      0.0199
+     ],
+     "p": 0.5888
+    },
+    "top10_minus_whole": {
+     "asks": 282,
+     "questions": 282,
+     "diff": 0.0074,
+     "ci95": [
+      -0.0006,
+      0.016
+     ],
+     "p": 0.124
+    },
+    "first2k_minus_whole": {
+     "asks": 282,
+     "questions": 282,
+     "diff": 0.0,
+     "ci95": [
+      -0.0089,
+      0.0106
+     ],
+     "p": 1.0
+    }
+   },
+   "live_loo_rerank": {
+    "found": 0.3779,
+    "top10": 0.1551,
+    "first2k": 0.1883,
+    "tokens": 7062,
+    "found_minus_whole": {
+     "asks": 282,
+     "questions": 282,
+     "diff": -0.5381,
+     "ci95": [
+      -0.5915,
+      -0.4826
+     ],
+     "p": 0.0001
+    },
+    "top10_minus_whole": {
+     "asks": 282,
+     "questions": 282,
+     "diff": -0.5156,
+     "ci95": [
+      -0.5648,
+      -0.4677
+     ],
+     "p": 0.0001
+    },
+    "first2k_minus_whole": {
+     "asks": 282,
+     "questions": 282,
+     "diff": -0.5529,
+     "ci95": [
+      -0.6015,
+      -0.504
+     ],
+     "p": 0.0001
+    }
+   },
+   "live_loo_rerank_fetch": {
+    "found": 0.9337,
+    "top10": 0.3104,
+    "first2k": 0.4,
+    "tokens": 17169,
+    "found_minus_whole": {
+     "asks": 282,
+     "questions": 282,
+     "diff": 0.0177,
+     "ci95": [
+      0.0035,
+      0.0355
+     ],
+     "p": 0.0627
+    },
+    "top10_minus_whole": {
+     "asks": 282,
+     "questions": 282,
+     "diff": -0.3603,
+     "ci95": [
+      -0.4082,
+      -0.3143
+     ],
+     "p": 0.0001
+    },
+    "first2k_minus_whole": {
+     "asks": 282,
+     "questions": 282,
+     "diff": -0.3412,
+     "ci95": [
+      -0.3886,
+      -0.2934
+     ],
+     "p": 0.0001
+    }
+   },
+   "full_b2000": {
+    "found": 0.7367,
+    "top10": 0.6771,
+    "first2k": 0.7367,
+    "tokens": 1741,
+    "found_minus_whole": {
+     "asks": 282,
+     "questions": 282,
+     "diff": -0.1793,
+     "ci95": [
+      -0.2096,
+      -0.1488
+     ],
+     "p": 0.0001
+    },
+    "top10_minus_whole": {
+     "asks": 282,
+     "questions": 282,
+     "diff": 0.0065,
+     "ci95": [
+      -0.0086,
+      0.0204
+     ],
+     "p": 0.3988
+    },
+    "first2k_minus_whole": {
+     "asks": 282,
+     "questions": 282,
+     "diff": -0.0045,
+     "ci95": [
+      -0.0204,
+      0.0115
+     ],
+     "p": 0.5847
+    }
+   },
+   "bare_vector": {
+    "found": 0.9903,
+    "top10": 0.445,
+    "first2k": 0.7334,
+    "tokens": 23981,
+    "found_minus_whole": {
+     "asks": 282,
+     "questions": 282,
+     "diff": 0.0744,
+     "ci95": [
+      0.0533,
+      0.0982
+     ],
+     "p": 0.0001
+    },
+    "top10_minus_whole": {
+     "asks": 282,
+     "questions": 282,
+     "diff": -0.2257,
+     "ci95": [
+      -0.2649,
+      -0.1875
+     ],
+     "p": 0.0001
+    },
+    "first2k_minus_whole": {
+     "asks": 282,
+     "questions": 282,
+     "diff": -0.0078,
+     "ci95": [
+      -0.0451,
+      0.0307
+     ],
+     "p": 0.6893
+    }
+   }
+  },
+  "steps": {
+   "add_1_bm25": {
+    "asks": 282,
+    "questions": 282,
+    "diff": 0.1757,
+    "ci95": [
+     0.146,
+     0.2073
+    ],
+    "p": 0.0001
+   },
+   "add_2_rerank": {
+    "asks": 282,
+    "questions": 282,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0
+   }
+  }
+ },
+ "open_domain questions": {
+  "questions": 89,
+  "versions": {
+   "full_default": {
+    "found": 0.72,
+    "top10": 0.4748,
+    "first2k": 0.5446,
+    "tokens": 15580
+   },
+   "warm_vector": {
+    "found": 0.5985,
+    "top10": 0.4375,
+    "first2k": 0.4856,
+    "tokens": 8873,
+    "found_minus_whole": {
+     "asks": 89,
+     "questions": 89,
+     "diff": -0.1215,
+     "ci95": [
+      -0.1807,
+      -0.0704
+     ],
+     "p": 0.0001
+    },
+    "top10_minus_whole": {
+     "asks": 89,
+     "questions": 89,
+     "diff": -0.0374,
+     "ci95": [
+      -0.089,
+      0.0094
+     ],
+     "p": 0.1729
+    },
+    "first2k_minus_whole": {
+     "asks": 89,
+     "questions": 89,
+     "diff": -0.059,
+     "ci95": [
+      -0.1105,
+      -0.0149
+     ],
+     "p": 0.017
+    }
+   },
+   "add_1_bm25": {
+    "found": 0.8172,
+    "top10": 0.2019,
+    "first2k": 0.305,
+    "tokens": 16696,
+    "found_minus_whole": {
+     "asks": 89,
+     "questions": 89,
+     "diff": 0.0972,
+     "ci95": [
+      0.0388,
+      0.1646
+     ],
+     "p": 0.004
+    },
+    "top10_minus_whole": {
+     "asks": 89,
+     "questions": 89,
+     "diff": -0.2729,
+     "ci95": [
+      -0.3732,
+      -0.1746
+     ],
+     "p": 0.0001
+    },
+    "first2k_minus_whole": {
+     "asks": 89,
+     "questions": 89,
+     "diff": -0.2396,
+     "ci95": [
+      -0.3382,
+      -0.1401
+     ],
+     "p": 0.0001
+    }
+   },
+   "add_2_rerank": {
+    "found": 0.8172,
+    "top10": 0.5405,
+    "first2k": 0.6176,
+    "tokens": 16696,
+    "found_minus_whole": {
+     "asks": 89,
+     "questions": 89,
+     "diff": 0.0972,
+     "ci95": [
+      0.0388,
+      0.1646
+     ],
+     "p": 0.004
+    },
+    "top10_minus_whole": {
+     "asks": 89,
+     "questions": 89,
+     "diff": 0.0656,
+     "ci95": [
+      0.0227,
+      0.1134
+     ],
+     "p": 0.0035
+    },
+    "first2k_minus_whole": {
+     "asks": 89,
+     "questions": 89,
+     "diff": 0.073,
+     "ci95": [
+      0.0225,
+      0.1292
+     ],
+     "p": 0.017
+    }
+   },
+   "live_loo_rerank": {
+    "found": 0.2191,
+    "top10": 0.0899,
+    "first2k": 0.0955,
+    "tokens": 4695,
+    "found_minus_whole": {
+     "asks": 89,
+     "questions": 89,
+     "diff": -0.5009,
+     "ci95": [
+      -0.6,
+      -0.4058
+     ],
+     "p": 0.0001
+    },
+    "top10_minus_whole": {
+     "asks": 89,
+     "questions": 89,
+     "diff": -0.3849,
+     "ci95": [
+      -0.4794,
+      -0.2941
+     ],
+     "p": 0.0001
+    },
+    "first2k_minus_whole": {
+     "asks": 89,
+     "questions": 89,
+     "diff": -0.4491,
+     "ci95": [
+      -0.5445,
+      -0.3569
+     ],
+     "p": 0.0001
+    }
+   },
+   "live_loo_rerank_fetch": {
+    "found": 0.8212,
+    "top10": 0.2331,
+    "first2k": 0.3288,
+    "tokens": 17423,
+    "found_minus_whole": {
+     "asks": 89,
+     "questions": 89,
+     "diff": 0.1011,
+     "ci95": [
+      0.0449,
+      0.1685
+     ],
+     "p": 0.004
+    },
+    "top10_minus_whole": {
+     "asks": 89,
+     "questions": 89,
+     "diff": -0.2418,
+     "ci95": [
+      -0.3434,
+      -0.1433
+     ],
+     "p": 0.0001
+    },
+    "first2k_minus_whole": {
+     "asks": 89,
+     "questions": 89,
+     "diff": -0.2158,
+     "ci95": [
+      -0.3114,
+      -0.1197
+     ],
+     "p": 0.0001
+    }
+   },
+   "full_b2000": {
+    "found": 0.5312,
+    "top10": 0.4804,
+    "first2k": 0.5312,
+    "tokens": 1598,
+    "found_minus_whole": {
+     "asks": 89,
+     "questions": 89,
+     "diff": -0.1888,
+     "ci95": [
+      -0.2548,
+      -0.1253
+     ],
+     "p": 0.0001
+    },
+    "top10_minus_whole": {
+     "asks": 89,
+     "questions": 89,
+     "diff": 0.0056,
+     "ci95": [
+      -0.0056,
+      0.0197
+     ],
+     "p": 0.7471
+    },
+    "first2k_minus_whole": {
+     "asks": 89,
+     "questions": 89,
+     "diff": -0.0134,
+     "ci95": [
+      -0.0499,
+      0.0194
+     ],
+     "p": 0.5043
+    }
+   },
+   "bare_vector": {
+    "found": 0.9635,
+    "top10": 0.4396,
+    "first2k": 0.6428,
+    "tokens": 24583,
+    "found_minus_whole": {
+     "asks": 89,
+     "questions": 89,
+     "diff": 0.2434,
+     "ci95": [
+      0.1674,
+      0.3262
+     ],
+     "p": 0.0001
+    },
+    "top10_minus_whole": {
+     "asks": 89,
+     "questions": 89,
+     "diff": -0.0352,
+     "ci95": [
+      -0.1169,
+      0.0386
+     ],
+     "p": 0.387
+    },
+    "first2k_minus_whole": {
+     "asks": 89,
+     "questions": 89,
+     "diff": 0.0982,
+     "ci95": [
+      0.0262,
+      0.1745
+     ],
+     "p": 0.016
+    }
+   }
+  },
+  "steps": {
+   "add_1_bm25": {
+    "asks": 89,
+    "questions": 89,
+    "diff": 0.2187,
+    "ci95": [
+     0.1472,
+     0.2966
+    ],
+    "p": 0.0001
+   },
+   "add_2_rerank": {
+    "asks": 89,
+    "questions": 89,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0
+   }
+  }
+ },
+ "single_hop questions": {
+  "questions": 841,
+  "versions": {
+   "full_default": {
+    "found": 0.9592,
+    "top10": 0.9164,
+    "first2k": 0.9336,
+    "tokens": 17337
+   },
+   "warm_vector": {
+    "found": 0.868,
+    "top10": 0.8419,
+    "first2k": 0.852,
+    "tokens": 10749,
+    "found_minus_whole": {
+     "asks": 841,
+     "questions": 841,
+     "diff": -0.0912,
+     "ci95": [
+      -0.111,
+      -0.0727
+     ],
+     "p": 0.0001
+    },
+    "top10_minus_whole": {
+     "asks": 841,
+     "questions": 841,
+     "diff": -0.0745,
+     "ci95": [
+      -0.0937,
+      -0.0569
+     ],
+     "p": 0.0001
+    },
+    "first2k_minus_whole": {
+     "asks": 841,
+     "questions": 841,
+     "diff": -0.0816,
+     "ci95": [
+      -0.1003,
+      -0.0644
+     ],
+     "p": 0.0001
+    }
+   },
+   "add_1_bm25": {
+    "found": 0.9556,
+    "top10": 0.5196,
+    "first2k": 0.6106,
+    "tokens": 16619,
+    "found_minus_whole": {
+     "asks": 841,
+     "questions": 841,
+     "diff": -0.0036,
+     "ci95": [
+      -0.0083,
+      0.0
+     ],
+     "p": 0.2535
+    },
+    "top10_minus_whole": {
+     "asks": 841,
+     "questions": 841,
+     "diff": -0.3967,
+     "ci95": [
+      -0.4322,
+      -0.3623
+     ],
+     "p": 0.0001
+    },
+    "first2k_minus_whole": {
+     "asks": 841,
+     "questions": 841,
+     "diff": -0.323,
+     "ci95": [
+      -0.3557,
+      -0.2919
+     ],
+     "p": 0.0001
+    }
+   },
+   "add_2_rerank": {
+    "found": 0.9556,
+    "top10": 0.9187,
+    "first2k": 0.9324,
+    "tokens": 16619,
+    "found_minus_whole": {
+     "asks": 841,
+     "questions": 841,
+     "diff": -0.0036,
+     "ci95": [
+      -0.0083,
+      0.0
+     ],
+     "p": 0.2535
+    },
+    "top10_minus_whole": {
+     "asks": 841,
+     "questions": 841,
+     "diff": 0.0024,
+     "ci95": [
+      -0.0018,
+      0.0071
+     ],
+     "p": 0.4359
+    },
+    "first2k_minus_whole": {
+     "asks": 841,
+     "questions": 841,
+     "diff": -0.0012,
+     "ci95": [
+      -0.0059,
+      0.0024
+     ],
+     "p": 1.0
+    }
+   },
+   "live_loo_rerank": {
+    "found": 0.5402,
+    "top10": 0.2975,
+    "first2k": 0.3343,
+    "tokens": 9992,
+    "found_minus_whole": {
+     "asks": 841,
+     "questions": 841,
+     "diff": -0.4189,
+     "ci95": [
+      -0.4518,
+      -0.3876
+     ],
+     "p": 0.0001
+    },
+    "top10_minus_whole": {
+     "asks": 841,
+     "questions": 841,
+     "diff": -0.6189,
+     "ci95": [
+      -0.6526,
+      -0.5864
+     ],
+     "p": 0.0001
+    },
+    "first2k_minus_whole": {
+     "asks": 841,
+     "questions": 841,
+     "diff": -0.5993,
+     "ci95": [
+      -0.6322,
+      -0.568
+     ],
+     "p": 0.0001
+    }
+   },
+   "live_loo_rerank_fetch": {
+    "found": 0.9592,
+    "top10": 0.5042,
+    "first2k": 0.585,
+    "tokens": 17337,
+    "found_minus_whole": {
+     "asks": 841,
+     "questions": 841,
+     "diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "top10_minus_whole": {
+     "asks": 841,
+     "questions": 841,
+     "diff": -0.4122,
+     "ci95": [
+      -0.4465,
+      -0.3781
+     ],
+     "p": 0.0001
+    },
+    "first2k_minus_whole": {
+     "asks": 841,
+     "questions": 841,
+     "diff": -0.3486,
+     "ci95": [
+      -0.3821,
+      -0.3153
+     ],
+     "p": 0.0001
+    }
+   },
+   "full_b2000": {
+    "found": 0.9348,
+    "top10": 0.9164,
+    "first2k": 0.9348,
+    "tokens": 1755,
+    "found_minus_whole": {
+     "asks": 841,
+     "questions": 841,
+     "diff": -0.0244,
+     "ci95": [
+      -0.0357,
+      -0.0149
+     ],
+     "p": 0.0001
+    },
+    "top10_minus_whole": {
+     "asks": 841,
+     "questions": 841,
+     "diff": 0.0,
+     "ci95": [
+      -0.0083,
+      0.0083
+     ],
+     "p": 1.0
+    },
+    "first2k_minus_whole": {
+     "asks": 841,
+     "questions": 841,
+     "diff": 0.0012,
+     "ci95": [
+      -0.0059,
+      0.0083
+     ],
+     "p": 1.0
+    }
+   },
+   "bare_vector": {
+    "found": 0.9727,
+    "top10": 0.7453,
+    "first2k": 0.8966,
+    "tokens": 24280,
+    "found_minus_whole": {
+     "asks": 841,
+     "questions": 841,
+     "diff": 0.0135,
+     "ci95": [
+      0.0067,
+      0.0214
+     ],
+     "p": 0.0003
+    },
+    "top10_minus_whole": {
+     "asks": 841,
+     "questions": 841,
+     "diff": -0.171,
+     "ci95": [
+      -0.1976,
+      -0.1435
+     ],
+     "p": 0.0001
+    },
+    "first2k_minus_whole": {
+     "asks": 841,
+     "questions": 841,
+     "diff": -0.0371,
+     "ci95": [
+      -0.0553,
+      -0.019
+     ],
+     "p": 0.0001
+    }
+   }
+  },
+  "steps": {
+   "add_1_bm25": {
+    "asks": 841,
+    "questions": 841,
+    "diff": 0.0876,
+    "ci95": [
+     0.0698,
+     0.1068
+    ],
+    "p": 0.0001
+   },
+   "add_2_rerank": {
+    "asks": 841,
+    "questions": 841,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0
+   }
+  }
+ },
+ "temporal questions": {
+  "questions": 320,
+  "versions": {
+   "full_default": {
+    "found": 0.9182,
+    "top10": 0.8661,
+    "first2k": 0.8755,
+    "tokens": 16405
+   },
+   "warm_vector": {
+    "found": 0.8281,
+    "top10": 0.7964,
+    "first2k": 0.801,
+    "tokens": 10153,
+    "found_minus_whole": {
+     "asks": 320,
+     "questions": 320,
+     "diff": -0.0901,
+     "ci95": [
+      -0.1214,
+      -0.0609
+     ],
+     "p": 0.0001
+    },
+    "top10_minus_whole": {
+     "asks": 320,
+     "questions": 320,
+     "diff": -0.0698,
+     "ci95": [
+      -0.0969,
+      -0.0437
+     ],
+     "p": 0.0001
+    },
+    "first2k_minus_whole": {
+     "asks": 320,
+     "questions": 320,
+     "diff": -0.0745,
+     "ci95": [
+      -0.1047,
+      -0.0474
+     ],
+     "p": 0.0001
+    }
+   },
+   "add_1_bm25": {
+    "found": 0.9292,
+    "top10": 0.5266,
+    "first2k": 0.6167,
+    "tokens": 16180,
+    "found_minus_whole": {
+     "asks": 320,
+     "questions": 320,
+     "diff": 0.0109,
+     "ci95": [
+      -0.0094,
+      0.0344
+     ],
+     "p": 0.3826
+    },
+    "top10_minus_whole": {
+     "asks": 320,
+     "questions": 320,
+     "diff": -0.3396,
+     "ci95": [
+      -0.3922,
+      -0.2865
+     ],
+     "p": 0.0001
+    },
+    "first2k_minus_whole": {
+     "asks": 320,
+     "questions": 320,
+     "diff": -0.2589,
+     "ci95": [
+      -0.3109,
+      -0.2083
+     ],
+     "p": 0.0001
+    }
+   },
+   "add_2_rerank": {
+    "found": 0.9292,
+    "top10": 0.8776,
+    "first2k": 0.887,
+    "tokens": 16180,
+    "found_minus_whole": {
+     "asks": 320,
+     "questions": 320,
+     "diff": 0.0109,
+     "ci95": [
+      -0.0094,
+      0.0344
+     ],
+     "p": 0.3826
+    },
+    "top10_minus_whole": {
+     "asks": 320,
+     "questions": 320,
+     "diff": 0.0115,
+     "ci95": [
+      -0.0094,
+      0.0323
+     ],
+     "p": 0.3826
+    },
+    "first2k_minus_whole": {
+     "asks": 320,
+     "questions": 320,
+     "diff": 0.0115,
+     "ci95": [
+      -0.0094,
+      0.0323
+     ],
+     "p": 0.3826
+    }
+   },
+   "live_loo_rerank": {
+    "found": 0.6411,
+    "top10": 0.3365,
+    "first2k": 0.3818,
+    "tokens": 11603,
+    "found_minus_whole": {
+     "asks": 320,
+     "questions": 320,
+     "diff": -0.2771,
+     "ci95": [
+      -0.326,
+      -0.2292
+     ],
+     "p": 0.0001
+    },
+    "top10_minus_whole": {
+     "asks": 320,
+     "questions": 320,
+     "diff": -0.5297,
+     "ci95": [
+      -0.587,
+      -0.4755
+     ],
+     "p": 0.0001
+    },
+    "first2k_minus_whole": {
+     "asks": 320,
+     "questions": 320,
+     "diff": -0.4938,
+     "ci95": [
+      -0.551,
+      -0.4391
+     ],
+     "p": 0.0001
+    }
+   },
+   "live_loo_rerank_fetch": {
+    "found": 0.9432,
+    "top10": 0.5188,
+    "first2k": 0.599,
+    "tokens": 16891,
+    "found_minus_whole": {
+     "asks": 320,
+     "questions": 320,
+     "diff": 0.025,
+     "ci95": [
+      0.0094,
+      0.0437
+     ],
+     "p": 0.0073
+    },
+    "top10_minus_whole": {
+     "asks": 320,
+     "questions": 320,
+     "diff": -0.3474,
+     "ci95": [
+      -0.401,
+      -0.2943
+     ],
+     "p": 0.0001
+    },
+    "first2k_minus_whole": {
+     "asks": 320,
+     "questions": 320,
+     "diff": -0.2766,
+     "ci95": [
+      -0.3312,
+      -0.2234
+     ],
+     "p": 0.0001
+    }
+   },
+   "full_b2000": {
+    "found": 0.8839,
+    "top10": 0.8651,
+    "first2k": 0.8839,
+    "tokens": 1743,
+    "found_minus_whole": {
+     "asks": 320,
+     "questions": 320,
+     "diff": -0.0344,
+     "ci95": [
+      -0.0531,
+      -0.0172
+     ],
+     "p": 0.0001
+    },
+    "top10_minus_whole": {
+     "asks": 320,
+     "questions": 320,
+     "diff": -0.001,
+     "ci95": [
+      -0.0151,
+      0.0115
+     ],
+     "p": 0.9098
+    },
+    "first2k_minus_whole": {
+     "asks": 320,
+     "questions": 320,
+     "diff": 0.0083,
+     "ci95": [
+      0.001,
+      0.0161
+     ],
+     "p": 0.0698
+    }
+   },
+   "bare_vector": {
+    "found": 0.9599,
+    "top10": 0.7516,
+    "first2k": 0.876,
+    "tokens": 23695,
+    "found_minus_whole": {
+     "asks": 320,
+     "questions": 320,
+     "diff": 0.0417,
+     "ci95": [
+      0.0219,
+      0.0646
+     ],
+     "p": 0.0002
+    },
+    "top10_minus_whole": {
+     "asks": 320,
+     "questions": 320,
+     "diff": -0.1146,
+     "ci95": [
+      -0.1552,
+      -0.0729
+     ],
+     "p": 0.0001
+    },
+    "first2k_minus_whole": {
+     "asks": 320,
+     "questions": 320,
+     "diff": 0.0005,
+     "ci95": [
+      -0.0302,
+      0.0307
+     ],
+     "p": 1.0
+    }
+   }
+  },
+  "steps": {
+   "add_1_bm25": {
+    "asks": 320,
+    "questions": 320,
+    "diff": 0.101,
+    "ci95": [
+     0.0682,
+     0.1375
+    ],
+    "p": 0.0001
+   },
+   "add_2_rerank": {
+    "asks": 320,
+    "questions": 320,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0
+   }
+  }
+ },
+ "fetch_check": {
+  "identical": 30,
+  "compared": 30
+ }
+}
