@@ -34,14 +34,16 @@ from experiments.final import evidence_found as E  # noqa: E402
 from experiments.final import retrieval_at_k as R  # noqa: E402
 from experiments.final import union as U  # noqa: E402
 from experiments.final.parts import paired  # noqa: E402
-from experiments.final.parts_real import CURVE, FIX, VERSIONS, first_tokens, fix_check, fixed_unit, switched_off_empty, unit, write_fix_asks  # noqa: E402
+from experiments.final.parts_real import CURVE, FIX, MEANING_NAMES, VERSIONS, compare_more, fix_check, fixed_unit, measure, merge_more, more_md, read_more, switched_off_empty, unit, write_fix_asks  # noqa: E402
 
 CONVERSATIONS = ("conv-26", "conv-30", "conv-41", "conv-42", "conv-43", "conv-44", "conv-47", "conv-48", "conv-49", "conv-50")
 MEASURES = ("found", "top10", "first2k")
 WHOLE, SMALL, PLAIN = "full_default", "full_b2000", "bare_vector"
 NAMES = {WHOLE: "ICE, whole", "warm_vector": "meaning, reranked", "add_1_bm25": "meaning + keywords, not reranked", "add_2_rerank": "meaning + keywords + reranker",
-         "live_loo_rerank": "ICE without its reranker (and so without its rescue)", FIX: "ICE without its reranker, memory always fetched", SMALL: "ICE, whole, its own 2K reads", PLAIN: "plain vector search (messages, undated)"}
+         "live_loo_rerank": "ICE without its reranker (and so without its rescue)", FIX: "ICE without its reranker, memory always fetched", SMALL: "ICE, whole, its own 2K reads", PLAIN: "plain vector search (messages, undated)",
+         **MEANING_NAMES}
 SAVED = (WHOLE, SMALL, PLAIN)
+MORE = ("meaning_fetch", "meaning_norerank_fetch")     # read after paper 2's first review (run_final.py parts-meaning-locomo-<conv>)
 
 
 def history(conv):
@@ -96,12 +98,9 @@ def rows(conv):
             path = fixed_unit(out_dir(conv), ask) if c == FIX else unit(saved if c in SAVED else out_dir(conv), c, ask)
             if path is None:
                 break
-            sel = json.loads(path.read_text())["stage"].get("selected") or []
-            s = E.score([R.source_turns(p) for p in sel], ev)
-            small = E.score([R.source_turns(p) for p in first_tokens(sel)], ev)
-            row[c] = (s["found"], s["top10"], small["found"], sum(p.get("tokens") or 0 for p in sel),
-                      *(E.score([R.source_turns(p) for p in first_tokens(sel, b)], ev)["found"] for b in CURVE))
+            row[c] = measure(json.loads(path.read_text())["stage"].get("selected") or [], ev)
         else:
+            read_more(row, out_dir(conv), ask, ev, MORE)
             kinds[f"{conv}|{ask}"] = occ[ask].get("type")
             for c, v in row.items():
                 got[c][f"{conv}|{ask}"] = v
@@ -115,6 +114,7 @@ def report():
         kinds.update(k)
     done = [c for c in CONVERSATIONS if data[c]]
     merged = {c: {k: v for conv in done for k, v in data[conv][c].items()} for c in (*SAVED, *VERSIONS, FIX)}
+    more = merge_more(merged, [data[c] for c in done], MORE)
     cuts = {"ten conversations" if len(done) == len(CONVERSATIONS) else "so far: " + ", ".join(done): set(merged[WHOLE])}
     cuts |= {f"{t} questions": {k for k in merged[WHOLE] if kinds[k] == t} for t in sorted({*kinds.values()} - {None})}
     res = {}
@@ -123,12 +123,13 @@ def report():
             continue
         cell = res[name] = dict(questions=len(keys), versions={})
         pick = lambda c, i: {k: merged[c][k][i] for k in keys}
-        for c in (WHOLE, *VERSIONS, FIX, SMALL, PLAIN):
+        for c in (WHOLE, *VERSIONS, FIX, SMALL, PLAIN, *more):
             v = {m: round(sum(pick(c, i).values()) / len(keys), 4) for i, m in enumerate(MEASURES)} | dict(tokens=round(sum(pick(c, 3).values()) / len(keys)))
             if c != WHOLE and len(keys) > 1:
                 v |= {f"{m}_minus_whole": paired(pick(c, i), pick(WHOLE, i)) for i, m in enumerate(MEASURES)}
             cell["versions"][c] = v
         cell["steps"] = {b: paired(pick(b, 0), pick(a, 0)) for a, b in zip(VERSIONS[:3], VERSIONS[1:3])}
+        compare_more(cell, pick, more, len(keys))
     whole = set(merged[WHOLE])
     res["curve"] = {c: {str(b): round(sum(merged[c][k][4 + j] for k in whole) / len(whole), 4) for j, b in enumerate(CURVE)}
                     | {"2000": round(sum(merged[c][k][2] for k in whole) / len(whole), 4)} for c in merged}
@@ -147,6 +148,7 @@ def report():
         md += [f"| {NAMES[c]} | {100 * v['found']:.1f} | {100 * v['top10']:.1f} | {100 * v['first2k']:.1f} | {v['tokens']:,} | "
                + " | ".join(iv(v.get(f"{m}_minus_whole")) for m in MEASURES) + " |"
                for c, v in cell["versions"].items()] + [""]
+        md += more_md(cell, iv)
     (U.OUT / "PARTS_LOCOMO.md").write_text("\n".join(md))
     print("\n".join(md))
 

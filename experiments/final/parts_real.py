@@ -38,8 +38,18 @@ VERSIONS = ("warm_vector", "add_1_bm25", "add_2_rerank", "live_loo_rerank")
 MEASURES = ("found", "top10", "first2k")
 FIX, LOO, CHECKS = "live_loo_rerank_fetch", "live_loo_rerank", 3
 WHOLE, PLAIN = "full_default", "bare_dated"
+# Read after paper 2's first review (2026-12-19; run_final.py stages parts-meaning-<h>, parts-addone-<h>). Reported where read for every
+# question; meaning_fetch is not read here: warm_vector's fetch decision said yes on all 380 questions, so it reads the same.
+MEANING = ("meaning_norerank_fetch",)
+ADD_ONE = ("add_3_codex", "base_plus_gate", "base_plus_temporal", "base_plus_maintenance", "full")
+MORE = (*MEANING, *ADD_ONE)
+MEANING_NAMES = {"meaning_fetch": "meaning, reranked, always fetched", "meaning_norerank_fetch": "meaning, not reranked, always fetched"}
 NAMES = {WHOLE: "ICE, whole", "warm_vector": "meaning, reranked", "add_1_bm25": "meaning + keywords, not reranked", "add_2_rerank": "meaning + keywords + reranker",
-         "live_loo_rerank": "ICE without its reranker (and so without its rescue)", FIX: "ICE without its reranker, memory always fetched", PLAIN: "plain vector search (messages)"}
+         "live_loo_rerank": "ICE without its reranker (and so without its rescue)", FIX: "ICE without its reranker, memory always fetched", PLAIN: "plain vector search (messages)",
+         **MEANING_NAMES,
+         "add_3_codex": "meaning + keywords, reranked, + facts", "base_plus_gate": "meaning + keywords, reranked, + fetch decision",
+         "base_plus_temporal": "meaning + keywords, reranked, + time search", "base_plus_maintenance": "meaning + keywords, reranked, + standing notes and merges",
+         "full": "ICE, whole, without fading"}
 
 
 def out_dir(h):
@@ -126,6 +136,53 @@ def first_tokens(selected, budget=2000):
     return out
 
 
+def measure(sel, ev):
+    """(found, in ten pieces, in 2,000 tokens, memory tokens, found in the first CURVE tokens...) of one selection."""
+    s = E.score([R.source_turns(p) for p in sel], ev)
+    small = E.score([R.source_turns(p) for p in first_tokens(sel)], ev)
+    return (s["found"], s["top10"], small["found"], sum(p.get("tokens") or 0 for p in sel),
+            *(E.score([R.source_turns(p) for p in first_tokens(sel, b)], ev)["found"] for b in CURVE))
+
+
+def read_more(row, folder, ask, ev, versions):
+    """The versions read after the first parts reads: added to *row* where read, never a reason to drop a question."""
+    for c in versions:
+        if (path := unit(folder, c, ask)) is not None:
+            row[c] = measure(json.loads(path.read_text())["stage"].get("selected") or [], ev)
+
+
+def merge_more(merged, parts, versions):
+    """Add to *merged* the later versions read for every question of every part; returns their names."""
+    more = [c for c in versions if all(k in d.get(c, {}) for d in parts for k in d[WHOLE])]
+    merged |= {c: {k: v for d in parts for k, v in d[c].items()} for c in more}
+    return more
+
+
+def compare_more(cell, pick, more, n):
+    """One part added to the small version, and the 2 x 2 of meaning / meaning + keywords, reranked or not, all paired."""
+    if n < 2:
+        return
+    added = {c: {m: paired(pick(c, i), pick("add_2_rerank", i)) for i, m in enumerate(MEASURES)} for c in more if c in ADD_ONE}
+    if added:
+        cell["added"] = added
+    if "meaning_norerank_fetch" in more:
+        reranked = "meaning_fetch" if "meaning_fetch" in more else "warm_vector"
+        cell["reranker_on_meaning"] = {m: paired(pick(reranked, i), pick("meaning_norerank_fetch", i)) for i, m in enumerate(MEASURES)}
+        cell["keywords_without_reranker"] = {m: paired(pick("add_1_bm25", i), pick("meaning_norerank_fetch", i)) for i, m in enumerate(MEASURES)}
+        cell["keywords_with_reranker"] = {m: paired(pick("add_2_rerank", i), pick(reranked, i)) for i, m in enumerate(MEASURES)}
+
+
+def more_md(cell, iv):
+    pairs = [(f"{NAMES[c]}, minus meaning + keywords, reranked", t) for c, t in cell.get("added", {}).items()]
+    pairs += [(label, cell[k]) for k, label in (("reranker_on_meaning", "meaning: reranked minus not reranked"),
+                                                ("keywords_without_reranker", "not reranked: meaning + keywords minus meaning"),
+                                                ("keywords_with_reranker", "reranked: meaning + keywords minus meaning")) if k in cell]
+    if not pairs:
+        return []
+    return ["| comparison | found | in ten pieces | in 2,000 tokens |", "|---|---|---|---|"] + \
+        [f"| {label} | " + " | ".join(iv(t[m]) for m in MEASURES) + " |" for label, t in pairs] + [""]
+
+
 def rows(h):
     """{version: {"h|ask": (found, in ten pieces, in 2,000 tokens, memory tokens)}} on the questions every version has read, and {"h|ask": who said it}."""
     occ, real, got = E.keys(h), U.FINAL / f"local-read-real-{h}", defaultdict(dict)
@@ -137,12 +194,9 @@ def rows(h):
             path = fixed_unit(out_dir(h), ask) if c == FIX else unit(real if c in (WHOLE, PLAIN) else out_dir(h), c, ask)
             if path is None:
                 break
-            sel = json.loads(path.read_text())["stage"].get("selected") or []
-            s = E.score([R.source_turns(p) for p in sel], ev)
-            small = E.score([R.source_turns(p) for p in first_tokens(sel)], ev)
-            row[c] = (s["found"], s["top10"], small["found"], sum(p.get("tokens") or 0 for p in sel),
-                      *(E.score([R.source_turns(p) for p in first_tokens(sel, b)], ev)["found"] for b in CURVE))
+            row[c] = measure(json.loads(path.read_text())["stage"].get("selected") or [], ev)
         else:
+            read_more(row, out_dir(h), ask, ev, MORE)
             sides[f"{h}|{ask}"] = side(occ[ask])
             for c, v in row.items():
                 got[c][f"{h}|{ask}"] = v
@@ -162,6 +216,7 @@ def report():
         sides.update(s)
     done = [h for h in PEOPLE if data[h]]
     merged = {c: {k: v for h in done for k, v in data[h][c].items()} for c in (WHOLE, PLAIN, *VERSIONS, FIX)}
+    more = merge_more(merged, [data[h] for h in done], MORE)
     cuts = {"six people" if len(done) == len(PEOPLE) else "so far: " + ", ".join(done): set(merged[WHOLE])}
     cuts |= {f"about the {x}'s words": {k for k in merged[WHOLE] if sides[k] == x} for x in ("user", "assistant")}
     cuts |= {h: set(data[h][WHOLE]) for h in done}
@@ -171,12 +226,13 @@ def report():
             continue
         cell = res[name] = dict(questions=len(keys), versions={})
         pick = lambda c, i: {k: merged[c][k][i] for k in keys}
-        for c in (WHOLE, *VERSIONS, FIX, PLAIN):
+        for c in (WHOLE, *VERSIONS, FIX, PLAIN, *more):
             v = {m: round(sum(pick(c, i).values()) / len(keys), 4) for i, m in enumerate(MEASURES)} | dict(tokens=round(sum(pick(c, 3).values()) / len(keys)))
             if c != WHOLE and len(keys) > 1:
                 v |= {f"{m}_minus_whole": paired(pick(c, i), pick(WHOLE, i)) for i, m in enumerate(MEASURES)}
             cell["versions"][c] = v
         cell["steps"] = {b: paired(pick(b, 0), pick(a, 0)) for a, b in zip(VERSIONS[:3], VERSIONS[1:3])}
+        compare_more(cell, pick, more, len(keys))
     whole = set(merged[WHOLE])
     res["curve"] = {c: {str(b): round(sum(merged[c][k][4 + j] for k in whole) / len(whole), 4) for j, b in enumerate(CURVE)}
                     | {"2000": round(sum(merged[c][k][2] for k in whole) / len(whole), 4)} for c in merged}
@@ -194,6 +250,7 @@ def report():
         md += [f"| {NAMES[c]} | {100 * v['found']:.1f} | {100 * v['top10']:.1f} | {100 * v['first2k']:.1f} | {v['tokens']:,} | "
                + " | ".join(iv(v.get(f"{m}_minus_whole")) for m in MEASURES) + " |"
                for c, v in cell["versions"].items()] + [""]
+        md += more_md(cell, iv)
     (U.OUT / "PARTS_REAL.md").write_text("\n".join(md))
     print("\n".join(md))
 

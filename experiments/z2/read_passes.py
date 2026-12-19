@@ -257,6 +257,18 @@ RETEST_CONDITIONS["live_loo_rerank"] = dict(overlay="default", arm="full", subse
 # others, to show that).
 RETEST_CONDITIONS["live_loo_rerank_fetch"] = dict(overlay="default", arm="full", subset="questions", settings={"retrieval_rerank_enabled": False},
                                                    harness=["always_retrieve"])
+# Paper 2 review 1 (2026-12-19, TRAPS 185). The build-up never read a meaning search WITHOUT the reranking model, and its first
+# version (warm_vector) keeps ICE's fetch decision while add_1_bm25 / add_2_rerank always fetch (36 of 1,532 LoCoMo questions came
+# back empty). Both meaning versions here always fetch, like the build-up's next steps, so the four are a clean 2 x 2:
+# {meaning, meaning + keywords} x {reranked, not}. Read only when named.
+RETEST_CONDITIONS["meaning_fetch"] = dict(overlay="neutral", arm="vector_only", subset="questions", harness=["always_retrieve"])
+RETEST_CONDITIONS["meaning_norerank_fetch"] = dict(overlay="neutral", arm="vector_only", subset="questions",
+                                                   settings={"retrieval_rerank_enabled": False}, harness=["always_retrieve"])
+# One part added to the small version (add_2_rerank: two searches and the reranker), for the parts ICE ships on beyond it: which of
+# the rest pays when the room is short (paper 2 tab:curve). Facts added is add_3_codex; fading is read as whole ICE without it
+# (`full`), since the unmerged copy cannot carry live fading.
+for _part in ("gate", "temporal", "maintenance"):
+    RETEST_CONDITIONS[f"base_plus_{_part}"] = dict(switched_off(set(ORDER) - {"bm25", "rerank", _part}), subset="questions")
 PRESETS["retest_summaries"] = ["retest_cand64", "retest_no_summaries", "retest_original_margin1", "retest_original_margin2",
                                "retest_policy_text", "retest_originals_first"]
 # Z2 R2 follow-up (2026-10-29): at 256 candidates 90.4% of B's cited turns reach the prompt; of the rest
