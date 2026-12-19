@@ -22,6 +22,21 @@ Plain vector search & returns the stored messages most similar in meaning to the
 Long context & no memory: the newest 256K tokens of the history, read whole\\
 Recent only & no memory: the frame alone\\
 Reranking model & a small model that reads the question and one piece together and scores how well they fit; ICE orders its pieces by it\\\addlinespace
+\multicolumn{2}{@{}l}{\emph{The parts of a memory} (paper 2; each can be switched off in ICE)}\\
+Message; exchange & one message alone; a user's message together with the reply to it, kept as one piece\\
+Window & a run of a few consecutive messages kept as one piece, whatever the exchanges\\
+Excerpt & a passage cut from a long exchange, which can be found and shown on its own\\
+Fact & one sentence written by a model about an exchange, with its speaker, date and quote; a digest beside the exchange, not instead of it\\
+Turn summary; conversation note & a model's summary of one exchange, shown instead of it; a few lines on the whole conversation, shown in every prompt\\
+Procedure & a how-to the model extracts from the conversation (``the user deploys with these steps'')\\
+Topic grouping & sorting exchanges into topics and searching only the topic the question seems to be about\\
+Meaning search & finds the pieces whose embedding is closest to the question's, so a question and a piece match without sharing words\\
+Keyword search & finds the pieces that share the question's rarer words (BM25), so a name or a number matches exactly\\
+Fusion & merging several searches' lists by rank: a piece high in more lists comes first\\
+Fading & a score that falls with a piece's age and rises when it is shown; low scores rank lower and in time move to an archive\\
+Fetch decision & the rule that decides whether a message gets memory at all\\
+Candidate pool & how many pieces the reranking model reads before the best fill the budget\\
+Build-up; take-out & adding parts one at a time to a single search; removing one part at a time from the whole system\\\addlinespace
 \multicolumn{2}{@{}l}{\emph{The scores}}\\
 ACC & the share of answers the judge calls fully correct\\
 Evidence found & the share of the cited turns that reached the prompt; needs no answer and no judge\\
