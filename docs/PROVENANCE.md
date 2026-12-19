@@ -10336,6 +10336,14 @@ ICE 2K 92.0 / 58.6, A-Mem 77.1 / 31.3, Mem0 85.6 / 35.1, Graphiti 67.1 / 28.2.
   multi-hop (263) is where the three lose most: ICE 2K 68.8, A-Mem 57.4, Mem0 46.8, Graphiti 36.9 (single-hop, 833: 97.0 / 89.7 /
   85.6 / 79.6). These measure only what was returned, so they are the same in every LoCoMo answer setup.
 
+## 2026-12-19 — Evidence found at real budgets, re-packed from saved reads (v3, exploratory; no model; TRAPS 186)
+parts_budget.py: ice_2k.py's rebuild (ICE's own budget code, proven against FINAL's real 2K reads) at 500-16,000 tokens for every parts
+version; every read passes ice_2k's own-budget check first (six people 380/380 each; LoCoMo 1,530/1,532, 2 fail and are left out).
+Whole ICE at 2K = 56.7, equal to its real 2K read. Six people, whole ICE minus nothing / the small version (meaning + keywords + reranker)
+minus whole ICE: 500 -26.2, 1K -22.1, 2K -15.0, 4K -11.6, 8K -7.8, 16K -4.2 (all firm). LoCoMo: the small version level with whole ICE
+at every budget (-0.4 to +0.9). The old cut-based curve ("within two points from 4,000") is withdrawn. Meaning without the reranker
+(read tonight, six people): 9.4 at 2K against 41.0 reranked.
+
 ## 2026-12-19 — Reviews 2 and 3: real 2K reads, and S9's reranker row (v3, exploratory; no model; TRAPS 186, 187)
 - "In 2K" as a cut understates ICE: 380 six-people questions, cut 43.3 vs FINAL's real 2K read 56.7 (vector 29.8 both). Real 2K reads,
   plain vector minus whole ICE (parts_* `real2k_plain_minus_whole`; vector's cut stands for its read): six people -26.9 [-31.6, -22.0]
