@@ -3357,3 +3357,15 @@ something it found 65.5. So the row measured "no reranking AND no rescue", and w
 
 **Rule.** Before naming a version "without X", list every decision X feeds (grep its setting and score), and read a few saved units of the
 version for empty or withheld output before the long run, not after.
+
+### 184. A seeded interval changed every run, because the questions came out of a set
+
+**What happened (2026-12-19).** Intervals in PARTS_LME.md moved a little between two runs of the same report on the same files
+([-35.7, -14.9] then [-35.9, -14.9]). The resampling WAS seeded; `parts.paired` built its question families by iterating
+`a.keys() & b.keys()`, a set, and Python randomises string hashing per process, so the same seed drew different families. The same
+shape sat in `who_is_asked.py` (a loop over a set comprehension), where a small bin's edge moved by 7 points. Nothing crashed and every
+number looked plausible; only two runs side by side showed it.
+
+**Rule.** Anything that feeds a seeded resample or a sign-flip test iterates in a fixed order: `sorted(...)` around every set. Prove it the
+cheap way, by running the report under two `PYTHONHASHSEED` values and comparing the outputs byte for byte.
+

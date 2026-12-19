@@ -31,7 +31,7 @@ BESIDE = ("bare_vector", "long_context", "recent_only")
 def paired(a, b):
     """*a* minus *b*, two {key: score}, per ask, with the interval and the sign-flip test over questions."""
     fams = defaultdict(list)
-    for k in a.keys() & b.keys():
+    for k in sorted(a.keys() & b.keys()):                  # a set's order changes per process; the interval must not
         fams[U.family(k)].append(a[k] - b[k])
     diff = lambda g: sum(map(sum, g)) / sum(map(len, g))
     return dict(asks=sum(map(len, fams.values())), questions=len(fams), diff=round(diff(list(fams.values())), 4), ci95=U.boot(fams, diff),

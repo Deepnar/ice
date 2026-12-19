@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-16",
- "commit": "6fe5833",
+ "generated": "2026-12-19",
+ "commit": "4d7e484",
  "version": "v3",
  "part_a": {
   "final-report": {
@@ -30978,9 +30978,9 @@
    "no_verdict": 0,
    "by_history": {
     "B": 4,
-    "ICE2": 2,
-    "LAP": 1,
     "A": 1,
+    "LAP": 1,
+    "ICE2": 2,
     "SW": 1
    },
    "passages": 40,

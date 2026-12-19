@@ -34,7 +34,7 @@ def by_reply_length(hs):
     obs, groups = U.observations(hs)[0], defaultdict(dict)
     for h in hs:
         turns, occ, places = load_history(h), E.keys(h), E.selections(h)
-        for ask in {a for folder, conds in U.sources(h) if "full_default" in conds for a in U.per_question(folder)}:
+        for ask in sorted({a for folder, conds in U.sources(h) if "full_default" in conds for a in U.per_question(folder)}):   # sorted: a set's order changes per process
             o, k = occ[ask], f"{h}|{ask}"
             cites = [c for c in (o.get("reference") or {}).get("citations") or [] if c.get("turn") is not None]
             if o.get("expected_abstention") or {str(c.get("role")) for c in cites} != {"assistant"}:

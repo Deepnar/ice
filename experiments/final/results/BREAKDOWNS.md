@@ -187,17 +187,17 @@ Vector search's pieces that are the user's own messages: real 87.3, synthetic 59
 
 | history | ledger entries | both writers agree | questions kept by the code checks | rejected by them | dropped in review |
 |---|---|---|---|---|---|
-| STORY | 7895 | 5538 | 88 | 11 | 12 |
-| NOVEL | 3029 | 2113 | 91 | 6 | 14 |
-| VIDEO | 3543 | 2671 | 86 | 15 | 11 |
+| STORY | 7895 | 5538 | 88 | 11 | 11 |
+| NOVEL | 3029 | 2113 | 91 | 6 | 12 |
+| VIDEO | 3543 | 2671 | 86 | 15 | 10 |
 | CIRCUIT | 3823 | 2754 | 89 | 17 | 10 |
-| STUDENT | 5398 | 4653 | 85 | 17 | 23 |
-| DEMAND | 1122 | 893 | 87 | 17 | 19 |
+| STUDENT | 5398 | 4653 | 85 | 17 | 21 |
+| DEMAND | 1122 | 893 | 87 | 17 | 16 |
 | A | 3275 | 2192 | 76 | 17 | 10 |
 | SW | 635 | 414 | 30 | 6 | 9 |
 | LAP | 979 | 720 | 24 | 6 | 10 |
 | ICE2 | 4400 | 3251 | 92 | 20 | 16 |
-| B | — | — | 181 | 47 | 18 |
+| B | 8513 | 6927 | 181 | 47 | 18 |
 
 Registered questions whose evidence lies beyond the window: synthetic 21, private 60.
 
