@@ -6607,8 +6607,8 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `dv-b-bu-warmb4000` | 51.7 | DEV_EVIDENCE.B.build_up.per_point |
 | `dv-b-bu-warmb8000` | 52.3 | DEV_EVIDENCE.B.build_up.per_point |
 | `dv-b-bu-warmvector` | 48.6 | DEV_EVIDENCE.B.build_up.per_point |
-| `dv-b-add-keywordsearch-diff` | +10.4 | DEV_EVIDENCE.B.build_up.per_point.added |
-| `dv-b-add-keywordsearch-ci` | [+2.2, +18.6] | DEV_EVIDENCE.B.build_up.per_point.added |
+| `dv-b-add-keywordsearchinrerankeroff-diff` | +10.4 | DEV_EVIDENCE.B.build_up.per_point.added |
+| `dv-b-add-keywordsearchinrerankeroff-ci` | [+2.2, +18.6] | DEV_EVIDENCE.B.build_up.per_point.added |
 | `dv-b-add-reranker-diff` | +5.2 | DEV_EVIDENCE.B.build_up.per_point.added |
 | `dv-b-add-reranker-ci` | [-0.6, +11.4] | DEV_EVIDENCE.B.build_up.per_point.added |
 | `dv-b-add-facts-diff` | +0.0 | DEV_EVIDENCE.B.build_up.per_point.added |
@@ -6682,8 +6682,8 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `dv-b-buj-warmb4000` | 33.9 | DEV_EVIDENCE.B.build_up.judge_correct |
 | `dv-b-buj-warmb8000` | 32.2 | DEV_EVIDENCE.B.build_up.judge_correct |
 | `dv-b-buj-warmvector` | 31.2 | DEV_EVIDENCE.B.build_up.judge_correct |
-| `dv-b-addj-keywordsearch-diff` | +6.4 | DEV_EVIDENCE.B.build_up.judge_correct.added |
-| `dv-b-addj-keywordsearch-ci` | [-2.4, +14.7] | DEV_EVIDENCE.B.build_up.judge_correct.added |
+| `dv-b-addj-keywordsearchinrerankeroff-diff` | +6.4 | DEV_EVIDENCE.B.build_up.judge_correct.added |
+| `dv-b-addj-keywordsearchinrerankeroff-ci` | [-2.4, +14.7] | DEV_EVIDENCE.B.build_up.judge_correct.added |
 | `dv-b-addj-reranker-diff` | +1.2 | DEV_EVIDENCE.B.build_up.judge_correct.added |
 | `dv-b-addj-reranker-ci` | [-5.7, +8.8] | DEV_EVIDENCE.B.build_up.judge_correct.added |
 | `dv-b-addj-facts-diff` | -2.3 | DEV_EVIDENCE.B.build_up.judge_correct.added |
@@ -6857,8 +6857,8 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `dv-c-bu-warmb4000` | 41.3 | DEV_EVIDENCE.C.build_up.per_point |
 | `dv-c-bu-warmb8000` | 41.3 | DEV_EVIDENCE.C.build_up.per_point |
 | `dv-c-bu-warmvector` | 46.7 | DEV_EVIDENCE.C.build_up.per_point |
-| `dv-c-add-keywordsearch-diff` | -5.4 | DEV_EVIDENCE.C.build_up.per_point.added |
-| `dv-c-add-keywordsearch-ci` | [-16.2, +4.4] | DEV_EVIDENCE.C.build_up.per_point.added |
+| `dv-c-add-keywordsearchinrerankeroff-diff` | -5.4 | DEV_EVIDENCE.C.build_up.per_point.added |
+| `dv-c-add-keywordsearchinrerankeroff-ci` | [-16.2, +4.4] | DEV_EVIDENCE.C.build_up.per_point.added |
 | `dv-c-add-reranker-diff` | +4.0 | DEV_EVIDENCE.C.build_up.per_point.added |
 | `dv-c-add-reranker-ci` | [-6.9, +15.3] | DEV_EVIDENCE.C.build_up.per_point.added |
 | `dv-c-add-facts-diff` | -5.3 | DEV_EVIDENCE.C.build_up.per_point.added |
@@ -6932,8 +6932,8 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `dv-c-buj-warmb4000` | 24.0 | DEV_EVIDENCE.C.build_up.judge_correct |
 | `dv-c-buj-warmb8000` | 21.3 | DEV_EVIDENCE.C.build_up.judge_correct |
 | `dv-c-buj-warmvector` | 18.7 | DEV_EVIDENCE.C.build_up.judge_correct |
-| `dv-c-addj-keywordsearch-diff` | -2.7 | DEV_EVIDENCE.C.build_up.judge_correct.added |
-| `dv-c-addj-keywordsearch-ci` | [-11.0, +4.7] | DEV_EVIDENCE.C.build_up.judge_correct.added |
+| `dv-c-addj-keywordsearchinrerankeroff-diff` | -2.7 | DEV_EVIDENCE.C.build_up.judge_correct.added |
+| `dv-c-addj-keywordsearchinrerankeroff-ci` | [-11.0, +4.7] | DEV_EVIDENCE.C.build_up.judge_correct.added |
 | `dv-c-addj-reranker-diff` | +5.4 | DEV_EVIDENCE.C.build_up.judge_correct.added |
 | `dv-c-addj-reranker-ci` | [-2.8, +14.1] | DEV_EVIDENCE.C.build_up.judge_correct.added |
 | `dv-c-addj-facts-diff` | -1.3 | DEV_EVIDENCE.C.build_up.judge_correct.added |

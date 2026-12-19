@@ -101,12 +101,12 @@ list of answers and does nothing when it is unsure (12 hours); most also run whe
 \begin{table}[H]\centering\small
 \begin{tabular}{@{}L{6.2cm}L{8.9cm}@{}}\toprule
 Switched off in the evaluated system & Why\\\midrule
-Turn summaries in place of turns & reading the turns instead raised accuracy in development by 7.0 points (95\% interval 0.0 to 13.9) on one history and
-2.7 on another at equal tokens; summaries are still written, and reading them again on S9 in the evaluation changes ACC by \R{pa-addbacksummaries-diff} (\cref{sec:parts})\\
-Learned procedures & about a quarter unfaithful to their source in development; 0 to $\pm1.7$ points\\
-Conversation notes & about a third out of date in development; $+1.1$ and $-1.3$ points on two histories for about 560 tokens a prompt\\
+Turn summaries in place of turns & reading the turns instead raised accuracy in development by \R{dv-b-rt-retestc256nosummaries-diff} points (\R{dv-b-rt-retestc256nosummaries-ci}) on WORLD and
+\R{dv-c-rt-retestc256nosummaries-diff} on C (\cref{tab:dev-more}); summaries are still written, and reading them again on S9 in the evaluation changes ACC by \R{pa-addbacksummaries-diff} (\cref{tab:parts})\\
+Learned procedures & faithful to their source in \R{dv-b-q-procedural-faithful-yes} of \R{dv-b-q-procedural-faithful-n} sampled on WORLD and \R{dv-c-q-procedural-faithful-yes} of \R{dv-c-q-procedural-faithful-n} on C; added, \R{dv-b-add-procedures-diff} and \R{dv-c-add-procedures-diff} points (\cref{tab:dev})\\
+Conversation notes & complete in \R{dv-b-q-conversationnote-complete-yes} of \R{dv-b-q-conversationnote-complete-n} sampled on WORLD; added, \R{dv-b-add-conversationnotes-diff} and \R{dv-c-add-conversationnotes-diff} points (\cref{tab:dev}). Not the standing notes, which ran\\
 Batch summaries & never ran in the development test after a fault; left out rather than tested late\\
-Automatic scoping to topic clusters & cut 19 of 108 turns that held the answer\\
+Automatic scoping to topic clusters & cut \R{dv-cl-055-out} of \R{dv-cl-055-gold} turns that held the answer at its strictest setting\\
 Coverage-based early stopping & not used once the reranker orders the pieces\\
 A cap on pieces per earlier conversation & no limit was kept\\\bottomrule
 \end{tabular}
