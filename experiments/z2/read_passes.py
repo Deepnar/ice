@@ -308,6 +308,9 @@ RETEST_CONDITIONS.update({
                                           "retrieval_rerank_instruction": "topical"}),
 })
 PRESETS["retest_candidates"] = [k for k in RETEST_CONDITIONS if k.startswith("retest_cand")]
+# S9's "without the reranking model" row without the lost rescue (deferred run D4, 2026-12-20; experiments/final/s9_fix.py): S9's own
+# loo_rerank (neutral overlay, reranker off) with memory always fetched; read only where loo_rerank came back empty.
+RETEST_CONDITIONS["loo_rerank_fetch"] = dict(CONDITIONS["loo_rerank"], subset="questions", harness=["always_retrieve"])
 
 # R7 (RETESTS): the frozen candidate — full ICE as it runs, plus the values Z3 judging run 2 chose
 # for the switches built from Z2's findings, and nothing else (maintainer, 2026-11-03: R7 sets

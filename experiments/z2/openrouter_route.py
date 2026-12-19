@@ -45,8 +45,8 @@ PRICES = {"or-qwen37flash": (0.035, 0.15), "or-hy4flash": (0.07, 0.281), "or-qwe
           "or-qwen4a3b-nothink": (0.06, 0.36), "or-qwen4a3b-low": (0.06, 0.36)}
 LOW_THINKING = {"or-qwen4a3b-low"}      # OpenRouter's reasoning.effort=low: brief thinking
 NO_THINKING = {"or-qwen4a3b-nothink"}   # thinking switched off (OpenRouter's reasoning.enabled=false): is it as good and cheaper?
-DEFAULT_CAP, HARD_CAP = 1.5, 22.0  # the maintainer's limit for the deferred runs
-RPM = (30, 240)                     # calls a minute per model: start, most
+DEFAULT_CAP, HARD_CAP = 1.5, 30.0  # the maintainer's limit for the deferred runs (ledger total, tests included)
+RPM = (120, 600)                    # calls a minute per model: start, most (12 workers on ~6-13 s calls: ~55-120 a minute)
 WAITS = (5, 10, 20, 40, 60)
 
 

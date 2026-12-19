@@ -12,7 +12,7 @@ def test_stage_list_is_consistent():
     assert len(keys) == len(set(keys))
     for s in stages:
         assert all(n in keys for n in s.needs), (s.key, s.needs)
-    reads = {s.history: s for s in stages if isinstance(s, F.FinalRead)}
+    reads = {s.history: s for s in stages if isinstance(s, F.FinalRead) and not isinstance(s, F.PartsMoreRead)}   # re-reads into other folders
     assert reads["B"].preset == "final_main"                                        # B's parts run dropped 2026-10-28
     assert reads["S9"].preset == "final_main+final_ablation+final_buildup"           # Z3 D10
     assert reads["S4"].preset == "final_main+final_decay"                            # Z2 F18

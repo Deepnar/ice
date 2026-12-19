@@ -852,6 +852,78 @@ def cheap_test_stages():
                         low, "answers", needs=("cheap20-plan",))]
 
 
+DEFERRED_READER, DEFERRED_JUDGE = "or-qwen4a3b-low", "or-glm53flash"
+MEMORY_SYSTEMS = ("mem0", "amem", "graphiti")
+
+
+def deferred_stages():
+    """The deferred answered runs within the maintainer's budget (2026-12-20; docs/DEFERRED_RUNS.md "PRIORITISED"): one reader, Qwen4 35B
+    A3B with low thinking (the cheap test's hand read: as full thinking on 20 asks), one judge, GLM 5.3 Flash (round 3: 94.4% with people,
+    level with gpt56terra and Muse 1.3). A new set-up, never mixed with FINAL's Muse tables. In order of importance, each answered then
+    graded before the next: (1) the six people: ICE + vector + recent turns re-answered, and Mem0, A-Mem, Graphiti answered for the first
+    time; (2) the vector controls; (3) ICE's parts at a real 2K (parts_2k.py); (4) S9's reranker row without the lost rescue (s9_fix.py).
+    Run with ICE_OPENROUTER_CAP_USD set: the cap stops every call before the money is spent."""
+    from experiments.final import parts_2k as P2
+    from experiments.final import s9_fix as S9
+    run, out = ROOT / "logs/final-run-main", []
+    z4 = os.path.relpath(ROOT / "logs/z4-run-main", run)
+
+    def refs(k):
+        fp = ROOT / f"logs/final-fourpoint/{k}"
+        return dict(questions=["--occurrences", str(Z._rel(fp / "occurrences-union.json"))],
+                    ledger=["--ledger", f"logs/final-questions/{k}/ledger.json", "--changes", f"logs/final-questions/{k}/changes.json"])
+    for k in REAL:
+        units, ans = f"local-read-real-{k}", f"dfr-answers-real-{k}"
+        n = lambda d, cs: sum(len(list((run / d / "units" / c).glob("*.json"))) for c in cs)
+        members = [Z.Answers(k, key=ans, title=f"deferred: ICE, vector, recent turns re-answered {k}", units_key=units, needs=(),
+                             planned=max(1, n(units, ("full_default", "bare_dated", "recent_only"))), answerer=DEFERRED_READER,
+                             conditions=("full_default", "bare_dated", "recent_only"))]
+        members += [Z.Answers(k, key=f"dfr-answers-{s}-{k}", title=f"deferred: {s} answered {k}",
+                              units_key=f"{z4}/local-z4-wrap-{s}-{k}", needs=(), answerer=DEFERRED_READER, conditions=(s,),
+                              planned=max(1, len(list((ROOT / f"logs/z4-run-main/local-z4-wrap-{s}-{k}/units/{s}").glob("*.json")))))
+                    for s in MEMORY_SYSTEMS]
+        grades = [grade_stage(k, judge=DEFERRED_JUDGE, units=units, answers_dir=ans, key=f"grade-dfr-real-{k}", replay=False, needs=(ans,),
+                              refs=refs(k), exclude=("long_dated",))]        # as FINAL's grade-real, without long context
+        grades += [grade_stage(k, judge=DEFERRED_JUDGE, units=f"{z4}/local-z4-wrap-{s}-{k}", answers_dir=f"dfr-answers-{s}-{k}",
+                               key=f"grade-dfr-{s}-{k}", replay=False, needs=(f"dfr-answers-{s}-{k}",), refs=refs(k)) for s in MEMORY_SYSTEMS]
+        out.append(Group(f"dfr-six-{k}", f"deferred 1: six people, ICE + vector + Mem0 + A-Mem + Graphiti answered and graded {k}",
+                         members + grades, "calls"))
+    for k in REAL:
+        units, ans = f"local-read-dated-ctl-{k}", f"dfr-answers-vecctl-{k}"
+        out.append(Group(f"dfr-vecctl-{k}", f"deferred 2: vector on the controls + everyday asks, answered and graded {k}",
+                         [Z.Answers(k, key=ans, title=f"deferred: vector controls answered {k}", units_key=units, needs=(), planned=80,
+                                    answerer=DEFERRED_READER, conditions=("bare_dated", "bare_dated_b2000")),
+                          grade_stage(k, judge=DEFERRED_JUDGE, units=units, answers_dir=ans, key=f"grade-dfr-vecctl-{k}", replay=False,
+                                      needs=(ans,), refs=refs(k), baseline=(f"local-read-real-{k}", f"dfr-answers-real-{k}"))],
+                         "calls", needs=(f"dfr-six-{k}",)))
+    for k in REAL:
+        units, ans = P2.out_dir(k).name, f"dfr-answers-parts2k-{k}"
+        build = Once(f"dfr-parts2k-build-{k}", f"deferred: parts re-packed at a real 2K {k} (local, no model)", [P2.out_dir(k) / "report.json"],
+                     lambda k=k: subprocess.run([sys.executable, "experiments/final/parts_2k.py", "--history", k], cwd=ROOT, check=True))
+        build.needs = (f"parts-addone-{k}",)
+        out.append(Group(f"dfr-parts2k-{k}", f"deferred 3: ICE's parts at a real 2K, answered and graded {k}",
+                         [build, Z.Answers(k, key=ans, title=f"deferred: parts at 2K answered {k}", units_key=units, needs=(build.key,),
+                                           planned=10 * 70, answerer=DEFERRED_READER, conditions=P2.conditions()),
+                          grade_stage(k, judge=DEFERRED_JUDGE, units=units, answers_dir=ans, key=f"grade-dfr-parts2k-{k}", replay=False,
+                                      needs=(ans,), refs=refs(k))],
+                         "calls", needs=(f"parts-addone-{k}",)))
+    asks = Once("dfr-s9fix-asks", "deferred 4: S9's empty reranker-off asks listed (local)", [S9.ASKS],
+                lambda: subprocess.run([sys.executable, "experiments/final/s9_fix.py", "asks"], cwd=ROOT, check=True))
+    read = PartsMoreRead("dfr-s9fix-read", "deferred 4: S9's 27 empty asks read again, memory always fetched (local GPU)", "S9", S9.ASKS,
+                         S9.READ, S9.FIX)
+    read.needs = ("dfr-s9fix-asks", "parts-addone-VIDEO")         # after the review run's reads: one GPU reader at a time
+    assemble = Once("dfr-s9fix-units", "deferred 4: S9 whole ICE + fixed row assembled (local)", [S9.OUT / "report.json"],
+                    lambda: subprocess.run([sys.executable, "experiments/final/s9_fix.py", "assemble"], cwd=ROOT, check=True))
+    assemble.needs = ("dfr-s9fix-read",)
+    s9ans = Z.Answers("S9", key="dfr-answers-s9fix", title="deferred: S9 whole ICE + fixed row answered", units_key=S9.OUT.name,
+                      needs=("dfr-s9fix-units",), planned=542, answerer=DEFERRED_READER, conditions=("full", S9.FIX))
+    s9gr = grade_stage("S9", judge=DEFERRED_JUDGE, units=S9.OUT.name, answers_dir=s9ans.key, key="grade-dfr-s9fix", replay=False,
+                       needs=(s9ans.key,))
+    out += [asks, read, assemble, Group("dfr-s9fix", "deferred 4: S9 whole ICE + reranker-off row without the lost rescue, answered and graded",
+                                        [s9ans, s9gr], "calls", needs=("dfr-s9fix-units",))]
+    return out
+
+
 def second_model_stages():
     """Revisions 41 to 43: ICE and vector search on all 19 LSREP histories, every answer graded right or wrong by the one small OpenAI
     judge the human test chose (MINI_JUDGE.json). Saved answers only: Qwen3.6's first (P20), then Muse 1.2's under the same judge. Run with
@@ -2535,6 +2607,7 @@ def final_stages(limit=None):
             + parts_fix_stages()[6:]              # and LoCoMo's always-fetched reads, after its parts reads
             + review1_stages()                    # paper 2's first review: meaning without reranker, paraphrase, one part added (2026-12-19)
             + cheap_test_stages()                 # the deferred runs' cheap answerer and judge test (2026-12-20)
+            + deferred_stages()                   # the deferred answered runs within the budget (2026-12-20)
             + second_model_stages()               # revisions 41-43: two answering models under one judge (2026-12-16)
             + p20_grade_stages()                  # P20's too-long prompts again (local), then its grades (cloud, LATER)
             + [ThermalCheck(m) for m in ("runmode", "everyday")])   # the laptop heat check (2026-12-13)
