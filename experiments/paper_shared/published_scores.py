@@ -3,6 +3,7 @@
 Published scores are typed here once, as each source prints them (what was read, where and when: CITATIONS_VERIFIED.md). This study's are \\R{} keys.
 A grid's columns are the papers that ran the systems, so one system's row shows what different papers print for it (some copy an earlier paper's value). Called by generate_numbers.py.
 """
+import re
 from decimal import ROUND_HALF_UP, Decimal
 
 from experiments.paper_shared.full_lsrep import grid
@@ -142,6 +143,51 @@ def numbers(n, load):
     pair = load("ALL_RESULTS.json")["official_checks"]["lme_vector_paired"]["full_b2000 vs bare_dated_b2000"]
     n.put("lmep2k-p", f"{pair['p']:.3f}", "ALL_RESULTS.official_checks.lme_vector_paired")
     n.int("lmep2k-n", pair["n"], "ALL_RESULTS.official_checks.lme_vector_paired")
+
+
+def development(n, load):
+    """ICE's development evidence about its parts (dev_evidence.py): keys dv-<history>-..., dv-cl-..., dv-cx-...; labelled development."""
+    d, slug = load("DEV_EVIDENCE.json"), lambda s: re.sub(r"[^a-z0-9]+", "", s.lower())
+    for h, r in d["histories"].items():
+        k, src = f"dv-{h.lower()}", f"DEV_EVIDENCE.{h}"
+        jc = r["judge_check"]
+        n.int(f"{k}-jc-agree", jc["agree"], src + ".judge_check")
+        n.int(f"{k}-jc-n", jc["compared"], src + ".judge_check")
+        n.pct(f"{k}-jc-share", jc["share"], src + ".judge_check")
+        for score, tag in (("per_point", ""), ("judge_correct", "j")):
+            b = r["build_up"][score]
+            for c, v in b["rates"].items():
+                n.pct(f"{k}-bu{tag}-{slug(c)}", v["score"], f"{src}.build_up.{score}")
+            for way, short in (("added", "add"), ("removed", "rm")):
+                for part, t in b[way].items():
+                    n.diff(f"{k}-{short}{tag}-{slug(part)}-diff", t["diff"], f"{src}.build_up.{score}.{way}")
+                    n.interval(f"{k}-{short}{tag}-{slug(part)}-ci", t["ci95"], f"{src}.build_up.{score}.{way}")
+        for part, key in (("retests", "rt"), ("r7", "r7")):
+            for c, v in r[part]["rates"].items():
+                n.pct(f"{k}-{key}-{slug(c)}", v["score"], f"{src}.{part}")
+                n.int(f"{k}-{key}-{slug(c)}-n", v["questions"], f"{src}.{part}")
+            for c, t in r[part]["minus_base"].items():
+                n.diff(f"{k}-{key}-{slug(c)}-diff", t["diff"], f"{src}.{part}")
+                n.interval(f"{k}-{key}-{slug(c)}-ci", t["ci95"], f"{src}.{part}")
+        for c, v in r["pool"].items():
+            n.pct(f"{k}-pool-{slug(c)}", v["answer_turns"], src + ".pool")
+        q = r["quality"]
+        n.pct(f"{k}-q-secondjudge", q["second_judge"]["share"], src + ".quality")
+        for kind, crit in q["kinds"].items():
+            for c, v in crit.items():
+                n.pct(f"{k}-q-{slug(kind)}-{slug(c)}", v["share"], f"{src}.quality.{kind}")
+                n.int(f"{k}-q-{slug(kind)}-{slug(c)}-yes", v["yes"], f"{src}.quality.{kind}")
+                n.int(f"{k}-q-{slug(kind)}-{slug(c)}-n", v["judged"], f"{src}.quality.{kind}")
+    for c in d["clusters"]:
+        k = f"dv-cl-{slug(str(c['floor']))}"
+        n.int(f"{k}-kept", c["kept"], "DEV_EVIDENCE.clusters")
+        n.int(f"{k}-out", c["gold"] - c["kept"], "DEV_EVIDENCE.clusters")
+        n.int(f"{k}-gold", c["gold"], "DEV_EVIDENCE.clusters")
+        n.int(f"{k}-lost", c["questions_losing"], "DEV_EVIDENCE.clusters")
+    for arm, v in d["codex"].items():
+        k = f"dv-cx-{slug(arm)}"
+        for x in ("answer_turns", "gold", "all_found", "questions", "codex_tokens"):
+            n.int(f"{k}-{slug(x)}", v[x], "DEV_EVIDENCE.codex")
 
 
 def checks(n, load):

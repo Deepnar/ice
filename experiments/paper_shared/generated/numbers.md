@@ -1,6 +1,6 @@
 # Papers 2 and 3 — every number (generated; do not edit)
 
-From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit `6fe5833`, v3). In the papers: `\R{key}`.
+From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit `4d7e484`, v3). In the papers: `\R{key}`.
 
 | key | value | source |
 |---|---|---|
@@ -5424,21 +5424,21 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `wl-loco` | 20 | WHO_IS_ASKED.words |
 | `rl-real-400-n` | 632 | WHO_IS_ASKED.by_reply_length |
 | `rl-real-400-gap` | +17.1 | WHO_IS_ASKED.by_reply_length |
-| `rl-real-400-gapci` | [+10.9, +23.7] | WHO_IS_ASKED.by_reply_length |
+| `rl-real-400-gapci` | [+10.5, +23.6] | WHO_IS_ASKED.by_reply_length |
 | `rl-real-400-found-ice` | 87.6 | WHO_IS_ASKED.by_reply_length |
 | `rl-real-400-ice` | 56.6 | WHO_IS_ASKED.by_reply_length |
 | `rl-real-400-found-vector` | 66.8 | WHO_IS_ASKED.by_reply_length |
 | `rl-real-400-vector` | 39.6 | WHO_IS_ASKED.by_reply_length |
 | `rl-real-800-n` | 347 | WHO_IS_ASKED.by_reply_length |
 | `rl-real-800-gap` | +22.2 | WHO_IS_ASKED.by_reply_length |
-| `rl-real-800-gapci` | [+13.4, +30.9] | WHO_IS_ASKED.by_reply_length |
+| `rl-real-800-gapci` | [+13.9, +30.7] | WHO_IS_ASKED.by_reply_length |
 | `rl-real-800-found-ice` | 91.1 | WHO_IS_ASKED.by_reply_length |
 | `rl-real-800-ice` | 70.9 | WHO_IS_ASKED.by_reply_length |
 | `rl-real-800-found-vector` | 57.9 | WHO_IS_ASKED.by_reply_length |
 | `rl-real-800-vector` | 48.7 | WHO_IS_ASKED.by_reply_length |
 | `rl-real-150-n` | 116 | WHO_IS_ASKED.by_reply_length |
 | `rl-real-150-gap` | +12.9 | WHO_IS_ASKED.by_reply_length |
-| `rl-real-150-gapci` | [-0.9, +27.6] | WHO_IS_ASKED.by_reply_length |
+| `rl-real-150-gapci` | [+0.0, +27.7] | WHO_IS_ASKED.by_reply_length |
 | `rl-real-150-found-ice` | 98.8 | WHO_IS_ASKED.by_reply_length |
 | `rl-real-150-ice` | 76.7 | WHO_IS_ASKED.by_reply_length |
 | `rl-real-150-found-vector` | 96.2 | WHO_IS_ASKED.by_reply_length |
@@ -5452,21 +5452,21 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `rl-real-0-vector` | 64.3 | WHO_IS_ASKED.by_reply_length |
 | `rl-six-400-n` | 485 | WHO_IS_ASKED.by_reply_length |
 | `rl-six-400-gap` | +14.4 | WHO_IS_ASKED.by_reply_length |
-| `rl-six-400-gapci` | [+7.3, +22.1] | WHO_IS_ASKED.by_reply_length |
+| `rl-six-400-gapci` | [+7.4, +21.8] | WHO_IS_ASKED.by_reply_length |
 | `rl-six-400-found-ice` | 89.3 | WHO_IS_ASKED.by_reply_length |
 | `rl-six-400-ice` | 54.9 | WHO_IS_ASKED.by_reply_length |
 | `rl-six-400-found-vector` | 64.8 | WHO_IS_ASKED.by_reply_length |
 | `rl-six-400-vector` | 40.4 | WHO_IS_ASKED.by_reply_length |
 | `rl-six-800-n` | 123 | WHO_IS_ASKED.by_reply_length |
 | `rl-six-800-gap` | +27.6 | WHO_IS_ASKED.by_reply_length |
-| `rl-six-800-gapci` | [+14.5, +41.6] | WHO_IS_ASKED.by_reply_length |
+| `rl-six-800-gapci` | [+14.3, +41.5] | WHO_IS_ASKED.by_reply_length |
 | `rl-six-800-found-ice` | 88.9 | WHO_IS_ASKED.by_reply_length |
 | `rl-six-800-ice` | 67.5 | WHO_IS_ASKED.by_reply_length |
 | `rl-six-800-found-vector` | 48.7 | WHO_IS_ASKED.by_reply_length |
 | `rl-six-800-vector` | 39.8 | WHO_IS_ASKED.by_reply_length |
 | `rl-six-150-n` | 100 | WHO_IS_ASKED.by_reply_length |
 | `rl-six-150-gap` | +14.0 | WHO_IS_ASKED.by_reply_length |
-| `rl-six-150-gapci` | [-1.1, +30.1] | WHO_IS_ASKED.by_reply_length |
+| `rl-six-150-gapci` | [-2.0, +30.4] | WHO_IS_ASKED.by_reply_length |
 | `rl-six-150-found-ice` | 98.6 | WHO_IS_ASKED.by_reply_length |
 | `rl-six-150-ice` | 74.0 | WHO_IS_ASKED.by_reply_length |
 | `rl-six-150-found-vector` | 95.6 | WHO_IS_ASKED.by_reply_length |
@@ -5478,6 +5478,13 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `rl-six-0-ice` | 91.7 | WHO_IS_ASKED.by_reply_length |
 | `rl-six-0-found-vector` | 100.0 | WHO_IS_ASKED.by_reply_length |
 | `rl-six-0-vector` | 58.3 | WHO_IS_ASKED.by_reply_length |
+| `rl-syn-150-n` | 117 | WHO_IS_ASKED.by_reply_length |
+| `rl-syn-150-gap` | -0.9 | WHO_IS_ASKED.by_reply_length |
+| `rl-syn-150-gapci` | [-5.2, +2.6] | WHO_IS_ASKED.by_reply_length |
+| `rl-syn-150-found-ice` | 98.3 | WHO_IS_ASKED.by_reply_length |
+| `rl-syn-150-ice` | 98.3 | WHO_IS_ASKED.by_reply_length |
+| `rl-syn-150-found-vector` | 99.2 | WHO_IS_ASKED.by_reply_length |
+| `rl-syn-150-vector` | 99.2 | WHO_IS_ASKED.by_reply_length |
 | `rl-syn-0-n` | 25 | WHO_IS_ASKED.by_reply_length |
 | `rl-syn-0-gap` | +0.0 | WHO_IS_ASKED.by_reply_length |
 | `rl-syn-0-gapci` | [+0.0, +0.0] | WHO_IS_ASKED.by_reply_length |
@@ -5485,13 +5492,6 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `rl-syn-0-ice` | 100.0 | WHO_IS_ASKED.by_reply_length |
 | `rl-syn-0-found-vector` | 100.0 | WHO_IS_ASKED.by_reply_length |
 | `rl-syn-0-vector` | 100.0 | WHO_IS_ASKED.by_reply_length |
-| `rl-syn-150-n` | 117 | WHO_IS_ASKED.by_reply_length |
-| `rl-syn-150-gap` | -0.9 | WHO_IS_ASKED.by_reply_length |
-| `rl-syn-150-gapci` | [-5.1, +2.1] | WHO_IS_ASKED.by_reply_length |
-| `rl-syn-150-found-ice` | 98.3 | WHO_IS_ASKED.by_reply_length |
-| `rl-syn-150-ice` | 98.3 | WHO_IS_ASKED.by_reply_length |
-| `rl-syn-150-found-vector` | 99.2 | WHO_IS_ASKED.by_reply_length |
-| `rl-syn-150-vector` | 99.2 | WHO_IS_ASKED.by_reply_length |
 | `rl-syn-400-n` | 14 | WHO_IS_ASKED.by_reply_length |
 | `rl-syn-400-gap` | +0.0 | WHO_IS_ASKED.by_reply_length |
 | `rl-syn-400-gapci` | [+0.0, +0.0] | WHO_IS_ASKED.by_reply_length |
@@ -6352,18 +6352,18 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `pa-loorerank-found` | 90.4 | PARTS.loo_rerank |
 | `pa-loorerank-top10` | 73.6 | PARTS.loo_rerank |
 | `pa-loorerank-diff` | -8.9 | PARTS.loo_rerank |
-| `pa-loorerank-diffci` | [-12.9, -5.4] | PARTS.loo_rerank |
+| `pa-loorerank-diffci` | [-13.0, -5.3] | PARTS.loo_rerank |
 | `pa-loorerank-fdiff` | -8.8 | PARTS.loo_rerank |
-| `pa-loorerank-fdiffci` | [-12.3, -5.5] | PARTS.loo_rerank |
+| `pa-loorerank-fdiffci` | [-12.4, -5.6] | PARTS.loo_rerank |
 | `pa-loorerank-tdiff` | -15.5 | PARTS.loo_rerank |
-| `pa-loorerank-tdiffci` | [-21.6, -9.4] | PARTS.loo_rerank |
+| `pa-loorerank-tdiffci` | [-21.4, -9.6] | PARTS.loo_rerank |
 | `pa-loobm25` | 88.8 | PARTS.loo_bm25 |
 | `pa-loobm25-tok` | 30,306 | PARTS.loo_bm25 |
 | `pa-loobm25-n` | 258 | PARTS.loo_bm25 |
 | `pa-loobm25-found` | 98.7 | PARTS.loo_bm25 |
 | `pa-loobm25-top10` | 88.7 | PARTS.loo_bm25 |
 | `pa-loobm25-diff` | -1.6 | PARTS.loo_bm25 |
-| `pa-loobm25-diffci` | [-4.0, +0.8] | PARTS.loo_bm25 |
+| `pa-loobm25-diffci` | [-4.2, +0.8] | PARTS.loo_bm25 |
 | `pa-loobm25-fdiff` | -0.4 | PARTS.loo_bm25 |
 | `pa-loobm25-fdiffci` | [-1.3, +0.0] | PARTS.loo_bm25 |
 | `pa-loobm25-tdiff` | -0.4 | PARTS.loo_bm25 |
@@ -6407,7 +6407,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `pa-loomaintenance-found` | 99.2 | PARTS.loo_maintenance |
 | `pa-loomaintenance-top10` | 89.1 | PARTS.loo_maintenance |
 | `pa-loomaintenance-diff` | +0.4 | PARTS.loo_maintenance |
-| `pa-loomaintenance-diffci` | [-2.4, +3.3] | PARTS.loo_maintenance |
+| `pa-loomaintenance-diffci` | [-2.3, +3.4] | PARTS.loo_maintenance |
 | `pa-loomaintenance-fdiff` | +0.0 | PARTS.loo_maintenance |
 | `pa-loomaintenance-fdiffci` | [+0.0, +0.0] | PARTS.loo_maintenance |
 | `pa-loomaintenance-tdiff` | +0.0 | PARTS.loo_maintenance |
@@ -6418,7 +6418,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `pa-addbacksummaries-found` | 99.2 | PARTS.addback_summaries |
 | `pa-addbacksummaries-top10` | 88.3 | PARTS.addback_summaries |
 | `pa-addbacksummaries-diff` | +0.4 | PARTS.addback_summaries |
-| `pa-addbacksummaries-diffci` | [-2.1, +3.1] | PARTS.addback_summaries |
+| `pa-addbacksummaries-diffci` | [-2.1, +3.0] | PARTS.addback_summaries |
 | `pa-addbacksummaries-fdiff` | +0.0 | PARTS.addback_summaries |
 | `pa-addbacksummaries-fdiffci` | [+0.0, +0.0] | PARTS.addback_summaries |
 | `pa-addbacksummaries-tdiff` | -0.8 | PARTS.addback_summaries |
@@ -6429,7 +6429,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `pa-instrrelevance-found` | 99.2 | PARTS.instr_relevance |
 | `pa-instrrelevance-top10` | 89.1 | PARTS.instr_relevance |
 | `pa-instrrelevance-diff` | +0.4 | PARTS.instr_relevance |
-| `pa-instrrelevance-diffci` | [-2.6, +3.5] | PARTS.instr_relevance |
+| `pa-instrrelevance-diffci` | [-2.7, +3.6] | PARTS.instr_relevance |
 | `pa-instrrelevance-fdiff` | +0.0 | PARTS.instr_relevance |
 | `pa-instrrelevance-fdiffci` | [+0.0, +0.0] | PARTS.instr_relevance |
 | `pa-instrrelevance-tdiff` | +0.0 | PARTS.instr_relevance |
@@ -6440,7 +6440,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `pa-fulldefault-found` | 99.2 | PARTS.full_default |
 | `pa-fulldefault-top10` | 89.1 | PARTS.full_default |
 | `pa-fulldefault-diff` | +0.4 | PARTS.full_default |
-| `pa-fulldefault-diffci` | [-2.3, +3.1] | PARTS.full_default |
+| `pa-fulldefault-diffci` | [-2.4, +3.1] | PARTS.full_default |
 | `pa-fulldefault-fdiff` | +0.0 | PARTS.full_default |
 | `pa-fulldefault-fdiffci` | [+0.0, +0.0] | PARTS.full_default |
 | `pa-fulldefault-tdiff` | +0.0 | PARTS.full_default |
@@ -6451,7 +6451,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `pa-warmvector-found` | 98.3 | PARTS.warm_vector |
 | `pa-warmvector-top10` | 90.8 | PARTS.warm_vector |
 | `pa-warmvector-diff` | -1.6 | PARTS.warm_vector |
-| `pa-warmvector-diffci` | [-4.5, +1.1] | PARTS.warm_vector |
+| `pa-warmvector-diffci` | [-4.5, +1.2] | PARTS.warm_vector |
 | `pa-warmvector-fdiff` | -0.8 | PARTS.warm_vector |
 | `pa-warmvector-fdiffci` | [-2.1, +0.0] | PARTS.warm_vector |
 | `pa-warmvector-tdiff` | +1.7 | PARTS.warm_vector |
@@ -6462,29 +6462,29 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `pa-add1bm25-found` | 99.2 | PARTS.add_1_bm25 |
 | `pa-add1bm25-top10` | 81.6 | PARTS.add_1_bm25 |
 | `pa-add1bm25-diff` | -0.8 | PARTS.add_1_bm25 |
-| `pa-add1bm25-diffci` | [-3.8, +2.4] | PARTS.add_1_bm25 |
+| `pa-add1bm25-diffci` | [-4.0, +2.4] | PARTS.add_1_bm25 |
 | `pa-add1bm25-fdiff` | +0.0 | PARTS.add_1_bm25 |
 | `pa-add1bm25-fdiffci` | [-1.2, +1.2] | PARTS.add_1_bm25 |
 | `pa-add1bm25-tdiff` | -7.5 | PARTS.add_1_bm25 |
-| `pa-add1bm25-tdiffci` | [-12.5, -2.6] | PARTS.add_1_bm25 |
+| `pa-add1bm25-tdiffci` | [-12.6, -2.6] | PARTS.add_1_bm25 |
 | `pa-add2rerank` | 91.5 | PARTS.add_2_rerank |
 | `pa-add2rerank-tok` | 33,617 | PARTS.add_2_rerank |
 | `pa-add2rerank-n` | 259 | PARTS.add_2_rerank |
 | `pa-add2rerank-found` | 99.6 | PARTS.add_2_rerank |
 | `pa-add2rerank-top10` | 90.8 | PARTS.add_2_rerank |
 | `pa-add2rerank-diff` | +1.2 | PARTS.add_2_rerank |
-| `pa-add2rerank-diffci` | [-1.6, +3.8] | PARTS.add_2_rerank |
+| `pa-add2rerank-diffci` | [-1.5, +4.0] | PARTS.add_2_rerank |
 | `pa-add2rerank-fdiff` | +0.4 | PARTS.add_2_rerank |
 | `pa-add2rerank-fdiffci` | [+0.0, +1.3] | PARTS.add_2_rerank |
 | `pa-add2rerank-tdiff` | +1.7 | PARTS.add_2_rerank |
-| `pa-add2rerank-tdiffci` | [+0.4, +3.5] | PARTS.add_2_rerank |
+| `pa-add2rerank-tdiffci` | [+0.4, +3.4] | PARTS.add_2_rerank |
 | `pa-add3codex` | 91.5 | PARTS.add_3_codex |
 | `pa-add3codex-tok` | 31,069 | PARTS.add_3_codex |
 | `pa-add3codex-n` | 259 | PARTS.add_3_codex |
 | `pa-add3codex-found` | 99.6 | PARTS.add_3_codex |
 | `pa-add3codex-top10` | 89.1 | PARTS.add_3_codex |
 | `pa-add3codex-diff` | +1.2 | PARTS.add_3_codex |
-| `pa-add3codex-diffci` | [-1.5, +4.2] | PARTS.add_3_codex |
+| `pa-add3codex-diffci` | [-1.5, +4.0] | PARTS.add_3_codex |
 | `pa-add3codex-fdiff` | +0.4 | PARTS.add_3_codex |
 | `pa-add3codex-fdiffci` | [+0.0, +1.3] | PARTS.add_3_codex |
 | `pa-add3codex-tdiff` | +0.0 | PARTS.add_3_codex |
@@ -6506,7 +6506,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `pa-add9temporal-found` | 99.2 | PARTS.add_9_temporal |
 | `pa-add9temporal-top10` | 89.1 | PARTS.add_9_temporal |
 | `pa-add9temporal-diff` | +0.4 | PARTS.add_9_temporal |
-| `pa-add9temporal-diffci` | [-2.4, +3.3] | PARTS.add_9_temporal |
+| `pa-add9temporal-diffci` | [-2.3, +3.4] | PARTS.add_9_temporal |
 | `pa-add9temporal-fdiff` | +0.0 | PARTS.add_9_temporal |
 | `pa-add9temporal-fdiffci` | [+0.0, +0.0] | PARTS.add_9_temporal |
 | `pa-add9temporal-tdiff` | +0.0 | PARTS.add_9_temporal |
@@ -6515,26 +6515,26 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `pa-barevector-tok` | 34,002 | PARTS.bare_vector |
 | `pa-barevector-n` | 259 | PARTS.bare_vector |
 | `pa-barevector-diff` | -3.5 | PARTS.bare_vector |
-| `pa-barevector-diffci` | [-6.7, -0.8] | PARTS.bare_vector |
+| `pa-barevector-diffci` | [-6.8, -0.8] | PARTS.bare_vector |
 | `pa-longcontext` | 87.2 | PARTS.long_context |
 | `pa-longcontext-tok` | 167,128 | PARTS.long_context |
 | `pa-longcontext-n` | 258 | PARTS.long_context |
 | `pa-longcontext-diff` | -3.5 | PARTS.long_context |
-| `pa-longcontext-diffci` | [-6.6, -0.8] | PARTS.long_context |
+| `pa-longcontext-diffci` | [-6.5, -0.8] | PARTS.long_context |
 | `pa-recentonly` | 10.4 | PARTS.recent_only |
 | `pa-recentonly-tok` | 4,133 | PARTS.recent_only |
 | `pa-recentonly-n` | 260 | PARTS.recent_only |
 | `pa-recentonly-diff` | -79.9 | PARTS.recent_only |
-| `pa-recentonly-diffci` | [-85.0, -74.4] | PARTS.recent_only |
+| `pa-recentonly-diffci` | [-85.2, -74.3] | PARTS.recent_only |
 | `s2-syn-dated-ice` | 85.6 | PARTS.small |
 | `s2-syn-dated-vector` | 84.3 | PARTS.small |
 | `s2-syn-dated-diff` | +1.2 | PARTS.small |
-| `s2-syn-dated-ci` | [-1.0, +3.5] | PARTS.small |
+| `s2-syn-dated-ci` | [-0.8, +3.5] | PARTS.small |
 | `s2-syn-dated-n` | 1,041 | PARTS.small |
 | `s2-syn-undated-ice` | 85.6 | PARTS.small |
 | `s2-syn-undated-vector` | 82.2 | PARTS.small |
 | `s2-syn-undated-diff` | +3.4 | PARTS.small |
-| `s2-syn-undated-ci` | [+1.1, +5.7] | PARTS.small |
+| `s2-syn-undated-ci` | [+1.1, +5.6] | PARTS.small |
 | `s2-syn-undated-n` | 1,040 | PARTS.small |
 | `s2-syn-datednotime-ice` | 86.1 | PARTS.small |
 | `s2-syn-datednotime-vector` | 84.8 | PARTS.small |
@@ -6544,24 +6544,24 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `s2-priv-dated-ice` | 50.6 | PARTS.small |
 | `s2-priv-dated-vector` | 30.3 | PARTS.small |
 | `s2-priv-dated-diff` | +20.2 | PARTS.small |
-| `s2-priv-dated-ci` | [+12.6, +27.3] | PARTS.small |
+| `s2-priv-dated-ci` | [+13.0, +27.7] | PARTS.small |
 | `s2-priv-dated-n` | 346 | PARTS.small |
 | `s2-priv-undated-ice` | 50.6 | PARTS.small |
 | `s2-priv-undated-vector` | 33.5 | PARTS.small |
 | `s2-priv-undated-diff` | +17.1 | PARTS.small |
-| `s2-priv-undated-ci` | [+9.3, +24.7] | PARTS.small |
+| `s2-priv-undated-ci` | [+9.2, +24.9] | PARTS.small |
 | `s2-priv-undated-n` | 346 | PARTS.small |
 | `s2-priv-datednotime-ice` | 54.7 | PARTS.small |
 | `s2-priv-datednotime-vector` | 30.2 | PARTS.small |
 | `s2-priv-datednotime-diff` | +24.6 | PARTS.small |
-| `s2-priv-datednotime-ci` | [+16.5, +32.9] | PARTS.small |
+| `s2-priv-datednotime-ci` | [+16.2, +32.8] | PARTS.small |
 | `s2-priv-datednotime-n` | 285 | PARTS.small |
 | `ps-add1bm25-diff` | +0.8 | PARTS.steps |
-| `ps-add1bm25-ci` | [-1.2, +3.1] | PARTS.steps |
+| `ps-add1bm25-ci` | [-1.2, +3.0] | PARTS.steps |
 | `ps-add2rerank-diff` | +1.9 | PARTS.steps |
-| `ps-add2rerank-ci` | [-0.8, +4.6] | PARTS.steps |
+| `ps-add2rerank-ci` | [-0.8, +4.4] | PARTS.steps |
 | `ps-add3codex-diff` | +0.0 | PARTS.steps |
-| `ps-add3codex-ci` | [-2.8, +2.7] | PARTS.steps |
+| `ps-add3codex-ci` | [-2.6, +2.7] | PARTS.steps |
 | `ps-add7gate-diff` | -0.4 | PARTS.steps |
 | `ps-add7gate-ci` | [-1.2, +0.0] | PARTS.steps |
 | `ps-add9temporal-diff` | -0.4 | PARTS.steps |
@@ -6569,6 +6569,539 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-16, commit 
 | `pa-noreranker-gap` | 8.1 | PARTS.add_1_bm25 - loo_rerank |
 | `lmep2k-p` | 0.043 | ALL_RESULTS.official_checks.lme_vector_paired |
 | `lmep2k-n` | 99 | ALL_RESULTS.official_checks.lme_vector_paired |
+| `dv-b-jc-agree` | 208 | DEV_EVIDENCE.B.judge_check |
+| `dv-b-jc-n` | 230 | DEV_EVIDENCE.B.judge_check |
+| `dv-b-jc-share` | 90.4 | DEV_EVIDENCE.B.judge_check |
+| `dv-b-bu-add1bm25` | 59.2 | DEV_EVIDENCE.B.build_up.per_point |
+| `dv-b-bu-add2rerank` | 64.2 | DEV_EVIDENCE.B.build_up.per_point |
+| `dv-b-bu-add3codex` | 64.4 | DEV_EVIDENCE.B.build_up.per_point |
+| `dv-b-bu-add4summaries` | 59.0 | DEV_EVIDENCE.B.build_up.per_point |
+| `dv-b-bu-add5notes` | 56.1 | DEV_EVIDENCE.B.build_up.per_point |
+| `dv-b-bu-add6procedural` | 58.0 | DEV_EVIDENCE.B.build_up.per_point |
+| `dv-b-bu-add7gate` | 53.4 | DEV_EVIDENCE.B.build_up.per_point |
+| `dv-b-bu-add8clusters` | 53.4 | DEV_EVIDENCE.B.build_up.per_point |
+| `dv-b-bu-add9temporal` | 53.4 | DEV_EVIDENCE.B.build_up.per_point |
+| `dv-b-bu-bareb2000` | 40.8 | DEV_EVIDENCE.B.build_up.per_point |
+| `dv-b-bu-bareb4000` | 47.7 | DEV_EVIDENCE.B.build_up.per_point |
+| `dv-b-bu-bareb8000` | 49.4 | DEV_EVIDENCE.B.build_up.per_point |
+| `dv-b-bu-barevector` | 60.7 | DEV_EVIDENCE.B.build_up.per_point |
+| `dv-b-bu-full` | 52.0 | DEV_EVIDENCE.B.build_up.per_point |
+| `dv-b-bu-fullb2000` | 42.5 | DEV_EVIDENCE.B.build_up.per_point |
+| `dv-b-bu-fullb4000` | 48.3 | DEV_EVIDENCE.B.build_up.per_point |
+| `dv-b-bu-fullb8000` | 51.7 | DEV_EVIDENCE.B.build_up.per_point |
+| `dv-b-bu-fulldefault` | 52.3 | DEV_EVIDENCE.B.build_up.per_point |
+| `dv-b-bu-fullguardeveryword` | 55.6 | DEV_EVIDENCE.B.build_up.per_point |
+| `dv-b-bu-loobm25` | 51.7 | DEV_EVIDENCE.B.build_up.per_point |
+| `dv-b-bu-looclusters` | 52.0 | DEV_EVIDENCE.B.build_up.per_point |
+| `dv-b-bu-loocodex` | 54.0 | DEV_EVIDENCE.B.build_up.per_point |
+| `dv-b-bu-loogate` | 56.1 | DEV_EVIDENCE.B.build_up.per_point |
+| `dv-b-bu-loomaintenance` | 53.4 | DEV_EVIDENCE.B.build_up.per_point |
+| `dv-b-bu-loonotes` | 53.5 | DEV_EVIDENCE.B.build_up.per_point |
+| `dv-b-bu-looprocedural` | 52.0 | DEV_EVIDENCE.B.build_up.per_point |
+| `dv-b-bu-loorerank` | 54.0 | DEV_EVIDENCE.B.build_up.per_point |
+| `dv-b-bu-loosummaries` | 56.9 | DEV_EVIDENCE.B.build_up.per_point |
+| `dv-b-bu-lootemporal` | 52.0 | DEV_EVIDENCE.B.build_up.per_point |
+| `dv-b-bu-nocodex` | 54.0 | DEV_EVIDENCE.B.build_up.per_point |
+| `dv-b-bu-recentonly` | 9.8 | DEV_EVIDENCE.B.build_up.per_point |
+| `dv-b-bu-warmb2000` | 47.1 | DEV_EVIDENCE.B.build_up.per_point |
+| `dv-b-bu-warmb4000` | 51.7 | DEV_EVIDENCE.B.build_up.per_point |
+| `dv-b-bu-warmb8000` | 52.3 | DEV_EVIDENCE.B.build_up.per_point |
+| `dv-b-bu-warmvector` | 48.6 | DEV_EVIDENCE.B.build_up.per_point |
+| `dv-b-add-keywordsearch-diff` | +10.4 | DEV_EVIDENCE.B.build_up.per_point.added |
+| `dv-b-add-keywordsearch-ci` | [+2.2, +18.6] | DEV_EVIDENCE.B.build_up.per_point.added |
+| `dv-b-add-reranker-diff` | +5.2 | DEV_EVIDENCE.B.build_up.per_point.added |
+| `dv-b-add-reranker-ci` | [-0.6, +11.4] | DEV_EVIDENCE.B.build_up.per_point.added |
+| `dv-b-add-facts-diff` | +0.0 | DEV_EVIDENCE.B.build_up.per_point.added |
+| `dv-b-add-facts-ci` | [-4.4, +4.7] | DEV_EVIDENCE.B.build_up.per_point.added |
+| `dv-b-add-turnsummaries-diff` | -5.8 | DEV_EVIDENCE.B.build_up.per_point.added |
+| `dv-b-add-turnsummaries-ci` | [-12.0, +0.0] | DEV_EVIDENCE.B.build_up.per_point.added |
+| `dv-b-add-conversationnotes-diff` | -2.3 | DEV_EVIDENCE.B.build_up.per_point.added |
+| `dv-b-add-conversationnotes-ci` | [-7.1, +2.4] | DEV_EVIDENCE.B.build_up.per_point.added |
+| `dv-b-add-procedures-diff` | +1.7 | DEV_EVIDENCE.B.build_up.per_point.added |
+| `dv-b-add-procedures-ci` | [-3.5, +7.0] | DEV_EVIDENCE.B.build_up.per_point.added |
+| `dv-b-add-sourcecheckfaultfixedlater-diff` | -4.6 | DEV_EVIDENCE.B.build_up.per_point.added |
+| `dv-b-add-sourcecheckfaultfixedlater-ci` | [-8.6, -1.2] | DEV_EVIDENCE.B.build_up.per_point.added |
+| `dv-b-add-clusters-diff` | +0.0 | DEV_EVIDENCE.B.build_up.per_point.added |
+| `dv-b-add-clusters-ci` | [+0.0, +0.0] | DEV_EVIDENCE.B.build_up.per_point.added |
+| `dv-b-add-timeleg-diff` | +0.0 | DEV_EVIDENCE.B.build_up.per_point.added |
+| `dv-b-add-timeleg-ci` | [+0.0, +0.0] | DEV_EVIDENCE.B.build_up.per_point.added |
+| `dv-b-add-maintenance-diff` | -1.2 | DEV_EVIDENCE.B.build_up.per_point.added |
+| `dv-b-add-maintenance-ci` | [-5.0, +3.0] | DEV_EVIDENCE.B.build_up.per_point.added |
+| `dv-b-rm-keywordsearch-diff` | +0.0 | DEV_EVIDENCE.B.build_up.per_point.removed |
+| `dv-b-rm-keywordsearch-ci` | [-4.9, +4.8] | DEV_EVIDENCE.B.build_up.per_point.removed |
+| `dv-b-rm-reranker-diff` | -1.7 | DEV_EVIDENCE.B.build_up.per_point.removed |
+| `dv-b-rm-reranker-ci` | [-7.1, +3.0] | DEV_EVIDENCE.B.build_up.per_point.removed |
+| `dv-b-rm-facts-diff` | -1.7 | DEV_EVIDENCE.B.build_up.per_point.removed |
+| `dv-b-rm-facts-ci` | [-6.0, +2.3] | DEV_EVIDENCE.B.build_up.per_point.removed |
+| `dv-b-rm-turnsummaries-diff` | -4.6 | DEV_EVIDENCE.B.build_up.per_point.removed |
+| `dv-b-rm-turnsummaries-ci` | [-10.9, +1.7] | DEV_EVIDENCE.B.build_up.per_point.removed |
+| `dv-b-rm-conversationnotes-diff` | -1.2 | DEV_EVIDENCE.B.build_up.per_point.removed |
+| `dv-b-rm-conversationnotes-ci` | [-5.5, +2.9] | DEV_EVIDENCE.B.build_up.per_point.removed |
+| `dv-b-rm-procedures-diff` | +0.6 | DEV_EVIDENCE.B.build_up.per_point.removed |
+| `dv-b-rm-procedures-ci` | [-2.9, +3.9] | DEV_EVIDENCE.B.build_up.per_point.removed |
+| `dv-b-rm-sourcecheckfault-diff` | -4.0 | DEV_EVIDENCE.B.build_up.per_point.removed |
+| `dv-b-rm-sourcecheckfault-ci` | [-7.5, -1.1] | DEV_EVIDENCE.B.build_up.per_point.removed |
+| `dv-b-rm-clusters-diff` | +0.0 | DEV_EVIDENCE.B.build_up.per_point.removed |
+| `dv-b-rm-clusters-ci` | [+0.0, +0.0] | DEV_EVIDENCE.B.build_up.per_point.removed |
+| `dv-b-rm-timeleg-diff` | +0.0 | DEV_EVIDENCE.B.build_up.per_point.removed |
+| `dv-b-rm-timeleg-ci` | [+0.0, +0.0] | DEV_EVIDENCE.B.build_up.per_point.removed |
+| `dv-b-rm-maintenance-diff` | -1.2 | DEV_EVIDENCE.B.build_up.per_point.removed |
+| `dv-b-rm-maintenance-ci` | [-5.0, +3.0] | DEV_EVIDENCE.B.build_up.per_point.removed |
+| `dv-b-buj-add1bm25` | 37.4 | DEV_EVIDENCE.B.build_up.judge_correct |
+| `dv-b-buj-add2rerank` | 38.2 | DEV_EVIDENCE.B.build_up.judge_correct |
+| `dv-b-buj-add3codex` | 36.2 | DEV_EVIDENCE.B.build_up.judge_correct |
+| `dv-b-buj-add4summaries` | 34.1 | DEV_EVIDENCE.B.build_up.judge_correct |
+| `dv-b-buj-add5notes` | 28.3 | DEV_EVIDENCE.B.build_up.judge_correct |
+| `dv-b-buj-add6procedural` | 34.5 | DEV_EVIDENCE.B.build_up.judge_correct |
+| `dv-b-buj-add7gate` | 30.5 | DEV_EVIDENCE.B.build_up.judge_correct |
+| `dv-b-buj-add8clusters` | 30.5 | DEV_EVIDENCE.B.build_up.judge_correct |
+| `dv-b-buj-add9temporal` | 30.5 | DEV_EVIDENCE.B.build_up.judge_correct |
+| `dv-b-buj-bareb2000` | 25.3 | DEV_EVIDENCE.B.build_up.judge_correct |
+| `dv-b-buj-bareb4000` | 29.3 | DEV_EVIDENCE.B.build_up.judge_correct |
+| `dv-b-buj-bareb8000` | 33.9 | DEV_EVIDENCE.B.build_up.judge_correct |
+| `dv-b-buj-barevector` | 40.5 | DEV_EVIDENCE.B.build_up.judge_correct |
+| `dv-b-buj-full` | 27.7 | DEV_EVIDENCE.B.build_up.judge_correct |
+| `dv-b-buj-fullb2000` | 25.9 | DEV_EVIDENCE.B.build_up.judge_correct |
+| `dv-b-buj-fullb4000` | 26.4 | DEV_EVIDENCE.B.build_up.judge_correct |
+| `dv-b-buj-fullb8000` | 28.2 | DEV_EVIDENCE.B.build_up.judge_correct |
+| `dv-b-buj-fulldefault` | 24.7 | DEV_EVIDENCE.B.build_up.judge_correct |
+| `dv-b-buj-fullguardeveryword` | 24.7 | DEV_EVIDENCE.B.build_up.judge_correct |
+| `dv-b-buj-loobm25` | 24.4 | DEV_EVIDENCE.B.build_up.judge_correct |
+| `dv-b-buj-looclusters` | 27.2 | DEV_EVIDENCE.B.build_up.judge_correct |
+| `dv-b-buj-loocodex` | 31.6 | DEV_EVIDENCE.B.build_up.judge_correct |
+| `dv-b-buj-loogate` | 29.5 | DEV_EVIDENCE.B.build_up.judge_correct |
+| `dv-b-buj-loomaintenance` | 30.5 | DEV_EVIDENCE.B.build_up.judge_correct |
+| `dv-b-buj-loonotes` | 26.7 | DEV_EVIDENCE.B.build_up.judge_correct |
+| `dv-b-buj-looprocedural` | 28.9 | DEV_EVIDENCE.B.build_up.judge_correct |
+| `dv-b-buj-loorerank` | 27.6 | DEV_EVIDENCE.B.build_up.judge_correct |
+| `dv-b-buj-loosummaries` | 31.0 | DEV_EVIDENCE.B.build_up.judge_correct |
+| `dv-b-buj-lootemporal` | 27.2 | DEV_EVIDENCE.B.build_up.judge_correct |
+| `dv-b-buj-nocodex` | 31.6 | DEV_EVIDENCE.B.build_up.judge_correct |
+| `dv-b-buj-recentonly` | 6.3 | DEV_EVIDENCE.B.build_up.judge_correct |
+| `dv-b-buj-warmb2000` | 29.3 | DEV_EVIDENCE.B.build_up.judge_correct |
+| `dv-b-buj-warmb4000` | 33.9 | DEV_EVIDENCE.B.build_up.judge_correct |
+| `dv-b-buj-warmb8000` | 32.2 | DEV_EVIDENCE.B.build_up.judge_correct |
+| `dv-b-buj-warmvector` | 31.2 | DEV_EVIDENCE.B.build_up.judge_correct |
+| `dv-b-addj-keywordsearch-diff` | +6.4 | DEV_EVIDENCE.B.build_up.judge_correct.added |
+| `dv-b-addj-keywordsearch-ci` | [-2.4, +14.7] | DEV_EVIDENCE.B.build_up.judge_correct.added |
+| `dv-b-addj-reranker-diff` | +1.2 | DEV_EVIDENCE.B.build_up.judge_correct.added |
+| `dv-b-addj-reranker-ci` | [-5.7, +8.8] | DEV_EVIDENCE.B.build_up.judge_correct.added |
+| `dv-b-addj-facts-diff` | -2.3 | DEV_EVIDENCE.B.build_up.judge_correct.added |
+| `dv-b-addj-facts-ci` | [-7.4, +2.8] | DEV_EVIDENCE.B.build_up.judge_correct.added |
+| `dv-b-addj-turnsummaries-diff` | -2.3 | DEV_EVIDENCE.B.build_up.judge_correct.added |
+| `dv-b-addj-turnsummaries-ci` | [-9.4, +4.4] | DEV_EVIDENCE.B.build_up.judge_correct.added |
+| `dv-b-addj-conversationnotes-diff` | -5.8 | DEV_EVIDENCE.B.build_up.judge_correct.added |
+| `dv-b-addj-conversationnotes-ci` | [-12.4, +0.6] | DEV_EVIDENCE.B.build_up.judge_correct.added |
+| `dv-b-addj-procedures-diff` | +6.4 | DEV_EVIDENCE.B.build_up.judge_correct.added |
+| `dv-b-addj-procedures-ci` | [+0.0, +12.8] | DEV_EVIDENCE.B.build_up.judge_correct.added |
+| `dv-b-addj-sourcecheckfaultfixedlater-diff` | -4.0 | DEV_EVIDENCE.B.build_up.judge_correct.added |
+| `dv-b-addj-sourcecheckfaultfixedlater-ci` | [-8.1, -1.1] | DEV_EVIDENCE.B.build_up.judge_correct.added |
+| `dv-b-addj-clusters-diff` | +0.0 | DEV_EVIDENCE.B.build_up.judge_correct.added |
+| `dv-b-addj-clusters-ci` | [+0.0, +0.0] | DEV_EVIDENCE.B.build_up.judge_correct.added |
+| `dv-b-addj-timeleg-diff` | +0.0 | DEV_EVIDENCE.B.build_up.judge_correct.added |
+| `dv-b-addj-timeleg-ci` | [+0.0, +0.0] | DEV_EVIDENCE.B.build_up.judge_correct.added |
+| `dv-b-addj-maintenance-diff` | -2.3 | DEV_EVIDENCE.B.build_up.judge_correct.added |
+| `dv-b-addj-maintenance-ci` | [-9.2, +4.4] | DEV_EVIDENCE.B.build_up.judge_correct.added |
+| `dv-b-rmj-keywordsearch-diff` | +3.5 | DEV_EVIDENCE.B.build_up.judge_correct.removed |
+| `dv-b-rmj-keywordsearch-ci` | [-2.4, +9.3] | DEV_EVIDENCE.B.build_up.judge_correct.removed |
+| `dv-b-rmj-reranker-diff` | +0.6 | DEV_EVIDENCE.B.build_up.judge_correct.removed |
+| `dv-b-rmj-reranker-ci` | [-5.8, +7.0] | DEV_EVIDENCE.B.build_up.judge_correct.removed |
+| `dv-b-rmj-facts-diff` | -3.5 | DEV_EVIDENCE.B.build_up.judge_correct.removed |
+| `dv-b-rmj-facts-ci` | [-9.3, +3.3] | DEV_EVIDENCE.B.build_up.judge_correct.removed |
+| `dv-b-rmj-turnsummaries-diff` | -2.9 | DEV_EVIDENCE.B.build_up.judge_correct.removed |
+| `dv-b-rmj-turnsummaries-ci` | [-10.1, +4.4] | DEV_EVIDENCE.B.build_up.judge_correct.removed |
+| `dv-b-rmj-conversationnotes-diff` | +1.2 | DEV_EVIDENCE.B.build_up.judge_correct.removed |
+| `dv-b-rmj-conversationnotes-ci` | [-6.0, +8.2] | DEV_EVIDENCE.B.build_up.judge_correct.removed |
+| `dv-b-rmj-procedures-diff` | -1.2 | DEV_EVIDENCE.B.build_up.judge_correct.removed |
+| `dv-b-rmj-procedures-ci` | [-7.6, +4.6] | DEV_EVIDENCE.B.build_up.judge_correct.removed |
+| `dv-b-rmj-sourcecheckfault-diff` | -1.7 | DEV_EVIDENCE.B.build_up.judge_correct.removed |
+| `dv-b-rmj-sourcecheckfault-ci` | [-5.0, +0.6] | DEV_EVIDENCE.B.build_up.judge_correct.removed |
+| `dv-b-rmj-clusters-diff` | +0.6 | DEV_EVIDENCE.B.build_up.judge_correct.removed |
+| `dv-b-rmj-clusters-ci` | [+0.0, +1.8] | DEV_EVIDENCE.B.build_up.judge_correct.removed |
+| `dv-b-rmj-timeleg-diff` | +0.6 | DEV_EVIDENCE.B.build_up.judge_correct.removed |
+| `dv-b-rmj-timeleg-ci` | [+0.0, +1.8] | DEV_EVIDENCE.B.build_up.judge_correct.removed |
+| `dv-b-rmj-maintenance-diff` | -2.3 | DEV_EVIDENCE.B.build_up.judge_correct.removed |
+| `dv-b-rmj-maintenance-ci` | [-9.2, +4.4] | DEV_EVIDENCE.B.build_up.judge_correct.removed |
+| `dv-b-rt-retestc256nosummaries` | 68.2 | DEV_EVIDENCE.B.retests |
+| `dv-b-rt-retestc256nosummaries-n` | 173 | DEV_EVIDENCE.B.retests |
+| `dv-b-rt-retestc256order` | 59.8 | DEV_EVIDENCE.B.retests |
+| `dv-b-rt-retestc256order-n` | 174 | DEV_EVIDENCE.B.retests |
+| `dv-b-rt-retestc256originalsfirst` | 65.9 | DEV_EVIDENCE.B.retests |
+| `dv-b-rt-retestc256originalsfirst-n` | 173 | DEV_EVIDENCE.B.retests |
+| `dv-b-rt-retestc256policy` | 63.6 | DEV_EVIDENCE.B.retests |
+| `dv-b-rt-retestc256policy-n` | 173 | DEV_EVIDENCE.B.retests |
+| `dv-b-rt-retestc256wideoriginals` | 64.2 | DEV_EVIDENCE.B.retests |
+| `dv-b-rt-retestc256wideoriginals-n` | 173 | DEV_EVIDENCE.B.retests |
+| `dv-b-rt-retestcand256` | 61.3 | DEV_EVIDENCE.B.retests |
+| `dv-b-rt-retestcand256-n` | 173 | DEV_EVIDENCE.B.retests |
+| `dv-b-rt-retestc256nosummaries-diff` | +7.0 | DEV_EVIDENCE.B.retests |
+| `dv-b-rt-retestc256nosummaries-ci` | [+0.0, +13.8] | DEV_EVIDENCE.B.retests |
+| `dv-b-rt-retestc256order-diff` | -1.7 | DEV_EVIDENCE.B.retests |
+| `dv-b-rt-retestc256order-ci` | [-5.7, +2.3] | DEV_EVIDENCE.B.retests |
+| `dv-b-rt-retestc256originalsfirst-diff` | +4.6 | DEV_EVIDENCE.B.retests |
+| `dv-b-rt-retestc256originalsfirst-ci` | [-1.1, +11.1] | DEV_EVIDENCE.B.retests |
+| `dv-b-rt-retestc256policy-diff` | +2.3 | DEV_EVIDENCE.B.retests |
+| `dv-b-rt-retestc256policy-ci` | [-3.2, +8.2] | DEV_EVIDENCE.B.retests |
+| `dv-b-rt-retestc256wideoriginals-diff` | +2.3 | DEV_EVIDENCE.B.retests |
+| `dv-b-rt-retestc256wideoriginals-ci` | [-4.7, +9.6] | DEV_EVIDENCE.B.retests |
+| `dv-b-r7-barevector` | 56.9 | DEV_EVIDENCE.B.r7 |
+| `dv-b-r7-barevector-n` | 174 | DEV_EVIDENCE.B.r7 |
+| `dv-b-r7-r7frozen` | 69.0 | DEV_EVIDENCE.B.r7 |
+| `dv-b-r7-r7frozen-n` | 174 | DEV_EVIDENCE.B.r7 |
+| `dv-b-r7-recentonly` | 9.8 | DEV_EVIDENCE.B.r7 |
+| `dv-b-r7-recentonly-n` | 174 | DEV_EVIDENCE.B.r7 |
+| `dv-b-r7-r7frozen-diff` | +12.1 | DEV_EVIDENCE.B.r7 |
+| `dv-b-r7-r7frozen-ci` | [+5.7, +19.6] | DEV_EVIDENCE.B.r7 |
+| `dv-b-pool-retestcand128` | 85.5 | DEV_EVIDENCE.B.pool |
+| `dv-b-pool-retestcand256` | 90.8 | DEV_EVIDENCE.B.pool |
+| `dv-b-pool-retestcand512` | 90.8 | DEV_EVIDENCE.B.pool |
+| `dv-b-pool-retestcand64` | 81.1 | DEV_EVIDENCE.B.pool |
+| `dv-b-pool-z2barevector` | 87.5 | DEV_EVIDENCE.B.pool |
+| `dv-b-pool-z2fulldefault` | 71.3 | DEV_EVIDENCE.B.pool |
+| `dv-b-q-secondjudge` | 82.3 | DEV_EVIDENCE.B.quality |
+| `dv-b-q-turnsummary-faithful` | 95.0 | DEV_EVIDENCE.B.quality.turn_summary |
+| `dv-b-q-turnsummary-faithful-yes` | 95 | DEV_EVIDENCE.B.quality.turn_summary |
+| `dv-b-q-turnsummary-faithful-n` | 100 | DEV_EVIDENCE.B.quality.turn_summary |
+| `dv-b-q-turnsummary-attributed` | 97.0 | DEV_EVIDENCE.B.quality.turn_summary |
+| `dv-b-q-turnsummary-attributed-yes` | 97 | DEV_EVIDENCE.B.quality.turn_summary |
+| `dv-b-q-turnsummary-attributed-n` | 100 | DEV_EVIDENCE.B.quality.turn_summary |
+| `dv-b-q-turnsummary-current` | 76.9 | DEV_EVIDENCE.B.quality.turn_summary |
+| `dv-b-q-turnsummary-current-yes` | 10 | DEV_EVIDENCE.B.quality.turn_summary |
+| `dv-b-q-turnsummary-current-n` | 13 | DEV_EVIDENCE.B.quality.turn_summary |
+| `dv-b-q-turnsummary-complete` | 63.0 | DEV_EVIDENCE.B.quality.turn_summary |
+| `dv-b-q-turnsummary-complete-yes` | 63 | DEV_EVIDENCE.B.quality.turn_summary |
+| `dv-b-q-turnsummary-complete-n` | 100 | DEV_EVIDENCE.B.quality.turn_summary |
+| `dv-b-q-conversationnote-faithful` | 91.0 | DEV_EVIDENCE.B.quality.conversation_note |
+| `dv-b-q-conversationnote-faithful-yes` | 91 | DEV_EVIDENCE.B.quality.conversation_note |
+| `dv-b-q-conversationnote-faithful-n` | 100 | DEV_EVIDENCE.B.quality.conversation_note |
+| `dv-b-q-conversationnote-attributed` | 99.0 | DEV_EVIDENCE.B.quality.conversation_note |
+| `dv-b-q-conversationnote-attributed-yes` | 99 | DEV_EVIDENCE.B.quality.conversation_note |
+| `dv-b-q-conversationnote-attributed-n` | 100 | DEV_EVIDENCE.B.quality.conversation_note |
+| `dv-b-q-conversationnote-current` | 66.7 | DEV_EVIDENCE.B.quality.conversation_note |
+| `dv-b-q-conversationnote-current-yes` | 22 | DEV_EVIDENCE.B.quality.conversation_note |
+| `dv-b-q-conversationnote-current-n` | 33 | DEV_EVIDENCE.B.quality.conversation_note |
+| `dv-b-q-conversationnote-complete` | 30.0 | DEV_EVIDENCE.B.quality.conversation_note |
+| `dv-b-q-conversationnote-complete-yes` | 30 | DEV_EVIDENCE.B.quality.conversation_note |
+| `dv-b-q-conversationnote-complete-n` | 100 | DEV_EVIDENCE.B.quality.conversation_note |
+| `dv-b-q-procedural-faithful` | 74.0 | DEV_EVIDENCE.B.quality.procedural |
+| `dv-b-q-procedural-faithful-yes` | 74 | DEV_EVIDENCE.B.quality.procedural |
+| `dv-b-q-procedural-faithful-n` | 100 | DEV_EVIDENCE.B.quality.procedural |
+| `dv-b-q-procedural-attributed` | 86.0 | DEV_EVIDENCE.B.quality.procedural |
+| `dv-b-q-procedural-attributed-yes` | 86 | DEV_EVIDENCE.B.quality.procedural |
+| `dv-b-q-procedural-attributed-n` | 100 | DEV_EVIDENCE.B.quality.procedural |
+| `dv-b-q-sessionsummary-faithful` | 18.2 | DEV_EVIDENCE.B.quality.session_summary |
+| `dv-b-q-sessionsummary-faithful-yes` | 8 | DEV_EVIDENCE.B.quality.session_summary |
+| `dv-b-q-sessionsummary-faithful-n` | 44 | DEV_EVIDENCE.B.quality.session_summary |
+| `dv-b-q-sessionsummary-attributed` | 61.4 | DEV_EVIDENCE.B.quality.session_summary |
+| `dv-b-q-sessionsummary-attributed-yes` | 27 | DEV_EVIDENCE.B.quality.session_summary |
+| `dv-b-q-sessionsummary-attributed-n` | 44 | DEV_EVIDENCE.B.quality.session_summary |
+| `dv-b-q-sessionsummary-current` | 94.4 | DEV_EVIDENCE.B.quality.session_summary |
+| `dv-b-q-sessionsummary-current-yes` | 34 | DEV_EVIDENCE.B.quality.session_summary |
+| `dv-b-q-sessionsummary-current-n` | 36 | DEV_EVIDENCE.B.quality.session_summary |
+| `dv-b-q-sessionsummary-complete` | 0.0 | DEV_EVIDENCE.B.quality.session_summary |
+| `dv-b-q-sessionsummary-complete-yes` | 0 | DEV_EVIDENCE.B.quality.session_summary |
+| `dv-b-q-sessionsummary-complete-n` | 44 | DEV_EVIDENCE.B.quality.session_summary |
+| `dv-b-q-codexfact-faithful` | 99.0 | DEV_EVIDENCE.B.quality.codex_fact |
+| `dv-b-q-codexfact-faithful-yes` | 99 | DEV_EVIDENCE.B.quality.codex_fact |
+| `dv-b-q-codexfact-faithful-n` | 100 | DEV_EVIDENCE.B.quality.codex_fact |
+| `dv-b-q-codexfact-attributed` | 94.9 | DEV_EVIDENCE.B.quality.codex_fact |
+| `dv-b-q-codexfact-attributed-yes` | 94 | DEV_EVIDENCE.B.quality.codex_fact |
+| `dv-b-q-codexfact-attributed-n` | 99 | DEV_EVIDENCE.B.quality.codex_fact |
+| `dv-b-q-codexfact-current` | 73.3 | DEV_EVIDENCE.B.quality.codex_fact |
+| `dv-b-q-codexfact-current-yes` | 11 | DEV_EVIDENCE.B.quality.codex_fact |
+| `dv-b-q-codexfact-current-n` | 15 | DEV_EVIDENCE.B.quality.codex_fact |
+| `dv-b-q-entitylink-decisionvalid` | 79.8 | DEV_EVIDENCE.B.quality.entity_link |
+| `dv-b-q-entitylink-decisionvalid-yes` | 79 | DEV_EVIDENCE.B.quality.entity_link |
+| `dv-b-q-entitylink-decisionvalid-n` | 99 | DEV_EVIDENCE.B.quality.entity_link |
+| `dv-b-q-cluster-faithful` | 96.8 | DEV_EVIDENCE.B.quality.cluster |
+| `dv-b-q-cluster-faithful-yes` | 91 | DEV_EVIDENCE.B.quality.cluster |
+| `dv-b-q-cluster-faithful-n` | 94 | DEV_EVIDENCE.B.quality.cluster |
+| `dv-b-q-cluster-decisionvalid` | 96.8 | DEV_EVIDENCE.B.quality.cluster |
+| `dv-b-q-cluster-decisionvalid-yes` | 91 | DEV_EVIDENCE.B.quality.cluster |
+| `dv-b-q-cluster-decisionvalid-n` | 94 | DEV_EVIDENCE.B.quality.cluster |
+| `dv-c-jc-agree` | 48 | DEV_EVIDENCE.C.judge_check |
+| `dv-c-jc-n` | 52 | DEV_EVIDENCE.C.judge_check |
+| `dv-c-jc-share` | 92.3 | DEV_EVIDENCE.C.judge_check |
+| `dv-c-bu-add1bm25` | 40.5 | DEV_EVIDENCE.C.build_up.per_point |
+| `dv-c-bu-add2rerank` | 45.3 | DEV_EVIDENCE.C.build_up.per_point |
+| `dv-c-bu-add3codex` | 40.0 | DEV_EVIDENCE.C.build_up.per_point |
+| `dv-c-bu-add4summaries` | 46.7 | DEV_EVIDENCE.C.build_up.per_point |
+| `dv-c-bu-add5notes` | 48.0 | DEV_EVIDENCE.C.build_up.per_point |
+| `dv-c-bu-add6procedural` | 48.0 | DEV_EVIDENCE.C.build_up.per_point |
+| `dv-c-bu-add7gate` | 45.3 | DEV_EVIDENCE.C.build_up.per_point |
+| `dv-c-bu-add8clusters` | 45.3 | DEV_EVIDENCE.C.build_up.per_point |
+| `dv-c-bu-add9temporal` | 45.3 | DEV_EVIDENCE.C.build_up.per_point |
+| `dv-c-bu-bareb2000` | 22.7 | DEV_EVIDENCE.C.build_up.per_point |
+| `dv-c-bu-bareb4000` | 29.3 | DEV_EVIDENCE.C.build_up.per_point |
+| `dv-c-bu-bareb8000` | 29.3 | DEV_EVIDENCE.C.build_up.per_point |
+| `dv-c-bu-barevector` | 30.7 | DEV_EVIDENCE.C.build_up.per_point |
+| `dv-c-bu-full` | 45.3 | DEV_EVIDENCE.C.build_up.per_point |
+| `dv-c-bu-fullb2000` | 28.0 | DEV_EVIDENCE.C.build_up.per_point |
+| `dv-c-bu-fullb4000` | 42.7 | DEV_EVIDENCE.C.build_up.per_point |
+| `dv-c-bu-fullb8000` | 44.6 | DEV_EVIDENCE.C.build_up.per_point |
+| `dv-c-bu-fulldefault` | 48.0 | DEV_EVIDENCE.C.build_up.per_point |
+| `dv-c-bu-fullguardeveryword` | 45.3 | DEV_EVIDENCE.C.build_up.per_point |
+| `dv-c-bu-loobm25` | 42.7 | DEV_EVIDENCE.C.build_up.per_point |
+| `dv-c-bu-looclusters` | 45.3 | DEV_EVIDENCE.C.build_up.per_point |
+| `dv-c-bu-loocodex` | 42.7 | DEV_EVIDENCE.C.build_up.per_point |
+| `dv-c-bu-loogate` | 49.3 | DEV_EVIDENCE.C.build_up.per_point |
+| `dv-c-bu-loomaintenance` | 45.3 | DEV_EVIDENCE.C.build_up.per_point |
+| `dv-c-bu-loonotes` | 45.3 | DEV_EVIDENCE.C.build_up.per_point |
+| `dv-c-bu-looprocedural` | 45.3 | DEV_EVIDENCE.C.build_up.per_point |
+| `dv-c-bu-loorerank` | 36.0 | DEV_EVIDENCE.C.build_up.per_point |
+| `dv-c-bu-loosummaries` | 40.0 | DEV_EVIDENCE.C.build_up.per_point |
+| `dv-c-bu-lootemporal` | 45.3 | DEV_EVIDENCE.C.build_up.per_point |
+| `dv-c-bu-nocodex` | 42.7 | DEV_EVIDENCE.C.build_up.per_point |
+| `dv-c-bu-recentonly` | 10.8 | DEV_EVIDENCE.C.build_up.per_point |
+| `dv-c-bu-warmb2000` | 40.0 | DEV_EVIDENCE.C.build_up.per_point |
+| `dv-c-bu-warmb4000` | 41.3 | DEV_EVIDENCE.C.build_up.per_point |
+| `dv-c-bu-warmb8000` | 41.3 | DEV_EVIDENCE.C.build_up.per_point |
+| `dv-c-bu-warmvector` | 46.7 | DEV_EVIDENCE.C.build_up.per_point |
+| `dv-c-add-keywordsearch-diff` | -5.4 | DEV_EVIDENCE.C.build_up.per_point.added |
+| `dv-c-add-keywordsearch-ci` | [-16.2, +4.4] | DEV_EVIDENCE.C.build_up.per_point.added |
+| `dv-c-add-reranker-diff` | +4.0 | DEV_EVIDENCE.C.build_up.per_point.added |
+| `dv-c-add-reranker-ci` | [-6.9, +15.3] | DEV_EVIDENCE.C.build_up.per_point.added |
+| `dv-c-add-facts-diff` | -5.3 | DEV_EVIDENCE.C.build_up.per_point.added |
+| `dv-c-add-facts-ci` | [-11.2, -1.3] | DEV_EVIDENCE.C.build_up.per_point.added |
+| `dv-c-add-turnsummaries-diff` | +6.7 | DEV_EVIDENCE.C.build_up.per_point.added |
+| `dv-c-add-turnsummaries-ci` | [-1.4, +15.1] | DEV_EVIDENCE.C.build_up.per_point.added |
+| `dv-c-add-conversationnotes-diff` | +1.3 | DEV_EVIDENCE.C.build_up.per_point.added |
+| `dv-c-add-conversationnotes-ci` | [-5.7, +7.9] | DEV_EVIDENCE.C.build_up.per_point.added |
+| `dv-c-add-procedures-diff` | +0.0 | DEV_EVIDENCE.C.build_up.per_point.added |
+| `dv-c-add-procedures-ci` | [+0.0, +0.0] | DEV_EVIDENCE.C.build_up.per_point.added |
+| `dv-c-add-sourcecheckfaultfixedlater-diff` | -2.7 | DEV_EVIDENCE.C.build_up.per_point.added |
+| `dv-c-add-sourcecheckfaultfixedlater-ci` | [-6.9, +0.0] | DEV_EVIDENCE.C.build_up.per_point.added |
+| `dv-c-add-clusters-diff` | +0.0 | DEV_EVIDENCE.C.build_up.per_point.added |
+| `dv-c-add-clusters-ci` | [+0.0, +0.0] | DEV_EVIDENCE.C.build_up.per_point.added |
+| `dv-c-add-timeleg-diff` | +0.0 | DEV_EVIDENCE.C.build_up.per_point.added |
+| `dv-c-add-timeleg-ci` | [+0.0, +0.0] | DEV_EVIDENCE.C.build_up.per_point.added |
+| `dv-c-add-maintenance-diff` | +0.0 | DEV_EVIDENCE.C.build_up.per_point.added |
+| `dv-c-add-maintenance-ci` | [-5.5, +5.6] | DEV_EVIDENCE.C.build_up.per_point.added |
+| `dv-c-rm-keywordsearch-diff` | +2.7 | DEV_EVIDENCE.C.build_up.per_point.removed |
+| `dv-c-rm-keywordsearch-ci` | [-6.0, +12.5] | DEV_EVIDENCE.C.build_up.per_point.removed |
+| `dv-c-rm-reranker-diff` | +9.3 | DEV_EVIDENCE.C.build_up.per_point.removed |
+| `dv-c-rm-reranker-ci` | [-1.3, +19.2] | DEV_EVIDENCE.C.build_up.per_point.removed |
+| `dv-c-rm-facts-diff` | +2.7 | DEV_EVIDENCE.C.build_up.per_point.removed |
+| `dv-c-rm-facts-ci` | [-5.6, +11.0] | DEV_EVIDENCE.C.build_up.per_point.removed |
+| `dv-c-rm-turnsummaries-diff` | +5.3 | DEV_EVIDENCE.C.build_up.per_point.removed |
+| `dv-c-rm-turnsummaries-ci` | [-2.4, +12.7] | DEV_EVIDENCE.C.build_up.per_point.removed |
+| `dv-c-rm-conversationnotes-diff` | +0.0 | DEV_EVIDENCE.C.build_up.per_point.removed |
+| `dv-c-rm-conversationnotes-ci` | [-6.6, +6.5] | DEV_EVIDENCE.C.build_up.per_point.removed |
+| `dv-c-rm-procedures-diff` | +0.0 | DEV_EVIDENCE.C.build_up.per_point.removed |
+| `dv-c-rm-procedures-ci` | [+0.0, +0.0] | DEV_EVIDENCE.C.build_up.per_point.removed |
+| `dv-c-rm-sourcecheckfault-diff` | -4.0 | DEV_EVIDENCE.C.build_up.per_point.removed |
+| `dv-c-rm-sourcecheckfault-ci` | [-9.2, +0.0] | DEV_EVIDENCE.C.build_up.per_point.removed |
+| `dv-c-rm-clusters-diff` | +0.0 | DEV_EVIDENCE.C.build_up.per_point.removed |
+| `dv-c-rm-clusters-ci` | [+0.0, +0.0] | DEV_EVIDENCE.C.build_up.per_point.removed |
+| `dv-c-rm-timeleg-diff` | +0.0 | DEV_EVIDENCE.C.build_up.per_point.removed |
+| `dv-c-rm-timeleg-ci` | [+0.0, +0.0] | DEV_EVIDENCE.C.build_up.per_point.removed |
+| `dv-c-rm-maintenance-diff` | +0.0 | DEV_EVIDENCE.C.build_up.per_point.removed |
+| `dv-c-rm-maintenance-ci` | [-5.5, +5.6] | DEV_EVIDENCE.C.build_up.per_point.removed |
+| `dv-c-buj-add1bm25` | 16.2 | DEV_EVIDENCE.C.build_up.judge_correct |
+| `dv-c-buj-add2rerank` | 21.3 | DEV_EVIDENCE.C.build_up.judge_correct |
+| `dv-c-buj-add3codex` | 20.0 | DEV_EVIDENCE.C.build_up.judge_correct |
+| `dv-c-buj-add4summaries` | 25.3 | DEV_EVIDENCE.C.build_up.judge_correct |
+| `dv-c-buj-add5notes` | 24.0 | DEV_EVIDENCE.C.build_up.judge_correct |
+| `dv-c-buj-add6procedural` | 24.0 | DEV_EVIDENCE.C.build_up.judge_correct |
+| `dv-c-buj-add7gate` | 24.0 | DEV_EVIDENCE.C.build_up.judge_correct |
+| `dv-c-buj-add8clusters` | 24.0 | DEV_EVIDENCE.C.build_up.judge_correct |
+| `dv-c-buj-add9temporal` | 24.0 | DEV_EVIDENCE.C.build_up.judge_correct |
+| `dv-c-buj-bareb2000` | 8.0 | DEV_EVIDENCE.C.build_up.judge_correct |
+| `dv-c-buj-bareb4000` | 18.7 | DEV_EVIDENCE.C.build_up.judge_correct |
+| `dv-c-buj-bareb8000` | 17.3 | DEV_EVIDENCE.C.build_up.judge_correct |
+| `dv-c-buj-barevector` | 14.7 | DEV_EVIDENCE.C.build_up.judge_correct |
+| `dv-c-buj-full` | 22.7 | DEV_EVIDENCE.C.build_up.judge_correct |
+| `dv-c-buj-fullb2000` | 17.3 | DEV_EVIDENCE.C.build_up.judge_correct |
+| `dv-c-buj-fullb4000` | 22.7 | DEV_EVIDENCE.C.build_up.judge_correct |
+| `dv-c-buj-fullb8000` | 24.3 | DEV_EVIDENCE.C.build_up.judge_correct |
+| `dv-c-buj-fulldefault` | 25.3 | DEV_EVIDENCE.C.build_up.judge_correct |
+| `dv-c-buj-fullguardeveryword` | 24.0 | DEV_EVIDENCE.C.build_up.judge_correct |
+| `dv-c-buj-loobm25` | 18.7 | DEV_EVIDENCE.C.build_up.judge_correct |
+| `dv-c-buj-looclusters` | 22.7 | DEV_EVIDENCE.C.build_up.judge_correct |
+| `dv-c-buj-loocodex` | 25.3 | DEV_EVIDENCE.C.build_up.judge_correct |
+| `dv-c-buj-loogate` | 26.7 | DEV_EVIDENCE.C.build_up.judge_correct |
+| `dv-c-buj-loomaintenance` | 24.0 | DEV_EVIDENCE.C.build_up.judge_correct |
+| `dv-c-buj-loonotes` | 24.0 | DEV_EVIDENCE.C.build_up.judge_correct |
+| `dv-c-buj-looprocedural` | 22.7 | DEV_EVIDENCE.C.build_up.judge_correct |
+| `dv-c-buj-loorerank` | 16.0 | DEV_EVIDENCE.C.build_up.judge_correct |
+| `dv-c-buj-loosummaries` | 18.7 | DEV_EVIDENCE.C.build_up.judge_correct |
+| `dv-c-buj-lootemporal` | 22.7 | DEV_EVIDENCE.C.build_up.judge_correct |
+| `dv-c-buj-nocodex` | 25.3 | DEV_EVIDENCE.C.build_up.judge_correct |
+| `dv-c-buj-recentonly` | 9.5 | DEV_EVIDENCE.C.build_up.judge_correct |
+| `dv-c-buj-warmb2000` | 21.3 | DEV_EVIDENCE.C.build_up.judge_correct |
+| `dv-c-buj-warmb4000` | 24.0 | DEV_EVIDENCE.C.build_up.judge_correct |
+| `dv-c-buj-warmb8000` | 21.3 | DEV_EVIDENCE.C.build_up.judge_correct |
+| `dv-c-buj-warmvector` | 18.7 | DEV_EVIDENCE.C.build_up.judge_correct |
+| `dv-c-addj-keywordsearch-diff` | -2.7 | DEV_EVIDENCE.C.build_up.judge_correct.added |
+| `dv-c-addj-keywordsearch-ci` | [-11.0, +4.7] | DEV_EVIDENCE.C.build_up.judge_correct.added |
+| `dv-c-addj-reranker-diff` | +5.4 | DEV_EVIDENCE.C.build_up.judge_correct.added |
+| `dv-c-addj-reranker-ci` | [-2.8, +14.1] | DEV_EVIDENCE.C.build_up.judge_correct.added |
+| `dv-c-addj-facts-diff` | -1.3 | DEV_EVIDENCE.C.build_up.judge_correct.added |
+| `dv-c-addj-facts-ci` | [-9.7, +5.6] | DEV_EVIDENCE.C.build_up.judge_correct.added |
+| `dv-c-addj-turnsummaries-diff` | +5.3 | DEV_EVIDENCE.C.build_up.judge_correct.added |
+| `dv-c-addj-turnsummaries-ci` | [-4.0, +15.7] | DEV_EVIDENCE.C.build_up.judge_correct.added |
+| `dv-c-addj-conversationnotes-diff` | -1.3 | DEV_EVIDENCE.C.build_up.judge_correct.added |
+| `dv-c-addj-conversationnotes-ci` | [-10.0, +7.3] | DEV_EVIDENCE.C.build_up.judge_correct.added |
+| `dv-c-addj-procedures-diff` | +0.0 | DEV_EVIDENCE.C.build_up.judge_correct.added |
+| `dv-c-addj-procedures-ci` | [+0.0, +0.0] | DEV_EVIDENCE.C.build_up.judge_correct.added |
+| `dv-c-addj-sourcecheckfaultfixedlater-diff` | +0.0 | DEV_EVIDENCE.C.build_up.judge_correct.added |
+| `dv-c-addj-sourcecheckfaultfixedlater-ci` | [+0.0, +0.0] | DEV_EVIDENCE.C.build_up.judge_correct.added |
+| `dv-c-addj-clusters-diff` | +0.0 | DEV_EVIDENCE.C.build_up.judge_correct.added |
+| `dv-c-addj-clusters-ci` | [+0.0, +0.0] | DEV_EVIDENCE.C.build_up.judge_correct.added |
+| `dv-c-addj-timeleg-diff` | +0.0 | DEV_EVIDENCE.C.build_up.judge_correct.added |
+| `dv-c-addj-timeleg-ci` | [+0.0, +0.0] | DEV_EVIDENCE.C.build_up.judge_correct.added |
+| `dv-c-addj-maintenance-diff` | -1.3 | DEV_EVIDENCE.C.build_up.judge_correct.added |
+| `dv-c-addj-maintenance-ci` | [-8.1, +5.5] | DEV_EVIDENCE.C.build_up.judge_correct.added |
+| `dv-c-rmj-keywordsearch-diff` | +4.0 | DEV_EVIDENCE.C.build_up.judge_correct.removed |
+| `dv-c-rmj-keywordsearch-ci` | [-4.0, +12.0] | DEV_EVIDENCE.C.build_up.judge_correct.removed |
+| `dv-c-rmj-reranker-diff` | +6.7 | DEV_EVIDENCE.C.build_up.judge_correct.removed |
+| `dv-c-rmj-reranker-ci` | [-3.6, +16.2] | DEV_EVIDENCE.C.build_up.judge_correct.removed |
+| `dv-c-rmj-facts-diff` | -2.7 | DEV_EVIDENCE.C.build_up.judge_correct.removed |
+| `dv-c-rmj-facts-ci` | [-9.6, +4.0] | DEV_EVIDENCE.C.build_up.judge_correct.removed |
+| `dv-c-rmj-turnsummaries-diff` | +4.0 | DEV_EVIDENCE.C.build_up.judge_correct.removed |
+| `dv-c-rmj-turnsummaries-ci` | [-4.0, +12.0] | DEV_EVIDENCE.C.build_up.judge_correct.removed |
+| `dv-c-rmj-conversationnotes-diff` | -1.3 | DEV_EVIDENCE.C.build_up.judge_correct.removed |
+| `dv-c-rmj-conversationnotes-ci` | [-8.8, +6.5] | DEV_EVIDENCE.C.build_up.judge_correct.removed |
+| `dv-c-rmj-procedures-diff` | +0.0 | DEV_EVIDENCE.C.build_up.judge_correct.removed |
+| `dv-c-rmj-procedures-ci` | [+0.0, +0.0] | DEV_EVIDENCE.C.build_up.judge_correct.removed |
+| `dv-c-rmj-sourcecheckfault-diff` | -4.0 | DEV_EVIDENCE.C.build_up.judge_correct.removed |
+| `dv-c-rmj-sourcecheckfault-ci` | [-9.2, +0.0] | DEV_EVIDENCE.C.build_up.judge_correct.removed |
+| `dv-c-rmj-clusters-diff` | +0.0 | DEV_EVIDENCE.C.build_up.judge_correct.removed |
+| `dv-c-rmj-clusters-ci` | [+0.0, +0.0] | DEV_EVIDENCE.C.build_up.judge_correct.removed |
+| `dv-c-rmj-timeleg-diff` | +0.0 | DEV_EVIDENCE.C.build_up.judge_correct.removed |
+| `dv-c-rmj-timeleg-ci` | [+0.0, +0.0] | DEV_EVIDENCE.C.build_up.judge_correct.removed |
+| `dv-c-rmj-maintenance-diff` | -1.3 | DEV_EVIDENCE.C.build_up.judge_correct.removed |
+| `dv-c-rmj-maintenance-ci` | [-8.1, +5.5] | DEV_EVIDENCE.C.build_up.judge_correct.removed |
+| `dv-c-rt-retestc256nosummaries` | 52.0 | DEV_EVIDENCE.C.retests |
+| `dv-c-rt-retestc256nosummaries-n` | 75 | DEV_EVIDENCE.C.retests |
+| `dv-c-rt-retestc256order` | 55.4 | DEV_EVIDENCE.C.retests |
+| `dv-c-rt-retestc256order-n` | 74 | DEV_EVIDENCE.C.retests |
+| `dv-c-rt-retestc256originalsfirst` | 48.0 | DEV_EVIDENCE.C.retests |
+| `dv-c-rt-retestc256originalsfirst-n` | 75 | DEV_EVIDENCE.C.retests |
+| `dv-c-rt-retestc256policy` | 48.0 | DEV_EVIDENCE.C.retests |
+| `dv-c-rt-retestc256policy-n` | 75 | DEV_EVIDENCE.C.retests |
+| `dv-c-rt-retestc256wideoriginals` | 52.1 | DEV_EVIDENCE.C.retests |
+| `dv-c-rt-retestc256wideoriginals-n` | 73 | DEV_EVIDENCE.C.retests |
+| `dv-c-rt-retestcand256` | 50.0 | DEV_EVIDENCE.C.retests |
+| `dv-c-rt-retestcand256-n` | 74 | DEV_EVIDENCE.C.retests |
+| `dv-c-rt-retestc256nosummaries-diff` | +2.7 | DEV_EVIDENCE.C.retests |
+| `dv-c-rt-retestc256nosummaries-ci` | [-4.3, +10.3] | DEV_EVIDENCE.C.retests |
+| `dv-c-rt-retestc256order-diff` | +6.9 | DEV_EVIDENCE.C.retests |
+| `dv-c-rt-retestc256order-ci` | [+0.0, +13.9] | DEV_EVIDENCE.C.retests |
+| `dv-c-rt-retestc256originalsfirst-diff` | -1.4 | DEV_EVIDENCE.C.retests |
+| `dv-c-rt-retestc256originalsfirst-ci` | [-7.7, +4.2] | DEV_EVIDENCE.C.retests |
+| `dv-c-rt-retestc256policy-diff` | -1.4 | DEV_EVIDENCE.C.retests |
+| `dv-c-rt-retestc256policy-ci` | [-7.7, +4.2] | DEV_EVIDENCE.C.retests |
+| `dv-c-rt-retestc256wideoriginals-diff` | +2.8 | DEV_EVIDENCE.C.retests |
+| `dv-c-rt-retestc256wideoriginals-ci` | [-5.8, +11.6] | DEV_EVIDENCE.C.retests |
+| `dv-c-r7-barevector` | 26.7 | DEV_EVIDENCE.C.r7 |
+| `dv-c-r7-barevector-n` | 75 | DEV_EVIDENCE.C.r7 |
+| `dv-c-r7-r7frozen` | 52.0 | DEV_EVIDENCE.C.r7 |
+| `dv-c-r7-r7frozen-n` | 75 | DEV_EVIDENCE.C.r7 |
+| `dv-c-r7-recentonly` | 13.5 | DEV_EVIDENCE.C.r7 |
+| `dv-c-r7-recentonly-n` | 74 | DEV_EVIDENCE.C.r7 |
+| `dv-c-r7-r7frozen-diff` | +25.3 | DEV_EVIDENCE.C.r7 |
+| `dv-c-r7-r7frozen-ci` | [+14.1, +37.5] | DEV_EVIDENCE.C.r7 |
+| `dv-c-pool-retestcand256` | 84.0 | DEV_EVIDENCE.C.pool |
+| `dv-c-pool-retestcand64` | 58.1 | DEV_EVIDENCE.C.pool |
+| `dv-c-pool-z2barevector` | 33.9 | DEV_EVIDENCE.C.pool |
+| `dv-c-pool-z2fulldefault` | 55.1 | DEV_EVIDENCE.C.pool |
+| `dv-c-q-secondjudge` | 78.7 | DEV_EVIDENCE.C.quality |
+| `dv-c-q-turnsummary-faithful` | 85.0 | DEV_EVIDENCE.C.quality.turn_summary |
+| `dv-c-q-turnsummary-faithful-yes` | 85 | DEV_EVIDENCE.C.quality.turn_summary |
+| `dv-c-q-turnsummary-faithful-n` | 100 | DEV_EVIDENCE.C.quality.turn_summary |
+| `dv-c-q-turnsummary-attributed` | 91.0 | DEV_EVIDENCE.C.quality.turn_summary |
+| `dv-c-q-turnsummary-attributed-yes` | 91 | DEV_EVIDENCE.C.quality.turn_summary |
+| `dv-c-q-turnsummary-attributed-n` | 100 | DEV_EVIDENCE.C.quality.turn_summary |
+| `dv-c-q-turnsummary-current` | 72.5 | DEV_EVIDENCE.C.quality.turn_summary |
+| `dv-c-q-turnsummary-current-yes` | 37 | DEV_EVIDENCE.C.quality.turn_summary |
+| `dv-c-q-turnsummary-current-n` | 51 | DEV_EVIDENCE.C.quality.turn_summary |
+| `dv-c-q-turnsummary-complete` | 62.0 | DEV_EVIDENCE.C.quality.turn_summary |
+| `dv-c-q-turnsummary-complete-yes` | 62 | DEV_EVIDENCE.C.quality.turn_summary |
+| `dv-c-q-turnsummary-complete-n` | 100 | DEV_EVIDENCE.C.quality.turn_summary |
+| `dv-c-q-conversationnote-faithful` | 76.8 | DEV_EVIDENCE.C.quality.conversation_note |
+| `dv-c-q-conversationnote-faithful-yes` | 76 | DEV_EVIDENCE.C.quality.conversation_note |
+| `dv-c-q-conversationnote-faithful-n` | 99 | DEV_EVIDENCE.C.quality.conversation_note |
+| `dv-c-q-conversationnote-attributed` | 86.9 | DEV_EVIDENCE.C.quality.conversation_note |
+| `dv-c-q-conversationnote-attributed-yes` | 86 | DEV_EVIDENCE.C.quality.conversation_note |
+| `dv-c-q-conversationnote-attributed-n` | 99 | DEV_EVIDENCE.C.quality.conversation_note |
+| `dv-c-q-conversationnote-current` | 69.6 | DEV_EVIDENCE.C.quality.conversation_note |
+| `dv-c-q-conversationnote-current-yes` | 48 | DEV_EVIDENCE.C.quality.conversation_note |
+| `dv-c-q-conversationnote-current-n` | 69 | DEV_EVIDENCE.C.quality.conversation_note |
+| `dv-c-q-conversationnote-complete` | 51.6 | DEV_EVIDENCE.C.quality.conversation_note |
+| `dv-c-q-conversationnote-complete-yes` | 48 | DEV_EVIDENCE.C.quality.conversation_note |
+| `dv-c-q-conversationnote-complete-n` | 93 | DEV_EVIDENCE.C.quality.conversation_note |
+| `dv-c-q-procedural-faithful` | 92.1 | DEV_EVIDENCE.C.quality.procedural |
+| `dv-c-q-procedural-faithful-yes` | 35 | DEV_EVIDENCE.C.quality.procedural |
+| `dv-c-q-procedural-faithful-n` | 38 | DEV_EVIDENCE.C.quality.procedural |
+| `dv-c-q-procedural-attributed` | 94.7 | DEV_EVIDENCE.C.quality.procedural |
+| `dv-c-q-procedural-attributed-yes` | 36 | DEV_EVIDENCE.C.quality.procedural |
+| `dv-c-q-procedural-attributed-n` | 38 | DEV_EVIDENCE.C.quality.procedural |
+| `dv-c-q-sessionsummary-faithful` | 25.0 | DEV_EVIDENCE.C.quality.session_summary |
+| `dv-c-q-sessionsummary-faithful-yes` | 3 | DEV_EVIDENCE.C.quality.session_summary |
+| `dv-c-q-sessionsummary-faithful-n` | 12 | DEV_EVIDENCE.C.quality.session_summary |
+| `dv-c-q-sessionsummary-attributed` | 100.0 | DEV_EVIDENCE.C.quality.session_summary |
+| `dv-c-q-sessionsummary-attributed-yes` | 12 | DEV_EVIDENCE.C.quality.session_summary |
+| `dv-c-q-sessionsummary-attributed-n` | 12 | DEV_EVIDENCE.C.quality.session_summary |
+| `dv-c-q-codexfact-faithful` | 99.0 | DEV_EVIDENCE.C.quality.codex_fact |
+| `dv-c-q-codexfact-faithful-yes` | 99 | DEV_EVIDENCE.C.quality.codex_fact |
+| `dv-c-q-codexfact-faithful-n` | 100 | DEV_EVIDENCE.C.quality.codex_fact |
+| `dv-c-q-codexfact-attributed` | 95.2 | DEV_EVIDENCE.C.quality.codex_fact |
+| `dv-c-q-codexfact-attributed-yes` | 80 | DEV_EVIDENCE.C.quality.codex_fact |
+| `dv-c-q-codexfact-attributed-n` | 84 | DEV_EVIDENCE.C.quality.codex_fact |
+| `dv-c-q-codexfact-current` | 89.2 | DEV_EVIDENCE.C.quality.codex_fact |
+| `dv-c-q-codexfact-current-yes` | 58 | DEV_EVIDENCE.C.quality.codex_fact |
+| `dv-c-q-codexfact-current-n` | 65 | DEV_EVIDENCE.C.quality.codex_fact |
+| `dv-c-q-entitylink-decisionvalid` | 80.8 | DEV_EVIDENCE.C.quality.entity_link |
+| `dv-c-q-entitylink-decisionvalid-yes` | 80 | DEV_EVIDENCE.C.quality.entity_link |
+| `dv-c-q-entitylink-decisionvalid-n` | 99 | DEV_EVIDENCE.C.quality.entity_link |
+| `dv-c-q-cluster-faithful` | 89.5 | DEV_EVIDENCE.C.quality.cluster |
+| `dv-c-q-cluster-faithful-yes` | 17 | DEV_EVIDENCE.C.quality.cluster |
+| `dv-c-q-cluster-faithful-n` | 19 | DEV_EVIDENCE.C.quality.cluster |
+| `dv-c-q-cluster-decisionvalid` | 89.5 | DEV_EVIDENCE.C.quality.cluster |
+| `dv-c-q-cluster-decisionvalid-yes` | 17 | DEV_EVIDENCE.C.quality.cluster |
+| `dv-c-q-cluster-decisionvalid-n` | 19 | DEV_EVIDENCE.C.quality.cluster |
+| `dv-cl-00-kept` | 106 | DEV_EVIDENCE.clusters |
+| `dv-cl-00-out` | 2 | DEV_EVIDENCE.clusters |
+| `dv-cl-00-gold` | 108 | DEV_EVIDENCE.clusters |
+| `dv-cl-00-lost` | 2 | DEV_EVIDENCE.clusters |
+| `dv-cl-045-kept` | 102 | DEV_EVIDENCE.clusters |
+| `dv-cl-045-out` | 6 | DEV_EVIDENCE.clusters |
+| `dv-cl-045-gold` | 108 | DEV_EVIDENCE.clusters |
+| `dv-cl-045-lost` | 6 | DEV_EVIDENCE.clusters |
+| `dv-cl-05-kept` | 101 | DEV_EVIDENCE.clusters |
+| `dv-cl-05-out` | 7 | DEV_EVIDENCE.clusters |
+| `dv-cl-05-gold` | 108 | DEV_EVIDENCE.clusters |
+| `dv-cl-05-lost` | 7 | DEV_EVIDENCE.clusters |
+| `dv-cl-055-kept` | 89 | DEV_EVIDENCE.clusters |
+| `dv-cl-055-out` | 19 | DEV_EVIDENCE.clusters |
+| `dv-cl-055-gold` | 108 | DEV_EVIDENCE.clusters |
+| `dv-cl-055-lost` | 15 | DEV_EVIDENCE.clusters |
+| `dv-cx-retrievalcomparelegacy-answerturns` | 101 | DEV_EVIDENCE.codex |
+| `dv-cx-retrievalcomparelegacy-gold` | 108 | DEV_EVIDENCE.codex |
+| `dv-cx-retrievalcomparelegacy-allfound` | 62 | DEV_EVIDENCE.codex |
+| `dv-cx-retrievalcomparelegacy-questions` | 67 | DEV_EVIDENCE.codex |
+| `dv-cx-retrievalcomparelegacy-codextokens` | 54,767 | DEV_EVIDENCE.codex |
+| `dv-cx-retrievalcomparefacts-answerturns` | 101 | DEV_EVIDENCE.codex |
+| `dv-cx-retrievalcomparefacts-gold` | 108 | DEV_EVIDENCE.codex |
+| `dv-cx-retrievalcomparefacts-allfound` | 61 | DEV_EVIDENCE.codex |
+| `dv-cx-retrievalcomparefacts-questions` | 67 | DEV_EVIDENCE.codex |
+| `dv-cx-retrievalcomparefacts-codextokens` | 2,904 | DEV_EVIDENCE.codex |
+| `dv-cx-retrievalcomparenocodex-answerturns` | 102 | DEV_EVIDENCE.codex |
+| `dv-cx-retrievalcomparenocodex-gold` | 108 | DEV_EVIDENCE.codex |
+| `dv-cx-retrievalcomparenocodex-allfound` | 62 | DEV_EVIDENCE.codex |
+| `dv-cx-retrievalcomparenocodex-questions` | 67 | DEV_EVIDENCE.codex |
+| `dv-cx-retrievalcomparenocodex-codextokens` | 0 | DEV_EVIDENCE.codex |
+| `dv-cx-retrievalcomparefinalfacts-answerturns` | 101 | DEV_EVIDENCE.codex |
+| `dv-cx-retrievalcomparefinalfacts-gold` | 108 | DEV_EVIDENCE.codex |
+| `dv-cx-retrievalcomparefinalfacts-allfound` | 61 | DEV_EVIDENCE.codex |
+| `dv-cx-retrievalcomparefinalfacts-questions` | 67 | DEV_EVIDENCE.codex |
+| `dv-cx-retrievalcomparefinalfacts-codextokens` | 2,981 | DEV_EVIDENCE.codex |
+| `dv-cx-retrievalcomparefinalnocodex-answerturns` | 102 | DEV_EVIDENCE.codex |
+| `dv-cx-retrievalcomparefinalnocodex-gold` | 108 | DEV_EVIDENCE.codex |
+| `dv-cx-retrievalcomparefinalnocodex-allfound` | 62 | DEV_EVIDENCE.codex |
+| `dv-cx-retrievalcomparefinalnocodex-questions` | 67 | DEV_EVIDENCE.codex |
+| `dv-cx-retrievalcomparefinalnocodex-codextokens` | 0 | DEV_EVIDENCE.codex |
 | `pj-mem0-low` | 36.5 | published_scores.py (as printed by the papers) |
 | `pj-mem0-high` | 66.9 | published_scores.py (as printed by the papers) |
 | `pj-mem0-papers` | 7 | published_scores.py |

@@ -1,0 +1,2150 @@
+{
+ "histories": {
+  "B": {
+   "build_up": {
+    "per_point": {
+     "policy": "ice-z2-grade-1",
+     "rates": {
+      "add_1_bm25": {
+       "score": 0.591954,
+       "questions": 174
+      },
+      "add_2_rerank": {
+       "score": 0.641618,
+       "questions": 173
+      },
+      "add_3_codex": {
+       "score": 0.643678,
+       "questions": 174
+      },
+      "add_4_summaries": {
+       "score": 0.589595,
+       "questions": 173
+      },
+      "add_5_notes": {
+       "score": 0.560694,
+       "questions": 173
+      },
+      "add_6_procedural": {
+       "score": 0.58046,
+       "questions": 174
+      },
+      "add_7_gate": {
+       "score": 0.534483,
+       "questions": 174
+      },
+      "add_8_clusters": {
+       "score": 0.534483,
+       "questions": 174
+      },
+      "add_9_temporal": {
+       "score": 0.534483,
+       "questions": 174
+      },
+      "bare_b2000": {
+       "score": 0.408046,
+       "questions": 174
+      },
+      "bare_b4000": {
+       "score": 0.477011,
+       "questions": 174
+      },
+      "bare_b8000": {
+       "score": 0.494253,
+       "questions": 174
+      },
+      "bare_vector": {
+       "score": 0.606936,
+       "questions": 173
+      },
+      "full": {
+       "score": 0.520231,
+       "questions": 173
+      },
+      "full_b2000": {
+       "score": 0.425287,
+       "questions": 174
+      },
+      "full_b4000": {
+       "score": 0.482759,
+       "questions": 174
+      },
+      "full_b8000": {
+       "score": 0.517241,
+       "questions": 174
+      },
+      "full_default": {
+       "score": 0.522989,
+       "questions": 174
+      },
+      "full_guard_every_word": {
+       "score": 0.555556,
+       "questions": 81
+      },
+      "loo_bm25": {
+       "score": 0.517442,
+       "questions": 172
+      },
+      "loo_clusters": {
+       "score": 0.520231,
+       "questions": 173
+      },
+      "loo_codex": {
+       "score": 0.54023,
+       "questions": 174
+      },
+      "loo_gate": {
+       "score": 0.560694,
+       "questions": 173
+      },
+      "loo_maintenance": {
+       "score": 0.534483,
+       "questions": 174
+      },
+      "loo_notes": {
+       "score": 0.534884,
+       "questions": 172
+      },
+      "loo_procedural": {
+       "score": 0.520231,
+       "questions": 173
+      },
+      "loo_rerank": {
+       "score": 0.54023,
+       "questions": 174
+      },
+      "loo_summaries": {
+       "score": 0.568966,
+       "questions": 174
+      },
+      "loo_temporal": {
+       "score": 0.520231,
+       "questions": 173
+      },
+      "no_codex": {
+       "score": 0.54023,
+       "questions": 174
+      },
+      "recent_only": {
+       "score": 0.097701,
+       "questions": 174
+      },
+      "warm_b2000": {
+       "score": 0.471264,
+       "questions": 174
+      },
+      "warm_b4000": {
+       "score": 0.517241,
+       "questions": 174
+      },
+      "warm_b8000": {
+       "score": 0.522989,
+       "questions": 174
+      },
+      "warm_vector": {
+       "score": 0.485549,
+       "questions": 173
+      }
+     },
+     "added": {
+      "keyword search": {
+       "asks": 173,
+       "questions": 96,
+       "diff": 0.104,
+       "ci95": [
+        0.0221,
+        0.1859
+       ],
+       "p": 0.0262
+      },
+      "reranker": {
+       "asks": 173,
+       "questions": 96,
+       "diff": 0.052,
+       "ci95": [
+        -0.0064,
+        0.1143
+       ],
+       "p": 0.1571
+      },
+      "facts": {
+       "asks": 173,
+       "questions": 96,
+       "diff": 0.0,
+       "ci95": [
+        -0.0444,
+        0.0465
+       ],
+       "p": 1.0
+      },
+      "turn summaries": {
+       "asks": 173,
+       "questions": 95,
+       "diff": -0.0578,
+       "ci95": [
+        -0.1202,
+        0.0
+       ],
+       "p": 0.1143
+      },
+      "conversation notes": {
+       "asks": 172,
+       "questions": 95,
+       "diff": -0.0233,
+       "ci95": [
+        -0.071,
+        0.0244
+       ],
+       "p": 0.4812
+      },
+      "procedures": {
+       "asks": 173,
+       "questions": 96,
+       "diff": 0.0173,
+       "ci95": [
+        -0.0351,
+        0.0705
+       ],
+       "p": 0.6862
+      },
+      "source check (fault, fixed later)": {
+       "asks": 174,
+       "questions": 96,
+       "diff": -0.046,
+       "ci95": [
+        -0.0862,
+        -0.0117
+       ],
+       "p": 0.0312
+      },
+      "clusters": {
+       "asks": 174,
+       "questions": 96,
+       "diff": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "p": 1.0
+      },
+      "time leg": {
+       "asks": 174,
+       "questions": 96,
+       "diff": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "p": 1.0
+      },
+      "maintenance": {
+       "asks": 173,
+       "questions": 96,
+       "diff": -0.0116,
+       "ci95": [
+        -0.0497,
+        0.0299
+       ],
+       "p": 0.7846
+      }
+     },
+     "removed": {
+      "keyword search": {
+       "asks": 171,
+       "questions": 96,
+       "diff": 0.0,
+       "ci95": [
+        -0.0494,
+        0.0479
+       ],
+       "p": 1.0
+      },
+      "reranker": {
+       "asks": 173,
+       "questions": 96,
+       "diff": -0.0173,
+       "ci95": [
+        -0.071,
+        0.0303
+       ],
+       "p": 0.6863
+      },
+      "facts": {
+       "asks": 173,
+       "questions": 96,
+       "diff": -0.0173,
+       "ci95": [
+        -0.0601,
+        0.0233
+       ],
+       "p": 0.5939
+      },
+      "turn summaries": {
+       "asks": 173,
+       "questions": 96,
+       "diff": -0.0462,
+       "ci95": [
+        -0.1093,
+        0.0171
+       ],
+       "p": 0.2008
+      },
+      "conversation notes": {
+       "asks": 171,
+       "questions": 95,
+       "diff": -0.0117,
+       "ci95": [
+        -0.0549,
+        0.0287
+       ],
+       "p": 0.7898
+      },
+      "procedures": {
+       "asks": 172,
+       "questions": 95,
+       "diff": 0.0058,
+       "ci95": [
+        -0.0286,
+        0.0391
+       ],
+       "p": 1.0
+      },
+      "source check (fault)": {
+       "asks": 173,
+       "questions": 96,
+       "diff": -0.0405,
+       "ci95": [
+        -0.0751,
+        -0.0115
+       ],
+       "p": 0.0312
+      },
+      "clusters": {
+       "asks": 173,
+       "questions": 96,
+       "diff": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "p": 1.0
+      },
+      "time leg": {
+       "asks": 173,
+       "questions": 96,
+       "diff": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "p": 1.0
+      },
+      "maintenance": {
+       "asks": 173,
+       "questions": 96,
+       "diff": -0.0116,
+       "ci95": [
+        -0.0497,
+        0.0299
+       ],
+       "p": 0.7846
+      }
+     }
+    },
+    "judge_correct": {
+     "policy": "ice-z2-grade-1",
+     "rates": {
+      "add_1_bm25": {
+       "score": 0.373563,
+       "questions": 174
+      },
+      "add_2_rerank": {
+       "score": 0.381503,
+       "questions": 173
+      },
+      "add_3_codex": {
+       "score": 0.362069,
+       "questions": 174
+      },
+      "add_4_summaries": {
+       "score": 0.34104,
+       "questions": 173
+      },
+      "add_5_notes": {
+       "score": 0.283237,
+       "questions": 173
+      },
+      "add_6_procedural": {
+       "score": 0.344828,
+       "questions": 174
+      },
+      "add_7_gate": {
+       "score": 0.304598,
+       "questions": 174
+      },
+      "add_8_clusters": {
+       "score": 0.304598,
+       "questions": 174
+      },
+      "add_9_temporal": {
+       "score": 0.304598,
+       "questions": 174
+      },
+      "bare_b2000": {
+       "score": 0.252874,
+       "questions": 174
+      },
+      "bare_b4000": {
+       "score": 0.293103,
+       "questions": 174
+      },
+      "bare_b8000": {
+       "score": 0.33908,
+       "questions": 174
+      },
+      "bare_vector": {
+       "score": 0.404624,
+       "questions": 173
+      },
+      "full": {
+       "score": 0.277457,
+       "questions": 173
+      },
+      "full_b2000": {
+       "score": 0.258621,
+       "questions": 174
+      },
+      "full_b4000": {
+       "score": 0.264368,
+       "questions": 174
+      },
+      "full_b8000": {
+       "score": 0.281609,
+       "questions": 174
+      },
+      "full_default": {
+       "score": 0.247126,
+       "questions": 174
+      },
+      "full_guard_every_word": {
+       "score": 0.246914,
+       "questions": 81
+      },
+      "loo_bm25": {
+       "score": 0.244186,
+       "questions": 172
+      },
+      "loo_clusters": {
+       "score": 0.271676,
+       "questions": 173
+      },
+      "loo_codex": {
+       "score": 0.316092,
+       "questions": 174
+      },
+      "loo_gate": {
+       "score": 0.294798,
+       "questions": 173
+      },
+      "loo_maintenance": {
+       "score": 0.304598,
+       "questions": 174
+      },
+      "loo_notes": {
+       "score": 0.267442,
+       "questions": 172
+      },
+      "loo_procedural": {
+       "score": 0.289017,
+       "questions": 173
+      },
+      "loo_rerank": {
+       "score": 0.275862,
+       "questions": 174
+      },
+      "loo_summaries": {
+       "score": 0.310345,
+       "questions": 174
+      },
+      "loo_temporal": {
+       "score": 0.271676,
+       "questions": 173
+      },
+      "no_codex": {
+       "score": 0.316092,
+       "questions": 174
+      },
+      "recent_only": {
+       "score": 0.063218,
+       "questions": 174
+      },
+      "warm_b2000": {
+       "score": 0.293103,
+       "questions": 174
+      },
+      "warm_b4000": {
+       "score": 0.33908,
+       "questions": 174
+      },
+      "warm_b8000": {
+       "score": 0.321839,
+       "questions": 174
+      },
+      "warm_vector": {
+       "score": 0.312139,
+       "questions": 173
+      }
+     },
+     "added": {
+      "keyword search": {
+       "asks": 173,
+       "questions": 96,
+       "diff": 0.0636,
+       "ci95": [
+        -0.0244,
+        0.1467
+       ],
+       "p": 0.2065
+      },
+      "reranker": {
+       "asks": 173,
+       "questions": 96,
+       "diff": 0.0116,
+       "ci95": [
+        -0.057,
+        0.0884
+       ],
+       "p": 0.8844
+      },
+      "facts": {
+       "asks": 173,
+       "questions": 96,
+       "diff": -0.0231,
+       "ci95": [
+        -0.0739,
+        0.0278
+       ],
+       "p": 0.5348
+      },
+      "turn summaries": {
+       "asks": 173,
+       "questions": 95,
+       "diff": -0.0231,
+       "ci95": [
+        -0.0936,
+        0.0442
+       ],
+       "p": 0.6234
+      },
+      "conversation notes": {
+       "asks": 172,
+       "questions": 95,
+       "diff": -0.0581,
+       "ci95": [
+        -0.1243,
+        0.006
+       ],
+       "p": 0.1291
+      },
+      "procedures": {
+       "asks": 173,
+       "questions": 96,
+       "diff": 0.0636,
+       "ci95": [
+        0.0,
+        0.1285
+       ],
+       "p": 0.0889
+      },
+      "source check (fault, fixed later)": {
+       "asks": 174,
+       "questions": 96,
+       "diff": -0.0402,
+       "ci95": [
+        -0.0805,
+        -0.011
+       ],
+       "p": 0.0659
+      },
+      "clusters": {
+       "asks": 174,
+       "questions": 96,
+       "diff": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "p": 1.0
+      },
+      "time leg": {
+       "asks": 174,
+       "questions": 96,
+       "diff": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "p": 1.0
+      },
+      "maintenance": {
+       "asks": 173,
+       "questions": 96,
+       "diff": -0.0231,
+       "ci95": [
+        -0.0919,
+        0.044
+       ],
+       "p": 0.6142
+      }
+     },
+     "removed": {
+      "keyword search": {
+       "asks": 171,
+       "questions": 96,
+       "diff": 0.0351,
+       "ci95": [
+        -0.0238,
+        0.0929
+       ],
+       "p": 0.3532
+      },
+      "reranker": {
+       "asks": 173,
+       "questions": 96,
+       "diff": 0.0058,
+       "ci95": [
+        -0.0581,
+        0.0702
+       ],
+       "p": 1.0
+      },
+      "facts": {
+       "asks": 173,
+       "questions": 96,
+       "diff": -0.0347,
+       "ci95": [
+        -0.093,
+        0.0328
+       ],
+       "p": 0.3768
+      },
+      "turn summaries": {
+       "asks": 173,
+       "questions": 96,
+       "diff": -0.0289,
+       "ci95": [
+        -0.1013,
+        0.0444
+       ],
+       "p": 0.5433
+      },
+      "conversation notes": {
+       "asks": 171,
+       "questions": 95,
+       "diff": 0.0117,
+       "ci95": [
+        -0.0602,
+        0.0824
+       ],
+       "p": 0.873
+      },
+      "procedures": {
+       "asks": 172,
+       "questions": 95,
+       "diff": -0.0116,
+       "ci95": [
+        -0.076,
+        0.046
+       ],
+       "p": 0.8529
+      },
+      "source check (fault)": {
+       "asks": 173,
+       "questions": 96,
+       "diff": -0.0173,
+       "ci95": [
+        -0.0503,
+        0.0062
+       ],
+       "p": 0.5065
+      },
+      "clusters": {
+       "asks": 173,
+       "questions": 96,
+       "diff": 0.0058,
+       "ci95": [
+        0.0,
+        0.0183
+       ],
+       "p": 1.0
+      },
+      "time leg": {
+       "asks": 173,
+       "questions": 96,
+       "diff": 0.0058,
+       "ci95": [
+        0.0,
+        0.0183
+       ],
+       "p": 1.0
+      },
+      "maintenance": {
+       "asks": 173,
+       "questions": 96,
+       "diff": -0.0231,
+       "ci95": [
+        -0.0919,
+        0.044
+       ],
+       "p": 0.6142
+      }
+     }
+    }
+   },
+   "judge_check": {
+    "agree": 208,
+    "compared": 230,
+    "share": 0.9043,
+    "invariance": 20,
+    "invariance_n": 20
+   },
+   "retests": {
+    "policy": "ice-z2-grade-2",
+    "rates": {
+     "retest_c256_no_summaries": {
+      "score": 0.682081,
+      "questions": 173
+     },
+     "retest_c256_order": {
+      "score": 0.597701,
+      "questions": 174
+     },
+     "retest_c256_originals_first": {
+      "score": 0.65896,
+      "questions": 173
+     },
+     "retest_c256_policy": {
+      "score": 0.635838,
+      "questions": 173
+     },
+     "retest_c256_wide_originals": {
+      "score": 0.641618,
+      "questions": 173
+     },
+     "retest_cand256": {
+      "score": 0.612717,
+      "questions": 173
+     }
+    },
+    "minus_base": {
+     "retest_c256_no_summaries": {
+      "asks": 172,
+      "questions": 95,
+      "diff": 0.0698,
+      "ci95": [
+       0.0,
+       0.1375
+      ],
+      "p": 0.076
+     },
+     "retest_c256_order": {
+      "asks": 173,
+      "questions": 96,
+      "diff": -0.0173,
+      "ci95": [
+       -0.0568,
+       0.023
+      ],
+      "p": 0.5894
+     },
+     "retest_c256_originals_first": {
+      "asks": 173,
+      "questions": 96,
+      "diff": 0.0462,
+      "ci95": [
+       -0.011,
+       0.1105
+      ],
+      "p": 0.2124
+     },
+     "retest_c256_policy": {
+      "asks": 172,
+      "questions": 95,
+      "diff": 0.0233,
+      "ci95": [
+       -0.0325,
+       0.0819
+      ],
+      "p": 0.581
+     },
+     "retest_c256_wide_originals": {
+      "asks": 172,
+      "questions": 95,
+      "diff": 0.0233,
+      "ci95": [
+       -0.0474,
+       0.0964
+      ],
+      "p": 0.6502
+     }
+    }
+   },
+   "r7": {
+    "policy": "ice-z2-grade-2",
+    "rates": {
+     "bare_vector": {
+      "score": 0.568966,
+      "questions": 174
+     },
+     "r7_frozen": {
+      "score": 0.689655,
+      "questions": 174
+     },
+     "recent_only": {
+      "score": 0.097701,
+      "questions": 174
+     }
+    },
+    "minus_base": {
+     "r7_frozen": {
+      "asks": 174,
+      "questions": 96,
+      "diff": 0.1207,
+      "ci95": [
+       0.0568,
+       0.1955
+      ],
+      "p": 0.0021
+     }
+    }
+   },
+   "quality": {
+    "second_judge": {
+     "same": 247,
+     "compared": 300,
+     "share": 0.823
+    },
+    "kinds": {
+     "turn_summary": {
+      "faithful": {
+       "yes": 95,
+       "judged": 100,
+       "share": 0.95,
+       "ci95": [
+        0.888,
+        0.978
+       ]
+      },
+      "attributed": {
+       "yes": 97,
+       "judged": 100,
+       "share": 0.97,
+       "ci95": [
+        0.915,
+        0.99
+       ]
+      },
+      "current": {
+       "yes": 10,
+       "judged": 13,
+       "share": 0.769,
+       "ci95": [
+        0.497,
+        0.918
+       ]
+      },
+      "complete": {
+       "yes": 63,
+       "judged": 100,
+       "share": 0.63,
+       "ci95": [
+        0.532,
+        0.718
+       ]
+      }
+     },
+     "conversation_note": {
+      "faithful": {
+       "yes": 91,
+       "judged": 100,
+       "share": 0.91,
+       "ci95": [
+        0.838,
+        0.952
+       ]
+      },
+      "attributed": {
+       "yes": 99,
+       "judged": 100,
+       "share": 0.99,
+       "ci95": [
+        0.946,
+        0.998
+       ]
+      },
+      "current": {
+       "yes": 22,
+       "judged": 33,
+       "share": 0.667,
+       "ci95": [
+        0.496,
+        0.802
+       ]
+      },
+      "complete": {
+       "yes": 30,
+       "judged": 100,
+       "share": 0.3,
+       "ci95": [
+        0.219,
+        0.396
+       ]
+      }
+     },
+     "procedural": {
+      "faithful": {
+       "yes": 74,
+       "judged": 100,
+       "share": 0.74,
+       "ci95": [
+        0.646,
+        0.816
+       ]
+      },
+      "attributed": {
+       "yes": 86,
+       "judged": 100,
+       "share": 0.86,
+       "ci95": [
+        0.779,
+        0.915
+       ]
+      }
+     },
+     "session_summary": {
+      "faithful": {
+       "yes": 8,
+       "judged": 44,
+       "share": 0.182,
+       "ci95": [
+        0.095,
+        0.32
+       ]
+      },
+      "attributed": {
+       "yes": 27,
+       "judged": 44,
+       "share": 0.614,
+       "ci95": [
+        0.466,
+        0.743
+       ]
+      },
+      "current": {
+       "yes": 34,
+       "judged": 36,
+       "share": 0.944,
+       "ci95": [
+        0.819,
+        0.985
+       ]
+      },
+      "complete": {
+       "yes": 0,
+       "judged": 44,
+       "share": 0.0,
+       "ci95": [
+        0.0,
+        0.08
+       ]
+      }
+     },
+     "codex_fact": {
+      "faithful": {
+       "yes": 99,
+       "judged": 100,
+       "share": 0.99,
+       "ci95": [
+        0.946,
+        0.998
+       ]
+      },
+      "attributed": {
+       "yes": 94,
+       "judged": 99,
+       "share": 0.949,
+       "ci95": [
+        0.887,
+        0.978
+       ]
+      },
+      "current": {
+       "yes": 11,
+       "judged": 15,
+       "share": 0.733,
+       "ci95": [
+        0.48,
+        0.891
+       ]
+      }
+     },
+     "entity_link": {
+      "decision_valid": {
+       "yes": 79,
+       "judged": 99,
+       "share": 0.798,
+       "ci95": [
+        0.708,
+        0.865
+       ]
+      }
+     },
+     "cluster": {
+      "faithful": {
+       "yes": 91,
+       "judged": 94,
+       "share": 0.968,
+       "ci95": [
+        0.91,
+        0.989
+       ]
+      },
+      "decision_valid": {
+       "yes": 91,
+       "judged": 94,
+       "share": 0.968,
+       "ci95": [
+        0.91,
+        0.989
+       ]
+      }
+     }
+    }
+   },
+   "pool": {
+    "retest_cand128": {
+     "questions": 159,
+     "answer_turns": 0.8549
+    },
+    "retest_cand256": {
+     "questions": 159,
+     "answer_turns": 0.9078
+    },
+    "retest_cand512": {
+     "questions": 159,
+     "answer_turns": 0.9078
+    },
+    "retest_cand64": {
+     "questions": 159,
+     "answer_turns": 0.8106
+    },
+    "z2:bare_vector": {
+     "questions": 159,
+     "answer_turns": 0.8749
+    },
+    "z2:full_default": {
+     "questions": 159,
+     "answer_turns": 0.7131
+    }
+   }
+  },
+  "C": {
+   "build_up": {
+    "per_point": {
+     "policy": "ice-z2-grade-1",
+     "rates": {
+      "add_1_bm25": {
+       "score": 0.405405,
+       "questions": 74
+      },
+      "add_2_rerank": {
+       "score": 0.453333,
+       "questions": 75
+      },
+      "add_3_codex": {
+       "score": 0.4,
+       "questions": 75
+      },
+      "add_4_summaries": {
+       "score": 0.466667,
+       "questions": 75
+      },
+      "add_5_notes": {
+       "score": 0.48,
+       "questions": 75
+      },
+      "add_6_procedural": {
+       "score": 0.48,
+       "questions": 75
+      },
+      "add_7_gate": {
+       "score": 0.453333,
+       "questions": 75
+      },
+      "add_8_clusters": {
+       "score": 0.453333,
+       "questions": 75
+      },
+      "add_9_temporal": {
+       "score": 0.453333,
+       "questions": 75
+      },
+      "bare_b2000": {
+       "score": 0.226667,
+       "questions": 75
+      },
+      "bare_b4000": {
+       "score": 0.293333,
+       "questions": 75
+      },
+      "bare_b8000": {
+       "score": 0.293333,
+       "questions": 75
+      },
+      "bare_vector": {
+       "score": 0.306667,
+       "questions": 75
+      },
+      "full": {
+       "score": 0.453333,
+       "questions": 75
+      },
+      "full_b2000": {
+       "score": 0.28,
+       "questions": 75
+      },
+      "full_b4000": {
+       "score": 0.426667,
+       "questions": 75
+      },
+      "full_b8000": {
+       "score": 0.445946,
+       "questions": 74
+      },
+      "full_default": {
+       "score": 0.48,
+       "questions": 75
+      },
+      "full_guard_every_word": {
+       "score": 0.453333,
+       "questions": 75
+      },
+      "loo_bm25": {
+       "score": 0.426667,
+       "questions": 75
+      },
+      "loo_clusters": {
+       "score": 0.453333,
+       "questions": 75
+      },
+      "loo_codex": {
+       "score": 0.426667,
+       "questions": 75
+      },
+      "loo_gate": {
+       "score": 0.493333,
+       "questions": 75
+      },
+      "loo_maintenance": {
+       "score": 0.453333,
+       "questions": 75
+      },
+      "loo_notes": {
+       "score": 0.453333,
+       "questions": 75
+      },
+      "loo_procedural": {
+       "score": 0.453333,
+       "questions": 75
+      },
+      "loo_rerank": {
+       "score": 0.36,
+       "questions": 75
+      },
+      "loo_summaries": {
+       "score": 0.4,
+       "questions": 75
+      },
+      "loo_temporal": {
+       "score": 0.453333,
+       "questions": 75
+      },
+      "no_codex": {
+       "score": 0.426667,
+       "questions": 75
+      },
+      "recent_only": {
+       "score": 0.108108,
+       "questions": 74
+      },
+      "warm_b2000": {
+       "score": 0.4,
+       "questions": 75
+      },
+      "warm_b4000": {
+       "score": 0.413333,
+       "questions": 75
+      },
+      "warm_b8000": {
+       "score": 0.413333,
+       "questions": 75
+      },
+      "warm_vector": {
+       "score": 0.466667,
+       "questions": 75
+      }
+     },
+     "added": {
+      "keyword search": {
+       "asks": 74,
+       "questions": 55,
+       "diff": -0.0541,
+       "ci95": [
+        -0.1622,
+        0.0441
+       ],
+       "p": 0.4563
+      },
+      "reranker": {
+       "asks": 74,
+       "questions": 55,
+       "diff": 0.0405,
+       "ci95": [
+        -0.0694,
+        0.1528
+       ],
+       "p": 0.6382
+      },
+      "facts": {
+       "asks": 75,
+       "questions": 56,
+       "diff": -0.0533,
+       "ci95": [
+        -0.1125,
+        -0.0127
+       ],
+       "p": 0.1199
+      },
+      "turn summaries": {
+       "asks": 75,
+       "questions": 56,
+       "diff": 0.0667,
+       "ci95": [
+        -0.0141,
+        0.1507
+       ],
+       "p": 0.2277
+      },
+      "conversation notes": {
+       "asks": 75,
+       "questions": 56,
+       "diff": 0.0133,
+       "ci95": [
+        -0.0571,
+        0.0789
+       ],
+       "p": 1.0
+      },
+      "procedures": {
+       "asks": 75,
+       "questions": 56,
+       "diff": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "p": 1.0
+      },
+      "source check (fault, fixed later)": {
+       "asks": 75,
+       "questions": 56,
+       "diff": -0.0267,
+       "ci95": [
+        -0.0685,
+        0.0
+       ],
+       "p": 0.4976
+      },
+      "clusters": {
+       "asks": 75,
+       "questions": 56,
+       "diff": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "p": 1.0
+      },
+      "time leg": {
+       "asks": 75,
+       "questions": 56,
+       "diff": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "p": 1.0
+      },
+      "maintenance": {
+       "asks": 75,
+       "questions": 56,
+       "diff": 0.0,
+       "ci95": [
+        -0.0548,
+        0.0556
+       ],
+       "p": 1.0
+      }
+     },
+     "removed": {
+      "keyword search": {
+       "asks": 75,
+       "questions": 56,
+       "diff": 0.0267,
+       "ci95": [
+        -0.0602,
+        0.125
+       ],
+       "p": 0.7839
+      },
+      "reranker": {
+       "asks": 75,
+       "questions": 56,
+       "diff": 0.0933,
+       "ci95": [
+        -0.0127,
+        0.1923
+       ],
+       "p": 0.1196
+      },
+      "facts": {
+       "asks": 75,
+       "questions": 56,
+       "diff": 0.0267,
+       "ci95": [
+        -0.0563,
+        0.1096
+       ],
+       "p": 0.7545
+      },
+      "turn summaries": {
+       "asks": 75,
+       "questions": 56,
+       "diff": 0.0533,
+       "ci95": [
+        -0.0241,
+        0.1266
+       ],
+       "p": 0.2891
+      },
+      "conversation notes": {
+       "asks": 75,
+       "questions": 56,
+       "diff": 0.0,
+       "ci95": [
+        -0.0658,
+        0.0649
+       ],
+       "p": 1.0
+      },
+      "procedures": {
+       "asks": 75,
+       "questions": 56,
+       "diff": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "p": 1.0
+      },
+      "source check (fault)": {
+       "asks": 75,
+       "questions": 56,
+       "diff": -0.04,
+       "ci95": [
+        -0.0921,
+        0.0
+       ],
+       "p": 0.2495
+      },
+      "clusters": {
+       "asks": 75,
+       "questions": 56,
+       "diff": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "p": 1.0
+      },
+      "time leg": {
+       "asks": 75,
+       "questions": 56,
+       "diff": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "p": 1.0
+      },
+      "maintenance": {
+       "asks": 75,
+       "questions": 56,
+       "diff": 0.0,
+       "ci95": [
+        -0.0548,
+        0.0556
+       ],
+       "p": 1.0
+      }
+     }
+    },
+    "judge_correct": {
+     "policy": "ice-z2-grade-1",
+     "rates": {
+      "add_1_bm25": {
+       "score": 0.162162,
+       "questions": 74
+      },
+      "add_2_rerank": {
+       "score": 0.213333,
+       "questions": 75
+      },
+      "add_3_codex": {
+       "score": 0.2,
+       "questions": 75
+      },
+      "add_4_summaries": {
+       "score": 0.253333,
+       "questions": 75
+      },
+      "add_5_notes": {
+       "score": 0.24,
+       "questions": 75
+      },
+      "add_6_procedural": {
+       "score": 0.24,
+       "questions": 75
+      },
+      "add_7_gate": {
+       "score": 0.24,
+       "questions": 75
+      },
+      "add_8_clusters": {
+       "score": 0.24,
+       "questions": 75
+      },
+      "add_9_temporal": {
+       "score": 0.24,
+       "questions": 75
+      },
+      "bare_b2000": {
+       "score": 0.08,
+       "questions": 75
+      },
+      "bare_b4000": {
+       "score": 0.186667,
+       "questions": 75
+      },
+      "bare_b8000": {
+       "score": 0.173333,
+       "questions": 75
+      },
+      "bare_vector": {
+       "score": 0.146667,
+       "questions": 75
+      },
+      "full": {
+       "score": 0.226667,
+       "questions": 75
+      },
+      "full_b2000": {
+       "score": 0.173333,
+       "questions": 75
+      },
+      "full_b4000": {
+       "score": 0.226667,
+       "questions": 75
+      },
+      "full_b8000": {
+       "score": 0.243243,
+       "questions": 74
+      },
+      "full_default": {
+       "score": 0.253333,
+       "questions": 75
+      },
+      "full_guard_every_word": {
+       "score": 0.24,
+       "questions": 75
+      },
+      "loo_bm25": {
+       "score": 0.186667,
+       "questions": 75
+      },
+      "loo_clusters": {
+       "score": 0.226667,
+       "questions": 75
+      },
+      "loo_codex": {
+       "score": 0.253333,
+       "questions": 75
+      },
+      "loo_gate": {
+       "score": 0.266667,
+       "questions": 75
+      },
+      "loo_maintenance": {
+       "score": 0.24,
+       "questions": 75
+      },
+      "loo_notes": {
+       "score": 0.24,
+       "questions": 75
+      },
+      "loo_procedural": {
+       "score": 0.226667,
+       "questions": 75
+      },
+      "loo_rerank": {
+       "score": 0.16,
+       "questions": 75
+      },
+      "loo_summaries": {
+       "score": 0.186667,
+       "questions": 75
+      },
+      "loo_temporal": {
+       "score": 0.226667,
+       "questions": 75
+      },
+      "no_codex": {
+       "score": 0.253333,
+       "questions": 75
+      },
+      "recent_only": {
+       "score": 0.094595,
+       "questions": 74
+      },
+      "warm_b2000": {
+       "score": 0.213333,
+       "questions": 75
+      },
+      "warm_b4000": {
+       "score": 0.24,
+       "questions": 75
+      },
+      "warm_b8000": {
+       "score": 0.213333,
+       "questions": 75
+      },
+      "warm_vector": {
+       "score": 0.186667,
+       "questions": 75
+      }
+     },
+     "added": {
+      "keyword search": {
+       "asks": 74,
+       "questions": 55,
+       "diff": -0.027,
+       "ci95": [
+        -0.1096,
+        0.0465
+       ],
+       "p": 0.726
+      },
+      "reranker": {
+       "asks": 74,
+       "questions": 55,
+       "diff": 0.0541,
+       "ci95": [
+        -0.0278,
+        0.1408
+       ],
+       "p": 0.3462
+      },
+      "facts": {
+       "asks": 75,
+       "questions": 56,
+       "diff": -0.0133,
+       "ci95": [
+        -0.0972,
+        0.0563
+       ],
+       "p": 1.0
+      },
+      "turn summaries": {
+       "asks": 75,
+       "questions": 56,
+       "diff": 0.0533,
+       "ci95": [
+        -0.04,
+        0.1566
+       ],
+       "p": 0.426
+      },
+      "conversation notes": {
+       "asks": 75,
+       "questions": 56,
+       "diff": -0.0133,
+       "ci95": [
+        -0.1,
+        0.0735
+       ],
+       "p": 1.0
+      },
+      "procedures": {
+       "asks": 75,
+       "questions": 56,
+       "diff": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "p": 1.0
+      },
+      "source check (fault, fixed later)": {
+       "asks": 75,
+       "questions": 56,
+       "diff": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "p": 1.0
+      },
+      "clusters": {
+       "asks": 75,
+       "questions": 56,
+       "diff": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "p": 1.0
+      },
+      "time leg": {
+       "asks": 75,
+       "questions": 56,
+       "diff": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "p": 1.0
+      },
+      "maintenance": {
+       "asks": 75,
+       "questions": 56,
+       "diff": -0.0133,
+       "ci95": [
+        -0.0814,
+        0.0548
+       ],
+       "p": 1.0
+      }
+     },
+     "removed": {
+      "keyword search": {
+       "asks": 75,
+       "questions": 56,
+       "diff": 0.04,
+       "ci95": [
+        -0.04,
+        0.12
+       ],
+       "p": 0.5159
+      },
+      "reranker": {
+       "asks": 75,
+       "questions": 56,
+       "diff": 0.0667,
+       "ci95": [
+        -0.0357,
+        0.1618
+       ],
+       "p": 0.2826
+      },
+      "facts": {
+       "asks": 75,
+       "questions": 56,
+       "diff": -0.0267,
+       "ci95": [
+        -0.0959,
+        0.0395
+       ],
+       "p": 0.6929
+      },
+      "turn summaries": {
+       "asks": 75,
+       "questions": 56,
+       "diff": 0.04,
+       "ci95": [
+        -0.0395,
+        0.12
+       ],
+       "p": 0.5105
+      },
+      "conversation notes": {
+       "asks": 75,
+       "questions": 56,
+       "diff": -0.0133,
+       "ci95": [
+        -0.0882,
+        0.0649
+       ],
+       "p": 1.0
+      },
+      "procedures": {
+       "asks": 75,
+       "questions": 56,
+       "diff": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "p": 1.0
+      },
+      "source check (fault)": {
+       "asks": 75,
+       "questions": 56,
+       "diff": -0.04,
+       "ci95": [
+        -0.0921,
+        0.0
+       ],
+       "p": 0.2495
+      },
+      "clusters": {
+       "asks": 75,
+       "questions": 56,
+       "diff": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "p": 1.0
+      },
+      "time leg": {
+       "asks": 75,
+       "questions": 56,
+       "diff": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "p": 1.0
+      },
+      "maintenance": {
+       "asks": 75,
+       "questions": 56,
+       "diff": -0.0133,
+       "ci95": [
+        -0.0814,
+        0.0548
+       ],
+       "p": 1.0
+      }
+     }
+    }
+   },
+   "judge_check": {
+    "agree": 48,
+    "compared": 52,
+    "share": 0.9231,
+    "invariance": 8,
+    "invariance_n": 8
+   },
+   "retests": {
+    "policy": "ice-z2-grade-2",
+    "rates": {
+     "retest_c256_no_summaries": {
+      "score": 0.52,
+      "questions": 75
+     },
+     "retest_c256_order": {
+      "score": 0.554054,
+      "questions": 74
+     },
+     "retest_c256_originals_first": {
+      "score": 0.48,
+      "questions": 75
+     },
+     "retest_c256_policy": {
+      "score": 0.48,
+      "questions": 75
+     },
+     "retest_c256_wide_originals": {
+      "score": 0.520548,
+      "questions": 73
+     },
+     "retest_cand256": {
+      "score": 0.5,
+      "questions": 74
+     }
+    },
+    "minus_base": {
+     "retest_c256_no_summaries": {
+      "asks": 74,
+      "questions": 56,
+      "diff": 0.027,
+      "ci95": [
+       -0.0429,
+       0.1026
+      ],
+      "p": 0.7525
+     },
+     "retest_c256_order": {
+      "asks": 73,
+      "questions": 56,
+      "diff": 0.0685,
+      "ci95": [
+       0.0,
+       0.1389
+      ],
+      "p": 0.13
+     },
+     "retest_c256_originals_first": {
+      "asks": 74,
+      "questions": 56,
+      "diff": -0.0135,
+      "ci95": [
+       -0.0769,
+       0.0423
+      ],
+      "p": 1.0
+     },
+     "retest_c256_policy": {
+      "asks": 74,
+      "questions": 56,
+      "diff": -0.0135,
+      "ci95": [
+       -0.0769,
+       0.0423
+      ],
+      "p": 1.0
+     },
+     "retest_c256_wide_originals": {
+      "asks": 72,
+      "questions": 54,
+      "diff": 0.0278,
+      "ci95": [
+       -0.058,
+       0.1159
+      ],
+      "p": 0.7639
+     }
+    }
+   },
+   "r7": {
+    "policy": "ice-z2-grade-2",
+    "rates": {
+     "bare_vector": {
+      "score": 0.266667,
+      "questions": 75
+     },
+     "r7_frozen": {
+      "score": 0.52,
+      "questions": 75
+     },
+     "recent_only": {
+      "score": 0.135135,
+      "questions": 74
+     }
+    },
+    "minus_base": {
+     "r7_frozen": {
+      "asks": 75,
+      "questions": 56,
+      "diff": 0.2533,
+      "ci95": [
+       0.141,
+       0.375
+      ],
+      "p": 0.0001
+     }
+    }
+   },
+   "quality": {
+    "second_judge": {
+     "same": 210,
+     "compared": 267,
+     "share": 0.787
+    },
+    "kinds": {
+     "turn_summary": {
+      "faithful": {
+       "yes": 85,
+       "judged": 100,
+       "share": 0.85,
+       "ci95": [
+        0.767,
+        0.907
+       ]
+      },
+      "attributed": {
+       "yes": 91,
+       "judged": 100,
+       "share": 0.91,
+       "ci95": [
+        0.838,
+        0.952
+       ]
+      },
+      "current": {
+       "yes": 37,
+       "judged": 51,
+       "share": 0.725,
+       "ci95": [
+        0.591,
+        0.829
+       ]
+      },
+      "complete": {
+       "yes": 62,
+       "judged": 100,
+       "share": 0.62,
+       "ci95": [
+        0.522,
+        0.709
+       ]
+      }
+     },
+     "conversation_note": {
+      "faithful": {
+       "yes": 76,
+       "judged": 99,
+       "share": 0.768,
+       "ci95": [
+        0.675,
+        0.84
+       ]
+      },
+      "attributed": {
+       "yes": 86,
+       "judged": 99,
+       "share": 0.869,
+       "ci95": [
+        0.788,
+        0.922
+       ]
+      },
+      "current": {
+       "yes": 48,
+       "judged": 69,
+       "share": 0.696,
+       "ci95": [
+        0.579,
+        0.792
+       ]
+      },
+      "complete": {
+       "yes": 48,
+       "judged": 93,
+       "share": 0.516,
+       "ci95": [
+        0.416,
+        0.615
+       ]
+      }
+     },
+     "procedural": {
+      "faithful": {
+       "yes": 35,
+       "judged": 38,
+       "share": 0.921,
+       "ci95": [
+        0.792,
+        0.973
+       ]
+      },
+      "attributed": {
+       "yes": 36,
+       "judged": 38,
+       "share": 0.947,
+       "ci95": [
+        0.827,
+        0.985
+       ]
+      }
+     },
+     "session_summary": {
+      "faithful": {
+       "yes": 3,
+       "judged": 12,
+       "share": 0.25,
+       "ci95": [
+        0.089,
+        0.532
+       ]
+      },
+      "attributed": {
+       "yes": 12,
+       "judged": 12,
+       "share": 1.0,
+       "ci95": [
+        0.757,
+        1.0
+       ]
+      }
+     },
+     "codex_fact": {
+      "faithful": {
+       "yes": 99,
+       "judged": 100,
+       "share": 0.99,
+       "ci95": [
+        0.946,
+        0.998
+       ]
+      },
+      "attributed": {
+       "yes": 80,
+       "judged": 84,
+       "share": 0.952,
+       "ci95": [
+        0.884,
+        0.981
+       ]
+      },
+      "current": {
+       "yes": 58,
+       "judged": 65,
+       "share": 0.892,
+       "ci95": [
+        0.794,
+        0.947
+       ]
+      }
+     },
+     "entity_link": {
+      "decision_valid": {
+       "yes": 80,
+       "judged": 99,
+       "share": 0.808,
+       "ci95": [
+        0.72,
+        0.874
+       ]
+      }
+     },
+     "cluster": {
+      "faithful": {
+       "yes": 17,
+       "judged": 19,
+       "share": 0.895,
+       "ci95": [
+        0.686,
+        0.971
+       ]
+      },
+      "decision_valid": {
+       "yes": 17,
+       "judged": 19,
+       "share": 0.895,
+       "ci95": [
+        0.686,
+        0.971
+       ]
+      }
+     }
+    }
+   },
+   "pool": {
+    "retest_cand256": {
+     "questions": 66,
+     "answer_turns": 0.8402
+    },
+    "retest_cand64": {
+     "questions": 66,
+     "answer_turns": 0.5813
+    },
+    "z2:bare_vector": {
+     "questions": 66,
+     "answer_turns": 0.3389
+    },
+    "z2:full_default": {
+     "questions": 66,
+     "answer_turns": 0.551
+    }
+   }
+  }
+ },
+ "clusters": [
+  {
+   "floor": 0.0,
+   "clusters": 4,
+   "largest": 247,
+   "kept": 106,
+   "gold": 108,
+   "questions_losing": 2
+  },
+  {
+   "floor": 0.45,
+   "clusters": 12,
+   "largest": 237,
+   "kept": 102,
+   "gold": 108,
+   "questions_losing": 6
+  },
+  {
+   "floor": 0.5,
+   "clusters": 17,
+   "largest": 222,
+   "kept": 101,
+   "gold": 108,
+   "questions_losing": 7
+  },
+  {
+   "floor": 0.55,
+   "clusters": 38,
+   "largest": 110,
+   "kept": 89,
+   "gold": 108,
+   "questions_losing": 15
+  }
+ ],
+ "codex": {
+  "retrieval-compare:legacy": {
+   "questions": 67,
+   "gold": 108,
+   "answer_turns": 101,
+   "all_found": 62,
+   "codex_tokens": 54767,
+   "prompt_tokens": 721558
+  },
+  "retrieval-compare:facts": {
+   "questions": 67,
+   "gold": 108,
+   "answer_turns": 101,
+   "all_found": 61,
+   "codex_tokens": 2904,
+   "prompt_tokens": 715734
+  },
+  "retrieval-compare:no_codex": {
+   "questions": 67,
+   "gold": 108,
+   "answer_turns": 102,
+   "all_found": 62,
+   "codex_tokens": 0,
+   "prompt_tokens": 722530
+  },
+  "retrieval-compare-final:facts": {
+   "questions": 67,
+   "gold": 108,
+   "answer_turns": 101,
+   "all_found": 61,
+   "codex_tokens": 2981,
+   "prompt_tokens": 715858
+  },
+  "retrieval-compare-final:no_codex": {
+   "questions": 67,
+   "gold": 108,
+   "answer_turns": 102,
+   "all_found": 62,
+   "codex_tokens": 0,
+   "prompt_tokens": 722530
+  }
+ }
+}
