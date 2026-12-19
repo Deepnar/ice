@@ -713,6 +713,98 @@ def parts_locomo_stages():
     return [PartsLocomoRead(c) for c in P.CONVERSATIONS]
 
 
+class PartsMoreRead(FinalRead):
+    """Versions read after paper 2's first review (2026-12-19), into the first parts reads' folder (parts_real.py MEANING / ADD_ONE,
+    parts_locomo.py MORE; experiments/z2/read_passes.py): a meaning search without the reranker, and one part added to the small version."""
+
+    def __init__(self, key, title, history, asks, folder, preset, write=None):
+        super().__init__(history, asks, FinalReplay(history), preset=preset)
+        self.key, self.title, self.needs, self.folder, self.write = key, title, (), folder, write
+
+    def out(self, ctx):
+        return self.folder
+
+    def run(self, ctx):
+        if self.write and not self.asks.exists():
+            self.write()
+        return super().run(ctx)
+
+    def missing(self, ctx):
+        return []
+
+
+class PartsMoreLme(PartsLme):
+    """The two meaning versions on LongMemEval (parts_lme.py read --more)."""
+
+    def __init__(self):
+        Z.Stage.__init__(self, key="parts-meaning-lme", title="meaning search, reranked or not, always fetched, LongMemEval",
+                         unit="contexts", estimate=5.0)
+
+    def total(self, ctx):
+        from experiments.final import parts_lme as P
+        return len(self._questions()) * len(P.MORE)
+
+    def done(self, ctx):
+        from experiments.final import parts_lme as P
+        return sum(P.unit(c, q) is not None for q in self._questions() for c in P.MORE)
+
+    def run(self, ctx):
+        log_path = ctx.dir / f"{self.key}.log"
+
+        def attempt():
+            return ctx.run_child([sys.executable, "experiments/final/parts_lme.py", "read", "--more"], log_path), Z._tail(log_path)
+
+        return Z.run_with_retries(ctx, self.key, attempt, lambda: self.done(ctx), lambda: self.complete(ctx))
+
+
+class MeaningKept(Z.Stage):
+    """The audit's quotes credited when a piece given to the answerer entails them (meaning_kept.py; local NLI, GPU, 2026-12-19)."""
+
+    def __init__(self):
+        super().__init__(key="meaning-kept", title="words kept, with a paraphrase credited (NLI)", unit="pairs", estimate=0.12)
+
+    def _progress(self):
+        from experiments.final import meaning_kept as M
+        path = M.DIR / "progress.json"
+        return json.loads(path.read_text()) if path.exists() else dict(total=0, done=0)
+
+    def total(self, ctx):
+        return self._progress()["total"]
+
+    def done(self, ctx):
+        return self._progress()["done"]
+
+    def complete(self, ctx):
+        from experiments.final import union as U
+        p = self._progress()
+        return p["total"] > 0 and p["done"] >= p["total"] and (U.OUT / "MEANING_KEPT.json").exists()
+
+    def run(self, ctx):
+        log_path = ctx.dir / f"{self.key}.log"
+
+        def attempt():
+            rc = ctx.run_child([sys.executable, "experiments/final/meaning_kept.py", "score"], log_path)
+            if rc == 0:
+                rc = ctx.run_child([sys.executable, "experiments/final/meaning_kept.py", "report"], ctx.dir / f"{self.key}-report.log")
+            return rc, Z._tail(log_path)
+
+        return Z.run_with_retries(ctx, self.key, attempt, lambda: self.done(ctx), lambda: self.complete(ctx))
+
+
+def review1_stages():
+    """Paper 2's first review (2026-12-19), in the order to run: the meaning search without the reranker everywhere (run 1), the
+    paraphrase check (run 3), then one part added to the small version on the six people (run 2)."""
+    from experiments.final import parts_locomo as L
+    from experiments.final import parts_real as P
+    meaning = [PartsMoreRead(f"parts-meaning-{h}", f"meaning search, not reranked, {h}", h, P.asks_path(h), P.out_dir(h),
+                             ",".join(P.MEANING), lambda h=h: P.write_asks(h)) for h in P.PEOPLE]
+    meaning += [PartsMoreRead(f"parts-meaning-locomo-{c}", f"meaning search, reranked or not, LoCoMo {c}", L.history(c), L.asks_path(c),
+                              L.out_dir(c), ",".join(L.MORE), lambda c=c: L.write_asks(c)) for c in L.CONVERSATIONS]
+    addone = [PartsMoreRead(f"parts-addone-{h}", f"one part added to the small version, {h}", h, P.asks_path(h), P.out_dir(h),
+                            ",".join(P.ADD_ONE), lambda h=h: P.write_asks(h)) for h in P.PEOPLE]
+    return meaning + [PartsMoreLme(), MeaningKept()] + addone
+
+
 def second_model_stages():
     """Revisions 41 to 43: ICE and vector search on all 19 LSREP histories, every answer graded right or wrong by the one small OpenAI
     judge the human test chose (MINI_JUDGE.json). Saved answers only: Qwen3.6's first (P20), then Muse 1.2's under the same judge. Run with
@@ -2394,6 +2486,7 @@ def final_stages(limit=None):
             + [PartsLme()]                        # ICE's parts on LongMemEval, evidence only (2026-12-19)
             + parts_locomo_stages()               # the same on the ten LoCoMo conversations, evidence only (2026-12-19)
             + parts_fix_stages()[6:]              # and LoCoMo's always-fetched reads, after its parts reads
+            + review1_stages()                    # paper 2's first review: meaning without reranker, paraphrase, one part added (2026-12-19)
             + second_model_stages()               # revisions 41-43: two answering models under one judge (2026-12-16)
             + p20_grade_stages()                  # P20's too-long prompts again (local), then its grades (cloud, LATER)
             + [ThermalCheck(m) for m in ("runmode", "everyday")])   # the laptop heat check (2026-12-13)

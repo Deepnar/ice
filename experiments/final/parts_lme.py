@@ -39,17 +39,18 @@ from experiments.final import evidence_found as E  # noqa: E402
 from experiments.final import official_judges as J  # noqa: E402
 from experiments.final import union as U  # noqa: E402
 from experiments.final.parts import paired  # noqa: E402
-from experiments.final.parts_real import FIX, VERSIONS, first_tokens  # noqa: E402
+from experiments.final.parts_real import FIX, MEANING_NAMES, VERSIONS, compare_more, first_tokens, more_md  # noqa: E402
 
 POLICY = "ice-final-parts-lme-1"
 OUT = J.RUN / "parts-lme"
 READ = (*VERSIONS, FIX)
+MORE = ("meaning_fetch", "meaning_norerank_fetch")     # read after paper 2's first review (`read --more`; run_final.py parts-meaning-lme)
 MEASURES = ("found", "top10", "first2k")
 WHOLE, SMALL, PLAIN = "full", "full_b2000", "bare_vector"
 SAVED = {WHOLE: J.LME_FINAL, SMALL: J.REREAD["b2000"], PLAIN: J.LME_FINAL}
 NAMES = {WHOLE: "ICE, whole", "warm_vector": "meaning, reranked", "add_1_bm25": "meaning + keywords, not reranked", "add_2_rerank": "meaning + keywords + reranker",
          "live_loo_rerank": "ICE without its reranker (and so without its rescue)", FIX: "ICE without its reranker, memory always fetched",
-         SMALL: "ICE, whole, its own 2K reads", PLAIN: "plain vector search"}
+         SMALL: "ICE, whole, its own 2K reads", PLAIN: "plain vector search", **MEANING_NAMES}
 
 
 def instances():
@@ -103,30 +104,30 @@ def unit(cond, q):
     return p if p.exists() else None
 
 
-def read(qids=None):
+def read(qids=None, conds=READ):
     """Parent: each question in a child bound to the database its store was saved from; resumable (a question with every unit is skipped)."""
     from sqlalchemy.engine import make_url
     from src.api.config import settings
     todo = defaultdict(list)
     for q in qids or questions():
-        if not all(unit(c, q) for c in READ):
+        if not all(unit(c, q) for c in conds):
             todo[J.snapshot_database(q)].append(q)
     for database, qs in sorted(todo.items()):
         url = make_url(settings.database_url).set(database=database).render_as_string(hide_password=False)
-        code = subprocess.run([sys.executable, __file__, "child", "--database", database, "--questions", *qs],
+        code = subprocess.run([sys.executable, __file__, "child", "--database", database, *(["--more"] if conds == MORE else []), "--questions", *qs],
                               cwd=ROOT, env=dict(os.environ, DATABASE_URL=url, ICE_TEST_DATABASE=database)).returncode
         if code:
             raise SystemExit(f"a parts child failed on {database}: {code}")
 
 
-def child(database, qids):
+def child(database, qids, conds=READ):
     if os.environ.get("ICE_TEST_DATABASE") != database or database == "ice_db":
         raise SystemExit("parts read refused: not bound to its own scratch database")
     from experiments.z2 import oracle as O
     from experiments.z2 import read_passes as R
     from src.api.db import SessionLocal
     from src.memory.models import Conversation
-    insts, reader, conds = instances(), R.Reader(), R.select_conditions(",".join(READ))
+    insts, reader, conds = instances(), R.Reader(), R.select_conditions(",".join(conds))
     for q in qids:
         started, inst = time.time(), insts[q]
         plan = O.layout(inst)
@@ -180,17 +181,24 @@ def report():
             s, small = E.score(turns(c, sel, by_text), ev), E.score(turns(c, first_tokens(sel), by_text), ev)
             row[c] = (s["found"], s["top10"], small["found"], sum(p.get("tokens") or 0 for p in sel))
         else:
+            for c in MORE:                                   # read later: kept where read, never a reason to drop a question
+                if (path := unit(c, q)) is not None:
+                    sel = json.loads(path.read_text())["stage"].get("selected") or []
+                    s, small = E.score(turns(c, sel, by_text), ev), E.score(turns(c, first_tokens(sel), by_text), ev)
+                    row[c] = (s["found"], s["top10"], small["found"], sum(p.get("tokens") or 0 for p in sel))
             for c, v in row.items():
                 got[c][f"LME|{q}"] = v                 # each question its own family (parts.paired's key form)
     keys = set(got[WHOLE])
+    more = [c for c in MORE if keys and keys <= set(got.get(c, {}))]
     res = dict(questions=len(keys), versions={})
     if keys:
         pick = lambda c, i: {k: got[c][k][i] for k in keys}
-        for c in (WHOLE, *READ, SMALL, PLAIN):
+        for c in (WHOLE, *READ, SMALL, PLAIN, *more):
             v = {m: round(sum(pick(c, i).values()) / len(keys), 4) for i, m in enumerate(MEASURES)} | dict(tokens=round(sum(pick(c, 3).values()) / len(keys)))
             if c != WHOLE and len(keys) > 1:
                 v |= {f"{m}_minus_whole": paired(pick(c, i), pick(WHOLE, i)) for i, m in enumerate(MEASURES)}
             res["versions"][c] = v
+        compare_more(res, pick, more, len(keys))
     (U.OUT / "PARTS_LME.json").write_text(json.dumps(res, indent=1) + "\n")
     iv = lambda t: f"{100 * t['diff']:+.1f} [{100 * t['ci95'][0]:+.1f}, {100 * t['ci95'][1]:+.1f}]" if t and t["ci95"] else "—"
     md = ["# ICE's parts on LongMemEval-S: evidence found", "",
@@ -199,6 +207,7 @@ def report():
           "| version | evidence found (%) | in ten pieces (%) | in 2,000 tokens (%) | memory tokens | found, minus whole ICE | ten pieces, minus whole ICE | 2,000 tokens, minus whole ICE |", "|" + "---|" * 8]
     md += [f"| {NAMES[c]} | {100 * v['found']:.1f} | {100 * v['top10']:.1f} | {100 * v['first2k']:.1f} | {v['tokens']:,} | "
            + " | ".join(iv(v.get(f"{m}_minus_whole")) for m in MEASURES) + " |" for c, v in res["versions"].items()] + [""]
+    md += more_md(res, iv)
     (U.OUT / "PARTS_LME.md").write_text("\n".join(md))
     print("\n".join(md))
 
@@ -209,11 +218,13 @@ def main():
     p.add_argument("--database")
     p.add_argument("--questions", nargs="*")
     p.add_argument("--report", action="store_true")
+    p.add_argument("--more", action="store_true", help="read the versions added after paper 2's first review (MORE)")
     args = p.parse_args()
+    conds = MORE if args.more else READ
     if args.what == "read":
-        read(args.questions)
+        read(args.questions, conds)
     elif args.what == "child":
-        return child(args.database, args.questions)
+        return child(args.database, args.questions, conds)
     if args.report:
         report()
 

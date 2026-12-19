@@ -156,11 +156,14 @@ def score():
     todo = [(k, v) for k, v in pairs.items() if k not in cache]
     print(f"{len(pairs)} pairs, {len(pairs) - len(todo)} scored, {len(todo)} to score", flush=True)
     DIR.mkdir(parents=True, exist_ok=True)
+    progress = lambda n: (DIR / "progress.json").write_text(json.dumps(dict(total=len(pairs), done=n)))   # the runner's meter
+    progress(len(pairs) - len(todo))
     for i in range(0, len(todo), BATCH):
         chunk = todo[i:i + BATCH]
         for (k, _), sc in zip(chunk, score_pairs([v for _, v in chunk], device="cuda")):
             cache[k] = round(sc["entailment"], 5)
         CACHE.write_text(json.dumps(cache))
+        progress(len(pairs) - len(todo) + i + len(chunk))
         print(f"scored {len(pairs) - len(todo) + i + len(chunk)} / {len(pairs)}", flush=True)
 
 
