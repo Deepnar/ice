@@ -9789,6 +9789,8 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `prs-video-steps-add2rerank-p` | 1.0e-4 | PARTS_REAL.VIDEO.steps.add_2_rerank.p |
 | `prs-fetchcheck-identical` | 18 | PARTS_REAL.fetch_check.identical |
 | `prs-fetchcheck-compared` | 18 | PARTS_REAL.fetch_check.compared |
+| `prs-switchedoff-empty` | 49 | PARTS_REAL.switched_off.empty |
+| `prs-switchedoff-read` | 380 | PARTS_REAL.switched_off.read |
 | `plm-questions` | 95 | PARTS_LME.questions |
 | `plm-versions-full-found` | 90.9 | PARTS_LME.versions.full.found |
 | `plm-versions-full-top10` | 85.5 | PARTS_LME.versions.full.top10 |
@@ -10921,6 +10923,8 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `plc-temporalquestions-steps-add2rerank-p` | 1 | PARTS_LOCOMO.temporal questions.steps.add_2_rerank.p |
 | `plc-fetchcheck-identical` | 30 | PARTS_LOCOMO.fetch_check.identical |
 | `plc-fetchcheck-compared` | 30 | PARTS_LOCOMO.fetch_check.compared |
+| `plc-switchedoff-empty` | 696 | PARTS_LOCOMO.switched_off.empty |
+| `plc-switchedoff-read` | 1,532 | PARTS_LOCOMO.switched_off.read |
 | `sa-sixpeople-ice-questions` | 1,236 | SYSTEMS_AUDIT.six people.ICE.questions |
 | `sa-sixpeople-ice-graded` | 1,233 | SYSTEMS_AUDIT.six people.ICE.graded |
 | `sa-sixpeople-ice-returned` | 82.1 | SYSTEMS_AUDIT.six people.ICE.returned |
@@ -11612,6 +11616,27 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-19, commit 
 | `sa-locomo-graphiti-bytype-temporal` | 81.5 | SYSTEMS_AUDIT.LoCoMo.Graphiti.by_type.temporal |
 | `sa-locomo-graphiti-bytype-temporal-ci` | [77.4, 85.7] | SYSTEMS_AUDIT.LoCoMo.Graphiti.by_type.temporal |
 | `sa-locomo-graphiti-bytype-temporal-n` | 314 | SYSTEMS_AUDIT.LoCoMo.Graphiti.by_type.temporal.n |
+| `nw-questions` | 512 | WITHOUT_WORLD.questions |
+| `nw-ownbudget-ice` | 60.4 | WITHOUT_WORLD.own_budget.ice |
+| `nw-ownbudget-vector` | 47.5 | WITHOUT_WORLD.own_budget.vector |
+| `nw-ownbudget-long` | 52.5 | WITHOUT_WORLD.own_budget.long |
+| `nw-ownbudget-vectorgap-diff` | +12.8 | WITHOUT_WORLD.own_budget.vector_gap |
+| `nw-ownbudget-vectorgap-ci` | [+6.5, +19.6] | WITHOUT_WORLD.own_budget.vector_gap |
+| `nw-ownbudget-vectorgap-pairs` | 509 | WITHOUT_WORLD.own_budget.vector_gap.pairs |
+| `nw-ownbudget-vectorgap-families` | 170 | WITHOUT_WORLD.own_budget.vector_gap.families |
+| `nw-ownbudget-vectorgap-p` | 2.0e-4 | WITHOUT_WORLD.own_budget.vector_gap.p |
+| `nw-ownbudget-longgap-diff` | +8.1 | WITHOUT_WORLD.own_budget.long_gap |
+| `nw-ownbudget-longgap-ci` | [+1.5, +13.9] | WITHOUT_WORLD.own_budget.long_gap |
+| `nw-ownbudget-longgap-pairs` | 507 | WITHOUT_WORLD.own_budget.long_gap.pairs |
+| `nw-ownbudget-longgap-families` | 170 | WITHOUT_WORLD.own_budget.long_gap.families |
+| `nw-ownbudget-longgap-p` | 0.011 | WITHOUT_WORLD.own_budget.long_gap.p |
+| `nw-twok-diff` | +25.7 | WITHOUT_WORLD.two_k |
+| `nw-twok-ci` | [+17.8, +34.1] | WITHOUT_WORLD.two_k |
+| `nw-twok-asks` | 226 | WITHOUT_WORLD.two_k.asks |
+| `nw-twok-questions` | 170 | WITHOUT_WORLD.two_k.questions |
+| `nw-twok-p` | 1.0e-4 | WITHOUT_WORLD.two_k.p |
+| `nw-twok-ice` | 51.3 | WITHOUT_WORLD.two_k.ice |
+| `nw-twok-vector` | 25.7 | WITHOUT_WORLD.two_k.vector |
 | `op-mem0-base` | 66.88 | published (CITATIONS_VERIFIED, read 2026-12-19) |
 | `op-mem0-graph` | 68.44 | published (CITATIONS_VERIFIED, read 2026-12-19) |
 | `op-mem0-base-tok` | 1,764 | published (CITATIONS_VERIFIED, read 2026-12-19) |

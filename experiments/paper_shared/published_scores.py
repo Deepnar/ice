@@ -172,7 +172,7 @@ def own_parts(n):
         n.put(f"op-{k}", v, "published (CITATIONS_VERIFIED, read 2026-12-19)", plain=v.replace("{,}", ",").replace("$-$", "-"))
 
 
-FLAT = (("SEARCH_UNIT.json", "su"), ("PARTS_REAL.json", "prs"), ("PARTS_LME.json", "plm"), ("PARTS_LOCOMO.json", "plc"), ("SYSTEMS_AUDIT.json", "sa"))
+FLAT = (("SEARCH_UNIT.json", "su"), ("PARTS_REAL.json", "prs"), ("PARTS_LME.json", "plm"), ("PARTS_LOCOMO.json", "plc"), ("SYSTEMS_AUDIT.json", "sa"), ("WITHOUT_WORLD.json", "nw"))
 
 
 def flat(n, key, x, src):
