@@ -10330,6 +10330,11 @@ ICE 2K 92.0 / 58.6, A-Mem 77.1 / 31.3, Mem0 85.6 / 35.1, Graphiti 67.1 / 28.2.
   first look (words) is replaced by these rows.
 - **Limits:** found is not right; session is coarse (Mem0 and Graphiti cannot be traced to the turn); the three return their search's
   first ten; one shared local model wrote every memory; exploratory.
+- **Added the same day: where the evidence session sits, and by question type** (same 1,492 questions). Every evidence session within
+  the first 1 / 3 / 5 / 10 pieces: ICE 63.2 / 78.3 / 82.5 / 87.1; ICE 2K 62.3 / 78.0 / 82.4 / 86.8; vector 47.2 / 65.1 / 69.8 / 78.8;
+  A-Mem 40.6 / 51.8 / 57.3 / 68.4 (its notes, in its order); Mem0 41.0 / 56.6 / 62.9 / 69.6; Graphiti 40.1 / 58.1 / 63.7 / 71.0. By type,
+  multi-hop (263) is where the three lose most: ICE 2K 68.8, A-Mem 57.4, Mem0 46.8, Graphiti 36.9 (single-hop, 833: 97.0 / 89.7 /
+  85.6 / 79.6). These measure only what was returned, so they are the same in every LoCoMo answer setup.
 
 ## 2026-12-18 — ICE's simpler versions on the six people: evidence found (v3, Added; run 21)
 

@@ -156,6 +156,7 @@ def analyse(hs):
 
 
 LOCOMO = ("conv-26", "conv-30", "conv-41", "conv-42", "conv-43", "conv-44", "conv-47", "conv-48", "conv-49", "conv-50")
+KS = (1, 3, 5, 10)
 LOCOMO_COND = {"ICE": "full_default", "ICE 2K": "full_b2000", "vector": "bare_vector", "A-Mem": "amem", "Mem0": "mem0", "Graphiti": "graphiti"}
 STOP = set("a an the of to in on at for and or is was were are be by with her his their she he they it its that this from as had has have not no yes".split())
 
@@ -215,8 +216,10 @@ def locomo_conv(conv):
             if st is None:
                 return None
             sel = st.get("selected") or []
-            turns = set().union(*[R.source_turns(p) for p in sel]) if sel else set()
-            return turns, {session[t] for t in turns if t in session}, " \n ".join(p.get("text") or "" for p in sel)
+            per = [R.source_turns(p) for p in sel]
+            turns = set().union(*per) if sel else set()
+            return turns, {session[t] for t in turns if t in session}, " \n ".join(p.get("text") or "" for p in sel), \
+                [{session[t] for t in x if t in session} for x in per]
         st = unit(F / f"local-baseline-{LOCOMO_COND[system]}-LOCOMO-{conv}", LOCOMO_COND[system], a)
         if st is None:
             return None
@@ -224,17 +227,21 @@ def locomo_conv(conv):
         text = " \n ".join(mem)
         if system == "A-Mem":
             notes = [x for m in mem for x in re.split(r"talk start time:", m) if x.strip()]
-            turns = set()
+            turns, order = set(), []                   # A-Mem returns its notes as one text, in its search order: each note is a piece
             for x in notes:
                 body = B.words(x.split("memory content:", 1)[-1].split("memory context:", 1)[0])
-                turns |= {t for msg, t in said.items() if msg and msg in body}
-            return turns, {session[t] for t in turns}, text
-        sess = set()
+                here = {t for msg, t in said.items() if msg and msg in body}
+                turns |= here
+                order.append({session[t] for t in here})
+            return turns, {session[t] for t in turns}, text, order
+        sess, order = set(), []
         for m in mem:
             core = re.sub(r" \((from|valid from|no longer valid from) [0-9-]+\)", "", m)
             core = core.split(": ", 1)[1] if system == "Mem0" and ": " in core else core
-            sess |= stores[system].get(B.words(core), set())
-        return None, sess, text
+            here = stores[system].get(B.words(core), set())
+            sess |= here
+            order.append(here)
+        return None, sess, text, order
 
     asks = sorted(a for a, o in occ.items() if str(o.get("expected_abstention")) != "True" and R.cited(o))
     rng, out = random.Random(1), []
@@ -248,10 +255,12 @@ def locomo_conv(conv):
             got, right = pieces(s, a), grades.get((LOCOMO_COND[s], a))
             if got is None or right is None or not key:
                 break
-            turns, sess, text = got
+            turns, sess, text, order = got
             words = key_words(text)
-            row[s] = ({session[t] for t in ev} <= sess, None if turns is None else ev <= turns,
-                      key <= words, (other <= words) if other else None, right, other_sess <= sess)
+            need = {session[t] for t in ev}
+            at = tuple(need <= set().union(set(), *order[:k]) for k in KS)
+            row[s] = (need <= sess, None if turns is None else ev <= turns,
+                      key <= words, (other <= words) if other else None, right, other_sess <= sess, at, o.get("type"))
         else:
             out.append((a, row))
     return out
@@ -268,7 +277,10 @@ def locomo():
         res[s] = dict(session=share(col(0), "s"), session_chance=share(col(5), "sc"), turn=share(col(1), "t"), words=share(col(2), "w"), chance=share(col(3), "c"),
                       right=share(col(4), "r"),
                       right_if_session=share([(fam(k), float(r[s][4])) for k, r in every if r[s][0]], "rs"),
-                      right_if_not=share([(fam(k), float(r[s][4])) for k, r in every if not r[s][0]], "rn"))
+                      right_if_not=share([(fam(k), float(r[s][4])) for k, r in every if not r[s][0]], "rn"),
+                      at_k={k: share([(fam(x), float(r[s][6][i])) for x, r in every], f"k{k}") for i, k in enumerate(KS)},
+                      by_type={t: share([(fam(x), float(r[s][0])) for x, r in every if r[s][7] == t], f"t{t}")
+                               for t in sorted({r[s][7] for _, r in every} - {None})})
     return res
 
 
@@ -310,6 +322,16 @@ def markdown(res):
             v = loc[s]
             lines.append(f"| {s} | {pct(v['session'])} | {pct(v['session_chance'])} | {pct(v['turn']) if v['turn'] else 'not traceable'} | {pct(v['words'])} | {pct(v['chance'])} | "
                          f"{pct(v['right'])} | {pct(v['right_if_session'])} | {pct(v['right_if_not'])} |")
+        lines.append("")
+        lines += ["### Where the evidence session sits: every evidence session within the first k pieces returned", "",
+                  "| system | " + " | ".join(f"first {k}" for k in KS) + " |", "|---|" + "---|" * len(KS)]
+        lines += [f"| {s} | " + " | ".join(pct(loc[s]['at_k'][k]) for k in KS) + " |" for s in LOCOMO_COND]
+        lines += ["", "Pieces in each system's own order (ICE and vector: as selected; Mem0, Graphiti: their search's; A-Mem: its notes, the ten found and then their links)."]
+        types = sorted(loc["ICE"]["by_type"])
+        lines += ["", "### Every evidence session returned, by LoCoMo's question type (as the export names its categories)", "",
+                  "| system | " + " | ".join(f"{t} ({loc['ICE']['by_type'][t]['n'] if 'n' in loc['ICE']['by_type'][t] else ''})" for t in types) + " |",
+                  "|---|" + "---|" * len(types)]
+        lines += [f"| {s} | " + " | ".join(pct(loc[s]['by_type'][t]) for t in types) + " |" for s in LOCOMO_COND]
         lines.append("")
     return "\n".join(lines)
 
