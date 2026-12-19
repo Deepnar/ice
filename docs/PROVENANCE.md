@@ -10336,6 +10336,15 @@ ICE 2K 92.0 / 58.6, A-Mem 77.1 / 31.3, Mem0 85.6 / 35.1, Graphiti 67.1 / 28.2.
   multi-hop (263) is where the three lose most: ICE 2K 68.8, A-Mem 57.4, Mem0 46.8, Graphiti 36.9 (single-hop, 833: 97.0 / 89.7 /
   85.6 / 79.6). These measure only what was returned, so they are the same in every LoCoMo answer setup.
 
+## 2026-12-19 — After paper 2's first review: without WORLD, budget curves, exact empties (v3, exploratory; no model)
+Saved grades and prompts only.
+- `without_world.py` -> results/WITHOUT_WORLD.json: the author's four histories without WORLD: ICE minus vector +12.8 [+6.5, +19.6]
+  (512 questions; with WORLD +11.9), at 2K +25.7 [+17.8, +34.1] (with WORLD +20.2). Development reading of WORLD does not inflate the lead.
+- parts_real / parts_locomo `curve`: found in the first 500-16,000 tokens (ICE's greedy packing on each version's order). Six people:
+  whole ICE 23.8 / 35.9 at 500 / 1,000 against meaning + keywords, reranked 16.3 / 29.1; within two points from 4,000. LoCoMo: level at
+  every size; plain vector passes both above 4,000; ICE with a real 2K budget = its full prompt cut at 2K (86.4).
+- `switched_off`: reranker-off empties 49 of 380 (six people), 696 of 1,532 (LoCoMo).
+
 ## 2026-12-19 — CORRECTION: "meaning alone" was reranked (v3; TRAPS 185)
 The build-up's first version `warm_vector` (run 21, run 22, the S9 parts test, and Z2's development build-up) is ICE's meaning search
 ORDERED BY THE RERANKING MODEL (arm `vector_only`: other legs off, reranker on; saved units carry reranker scores). Its next step
