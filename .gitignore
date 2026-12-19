@@ -5,6 +5,7 @@ __pycache__/
 .env
 .env.openai
 .env.meta
+.env.openrouter
 *.egg-info/
 dist/
 build/

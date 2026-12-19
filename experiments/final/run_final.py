@@ -805,6 +805,39 @@ def review1_stages():
     return meaning + [PartsMoreLme(), MeaningKept()] + addone
 
 
+def cheap_test_stages():
+    """Which cheap OpenRouter model answers and which judges (maintainer, 2026-12-20; docs/DEFERRED_RUNS.md): 100 of the six people's
+    asks with ICE's and vector search's FINAL prompts, answered by each candidate (capped spend, experiments/z2/openrouter_route.py) and
+    graded with Muse 1.2's answers by gpt56terra (free); then judge test round 3 on the human verdicts without the author's
+    (experiments/final/cheap_test.py, mini_judge.py 3). Run with ICE_OPENAI_PAID_USD=0 and ICE_OPENROUTER_CAP_USD set."""
+    from experiments.final import cheap_test as C
+    from experiments.final import mini_judge as MJ
+    plan = Once("cheap-plan", "cheap test: 100 six-people asks, ICE + vector prompts copied (local)", [C.PLAN],
+                lambda: subprocess.run([sys.executable, "experiments/final/cheap_test.py", "plan"], cwd=ROOT, check=True))
+    refs = lambda h: dict(questions=["--occurrences", str(Z._rel(ROOT / f"logs/final-fourpoint/{h}/occurrences-union.json"))],
+                          ledger=["--ledger", f"logs/final-questions/{h}/ledger.json"])
+    share = {h: C.N // len(C.SIX) + (i < C.N % len(C.SIX)) for i, h in enumerate(C.SIX)}
+    out = [plan]
+    for role in C.ROLES:
+        answers = [Z.Answers(h, key=f"cheap-answers-{role}-{h}", title=f"cheap test {role} answers {h}", units_key=f"cheap-units-{h}",
+                             needs=("cheap-plan",), planned=2 * share[h], answerer=role, conditions=C.CONDITIONS) for h in C.SIX]
+        out.append(Group(f"cheap-answer-{role}", f"cheap test: {role} answers 200 prompts (OpenRouter, capped)", answers, "answers",
+                         needs=("cheap-plan",)))
+    for who in ("muse", *C.ROLES):
+        grades = [grade_stage(h, judge="gpt56terra", units=f"cheap-units-{h}",
+                              answers_dir=f"cloud-answers-real-{h}" if who == "muse" else f"cheap-answers-{who}-{h}",
+                              key=f"grade-cheap-{who}-{h}", verdicts_only=True, replay=False, refs=refs(h),
+                              needs=("cheap-plan",) if who == "muse" else (f"cheap-answers-{who}-{h}",)) for h in C.SIX]
+        out.append(Group(f"cheap-grade-{who}", f"cheap test: {who}'s answers graded by gpt56terra (OpenAI, free)", grades, "calls",
+                         needs=("cheap-plan",) if who == "muse" else (f"cheap-answer-{who}",)))
+    judge = Once("cheap-judge", "cheap test: the three as judges on the human verdicts, author's left out (OpenRouter + free)",
+                 [MJ.CHEAP_RESULT], lambda: subprocess.run([sys.executable, "experiments/final/mini_judge.py", "3"], cwd=ROOT, check=True))
+    report = Once("cheap-report", "cheap test: report (local)", [C.OUT.with_suffix(".md")],
+                  lambda: subprocess.run([sys.executable, "experiments/final/cheap_test.py", "report"], cwd=ROOT, check=True))
+    report.needs = tuple(f"cheap-grade-{w}" for w in ("muse", *C.ROLES))
+    return out + [judge, report]
+
+
 def second_model_stages():
     """Revisions 41 to 43: ICE and vector search on all 19 LSREP histories, every answer graded right or wrong by the one small OpenAI
     judge the human test chose (MINI_JUDGE.json). Saved answers only: Qwen3.6's first (P20), then Muse 1.2's under the same judge. Run with
@@ -2487,6 +2520,7 @@ def final_stages(limit=None):
             + parts_locomo_stages()               # the same on the ten LoCoMo conversations, evidence only (2026-12-19)
             + parts_fix_stages()[6:]              # and LoCoMo's always-fetched reads, after its parts reads
             + review1_stages()                    # paper 2's first review: meaning without reranker, paraphrase, one part added (2026-12-19)
+            + cheap_test_stages()                 # the deferred runs' cheap answerer and judge test (2026-12-20)
             + second_model_stages()               # revisions 41-43: two answering models under one judge (2026-12-16)
             + p20_grade_stages()                  # P20's too-long prompts again (local), then its grades (cloud, LATER)
             + [ThermalCheck(m) for m in ("runmode", "everyday")])   # the laptop heat check (2026-12-13)

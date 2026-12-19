@@ -19,6 +19,11 @@ from experiments.final import human_sample as H  # noqa: E402
 from experiments.z2 import grade as G  # noqa: E402
 
 ROUNDS = {1: ("gpt4omini-json", "gpt41mini-json"), 2: ("gpt54mini", "gpt56luna", "gpt56terra")}
+# Round 3 (maintainer, 2026-12-20; docs/DEFERRED_RUNS.md): the cheap OpenRouter candidates, beside gpt56terra (its verdicts are already
+# saved: no new call). The author's answers are left out (private text never goes to a new provider without a yes), so round 3 is
+# written to its own file and never changes `chosen` above.
+ROUNDS[3] = ("or-qwen37flash", "or-hy4flash", "or-qwen4a3b", "gpt56terra")
+CHEAP_RESULT = ROOT / "experiments/final/results/MINI_JUDGE_CHEAP.json"
 MARGIN = 0.05                                     # at most this far below Muse 1.3's agreement with the people
 OUT = H.FINAL / "mini-judge-test"
 RESULT = ROOT / "experiments/final/results/MINI_JUDGE.json"
@@ -119,6 +124,8 @@ def main(number):
     os.environ.setdefault("ICE_OPENAI_PAID_USD", "0")          # free allowance only, and stop rather than wait
     os.environ.setdefault("ICE_OPENAI_STOP_AT_CAP", "1")
     rows = sample()
+    if number == 3:
+        rows = [r for r in rows if r[0] not in H.PRIVATE]
     by_role, pending = {}, 0
     for role in ROUNDS[number]:
         by_role[role], p = judge(role, rows)
@@ -127,6 +134,12 @@ def main(number):
     print(json.dumps(res, indent=1))
     if pending:
         return 3
+    if number == 3:
+        muse = {(h, k): m for h, k, _, m, _ in rows}
+        CHEAP_RESULT.write_text(json.dumps(dict(sample=len(rows), note="synthetic + six people only (the author's left out)",
+                                                margin_points=100 * MARGIN, round=res,
+                                                muse=report(rows, {"muse": muse})["judges"]["muse"]), indent=1) + "\n")
+        return 0
     saved = json.loads(RESULT.read_text()) if RESULT.exists() else {}
     rounds = {**saved.get("rounds", {}), str(number): res}
     muse = {(h, k): m for h, k, _, m, _ in rows}

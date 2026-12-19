@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from experiments.lme.cloud_provider import PROFILES, ProviderProfile
-from experiments.z2 import meta_route
+from experiments.z2 import meta_route, openrouter_route
 
 
 def _go(name, model):
@@ -107,6 +107,8 @@ def profile(role):
                                base_url=os.environ.get("OLLAMA_OPENAI_BASE", "http://localhost:11434/v1"))
     if role in meta_route.MODELS and meta_route.on():      # ICE_MUSE_ROUTE=meta: the same model, from Meta directly
         return meta_route.profile(role)
+    if role in openrouter_route.MODELS:                    # the deferred runs' cheap candidates (DEFERRED_RUNS.md), capped
+        return openrouter_route.profile(role)
     return Z2_PROFILES[role]
 
 
@@ -476,6 +478,8 @@ def generator(role):
     load_selected_env()
     if role in meta_route.MODELS and meta_route.on():
         gen = meta_route.generator(role)
+    elif role in openrouter_route.MODELS:
+        gen = openrouter_route.generator(role)
     elif profile(role).api_key_env == "PROBE_API_KEY":
         gen = _Pooled(role, key_pool(), lambda key: _text_generator(role, key))
     else:
@@ -489,7 +493,9 @@ def generator(role):
 def metadata(role):
     """Public identity of a role's calls, including any fixed request fields."""
     meta = dict(profile(role).metadata())
-    if _thinking_off(role):
+    if role in openrouter_route.MODELS:
+        meta["extra_body"] = openrouter_route.extra_body(role)
+    elif _thinking_off(role):
         meta["extra_body"] = WRITER_EXTRA_BODY
     elif role in SPEAKERS:
         meta["extra_body"] = SPEAKER_EXTRA_BODY
