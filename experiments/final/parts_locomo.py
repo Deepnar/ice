@@ -34,7 +34,7 @@ from experiments.final import evidence_found as E  # noqa: E402
 from experiments.final import retrieval_at_k as R  # noqa: E402
 from experiments.final import union as U  # noqa: E402
 from experiments.final.parts import paired  # noqa: E402
-from experiments.final.parts_real import FIX, VERSIONS, first_tokens, fix_check, fixed_unit, unit, write_fix_asks  # noqa: E402
+from experiments.final.parts_real import FIX, VERSIONS, first_tokens, fix_check, fixed_unit, switched_off_empty, unit, write_fix_asks  # noqa: E402
 
 CONVERSATIONS = ("conv-26", "conv-30", "conv-41", "conv-42", "conv-43", "conv-44", "conv-47", "conv-48", "conv-49", "conv-50")
 MEASURES = ("found", "top10", "first2k")
@@ -130,11 +130,13 @@ def report():
         cell["steps"] = {b: paired(pick(b, 0), pick(a, 0)) for a, b in zip(VERSIONS[:3], VERSIONS[1:3])}
     checks = [fix_check(out_dir(c), questions(c)) for c in done]
     res["fetch_check"] = dict(identical=sum(c[0] for c in checks), compared=sum(c[1] for c in checks))
+    empty = [switched_off_empty(out_dir(c), questions(c)) for c in done]
+    res["switched_off"] = dict(empty=sum(e[0] for e in empty), read=sum(e[1] for e in empty))
     (U.OUT / "PARTS_LOCOMO.json").write_text(json.dumps(res, indent=1) + "\n")
     iv = lambda t: f"{100 * t['diff']:+.1f} [{100 * t['ci95'][0]:+.1f}, {100 * t['ci95'][1]:+.1f}]" if t and t["ci95"] else "—"
     md = ["# ICE's parts on LoCoMo: evidence found", "",
           "Written by `experiments/final/parts_locomo.py --report`; do not edit by hand. Evidence found only: nothing answered. Every LoCoMo question with evidence, once.", ""]
-    fc = res.pop("fetch_check")
+    fc, so = res.pop("fetch_check"), res.pop("switched_off")
     md += [f"Memory always fetched, where ICE fetched it anyway: {fc['identical']} of {fc['compared']} reads identical to ICE without its reranker.", ""]
     for name, cell in res.items():
         md += [f"## {name} ({cell['questions']} questions)", "", "| version | evidence found (%) | in ten pieces (%) | in 2,000 tokens (%) | memory tokens | found, minus whole ICE | ten pieces, minus whole ICE | 2,000 tokens, minus whole ICE |", "|" + "---|" * 8]

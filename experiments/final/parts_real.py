@@ -70,6 +70,12 @@ def selected(path):
     return json.loads(path.read_text())["stage"].get("selected") or []
 
 
+def switched_off_empty(folder, asks):
+    """(questions the reranker-off version returned nothing on, questions it read): TRAPS 183's held-back rescue."""
+    read = [p for a in asks if (p := unit(folder, LOO, a["id"]))]
+    return sum(not selected(p) for p in read), len(read)
+
+
 def fix_questions(asks, folder):
     """The asks live_loo_rerank returned nothing on, and the first CHECKS it returned something on."""
     empty = [a for a in asks if (p := unit(folder, LOO, a["id"])) and not selected(p)]
@@ -169,10 +175,12 @@ def report():
         cell["steps"] = {b: paired(pick(b, 0), pick(a, 0)) for a, b in zip(VERSIONS[:3], VERSIONS[1:3])}
     checks = [fix_check(out_dir(h), questions(h)) for h in done]
     res["fetch_check"] = dict(identical=sum(c[0] for c in checks), compared=sum(c[1] for c in checks))
+    empty = [switched_off_empty(out_dir(h), questions(h)) for h in done]
+    res["switched_off"] = dict(empty=sum(e[0] for e in empty), read=sum(e[1] for e in empty))
     (U.OUT / "PARTS_REAL.json").write_text(json.dumps(res, indent=1) + "\n")
     iv = lambda t: f"{100 * t['diff']:+.1f} [{100 * t['ci95'][0]:+.1f}, {100 * t['ci95'][1]:+.1f}]" if t and t["ci95"] else "—"
     md = ["# ICE's parts on the six people: evidence found", "", "Written by `experiments/final/parts_real.py --report`; do not edit by hand. Each question once, at its last point.", ""]
-    fc = res.pop("fetch_check")
+    fc, so = res.pop("fetch_check"), res.pop("switched_off")
     md += [f"Memory always fetched, where ICE fetched it anyway: {fc['identical']} of {fc['compared']} reads identical to ICE without its reranker.", ""]
     for name, cell in res.items():
         md += [f"## {name} ({cell['questions']} questions)", "", "| version | evidence found (%) | in ten pieces (%) | in 2,000 tokens (%) | memory tokens | found, minus whole ICE | ten pieces, minus whole ICE | 2,000 tokens, minus whole ICE |", "|" + "---|" * 8]

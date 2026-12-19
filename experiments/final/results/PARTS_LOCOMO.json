@@ -1294,7 +1294,7 @@
    },
    "live_loo_rerank_fetch": {
     "found": 0.9432,
-    "top10": 0.5188,
+    "top10": 0.5187,
     "first2k": 0.599,
     "tokens": 16891,
     "found_minus_whole": {
@@ -1427,5 +1427,9 @@
  "fetch_check": {
   "identical": 30,
   "compared": 30
+ },
+ "switched_off": {
+  "empty": 696,
+  "read": 1532
  }
 }

@@ -2243,5 +2243,9 @@
  "fetch_check": {
   "identical": 18,
   "compared": 18
+ },
+ "switched_off": {
+  "empty": 49,
+  "read": 380
  }
 }
