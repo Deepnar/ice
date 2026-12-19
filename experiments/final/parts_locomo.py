@@ -34,7 +34,7 @@ from experiments.final import evidence_found as E  # noqa: E402
 from experiments.final import retrieval_at_k as R  # noqa: E402
 from experiments.final import union as U  # noqa: E402
 from experiments.final.parts import paired  # noqa: E402
-from experiments.final.parts_real import FIX, VERSIONS, first_tokens, fix_check, fixed_unit, switched_off_empty, unit, write_fix_asks  # noqa: E402
+from experiments.final.parts_real import CURVE, FIX, VERSIONS, first_tokens, fix_check, fixed_unit, switched_off_empty, unit, write_fix_asks  # noqa: E402
 
 CONVERSATIONS = ("conv-26", "conv-30", "conv-41", "conv-42", "conv-43", "conv-44", "conv-47", "conv-48", "conv-49", "conv-50")
 MEASURES = ("found", "top10", "first2k")
@@ -99,7 +99,8 @@ def rows(conv):
             sel = json.loads(path.read_text())["stage"].get("selected") or []
             s = E.score([R.source_turns(p) for p in sel], ev)
             small = E.score([R.source_turns(p) for p in first_tokens(sel)], ev)
-            row[c] = (s["found"], s["top10"], small["found"], sum(p.get("tokens") or 0 for p in sel))
+            row[c] = (s["found"], s["top10"], small["found"], sum(p.get("tokens") or 0 for p in sel),
+                      *(E.score([R.source_turns(p) for p in first_tokens(sel, b)], ev)["found"] for b in CURVE))
         else:
             kinds[f"{conv}|{ask}"] = occ[ask].get("type")
             for c, v in row.items():
@@ -128,6 +129,9 @@ def report():
                 v |= {f"{m}_minus_whole": paired(pick(c, i), pick(WHOLE, i)) for i, m in enumerate(MEASURES)}
             cell["versions"][c] = v
         cell["steps"] = {b: paired(pick(b, 0), pick(a, 0)) for a, b in zip(VERSIONS[:3], VERSIONS[1:3])}
+    whole = set(merged[WHOLE])
+    res["curve"] = {c: {str(b): round(sum(merged[c][k][4 + j] for k in whole) / len(whole), 4) for j, b in enumerate(CURVE)}
+                    | {"2000": round(sum(merged[c][k][2] for k in whole) / len(whole), 4)} for c in merged}
     checks = [fix_check(out_dir(c), questions(c)) for c in done]
     res["fetch_check"] = dict(identical=sum(c[0] for c in checks), compared=sum(c[1] for c in checks))
     empty = [switched_off_empty(out_dir(c), questions(c)) for c in done]
@@ -136,7 +140,7 @@ def report():
     iv = lambda t: f"{100 * t['diff']:+.1f} [{100 * t['ci95'][0]:+.1f}, {100 * t['ci95'][1]:+.1f}]" if t and t["ci95"] else "—"
     md = ["# ICE's parts on LoCoMo: evidence found", "",
           "Written by `experiments/final/parts_locomo.py --report`; do not edit by hand. Evidence found only: nothing answered. Every LoCoMo question with evidence, once.", ""]
-    fc, so = res.pop("fetch_check"), res.pop("switched_off")
+    fc, so, _ = res.pop("fetch_check"), res.pop("switched_off"), res.pop("curve")
     md += [f"Memory always fetched, where ICE fetched it anyway: {fc['identical']} of {fc['compared']} reads identical to ICE without its reranker.", ""]
     for name, cell in res.items():
         md += [f"## {name} ({cell['questions']} questions)", "", "| version | evidence found (%) | in ten pieces (%) | in 2,000 tokens (%) | memory tokens | found, minus whole ICE | ten pieces, minus whole ICE | 2,000 tokens, minus whole ICE |", "|" + "---|" * 8]
