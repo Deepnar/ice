@@ -61,6 +61,7 @@ def grade_key(who, h):
 
 PLAN20 = RUN / "cheap20-units-plan.json"
 NOTHINK = "or-qwen4a3b-nothink"
+LOW = "or-qwen4a3b-low"
 
 
 def plan20():

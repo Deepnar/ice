@@ -842,9 +842,14 @@ def cheap_test_stages():
     nothink = [Z.Answers(h, key=f"cheap20-answers-{C.NOTHINK}-{h}", title=f"thinking-off check {h}", units_key=f"cheap20-units-{h}",
                          needs=("cheap20-plan",), planned=2 * (4 if h in ("NOVEL", "STORY") else 3), answerer=C.NOTHINK,
                          conditions=C.CONDITIONS) for h in C.SIX]
+    low = [Z.Answers(h, key=f"cheap20-answers-{C.LOW}-{h}", title=f"low-thinking check {h}", units_key=f"cheap20-units-{h}",
+                     needs=("cheap20-plan",), planned=2 * (4 if h in ("NOVEL", "STORY") else 3), answerer=C.LOW,
+                     conditions=C.CONDITIONS) for h in C.SIX]
     return out + [judge, report, plan20,
                   Group("cheap20-answer-nothink", "thinking-off check: Qwen4 35B A3B, thinking off, 40 prompts (OpenRouter, capped)",
-                        nothink, "answers", needs=("cheap20-plan",))]
+                        nothink, "answers", needs=("cheap20-plan",)),
+                  Group("cheap20-answer-low", "low-thinking check: Qwen4 35B A3B, reasoning effort low, 40 prompts (OpenRouter, capped)",
+                        low, "answers", needs=("cheap20-plan",))]
 
 
 def second_model_stages():
