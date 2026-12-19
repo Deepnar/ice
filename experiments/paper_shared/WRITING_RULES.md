@@ -54,6 +54,11 @@ gate" (docs/PUBLISHING.md).
 - **R6 (8, 9, 10) Plain words**: every term defined at first use; no code names in the text
   (`full_default`, `bare_vector` … only in an appendix mapping table); the system introduced in one
   plain paragraph before any result mentions it.
+  **Every part and path of a memory too (maintainer, 2026-12-19):** clusters, keyword and meaning search,
+  the reranker and its candidate pool, fusion, facts, the graph, turn summaries, notes, procedures, the fetch
+  decision, decay, maintenance and the like each get one plain sentence saying what it does, with a small
+  example, where they first appear and again in the terms table; a reader who has never built a memory must
+  be able to follow every row of a parts table.
 - **R7 (11) A motivating example on page 1** — the S4 poet example (synthetic, quotable).
 - **R8 (12) Report, don't argue** — short declarative sentences; numbers carry the claims.
 - **R9 (13) Scope stated in the Introduction as a design fact** — one person's private histories
@@ -64,11 +69,16 @@ gate" (docs/PUBLISHING.md).
 - **R11 (maintainer)** Titles never mention pre-registration; the pre-registration is reported as
   rigour in the method section, not featured.
 - **R12 (9, 13, 14, 15) A cold reader before anyone else** — before arXiv v1, a fresh model with no
-  repository, notes or chat history gets only the compiled PDF and this prompt. Every item it lists is
+  repository, notes or chat history gets only the compiled PDF, the results list (maintainer, 19 Dec: every result table's title, what it measures and its conclusion, no numbers, so a result left out of the paper can be spotted) and this prompt. Every item it lists is
   fixed or answered in the text before a person reads the paper:
 
-  > You are a strict, skeptical reviewer at [venue] seeing this work for the first time. Read ONLY this
-  > PDF. List:
+  > You are a strict, skeptical reviewer at [venue] seeing this work for the first time, and also the authors'
+  > mentor: be as hard on it as a reviewer, but your aim is a better paper, not only a list of faults. With
+  > every criticism, say what you would do instead. The numbered questions below are where to start, not
+  > where to stop: the aim is the best version of this paper, so raise anything that would improve it even
+  > if no question asks for it. Read this PDF and the results list beside it (the title
+  > of every result table the project produced, what it measures and the conclusion it supports; no numbers).
+  > List:
   > 1. every undefined term, abrupt transition, or unexplained number;
   > 2. every paragraph you had to re-read to understand;
   > 3. every contradiction between a claim and a table or figure;
@@ -80,21 +90,30 @@ gate" (docs/PUBLISHING.md).
   >    conclusions follow from the results, and would you frame the contribution differently;
   > 7. anything confusing about what was actually done — data, systems, setup, grading — that would make
   >    you distrust a result;
-  > 8. the top 3 reasons you would reject this paper.
+  > 8. the top 3 reasons you would reject this paper, and for each what would turn it into a reason to accept;
+  > 9. from the results list: which results are missing from the paper and should be in it, where, and why,
+  >    and which in the paper you would take out.
+  > 10. which parts should be expanded (a result in one line that deserves a paragraph, a table or a figure)
+  >     and which shrunk or cut, and why;
+  > 11. anything else, in any form: what you would change if this were your paper.
 
   **Second round (maintainer, 2026-12-16): one fresh model, both papers together, after both are rewritten.** It gets only the two compiled
-  PDFs and the prompt above, asked of each paper, plus:
+  PDFs, the results list and the prompt above, asked of each paper, plus:
 
-  > You have two papers from one project. Paper A asks how good a memory system (ICE) is and why; paper B asks what a memory score measures.
-  > 9. What belongs in the other paper, what is said in both without need, and what is missing from each? Do shared numbers agree?
-  > 10. **What is undersold?** Go through every table and figure, the appendices too, and list each large, real difference the text does not
+  > You have two papers from one project. Paper A asks how much complexity a conversational memory needs, taking one system (ICE) apart;
+  > paper B asks what a memory score measures.
+  > 12. What belongs in the other paper, what is said in both without need, and what is missing from each? Do shared numbers agree?
+  > 13. **What is undersold?** Go through every table and figure, the appendices too, and list each large, real difference the text does not
   >     say, says only in passing, or leaves in an appendix. For each: the table, the two numbers, the interval or n, whether it is firm, why it
   >     matters, and the sentence you would write. Include differences that go against the authors' own system.
-  > 11. Which two results in each paper would you lead with, and are they the ones the abstract leads with?
-  > 12. For every result you call strong, what would have to be wrong for it to disappear?
-  > Do not praise. A result goes under 10 only if its numbers carry it.
+  > 14. Which two results in each paper would you lead with, and are they the ones the abstract leads with?
+  > 15. For every result you call strong, what would have to be wrong for it to disappear?
+  > 16. Every table, figure and number in both papers, and every entry of the results list: which should move, in any direction (from one
+  >     paper to the other, from one paper's appendix to the other's main text or the reverse, between main text and appendix, out of one
+  >     paper into the other, or out of both), and why.
+  > Do not praise. A result goes under 13 only if its numbers carry it.
 
-  Every item of 10 is checked against the results files before a sentence is strengthened.
+  Every item of 13 is checked against the results files before a sentence is strengthened.
 
   The same questions, in plain words, are what researchers are asked for after v1 — framing and
   direction, numbers that look off, what is confusing, missing breakdowns — never "proofreading".
