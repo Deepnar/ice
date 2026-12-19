@@ -5,7 +5,9 @@ The same versions and measures as parts_real.py (the six people), on LoCoMo's sa
   warm_vector     ICE's search by meaning over its own stored exchanges, alone
   add_1_bm25      and search by keywords
   add_2_rerank    and the reranking model: two searches and a reranker. No facts, no fetch rule, no fading, no time search, no standing notes
-  live_loo_rerank the whole system as tested, without its reranking model
+  live_loo_rerank the whole system as tested, without its reranking model (which also loses the rescue of held-back questions, TRAPS #183)
+  live_loo_rerank_fetch  the same with memory always fetched, read only where live_loo_rerank came back empty and on a few others
+                  (parts_real.py's rule; run_final.py stages parts-locomo-fix-<conv>, after parts-locomo-<conv>)
   full_default    the whole system as tested: FINAL's saved LoCoMo reads, not read again
 
 Evidence found only, no model answers or judges: in the whole memory, in its ten best pieces, and in its first 2,000 tokens (the same
@@ -32,13 +34,13 @@ from experiments.final import evidence_found as E  # noqa: E402
 from experiments.final import retrieval_at_k as R  # noqa: E402
 from experiments.final import union as U  # noqa: E402
 from experiments.final.parts import paired  # noqa: E402
-from experiments.final.parts_real import VERSIONS, first_tokens, unit  # noqa: E402
+from experiments.final.parts_real import FIX, VERSIONS, first_tokens, fix_check, fixed_unit, unit, write_fix_asks  # noqa: E402
 
 CONVERSATIONS = ("conv-26", "conv-30", "conv-41", "conv-42", "conv-43", "conv-44", "conv-47", "conv-48", "conv-49", "conv-50")
 MEASURES = ("found", "top10", "first2k")
 WHOLE, SMALL, PLAIN = "full_default", "full_b2000", "bare_vector"
 NAMES = {WHOLE: "ICE, whole", "warm_vector": "meaning alone", "add_1_bm25": "meaning + keywords", "add_2_rerank": "meaning + keywords + reranker",
-         "live_loo_rerank": "ICE without its reranker", SMALL: "ICE, whole, its own 2K reads", PLAIN: "plain vector search (messages, undated)"}
+         "live_loo_rerank": "ICE without its reranker (and so without its rescue)", FIX: "ICE without its reranker, memory always fetched", SMALL: "ICE, whole, its own 2K reads", PLAIN: "plain vector search (messages, undated)"}
 SAVED = (WHOLE, SMALL, PLAIN)
 
 
@@ -70,6 +72,14 @@ def questions(conv):
     return [a for a in asks if a["kind"] == "question" and a["id"] in occ and not abstains(occ[a["id"]]) and R.cited(occ[a["id"]])]
 
 
+def fix_path(conv):
+    return ROOT / "logs" / "final-locomo" / conv / "asks-parts-fix.json"
+
+
+def write_fix(conv):
+    return write_fix_asks(fix_path(conv), questions(conv), out_dir(conv))
+
+
 def write_asks(conv):
     path = asks_path(conv)
     path.write_text(json.dumps(questions(conv), indent=1, ensure_ascii=False) + "\n")
@@ -82,8 +92,8 @@ def rows(conv):
     for a in questions(conv):
         ask, ev = a["id"], R.cited(occ[a["id"]])
         row = {}
-        for c in (*SAVED, *VERSIONS):
-            path = unit(saved if c in SAVED else out_dir(conv), c, ask)
+        for c in (*SAVED, *VERSIONS, FIX):
+            path = fixed_unit(out_dir(conv), ask) if c == FIX else unit(saved if c in SAVED else out_dir(conv), c, ask)
             if path is None:
                 break
             sel = json.loads(path.read_text())["stage"].get("selected") or []
@@ -103,7 +113,7 @@ def report():
         data[conv], k = rows(conv)
         kinds.update(k)
     done = [c for c in CONVERSATIONS if data[c]]
-    merged = {c: {k: v for conv in done for k, v in data[conv][c].items()} for c in (*SAVED, *VERSIONS)}
+    merged = {c: {k: v for conv in done for k, v in data[conv][c].items()} for c in (*SAVED, *VERSIONS, FIX)}
     cuts = {"ten conversations" if len(done) == len(CONVERSATIONS) else "so far: " + ", ".join(done): set(merged[WHOLE])}
     cuts |= {f"{t} questions": {k for k in merged[WHOLE] if kinds[k] == t} for t in sorted({*kinds.values()} - {None})}
     res = {}
@@ -112,16 +122,20 @@ def report():
             continue
         cell = res[name] = dict(questions=len(keys), versions={})
         pick = lambda c, i: {k: merged[c][k][i] for k in keys}
-        for c in (WHOLE, *VERSIONS, SMALL, PLAIN):
+        for c in (WHOLE, *VERSIONS, FIX, SMALL, PLAIN):
             v = {m: round(sum(pick(c, i).values()) / len(keys), 4) for i, m in enumerate(MEASURES)} | dict(tokens=round(sum(pick(c, 3).values()) / len(keys)))
             if c != WHOLE and len(keys) > 1:
                 v |= {f"{m}_minus_whole": paired(pick(c, i), pick(WHOLE, i)) for i, m in enumerate(MEASURES)}
             cell["versions"][c] = v
         cell["steps"] = {b: paired(pick(b, 0), pick(a, 0)) for a, b in zip(VERSIONS[:3], VERSIONS[1:3])}
+    checks = [fix_check(out_dir(c), questions(c)) for c in done]
+    res["fetch_check"] = dict(identical=sum(c[0] for c in checks), compared=sum(c[1] for c in checks))
     (U.OUT / "PARTS_LOCOMO.json").write_text(json.dumps(res, indent=1) + "\n")
     iv = lambda t: f"{100 * t['diff']:+.1f} [{100 * t['ci95'][0]:+.1f}, {100 * t['ci95'][1]:+.1f}]" if t and t["ci95"] else "—"
     md = ["# ICE's parts on LoCoMo: evidence found", "",
           "Written by `experiments/final/parts_locomo.py --report`; do not edit by hand. Evidence found only: nothing answered. Every LoCoMo question with evidence, once.", ""]
+    fc = res.pop("fetch_check")
+    md += [f"Memory always fetched, where ICE fetched it anyway: {fc['identical']} of {fc['compared']} reads identical to ICE without its reranker.", ""]
     for name, cell in res.items():
         md += [f"## {name} ({cell['questions']} questions)", "", "| version | evidence found (%) | in ten pieces (%) | in 2,000 tokens (%) | memory tokens | found, minus whole ICE | ten pieces, minus whole ICE | 2,000 tokens, minus whole ICE |", "|" + "---|" * 8]
         md += [f"| {NAMES[c]} | {100 * v['found']:.1f} | {100 * v['top10']:.1f} | {100 * v['first2k']:.1f} | {v['tokens']:,} | "

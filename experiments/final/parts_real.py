@@ -5,7 +5,9 @@ The parts test of the papers is on one synthetic history (parts.py, S9). Here th
   warm_vector     ICE's search by meaning over its own stored exchanges, alone
   add_1_bm25      and search by keywords
   add_2_rerank    and the reranking model: two searches and a reranker. No facts, no fetch rule, no fading, no time search, no standing notes
-  live_loo_rerank the whole system as tested, without its reranking model
+  live_loo_rerank the whole system as tested, without its reranking model (which also loses the rescue of held-back questions, TRAPS #183)
+  live_loo_rerank_fetch  the same with memory always fetched: the reranker's ranking alone. Read only where live_loo_rerank came back
+                  empty, and on CHECKS others to show it reads the same there (run_final.py stages parts-fix-<h>, 2026-12-19)
   full_default    the whole system as tested: the papers' saved prompts, not read again
 
 Evidence found only, no model answers or judges: in the whole memory, in its ten best pieces, and in its first 2,000 tokens (the same order, the best
@@ -34,9 +36,10 @@ from experiments.final.question_mix import side  # noqa: E402
 PEOPLE = ("NOVEL", "STUDENT", "DEMAND", "STORY", "CIRCUIT", "VIDEO")                # quickest first
 VERSIONS = ("warm_vector", "add_1_bm25", "add_2_rerank", "live_loo_rerank")
 MEASURES = ("found", "top10", "first2k")
+FIX, LOO, CHECKS = "live_loo_rerank_fetch", "live_loo_rerank", 3
 WHOLE, PLAIN = "full_default", "bare_dated"
 NAMES = {WHOLE: "ICE, whole", "warm_vector": "meaning alone", "add_1_bm25": "meaning + keywords", "add_2_rerank": "meaning + keywords + reranker",
-         "live_loo_rerank": "ICE without its reranker", PLAIN: "plain vector search (messages)"}
+         "live_loo_rerank": "ICE without its reranker (and so without its rescue)", FIX: "ICE without its reranker, memory always fetched", PLAIN: "plain vector search (messages)"}
 
 
 def out_dir(h):
@@ -57,6 +60,45 @@ def questions(h):
         if o["family"] not in last or a["checkpoint_turn"] > last[o["family"]]["checkpoint_turn"]:
             last[o["family"]] = a
     return sorted(last.values(), key=lambda a: (a["checkpoint_turn"], a["id"]))
+
+
+def fix_path(h):
+    return U.FP / h / "asks-parts-fix.json"
+
+
+def selected(path):
+    return json.loads(path.read_text())["stage"].get("selected") or []
+
+
+def fix_questions(asks, folder):
+    """The asks live_loo_rerank returned nothing on, and the first CHECKS it returned something on."""
+    empty = [a for a in asks if (p := unit(folder, LOO, a["id"])) and not selected(p)]
+    full = [a for a in asks if (p := unit(folder, LOO, a["id"])) and selected(p)][:CHECKS]
+    return sorted(empty + full, key=lambda a: (a["checkpoint_turn"], a["id"]))
+
+
+def fixed_unit(folder, ask):
+    """live_loo_rerank_fetch's read: its own where it was read, else live_loo_rerank's where that fetched memory (the same read)."""
+    if p := unit(folder, FIX, ask):
+        return p
+    p = unit(folder, LOO, ask)
+    return p if p and selected(p) else None
+
+
+def fix_check(folder, asks):
+    """(identical, compared) over the asks where live_loo_rerank fetched memory and live_loo_rerank_fetch was read too."""
+    same = n = 0
+    for a in asks:
+        f, lo = unit(folder, FIX, a["id"]), unit(folder, LOO, a["id"])
+        if f and lo and selected(lo):
+            n += 1
+            same += [x.get("text") for x in selected(f)] == [x.get("text") for x in selected(lo)]
+    return same, n
+
+
+def write_fix_asks(path, asks, folder):
+    path.write_text(json.dumps(fix_questions(asks, folder), indent=1, ensure_ascii=False) + "\n")
+    return path
 
 
 def write_asks(h):
@@ -82,8 +124,8 @@ def rows(h):
     for a in questions(h):
         ask, ev = a["id"], R.cited(occ[a["id"]])
         row = {}
-        for c in (WHOLE, PLAIN, *VERSIONS):
-            path = unit(real if c in (WHOLE, PLAIN) else out_dir(h), c, ask)
+        for c in (WHOLE, PLAIN, *VERSIONS, FIX):
+            path = fixed_unit(out_dir(h), ask) if c == FIX else unit(real if c in (WHOLE, PLAIN) else out_dir(h), c, ask)
             if path is None:
                 break
             sel = json.loads(path.read_text())["stage"].get("selected") or []
@@ -109,7 +151,7 @@ def report():
         data[h], s = rows(h)
         sides.update(s)
     done = [h for h in PEOPLE if data[h]]
-    merged = {c: {k: v for h in done for k, v in data[h][c].items()} for c in (WHOLE, PLAIN, *VERSIONS)}
+    merged = {c: {k: v for h in done for k, v in data[h][c].items()} for c in (WHOLE, PLAIN, *VERSIONS, FIX)}
     cuts = {"six people" if len(done) == len(PEOPLE) else "so far: " + ", ".join(done): set(merged[WHOLE])}
     cuts |= {f"about the {x}'s words": {k for k in merged[WHOLE] if sides[k] == x} for x in ("user", "assistant")}
     cuts |= {h: set(data[h][WHOLE]) for h in done}
@@ -119,15 +161,19 @@ def report():
             continue
         cell = res[name] = dict(questions=len(keys), versions={})
         pick = lambda c, i: {k: merged[c][k][i] for k in keys}
-        for c in (WHOLE, *VERSIONS, PLAIN):
+        for c in (WHOLE, *VERSIONS, FIX, PLAIN):
             v = {m: round(sum(pick(c, i).values()) / len(keys), 4) for i, m in enumerate(MEASURES)} | dict(tokens=round(sum(pick(c, 3).values()) / len(keys)))
             if c != WHOLE and len(keys) > 1:
                 v |= {f"{m}_minus_whole": paired(pick(c, i), pick(WHOLE, i)) for i, m in enumerate(MEASURES)}
             cell["versions"][c] = v
         cell["steps"] = {b: paired(pick(b, 0), pick(a, 0)) for a, b in zip(VERSIONS[:3], VERSIONS[1:3])}
+    checks = [fix_check(out_dir(h), questions(h)) for h in done]
+    res["fetch_check"] = dict(identical=sum(c[0] for c in checks), compared=sum(c[1] for c in checks))
     (U.OUT / "PARTS_REAL.json").write_text(json.dumps(res, indent=1) + "\n")
     iv = lambda t: f"{100 * t['diff']:+.1f} [{100 * t['ci95'][0]:+.1f}, {100 * t['ci95'][1]:+.1f}]" if t and t["ci95"] else "—"
     md = ["# ICE's parts on the six people: evidence found", "", "Written by `experiments/final/parts_real.py --report`; do not edit by hand. Each question once, at its last point.", ""]
+    fc = res.pop("fetch_check")
+    md += [f"Memory always fetched, where ICE fetched it anyway: {fc['identical']} of {fc['compared']} reads identical to ICE without its reranker.", ""]
     for name, cell in res.items():
         md += [f"## {name} ({cell['questions']} questions)", "", "| version | evidence found (%) | in ten pieces (%) | in 2,000 tokens (%) | memory tokens | found, minus whole ICE | ten pieces, minus whole ICE | 2,000 tokens, minus whole ICE |", "|" + "---|" * 8]
         md += [f"| {NAMES[c]} | {100 * v['found']:.1f} | {100 * v['top10']:.1f} | {100 * v['first2k']:.1f} | {v['tokens']:,} | "

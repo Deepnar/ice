@@ -251,6 +251,12 @@ RETEST_CONDITIONS = {
 # The parts test on real histories (2026-12-17, experiments/final/parts_real.py): the whole system as tested (live decay, as `full_default`),
 # without its reranking model. Read only when named.
 RETEST_CONDITIONS["live_loo_rerank"] = dict(overlay="default", arm="full", subset="questions", settings={"retrieval_rerank_enabled": False})
+# The same with memory always fetched (2026-12-19, TRAPS #183): without the reranker, ICE's rescue of a question its fetch decision
+# held back has no score, so live_loo_rerank also loses the rescue. This one measures the reranker's ranking alone. Where the fetch
+# decision already said yes it reads exactly as live_loo_rerank, so it is read only where live_loo_rerank came back empty (and on a few
+# others, to show that).
+RETEST_CONDITIONS["live_loo_rerank_fetch"] = dict(overlay="default", arm="full", subset="questions", settings={"retrieval_rerank_enabled": False},
+                                                   harness=["always_retrieve"])
 PRESETS["retest_summaries"] = ["retest_cand64", "retest_no_summaries", "retest_original_margin1", "retest_original_margin2",
                                "retest_policy_text", "retest_originals_first"]
 # Z2 R2 follow-up (2026-10-29): at 256 candidates 90.4% of B's cited turns reach the prompt; of the rest

@@ -642,6 +642,72 @@ class PartsLocomoRead(FinalRead):
         return []
 
 
+class PartsFixRead(FinalRead):
+    """ICE without its reranker, memory always fetched, read only where ICE without its reranker returned nothing, and on a few others
+    (parts_real.py FIX; TRAPS #183, 2026-12-19). The questions are chosen when the stage starts, from the finished parts reads."""
+
+    def __init__(self, key, history, asks, folder, write, needs):
+        from experiments.final import parts_real as P
+        super().__init__(history, asks, FinalReplay(history), preset=P.FIX)
+        self.key, self.title, self.needs = key, f"ICE without its reranker, always fetched, {history}", needs
+        self.folder, self.write = folder, write
+
+    def out(self, ctx):
+        return self.folder
+
+    def run(self, ctx):
+        self.write()
+        return super().run(ctx)
+
+    def missing(self, ctx):
+        return []
+
+
+def parts_fix_stages():
+    from experiments.final import parts_locomo as L
+    from experiments.final import parts_real as P
+    six = [PartsFixRead(f"parts-fix-{h}", h, P.fix_path(h), P.out_dir(h),
+                        (lambda h=h: P.write_fix_asks(P.fix_path(h), P.questions(h), P.out_dir(h))), ()) for h in P.PEOPLE]
+    loco = [PartsFixRead(f"parts-locomo-fix-{c}", L.history(c), L.fix_path(c), L.out_dir(c), (lambda c=c: L.write_fix(c)),
+                         (f"parts-locomo-{c}",)) for c in L.CONVERSATIONS]
+    return six + loco
+
+
+class PartsLme(Z.Stage):
+    """ICE's simpler versions on FINAL's kept LongMemEval stores, every question with evidence (parts_lme.py; evidence only, local GPU, 2026-12-19)."""
+
+    def __init__(self):
+        super().__init__(key="parts-lme", title="ICE's parts on LongMemEval, five versions", unit="contexts", estimate=5.0)
+
+    def _questions(self):
+        from experiments.final import parts_lme as P
+        if not hasattr(self, "_qs"):
+            self._qs = P.questions()
+        return self._qs
+
+    def total(self, ctx):
+        from experiments.final import parts_lme as P
+        return len(self._questions()) * len(P.READ)
+
+    def done(self, ctx):
+        from experiments.final import parts_lme as P
+        return sum(P.unit(c, q) is not None for q in self._questions() for c in P.READ)
+
+    def complete(self, ctx):
+        return self.done(ctx) >= self.total(ctx) > 0
+
+    def missing(self, ctx):
+        return []
+
+    def run(self, ctx):
+        log_path = ctx.dir / f"{self.key}.log"
+
+        def attempt():
+            return ctx.run_child([sys.executable, "experiments/final/parts_lme.py", "read"], log_path), Z._tail(log_path)
+
+        return Z.run_with_retries(ctx, self.key, attempt, lambda: self.done(ctx), lambda: self.complete(ctx))
+
+
 def parts_locomo_stages():
     from experiments.final import parts_locomo as P
     return [PartsLocomoRead(c) for c in P.CONVERSATIONS]
@@ -2324,7 +2390,10 @@ def final_stages(limit=None):
             + mini_judge_test_stages()            # revision 41: which mini judge grades P20 (2026-12-16)
             + search_unit_stages()                # reviewers' question: exchanges, windows, a reranker (2026-12-16)
             + parts_real_stages()                 # ICE's simpler versions on the six people, evidence only (2026-12-17)
+            + parts_fix_stages()[:6]              # ICE without its reranker, always fetched, where it returned nothing: six (2026-12-19)
+            + [PartsLme()]                        # ICE's parts on LongMemEval, evidence only (2026-12-19)
             + parts_locomo_stages()               # the same on the ten LoCoMo conversations, evidence only (2026-12-19)
+            + parts_fix_stages()[6:]              # and LoCoMo's always-fetched reads, after its parts reads
             + second_model_stages()               # revisions 41-43: two answering models under one judge (2026-12-16)
             + p20_grade_stages()                  # P20's too-long prompts again (local), then its grades (cloud, LATER)
             + [ThermalCheck(m) for m in ("runmode", "everyday")])   # the laptop heat check (2026-12-13)
