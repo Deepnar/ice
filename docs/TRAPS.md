@@ -3346,3 +3346,14 @@ do not differ firmly inside the window" became a firm 2.4 points for the long pr
 
 **Rule.** Count what was found in the unit the answer needs, and check a coverage measure once by the quoted words themselves.
 
+
+### 183. Switching off one part switched off a second job the same part did
+
+**What happened (2026-12-19).** "ICE without its reranker" (`live_loo_rerank`, run 21, the six people) found 57.0 against whole ICE's 85.5. A trial
+of the same version on LoCoMo returned NOTHING on all three test questions: the fetch decision (B2) said no memory, and the step that brings
+such a question back (`memory_source_rescue`, mode `reranker`) needs the reranker's best score, so with the reranker off it had none and held
+everything back (`source_action: rescue_withheld`). On the six people that happened on 49 of 380 questions (12.9 %); where it returned
+something it found 65.5. So the row measured "no reranking AND no rescue", and was read as the first.
+
+**Rule.** Before naming a version "without X", list every decision X feeds (grep its setting and score), and read a few saved units of the
+version for empty or withheld output before the long run, not after.

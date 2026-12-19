@@ -623,6 +623,30 @@ def parts_real_stages():
     return [PartsRead(h) for h in P.PEOPLE]
 
 
+class PartsLocomoRead(FinalRead):
+    """ICE's simpler versions read one LoCoMo conversation again, every question with evidence (parts_locomo.py; evidence only, local GPU, 2026-12-19)."""
+
+    def __init__(self, conv):
+        from experiments.final import parts_locomo as P
+        super().__init__(P.history(conv), P.asks_path(conv), FinalReplay(P.history(conv)), preset=",".join(P.VERSIONS))
+        self.conv = conv
+        self.key, self.title, self.needs = f"parts-locomo-{conv}", f"ICE's parts on LoCoMo {conv}, four versions", ()   # the stores were made in December
+
+    def run(self, ctx):
+        from experiments.final import parts_locomo as P
+        if not self.asks.exists():
+            P.write_asks(self.conv)
+        return super().run(ctx)
+
+    def missing(self, ctx):
+        return []
+
+
+def parts_locomo_stages():
+    from experiments.final import parts_locomo as P
+    return [PartsLocomoRead(c) for c in P.CONVERSATIONS]
+
+
 def second_model_stages():
     """Revisions 41 to 43: ICE and vector search on all 19 LSREP histories, every answer graded right or wrong by the one small OpenAI
     judge the human test chose (MINI_JUDGE.json). Saved answers only: Qwen3.6's first (P20), then Muse 1.2's under the same judge. Run with
@@ -2300,6 +2324,7 @@ def final_stages(limit=None):
             + mini_judge_test_stages()            # revision 41: which mini judge grades P20 (2026-12-16)
             + search_unit_stages()                # reviewers' question: exchanges, windows, a reranker (2026-12-16)
             + parts_real_stages()                 # ICE's simpler versions on the six people, evidence only (2026-12-17)
+            + parts_locomo_stages()               # the same on the ten LoCoMo conversations, evidence only (2026-12-19)
             + second_model_stages()               # revisions 41-43: two answering models under one judge (2026-12-16)
             + p20_grade_stages()                  # P20's too-long prompts again (local), then its grades (cloud, LATER)
             + [ThermalCheck(m) for m in ("runmode", "everyday")])   # the laptop heat check (2026-12-13)
