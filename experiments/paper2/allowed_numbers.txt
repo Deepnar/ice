@@ -15,3 +15,5 @@
 5.5     # a model name (Claude Haiku 5.5, the second judge)
 14,000  # design constant: where the fetch rule's length term reaches its cap (2,000 + 3 x 4,000 tokens; config ltm_pressure_*)
 6%  # design constant: the classifier output above which the rule fetches once the length term is capped (1/(1+e^2.8) = 5.7%)
+8,000   # a budget of the cut table (tab:curve), a design constant of the analysis
+16,000  # a budget of the cut table (tab:curve), a design constant of the analysis
