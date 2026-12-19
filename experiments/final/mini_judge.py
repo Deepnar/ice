@@ -22,7 +22,7 @@ ROUNDS = {1: ("gpt4omini-json", "gpt41mini-json"), 2: ("gpt54mini", "gpt56luna",
 # Round 3 (maintainer, 2026-12-20; docs/DEFERRED_RUNS.md): the cheap OpenRouter candidates, beside gpt56terra (its verdicts are already
 # saved: no new call). The author's answers are left out (private text never goes to a new provider without a yes), so round 3 is
 # written to its own file and never changes `chosen` above.
-ROUNDS[3] = ("or-qwen37flash", "or-hy4flash", "or-qwen4a3b", "gpt56terra")
+ROUNDS[3] = ("or-qwen37flash", "or-hy4flash", "or-qwen4a3b", "or-glm53flash", "gpt56terra")
 CHEAP_RESULT = ROOT / "experiments/final/results/MINI_JUDGE_CHEAP.json"
 MARGIN = 0.05                                     # at most this far below Muse 1.3's agreement with the people
 OUT = H.FINAL / "mini-judge-test"

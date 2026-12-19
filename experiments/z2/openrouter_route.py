@@ -34,11 +34,13 @@ KEY_NAME = "OPENROUTER_API_KEY"
 ENV_FILE = ROOT / ".env.openrouter"
 LEDGER = ROOT / "logs" / "openrouter-spend.json"
 # role -> OpenRouter model id (the maintainer's screenshots, 20 Dec 2026)
-MODELS = {"or-qwen37flash": "qwen/qwen3.7-flash", "or-hy4flash": "tencent/hy4-flash", "or-qwen4a3b": "qwen/qwen4-35b-a3b"}
-FAMILY = {"or-qwen37flash": "qwen", "or-hy4flash": "tencent", "or-qwen4a3b": "qwen"}
+MODELS = {"or-qwen37flash": "qwen/qwen3.7-flash", "or-hy4flash": "tencent/hy4-flash", "or-qwen4a3b": "qwen/qwen4-35b-a3b",
+          "or-glm53flash": "z-ai/glm-5.3-flash"}   # judge candidate only (maintainer, 20 Dec)
+FAMILY = {"or-qwen37flash": "qwen", "or-hy4flash": "tencent", "or-qwen4a3b": "qwen", "or-glm53flash": "zai"}
 # USD per 1M tokens, (prompt, completion): the dearest provider allowed. Listed 20 Dec: Qwen3.7 Flash 0.03/0.13 (US region
 # 0.0345/0.1495); Hy4 flash 0.035/0.1405 (Fireworks Spot) to 0.07/0.281; Qwen4 35B A3B 0.02-0.06/0.15-0.36 (the 0.12/0.72 "Fast" tier excluded).
-PRICES = {"or-qwen37flash": (0.035, 0.15), "or-hy4flash": (0.07, 0.281), "or-qwen4a3b": (0.06, 0.36)}
+# GLM 5.3 Flash 20 Dec: from 0.042/0.184; Hyperbolic 0.064/0.218, Cohere 0.074/0.24, Pearl 0.07/0.24, Fireworks Spot and KT 0.075/0.25.
+PRICES = {"or-qwen37flash": (0.035, 0.15), "or-hy4flash": (0.07, 0.281), "or-qwen4a3b": (0.06, 0.36), "or-glm53flash": (0.075, 0.25)}
 DEFAULT_CAP, HARD_CAP = 1.5, 22.0  # the maintainer's limit for the deferred runs
 RPM = (30, 240)                     # calls a minute per model: start, most
 WAITS = (5, 10, 20, 40, 60)
