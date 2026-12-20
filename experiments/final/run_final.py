@@ -973,6 +973,61 @@ def verdict_stages():
     return out
 
 
+def floor_assemble(history):
+    """The six people's no-memory floor: the recent turns only, on every question (deferred, maintainer 2026-12-20). The read
+    already holds them (local-read-<h>, recent_only on every ask); real_assemble copied only the controls. Copied, never read again."""
+    run = ROOT / "logs/final-run-main"
+    target, n = run / f"local-read-floor-{history}" / "units" / "recent_only", 0
+    target.mkdir(parents=True, exist_ok=True)
+    for p in sorted((run / f"local-read-{history}" / "units" / "recent_only").glob("*.json")):
+        if json.loads(p.read_text())["ask"].get("kind") == "question":
+            (target / p.name).write_text(p.read_text())
+            n += 1
+    (target.parents[1] / "report.json").write_text(json.dumps(dict(history=history, units=n), indent=1) + "\n")
+
+
+def last_stages():
+    """The last deferred runs on the six people (maintainer 2026-12-20), same reader and judge as verdict_stages, in order of worth:
+    ICE at 2K (rebuilt, ice_2k.py) and dated vector at 2K on every ask, the token-fair pair; the no-memory floor (recent turns only);
+    then the no-memory controls of every system against the same reader's recent-only replies (`--controls-only`; this judge was
+    checked by hand on verdicts, not on this blind comparison)."""
+    run, out = ROOT / "logs/final-run-main", []
+    z4 = os.path.relpath(ROOT / "logs/z4-run-main", run)
+
+    def refs(k):
+        fp = ROOT / f"logs/final-fourpoint/{k}"
+        return dict(questions=["--occurrences", str(Z._rel(fp / "occurrences-union.json"))],
+                    ledger=["--ledger", f"logs/final-questions/{k}/ledger.json", "--changes", f"logs/final-questions/{k}/changes.json"])
+    for k in REAL:
+        units, ans = f"local-read-l2k-{k}", f"dfr-answers-l2k-{k}"
+        out.append(Group(f"last-2k-{k}", f"last 1: ICE 2K + vector 2K, answered and graded right/wrong {k}",
+                         [Once(f"last-units-2k-{k}", f"six people: 2K units assembled {k}", [run / units / "report.json"],
+                               lambda k=k: later_assemble(k, real=True)),
+                          Z.Answers(k, key=ans, title=f"last: ICE 2K + vector 2K answered {k}", units_key=units, needs=(f"last-units-2k-{k}",),
+                                    planned=600, answerer=DEFERRED_READER, conditions=("full_b2000", "bare_dated_b2000")),
+                          grade_stage(k, judge=VERDICT_JUDGE, verdicts_only=True, units=units, answers_dir=ans, key=f"vgrade-l2k-{k}",
+                                      replay=False, needs=(ans,), refs=refs(k))], "calls"))
+    for k in REAL:
+        units, ans = f"local-read-floor-{k}", f"dfr-answers-floor-{k}"
+        out.append(Group(f"last-floor-{k}", f"last 2: no memory (recent turns only), answered and graded right/wrong {k}",
+                         [Once(f"last-units-floor-{k}", f"six people: no-memory units assembled {k}", [run / units / "report.json"],
+                               lambda k=k: floor_assemble(k)),
+                          Z.Answers(k, key=ans, title=f"last: no memory answered {k}", units_key=units, needs=(f"last-units-floor-{k}",),
+                                    planned=300, answerer=DEFERRED_READER, conditions=("recent_only",)),
+                          grade_stage(k, judge=VERDICT_JUDGE, verdicts_only=True, units=units, answers_dir=ans, key=f"vgrade-floor-{k}",
+                                      replay=False, needs=(ans,), refs=refs(k))], "calls"))
+    for k in REAL:
+        base = (f"local-read-real-{k}", f"dfr-answers-real-{k}")
+        folders = [("real", f"local-read-real-{k}", f"dfr-answers-real-{k}"), ("vecctl", f"local-read-dated-ctl-{k}", f"dfr-answers-vecctl-{k}"),
+                   *[(s, f"{z4}/local-z4-wrap-{s}-{k}", f"dfr-answers-{s}-{k}") for s in MEMORY_SYSTEMS],
+                   ("l2k", f"local-read-l2k-{k}", f"dfr-answers-l2k-{k}")]
+        out.append(Group(f"last-controls-{k}", f"last 3: no-memory controls, every system against recent turns only {k}",
+                         [grade_stage(k, judge=VERDICT_JUDGE, controls_only=True, units=u, answers_dir=a, key=f"ctl-{name}-{k}", replay=False,
+                                      needs=(a,), refs=refs(k), baseline=base, exclude=("long_dated",)) for name, u, a in folders],
+                         "calls", needs=(f"last-2k-{k}",)))
+    return out
+
+
 def second_model_stages():
     """Revisions 41 to 43: ICE and vector search on all 19 LSREP histories, every answer graded right or wrong by the one small OpenAI
     judge the human test chose (MINI_JUDGE.json). Saved answers only: Qwen3.6's first (P20), then Muse 1.2's under the same judge. Run with
@@ -2233,13 +2288,13 @@ class SubsetStage(FinalGrade):
 
 
 def grade_stage(history, repeat="", judge="muse", *, units=None, answers_dir=None, key=None, verdicts_only=False,
-                needs=None, replay=True, waits=None, exclude=(), out_key=None, refs=None, baseline=None):
+                needs=None, replay=True, waits=None, exclude=(), out_key=None, refs=None, baseline=None, controls_only=False):
     """grade.py with the references and ledger each kind of history uses; the scoring report
     gets the replay's timings and, for B and S9, the background audit (fidelity)."""
     rel = lambda path: str(Z._rel(path))
     read, ans = units or f"local-read-{history}{repeat}", answers_dir or f"cloud-answers-{history}{repeat}"
     refs = refs or references(history)
-    audited = history in AUDITED and not repeat and not verdicts_only
+    audited = history in AUDITED and not repeat and not verdicts_only and not controls_only
 
     def args(ctx, out):
         extra = (["--replay", rel(ctx.dir / f"local-replay-{history}{repeat}" / "progress.jsonl")] if replay else []) \
@@ -2248,6 +2303,8 @@ def grade_stage(history, repeat="", judge="muse", *, units=None, answers_dir=Non
             extra += ["--audit", rel(ctx.dir / f"audit-{history}" / "bg-audit.json")]
         if verdicts_only:
             extra += ["--verdicts-only"]
+        if controls_only:
+            extra += ["--controls-only"]
         if exclude:
             extra += ["--exclude-conditions", ",".join(exclude)]
         if baseline:                             # (read folder, answers folder): the controls' recent-only replies
@@ -2659,6 +2716,7 @@ def final_stages(limit=None):
             + deferred_stages()                   # the deferred answered runs within the budget (2026-12-20)
             + [s for s in answers_only_stages() if s.key.startswith("ans-")]   # the same, answers only (2026-12-20)
             + verdict_stages()                    # right/wrong grades, GLM low (2026-12-20)
+            + last_stages()                       # the last six-people runs: 2K pair, no-memory floor, controls (2026-12-20)
             + second_model_stages()               # revisions 41-43: two answering models under one judge (2026-12-16)
             + p20_grade_stages()                  # P20's too-long prompts again (local), then its grades (cloud, LATER)
             + [ThermalCheck(m) for m in ("runmode", "everyday")])   # the laptop heat check (2026-12-13)

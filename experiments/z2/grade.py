@@ -684,10 +684,12 @@ def write_meter(out, **update):
 
 def run(history, units, answers, questions, ledger_path, out, *, ask, changes=None, occurrences=None, audit=None,
         replay=None, ranking=True, verdicts_only=False, partial=False, primary=None, exclude=(), baseline=None,
-        plan_only=False):
+        plan_only=False, controls_only=False):
     """Grade one history's answers. FINAL passes ranking=False (pre-registration r2 §4 drops the
     multi-answer ranking); the cross-family judge passes verdicts_only=True (the judge's verdict
-    per answer, nothing else); plan_only=<file> writes the meter's call count there and stops (no judge call)."""
+    per answer, nothing else); controls_only=True runs only the no-memory controls (each condition's control reply vs
+    recent-only's, blind, both orders; Z4 deferred runs: the verdicts were graded apart); plan_only=<file> writes the
+    meter's call count there and stops (no judge call)."""
     from experiments.z2 import bg_audit
     from experiments.z2 import questions as Q
     from experiments.z2.ledger import load_history
@@ -698,12 +700,21 @@ def run(history, units, answers, questions, ledger_path, out, *, ask, changes=No
     plan = planned_calls(contexts + base, dates=dates, share=claim_share(history))
     if verdicts_only:                              # the cross-family judge: its verdicts only
         plan.update(claims=0, rank=0, controls=0, semantic=0, claims_estimated=False)
+    elif controls_only:                            # the controls only: nothing else is asked
+        plan.update(grade=0, claims=0, rank=0, semantic=0, claims_estimated=False)
     elif not ranking:                              # FINAL: no multi-answer ranking (r2 §4)
         plan.update(rank=0)
     if plan_only:                                  # the runner's meter, before the stage starts: no judge call
         Path(plan_only).write_text(json.dumps(plan, indent=1) + "\n")
         return 0
     write_meter(out, **plan)
+    if controls_only:
+        ctl, p4 = controls(contexts + base, ask, out)
+        (out / "grades.json").write_text(json.dumps(dict(policy=POLICY, history=history, controls=ctl, controls_only=True),
+                                                    ensure_ascii=False, indent=1) + "\n")
+        (out / "status.json").write_text(json.dumps(dict(pending_errors=p4, finished=not p4 and not partial,
+                                                          partial=partial)) + "\n")
+        return p4
     graded, p1 = grade_answers(contexts, out, ask, dates=dates)
     if verdicts_only:
         (out / "grades.json").write_text(json.dumps(dict(policy=POLICY, history=history, graded=graded,
@@ -783,6 +794,7 @@ def main() -> int:
     parser.add_argument("--no-ranking", action="store_true", help="FINAL: no multi-answer ranking (r2 §4)")
     parser.add_argument("--primary", help="the condition the report tests (default full_default; R7: r7_frozen)")
     parser.add_argument("--verdicts-only", action="store_true", help="the cross-family judge: verdicts only")
+    parser.add_argument("--controls-only", action="store_true", help="the no-memory controls only, nothing else")
     parser.add_argument("--partial", action="store_true",
                         help="FINAL streaming: grade what is answered so far; never marked finished, no report")
     parser.add_argument("--baseline-units", type=Path,
@@ -806,7 +818,7 @@ def main() -> int:
                    ranking=not args.no_ranking, verdicts_only=args.verdicts_only, partial=args.partial,
                    primary=args.primary, exclude=tuple(c for c in args.exclude_conditions.split(",") if c),
                    baseline=(args.baseline_units, args.baseline_answers) if args.baseline_units else None,
-                   plan_only=args.plan_only)
+                   plan_only=args.plan_only, controls_only=args.controls_only)
     from experiments.lme.cloud_provider import load_selected_env
     from experiments.z2 import ledger_merge as M
     from experiments.z2.profiles import generator, metadata
@@ -822,7 +834,8 @@ def main() -> int:
                   audit=args.audit, replay=args.replay, ranking=not args.no_ranking,
                   verdicts_only=args.verdicts_only, partial=args.partial, primary=args.primary,
                   exclude=tuple(c for c in args.exclude_conditions.split(",") if c),
-                  baseline=(args.baseline_units, args.baseline_answers) if args.baseline_units else None)
+                  baseline=(args.baseline_units, args.baseline_answers) if args.baseline_units else None,
+                  controls_only=args.controls_only)
     print(json.dumps(dict(pending_errors=pending)))
     return 3 if pending else 0
 
