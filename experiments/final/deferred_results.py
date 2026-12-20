@@ -1,7 +1,7 @@
 """The deferred runs' results (Z4, maintainer 2026-12-20; docs/DEFERRED_RUNS.md): one set-up of its own, never mixed with FINAL's.
 
 Reader Qwen4 35B A3B with low thinking (OpenRouter), judge GLM 5.3 Flash with low thinking, right/wrong only (`--verdicts-only`: no claim
-checks, no controls). Six people (public), plus the synthetic S9. Every rate is per answer with ungraded answers left out and counted (FLAG
+checks); the no-memory controls graded apart (`--controls-only`, section 8). Six people (public), plus the synthetic S9. Every rate is per answer with ungraded answers left out and counted (FLAG
 above 5%, as ALL_RESULTS); every interval a 95% family bootstrap (a question family resampled whole across its asks and points,
 all_results.cluster_interval); every paired difference on the asks both sides answered, with an exact McNemar p. Mean prompt tokens beside
 each score (the reader's own count).
@@ -17,7 +17,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from experiments.final.all_results import cluster_interval  # noqa: E402
+from experiments.final.all_results import cluster_interval as _cluster_interval  # noqa: E402
+
+
+def cluster_interval(per_family):
+    """all_results.cluster_interval with the families in a fixed order: the asks here often come out of a set, and the seeded
+    bootstrap draws by position, so an unsorted dict gave a slightly different interval on every run (TRAPS 184)."""
+    return _cluster_interval(dict(sorted(per_family.items())))
 
 RUN = ROOT / "logs/final-run-main"
 OUT = ROOT / "experiments/final/results/DEFERRED_QWEN_GLM"
@@ -126,6 +132,47 @@ def table(head, rows):
     return ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)] + ["| " + " | ".join(map(str, r)) + " |" for r in rows]
 
 
+CONTROLS = {("real", "full_default"): "ICE", ("vecctl", "bare_dated"): "vector search", ("amem", "amem"): "A-Mem",
+            ("mem0", "mem0"): "Mem0", ("graphiti", "graphiti"): "Graphiti", ("l2k", "full_b2000"): "ICE at 2K",
+            ("vecctl", "bare_dated_b2000"): "vector search at 2K"}
+CONTROL_PAIRS = (("ICE", "vector search"), ("ICE", "A-Mem"), ("ICE", "Mem0"), ("ICE", "Graphiti"), ("ICE at 2K", "vector search at 2K"))
+
+
+def controls():
+    """Section 8: the ctl-<step>-<person> folders of run_final.last_stages (grade.py --controls-only). Verdict A: the reply with
+    memory is better; B: the recent-only reply is better (grade.controls normalises both orders to that orientation)."""
+    v = defaultdict(dict)
+    for (step, cond), name in CONTROLS.items():
+        for h in SIX:
+            for key, verdict in json.loads((RUN / f"ctl-{step}-{h}" / "grades.json").read_text())["controls"].items():
+                c, ask = key.split("|", 1)
+                if c == cond and verdict != "pending":
+                    v[name][ask] = verdict
+    one = lambda per: dict(rate=round(sum(per.values()) / len(per), 4), ci95=cluster_interval({k: [x] for k, x in per.items()}))
+    systems = {}
+    for name, d in v.items():
+        sc = {a: (x == "A") - (x == "B") for a, x in d.items()}
+        systems[name] = dict(n=len(d), better=one({a: int(x == "A") for a, x in d.items()}), worse=one({a: int(x == "B") for a, x in d.items()}),
+                             tie=round(sum(x in ("tie", "tie_or_split") for x in d.values()) / len(d), 4),
+                             same_reply=sum(x == "same_reply" for x in d.values()), net=one(sc))
+    paired_ = {}
+    for a, b in CONTROL_PAIRS:
+        common = sorted(set(v[a]) & set(v[b]))
+        w = {k: [int(v[a][k] == "B") - int(v[b][k] == "B")] for k in common}
+        n_ = {k: [((v[a][k] == "A") - (v[a][k] == "B")) - ((v[b][k] == "A") - (v[b][k] == "B"))] for k in common}
+        paired_[(a, b)] = dict(n=len(common), worse=round(sum(x[0] for x in w.values()) / len(common), 4), worse_ci95=cluster_interval(w),
+                               net=round(sum(x[0] for x in n_.values()) / len(common), 4), net_ci95=cluster_interval(n_))
+    fetched = total = 0
+    for h in SIX:
+        for f in (RUN / f"local-read-real-{h}" / "units" / "full_default").glob("*.json"):
+            u = json.loads(f.read_text())
+            if u["ask"].get("kind") == "control":
+                total += 1
+                fetched += bool(((u.get("stage") or {}).get("gate") or {}).get("final_retrieve"))
+    out = dict(systems=systems, paired={f"{a} minus {b}": d for (a, b), d in paired_.items()}, ice_fetched=fetched, ice_controls=total)
+    return out, [], paired_
+
+
 def main():
     res, md = {}, ["# Deferred runs: Qwen4 reader, GLM judge (Z4, 20 Dec 2026)", "",
                    "**Its own set-up, never mixed with FINAL's Muse numbers.** Reader Qwen4 35B A3B, low thinking; judge GLM 5.3 Flash, low "
@@ -150,9 +197,10 @@ def main():
                      ci(r["credited"]["ci95"]), r["tokens"], f"{ung[c]} ({pct(r['ungraded_share'])}%)" + (" FLAG" if r["ungraded_share"] > .05 else "")])
     md += ["## 1. Six people, five systems (all asks, all points)", ""] + table(
         ["system", "answers", "% correct", "95% CI", "% correct or partial", "95% CI", "prompt tokens", "ungraded"], rows) + [""]
-    rows = []
+    rows, res["six_by_person"] = [], {}
     for h in SIX:
-        rows.append([h] + [pct(rate({k: v for k, v in six.items() if k[0] == h and k[1] == c})["rate"]) for c in SYSTEMS])
+        res["six_by_person"][h] = {SYSTEMS[c]: rate({k: v for k, v in six.items() if k[0] == h and k[1] == c}) for c in SYSTEMS}
+        rows.append([h] + [pct(res["six_by_person"][h][SYSTEMS[c]]["rate"]) for c in SYSTEMS])
     md += ["Per person, % correct:", ""] + table(["person", *SYSTEMS.values()], rows) + [""]
     rows, res["six_paired"] = [], {}
     pairs = [("full_default", c) for c in SYSTEMS if c != "full_default"] + [("amem", "bare_dated"), ("bare_dated", "mem0")]
@@ -332,6 +380,22 @@ def main():
     md += ["At the four points (section 3's asks), % correct:", ""] + table(["", "25%", "50%", "75%", "100%"], rows) + [""]
     md += ["## 7. Made-up claims (STORY and NOVEL only)", "", "See CLAIMS_SIDE.md: the claim check over-flags (ALL_RESULTS D2: 94 of 105 decidable "
            "'invented' flags were stated in the conversation), so it is a side table, not a result.", ""]
+    # ---------- 8. prompts that need no memory (controls) ----------
+    res["controls"], rows, ctl = controls()
+    for name, r in res["controls"]["systems"].items():
+        rows.append([name, r["n"], pct(r["better"]["rate"]), ci(r["better"]["ci95"]), pct(r["worse"]["rate"]), ci(r["worse"]["ci95"]),
+                     pct(r["tie"]), r["same_reply"], f"{100 * r['net']['rate']:+.1f} {ci(r['net']['ci95'], True)}"])
+    md += ["## 8. Prompts that need no memory (controls, six people)", "",
+           "Each memory's reply to a small-talk or general-knowledge prompt against the reply with recent turns only (no memory), judged "
+           "blind in both orders by the same GLM judge (`grade.py --controls-only`); a verdict counts only when both orders agree. "
+           f"ICE gave memory to {res['controls']['ice_fetched']} of {res['controls']['ice_controls']} of these prompts (its fetch decision; "
+           "the same at 2K). Net: better minus worse, per prompt.", ""]
+    md += table(["memory", "prompts", "% better with memory", "95% CI", "% worse with memory", "95% CI", "% tie or split", "same reply",
+                 "net (95% CI)"], rows) + [""]
+    pr = []
+    for (a_, b_), d in ctl.items():
+        pr.append([f"{a_} − {b_}", d["n"], f"{100 * d['worse']:+.1f} {ci(d['worse_ci95'], True)}", f"{100 * d['net']:+.1f} {ci(d['net_ci95'], True)}"])
+    md += ["Paired on the same prompts (points):", ""] + table(["", "prompts", "worse-with-memory difference", "net difference"], pr) + [""]
     OUT.with_suffix(".json").write_text(json.dumps(res, indent=1) + "\n")
     OUT.with_suffix(".md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
