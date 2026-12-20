@@ -1769,6 +1769,14 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `cl-turns` | 1,906 | classifier_overlap.overlap (sum) |
 | `cl-hit` | 1,527 | classifier_overlap.overlap (sum) |
 | `cl-dropped` | 2,789 | classifier_overlap.rows_dropped |
+| `cl-public` | 14,856 | classifier_overlap.by_source (public logs) |
+| `cl-made` | 929 | classifier_overlap.by_source (synthetic + hand-written) |
+| `cl6-rows` | 33,197 | CLASSIFIER_SIX_OVERLAP.labelled_rows |
+| `cl6-turns` | 4,003 | CLASSIFIER_SIX_OVERLAP.turns_total |
+| `cl6-hit` | 0 | CLASSIFIER_SIX_OVERLAP.turns_in_labelled |
+| `cl6-q` | 663 | CLASSIFIER_SIX_OVERLAP.questions |
+| `cl6-qhit` | 2 | CLASSIFIER_SIX_OVERLAP.questions_in_labelled |
+| `cl6-qhit-words` | 8 | CLASSIFIER_SIX_OVERLAP.question_matches (longest) |
 | `cl-q` | 615 | classifier_overlap.questions |
 | `cl-qhit` | 0 | classifier_overlap.questions_in_training |
 | `cl-retrieve` | 346 | classifier_overlap.rule_says_retrieve |

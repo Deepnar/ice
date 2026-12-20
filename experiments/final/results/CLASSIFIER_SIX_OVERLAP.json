@@ -1,0 +1,47 @@
+{
+ "labelled_rows": 33197,
+ "turns": {
+  "STORY": {
+   "turns": 858,
+   "in_labelled": 0
+  },
+  "NOVEL": {
+   "turns": 759,
+   "in_labelled": 0
+  },
+  "VIDEO": {
+   "turns": 544,
+   "in_labelled": 0
+  },
+  "CIRCUIT": {
+   "turns": 656,
+   "in_labelled": 0
+  },
+  "STUDENT": {
+   "turns": 752,
+   "in_labelled": 0
+  },
+  "DEMAND": {
+   "turns": 434,
+   "in_labelled": 0
+  }
+ },
+ "turns_total": 4003,
+ "turns_in_labelled": 0,
+ "questions": 663,
+ "questions_in_labelled": 2,
+ "question_matches": [
+  {
+   "words": 6,
+   "sources": [
+    "synthetic"
+   ]
+  },
+  {
+   "words": 8,
+   "sources": [
+    "lmsys"
+   ]
+  }
+ ]
+}
