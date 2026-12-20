@@ -1,0 +1,57 @@
+{
+ "judge": "gpt56terra",
+ "results": {
+  "qwen": {
+   "syn": {
+    "finished": false
+   },
+   "syn-notime": {
+    "finished": false
+   },
+   "priv": {
+    "finished": false
+   },
+   "priv-notime": {
+    "finished": false
+   },
+   "six": {
+    "finished": false
+   },
+   "six-notime": {
+    "finished": false
+   },
+   "real": {
+    "finished": false
+   },
+   "real-notime": {
+    "finished": false
+   }
+  },
+  "qwen+muse": {
+   "syn": {
+    "finished": false
+   },
+   "syn-notime": {
+    "finished": false
+   },
+   "priv": {
+    "finished": false
+   },
+   "priv-notime": {
+    "finished": false
+   },
+   "six": {
+    "finished": false
+   },
+   "six-notime": {
+    "finished": false
+   },
+   "real": {
+    "finished": false
+   },
+   "real-notime": {
+    "finished": false
+   }
+  }
+ }
+}

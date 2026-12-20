@@ -258,6 +258,174 @@
     ],
     "p": 0.0001
    }
+  },
+  "meaning_fetch": {
+   "found": 0.9695,
+   "top10": 0.9296,
+   "first2k": 0.7777,
+   "tokens": 7957,
+   "found_minus_whole": {
+    "asks": 95,
+    "questions": 95,
+    "diff": 0.0609,
+    "ci95": [
+     0.0211,
+     0.1074
+    ],
+    "p": 0.0041
+   },
+   "top10_minus_whole": {
+    "asks": 95,
+    "questions": 95,
+    "diff": 0.0747,
+    "ci95": [
+     0.034,
+     0.1225
+    ],
+    "p": 0.0006
+   },
+   "first2k_minus_whole": {
+    "asks": 95,
+    "questions": 95,
+    "diff": 0.0333,
+    "ci95": [
+     0.0053,
+     0.0702
+    ],
+    "p": 0.0623
+   }
+  },
+  "meaning_norerank_fetch": {
+   "found": 0.8837,
+   "top10": 0.8325,
+   "first2k": 0.5614,
+   "tokens": 7975,
+   "found_minus_whole": {
+    "asks": 95,
+    "questions": 95,
+    "diff": -0.0249,
+    "ci95": [
+     -0.0937,
+     0.0463
+    ],
+    "p": 0.4973
+   },
+   "top10_minus_whole": {
+    "asks": 95,
+    "questions": 95,
+    "diff": -0.0225,
+    "ci95": [
+     -0.1018,
+     0.0544
+    ],
+    "p": 0.5818
+   },
+   "first2k_minus_whole": {
+    "asks": 95,
+    "questions": 95,
+    "diff": -0.183,
+    "ci95": [
+     -0.2623,
+     -0.104
+    ],
+    "p": 0.0001
+   }
+  }
+ },
+ "reranker_on_meaning": {
+  "found": {
+   "asks": 95,
+   "questions": 95,
+   "diff": 0.0858,
+   "ci95": [
+    0.0379,
+    0.1409
+   ],
+   "p": 0.0009
+  },
+  "top10": {
+   "asks": 95,
+   "questions": 95,
+   "diff": 0.0972,
+   "ci95": [
+    0.033,
+    0.1632
+   ],
+   "p": 0.0051
+  },
+  "first2k": {
+   "asks": 95,
+   "questions": 95,
+   "diff": 0.2163,
+   "ci95": [
+    0.1432,
+    0.2888
+   ],
+   "p": 0.0001
+  }
+ },
+ "keywords_without_reranker": {
+  "found": {
+   "asks": 95,
+   "questions": 95,
+   "diff": 0.0523,
+   "ci95": [
+    0.0172,
+    0.0944
+   ],
+   "p": 0.0082
+  },
+  "top10": {
+   "asks": 95,
+   "questions": 95,
+   "diff": 0.0404,
+   "ci95": [
+    -0.0035,
+    0.0895
+   ],
+   "p": 0.095
+  },
+  "first2k": {
+   "asks": 95,
+   "questions": 95,
+   "diff": 0.0684,
+   "ci95": [
+    0.0158,
+    0.1263
+   ],
+   "p": 0.0277
+  }
+ },
+ "keywords_with_reranker": {
+  "found": {
+   "asks": 95,
+   "questions": 95,
+   "diff": -0.0026,
+   "ci95": [
+    -0.0158,
+    0.0079
+   ],
+   "p": 1.0
+  },
+  "top10": {
+   "asks": 95,
+   "questions": 95,
+   "diff": -0.0061,
+   "ci95": [
+    -0.0211,
+    0.0053
+   ],
+   "p": 0.4957
+  },
+  "first2k": {
+   "asks": 95,
+   "questions": 95,
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p": 1.0
   }
  },
  "real2k_plain_minus_whole": {

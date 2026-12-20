@@ -1684,6 +1684,38 @@ def refresh():
         subprocess.run([sys.executable, *args], cwd=ROOT, check=True)
 
 
+IN_PARTS = ("ALL_RESULTS", "DEFERRED_QWEN_GLM", "CLAIMS_SIDE")   # already placed above (the whole file, Part H)
+
+
+def writer_of(name):
+    """The script(s) under experiments/final that name this result file (the one that writes it is among them)."""
+    hits = sorted(f.name for f in (ROOT / "experiments/final").glob("*.py")
+                  if f.name not in ("all_results.py", "run_final.py") and f"{name}." in f.read_text())
+    return ", ".join(hits) or "no script names it"
+
+
+def part_i():
+    """Part I: every result file not already placed above, verbatim (headings demoted), so that ALL_RESULTS is the one
+    file holding every result. Reports (.md) as written; JSON-only results in full, except per-ask files (summarised)."""
+    from collections import Counter
+    md = ["# Part I — every other result file, as its own script wrote it (added 2026-12-20)", "",
+          "Copied from `experiments/final/results/` each time this file is generated; each file's own script owns it "
+          "(re-run that script to change it, never here). Set-ups differ between files: each file says its own.", ""]
+    reports = sorted(f for f in OUT.glob("*.md") if f.stem not in IN_PARTS)
+    for i, f in enumerate(reports, 1):
+        md += [f"## I{i}. {f.stem} ({writer_of(f.stem)})", "", demote(f.read_text().strip(), 2), ""]
+    lone = sorted(f for f in OUT.glob("*.json") if f.stem not in IN_PARTS and not (OUT / f"{f.stem}.md").exists())
+    for j, f in enumerate(lone, len(reports) + 1):
+        data = json.loads(f.read_text())
+        md += [f"## I{j}. {f.stem} (JSON only; {writer_of(f.stem)})", ""]
+        if f.stat().st_size > 50_000 and isinstance(data, dict):      # per-ask rows: counted, not printed
+            md += [f"{len(data):,} rows, one per ask; values counted:", "", "```",
+                   json.dumps(dict(Counter(json.dumps(v) for v in data.values()).most_common(20)), indent=1), "```", ""]
+        else:
+            md += ["```json", json.dumps(data, indent=1, ensure_ascii=False), "```", ""]
+    return md
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--no-refresh", action="store_true", help="use the three reports as they are on disk")
@@ -1732,7 +1764,9 @@ def main():
         "F7 (GPT-4o-mini answering) · F8 LongMemEval-S official protocol · F9 LoCoMo J under Mem0's judge",
         "- **Part G** — questions readers raised, answered from the saved grades (revision 31): partial credit · families as the unit · first/last ask · never said · the human sample by suite",
         "- **Part H** — added 2026-12-20, its own set-up (Qwen4 reader, GLM judge; never mixed with FINAL's): H1 the deferred runs on the six "
-        "people and S9 · H2 made-up claims, side table", ""]
+        "people and S9 · H2 made-up claims, side table",
+        "- **Part I** — every other result file in experiments/final/results, as its own script wrote it (added 2026-12-20, so that this "
+        "one file holds every result): reports first, then the JSON-only results", ""]
     body = head + ["# Part A — the pre-registered report and its additions", "",
                    "## A1. final-report (report.py)", "", demote(reports["final-report"][0], 2), "",
                    "## A2. final-results-extra (results_extra.py)", "", demote(reports["final-results-extra"][0], 2), "",
@@ -1761,6 +1795,7 @@ def main():
     for i, (n, script) in enumerate((("DEFERRED_QWEN_GLM", "deferred_results.py"), ("CLAIMS_SIDE", "claims_side.py")), 1):
         if n in deferred:
             body += [f"## H{i}. {n} ({script})", "", demote(deferred[n][0], 2), ""]
+    body += part_i()
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "ALL_RESULTS.md").write_text("\n".join(body) + "\n")
     (OUT / "ALL_RESULTS.json").write_text(json.dumps(dict(

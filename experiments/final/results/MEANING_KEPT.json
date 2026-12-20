@@ -1,0 +1,443 @@
+{
+ "threshold": 0.95,
+ "verifier": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli@b3546ea6b0346eb6f8d5d68b13c7dc6d0376b3d7",
+ "six people": {
+  "ICE": {
+   "questions": 1236,
+   "words": {
+    "n": 1236,
+    "share": 0.7063,
+    "ci95": [
+     0.6631,
+     0.7487
+    ]
+   },
+   "meaning": {
+    "n": 1236,
+    "share": 0.733,
+    "ci95": [
+     0.6916,
+     0.773
+    ]
+   },
+   "meaning_not_words": {
+    "n": 363,
+    "share": 0.0909,
+    "ci95": [
+     0.0461,
+     0.1397
+    ]
+   },
+   "right_meaning": {
+    "n": 904,
+    "share": 0.7389,
+    "ci95": [
+     0.6899,
+     0.7845
+    ]
+   },
+   "right_not_meaning": {
+    "n": 329,
+    "share": 0.2888,
+    "ci95": [
+     0.2174,
+     0.362
+    ]
+   }
+  },
+  "vector": {
+   "questions": 1236,
+   "words": {
+    "n": 1236,
+    "share": 0.4628,
+    "ci95": [
+     0.4103,
+     0.5171
+    ]
+   },
+   "meaning": {
+    "n": 1236,
+    "share": 0.4798,
+    "ci95": [
+     0.4277,
+     0.5333
+    ]
+   },
+   "meaning_not_words": {
+    "n": 664,
+    "share": 0.0316,
+    "ci95": [
+     0.011,
+     0.0576
+    ]
+   },
+   "right_meaning": {
+    "n": 593,
+    "share": 0.8061,
+    "ci95": [
+     0.7512,
+     0.8579
+    ]
+   },
+   "right_not_meaning": {
+    "n": 641,
+    "share": 0.2122,
+    "ci95": [
+     0.1581,
+     0.2701
+    ]
+   }
+  },
+  "A-Mem": {
+   "questions": 1236,
+   "words": {
+    "n": 1236,
+    "share": 0.3673,
+    "ci95": [
+     0.3154,
+     0.4195
+    ]
+   },
+   "meaning": {
+    "n": 1236,
+    "share": 0.3997,
+    "ci95": [
+     0.3465,
+     0.4532
+    ]
+   },
+   "meaning_not_words": {
+    "n": 782,
+    "share": 0.0512,
+    "ci95": [
+     0.023,
+     0.083
+    ]
+   },
+   "right_meaning": null,
+   "right_not_meaning": null
+  },
+  "Mem0": {
+   "questions": 1236,
+   "words": {
+    "n": 1236,
+    "share": 0.0081,
+    "ci95": [
+     0.0,
+     0.0182
+    ]
+   },
+   "meaning": {
+    "n": 1236,
+    "share": 0.0534,
+    "ci95": [
+     0.0288,
+     0.0791
+    ]
+   },
+   "meaning_not_words": {
+    "n": 1226,
+    "share": 0.0457,
+    "ci95": [
+     0.0243,
+     0.0715
+    ]
+   },
+   "right_meaning": null,
+   "right_not_meaning": null
+  },
+  "Graphiti": {
+   "questions": 1236,
+   "words": {
+    "n": 1236,
+    "share": 0.0024,
+    "ci95": [
+     0.0,
+     0.0075
+    ]
+   },
+   "meaning": {
+    "n": 1236,
+    "share": 0.0057,
+    "ci95": [
+     0.0,
+     0.0147
+    ]
+   },
+   "meaning_not_words": {
+    "n": 1233,
+    "share": 0.0032,
+    "ci95": [
+     0.0,
+     0.01
+    ]
+   },
+   "right_meaning": null,
+   "right_not_meaning": null
+  }
+ },
+ "the author's": {
+  "ICE": {
+   "questions": 688,
+   "words": {
+    "n": 688,
+    "share": 0.7108,
+    "ci95": [
+     0.6481,
+     0.7677
+    ]
+   },
+   "meaning": {
+    "n": 688,
+    "share": 0.7282,
+    "ci95": [
+     0.6692,
+     0.7834
+    ]
+   },
+   "meaning_not_words": {
+    "n": 199,
+    "share": 0.0603,
+    "ci95": [
+     0.0153,
+     0.1168
+    ]
+   },
+   "right_meaning": {
+    "n": 499,
+    "share": 0.8196,
+    "ci95": [
+     0.7665,
+     0.8673
+    ]
+   },
+   "right_not_meaning": {
+    "n": 185,
+    "share": 0.173,
+    "ci95": [
+     0.0894,
+     0.2606
+    ]
+   }
+  },
+  "vector": {
+   "questions": 688,
+   "words": {
+    "n": 688,
+    "share": 0.4898,
+    "ci95": [
+     0.4229,
+     0.5608
+    ]
+   },
+   "meaning": {
+    "n": 688,
+    "share": 0.5029,
+    "ci95": [
+     0.437,
+     0.5747
+    ]
+   },
+   "meaning_not_words": {
+    "n": 351,
+    "share": 0.0256,
+    "ci95": [
+     0.0057,
+     0.0532
+    ]
+   },
+   "right_meaning": {
+    "n": 345,
+    "share": 0.8406,
+    "ci95": [
+     0.7768,
+     0.898
+    ]
+   },
+   "right_not_meaning": {
+    "n": 340,
+    "share": 0.1647,
+    "ci95": [
+     0.1048,
+     0.2308
+    ]
+   }
+  },
+  "A-Mem": {
+   "questions": 688,
+   "words": {
+    "n": 688,
+    "share": 0.3517,
+    "ci95": [
+     0.2883,
+     0.4177
+    ]
+   },
+   "meaning": {
+    "n": 688,
+    "share": 0.3706,
+    "ci95": [
+     0.3078,
+     0.4416
+    ]
+   },
+   "meaning_not_words": {
+    "n": 446,
+    "share": 0.0291,
+    "ci95": [
+     0.0089,
+     0.0551
+    ]
+   },
+   "right_meaning": {
+    "n": 118,
+    "share": 0.839,
+    "ci95": [
+     0.7636,
+     0.9076
+    ]
+   },
+   "right_not_meaning": {
+    "n": 204,
+    "share": 0.1569,
+    "ci95": [
+     0.101,
+     0.2143
+    ]
+   }
+  },
+  "Mem0": {
+   "questions": 688,
+   "words": {
+    "n": 688,
+    "share": 0.0044,
+    "ci95": [
+     0.0,
+     0.0136
+    ]
+   },
+   "meaning": {
+    "n": 688,
+    "share": 0.0392,
+    "ci95": [
+     0.0142,
+     0.0676
+    ]
+   },
+   "meaning_not_words": {
+    "n": 685,
+    "share": 0.035,
+    "ci95": [
+     0.0117,
+     0.065
+    ]
+   },
+   "right_meaning": {
+    "n": 27,
+    "share": 0.7407,
+    "ci95": [
+     0.4483,
+     0.95
+    ]
+   },
+   "right_not_meaning": {
+    "n": 661,
+    "share": 0.1558,
+    "ci95": [
+     0.108,
+     0.2055
+    ]
+   }
+  },
+  "Graphiti": {
+   "questions": 688,
+   "words": {
+    "n": 688,
+    "share": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "meaning": {
+    "n": 688,
+    "share": 0.0073,
+    "ci95": [
+     0.0014,
+     0.0149
+    ]
+   },
+   "meaning_not_words": {
+    "n": 688,
+    "share": 0.0073,
+    "ci95": [
+     0.0014,
+     0.0149
+    ]
+   },
+   "right_meaning": {
+    "n": 2,
+    "share": 0.5,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "right_not_meaning": {
+    "n": 319,
+    "share": 0.0878,
+    "ci95": [
+     0.054,
+     0.1246
+    ]
+   }
+  }
+ },
+ "synthetic": {
+  "ICE": {
+   "questions": 0,
+   "words": null,
+   "meaning": null,
+   "meaning_not_words": null,
+   "right_meaning": null,
+   "right_not_meaning": null
+  },
+  "vector": {
+   "questions": 0,
+   "words": null,
+   "meaning": null,
+   "meaning_not_words": null,
+   "right_meaning": null,
+   "right_not_meaning": null
+  },
+  "A-Mem": {
+   "questions": 0,
+   "words": null,
+   "meaning": null,
+   "meaning_not_words": null,
+   "right_meaning": null,
+   "right_not_meaning": null
+  },
+  "Mem0": {
+   "questions": 0,
+   "words": null,
+   "meaning": null,
+   "meaning_not_words": null,
+   "right_meaning": null,
+   "right_not_meaning": null
+  },
+  "Graphiti": {
+   "questions": 0,
+   "words": null,
+   "meaning": null,
+   "meaning_not_words": null,
+   "right_meaning": null,
+   "right_not_meaning": null
+  }
+ },
+ "controls": {
+  "n": 300,
+  "positive": 0.41,
+  "negative": 0.11
+ }
+}
