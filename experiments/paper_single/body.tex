@@ -712,10 +712,104 @@ every revision are in \cref{app:lsrep}.
 there, were built and not answered. Every prompt is saved, so anyone can produce them with one fixed pair of models.
 
 \section{What to build first, and how to test it}\label{sec:build}
+\textbf{What to build first.} For long real chats, our results suggest building a memory in this order. (1) Keep every exchange, the user's
+message with the reply, word for word. (2) Search it by meaning, and print the day each piece was said. (3) Add a reranker, and keyword
+search only with it. At a 2K budget the whole of ICE answers \Ps{iceasshippedsmallversionmeaningkeywordsreranker} points more than that small
+version, not firmly (\cref{tab:parts2k}); the small version finds
+nearly what ICE finds on three tests (\cref{tab:buildup}), and needs no model call when writing. With very little room the rest of ICE still
+adds on long real chats, and facts become a larger share of what reaches the prompt: at 2K they are \R{py-real2k-facts-memory}\% of the
+memory and the only source of \R{py-real2k-facts-only}\% of the evidence (\cref{app:parts}).
+
+\begin{figure}[t]\centering\small
+\fbox{\parbox{0.94\linewidth}{%
+\textbf{Turn 1:} the user dislikes coriander and picks it out of everything.\\[2pt]
+\textbf{Turn 200, asked:} \emph{``making a quick guacamole for friday, what goes in it''}\\[2pt]
+\textbf{ICE:} ``leave it out entirely for the whole bowl, or blend a small handful into half the batch''. Judged wrong.\\[2pt]
+\textbf{Vector search:} ``No coriander at all (turn 1)''.\\[2pt]
+\textbf{What happened:} the message does not look like a question about the past, so ICE's fetch decision gave it no memory, and the
+preference never reached the prompt.}}
+\caption{\textbf{A part that misfires: the fetch decision} (synthetic history S6). Plain vector search always fetches.}\label{fig:guacamole}
+\end{figure}
+\textbf{What did not pay, and what did harm.} Facts, summaries, notes, procedures, topic grouping, fading, upkeep and the fetch decision
+did not earn their place in any test we ran (\cref{sec:parts}). One did harm we could see: the fetch decision let a standing preference
+pass on S6 (\cref{fig:guacamole}), fetching nothing for \R{mdm-s6}\% of the questions there that needed memory. Always fetching avoids
+that, and costs memory in every message that needs none, which made ICE's reply worse on \R{ctrl-syn-ice-worse}\% of the prompts that
+needed none (\cref{sec:notasked}). Neither setting is free. This is a result about these parts as built and on these conversations: other
+papers report parts of this kind that pay against weaker versions of their own systems (\cref{sec:others}).
+
+\textbf{A hypothesis, not a result.} Two findings pull on the unit a memory stores. The exact words matter: memories that rewrite what was
+said into short statements keep almost none of the quoted words (\cref{tab:audit}). Small pieces matter too: at 2K more of them fit, and
+on questions about the user's words plain search over single messages is close to ICE. A unit that is both would be a sentence lifted word
+for word from the exchange, searched on its own and returned with its exchange, what retrieval calls small-to-big or sentence-window
+retrieval. We have not built or tested it.
+
+\begin{table}[t]\centering\footnotesize\AiryRows
+\begin{tabular}{@{}L{4.6cm}L{5.4cm}L{4.4cm}@{}}\toprule
+A memory test should & LSREP & Still missing\\\midrule
+Ask about the assistant's words too, and report message lengths (\cref{sec:speaker}) & marks who said the evidence; \R{sp-real-assistant-share}\% of real questions rest on a reply & few such questions, and short replies, in the synthetic suite\\
+Use real conversations beside synthetic ones, reported apart (\cref{sec:whose}) & one protocol on both & more people: these are seven\\
+Ask again as the history grows, and separate evidence inside and beyond the window (\cref{sec:far}) & four points, each against the key valid then & every checkpoint\\
+Count an outdated answer as one, and know which layer the question asks for (\cref{sec:layers,sec:trust}) & keys record what a fact replaced & the date a question asks about: \R{kd-questions} keys missed it\\
+Show whether the text arrived and still holds the answer (\cref{tab:kept,tab:audit}) & keys cite turns; every prompt is saved & a fact said in several places is cited at one\\
+Give the baseline what the system has, dates first (\cref{sec:moves}) & baselines with dates & the registered run had none\\
+Change one thing at a time, and name model, prompt, judge, metric and tokens beside a score (\cref{sec:moves}) & one model, prompt and judge for all, with tokens; a second set-up on the six people & a second answering model on every history\\
+Include things never said and prompts that need no memory (\cref{sec:notasked}) & both & an instruction for an empty memory\\
+Check the judge, the keys and any automatic check against people (\cref{sec:trust}) & two people; three other judges & a working check for invented details\\
+Name question categories by their number in the data (\cref{sec:moves}) & one written definition per kind & ---\\\bottomrule
+\end{tabular}
+\caption{\textbf{What a memory test can do, and where LSREP stands.}}\label{tab:recs}
+\end{table}
+\textbf{How to test a memory} (\cref{tab:recs}). Each row is something a test can do, what LSREP does about it, and what LSREP still
+lacks. The first row would have changed this paper's verdict most: on a test that asks only about the user's words, ICE and plain vector
+search cannot be told apart.
 
 \section{Limitations}\label{sec:limits}
+\textbf{What could favour ICE.} The author built ICE, wrote the protocol, reviewed the questions of the author's own histories and gave two
+thirds of the human verdicts. S9 plants facts that each part of ICE needs and holds more than a quarter of the synthetic questions. The
+answering prompt is ICE's own and explains its date labels to every system. ICE's classifier was trained on messages of the author's
+histories: \R{cl-hit} of the \R{cl-turns} user turns we could compare appear in its training data, none of the questions; without them its
+decision to fetch changes on at most five of \R{cl-retrieve} questions. WORLD, one of the author's five, was also read during development to
+find faults; without it, ICE's lead over vector search on the other four is \R{nw-ownbudget-vectorgap-diff} points
+(\R{nw-ownbudget-vectorgap-ci}) at its own budget and \R{nw-twok-diff} (\R{nw-twok-ci}) at 2K, no smaller.
+
+\textbf{What we can claim.} The eleven real histories come from seven people, six chosen by hand from one public log, before any memory had
+read them; whether the hosted models saw that log in training we cannot know. FINAL has one answering model and one judge, from one family;
+the deferred set-up repeats the six people under another pair, and the second answering model on every history is still being judged. The
+parts were answered on one test, the six people at 2K, and on S9; elsewhere we have what reached the prompt, which needs no model but is not
+an answer. The order in which parts were added was fixed, so a part that pays only after one added later would be missed, and one reranker
+was tested, ICE's own. Mem0, A-Mem and Graphiti wrote with a smaller model than their papers use, by design. The comparisons of
+\cref{sec:why} were made after the scores were known, on keys that cite one place for a fact that may be said in several. The six people's
+chats span weeks, not years, and the dates of the author's histories are declared, not real. Each memory ran once on each history, apart
+from one replayed history.
 
 \section{Conclusion}\label{sec:conclusion}
+Take two memories and change nothing in them. With the same 2K of memory, the gap between them is \RA{lmeb-2k-diff} points one way on one
+test and \RA{s2-priv-dated-diff} the other way on another. Those tests differ in everything around the memory, yet with no model at all,
+counting only the evidence a 2K memory holds, the sign flips the same way: \R{plm-real2kplainminuswhole-neg} points on LongMemEval,
+\R{plc-tenconversations-real2kplainminuswhole-neg} on LoCoMo, \R{prs-sixpeople-real2kplainminuswhole-neg} on six people's conversations.
+Each test tells a true story about the same memory, and the stories conflict. What decides between them is mostly whose words a question
+asks about, how far back the answer lies, and what the baseline was shown.
+
+Architecture still matters, and only a little of it. The part that carries a memory on long real chats is a reranker over whole exchanges;
+it is worth \Ps{meaningsearchrerankedmeaningsearchnotreranked} points of answers at 2K on the six people and nothing measurable on S9. What
+a single score leaves out matters most for what memory is for: whether the text was never found, found and not kept, or read and misread. A
+long history is a palimpsest, and a test that asks once, with one key, cannot see which layer was read. One that asks again, cites its
+turns and keeps its prompts can. So the answer to the title is both, and in a known way: the benchmark decides which architecture wins, and
+it can be built to show why.
+
+\section*{Ethics}
+The six people's conversations were published by their collectors under an open licence, with consent given when the chats were
+held~\citep{zhao2024wildchat}. We name nobody, replaced e-mail addresses, phone numbers, keys and typed names before use, left out people
+whose text was sensitive, and release only a script and hashes, so that a conversation removed at the source is gone from our suite too. The
+author's conversations are used with the author's consent. No ethics board reviewed the study; it collected nothing new from anyone. ICE
+stores what people tell an assistant on their own machine, and a conversation can be deleted or forgotten on request.
+
+\section*{Release}\label{sec:release}
+Released with this paper: ICE's source code at the version tested, with a switch for every part; the synthetic suite (plans, conversations,
+questions and keys, pinned by hash, with the faulty keys listed); the replay and grading harness with its prompts; every saved prompt,
+answer and grade of the synthetic suite and of the six people; the script and hashes that rebuild the six public histories from WildChat;
+and the results files from which every number here is typeset. The author's histories are not public; anyone who agrees to keep them
+confidential can be given access through a private repository, apart from WORLD, an original creative work.
 
 \bibliography{\PaperBib}
 
