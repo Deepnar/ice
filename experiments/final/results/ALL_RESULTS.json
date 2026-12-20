@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-20",
- "commit": "5d2847ab",
+ "commit": "8b4c32e1",
  "version": "v3",
  "part_a": {
   "final-report": {
@@ -30977,11 +30977,11 @@
    "not_answered": 39,
    "no_verdict": 0,
    "by_history": {
-    "A": 1,
     "B": 4,
-    "ICE2": 2,
     "LAP": 1,
-    "SW": 1
+    "SW": 1,
+    "A": 1,
+    "ICE2": 2
    },
    "passages": 40,
    "entries": 16,
@@ -32483,7 +32483,12 @@
     "vector": 0.9,
     "only_ice": 4,
     "only_vector": 10,
-    "p": 0.1795654296875
+    "p": 0.1795654296875,
+    "diff": -0.06,
+    "ci95": [
+     -0.13,
+     0.01
+    ]
    },
    "full vs bare_vector": {
     "n": 100,
@@ -32491,7 +32496,12 @@
     "vector": 0.76,
     "only_ice": 15,
     "only_vector": 7,
-    "p": 0.13380050659179688
+    "p": 0.13380050659179688,
+    "diff": 0.08,
+    "ci95": [
+     -0.01,
+     0.17
+    ]
    },
    "full_b2000 vs bare_dated_b2000": {
     "n": 99,
@@ -32499,7 +32509,12 @@
     "vector": 0.8788,
     "only_ice": 7,
     "only_vector": 18,
-    "p": 0.043285250663757324
+    "p": 0.043285250663757324,
+    "diff": -0.1111,
+    "ci95": [
+     -0.2121,
+     -0.0202
+    ]
    }
   },
   "locomo_vector": {
@@ -36904,12 +36919,12 @@
      "same_prompt": 0
     },
     "ICE - vector per person, Muse / Muse": {
-     "STORY": 21.6,
-     "NOVEL": 4.9,
-     "VIDEO": 9.9,
-     "CIRCUIT": -0.4,
-     "STUDENT": 14.6,
-     "DEMAND": 12.7
+     "STORY": 0.2159,
+     "NOVEL": 0.0494,
+     "VIDEO": 0.099,
+     "CIRCUIT": -0.0038,
+     "STUDENT": 0.1461,
+     "DEMAND": 0.1268
     },
     "ICE - vector, Qwen4 / GLM": {
      "n": 1382,
@@ -36925,12 +36940,12 @@
      "same_prompt": 0
     },
     "ICE - vector per person, Qwen4 / GLM": {
-     "STORY": 27.3,
-     "NOVEL": 6.5,
-     "VIDEO": 14.8,
-     "CIRCUIT": 1.5,
-     "STUDENT": 15.7,
-     "DEMAND": 10.3
+     "STORY": 0.2727,
+     "NOVEL": 0.0646,
+     "VIDEO": 0.1485,
+     "CIRCUIT": 0.0153,
+     "STUDENT": 0.1573,
+     "DEMAND": 0.1033
     }
    },
    "four_points": {
@@ -38107,12 +38122,12 @@
      "worse": 77,
      "same_prompt": 0,
      "per_person": {
-      "STORY": 15.8,
-      "NOVEL": 23.9,
-      "VIDEO": 16.3,
-      "CIRCUIT": 16.7,
-      "STUDENT": 18.5,
-      "DEMAND": 12.2
+      "STORY": 0.1579,
+      "NOVEL": 0.2386,
+      "VIDEO": 0.1626,
+      "CIRCUIT": 0.1667,
+      "STUDENT": 0.1854,
+      "DEMAND": 0.1218
      }
     },
     "ICE, full budget - vector search, full budget": {
@@ -38128,12 +38143,12 @@
      "worse": 99,
      "same_prompt": 0,
      "per_person": {
-      "STORY": 27.4,
-      "NOVEL": 6.4,
-      "VIDEO": 15.3,
-      "CIRCUIT": 1.5,
-      "STUDENT": 16.2,
-      "DEMAND": 10.3
+      "STORY": 0.2744,
+      "NOVEL": 0.0644,
+      "VIDEO": 0.1527,
+      "CIRCUIT": 0.0153,
+      "STUDENT": 0.162,
+      "DEMAND": 0.1033
      }
     },
     "ICE at 2K - ICE, full budget": {
@@ -38149,12 +38164,12 @@
      "worse": 236,
      "same_prompt": 17,
      "per_person": {
-      "STORY": -14.3,
-      "NOVEL": -1.1,
-      "VIDEO": -17.2,
-      "CIRCUIT": -7.7,
-      "STUDENT": -12.3,
-      "DEMAND": -14.9
+      "STORY": -0.1434,
+      "NOVEL": -0.0114,
+      "VIDEO": -0.1724,
+      "CIRCUIT": -0.0772,
+      "STUDENT": -0.1229,
+      "DEMAND": -0.1493
      }
     },
     "vector search at 2K - vector search, full budget": {
@@ -38170,12 +38185,12 @@
      "worse": 266,
      "same_prompt": 0,
      "per_person": {
-      "STORY": -2.6,
-      "NOVEL": -18.6,
-      "VIDEO": -18.7,
-      "CIRCUIT": -22.7,
-      "STUDENT": -15.7,
-      "DEMAND": -16.6
+      "STORY": -0.0262,
+      "NOVEL": -0.1856,
+      "VIDEO": -0.1872,
+      "CIRCUIT": -0.2269,
+      "STUDENT": -0.1573,
+      "DEMAND": -0.1659
      }
     },
     "ICE at 2K - A-Mem": {
@@ -38191,12 +38206,12 @@
      "worse": 136,
      "same_prompt": 0,
      "per_person": {
-      "STORY": 6.0,
-      "NOVEL": 11.0,
-      "VIDEO": 3.0,
-      "CIRCUIT": 6.2,
-      "STUDENT": 15.0,
-      "DEMAND": 1.0
+      "STORY": 0.0602,
+      "NOVEL": 0.1098,
+      "VIDEO": 0.0296,
+      "CIRCUIT": 0.0618,
+      "STUDENT": 0.15,
+      "DEMAND": 0.01
      }
     },
     "ICE at 2K - Mem0": {
@@ -38212,12 +38227,12 @@
      "worse": 89,
      "same_prompt": 0,
      "per_person": {
-      "STORY": 22.6,
-      "NOVEL": 27.7,
-      "VIDEO": 13.4,
-      "CIRCUIT": 10.0,
-      "STUDENT": 22.8,
-      "DEMAND": 14.4
+      "STORY": 0.2256,
+      "NOVEL": 0.2765,
+      "VIDEO": 0.1337,
+      "CIRCUIT": 0.1004,
+      "STUDENT": 0.2278,
+      "DEMAND": 0.1443
      }
     },
     "ICE at 2K - Graphiti": {
@@ -38233,12 +38248,12 @@
      "worse": 54,
      "same_prompt": 0,
      "per_person": {
-      "STORY": 32.3,
-      "NOVEL": 42.0,
-      "VIDEO": 23.3,
-      "CIRCUIT": 35.5,
-      "STUDENT": 39.4,
-      "DEMAND": 25.4
+      "STORY": 0.3233,
+      "NOVEL": 0.4205,
+      "VIDEO": 0.2327,
+      "CIRCUIT": 0.3552,
+      "STUDENT": 0.3944,
+      "DEMAND": 0.2537
      }
     },
     "vector search at 2K - A-Mem": {
@@ -38254,12 +38269,12 @@
      "worse": 222,
      "same_prompt": 0,
      "per_person": {
-      "STORY": -9.7,
-      "NOVEL": -12.9,
-      "VIDEO": -13.2,
-      "CIRCUIT": -10.8,
-      "STUDENT": -4.5,
-      "DEMAND": -12.2
+      "STORY": -0.0974,
+      "NOVEL": -0.1288,
+      "VIDEO": -0.1324,
+      "CIRCUIT": -0.1077,
+      "STUDENT": -0.0449,
+      "DEMAND": -0.122
      }
     },
     "vector search at 2K - Mem0": {
@@ -38275,12 +38290,12 @@
      "worse": 154,
      "same_prompt": 0,
      "per_person": {
-      "STORY": 6.7,
-      "NOVEL": 3.8,
-      "VIDEO": -3.0,
-      "CIRCUIT": -6.9,
-      "STUDENT": 3.4,
-      "DEMAND": 2.4
+      "STORY": 0.0674,
+      "NOVEL": 0.0379,
+      "VIDEO": -0.0296,
+      "CIRCUIT": -0.0692,
+      "STUDENT": 0.0337,
+      "DEMAND": 0.0244
      }
     },
     "vector search at 2K - Graphiti": {
@@ -38296,12 +38311,12 @@
      "worse": 73,
      "same_prompt": 0,
      "per_person": {
-      "STORY": 16.5,
-      "NOVEL": 18.2,
-      "VIDEO": 6.9,
-      "CIRCUIT": 18.5,
-      "STUDENT": 20.2,
-      "DEMAND": 12.7
+      "STORY": 0.1648,
+      "NOVEL": 0.1818,
+      "VIDEO": 0.069,
+      "CIRCUIT": 0.1846,
+      "STUDENT": 0.2022,
+      "DEMAND": 0.1268
      }
     },
     "ICE, full budget - no memory (recent turns only)": {
@@ -38317,12 +38332,12 @@
      "worse": 37,
      "same_prompt": 0,
      "per_person": {
-      "STORY": 48.5,
-      "NOVEL": 55.8,
-      "VIDEO": 49.5,
-      "CIRCUIT": 44.3,
-      "STUDENT": 53.7,
-      "DEMAND": 43.0
+      "STORY": 0.4847,
+      "NOVEL": 0.5581,
+      "VIDEO": 0.495,
+      "CIRCUIT": 0.4427,
+      "STUDENT": 0.5367,
+      "DEMAND": 0.43
      }
     },
     "vector search, full budget - no memory (recent turns only)": {
@@ -38338,12 +38353,12 @@
      "worse": 32,
      "same_prompt": 0,
      "per_person": {
-      "STORY": 20.5,
-      "NOVEL": 48.8,
-      "VIDEO": 33.8,
-      "CIRCUIT": 42.8,
-      "STUDENT": 36.5,
-      "DEMAND": 31.9
+      "STORY": 0.2053,
+      "NOVEL": 0.4884,
+      "VIDEO": 0.3383,
+      "CIRCUIT": 0.4275,
+      "STUDENT": 0.3652,
+      "DEMAND": 0.3188
      }
     },
     "ICE at 2K - no memory (recent turns only)": {
@@ -38359,12 +38374,12 @@
      "worse": 38,
      "same_prompt": 0,
      "per_person": {
-      "STORY": 33.6,
-      "NOVEL": 54.3,
-      "VIDEO": 31.8,
-      "CIRCUIT": 37.1,
-      "STUDENT": 41.0,
-      "DEMAND": 28.4
+      "STORY": 0.3359,
+      "NOVEL": 0.5426,
+      "VIDEO": 0.3184,
+      "CIRCUIT": 0.3707,
+      "STUDENT": 0.4101,
+      "DEMAND": 0.2843
      }
     },
     "vector search at 2K - no memory (recent turns only)": {
@@ -38380,12 +38395,12 @@
      "worse": 31,
      "same_prompt": 0,
      "per_person": {
-      "STORY": 17.9,
-      "NOVEL": 30.2,
-      "VIDEO": 15.3,
-      "CIRCUIT": 20.4,
-      "STUDENT": 21.6,
-      "DEMAND": 15.8
+      "STORY": 0.1787,
+      "NOVEL": 0.3023,
+      "VIDEO": 0.1535,
+      "CIRCUIT": 0.2038,
+      "STUDENT": 0.2159,
+      "DEMAND": 0.1584
      }
     },
     "A-Mem - no memory (recent turns only)": {
@@ -38401,12 +38416,12 @@
      "worse": 31,
      "same_prompt": 0,
      "per_person": {
-      "STORY": 27.8,
-      "NOVEL": 43.4,
-      "VIDEO": 28.2,
-      "CIRCUIT": 30.9,
-      "STUDENT": 25.8,
-      "DEMAND": 27.1
+      "STORY": 0.2776,
+      "NOVEL": 0.4341,
+      "VIDEO": 0.2822,
+      "CIRCUIT": 0.3092,
+      "STUDENT": 0.2584,
+      "DEMAND": 0.2705
      }
     },
     "Mem0 - no memory (recent turns only)": {
@@ -38422,12 +38437,12 @@
      "worse": 28,
      "same_prompt": 0,
      "per_person": {
-      "STORY": 11.0,
-      "NOVEL": 26.4,
-      "VIDEO": 18.4,
-      "CIRCUIT": 27.5,
-      "STUDENT": 18.0,
-      "DEMAND": 13.0
+      "STORY": 0.1103,
+      "NOVEL": 0.2636,
+      "VIDEO": 0.1841,
+      "CIRCUIT": 0.2748,
+      "STUDENT": 0.1798,
+      "DEMAND": 0.1304
      }
     },
     "Graphiti - no memory (recent turns only)": {
@@ -38443,12 +38458,12 @@
      "worse": 34,
      "same_prompt": 11,
      "per_person": {
-      "STORY": 1.5,
-      "NOVEL": 11.6,
-      "VIDEO": 8.0,
-      "CIRCUIT": 1.5,
-      "STUDENT": 1.1,
-      "DEMAND": 2.9
+      "STORY": 0.0152,
+      "NOVEL": 0.1163,
+      "VIDEO": 0.0796,
+      "CIRCUIT": 0.0153,
+      "STUDENT": 0.0112,
+      "DEMAND": 0.029
      }
     }
    },

@@ -1,6 +1,6 @@
 # ALL RESULTS — FINAL (LSREP, LongMemEval-S, LoCoMo, BEAM) and Z4 (Mem0, A-Mem, Graphiti)
 
-Generated 2026-12-20 at commit `5d2847ab` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
+Generated 2026-12-20 at commit `8b4c32e1` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
 
 Grades: judge Muse 1.3, rubric grade-2 (correct / partial / incorrect / uncertain; ACC counts only 'correct'); synthetic grades re-graded with SOURCES filled (pre-registration revision 21). Second-model checks: GPT-6 Luna answers, Claude Haiku 5.5 judges (revision 20).
 
@@ -5205,7 +5205,59 @@ Which layer was on the page, after a change (asks; old value given):
 - Graphiti: both 61, 2; neither 32, 2; new only 27, 1; old only 37, 6
 - long context: both 398, 7; new only 15, 0
 
-## I19. FOUND_KEPT_READ (JSON only; found_kept_read.py)
+## I19. CLASSIFIER_SIX_OVERLAP (JSON only; classifier_overlap_six.py)
+
+```json
+{
+ "labelled_rows": 33197,
+ "turns": {
+  "STORY": {
+   "turns": 858,
+   "in_labelled": 0
+  },
+  "NOVEL": {
+   "turns": 759,
+   "in_labelled": 0
+  },
+  "VIDEO": {
+   "turns": 544,
+   "in_labelled": 0
+  },
+  "CIRCUIT": {
+   "turns": 656,
+   "in_labelled": 0
+  },
+  "STUDENT": {
+   "turns": 752,
+   "in_labelled": 0
+  },
+  "DEMAND": {
+   "turns": 434,
+   "in_labelled": 0
+  }
+ },
+ "turns_total": 4003,
+ "turns_in_labelled": 0,
+ "questions": 663,
+ "questions_in_labelled": 2,
+ "question_matches": [
+  {
+   "words": 6,
+   "sources": [
+    "synthetic"
+   ]
+  },
+  {
+   "words": 8,
+   "sources": [
+    "lmsys"
+   ]
+  }
+ ]
+}
+```
+
+## I20. FOUND_KEPT_READ (JSON only; found_kept_read.py)
 
 ```json
 {
@@ -5988,7 +6040,7 @@ Which layer was on the page, after a change (asks; old value given):
 }
 ```
 
-## I20. HUMAN_ALL (JSON only; human_sample.py)
+## I21. HUMAN_ALL (JSON only; human_sample.py)
 
 ```json
 {
@@ -6131,7 +6183,7 @@ Which layer was on the page, after a change (asks; old value given):
 }
 ```
 
-## I21. HUMAN_SIX (JSON only; human_sample.py)
+## I22. HUMAN_SIX (JSON only; human_sample.py)
 
 ```json
 {
@@ -6270,7 +6322,7 @@ Which layer was on the page, after a change (asks; old value given):
 }
 ```
 
-## I22. ICE_READ (JSON only; ice_read.py)
+## I23. ICE_READ (JSON only; ice_read.py)
 
 ```json
 {
@@ -6713,7 +6765,7 @@ Which layer was on the page, after a change (asks; old value given):
 }
 ```
 
-## I23. LOCAL_SECOND (JSON only; local_second.py)
+## I24. LOCAL_SECOND (JSON only; local_second.py)
 
 ```json
 {
@@ -6819,7 +6871,7 @@ Which layer was on the page, after a change (asks; old value given):
 }
 ```
 
-## I24. LOCOMO_MEMORY (JSON only; locomo_memory.py)
+## I25. LOCOMO_MEMORY (JSON only; locomo_memory.py)
 
 ```json
 {
@@ -6915,7 +6967,7 @@ Which layer was on the page, after a change (asks; old value given):
 }
 ```
 
-## I25. LONG_WINDOW (JSON only; evidence_found.py, long_window.py, union.py, why_wrong.py)
+## I26. LONG_WINDOW (JSON only; evidence_found.py, long_window.py, union.py, why_wrong.py)
 
 4,536 rows, one per ask; values counted:
 
@@ -6944,7 +6996,7 @@ Which layer was on the page, after a change (asks; old value given):
 }
 ```
 
-## I26. MINI_JUDGE (JSON only; mini_judge.py, second_model.py)
+## I27. MINI_JUDGE (JSON only; mini_judge.py, second_model.py)
 
 ```json
 {
@@ -7688,7 +7740,7 @@ Which layer was on the page, after a change (asks; old value given):
 }
 ```
 
-## I27. MINI_JUDGE_CHEAP (JSON only; mini_judge.py)
+## I28. MINI_JUDGE_CHEAP (JSON only; mini_judge.py)
 
 ```json
 {
@@ -8359,7 +8411,7 @@ Which layer was on the page, after a change (asks; old value given):
 }
 ```
 
-## I28. MINI_JUDGE_GLM (JSON only; deferred_results.py, mini_judge.py)
+## I29. MINI_JUDGE_GLM (JSON only; deferred_results.py, mini_judge.py)
 
 ```json
 {
@@ -8813,7 +8865,7 @@ Which layer was on the page, after a change (asks; old value given):
 }
 ```
 
-## I29. QUESTION_MIX (JSON only; question_mix.py)
+## I30. QUESTION_MIX (JSON only; question_mix.py)
 
 ```json
 {
@@ -9134,7 +9186,7 @@ Which layer was on the page, after a change (asks; old value given):
 }
 ```
 
-## I30. S9_GATE (JSON only; deferred_results.py, s9_gate.py)
+## I31. S9_GATE (JSON only; deferred_results.py, s9_gate.py)
 
 ```json
 {
@@ -9167,7 +9219,7 @@ Which layer was on the page, after a change (asks; old value given):
 }
 ```
 
-## I31. SUBSET_CHECK (JSON only; subset_check.py)
+## I32. SUBSET_CHECK (JSON only; subset_check.py)
 
 ```json
 {
@@ -9275,7 +9327,7 @@ Which layer was on the page, after a change (asks; old value given):
 }
 ```
 
-## I32. TRACE_EXAMPLE (JSON only; trace_example.py)
+## I33. TRACE_EXAMPLE (JSON only; trace_example.py)
 
 ```json
 {
@@ -9314,7 +9366,7 @@ Which layer was on the page, after a change (asks; old value given):
 }
 ```
 
-## I33. WHAT_IS_ASKED (JSON only; what_is_asked.py)
+## I34. WHAT_IS_ASKED (JSON only; what_is_asked.py)
 
 ```json
 {
@@ -9377,7 +9429,7 @@ Which layer was on the page, after a change (asks; old value given):
 }
 ```
 
-## I34. WHO_IS_ASKED (JSON only; who_is_asked.py)
+## I35. WHO_IS_ASKED (JSON only; who_is_asked.py)
 
 ```json
 {
@@ -9640,7 +9692,7 @@ Which layer was on the page, after a change (asks; old value given):
 }
 ```
 
-## I35. WITHOUT_WORLD (JSON only; without_world.py)
+## I36. WITHOUT_WORLD (JSON only; without_world.py)
 
 ```json
 {

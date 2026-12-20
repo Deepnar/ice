@@ -1,6 +1,6 @@
 # Papers 2 and 3 — every number (generated; do not edit)
 
-From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit `5d2847ab`, v3). In the papers: `\R{key}`.
+From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit `8b4c32e1`, v3). In the papers: `\R{key}`.
 
 | key | value | source |
 |---|---|---|
@@ -3948,6 +3948,8 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `lmep-only-ice` | 4 | ALL_RESULTS.official_checks.lme_vector_paired |
 | `lmep-only-vector` | 10 | ALL_RESULTS.official_checks.lme_vector_paired |
 | `lmep-p` | 0.18 | ALL_RESULTS.official_checks.lme_vector_paired |
+| `lmep-diff` | -6.0 | ALL_RESULTS.official_checks.lme_vector_paired |
+| `lmep-ci` | [-13.0, +1.0] | ALL_RESULTS.official_checks.lme_vector_paired |
 | `lcv-diff` | +7.6 | ALL_RESULTS.official_checks.locomo_vector |
 | `su-six-ice-judged` | 18.8 | SCA_UNION |
 | `su-six-ice-safe` | 25.8 | SCA_UNION |
@@ -15576,7 +15578,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-replication-icevectorperpersonmusemuse-story` | 21.6 | DEFERRED_QWEN_GLM.replication.ICE - vector per person, Muse / Muse.STORY |
 | `dq-replication-icevectorperpersonmusemuse-novel` | 4.9 | DEFERRED_QWEN_GLM.replication.ICE - vector per person, Muse / Muse.NOVEL |
 | `dq-replication-icevectorperpersonmusemuse-video` | 9.9 | DEFERRED_QWEN_GLM.replication.ICE - vector per person, Muse / Muse.VIDEO |
-| `dq-replication-icevectorperpersonmusemuse-circuit` | -40.0 | DEFERRED_QWEN_GLM.replication.ICE - vector per person, Muse / Muse.CIRCUIT |
+| `dq-replication-icevectorperpersonmusemuse-circuit` | -0.4 | DEFERRED_QWEN_GLM.replication.ICE - vector per person, Muse / Muse.CIRCUIT |
 | `dq-replication-icevectorperpersonmusemuse-student` | 14.6 | DEFERRED_QWEN_GLM.replication.ICE - vector per person, Muse / Muse.STUDENT |
 | `dq-replication-icevectorperpersonmusemuse-demand` | 12.7 | DEFERRED_QWEN_GLM.replication.ICE - vector per person, Muse / Muse.DEMAND |
 | `dq-replication-icevectorqwen4glm-diff` | +12.5 | DEFERRED_QWEN_GLM.replication.ICE - vector, Qwen4 / GLM |
@@ -16193,7 +16195,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-samebudgetpaired-iceat2kamem-perperson-video` | 3.0 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - A-Mem.per_person.VIDEO |
 | `dq-samebudgetpaired-iceat2kamem-perperson-circuit` | 6.2 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - A-Mem.per_person.CIRCUIT |
 | `dq-samebudgetpaired-iceat2kamem-perperson-student` | 15.0 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - A-Mem.per_person.STUDENT |
-| `dq-samebudgetpaired-iceat2kamem-perperson-demand` | 100.0 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - A-Mem.per_person.DEMAND |
+| `dq-samebudgetpaired-iceat2kamem-perperson-demand` | 1.0 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - A-Mem.per_person.DEMAND |
 | `dq-samebudgetpaired-iceat2kmem0-diff` | +18.7 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Mem0 |
 | `dq-samebudgetpaired-iceat2kmem0-ci` | [+14.4, +23.0] | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Mem0 |
 | `dq-samebudgetpaired-iceat2kmem0-n` | 1,372 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Mem0.n |

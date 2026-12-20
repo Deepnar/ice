@@ -245,6 +245,8 @@ def numbers(n, j):
             for x in ("only_ice", "only_vector"):
                 n.int(f"lmep-{x.replace('_', '-')}", v[x], src + ".lme_vector_paired")
             n.put("lmep-p", f"{v['p']:.2f}", src + ".lme_vector_paired")
+            n.diff("lmep-diff", v["diff"], src + ".lme_vector_paired")
+            n.interval("lmep-ci", v["ci95"], src + ".lme_vector_paired")
     n.diff("lcv-diff", loc["bare_dated_b2000"]["all"]["j"] - loc["bare_b2000"]["all"]["j"], src + ".locomo_vector")
     if (RESULTS / "SCA_UNION.json").exists():
         sca = load("SCA_UNION.json")
@@ -774,6 +776,10 @@ def tables(n):
              ("LSREP, six people", R("n-six-all"), "u-six-ice", "u-six-vector", "u-six-long", gap("six"))]
     rows = [r"\midrule" if t is None else line(t[0], [t[1], *ice_first(best(list(t[2:5]))), t[5]]) for t in tests]
     out["who_wins"] = grid("@{}lrrrrl@{}", r"Test & Questions & \OursCell ICE & Vector & Long context & ICE minus vector", rows)
+    # the single paper's copy prints LongMemEval's paired difference and interval where paper 3's (frozen) prints McNemar's p
+    tests[0] = tests[0][:5] + (f"{R('lmep-diff')} {R('lmep-ci')}",)
+    rows = [r"\midrule" if t is None else line(t[0], [t[1], *ice_first(best(list(t[2:5]))), t[5]]) for t in tests]
+    out["who_wins_single"] = grid("@{}lrrrrl@{}", r"Test & Questions & \OursCell ICE & Vector & Long context & ICE minus vector", rows)
     cells = lambda k, sys, tag="": [R(f"ch-{k}-{sys}{tag}-{x}") for x in ("current", "old", "neither")]
     rows = [line(NAME[x], [*cells("six", x), *cells("priv", x), *cells("syn", x)], x == "ice") for x in ("ice", "vector", "long")]
     heads = " & ".join(rf"\multicolumn{{3}}{{c}}{{{t} ({R(f'ch-{k}-ice-n')})}}" for k, t in (("six", "Six people"), ("priv", "The author's"), ("syn", "Synthetic")))

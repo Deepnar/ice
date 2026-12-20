@@ -1386,9 +1386,11 @@ def _lme_paired(vector_rows):
         mine = verdicts[ice] | {q: bool(v) for q, v in lanes[ice]["withheld_as_decided"].items()}   # where ICE showed no memory, its own answer
         both = set(mine) & set(verdicts[vector])
         better, worse = sum(mine[q] and not verdicts[vector][q] for q in both), sum(verdicts[vector][q] and not mine[q] for q in both)
+        per = {q: [int(mine[q]) - int(verdicts[vector][q])] for q in sorted(both)}      # each question its own family: no repeats here
         out[f"{ice} vs {vector}"] = dict(n=len(both), ice=round(sum(mine[q] for q in both) / len(both), 4),
                                          vector=round(sum(verdicts[vector][q] for q in both) / len(both), 4),
-                                         only_ice=better, only_vector=worse, p=mcnemar(better, worse))
+                                         only_ice=better, only_vector=worse, p=mcnemar(better, worse),
+                                         diff=round((better - worse) / len(both), 4), ci95=cluster_interval(per))
     return out
 
 

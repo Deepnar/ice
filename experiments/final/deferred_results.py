@@ -229,11 +229,13 @@ def main():
         common = set(by(muse, "full_default")) & set(by(muse, "bare_dated")) & set(by(six, "full_default")) & set(by(six, "bare_dated"))
         p = paired({k: v for k, v in by(cells, "full_default").items() if k in common}, {k: v for k, v in by(cells, "bare_dated").items() if k in common})
         res["replication"][f"ICE - vector, {name}"] = p
-        per = {h: round(100 * paired({k: v for k, v in by(cells, "full_default").items() if k in common and k[0] == h},
-                                     {k: v for k, v in by(cells, "bare_dated").items() if k in common and k[0] == h})["diff"], 1) for h in SIX}
+        # a fraction like every other rate in this file (published_scores reads a float in [-1, 1] as one: CIRCUIT's -0.4 points
+        # printed as -40.0 when this was stored in points, 2026-12-20)
+        per = {h: round(paired({k: v for k, v in by(cells, "full_default").items() if k in common and k[0] == h},
+                               {k: v for k, v in by(cells, "bare_dated").items() if k in common and k[0] == h})["diff"], 4) for h in SIX}
         res["replication"][f"ICE - vector per person, {name}"] = per
         rows.append([f"ICE − vector, {name}", p["n"], f"{100 * p['diff']:+.1f} {ci(p['ci95'], True)}", f"p {pv(p['p'])}",
-                     " ".join(f"{h} {v:+.1f}" for h, v in per.items())])
+                     " ".join(f"{h} {100 * v:+.1f}" for h, v in per.items())])
     md += ["## 2. Same asks, FINAL's set-up (Muse reader, Muse judge) against this one", ""] + table(
         ["", "asks", "Muse / Muse", "Qwen4 / GLM", "same verdict % / per person"], rows) + [""]
 
@@ -359,8 +361,9 @@ def main():
                    ("bare_dated_b2000", "amem"), ("bare_dated_b2000", "mem0"), ("bare_dated_b2000", "graphiti"),
                    *[(c, "recent_only") for c in ("full_default", "bare_dated", "full_b2000", "bare_dated_b2000", "amem", "mem0", "graphiti")]]:
         p = paired(by(every, a_), by(every, b_))
-        per = [round(100 * paired(by(every, a_, (h,)), by(every, b_, (h,)))["diff"], 1) for h in SIX]
-        res["same_budget_paired"][f"{names[a_]} - {names[b_]}"] = dict(p, per_person=dict(zip(SIX, per)))
+        fractions = [round(paired(by(every, a_, (h,)), by(every, b_, (h,)))["diff"], 4) for h in SIX]
+        per = [round(100 * f, 1) for f in fractions]
+        res["same_budget_paired"][f"{names[a_]} - {names[b_]}"] = dict(p, per_person=dict(zip(SIX, fractions)))   # fractions, as above
         rows.append([f"{names[a_]} − {names[b_]}", p["n"], f"{100 * p['diff']:+.1f}", ci(p["ci95"], True), pv(p["p"]),
                      f"{p['better']}/{p['worse']}", min(per), max(per)])
     md += ["Paired, % correct, same asks:", ""] + table(
