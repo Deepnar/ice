@@ -1,0 +1,43 @@
+% Template-neutral tools the shared body needs (tables, TikZ styles, cross-references).
+% Loaded after hyperref by every version of paper 1.
+\usepackage{cleveref}
+\usepackage{caption}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{float}      % [H]: an appendix table stays under its own heading
+\usepackage{adjustbox}
+\usepackage{needspace}
+% a table at its own size, shrunk only when it is wider than the page (never stretched)
+% rows of wrapped text need air between them
+\newcommand{\AiryRows}{\renewcommand{\arraystretch}{1.12}}
+\newcommand{\Fit}[1]{\adjustbox{max width=\linewidth}{#1}}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{patterns,arrows.meta,positioning,fit,backgrounds,calc}
+
+% --- Shared styles for the architecture diagrams ---
+\tikzset{
+  icebox/.style={draw=blue!40!black, fill=blue!5, rounded corners=2pt,
+    align=center, font=\scriptsize, inner sep=3pt, minimum height=6mm},
+  icephase/.style={draw=gray!50, fill=gray!8, rounded corners=3pt,
+    align=center, font=\scriptsize\bfseries, inner sep=4pt},
+  icestore/.style={draw=teal!50!black, fill=teal!8, rounded corners=2pt,
+    align=center, font=\scriptsize, inner sep=3pt, minimum width=17mm, minimum height=9mm},
+  iceleg/.style={draw=orange!60!black, fill=orange!8, rounded corners=2pt,
+    align=center, font=\scriptsize, inner sep=2pt, minimum width=15mm, minimum height=6mm},
+  icecore/.style={draw=red!50!black, fill=red!6, rounded corners=2pt,
+    align=center, font=\scriptsize\bfseries, inner sep=3pt},
+  iceflow/.style={-{Stealth[length=2mm]}, draw=gray!60, thick},
+  iceflowd/.style={-{Stealth[length=2mm]}, draw=gray!60, thick, dashed},
+}
+
+% --- Table helpers ---
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+% When a result was planned: registered, added, or exploratory (WRITING_RULES; PAPERS_PENDING P18)
+\newcommand{\Stage}[1]{{\footnotesize\textsf{[#1]}}}
+% Who answered and who judged, said the same way under every LSREP table of both papers.
+\newcommand{\ByMuse}{Answers: Muse Spark 1.2; judge: Muse Spark 1.3 with LSREP's prompt.}

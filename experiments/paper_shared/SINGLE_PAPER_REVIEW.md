@@ -1,0 +1,101 @@
+# The single paper's cold reviews (written 20 Dec 2026; every review question asked so far, gathered in one place)
+
+Sources merged here, nothing dropped: WRITING_RULES R12 items 1-11 and its second round 12-16; WRITING_PLAN step 9 (reviews 1, 2, 3 and their
+added questions); PAPERS_PENDING P54 point 3, P55 (blur and overlap), P56 point 6, P65 (calibration review); and the maintainer's
+requirements of 20 Dec (flow, ICE and LSREP both showcased, appendix pointers, successor to paper 1). Questions written for TWO papers are
+asked here of the two halves of one paper.
+
+**What the reviewer gets:** only the compiled PDF, the **results list** (the title of every result section in ALL_RESULTS Parts A-I, what it
+measures and the one-line conclusion it supports; no numbers, no private text), and the prompt below. A fresh model with no repository,
+notes or chat history. Every item it lists is fixed or answered in the text before a person reads the paper. Every item of 13 is checked
+against the results files before a sentence is strengthened.
+
+**Before the review, we check ourselves** (the reviewer cannot know the list): every section of ALL_RESULTS has its home from the outline
+(main text, appendix, or left out with the maintainer's yes), and every one of the 50 tables and figures in P54 point 2 is placed.
+
+---
+
+## Review A: the single paper alone
+
+> You are a strict, skeptical reviewer at [venue] seeing this work for the first time, and also the authors' mentor: be as hard on it as a
+> reviewer, but your aim is a better paper, not only a list of faults. With every criticism, say what you would do instead. The numbered
+> questions below are where to start, not where to stop: the aim is the best version of this paper, so raise anything that would improve it
+> even if no question asks for it. Read this PDF and the results list beside it (the title of every result table the project produced, what
+> it measures and the conclusion it supports; no numbers). List:
+>
+> **Reading it**
+> 1. every undefined term, abrupt transition, or unexplained number;
+> 2. every paragraph you had to re-read to understand;
+> 3. every contradiction between a claim and a table or figure;
+> 4. every place a reader would ask "what was the exact n?", "how often did that sub-case happen?" or "what is the breakdown?" — a count
+>    or split the saved data could answer without new experiments;
+> 5. every number that looks off — too good, too precise, out of line with the rest, or with no denominator — and every claim stated more
+>    strongly than its number supports;
+> 6. whether the paper's direction holds up: is the central question clear and worth asking, do the conclusions follow from the results,
+>    and would you frame the contribution differently;
+> 7. anything confusing about what was actually done — data, systems, setup, grading — that would make you distrust a result;
+> 8. the top 3 reasons you would reject this paper, and for each what would turn it into a reason to accept;
+>
+> **What is in it, and where**
+> 9. from the results list: which results are missing from the paper and should be in it, where, and why, and which in the paper you would
+>    take out;
+> 10. which parts should be expanded (a result in one line that deserves a paragraph, a table or a figure) and which shrunk or cut, and why;
+> 11. which tables and figures should move from the appendix to the main text, and which from the main text to the appendix, and why;
+> 12. **What is undersold?** Go through every table and figure, the appendices too, and list each large, real difference the text does not
+>     say, says only in passing, or leaves in an appendix. For each: the table, the two numbers, the interval or n, whether it is firm, why
+>     it matters, and the sentence you would write. Include differences that go against the authors' own system. A result goes here only if
+>     its numbers carry it;
+> 13. which two results would you lead with, and are they the ones the abstract leads with?
+> 14. for every result you call strong, what would have to be wrong for it to disappear?
+>
+> **Its two halves: a memory, and the test of a memory**
+> 15. in one sentence each: what does the paper say about memory SYSTEMS, and what does it say about the TESTS of them? Are both clear,
+>     and does either swallow the other?
+> 16. is the memory (ICE) described well enough to rebuild it: what is stored, how a message becomes a prompt, how a reply becomes a fact,
+>     what each part does? Which part would you not know how to build?
+> 17. is the test (LSREP) presented as an idea, a design and an evaluation in its own right: what it is, how its histories, questions and
+>     answer keys are made, what it measures that other tests do not, and why its measures can be trusted? What is missing?
+> 18. does the paper establish something about how much complexity a memory needs, or only say so? Does it claim more than one system's
+>     parts can show? Is development evidence used fairly?
+> 19. which sections, tables or paragraphs sit in the wrong half (a finding about a test told as a finding about a memory, or the reverse)?
+>     The two easy slips: the systems' audit on LoCoMo (about the systems, never "LoCoMo measures X"), and dates (a part that helps a memory,
+>     against a score that moves when the set-up has no dates).
+>
+> **Flow**
+> 20. does the paper go from small to big, each section answering the question the one before it raised? Where does it jump, double back,
+>     or meet the same test twice in different places? Where are numbers jumbled together so that a reader cannot tell which set-up,
+>     history or system they belong to?
+> 21. for each pointer to the appendix: is there a one- or two-line summary in the main text that says what the reader will find and the
+>     result? Which appendix results have no pointer at all?
+> 22. is it clear this paper follows an earlier one (paper 1): what that one showed, and what is new here? Does Related Work make one
+>     argument about memory systems and how they are evaluated, or is it a list?
+> 23. anything else, in any form: what you would change if this were your paper.
+>
+> Do not praise.
+
+---
+
+## Review B: the three-way comparison (after review A is answered; the maintainer says when)
+
+The newest paper 2, the newest paper 3, and the single paper, each anonymous ("Version 1", "Version 2", "Version 3"; nothing said about
+which is newer or that two were merged into one). Run twice with the order swapped, since a reader can favour the first one.
+
+> Three documents report the same experiments. Version [X] is one paper; versions [Y] and [Z] split the same work in two.
+> 1. Which would you rather accept, the one paper or the pair, and why?
+> 2. What is each one's main claim in one sentence, and do its results support it?
+> 3. What does one show that another lost or buried? What should the one paper take from the pair?
+> 4. Where does the one paper still carry a framing that belongs to only one of the pair (sentences, section names, tables or arguments),
+>    and where did it lose something either of the pair did well?
+> 5. For the pair: state each paper's question in one sentence; are they clearly two questions? About how much of each repeats the other,
+>    and would an editor call it one paper cut in two? Can each be understood alone? Do they contradict each other anywhere?
+> 6. For the one paper: would an editor call it two papers glued together? Which sentences make it unclear what it is about?
+> 7. Every table, figure and number in all three: which should move, in any direction (between main text and appendix, out of the one paper,
+>    or into it from the pair), and why.
+> 8. Do shared numbers agree across all three?
+> Do not praise.
+
+**Calibration (P65):** the same Review A prompt on a published, accepted memory paper, to see what such verdicts are worth before acting on
+ours.
+
+**Novelty is not asked of the reviewer** (it cannot judge it from the PDF): it is checked from the sources while writing related work
+(EvalMem, 2611.10170, MemOps, 2603.02473, 2604.11628, 2610.30755), one line each on what they did that we did not and the reverse.

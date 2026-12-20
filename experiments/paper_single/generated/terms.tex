@@ -1,0 +1,49 @@
+% The terms of papers 2 and 3, one table for both, so that they cannot differ. Check each against the code when a method changes.
+\begin{tabular}{@{}L{3.5cm}L{11.5cm}@{}}\toprule
+Term & Meaning here\\\midrule
+\multicolumn{2}{@{}l}{\emph{The test}}\\
+Turn & one user message and its reply\\
+Checkpoint & a point where the replay stops, the memory is frozen and questions are asked\\
+Four points & the checkpoints nearest to 25, 50, 75 and 100\% of a history\\
+Question; different question & one question asked at one checkpoint; the same question counted once however often it is asked\\
+Key & what a right answer must hold at that checkpoint, the values it replaced, and the turns that say so\\
+Evidence & the turns a key cites\\
+Suite & the synthetic histories S1--S7 and S9 together, the author's five together, or the six people's\\
+Registered, added, exploratory & when a result was planned: before any answer; after the first results but before its own answers; from answers already there\\
+Firm & the 95\% interval of a difference does not include zero\\\addlinespace
+\multicolumn{2}{@{}l}{\emph{What goes into a prompt}}\\
+Recent turns & the last few turns of the conversation, in every LSREP prompt whatever the memory returns\\
+Frame & everything in a prompt that is not memory: the system prompt, the recent turns and the question\\
+Memory budget; 2K & the most tokens of retrieved memory a prompt may hold; 2K is a budget of 2,000. The frame comes on top, so an LSREP prompt at 2K is 5,000 to 7,000 tokens in the mean\\
+Piece & one thing a system returns: a message, an exchange, a fact or a note\\
+With dates, dated & the day each piece was said is printed in front of it. The search and the text are unchanged\\\addlinespace
+\multicolumn{2}{@{}l}{\emph{The systems}}\\
+Plain vector search & returns the stored messages most similar in meaning to the question, up to ICE's budget, without any model rewriting or reordering them\\
+Long context & no memory: the newest 256K tokens of the history, read whole\\
+Recent only & no memory: the frame alone\\
+Reranking model & a small model that reads the question and one piece together and scores how well they fit; ICE orders its pieces by it\\\addlinespace
+\multicolumn{2}{@{}l}{\emph{The parts of a memory} (paper 2; each can be switched off in ICE)}\\
+Message; exchange & one message alone; a user's message together with the reply to it, kept as one piece\\
+Window & a run of a few consecutive messages kept as one piece, whatever the exchanges\\
+Excerpt & a passage cut from a long exchange, which can be found and shown on its own\\
+Fact & one sentence written by a model about an exchange, with its speaker, date and quote; a digest beside the exchange, not instead of it\\
+Turn summary; conversation note & a model's summary of one exchange, shown instead of it; a few lines on the whole conversation, shown in every prompt\\
+Procedure & a how-to the model extracts from the conversation (``the user deploys with these steps'')\\
+Topic grouping & sorting exchanges into topics and searching only the topic the question seems to be about\\
+Meaning search & finds the pieces whose embedding is closest to the question's, so a question and a piece match without sharing words\\
+Keyword search & finds the pieces that share the question's rarer words (BM25), so a name or a number matches exactly\\
+Fusion & merging several searches' lists by rank: a piece high in more lists comes first\\
+Fading & a score that falls with a piece's age and rises when it is shown; low scores rank lower and in time move to an archive\\
+Fetch decision & the rule that decides whether a message gets memory at all\\
+Candidate pool & how many pieces the reranking model reads before the best fill the budget\\
+Build-up; take-out & adding parts one at a time to a single search; removing one part at a time from the whole system\\\addlinespace
+\multicolumn{2}{@{}l}{\emph{The scores}}\\
+ACC & the share of answers the judge calls fully correct\\
+Evidence found & the share of the cited turns that reached the prompt; needs no answer and no judge\\
+Top ten & the same within a system's ten best pieces\\
+F1 & LoCoMo's own score: words shared between answer and key\\
+J & the share of answers a judge model accepts on LoCoMo, with Mem0's lenient judge prompt\\
+SCA & supported current accuracy: ACC that also rejects outdated values and claims the conversation does not support. Reported only as a range, in the paper on LSREP\\
+Flag & a claim the claim check calls invented\\
+Answering model, judge \emph{of record} & the one model whose answers, and the one judge whose verdicts, every LSREP number rests on unless the text names another\\\bottomrule
+\end{tabular}

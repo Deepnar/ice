@@ -1,0 +1,57 @@
+% The single paper's body. Outline and table homes: experiments/paper_shared/WRITING_PLAN.md ("THE SINGLE PAPER"). Rules: WRITING_RULES.md
+% (R1-R15). Every number through \R{key}; ICE grey in every table (R14); each test visited once (R15); two set-ups never mixed
+% (FINAL: Muse reader and judge; deferred: Qwen4 reader, GLM judge). Written fresh: nothing is pasted from papers 2 and 3 unchecked (R13).
+
+\begin{abstract}
+% Written last.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+% Page-1 example (S4 poet, synthetic). The question: the same memory, opposite verdicts from different tests. Paper 1 and what is new.
+% What we did; scope as a design fact (R9). The two halves: a memory taken apart, and the test of a memory.
+
+\section{Related work}\label{sec:related}
+% One argument: memory systems; how memory is evaluated; the long-conversation line (ACL/EMNLP). CITATIONS_VERIFIED only.
+
+\section{The memories under test}\label{sec:memories}
+% ICE as an architecture (figure): stored, read, written, aged; every part in a plain sentence with an example.
+% Plain vector search, long context, Mem0, A-Mem, Graphiti, no memory.
+
+\section{LSREP: the test, and how it is graded}\label{sec:lsrep}
+% LSREP as an idea and a design: histories (synthetic 8, the author's 5, six people), questions, keys, the four points.
+% The public benchmarks in their own scoring. Readers and judges (both set-ups); judge against people. ACC first, then found / kept / read.
+
+\section{Who wins depends on the test}\label{sec:who}
+% Every system on every test; the six people, five systems; replication across set-ups; four points; same token budget; no-memory floor.
+
+\section{Which parts earn their place}\label{sec:parts}
+% Found on three tests; answered at 2K; S9 with the rescue put back; development; what was taken out.
+
+\section{Why the verdict moves}\label{sec:why}
+% Whose words; whose conversation; how far back; found / kept / read; what the set-up changes.
+
+\section{Home field}\label{sec:home}
+% ICE and LSREP were built together; what survives it.
+
+\section{Can the numbers be trusted?}\label{sec:trust}
+% People against the judge; the judge tests; the second answering model; the claim checker; the registered tests.
+
+\section{What to build first, and how to test it}\label{sec:build}
+
+\section{Limitations}\label{sec:limits}
+
+\section{Conclusion}\label{sec:conclusion}
+
+\bibliography{\PaperBib}
+
+\appendix
+\section{ICE as built}\label{app:ice}
+\section{LSREP in full}\label{app:lsrep}
+\section{Every history and question type}\label{app:histories}
+\section{The public benchmarks in full}\label{app:public}
+\section{The parts in full}\label{app:parts}
+\section{Cost}\label{app:cost}
+\section{The checks of the grading in detail}\label{app:grading}
+\section{A local answering model}\label{app:local}
+\section{Terms}\label{app:terms}
+\section{Prompts}\label{app:prompts}

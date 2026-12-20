@@ -1,0 +1,58 @@
+% The single paper (papers 2 and 3 merged, maintainer 2026-12-19; outline approved 2026-12-20): ICE as an architecture, LSREP as an idea, a design and an evaluation, and how far a memory's verdict moves with the test. Successor of paper 1 (arXiv 2609.16730).
+% Generic, venue-agnostic canonical version (the maintainer, 2026-12-01): written to full quality, no venue
+% template; venue twins are derived from it later and never take edits of their own.
+% Every result comes from generated/numbers.tex through \R{key} (experiments/paper_shared/generate_numbers.py,
+% one source: experiments/final/results/ALL_RESULTS.json); check_numbers.py fails the build on a hand-typed one.
+% Reports system v3 (FINAL + Z4) only — never paper 1's v2 numbers.
+\documentclass[11pt,a4paper]{article}
+
+% --- Page geometry: comfortable single-column layout ---
+\usepackage[margin=1in]{geometry}
+
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{placeins}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage[htt]{hyphenat} % allow hyphenation of \texttt{} content (long code identifiers)
+\sloppy
+\tolerance=2000
+\emergencystretch=3em
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+% Hooks the shared body uses; each version of the paper defines them for its own template.
+\newcommand{\GenDir}{generated}
+\newcommand{\PaperBib}{references}
+\newcommand{\PaperKeywords}{}
+\newcommand{\BroaderImpact}[1]{\section*{Broader Impact Statement}#1}
+\input{shared_preamble}
+% Table marks (generate_numbers.py MARKS): the best value bold; ICE's rows and columns shaded in this paper.
+\newcommand{\Best}[1]{\textbf{#1}}
+\newcommand{\OursRow}{\rowcolor{black!8}}
+\newcommand{\OursCell}{\cellcolor{black!8}}
+
+% --- Section spacing (compact, journal-article feel) ---
+\usepackage{titlesec}
+\title{\bfseries Rashomon [main title open]\\\large What Makes a Memory System Win, Architecture or Benchmark?}
+
+\author{Deepesh Sonar\\[2pt]
+  \normalsize Thakur College of Engineering and Technology, Computer Engineering, Mumbai, India\\
+  \normalsize\href{mailto:18deepnar@gmail.com}{\texttt{18deepnar@gmail.com}}}
+
+\date{}
+
+\input{generated/numbers.tex}
+\bibliographystyle{plainnat}
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\input{body}
+\end{document}

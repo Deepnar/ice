@@ -128,6 +128,13 @@ experiments/paper3/*.fdb_latexmk
 experiments/paper3/*.blg
 experiments/paper3/*.bbl
 experiments/paper3/*.pdf
+experiments/paper_single/*.log
+experiments/paper_single/*.out
+experiments/paper_single/*.fls
+experiments/paper_single/*.fdb_latexmk
+experiments/paper_single/*.blg
+experiments/paper_single/*.bbl
+experiments/paper_single/*.pdf
 
 # anonymised copies of the papers, for the maintainer only (experiments/paper_shared/anon.py)
 experiments/paper2/anon/

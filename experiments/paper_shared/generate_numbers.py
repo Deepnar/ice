@@ -1,6 +1,6 @@
 """Every number papers 2 and 3 print, from ONE source: experiments/final/results/ALL_RESULTS.json.
 
-Writes, identically into experiments/paper2/generated/ and experiments/paper3/generated/:
+Writes, identically into experiments/paper2/generated/, experiments/paper3/generated/ and experiments/paper_single/generated/:
   numbers.tex   \\R{key} for every result — an unknown key stops the build (no silent blank)
   tables/*.tex  the shared tables (the same table in both papers is the same file)
 and experiments/paper_shared/generated/numbers.md, the readable sheet: key, value, where it comes from.
@@ -26,7 +26,7 @@ from experiments.paper_shared import full_lsrep, published_scores  # noqa: E402
 
 SRC = ROOT / "experiments/final/results/ALL_RESULTS.json"
 SHARED = ROOT / "experiments/paper_shared/generated"
-PAPERS = (ROOT / "experiments/paper2/generated", ROOT / "experiments/paper3/generated")
+PAPERS = (ROOT / "experiments/paper2/generated", ROOT / "experiments/paper3/generated", ROOT / "experiments/paper_single/generated")
 
 SYS = {"ice": "full_default", "vector": "bare_vector", "long": "long_context", "recent": "recent_only",
        "mem0": "mem0", "amem": "amem", "graphiti": "graphiti"}
