@@ -3369,6 +3369,11 @@ number looked plausible; only two runs side by side showed it.
 **Rule.** Anything that feeds a seeded resample or a sign-flip test iterates in a fixed order: `sorted(...)` around every set. Prove it the
 cheap way, by running the report under two `PYTHONHASHSEED` values and comparing the outputs byte for byte.
 
+**It came back (2026-12-20)** in a script written after the rule: `deferred_results.py` passed `{ask: …}` dicts built from set
+intersections straight to `all_results.cluster_interval`, and the paper's replication intervals moved by 0.1-0.3 between two runs.
+Fixed at the one door — a wrapper that sorts the families before resampling — rather than at each caller. **A rule that lives at every
+call site is broken by the next caller; put the sort inside the shared function's entrance.**
+
 
 ### 185. A version named "meaning alone" had the reranker on
 

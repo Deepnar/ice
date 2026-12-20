@@ -10393,7 +10393,24 @@ judge `or-glm53flash-low` (z-ai/glm-5.3-flash, reasoning effort low; thinking of
   own recent_only question units, `local-read-floor-<h>`; 1,392 answers); verdicts only, GLM low. 12 grade folders, 0 pending; judge
   replies unparseable on 46 (~1.1%, ungraded). Balance $5.21 -> $1.65 ($3.56). Results: DEFERRED_QWEN_GLM §6.
 - **Not run:** the memory systems at four points on the 14 original histories (L2); ICE/vector 2K at the four points of the 14 (L3's
-  other half); the controls (`30-controls.sh`, built, optional).
+  other half). The controls ran after (below).
+
+### 2026-12-20, last — the six people's no-memory controls; the classifier checked against the six (v3, Z4, Added / exploratory)
+- **Controls:** `logs/run-commands/30-controls.sh` (lane `last`, stages `last-controls-*` of `run_final.last_stages()`), one pass,
+  every stage done. For each of the six people's 199 prompts that need no memory, each memory's reply (ICE, dated vector, A-Mem,
+  Mem0, Graphiti, ICE at 2K, vector at 2K) against the same reader's recent-turns-only reply, blind, both orders, judge GLM 5.3 Flash
+  low (`grade.py --controls-only`; a verdict counts when both orders agree). Grade folders `ctl-<step>-<person>`. The judge was
+  checked by people on right/wrong verdicts only, not on this comparison. Spend ~$0.62 (balance $1.65 -> $1.03).
+- **Results:** DEFERRED_QWEN_GLM §8 (`deferred_results.controls()`). Net (better - worse, points): ICE +10.3, A-Mem +8.6, vector
+  +1.5, Mem0 -5.1, ICE 2K -5.1, vector 2K -7.7, none firm; Graphiti -22.4 [-33.2, -11.7]. Paired: ICE - Graphiti +33.5, ICE - Mem0
+  +15.5, both firm. ICE fetched memory on 152 of 199. Read beside the synthetic suite's Muse controls (ICE worse on 53.4%), never
+  subtracted from them.
+- **Determinism:** `deferred_results.cluster_interval` now sorts the families (TRAPS 184 again, in a new script); two runs are
+  byte-identical. The replication intervals moved by up to 0.3 points.
+- **Classifier and the six people** (`experiments/final/classifier_overlap_six.py` -> `results/CLASSIFIER_SIX_OVERLAP.json`, no
+  model call): 0 of the six people's 4,003 user turns over 25 characters are in the 33,197 labelled rows (train, validation, test);
+  2 of their 663 questions and control prompts match a row, of 6 and 8 words, from the synthetic and LMSYS sources. The training set's
+  23,756 rows: 14,856 public logs (ShareGPT 4,981, LMSYS 4,866, WildChat 5,009), 7,971 the author's chats, 929 synthetic and hand-written.
 
 ## 2026-12-19 — ICE's parts on LoCoMo and LongMemEval, the reranker fix, intervals made order-proof, development recomputed (v3, Added)
 
