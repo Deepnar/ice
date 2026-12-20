@@ -26,7 +26,7 @@ ROUNDS[3] = ("or-qwen37flash", "or-hy4flash", "or-qwen4a3b", "or-glm53flash", "g
 CHEAP_RESULT = ROOT / "experiments/final/results/MINI_JUDGE_CHEAP.json"
 # Round 4 (maintainer 2026-12-20): GLM with less thinking, after GLM's default thinking cost ~3.5x its estimate on the deferred runs.
 # The default GLM and gpt56terra reuse their saved round-3 verdicts (no new call), for comparison on the same answers.
-ROUNDS[4] = ("or-glm53flash-low", "or-glm53flash-nothink", "or-glm53flash", "gpt56terra")
+ROUNDS[4] = ("or-glm53flash-low", "or-glm53flash", "gpt56terra")   # thinking off: refused by the provider (reasoning mandatory)
 GLM_RESULT = ROOT / "experiments/final/results/MINI_JUDGE_GLM.json"
 MARGIN = 0.05                                     # at most this far below Muse 1.3's agreement with the people
 OUT = H.FINAL / "mini-judge-test"

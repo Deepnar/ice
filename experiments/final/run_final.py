@@ -941,6 +941,38 @@ def answers_only_stages():
     return out
 
 
+VERDICT_JUDGE = "or-glm53flash-low"
+
+
+def verdict_stages():
+    """Right/wrong grading of every deferred answer by ONE judge, GLM 5.3 Flash with low thinking (maintainer 2026-12-20; round 4 on the
+    human verdicts: 92.1% agreement, inside the 5-point bar; $0.00016 a verdict there). Verdicts only: one call per answer, nothing else.
+    Own folders (vgrade-...): the night's GLM-default grades of STORY, NOVEL and VIDEO stay where they are, never mixed in."""
+    run, out, z4 = ROOT / "logs/final-run-main", [], os.path.relpath(ROOT / "logs/z4-run-main", ROOT / "logs/final-run-main")
+    from experiments.final import parts_2k as P2
+    from experiments.final import s9_fix as S9
+
+    def refs(k):
+        fp = ROOT / f"logs/final-fourpoint/{k}"
+        return dict(questions=["--occurrences", str(Z._rel(fp / "occurrences-union.json"))],
+                    ledger=["--ledger", f"logs/final-questions/{k}/ledger.json", "--changes", f"logs/final-questions/{k}/changes.json"])
+    for k in REAL:
+        g = [grade_stage(k, judge=VERDICT_JUDGE, verdicts_only=True, units=f"local-read-real-{k}", answers_dir=f"dfr-answers-real-{k}",
+                         key=f"vgrade-real-{k}", replay=False, needs=(f"dfr-answers-real-{k}",), refs=refs(k), exclude=("long_dated",))]
+        g += [grade_stage(k, judge=VERDICT_JUDGE, verdicts_only=True, units=f"{z4}/local-z4-wrap-{s}-{k}", answers_dir=f"dfr-answers-{s}-{k}",
+                          key=f"vgrade-{s}-{k}", replay=False, needs=(f"dfr-answers-{s}-{k}",), refs=refs(k)) for s in MEMORY_SYSTEMS]
+        out.append(Group(f"vgrade-six-{k}", f"right/wrong grades, GLM low: six people, five systems {k}", g, "calls"))
+    for k in REAL:
+        out.append(Group(f"vgrade-parts2k-{k}", f"right/wrong grades, GLM low: ICE's parts at 2K {k}",
+                         [grade_stage(k, judge=VERDICT_JUDGE, verdicts_only=True, units=P2.out_dir(k).name,
+                                      answers_dir=f"dfr-answers-parts2k-{k}", key=f"vgrade-parts2k-{k}", replay=False,
+                                      needs=(f"dfr-answers-parts2k-{k}",), refs=refs(k))], "calls", needs=(f"ans-parts2k-{k}",)))
+    out.append(Group("vgrade-s9fix", "right/wrong grades, GLM low: S9 whole ICE + reranker-off row without the lost rescue",
+                     [grade_stage("S9", judge=VERDICT_JUDGE, verdicts_only=True, units=S9.OUT.name, answers_dir="dfr-answers-s9fix",
+                                  key="vgrade-s9fix", replay=False, needs=("dfr-answers-s9fix",))], "calls", needs=("ans-s9fix",)))
+    return out
+
+
 def second_model_stages():
     """Revisions 41 to 43: ICE and vector search on all 19 LSREP histories, every answer graded right or wrong by the one small OpenAI
     judge the human test chose (MINI_JUDGE.json). Saved answers only: Qwen3.6's first (P20), then Muse 1.2's under the same judge. Run with
@@ -2626,6 +2658,7 @@ def final_stages(limit=None):
             + cheap_test_stages()                 # the deferred runs' cheap answerer and judge test (2026-12-20)
             + deferred_stages()                   # the deferred answered runs within the budget (2026-12-20)
             + [s for s in answers_only_stages() if s.key.startswith("ans-")]   # the same, answers only (2026-12-20)
+            + verdict_stages()                    # right/wrong grades, GLM low (2026-12-20)
             + second_model_stages()               # revisions 41-43: two answering models under one judge (2026-12-16)
             + p20_grade_stages()                  # P20's too-long prompts again (local), then its grades (cloud, LATER)
             + [ThermalCheck(m) for m in ("runmode", "everyday")])   # the laptop heat check (2026-12-13)
