@@ -676,6 +676,29 @@ class ClassifierReread(FinalRead):
                 os.environ["CLASSIFIER_MODEL_PATH"] = before
 
 
+def vector_rerank_2k_stages():
+    """Plain vector search with ICE's reranker at 2K, answered and judged right/wrong (vector_rerank_2k.py; the Qwen set-up, the six
+    people's 380 last-point questions; an outside review, 2026-12-20). The prompts are built locally first (no model); then one answer
+    and one verdict each, the same reader and judge as the 2K pair it is set beside."""
+    from experiments.final import vector_rerank_2k as V
+    run, out = ROOT / "logs/final-run-main", []
+
+    def refs(k):
+        fp = ROOT / f"logs/final-fourpoint/{k}"
+        return dict(questions=["--occurrences", str(Z._rel(fp / "occurrences-union.json"))],
+                    ledger=["--ledger", f"logs/final-questions/{k}/ledger.json", "--changes", f"logs/final-questions/{k}/changes.json"])
+    for k in REAL:
+        units, ans = V.out_dir(k).name, f"dfr-answers-vrr2k-{k}"
+        build = Once(f"vrr2k-build-{k}", f"vector + reranker at 2K, prompts built {k} (local, no model)", [V.out_dir(k) / "report.json"],
+                     lambda k=k: subprocess.run([sys.executable, "experiments/final/vector_rerank_2k.py", "--history", k], cwd=ROOT, check=True))
+        out.append(Group(f"vrr2k-{k}", f"vector + reranker at 2K, answered and graded right/wrong {k}",
+                         [build, Z.Answers(k, key=ans, title=f"vector + reranker at 2K answered {k}", units_key=units, needs=(build.key,),
+                                           planned=80, answerer=DEFERRED_READER, conditions=(V.COND,)),
+                          grade_stage(k, judge=VERDICT_JUDGE, verdicts_only=True, units=units, answers_dir=ans, key=f"vgrade-vrr2k-{k}",
+                                      replay=False, needs=(ans,), refs=refs(k))], "calls"))
+    return out
+
+
 def classifier_reread_stages():
     from experiments.final import classifier_reread as C
     return [ClassifierTrain()] + [ClassifierReread(h, head) for head in C.HEADS for h in ("LAP", "SW", "A", "ICE2", "B")]   # quickest first
@@ -2778,7 +2801,8 @@ def final_stages(limit=None):
             + second_model_stages()               # revisions 41-43: two answering models under one judge (2026-12-16)
             + p20_grade_stages()                  # P20's too-long prompts again (local), then its grades (cloud, LATER)
             + [ThermalCheck(m) for m in ("runmode", "everyday")]   # the laptop heat check (2026-12-13)
-            + classifier_reread_stages())         # the author's histories read with retrained classifier heads, evidence only (2026-12-20)
+            + classifier_reread_stages()          # the author's histories read with retrained classifier heads, evidence only (2026-12-20)
+            + vector_rerank_2k_stages())          # plain vector search + ICE's reranker at 2K, answered and graded (2026-12-20)
 
 
 if __name__ == "__main__":
