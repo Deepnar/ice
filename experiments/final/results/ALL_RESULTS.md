@@ -1,6 +1,6 @@
 # ALL RESULTS — FINAL (LSREP, LongMemEval-S, LoCoMo, BEAM) and Z4 (Mem0, A-Mem, Graphiti)
 
-Generated 2026-12-20 at commit `0d25592` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
+Generated 2026-12-20 at commit `fa8b1d58` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
 
 Grades: judge Muse 1.3, rubric grade-2 (correct / partial / incorrect / uncertain; ACC counts only 'correct'); synthetic grades re-graded with SOURCES filled (pre-registration revision 21). Second-model checks: GPT-6 Luna answers, Claude Haiku 5.5 judges (revision 20).
 
@@ -2462,8 +2462,8 @@ Paired, % correct, same asks:
 
 |  | asks | Muse / Muse | Qwen4 / GLM | same verdict % / per person |
 |---|---|---|---|---|
-| ICE | 1385 | 61.2 [56.8, 65.3] | 60.1 [55.9, 64.2] | 81.4 |
-| vector search | 1387 | 50.7 [45.9, 55.3] | 47.4 [42.9, 52.0] | 85.2 |
+| ICE | 1385 | 61.2 [56.9, 65.3] | 60.1 [55.8, 64.2] | 81.4 |
+| vector search | 1387 | 50.7 [46.1, 55.3] | 47.4 [43.0, 52.0] | 85.2 |
 | ICE − vector, Muse / Muse | 1382 | +10.3 [+6.1, +14.4] | p 0.0 | STORY +21.6 NOVEL +4.9 VIDEO +9.9 CIRCUIT -0.4 STUDENT +14.6 DEMAND +12.7 |
 | ICE − vector, Qwen4 / GLM | 1382 | +12.5 [+8.7, +16.5] | p 0.0 | STORY +27.3 NOVEL +6.5 VIDEO +14.8 CIRCUIT +1.5 STUDENT +15.7 DEMAND +10.3 |
 
@@ -2531,7 +2531,53 @@ Whole ICE 82.7% [77.5, 87.4], fixed row 82.6% [77.5, 87.3]; ungraded {'loo_reran
 | FINAL, Muse: reranker off WITH the lost rescue, all | 270 | -8.2 | [-12.5, -4.4] | 0.0003 |
 | FINAL, Muse: the asks that still got memory | 249 | -2.0 | [-5.3, +0.8] | 0.2998 |
 
-#### 6. Made-up claims (STORY and NOVEL only)
+#### 6. Six people: the same 2K budget on every ask, and the no-memory floor
+
+Every system on the six people's asks, with ICE and vector search also at a 2,000-token memory budget (ICE rebuilt at 2K by ice_2k.py, vector search's saved ranking cut at 2K), and no memory at all (the recent turns only).
+
+| system | answers | % correct | 95% CI | % correct or partial | prompt tokens | ungraded |
+|---|---|---|---|---|---|---|
+| ICE, full budget | 1388 | 60.1 | [55.9, 64.2] | 79.7 | 31,548 | 2 |
+| vector search, full budget | 1389 | 47.4 | [42.8, 51.9] | 65.8 | 32,504 | 1 |
+| ICE at 2K | 1373 | 49.5 | [45.2, 53.8] | 69.6 | 4,537 | 17 |
+| vector search at 2K | 1378 | 31.8 | [27.5, 36.0] | 45.6 | 4,870 | 12 |
+| A-Mem | 1390 | 42.4 | [37.7, 47.1] | 60.7 | 17,735 | 0 |
+| Mem0 | 1389 | 30.7 | [26.5, 34.9] | 54.5 | 3,460 | 1 |
+| Graphiti | 1389 | 16.1 | [13.1, 19.3] | 29.7 | 3,263 | 1 |
+| no memory (recent turns only) | 1370 | 11.2 | [8.6, 14.0] | 14.0 | 2,840 | 20 |
+
+Paired, % correct, same asks:
+
+| difference | asks | points | 95% CI | McNemar p | only first right / only second | lowest person | highest person |
+|---|---|---|---|---|---|---|---|
+| ICE at 2K − vector search at 2K | 1366 | +17.4 | [+13.5, +21.5] | 0.0 | 315/77 | 12.2 | 23.9 |
+| ICE, full budget − vector search, full budget | 1387 | +12.7 | [+8.8, +16.7] | 0.0 | 275/99 | 1.5 | 27.4 |
+| ICE at 2K − ICE, full budget | 1371 | -10.8 | [-14.3, -7.4] | 0.0 | 88/236 | -17.2 | -1.1 |
+| vector search at 2K − vector search, full budget | 1377 | -15.6 | [-19.3, -12.0] | 0.0 | 51/266 | -22.7 | -2.6 |
+| ICE at 2K − A-Mem | 1373 | +7.0 | [+2.8, +11.1] | 0.0 | 232/136 | 1.0 | 15.0 |
+| ICE at 2K − Mem0 | 1372 | +18.7 | [+14.4, +23.0] | 0.0 | 345/89 | 10.0 | 27.7 |
+| ICE at 2K − Graphiti | 1372 | +33.4 | [+28.9, +37.9] | 0.0 | 512/54 | 23.3 | 42.0 |
+| vector search at 2K − A-Mem | 1378 | -10.7 | [-14.5, -6.9] | 0.0 | 74/222 | -13.2 | -4.5 |
+| vector search at 2K − Mem0 | 1377 | +1.1 | [-2.9, +5.2] | 0.436 | 169/154 | -6.9 | 6.7 |
+| vector search at 2K − Graphiti | 1377 | +15.7 | [+11.5, +20.0] | 0.0 | 289/73 | 6.9 | 20.2 |
+| ICE, full budget − no memory (recent turns only) | 1368 | +49.0 | [+44.4, +53.7] | 0.0 | 708/37 | 43.0 | 55.8 |
+| vector search, full budget − no memory (recent turns only) | 1369 | +35.9 | [+31.2, +40.6] | 0.0 | 523/32 | 20.5 | 48.8 |
+| ICE at 2K − no memory (recent turns only) | 1355 | +38.1 | [+33.4, +42.9] | 0.0 | 555/38 | 28.4 | 54.3 |
+| vector search at 2K − no memory (recent turns only) | 1361 | +20.5 | [+16.4, +24.7] | 0.0 | 310/31 | 15.3 | 30.2 |
+| A-Mem − no memory (recent turns only) | 1370 | +31.0 | [+26.2, +35.8] | 0.0 | 456/31 | 25.8 | 43.4 |
+| Mem0 − no memory (recent turns only) | 1369 | +19.4 | [+15.4, +23.4] | 0.0 | 293/28 | 11.0 | 27.5 |
+| Graphiti − no memory (recent turns only) | 1369 | +4.5 | [+2.4, +6.8] | 0.0 | 96/34 | 1.1 | 11.6 |
+
+At the four points (section 3's asks), % correct:
+
+|  | 25% | 50% | 75% | 100% |
+|---|---|---|---|---|
+| ICE at 2K | 64.1 [48.7, 79.5] (n 39) | 59.4 [50.0, 68.9] (n 106) | 52.8 [46.3, 59.4] (n 229) | 45.0 [39.5, 50.5] (n 289) |
+| vector search at 2K | 42.1 [26.3, 57.9] (n 38) | 43.4 [34.0, 52.8] (n 106) | 34.2 [28.2, 40.6] (n 234) | 31.2 [26.0, 36.8] (n 288) |
+| no memory (recent turns only) | 7.7 [0.0, 17.9] (n 39) | 13.9 [7.4, 20.4] (n 108) | 13.1 [8.7, 17.5] (n 229) | 13.9 [10.1, 18.1] (n 287) |
+| ICE at 2K − vector search at 2K | +21.1 [+5.3, +36.8] | +15.2 [+5.7, +25.7] | +17.9 [+11.3, +24.4] | +14.0 [+8.0, +19.9] |
+
+#### 7. Made-up claims (STORY and NOVEL only)
 
 See CLAIMS_SIDE.md: the claim check over-flags (ALL_RESULTS D2: 94 of 105 decidable 'invented' flags were stated in the conversation), so it is a side table, not a result.
 

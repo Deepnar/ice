@@ -10388,7 +10388,12 @@ judge `or-glm53flash-low` (z-ai/glm-5.3-flash, reasoning effort low; thinking of
 - **Results:** `experiments/final/results/DEFERRED_QWEN_GLM.{json,md}` (`deferred_results.py`), ALL_RESULTS Part H. Six people: ICE 60.1,
   vector 47.4, A-Mem 42.4, Mem0 30.7, Graphiti 16.1 (% correct); ICE − vector +12.5 [+8.7, +16.5] on the asks Muse/Muse gave +10.3. Parts
   at 2K: the reranker +20.6 on meaning search; nothing past the small version firm. S9 fixed row − whole ICE +0.0 [−4.0, +3.9].
-- **Not run:** the memory systems at four points on the 14 original histories (L2); ICE/vector 2K at the new asks (L3); controls grading.
+- **Later the same day** (`logs/run-commands/29-last-accuracy.sh`, lane `last`, `run_final.last_stages`): ICE at 2K (ice_2k rebuild,
+  `local-read-l2k-<h>`) + dated vector at 2K on every six-people ask (3,009 answers), and the no-memory floor (`floor_assemble`: the read's
+  own recent_only question units, `local-read-floor-<h>`; 1,392 answers); verdicts only, GLM low. 12 grade folders, 0 pending; judge
+  replies unparseable on 46 (~1.1%, ungraded). Balance $5.21 -> $1.65 ($3.56). Results: DEFERRED_QWEN_GLM §6.
+- **Not run:** the memory systems at four points on the 14 original histories (L2); ICE/vector 2K at the four points of the 14 (L3's
+  other half); the controls (`30-controls.sh`, built, optional).
 
 ## 2026-12-19 — ICE's parts on LoCoMo and LongMemEval, the reranker fix, intervals made order-proof, development recomputed (v3, Added)
 

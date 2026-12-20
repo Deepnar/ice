@@ -277,7 +277,56 @@ def main():
          ["FINAL, Muse: the asks that still got memory", gate["with_memory"]["asks"], f"{100 * gate['with_memory']['diff']:+.1f}",
           ci(gate["with_memory"]["ci95"], True), gate["with_memory"]["p"]]]) + [""]
 
-    md += ["## 6. Made-up claims (STORY and NOVEL only)", "", "See CLAIMS_SIDE.md: the claim check over-flags (ALL_RESULTS D2: 94 of 105 decidable "
+    # ---------- 6. the same 2K budget on every ask, and the no-memory floor ----------
+    l2k, lung, floor, fung = {}, Counter(), {}, Counter()
+    for h in SIX:
+        cells, u = load(f"vgrade-l2k-{h}", f"dfr-answers-l2k-{h}", h)
+        l2k.update(cells)
+        lung.update(u)
+        cells, u = load(f"vgrade-floor-{h}", f"dfr-answers-floor-{h}", h)
+        floor.update(cells)
+        fung.update(u)
+    every = {**six, **l2k, **floor}
+    rows, res["same_budget"] = [], {}
+    names = {"full_default": "ICE, full budget", "bare_dated": "vector search, full budget", "full_b2000": "ICE at 2K",
+             "bare_dated_b2000": "vector search at 2K", "amem": "A-Mem", "mem0": "Mem0", "graphiti": "Graphiti",
+             "recent_only": "no memory (recent turns only)"}
+    for c, name in names.items():
+        cells = {k: v for k, v in every.items() if k[1] == c}
+        r = dict(correct=rate(cells), credited=rate(cells, 1), tokens=tokens(cells), ungraded=(ung + lung + fung)[c])
+        res["same_budget"][name] = r
+        rows.append([name, r["correct"]["n"], pct(r["correct"]["rate"]), ci(r["correct"]["ci95"]), pct(r["credited"]["rate"]),
+                     f"{r['tokens']:,}" if r["tokens"] else "—", r["ungraded"]])
+    md += ["## 6. Six people: the same 2K budget on every ask, and the no-memory floor", "",
+           "Every system on the six people's asks, with ICE and vector search also at a 2,000-token memory budget (ICE rebuilt at 2K by "
+           "ice_2k.py, vector search's saved ranking cut at 2K), and no memory at all (the recent turns only).", ""] + table(
+        ["system", "answers", "% correct", "95% CI", "% correct or partial", "prompt tokens", "ungraded"], rows) + [""]
+    rows, res["same_budget_paired"] = [], {}
+    for a_, b_ in [("full_b2000", "bare_dated_b2000"), ("full_default", "bare_dated"), ("full_b2000", "full_default"),
+                   ("bare_dated_b2000", "bare_dated"), ("full_b2000", "amem"), ("full_b2000", "mem0"), ("full_b2000", "graphiti"),
+                   ("bare_dated_b2000", "amem"), ("bare_dated_b2000", "mem0"), ("bare_dated_b2000", "graphiti"),
+                   *[(c, "recent_only") for c in ("full_default", "bare_dated", "full_b2000", "bare_dated_b2000", "amem", "mem0", "graphiti")]]:
+        p = paired(by(every, a_), by(every, b_))
+        per = [round(100 * paired(by(every, a_, (h,)), by(every, b_, (h,)))["diff"], 1) for h in SIX]
+        res["same_budget_paired"][f"{names[a_]} - {names[b_]}"] = dict(p, per_person=dict(zip(SIX, per)))
+        rows.append([f"{names[a_]} − {names[b_]}", p["n"], f"{100 * p['diff']:+.1f}", ci(p["ci95"], True), p["p"],
+                     f"{p['better']}/{p['worse']}", min(per), max(per)])
+    md += ["Paired, % correct, same asks:", ""] + table(
+        ["difference", "asks", "points", "95% CI", "McNemar p", "only first right / only second", "lowest person", "highest person"], rows) + [""]
+    rows = []
+    for c in ("full_b2000", "bare_dated_b2000", "recent_only"):
+        cell = {p_: rate({k: v for k, v in every.items() if k[1] == c and point.get((k[0], k[2])) == p_}) for p_ in (25, 50, 75, 100)}
+        res["four_points"][f"{names[c]}, Qwen4 / GLM"] = cell
+        rows.append([names[c]] + [f"{pct(cell[p_]['rate'])} {ci(cell[p_]['ci95'])} (n {cell[p_]['n']})" for p_ in (25, 50, 75, 100)])
+    row = ["ICE at 2K − vector search at 2K"]
+    for p_ in (25, 50, 75, 100):
+        d = paired({k: v for k, v in by(every, "full_b2000").items() if point.get(k) == p_},
+                   {k: v for k, v in by(every, "bare_dated_b2000").items() if point.get(k) == p_})
+        res["four_points"][f"ICE 2K - vector 2K at {p_}, Qwen4 / GLM"] = d
+        row.append(f"{100 * d['diff']:+.1f} {ci(d['ci95'], True)}")
+    rows.append(row)
+    md += ["At the four points (section 3's asks), % correct:", ""] + table(["", "25%", "50%", "75%", "100%"], rows) + [""]
+    md += ["## 7. Made-up claims (STORY and NOVEL only)", "", "See CLAIMS_SIDE.md: the claim check over-flags (ALL_RESULTS D2: 94 of 105 decidable "
            "'invented' flags were stated in the conversation), so it is a side table, not a result.", ""]
     OUT.with_suffix(".json").write_text(json.dumps(res, indent=1) + "\n")
     OUT.with_suffix(".md").write_text("\n".join(md) + "\n")

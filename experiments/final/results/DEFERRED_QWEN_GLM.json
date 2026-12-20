@@ -193,16 +193,16 @@
     "n": 1385,
     "rate": 0.6116,
     "ci95": [
-     0.5682,
-     0.6531
+     0.5689,
+     0.653
     ]
    },
    "qwen_glm": {
     "n": 1385,
     "rate": 0.6014,
     "ci95": [
-     0.5588,
-     0.6417
+     0.5579,
+     0.6425
     ]
    },
    "same_verdict": 0.8137
@@ -213,7 +213,7 @@
     "n": 1387,
     "rate": 0.5068,
     "ci95": [
-     0.4593,
+     0.4614,
      0.5532
     ]
    },
@@ -221,8 +221,8 @@
     "n": 1387,
     "rate": 0.4744,
     "ci95": [
-     0.4285,
-     0.5197
+     0.4297,
+     0.5196
     ]
    },
    "same_verdict": 0.8522
@@ -611,6 +611,160 @@
    "p": 0.0046,
    "better": 49,
    "worse": 24,
+   "same_prompt": 0
+  },
+  "ICE at 2K, Qwen4 / GLM": {
+   "25": {
+    "n": 39,
+    "rate": 0.641,
+    "ci95": [
+     0.4872,
+     0.7949
+    ]
+   },
+   "50": {
+    "n": 106,
+    "rate": 0.5943,
+    "ci95": [
+     0.5,
+     0.6887
+    ]
+   },
+   "75": {
+    "n": 229,
+    "rate": 0.5284,
+    "ci95": [
+     0.4629,
+     0.5939
+    ]
+   },
+   "100": {
+    "n": 289,
+    "rate": 0.4498,
+    "ci95": [
+     0.3945,
+     0.5052
+    ]
+   }
+  },
+  "vector search at 2K, Qwen4 / GLM": {
+   "25": {
+    "n": 38,
+    "rate": 0.4211,
+    "ci95": [
+     0.2632,
+     0.5789
+    ]
+   },
+   "50": {
+    "n": 106,
+    "rate": 0.434,
+    "ci95": [
+     0.3396,
+     0.5283
+    ]
+   },
+   "75": {
+    "n": 234,
+    "rate": 0.3419,
+    "ci95": [
+     0.2821,
+     0.406
+    ]
+   },
+   "100": {
+    "n": 288,
+    "rate": 0.3125,
+    "ci95": [
+     0.2604,
+     0.3681
+    ]
+   }
+  },
+  "no memory (recent turns only), Qwen4 / GLM": {
+   "25": {
+    "n": 39,
+    "rate": 0.0769,
+    "ci95": [
+     0.0,
+     0.1795
+    ]
+   },
+   "50": {
+    "n": 108,
+    "rate": 0.1389,
+    "ci95": [
+     0.0741,
+     0.2037
+    ]
+   },
+   "75": {
+    "n": 229,
+    "rate": 0.131,
+    "ci95": [
+     0.0873,
+     0.1747
+    ]
+   },
+   "100": {
+    "n": 287,
+    "rate": 0.1394,
+    "ci95": [
+     0.101,
+     0.1812
+    ]
+   }
+  },
+  "ICE 2K - vector 2K at 25, Qwen4 / GLM": {
+   "n": 38,
+   "families": 38,
+   "diff": 0.2105,
+   "ci95": [
+    0.0526,
+    0.3684
+   ],
+   "p": 0.0386,
+   "better": 10,
+   "worse": 2,
+   "same_prompt": 0
+  },
+  "ICE 2K - vector 2K at 50, Qwen4 / GLM": {
+   "n": 105,
+   "families": 105,
+   "diff": 0.1524,
+   "ci95": [
+    0.0571,
+    0.2571
+   ],
+   "p": 0.007,
+   "better": 24,
+   "worse": 8,
+   "same_prompt": 0
+  },
+  "ICE 2K - vector 2K at 75, Qwen4 / GLM": {
+   "n": 229,
+   "families": 229,
+   "diff": 0.179,
+   "ci95": [
+    0.1135,
+    0.2445
+   ],
+   "p": 0.0,
+   "better": 54,
+   "worse": 13,
+   "same_prompt": 0
+  },
+  "ICE 2K - vector 2K at 100, Qwen4 / GLM": {
+   "n": 286,
+   "families": 286,
+   "diff": 0.1399,
+   "ci95": [
+    0.0804,
+    0.1993
+   ],
+   "p": 0.0,
+   "better": 58,
+   "worse": 18,
    "same_prompt": 0
   }
  },
@@ -1112,6 +1266,527 @@
    "better": 15,
    "worse": 15,
    "same_prompt": 0
+  }
+ },
+ "same_budget": {
+  "ICE, full budget": {
+   "correct": {
+    "n": 1388,
+    "rate": 0.6009,
+    "ci95": [
+     0.5587,
+     0.6423
+    ]
+   },
+   "credited": {
+    "n": 1388,
+    "rate": 0.7968,
+    "ci95": [
+     0.7636,
+     0.8281
+    ]
+   },
+   "tokens": 31548,
+   "ungraded": 2
+  },
+  "vector search, full budget": {
+   "correct": {
+    "n": 1389,
+    "rate": 0.4737,
+    "ci95": [
+     0.4284,
+     0.5193
+    ]
+   },
+   "credited": {
+    "n": 1389,
+    "rate": 0.658,
+    "ci95": [
+     0.6168,
+     0.6996
+    ]
+   },
+   "tokens": 32504,
+   "ungraded": 1
+  },
+  "ICE at 2K": {
+   "correct": {
+    "n": 1373,
+    "rate": 0.4953,
+    "ci95": [
+     0.4519,
+     0.5378
+    ]
+   },
+   "credited": {
+    "n": 1373,
+    "rate": 0.6956,
+    "ci95": [
+     0.6569,
+     0.7326
+    ]
+   },
+   "tokens": 4537,
+   "ungraded": 17
+  },
+  "vector search at 2K": {
+   "correct": {
+    "n": 1378,
+    "rate": 0.3179,
+    "ci95": [
+     0.2749,
+     0.3601
+    ]
+   },
+   "credited": {
+    "n": 1378,
+    "rate": 0.4565,
+    "ci95": [
+     0.4125,
+     0.5
+    ]
+   },
+   "tokens": 4870,
+   "ungraded": 12
+  },
+  "A-Mem": {
+   "correct": {
+    "n": 1390,
+    "rate": 0.4237,
+    "ci95": [
+     0.3771,
+     0.4707
+    ]
+   },
+   "credited": {
+    "n": 1390,
+    "rate": 0.6072,
+    "ci95": [
+     0.5631,
+     0.6504
+    ]
+   },
+   "tokens": 17735,
+   "ungraded": 0
+  },
+  "Mem0": {
+   "correct": {
+    "n": 1389,
+    "rate": 0.3067,
+    "ci95": [
+     0.2648,
+     0.3493
+    ]
+   },
+   "credited": {
+    "n": 1389,
+    "rate": 0.545,
+    "ci95": [
+     0.4996,
+     0.5907
+    ]
+   },
+   "tokens": 3460,
+   "ungraded": 1
+  },
+  "Graphiti": {
+   "correct": {
+    "n": 1389,
+    "rate": 0.1613,
+    "ci95": [
+     0.1311,
+     0.1931
+    ]
+   },
+   "credited": {
+    "n": 1389,
+    "rate": 0.2973,
+    "ci95": [
+     0.2585,
+     0.3368
+    ]
+   },
+   "tokens": 3263,
+   "ungraded": 1
+  },
+  "no memory (recent turns only)": {
+   "correct": {
+    "n": 1370,
+    "rate": 0.1117,
+    "ci95": [
+     0.0858,
+     0.1396
+    ]
+   },
+   "credited": {
+    "n": 1370,
+    "rate": 0.1401,
+    "ci95": [
+     0.1128,
+     0.1695
+    ]
+   },
+   "tokens": 2840,
+   "ungraded": 20
+  }
+ },
+ "same_budget_paired": {
+  "ICE at 2K - vector search at 2K": {
+   "n": 1366,
+   "families": 439,
+   "diff": 0.1742,
+   "ci95": [
+    0.135,
+    0.215
+   ],
+   "p": 0.0,
+   "better": 315,
+   "worse": 77,
+   "same_prompt": 0,
+   "per_person": {
+    "STORY": 15.8,
+    "NOVEL": 23.9,
+    "VIDEO": 16.3,
+    "CIRCUIT": 16.7,
+    "STUDENT": 18.5,
+    "DEMAND": 12.2
+   }
+  },
+  "ICE, full budget - vector search, full budget": {
+   "n": 1387,
+   "families": 442,
+   "diff": 0.1269,
+   "ci95": [
+    0.0882,
+    0.1668
+   ],
+   "p": 0.0,
+   "better": 275,
+   "worse": 99,
+   "same_prompt": 0,
+   "per_person": {
+    "STORY": 27.4,
+    "NOVEL": 6.4,
+    "VIDEO": 15.3,
+    "CIRCUIT": 1.5,
+    "STUDENT": 16.2,
+    "DEMAND": 10.3
+   }
+  },
+  "ICE at 2K - ICE, full budget": {
+   "n": 1371,
+   "families": 441,
+   "diff": -0.108,
+   "ci95": [
+    -0.1431,
+    -0.074
+   ],
+   "p": 0.0,
+   "better": 88,
+   "worse": 236,
+   "same_prompt": 17,
+   "per_person": {
+    "STORY": -14.3,
+    "NOVEL": -1.1,
+    "VIDEO": -17.2,
+    "CIRCUIT": -7.7,
+    "STUDENT": -12.3,
+    "DEMAND": -14.9
+   }
+  },
+  "vector search at 2K - vector search, full budget": {
+   "n": 1377,
+   "families": 441,
+   "diff": -0.1561,
+   "ci95": [
+    -0.1934,
+    -0.1205
+   ],
+   "p": 0.0,
+   "better": 51,
+   "worse": 266,
+   "same_prompt": 0,
+   "per_person": {
+    "STORY": -2.6,
+    "NOVEL": -18.6,
+    "VIDEO": -18.7,
+    "CIRCUIT": -22.7,
+    "STUDENT": -15.7,
+    "DEMAND": -16.6
+   }
+  },
+  "ICE at 2K - A-Mem": {
+   "n": 1373,
+   "families": 441,
+   "diff": 0.0699,
+   "ci95": [
+    0.0284,
+    0.1113
+   ],
+   "p": 0.0,
+   "better": 232,
+   "worse": 136,
+   "same_prompt": 0,
+   "per_person": {
+    "STORY": 6.0,
+    "NOVEL": 11.0,
+    "VIDEO": 3.0,
+    "CIRCUIT": 6.2,
+    "STUDENT": 15.0,
+    "DEMAND": 1.0
+   }
+  },
+  "ICE at 2K - Mem0": {
+   "n": 1372,
+   "families": 441,
+   "diff": 0.1866,
+   "ci95": [
+    0.1439,
+    0.2301
+   ],
+   "p": 0.0,
+   "better": 345,
+   "worse": 89,
+   "same_prompt": 0,
+   "per_person": {
+    "STORY": 22.6,
+    "NOVEL": 27.7,
+    "VIDEO": 13.4,
+    "CIRCUIT": 10.0,
+    "STUDENT": 22.8,
+    "DEMAND": 14.4
+   }
+  },
+  "ICE at 2K - Graphiti": {
+   "n": 1372,
+   "families": 441,
+   "diff": 0.3338,
+   "ci95": [
+    0.2889,
+    0.3793
+   ],
+   "p": 0.0,
+   "better": 512,
+   "worse": 54,
+   "same_prompt": 0,
+   "per_person": {
+    "STORY": 32.3,
+    "NOVEL": 42.0,
+    "VIDEO": 23.3,
+    "CIRCUIT": 35.5,
+    "STUDENT": 39.4,
+    "DEMAND": 25.4
+   }
+  },
+  "vector search at 2K - A-Mem": {
+   "n": 1378,
+   "families": 441,
+   "diff": -0.1074,
+   "ci95": [
+    -0.1455,
+    -0.0692
+   ],
+   "p": 0.0,
+   "better": 74,
+   "worse": 222,
+   "same_prompt": 0,
+   "per_person": {
+    "STORY": -9.7,
+    "NOVEL": -12.9,
+    "VIDEO": -13.2,
+    "CIRCUIT": -10.8,
+    "STUDENT": -4.5,
+    "DEMAND": -12.2
+   }
+  },
+  "vector search at 2K - Mem0": {
+   "n": 1377,
+   "families": 441,
+   "diff": 0.0109,
+   "ci95": [
+    -0.0294,
+    0.0524
+   ],
+   "p": 0.436,
+   "better": 169,
+   "worse": 154,
+   "same_prompt": 0,
+   "per_person": {
+    "STORY": 6.7,
+    "NOVEL": 3.8,
+    "VIDEO": -3.0,
+    "CIRCUIT": -6.9,
+    "STUDENT": 3.4,
+    "DEMAND": 2.4
+   }
+  },
+  "vector search at 2K - Graphiti": {
+   "n": 1377,
+   "families": 441,
+   "diff": 0.1569,
+   "ci95": [
+    0.1151,
+    0.2002
+   ],
+   "p": 0.0,
+   "better": 289,
+   "worse": 73,
+   "same_prompt": 0,
+   "per_person": {
+    "STORY": 16.5,
+    "NOVEL": 18.2,
+    "VIDEO": 6.9,
+    "CIRCUIT": 18.5,
+    "STUDENT": 20.2,
+    "DEMAND": 12.7
+   }
+  },
+  "ICE, full budget - no memory (recent turns only)": {
+   "n": 1368,
+   "families": 438,
+   "diff": 0.4905,
+   "ci95": [
+    0.4435,
+    0.5373
+   ],
+   "p": 0.0,
+   "better": 708,
+   "worse": 37,
+   "same_prompt": 0,
+   "per_person": {
+    "STORY": 48.5,
+    "NOVEL": 55.8,
+    "VIDEO": 49.5,
+    "CIRCUIT": 44.3,
+    "STUDENT": 53.7,
+    "DEMAND": 43.0
+   }
+  },
+  "vector search, full budget - no memory (recent turns only)": {
+   "n": 1369,
+   "families": 438,
+   "diff": 0.3587,
+   "ci95": [
+    0.312,
+    0.4065
+   ],
+   "p": 0.0,
+   "better": 523,
+   "worse": 32,
+   "same_prompt": 0,
+   "per_person": {
+    "STORY": 20.5,
+    "NOVEL": 48.8,
+    "VIDEO": 33.8,
+    "CIRCUIT": 42.8,
+    "STUDENT": 36.5,
+    "DEMAND": 31.9
+   }
+  },
+  "ICE at 2K - no memory (recent turns only)": {
+   "n": 1355,
+   "families": 436,
+   "diff": 0.3815,
+   "ci95": [
+    0.3341,
+    0.4291
+   ],
+   "p": 0.0,
+   "better": 555,
+   "worse": 38,
+   "same_prompt": 0,
+   "per_person": {
+    "STORY": 33.6,
+    "NOVEL": 54.3,
+    "VIDEO": 31.8,
+    "CIRCUIT": 37.1,
+    "STUDENT": 41.0,
+    "DEMAND": 28.4
+   }
+  },
+  "vector search at 2K - no memory (recent turns only)": {
+   "n": 1361,
+   "families": 437,
+   "diff": 0.205,
+   "ci95": [
+    0.1639,
+    0.2474
+   ],
+   "p": 0.0,
+   "better": 310,
+   "worse": 31,
+   "same_prompt": 0,
+   "per_person": {
+    "STORY": 17.9,
+    "NOVEL": 30.2,
+    "VIDEO": 15.3,
+    "CIRCUIT": 20.4,
+    "STUDENT": 21.6,
+    "DEMAND": 15.8
+   }
+  },
+  "A-Mem - no memory (recent turns only)": {
+   "n": 1370,
+   "families": 438,
+   "diff": 0.3102,
+   "ci95": [
+    0.2624,
+    0.3576
+   ],
+   "p": 0.0,
+   "better": 456,
+   "worse": 31,
+   "same_prompt": 0,
+   "per_person": {
+    "STORY": 27.8,
+    "NOVEL": 43.4,
+    "VIDEO": 28.2,
+    "CIRCUIT": 30.9,
+    "STUDENT": 25.8,
+    "DEMAND": 27.1
+   }
+  },
+  "Mem0 - no memory (recent turns only)": {
+   "n": 1369,
+   "families": 438,
+   "diff": 0.1936,
+   "ci95": [
+    0.1541,
+    0.2341
+   ],
+   "p": 0.0,
+   "better": 293,
+   "worse": 28,
+   "same_prompt": 0,
+   "per_person": {
+    "STORY": 11.0,
+    "NOVEL": 26.4,
+    "VIDEO": 18.4,
+    "CIRCUIT": 27.5,
+    "STUDENT": 18.0,
+    "DEMAND": 13.0
+   }
+  },
+  "Graphiti - no memory (recent turns only)": {
+   "n": 1369,
+   "families": 438,
+   "diff": 0.0453,
+   "ci95": [
+    0.024,
+    0.0683
+   ],
+   "p": 0.0,
+   "better": 96,
+   "worse": 34,
+   "same_prompt": 11,
+   "per_person": {
+    "STORY": 1.5,
+    "NOVEL": 11.6,
+    "VIDEO": 8.0,
+    "CIRCUIT": 1.5,
+    "STUDENT": 1.1,
+    "DEMAND": 2.9
+   }
   }
  }
 }
