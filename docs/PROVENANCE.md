@@ -10370,6 +10370,26 @@ No number changes. What changes: the entries below that say "meaning alone", "ad
 and "keyword search +10.4 on WORLD" read as "one reranked search vs two searches fused without the reranker". A meaning search with no
 reranker was never run in any build-up.
 
+## 2026-12-20 — Deferred runs on OpenRouter: six people's five systems, parts at a real 2K, S9's fixed reranker row (v3, Z4, Added)
+
+**Set-up of its own, never mixed with FINAL's.** Reader `or-qwen4a3b-low` (qwen/qwen4-35b-a3b, reasoning effort low, output cap 16,000);
+judge `or-glm53flash-low` (z-ai/glm-5.3-flash, reasoning effort low; thinking off is refused by the provider), right/wrong only
+(`grade.py --verdicts-only`: no claim checks, no controls). Judge chosen on the human verdicts (`mini_judge.py` round 4,
+`results/MINI_JUDGE_GLM.json`: 92.1% agreement, kappa 0.79, inside the 5-point bar).
+- **Runs:** `logs/run-commands/26-answers-only.sh` (lane `deferred`, answers only) and `28-verdicts.sh` (lane `vgrade`), 19-20 Dec;
+  every stage done, 0 pending errors in all 31 grade folders. Stages `run_final.answers_only_stages()` / `verdict_stages()`.
+  Answers in `dfr-answers-*`, verdicts in `vgrade-*` (logs/final-run-main). The night's GLM-default full grades (`grade-dfr-*`) are kept
+  apart: STORY and NOVEL feed only the claims side table (`claims_side.py`).
+- **What was answered:** six people x ICE, dated vector, Mem0, A-Mem, Graphiti at FINAL's prompts (~7,960 answers); the vector controls
+  (answered, not graded); ICE's ten parts versions re-packed at 2,000 tokens by `parts_2k.py` (ice_2k.unit_at_2k; 2,628 answers); S9 whole
+  ICE + `loo_rerank_fetch` (`s9_fix.py`: the 27 empty reranker-off prompts read again with memory always fetched; 542 answers).
+- **Spend:** OpenRouter ledger $33.69 at the end (it overcounts slightly); the last answering + grading pass $1.59. Earlier in the night a
+  full grading with GLM default thinking cost ~$13.8: ~10% of calls ran to the 16,000 cap, came back empty and were re-asked each pass.
+- **Results:** `experiments/final/results/DEFERRED_QWEN_GLM.{json,md}` (`deferred_results.py`), ALL_RESULTS Part H. Six people: ICE 60.1,
+  vector 47.4, A-Mem 42.4, Mem0 30.7, Graphiti 16.1 (% correct); ICE − vector +12.5 [+8.7, +16.5] on the asks Muse/Muse gave +10.3. Parts
+  at 2K: the reranker +20.6 on meaning search; nothing past the small version firm. S9 fixed row − whole ICE +0.0 [−4.0, +3.9].
+- **Not run:** the memory systems at four points on the 14 original histories (L2); ICE/vector 2K at the new asks (L3); controls grading.
+
 ## 2026-12-19 — ICE's parts on LoCoMo and LongMemEval, the reranker fix, intervals made order-proof, development recomputed (v3, Added)
 
 **Runs** (`logs/run-commands/22-parts-more.sh`, runner lane `parts_locomo`, 19 Dec 13:44 to 17:10; every stage done, no failures).

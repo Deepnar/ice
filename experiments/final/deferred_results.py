@@ -1,0 +1,288 @@
+"""The deferred runs' results (Z4, maintainer 2026-12-20; docs/DEFERRED_RUNS.md): one set-up of its own, never mixed with FINAL's.
+
+Reader Qwen4 35B A3B with low thinking (OpenRouter), judge GLM 5.3 Flash with low thinking, right/wrong only (`--verdicts-only`: no claim
+checks, no controls). Six people (public), plus the synthetic S9. Every rate is per answer with ungraded answers left out and counted (FLAG
+above 5%, as ALL_RESULTS); every interval a 95% family bootstrap (a question family resampled whole across its asks and points,
+all_results.cluster_interval); every paired difference on the asks both sides answered, with an exact McNemar p. Mean prompt tokens beside
+each score (the reader's own count).
+
+    uv run --no-sync python experiments/final/deferred_results.py    # results/DEFERRED_QWEN_GLM.{json,md}
+"""
+import json
+import math
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+from experiments.final.all_results import cluster_interval  # noqa: E402
+
+RUN = ROOT / "logs/final-run-main"
+OUT = ROOT / "experiments/final/results/DEFERRED_QWEN_GLM"
+SIX = ("STORY", "NOVEL", "VIDEO", "CIRCUIT", "STUDENT", "DEMAND")
+SYSTEMS = {"full_default": "ICE", "bare_dated": "vector search", "amem": "A-Mem", "mem0": "Mem0", "graphiti": "Graphiti"}
+PARTS = {"full_default_b2000": "ICE as shipped", "warm_vector_b2000": "meaning search, reranked",
+         "meaning_norerank_fetch_b2000": "meaning search, not reranked", "add_1_bm25_b2000": "meaning + keywords, not reranked",
+         "add_2_rerank_b2000": "small version (meaning + keywords + reranker)", "add_3_codex_b2000": "small + facts (codex)",
+         "base_plus_gate_b2000": "small + fetch decision", "base_plus_temporal_b2000": "small + time search",
+         "base_plus_maintenance_b2000": "small + standing notes and merges", "full_b2000": "small + everything"}
+SMALL = "add_2_rerank_b2000"
+# Each part's step: (version, minus version, what the difference measures)
+STEPS = [("warm_vector_b2000", "meaning_norerank_fetch_b2000", "the reranker, on meaning search alone"),
+         ("add_1_bm25_b2000", "meaning_norerank_fetch_b2000", "keywords, without the reranker"),
+         ("add_2_rerank_b2000", "add_1_bm25_b2000", "the reranker, on meaning + keywords"),
+         ("add_2_rerank_b2000", "warm_vector_b2000", "keywords, with the reranker"),
+         *[(c, SMALL, f"{PARTS[c].removeprefix('small + ')} added") for c in
+           ("add_3_codex_b2000", "base_plus_gate_b2000", "base_plus_temporal_b2000", "base_plus_maintenance_b2000", "full_b2000")],
+         ("full_default_b2000", "full_b2000", "ICE as shipped against small + everything (should be ~0)"),
+         ("full_default_b2000", SMALL, "everything ICE ships, beyond the small version")]
+
+
+def family(ask):
+    return ask.split("@", 1)[0]
+
+
+def load(grades, answers, history, keep=None):
+    """{(history, condition, ask): (correct, partial-or-correct, prompt tokens, prompt sha)} and Counter of ungraded per condition."""
+    graded = json.loads((RUN / grades / "grades.json").read_text())["graded"]
+    index = json.loads((RUN / answers / "index.json").read_text())["index"]
+    tokens = {}
+    for line in (RUN / answers / "answers.jsonl").read_text().splitlines():
+        if line.strip():
+            try:
+                r = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            tokens[r["prompt_sha256"]] = (r.get("usage") or {}).get("prompt_tokens")
+    out, ungraded = {}, Counter()
+    for key, v in graded.items():
+        cond, ask = key.split("|", 1)
+        if keep and cond not in keep:
+            continue
+        if v.get("status") != "graded":
+            ungraded[cond] += 1
+            continue
+        sha = index.get(key)
+        out[(history, cond, ask)] = (v["grade"] == "correct", v["grade"] in ("correct", "partial"), tokens.get(sha), sha)
+    return out, ungraded
+
+
+def rate(cells, i=0):
+    fam = defaultdict(list)
+    for (h, _, ask), v in cells.items():
+        fam[family(ask)].append(int(v[i]))
+    n = sum(len(x) for x in fam.values())
+    return dict(n=n, rate=round(sum(map(sum, fam.values())) / n, 4) if n else None, ci95=cluster_interval(fam) if n else None)
+
+
+def mcnemar(b, c):
+    n = b + c
+    if not n:
+        return 1.0
+    k = min(b, c)
+    return round(min(1.0, 2 * sum(math.comb(n, j) for j in range(k + 1)) / 2 ** n), 4)
+
+
+def paired(a, b, i=0):
+    """a minus b on the asks both answered (a, b: {(history, ask): cell})."""
+    common = sorted(set(a) & set(b))
+    fam = defaultdict(list)
+    for k in common:
+        fam[family(k[1])].append(int(a[k][i]) - int(b[k][i]))
+    better = sum(1 for k in common if a[k][i] and not b[k][i])
+    worse = sum(1 for k in common if b[k][i] and not a[k][i])
+    same_prompt = sum(1 for k in common if a[k][3] and a[k][3] == b[k][3])
+    return dict(n=len(common), families=len(fam), diff=round(sum(map(sum, fam.values())) / len(common), 4) if common else None,
+                ci95=cluster_interval(fam), p=mcnemar(better, worse), better=better, worse=worse, same_prompt=same_prompt)
+
+
+def by(cells, cond, people=SIX):
+    return {(h, a): v for (h, c, a), v in cells.items() if c == cond and h in people}
+
+
+def tokens(cells):
+    t = [v[2] for v in cells.values() if v[2]]
+    return round(sum(t) / len(t)) if t else None
+
+
+def pct(x):
+    return "—" if x is None else f"{100 * x:.1f}"
+
+
+def ci(p, signed=False):
+    if not p:
+        return "—"
+    f = "{:+.1f}" if signed else "{:.1f}"
+    return f"[{f.format(100 * p[0])}, {f.format(100 * p[1])}]"
+
+
+def table(head, rows):
+    return ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)] + ["| " + " | ".join(map(str, r)) + " |" for r in rows]
+
+
+def main():
+    res, md = {}, ["# Deferred runs: Qwen4 reader, GLM judge (Z4, 20 Dec 2026)", "",
+                   "**Its own set-up, never mixed with FINAL's Muse numbers.** Reader Qwen4 35B A3B, low thinking; judge GLM 5.3 Flash, low "
+                   "thinking (92.1% agreement with the human verdicts, round 4: MINI_JUDGE_GLM.json); right/wrong only, no claim checks. Six "
+                   "people (public) and synthetic S9. Per answer, ungraded left out and counted; 95% intervals resample question families "
+                   "whole; paired differences on the same asks, exact McNemar p. Generated by `deferred_results.py`.", ""]
+
+    # ---------- 1. six people, five systems ----------
+    six, ung = {}, Counter()
+    for h in SIX:
+        for k in ("real", "mem0", "amem", "graphiti"):
+            cells, u = load(f"vgrade-{k}-{h}", f"dfr-answers-{k}-{h}", h, keep=set(SYSTEMS))
+            six.update(cells)
+            ung.update(u)
+    rows, res["six"] = [], {}
+    for c, name in SYSTEMS.items():
+        cells = {k: v for k, v in six.items() if k[1] == c}
+        r = dict(correct=rate(cells), credited=rate(cells, 1), tokens=tokens(cells), ungraded=ung[c])
+        r["ungraded_share"] = round(ung[c] / (r["correct"]["n"] + ung[c]), 4)
+        res["six"][name] = r
+        rows.append([name, r["correct"]["n"], pct(r["correct"]["rate"]), ci(r["correct"]["ci95"]), pct(r["credited"]["rate"]),
+                     ci(r["credited"]["ci95"]), r["tokens"], f"{ung[c]} ({pct(r['ungraded_share'])}%)" + (" FLAG" if r["ungraded_share"] > .05 else "")])
+    md += ["## 1. Six people, five systems (all asks, all points)", ""] + table(
+        ["system", "answers", "% correct", "95% CI", "% correct or partial", "95% CI", "prompt tokens", "ungraded"], rows) + [""]
+    rows = []
+    for h in SIX:
+        rows.append([h] + [pct(rate({k: v for k, v in six.items() if k[0] == h and k[1] == c})["rate"]) for c in SYSTEMS])
+    md += ["Per person, % correct:", ""] + table(["person", *SYSTEMS.values()], rows) + [""]
+    rows, res["six_paired"] = [], {}
+    pairs = [("full_default", c) for c in SYSTEMS if c != "full_default"] + [("amem", "bare_dated"), ("bare_dated", "mem0")]
+    for a, b in pairs:
+        p = paired(by(six, a), by(six, b))
+        res["six_paired"][f"{SYSTEMS[a]} - {SYSTEMS[b]}"] = p
+        per = [round(100 * paired(by(six, a, (h,)), by(six, b, (h,)))["diff"], 1) for h in SIX]
+        rows.append([f"{SYSTEMS[a]} − {SYSTEMS[b]}", p["n"], f"{100 * p['diff']:+.1f}", ci(p["ci95"], True), p["p"],
+                     f"{p['better']}/{p['worse']}", min(per), max(per)])
+    md += ["Paired, % correct, same asks:", ""] + table(
+        ["difference", "asks", "points", "95% CI", "McNemar p", "only a right / only b right", "lowest person", "highest person"], rows) + [""]
+
+    # ---------- 2. replication against FINAL's Muse reader and Muse judge ----------
+    muse = {}
+    for h in SIX:
+        muse.update(load(f"grade-real-{h}", f"cloud-answers-real-{h}", h, keep={"full_default", "bare_dated"})[0])
+    rows, res["replication"] = [], {}
+    for c in ("full_default", "bare_dated"):
+        m, q = by(muse, c), by(six, c)
+        common = set(m) & set(q)
+        agree = sum(m[k][0] == q[k][0] for k in common) / len(common)
+        rm, rq = rate({(k[0], c, k[1]): m[k] for k in common}), rate({(k[0], c, k[1]): q[k] for k in common})
+        res["replication"][SYSTEMS[c]] = dict(n=len(common), muse=rm, qwen_glm=rq, same_verdict=round(agree, 4))
+        rows.append([SYSTEMS[c], len(common), f"{pct(rm['rate'])} {ci(rm['ci95'])}", f"{pct(rq['rate'])} {ci(rq['ci95'])}", pct(agree)])
+    for name, cells in (("Muse / Muse", muse), ("Qwen4 / GLM", six)):
+        common = set(by(muse, "full_default")) & set(by(muse, "bare_dated")) & set(by(six, "full_default")) & set(by(six, "bare_dated"))
+        p = paired({k: v for k, v in by(cells, "full_default").items() if k in common}, {k: v for k, v in by(cells, "bare_dated").items() if k in common})
+        res["replication"][f"ICE - vector, {name}"] = p
+        per = {h: round(100 * paired({k: v for k, v in by(cells, "full_default").items() if k in common and k[0] == h},
+                                     {k: v for k, v in by(cells, "bare_dated").items() if k in common and k[0] == h})["diff"], 1) for h in SIX}
+        res["replication"][f"ICE - vector per person, {name}"] = per
+        rows.append([f"ICE − vector, {name}", p["n"], f"{100 * p['diff']:+.1f} {ci(p['ci95'], True)}", f"p {p['p']}",
+                     " ".join(f"{h} {v:+.1f}" for h, v in per.items())])
+    md += ["## 2. Same asks, FINAL's set-up (Muse reader, Muse judge) against this one", ""] + table(
+        ["", "asks", "Muse / Muse", "Qwen4 / GLM", "same verdict % / per person"], rows) + [""]
+
+    # ---------- 3. four points ----------
+    point = {}
+    for h in SIX:
+        for a in json.loads((ROOT / f"logs/final-fourpoint/{h}/asks-union.json").read_text()):
+            if a.get("point"):
+                point[(h, a["id"])] = a["point"]
+    rows, res["four_points"] = [], {}
+    for name, cells, conds in (("Muse / Muse", muse, ("full_default", "bare_dated")), ("Qwen4 / GLM", six, tuple(SYSTEMS))):
+        for c in conds:
+            cell = {}
+            for p in (25, 50, 75, 100):
+                cell[p] = rate({k: v for k, v in cells.items() if k[1] == c and point.get((k[0], k[2])) == p})
+            res["four_points"][f"{SYSTEMS[c]}, {name}"] = cell
+            rows.append([f"{SYSTEMS[c]}, {name}"] + [f"{pct(cell[p]['rate'])} {ci(cell[p]['ci95'])} (n {cell[p]['n']})" for p in (25, 50, 75, 100)])
+    for name, cells in (("Muse / Muse", muse), ("Qwen4 / GLM", six)):
+        row = [f"ICE − vector, {name}"]
+        for p in (25, 50, 75, 100):
+            d = paired({k: v for k, v in by(cells, "full_default").items() if point.get(k) == p},
+                       {k: v for k, v in by(cells, "bare_dated").items() if point.get(k) == p})
+            res["four_points"][f"ICE - vector at {p}, {name}"] = d
+            row.append(f"{100 * d['diff']:+.1f} {ci(d['ci95'], True)}")
+        rows.append(row)
+    md += ["## 3. Four points of the history (the re-asks at 25/50/75/100%)", "",
+           "Only the asks re-asked at the four points; the six people's original asks carry no point.", ""] + table(
+        ["", "25%", "50%", "75%", "100%"], rows) + [""]
+
+    # ---------- 4. ICE's parts at a real 2K ----------
+    parts, pung = {}, Counter()
+    for h in SIX:
+        cells, u = load(f"vgrade-parts2k-{h}", f"dfr-answers-parts2k-{h}", h)
+        parts.update(cells)
+        pung.update(u)
+    rows, res["parts_2k"] = [], {}
+    for c, name in PARTS.items():
+        cells = {k: v for k, v in parts.items() if k[1] == c}
+        r = dict(correct=rate(cells), credited=rate(cells, 1), tokens=tokens(cells), ungraded=pung[c])
+        res["parts_2k"][name] = r
+        same = paired(by(parts, c), by(parts, SMALL))["same_prompt"] if c != SMALL else None
+        rows.append([name, r["correct"]["n"], pct(r["correct"]["rate"]), ci(r["correct"]["ci95"]), pct(r["credited"]["rate"]), r["tokens"],
+                     pung[c], "—" if same is None else f"{same}/{paired(by(parts, c), by(parts, SMALL))['n']}"])
+    md += ["## 4. ICE's parts at a real 2,000-token budget (six people, last-point questions)", ""] + table(
+        ["version", "answers", "% correct", "95% CI", "% correct or partial", "prompt tokens", "ungraded", "prompt identical to small"], rows) + [""]
+    rows, res["parts_2k_steps"] = [], {}
+    for a, b, what in STEPS:
+        p = paired(by(parts, a), by(parts, b))
+        res["parts_2k_steps"][f"{PARTS[a]} - {PARTS[b]}"] = dict(p, what=what)
+        rows.append([what, f"{PARTS[a]} − {PARTS[b]}", p["n"], f"{100 * p['diff']:+.1f}", ci(p["ci95"], True), p["p"],
+                     f"{p['better']}/{p['worse']}", p["same_prompt"]])
+    ice32 = {(h, a): v for (h, c, a), v in six.items() if c == "full_default"}
+    p = paired(by(parts, "full_default_b2000"), ice32)
+    res["parts_2k_steps"]["ICE at 2K - ICE at full budget"] = p
+    rows.append(["what 2K costs ICE", "ICE at 2K − ICE as shipped (full budget, section 1)", p["n"], f"{100 * p['diff']:+.1f}", ci(p["ci95"], True),
+                 p["p"], f"{p['better']}/{p['worse']}", p["same_prompt"]])
+    vec32 = {(h, a): v for (h, c, a), v in six.items() if c == "bare_dated"}
+    p = paired(by(parts, "full_default_b2000"), vec32)
+    res["parts_2k_steps"]["ICE at 2K - vector at full budget"] = p
+    rows.append(["ICE at 2K against vector at full budget", "ICE at 2K − vector search (section 1)", p["n"], f"{100 * p['diff']:+.1f}",
+                 ci(p["ci95"], True), p["p"], f"{p['better']}/{p['worse']}", p["same_prompt"]])
+    for c in ("bare_dated", "amem", "mem0", "graphiti"):
+        other = {(h, a): v for (h, cc, a), v in six.items() if cc == c}
+        p = paired(by(parts, "full_default_b2000"), other)
+        res["parts_2k_steps"][f"ICE at 2K - {SYSTEMS[c]}"] = dict(p, tokens=tokens({k: v for k, v in six.items() if k[1] == c}))
+        if c != "bare_dated":
+            rows.append([f"ICE at 2K against {SYSTEMS[c]} (~{res['parts_2k_steps'][f'ICE at 2K - {SYSTEMS[c]}']['tokens']:,} prompt tokens)",
+                         f"ICE at 2K − {SYSTEMS[c]} (section 1)", p["n"], f"{100 * p['diff']:+.1f}", ci(p["ci95"], True), p["p"],
+                         f"{p['better']}/{p['worse']}", p["same_prompt"]])
+    md += ["Each part's step, paired, % correct:", ""] + table(
+        ["what it measures", "difference", "asks", "points", "95% CI", "McNemar p", "only first right / only second", "same prompt"], rows) + [""]
+
+    # ---------- 5. S9 reranker row without the lost rescue ----------
+    s9, s9u = load("vgrade-s9fix", "dfr-answers-s9fix", "S9")
+    empty = {a["id"] for a in json.loads((ROOT / "logs/final-fourpoint/S9/asks-s9fix.json").read_text())}
+    full, fix = by(s9, "full", ("S9",)), by(s9, "loo_rerank_fetch", ("S9",))
+    res["s9"] = dict(ungraded=dict(s9u), whole=rate({("S9", "full", k[1]): v for k, v in full.items()}),
+                     fixed=rate({("S9", "f", k[1]): v for k, v in fix.items()}), all=paired(fix, full),
+                     read_again=paired({k: v for k, v in fix.items() if k[1] in empty}, {k: v for k, v in full.items() if k[1] in empty}),
+                     kept=paired({k: v for k, v in fix.items() if k[1] not in empty}, {k: v for k, v in full.items() if k[1] not in empty}))
+    gate = json.loads((ROOT / "experiments/final/results/S9_GATE.json").read_text())
+    s = res["s9"]
+    md += ["## 5. S9: ICE without its reranker, the lost rescue put back (memory always fetched)", "",
+           f"Whole ICE {pct(s['whole']['rate'])}% {ci(s['whole']['ci95'])}, fixed row {pct(s['fixed']['rate'])}% {ci(s['fixed']['ci95'])}; "
+           f"ungraded {dict(s9u) or 'none'}.", ""] + table(
+        ["", "asks", "fixed − whole", "95% CI", "McNemar p"],
+        [["all asks", s["all"]["n"], f"{100 * s['all']['diff']:+.1f}", ci(s["all"]["ci95"], True), s["all"]["p"]],
+         [f"the {len(empty)} asks read again", s["read_again"]["n"], f"{100 * s['read_again']['diff']:+.1f}", ci(s["read_again"]["ci95"], True),
+          s["read_again"]["p"]],
+         ["the rest (reranker off, same read as before)", s["kept"]["n"], f"{100 * s['kept']['diff']:+.1f}", ci(s["kept"]["ci95"], True), s["kept"]["p"]],
+         ["FINAL, Muse: reranker off WITH the lost rescue, all", gate["all"]["asks"], f"{100 * gate['all']['diff']:+.1f}", ci(gate["all"]["ci95"], True),
+          gate["all"]["p"]],
+         ["FINAL, Muse: the asks that still got memory", gate["with_memory"]["asks"], f"{100 * gate['with_memory']['diff']:+.1f}",
+          ci(gate["with_memory"]["ci95"], True), gate["with_memory"]["p"]]]) + [""]
+
+    md += ["## 6. Made-up claims (STORY and NOVEL only)", "", "See CLAIMS_SIDE.md: the claim check over-flags (ALL_RESULTS D2: 94 of 105 decidable "
+           "'invented' flags were stated in the conversation), so it is a side table, not a result.", ""]
+    OUT.with_suffix(".json").write_text(json.dumps(res, indent=1) + "\n")
+    OUT.with_suffix(".md").write_text("\n".join(md) + "\n")
+    print("\n".join(md))
+
+
+if __name__ == "__main__":
+    main()

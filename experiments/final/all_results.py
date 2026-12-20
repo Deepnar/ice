@@ -1730,7 +1730,9 @@ def main():
         "- **Part F** — added 2026-12-02: F1 how the synthetic suite was generated · F2 memory-system run record · "
         "F3 LoCoMo answer length · F4 ICE answered locally · F4b at a 2K budget, locally · F4c ICE and vector at 2K, cloud · F5 LoCoMo short answers (plain-retrieval prompt) · F6 (memory-system prompt) · "
         "F7 (GPT-4o-mini answering) · F8 LongMemEval-S official protocol · F9 LoCoMo J under Mem0's judge",
-        "- **Part G** — questions readers raised, answered from the saved grades (revision 31): partial credit · families as the unit · first/last ask · never said · the human sample by suite", ""]
+        "- **Part G** — questions readers raised, answered from the saved grades (revision 31): partial credit · families as the unit · first/last ask · never said · the human sample by suite",
+        "- **Part H** — added 2026-12-20, its own set-up (Qwen4 reader, GLM judge; never mixed with FINAL's): H1 the deferred runs on the six "
+        "people and S9 · H2 made-up claims, side table", ""]
     body = head + ["# Part A — the pre-registered report and its additions", "",
                    "## A1. final-report (report.py)", "", demote(reports["final-report"][0], 2), "",
                    "## A2. final-results-extra (results_extra.py)", "", demote(reports["final-results-extra"][0], 2), "",
@@ -1753,11 +1755,17 @@ def main():
     body += reader_checks.token_markdown(me, prog, perc)
     missed = reader_checks.intervals(me)
     body += reader_checks.intervals_markdown(me, missed)
+    deferred = {n: ((OUT / f"{n}.md").read_text(), load(OUT / f"{n}.json")) for n in ("DEFERRED_QWEN_GLM", "CLAIMS_SIDE")
+                if (OUT / f"{n}.md").exists()}
+    body += ["# Part H — deferred runs, Qwen4 reader and GLM judge (added 2026-12-20; its own set-up)", ""]
+    for i, (n, script) in enumerate((("DEFERRED_QWEN_GLM", "deferred_results.py"), ("CLAIMS_SIDE", "claims_side.py")), 1):
+        if n in deferred:
+            body += [f"## H{i}. {n} ({script})", "", demote(deferred[n][0], 2), ""]
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "ALL_RESULTS.md").write_text("\n".join(body) + "\n")
     (OUT / "ALL_RESULTS.json").write_text(json.dumps(dict(
         generated=date.today().isoformat(), commit=commit, version="v3",
-        part_a={n: j for n, (_, j) in reports.items()}, part_b=b, part_c=c, part_d=d, datasets=datasets(), synthetic_generation=gen, memory_system_runs=runs, locomo_answer_length=la, local_answerer=loc, locomo_short=ls, locomo_short_zep=lz, locomo_short_zep4omini=lo, official_checks=oc, local_2k=l2, cloud_2k=c2, reader_checks=rc, classifier_overlap=overlap, dated_baselines=dated, everyday=everyday, token_progress=prog, tokens_per_correct=perc, intervals=missed), indent=1, ensure_ascii=False) + "\n")
+        part_a={n: j for n, (_, j) in reports.items()}, part_b=b, part_c=c, part_d=d, datasets=datasets(), synthetic_generation=gen, memory_system_runs=runs, locomo_answer_length=la, local_answerer=loc, locomo_short=ls, locomo_short_zep=lz, locomo_short_zep4omini=lo, official_checks=oc, local_2k=l2, cloud_2k=c2, reader_checks=rc, classifier_overlap=overlap, dated_baselines=dated, everyday=everyday, token_progress=prog, tokens_per_correct=perc, intervals=missed, deferred={n: j for n, (_, j) in deferred.items()}), indent=1, ensure_ascii=False) + "\n")
     print(OUT / "ALL_RESULTS.md")
 
 
