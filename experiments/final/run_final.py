@@ -623,6 +623,64 @@ def parts_real_stages():
     return [PartsRead(h) for h in P.PEOPLE]
 
 
+class ClassifierTrain(Z.Stage):
+    """Retrain the classifier head without the author's test conversations, and on every row (noise); save both and check them against
+    the published retraining before any read (classifier_reread.py --train; GPU minutes, 2026-12-20)."""
+
+    def __init__(self):
+        super().__init__(key="clf-reread-train", title="classifier heads retrained and checked", unit="checks")
+
+    def total(self, ctx):
+        return 1
+
+    def done(self, ctx):
+        return int(self.complete(ctx))
+
+    def complete(self, ctx):
+        from experiments.final import classifier_reread as C
+        check = C.DIR / "train-check.json"
+        return check.exists() and json.loads(check.read_text()).get("ok") and all(C.head_path(n).exists() for n in C.HEADS)
+
+    def run(self, ctx):
+        log = ctx.dir / f"{self.key}.log"
+
+        def attempt():
+            rc = ctx.run_child([sys.executable, "experiments/final/classifier_reread.py", "--train"], log)
+            return rc, Z._tail(log)
+        return Z.run_with_retries(ctx, self.key, attempt, lambda: self.done(ctx), lambda: self.complete(ctx))
+
+
+class ClassifierReread(FinalRead):
+    """ICE as tested reads one of the author's histories again with a retrained classifier head (classifier_reread.py; evidence only,
+    local GPU, 2026-12-20). Only the reading process sees the head: CLASSIFIER_MODEL_PATH is set for the child and restored after."""
+
+    def __init__(self, history, head):
+        from experiments.final import classifier_reread as C
+        super().__init__(history, C.asks_of(history), FinalReplay(history), preset="full_default")
+        self.head = head
+        self.key, self.title, self.needs = f"clf-reread-{head}-{history}", f"{history} read again, head {head}", ("clf-reread-train",)
+
+    def missing(self, ctx):
+        return []
+
+    def run(self, ctx):
+        from experiments.final import classifier_reread as C
+        before = os.environ.get("CLASSIFIER_MODEL_PATH")
+        os.environ["CLASSIFIER_MODEL_PATH"] = str(C.head_path(self.head))
+        try:
+            return super().run(ctx)
+        finally:
+            if before is None:
+                os.environ.pop("CLASSIFIER_MODEL_PATH", None)
+            else:
+                os.environ["CLASSIFIER_MODEL_PATH"] = before
+
+
+def classifier_reread_stages():
+    from experiments.final import classifier_reread as C
+    return [ClassifierTrain()] + [ClassifierReread(h, head) for head in C.HEADS for h in ("LAP", "SW", "A", "ICE2", "B")]   # quickest first
+
+
 class PartsLocomoRead(FinalRead):
     """ICE's simpler versions read one LoCoMo conversation again, every question with evidence (parts_locomo.py; evidence only, local GPU, 2026-12-19)."""
 
@@ -2719,7 +2777,8 @@ def final_stages(limit=None):
             + last_stages()                       # the last six-people runs: 2K pair, no-memory floor, controls (2026-12-20)
             + second_model_stages()               # revisions 41-43: two answering models under one judge (2026-12-16)
             + p20_grade_stages()                  # P20's too-long prompts again (local), then its grades (cloud, LATER)
-            + [ThermalCheck(m) for m in ("runmode", "everyday")])   # the laptop heat check (2026-12-13)
+            + [ThermalCheck(m) for m in ("runmode", "everyday")]   # the laptop heat check (2026-12-13)
+            + classifier_reread_stages())         # the author's histories read with retrained classifier heads, evidence only (2026-12-20)
 
 
 if __name__ == "__main__":

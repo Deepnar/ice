@@ -10,7 +10,12 @@ need-for-memory probability is swapped. Reading the memory again with the retrai
 
     uv run --no-sync python experiments/final/classifier_overlap.py     # GPU for a few minutes
 writes logs/final-run-main/classifier-overlap.json (counts only; no text)
+
+    ... classifier_overlap.py --save-heads DIR    (classifier_reread.py, 2026-12-20)
+also saves the retrained heads as loadable checkpoints (DIR/head-<name>.pt: the shipped checkpoint with its weights swapped) and
+writes its counts to DIR/classifier-overlap.json, never over the file the papers quote.
 """
+import argparse
 import collections
 import glob
 import json
@@ -73,6 +78,9 @@ def retrain(torch, schema, splits, drop, seed):
 
 def main():
     import torch
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--save-heads", type=Path, help="also save the retrained heads here, and write the counts here")
+    args = ap.parse_args()
     from sentence_transformers import SentenceTransformer
 
     from experiments.z2.ledger import load_history
@@ -188,7 +196,13 @@ def main():
         candidates=dict(mean=round(sum(sum(len(v) for v in m["generated_by_leg"].values()) for m in meta[:nq]) / nq), reranked=256),
         questions_changed={k: [changed(a, b, range(nq)) for a, b in v] for k, v in pairs.items()},
         turns_changed={k: [changed(a, b, range(nq, len(texts))) for a, b in v] for k, v in pairs.items()})
-    (FINAL / "classifier-overlap.json").write_text(json.dumps(result, indent=1) + "\n")
+    out = FINAL
+    if args.save_heads:
+        out = args.save_heads if args.save_heads.is_absolute() else ROOT / args.save_heads
+        out.mkdir(parents=True, exist_ok=True)
+        for name in ("without", "same"):
+            torch.save(dict(shipped, state_dict=states[name]), out / f"head-{name}.pt")
+    (out / "classifier-overlap.json").write_text(json.dumps(result, indent=1) + "\n")
     print(json.dumps(result, indent=1))
 
 

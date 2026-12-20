@@ -10411,6 +10411,14 @@ judge `or-glm53flash-low` (z-ai/glm-5.3-flash, reasoning effort low; thinking of
   model call): 0 of the six people's 4,003 user turns over 25 characters are in the 33,197 labelled rows (train, validation, test);
   2 of their 663 questions and control prompts match a row, of 6 and 8 words, from the synthetic and LMSYS sources. The training set's
   23,756 rows: 14,856 public logs (ShareGPT 4,981, LMSYS 4,866, WildChat 5,009), 7,971 the author's chats, 929 synthetic and hand-written.
+- **Built, not run (for 21 Dec): the classifier re-read** (`experiments/final/classifier_reread.py`; `run_final.py` stages `clf-reread-train`
+  and `clf-reread-<without|same>-<h>`; `logs/run-commands/31-classifier-reread.sh`, lane `clf`). Asked by an outside review: the
+  revision-32 check covers the fetch decision, not the intent tags that weight the searches. Two heads retrained by
+  `classifier_overlap.py --save-heads logs/final-run-main/clf-reread` (without the test conversations; on every row as noise), checked
+  against the published fetch-decision changes before any read; ICE as tested reads FINAL's 408 asks of the five histories again from
+  FINAL's saved stores with each head (`CLASSIFIER_MODEL_PATH` set for the reading child only). Evidence only; stores not rebuilt.
+  Report `--report` -> `results/CLASSIFIER_REREAD.{json,md}`, void if no classifier probability moved. Dry-tested on the saved reads:
+  408 asks paired; identical reads give +0.0 and are refused as not swapped.
 
 ## 2026-12-19 — ICE's parts on LoCoMo and LongMemEval, the reranker fix, intervals made order-proof, development recomputed (v3, Added)
 
