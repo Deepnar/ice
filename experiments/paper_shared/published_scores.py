@@ -222,6 +222,24 @@ def results_keys(n, load):
     n.diff("mj-glm-minusmuse-diff", r["minus_muse"], "MINI_JUDGE_GLM.glm.all")
     n.interval("mj-glm-minusmuse-ci", r["minus_muse_ci95"], "MINI_JUDGE_GLM.glm.all")
     n.put("mj-margin", f"{glm['margin_points']:.0f}", "MINI_JUDGE_GLM.margin_points")
+    ctl = load("DEFERRED_QWEN_GLM.json")["controls"]     # no-memory controls, six people, deferred set-up (section 8)
+    slug = lambda x: re.sub(r"[^a-z0-9]+", "", x.lower())
+    for name, r in ctl["systems"].items():
+        k, src = f"c6-{slug(name)}", f"DEFERRED_QWEN_GLM.controls.systems.{name}"
+        n.int(f"{k}-n", r["n"], src)
+        for part in ("better", "worse"):
+            n.pct(f"{k}-{part}", r[part]["rate"], src)
+            n.interval(f"{k}-{part}-ci", r[part]["ci95"], src)
+        n.diff(f"{k}-net", r["net"]["rate"], src)
+        n.interval(f"{k}-net-ci", r["net"]["ci95"], src)
+    for pair, r in ctl["paired"].items():
+        k, src = f"c6p-{slug(pair)}", f"DEFERRED_QWEN_GLM.controls.paired.{pair}"
+        n.int(f"{k}-n", r["n"], src)
+        for part in ("worse", "net"):
+            n.diff(f"{k}-{part}", r[part], src)
+            n.interval(f"{k}-{part}-ci", r[f"{part}_ci95"], src)
+    n.int("c6-icefetched", ctl["ice_fetched"], "DEFERRED_QWEN_GLM.controls.ice_fetched")
+    n.int("c6-icecontrols", ctl["ice_controls"], "DEFERRED_QWEN_GLM.controls.ice_controls")
     cs = load("CLAIMS_SIDE.json")                         # made-up claims, STORY and NOVEL, deferred set-up (claims_side.py)
     n.pct("cs-preal", cs["p_real"], "CLAIMS_SIDE.p_real")
     for name, r in cs["systems"].items():

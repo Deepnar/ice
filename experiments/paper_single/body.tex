@@ -1,5 +1,5 @@
 % The single paper's body. Outline and table homes: experiments/paper_shared/WRITING_PLAN.md ("THE SINGLE PAPER"). Rules: WRITING_RULES.md
-% (R1-R15). Every number through \R{key}; ICE grey in every table (R14); each test visited once (R15); two set-ups never mixed
+% (R1-R20). Every number through \R{key}; ICE grey in every table (R14); each test visited once (R15); two set-ups never mixed
 % (FINAL: Muse reader and judge; deferred: Qwen4 reader, GLM judge). Written fresh: nothing is pasted from papers 2 and 3 unchecked (R13).
 
 \newcommand{\Six}[2]{\R{prs-sixpeople-versions-#1-#2}}
@@ -14,7 +14,18 @@
 \newcommand{\Psc}[1]{\R{dq-parts2ksteps-#1-ci}}
 
 \begin{abstract}
-% Written last.
+The same conversational memory, unchanged, wins on one benchmark and loses on another. Plain vector search with dates scores
+\R{lmev-dated}\% on LongMemEval against \R{lmeoff-ice-decided}\% for ICE, a memory we built; on six people's real chat histories ICE
+scores \R{u-six-ice}\% against \R{u-six-vector}\%. With no answering model at all, counting only the evidence a 2,000-token memory holds,
+the sign flips the same way. We ask what makes a memory system win, its architecture or the benchmark, by taking one memory apart and one
+test apart. ICE has a switch for every part; LSREP replays a conversation through a memory and asks each question again as the history
+grows, against keys that change when a fact does. Across 19 histories, three public benchmarks, five memories and two separate
+answering-and-judging set-ups we find that (i) who wins depends on the test, and the order of other memories moves too; (ii) one part
+carries the architecture: a reranker over whole exchanges is worth \Ps{meaningsearchrerankedmeaningsearchnotreranked} points of answers at a
+2,000-token budget, and nothing ICE adds beyond two searches and a reranker is firm; (iii) the sign is set mostly by whose words a question
+asks about: on the user's words ICE and vector search cannot be told apart, on the assistant's ICE leads by \RA{sp-real-assistant-vector-gap}
+points; and (iv) a wrong answer has three causes, not found, not kept, or misread, which one score adds up. We release the harness, the
+synthetic suite and the means to rebuild the six public histories.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -124,11 +135,12 @@ gives the settings, the formulas and one question traced step by step (\cref{tab
 \paragraph{Where it sits.} ICE is middleware between an OpenAI-compatible chat client and a model server (\cref{fig:ice}). Each request
 passes through it twice. Before the answering model is called, ICE decides whether memory is needed and builds the prompt. After the reply
 has streamed, it writes the exchange into memory in the background. Three small local models do all memory work: an embedding model and a
-cross-encoder reranker (Qwen3-Embedding and Qwen3-Reranker, 0.6B parameters each), and a background LLM (Gemma~4 E4B). Any model can answer. The design follows one
+cross-encoder reranker~\citep{nogueira2019passage} (Qwen3-Embedding and Qwen3-Reranker, 0.6B parameters each~\citep{zhang2025qwen3embedding}), and a background LLM (Gemma~4 E4B). Any model can answer. The design follows one
 decision: \textbf{keep the conversation's own words, and spend the effort on choosing among them.}
 
 \paragraph{What is stored.} The unit of storage is the \emph{exchange}: a user message together with the reply to it, kept verbatim with its
-timestamp, a dense embedding and a salience score that decays with age and rises each time the exchange is shown. Message and reply stay
+timestamp, a dense embedding and a salience score that decays with age and rises each time the exchange is shown, as recency and
+importance do in the memory stream of generative agents~\citep{park2023generative}. Message and reply stay
 together on purpose, so that a question resembling a short message also brings back the long reply. Exchanges longer than 600 words are
 also split into overlapping \emph{excerpts}, retrievable on their own. Beside the exchanges, the background LLM writes \emph{facts}: single
 sentences, each grounded in an exact quote, with its speaker, its date, a validity interval, and whether it was asserted, suggested or only
@@ -142,12 +154,13 @@ into every prompt. \Cref{tab:ice-stores} lists every store.
 combines that estimate with the amount of conversation beyond the recent turns and with cues in the message (a named time, a word pointing
 back). The length term saturates at about 14,000 tokens; beyond it, any message the classifier puts above about 6\% is retrieved for, so in
 a long conversation the decision is nearly always yes. A ``no'' is checked: ICE retrieves anyway and keeps the result if the reranker scores
-the best candidate at even odds or better.
-\item \emph{Four retrievers in parallel}, because they miss different things (\cref{tab:ice-legs}): BM25 over exchanges, expanded with the
-other names of entities the message mentions; dense retrieval over exchanges and excerpts, weighted by salience and recency (shifted to a
+the best candidate at even odds or better. Deciding when to retrieve, and checking what was retrieved, are known moves in
+retrieval-augmented generation~\citep{lewis2020rag,asai2024selfrag,yan2024crag}.
+\item \emph{Four retrievers in parallel}, because they miss different things (\cref{tab:ice-legs}): BM25~\citep{robertson2009bm25} over exchanges, expanded with the
+other names of entities the message mentions; dense retrieval~\citep{karpukhin2020dpr} over exchanges and excerpts, weighted by salience and recency (shifted to a
 time the message names); retrieval over facts, by words, embedding and entity; and an archive retriever over exchanges that have decayed
 out of the main store.
-\item \emph{One order.} Reciprocal rank fusion (RRF) merges the four lists, with weights by kind of message; its only job is to choose the
+\item \emph{One order.} Reciprocal rank fusion (RRF)~\citep{cormack2009rrf} merges the four lists, with weights by kind of message; its only job is to choose the
 256 candidates (of about \R{cl-candidates} a question) that the cross-encoder reranker then scores against the message. The reranker's order
 is final: it is the only step before the answer in which a model reads question and memory together.
 \item \emph{Filling the budget.} The token budget is three quarters of the answering model's window, at least 4,000 and at most 40,000 tokens.
@@ -157,7 +170,7 @@ as at 2,000 tokens (\emph{2K}) throughout this paper.
 \end{enumerate}
 
 \paragraph{Writing: from a reply to a fact.} Nothing here delays an answer. The background LLM reads the exchange once and proposes facts,
-and a proposal must pass three checks: its quote occurs in the text, its speaker took part, and an NLI model finds that the cited text entails
+and a proposal must pass three checks: its quote occurs in the text, its speaker took part, and an NLI model~\citep{he2023debertav3,laurer2022debertanli} finds that the cited text entails
 the sentence. A new fact is then compared with the current facts of the same speaker that name the same entities or lie closest in
 embedding space. For each pair the background LLM answers two questions: is this the same information, and does the newer fact contradict
 the older one? The same information adds a source to the older fact; a contradiction closes the older fact's validity and links the two;
@@ -269,8 +282,8 @@ never compared with a number from the other, except where the same questions are
 
 \paragraph{Statistics, and when each result was planned.} Repeats of one question are not independent, so every interval is a 95\%
 bootstrap that resamples question families whole (all asks of one question, at every checkpoint and point). Differences are paired on the
-questions both memories answered, tested with McNemar's exact test, and called \emph{firm} when their interval excludes zero. Only the
-registered tests are corrected for multiplicity (Holm); elsewhere a firm result among many is descriptive. Each table carries one marker
+questions both memories answered, tested with McNemar's exact test~\citep{mcnemar1947}, and called \emph{firm} when their interval excludes zero. Only the
+registered tests are corrected for multiplicity (Holm~\citep{holm1979}); elsewhere a firm result among many is descriptive. Each table carries one marker
 saying when it was planned: \LReg\ \emph{pre-registered}, fixed before any answer existed; \LSpec\ \emph{pre-specified}, decided later but
 before its own data were seen; \LExp\ \emph{exploratory}, worked out from answers already in hand. The pre-registration and every revision
 to it are in \cref{app:lsrep}.
@@ -331,7 +344,8 @@ their \R{n-six-all} questions in the deferred set-up. ICE answers \R{dq-samebudg
 \R{dq-samebudget-vectorsearchfullbudget-correct}\%, A-Mem \R{dq-samebudget-amem-correct}\%, Mem0 \R{dq-samebudget-mem0-correct}\% and Graphiti
 \R{dq-samebudget-graphiti-correct}\%. ICE is ahead of every other memory for every one of the six people; its smallest lead is over vector
 search on CIRCUIT (\R{dq-replication-icevectorperpersonqwen4glm-circuit} points). The pair without ICE points the same way: A-Mem is below
-plain vector search (\R{dq-sixpaired-amemvectorsearch-diff}, \R{dq-sixpaired-amemvectorsearch-ci}).
+plain vector search (\R{dq-sixpaired-amemvectorsearch-diff}, \R{dq-sixpaired-amemvectorsearch-ci}). Every memory person by person, and at
+every point: \cref{tab:sixperson,tab:sixpoints}.
 
 \textbf{The ranking does not depend on who answers and judges.} The same \R{dq-replication-icevectormusemuse-n} questions were answered and
 judged in FINAL's set-up too. ICE minus vector search is \R{dq-replication-icevectormusemuse-diff} points
@@ -683,7 +697,14 @@ for ICE, \R{ctrl-syn-vector-worse}\% for vector search and \R{ctrl-syn-long-wors
 \R{ctrl-syn-ice-better}, \R{ctrl-syn-vector-better} and \R{ctrl-syn-long-better}\%. \textbf{ICE does the most harm here}: its fetch decision
 let memory into nearly every one of these prompts (\cref{app:grading}, with the author's histories). OP-Bench finds the same kind of
 harm~\citep{hu2026opbench}. A benchmark made only of memory questions cannot see it.
-%CONTROLS-SIX: the six people's controls (deferred set-up) go here when scored.
+\textbf{On real people's prompts the harm is smaller, and one memory still does it} \LSpec. The six people's
+\R{c6-ice-n} prompts that need no memory were judged the same way in the deferred set-up, for every memory. ICE gave memory to
+\R{c6-icefetched} of \R{c6-icecontrols}. Counting better minus worse against the reply with no memory, ICE is at \R{c6-ice-net} points
+(\R{c6-ice-net-ci}), A-Mem \R{c6-amem-net}, vector search \R{c6-vectorsearch-net} and Mem0 \R{c6-mem0-net}, none firm; Graphiti made
+\R{c6-graphiti-worse}\% of replies worse and is at \R{c6-graphiti-net} (\R{c6-graphiti-net-ci}). Paired on the same prompts, ICE is ahead
+of Graphiti by \R{c6p-iceminusgraphiti-net} (\R{c6p-iceminusgraphiti-net-ci}) and of Mem0 by \R{c6p-iceminusmem0-net}
+(\R{c6p-iceminusmem0-net-ci}). Every memory, with intervals: \cref{tab:sixcontrols}. The two suites differ in their prompts and set-ups and are not subtracted; together they say that whether
+memory harms a reply that needs none depends on the conversation, and that a memory test should include such prompts.
 
 \subsection{What moves a score when the memory does not}\label{sec:moves}
 \begin{table}[t]\centering\footnotesize
@@ -793,7 +814,7 @@ three groups raises every system by a similar amount and changes no comparison.}
 \R{es-syn-long-dated-q-ci}) and the second held (\R{es-priv-vector-dated-q}, \R{es-priv-vector-dated-q-ci}). The pre-registration and
 every revision are in \cref{app:lsrep}.
 
-\textbf{Planned and not run.} Mem0, A-Mem and Graphiti at the four points of the 14 original histories, and ICE and vector search at 2K
+\textbf{Planned and not run.} Mem0, A-Mem and Graphiti at the four points of the 13 older histories (the synthetic eight and the author's five), and ICE and vector search at 2K
 there, were built and not answered. Every prompt is saved, so anyone can produce them with one fixed pair of models.
 
 \section{What to build first, and how to test it}\label{sec:build}
@@ -898,14 +919,7 @@ confidential can be given access through a private repository, apart from WORLD,
 
 \bibliography{\PaperBib}
 
+\clearpage
 \appendix
-\section{ICE as built}\label{app:ice}
-\section{LSREP in full}\label{app:lsrep}
-\section{Every history and question type}\label{app:histories}
-\section{The public benchmarks in full}\label{app:public}
-\section{The parts in full}\label{app:parts}
-\section{Cost}\label{app:cost}
-\section{The checks of the grading in detail}\label{app:grading}
-\section{A local answering model}\label{app:local}
-\section{Terms}\label{app:terms}
-\section{Prompts}\label{app:prompts}
+\AiryRows
+\input{appendix}

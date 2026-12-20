@@ -2,7 +2,8 @@
 
 Sources merged here, nothing dropped: WRITING_RULES R12 items 1-11 and its second round 12-16; WRITING_PLAN step 9 (reviews 1, 2, 3 and their
 added questions); PAPERS_PENDING P54 point 3, P55 (blur and overlap), P56 point 6, P65 (calibration review); and the maintainer's
-requirements of 20 Dec (flow, ICE and LSREP both showcased, appendix pointers, successor to paper 1). Questions written for TWO papers are
+requirements of 20 Dec (flow, ICE and LSREP both showcased, appendix pointers, standing on its own with a clear link to paper 1, small
+extra runs, the gist). Questions written for TWO papers are
 asked here of the two halves of one paper.
 
 **What the reviewer gets:** only the compiled PDF, the **results list** (the title of every result section in ALL_RESULTS Parts A-I, what it
@@ -67,9 +68,15 @@ against the results files before a sentence is strengthened.
 >     history or system they belong to?
 > 21. for each pointer to the appendix: is there a one- or two-line summary in the main text that says what the reader will find and the
 >     result? Which appendix results have no pointer at all?
-> 22. is it clear this paper follows an earlier one (paper 1): what that one showed, and what is new here? Does Related Work make one
->     argument about memory systems and how they are evaluated, or is it a list?
-> 23. anything else, in any form: what you would change if this were your paper.
+> 22. does the paper stand on its own (a reader who never saw the earlier study that introduced LSREP can follow every part of it), while
+>     making clear what it builds on from that study and what is new here? Does Related Work make one argument about memory systems and how
+>     they are evaluated, or is it a list?
+> 23. **the gist:** in two sentences, what is this paper's message? Do the title ("Rashomon Recall"), the abstract, the introduction and the
+>     conclusion all carry that same message? Where does the text drift from it, or bury it under detail?
+> 24. **small extra runs:** which additions would strengthen the paper and cost little: a recount or new split of the saved data (minutes),
+>     or a small new run of about an hour or a few dollars at most. For each: what to run, on which data, what it would show, and which claim
+>     it would strengthen or could overturn. List no large new studies; say if none is needed;
+> 25. anything else, in any form: what you would change if this were your paper.
 >
 > Do not praise.
 

@@ -1,0 +1,108 @@
+"""One-off: assemble paper_single/appendix.tex from papers 2 and 3's checked appendix text (never edits them)."""
+import re
+from pathlib import Path
+E = Path("/home/deepnar/Programs/ice/experiments")
+p2 = (E / "paper2/body.tex").read_text().splitlines()
+p3 = (E / "paper3/body.tex").read_text().splitlines()
+a2 = (E / "paper2/appendix_ice.tex").read_text()
+s3 = (E / "paper3/appendix_setup.tex").read_text()
+pr3 = (E / "paper3/appendix_prompts.tex").read_text()
+
+def span(lines, start, end):           # 1-based, inclusive start, exclusive end
+    return "\n".join(lines[start - 1:end - 1])
+
+def sec(lines, title, stop):
+    i = next(n for n, l in enumerate(lines, 1) if l.startswith(r"\section{" + title))
+    j = next(n for n, l in enumerate(lines, 1) if n > i and l.startswith(stop))
+    return span(lines, i + 1, j)        # body only, without its \section line
+
+P2 = {t: sec(p2, t, r"\section") for t in ("The parts on three tests, in detail", "ICE's development, in detail",
+       "Where each memory loses what an answer needs, in detail", "Whole systems on LSREP", "Small budgets and costs, history by history",
+       "The public benchmarks", "A local answering model", "LSREP: histories, questions, measures", "The registered tests")}
+P2["ICE as built"] = sec(p2, "ICE as built", r"\section{Terms}")
+P2["cost"] = sec(p2, "What the parts cost", r"\section")
+P3 = {t: sec(p3, t, r"\section") for t in ("More results", "The registered run", "The protocol in full", "The checks of the instrument in detail",
+       "Supported current accuracy as a range", "The pre-registration's revisions", "How the synthetic suite was written", "The eight pitfalls")}
+DEV = re.search(r"\\begin\{table\}(?:(?!\\begin\{table\}).)*?\\label\{tab:dev\}.*?\\end\{table\}", "\n".join(p2), re.S).group(0)
+FULL = re.search(r"\\begin\{table\}(?:(?!\\begin\{table\}).)*?\\label\{tab:full\}.*?\\end\{table\}", "\n".join(p3), re.S).group(0)
+P3["terms"] = sec(p3, "Terms", "\\input{appendix_prompts")
+
+out = [r"% Appendix of the single paper. Assembled 2026-12-20 from papers 2 and 3's appendices (their \R{} keys checked there);",
+       r"% markers and cross-references mapped to this paper. Edit here, never in paper2/ or paper3/.", ""]
+def S(title, label, *parts):
+    out.extend([rf"\section{{{title}}}\label{{{label}}}", *parts, ""])
+def SS(title, label, body):
+    return rf"\subsection{{{title}}}\label{{{label}}}" + "\n" + body
+
+trace = re.search(r"\\begin\{table\}(?:(?!\\begin\{table\}).)*?\\label\{tab:trace\}.*?\\end\{table\}", P2["ICE as built"], re.S).group(0)
+ice = a2.replace("\\section{ICE v3 in detail}\\label{app:ice}", "")
+S("ICE as built", "app:ice", trace, ice)
+S("LSREP in full", "app:lsrep",
+  SS("The protocol", "app:protocol", P3["The protocol in full"]),
+  SS("How the synthetic suite was written", "app:synthbuild", P3["How the synthetic suite was written"]),
+  SS("The registered run", "app:registered", P3["The registered run"]),
+  SS("The tests registered about ICE", "app:registered-ice", re.sub(r"\\begin\{table\}(?:(?!\\begin\{table\}).)*?\\input\{generated/tables/dates\.tex\}.*?\\end\{table\}", "", P2["The registered tests"], flags=re.S)),
+  SS("The pre-registration and its revisions", "app:revisions", P3["The pre-registration's revisions"]),
+  SS("The eight pitfalls", "app:pitfalls", P3["The eight pitfalls"]))
+S("Every history and question type", "app:histories", FULL, P3["More results"], P2["Whole systems on LSREP"])
+out.extend([r"\input{deferred_tables}", ""])
+S("The public benchmarks in full", "app:public", P2["The public benchmarks"])
+S("The parts in full", "app:parts", P2["The parts on three tests, in detail"],
+  SS("Development", "app:dev", DEV + "\n" + P2["ICE's development, in detail"]),
+  SS("Where each memory loses what an answer needs", "app:audit", P2["Where each memory loses what an answer needs, in detail"]))
+S("Cost", "app:cost", P2["cost"], P2["Small budgets and costs, history by history"])
+S("The checks of the grading in detail", "app:grading", P3["The checks of the instrument in detail"],
+  SS("Supported current accuracy as a range", "app:sca", P3["Supported current accuracy as a range"]))
+S("A local answering model", "app:local", P2["A local answering model"])
+out.extend([s3, pr3, ""])
+S("Terms", "app:terms", P3["terms"])
+t = "\n".join(l for l in "\n".join(out).splitlines() if not re.match(r"\\input\{appendix_", l))
+
+# markers by timing
+t = t.replace(r"\Stage{Registered}", r"\LReg").replace(r"\Stage{Added}", r"\LSpec").replace(r"\Stage{Exploratory}", r"\LExp")
+# labels whose content now lives elsewhere, or that collide
+REF = {"sec:plain": "sec:verdicts", "sec:measure": "sec:lsrep", "sec:audit": "sec:layers", "sec:cost": "app:cost", "sec:built": "sec:dev",
+       "sec:r-speaker": "sec:speaker", "sec:r-kinds": "sec:whose", "sec:r-all": "sec:whose", "sec:r-time": "sec:far", "sec:r-window": "sec:far",
+       "sec:two": "sec:verdicts", "sec:stack": "sec:moves", "sec:inst-moves": "sec:moves", "sec:labels": "sec:moves", "sec:r-dates": "sec:moves",
+       "sec:instrument": "sec:trust", "sec:inst-human": "sec:trust", "sec:inst-judges": "sec:trust", "sec:inst-repeat": "sec:trust",
+       "sec:inst-claims": "sec:trust", "sec:inst-questions": "sec:trust", "sec:notrun": "sec:trust", "sec:recs": "sec:build",
+       "sec:results": "sec:why", "sec:r-first": "app:registered", "sec:r-hard": "sec:layers", "sec:ice": "app:ice", "app:design": "app:ice",
+       "app:instrument": "app:grading", "app:results": "app:histories", "app:costs": "app:cost", "sec:introduction": "sec:intro",
+       "sec:replay": "sec:lsrep", "sec:questions": "sec:lsrep", "sec:grading": "sec:lsrep", "sec:stats": "sec:lsrep", "sec:measures": "sec:lsrep", "sec:release": "sec:release"}
+def fix(m):
+    keys = [REF.get(k.strip(), k.strip()) for k in m.group(2).split(",")]
+    return m.group(1) + "{" + ",".join(dict.fromkeys(keys)) + "}"
+t = re.sub(r"(\\[cC]?ref)\{([^}]+)\}", fix, t)
+# drop old section labels that now map elsewhere (keep subsection labels like sec:stores)
+for old in ("app:design", "sec:ice", "sec:r-first"):
+    t = t.replace(rf"\label{{{old}}}", "")
+for a, b in (("; in the tests that happened once in some 4,900 reads.}", ".}"),
+             ("For the question of \\cref{tab:trace}, $p$ is 4.7\\%;", "For the question of \\cref{tab:trace}, $p$ is about \\R{tr-classifier-p}\\%;")):
+    assert t.count(a) == 1, a
+    t = t.replace(a, b)
+
+FIXES = [
+ ("The companion paper~\\citep{sonar2026ice} refers here for the protocol. As in the main text,", "As in the main text,"),
+ ("Mem0, A-Mem and Graphiti on the six people & all six histories read; memories returned for every question & answers, grades\\\\\n",
+  "Mem0, A-Mem and Graphiti on the six people & answered and graded in the deferred set-up (\\cref{sec:six}) & answers under FINAL's set-up\\\\\n"),
+ ("A-Mem and Graphiti at the four points; Mem0 there on the synthetic suite & memories returned for every question & answers, grades (Mem0: all but S1)\\\\\n",
+  "Mem0, A-Mem and Graphiti at the four points of the 13 older histories & memories returned for every question & answers, grades\\\\\nICE and vector search at 2,000 tokens at the four points of the 13 older histories & every prompt built & answers, grades\\\\\n"),
+ ("& \\R{p20-complete} of \\R{p20-prompts} answers & grades (one history done: no firm difference)",
+  "& \\R{p20-complete} of \\R{p20-prompts} answers & grades, under way with one judge for both models"),
+ ("\\caption{\\textbf{Planned, started and not finished.} What was registered about ICE itself is in the companion paper: BEAM, and the test of its parts on S9 with the added sentence in its prompt. BLEU-1 is in \\cref{sec:moves}.}",
+  "\\caption{\\textbf{Planned, started and not finished.} What was registered about ICE itself: BEAM (\\cref{app:public}) and the parts test on S9 (\\cref{sec:s9}).}"),
+ ("both in the companion paper~\\citep{sonar2026ice}\\\\", "(\\cref{sec:s9,sec:parts})\\\\"),
+ ("the parts test in the companion paper\\\\", "the parts tests (\\cref{sec:parts})\\\\"),
+ ("are in the companion paper~\\citep{sonar2026answerkey}, which is their home.", "are in \\cref{sec:why}."),
+ ("on the author's suite~\\citep{sonar2026ice}. This is why", "on the author's suite (\\cref{app:local}). This is why"),
+ ("the companion system on LoCoMo", "ICE on LoCoMo"),
+ ("{\\input{generated/terms.tex}}", "{\\input{terms_single.tex}}"),
+ ("Vector search at a fixed 30,000 tokens; ICE and vector search at 2,000, on the added questions & every prompt built", "Vector search at a fixed 30,000 tokens & every prompt built"),
+ ("the companion system's saved prompts", "ICE's saved prompts"),
+ ("questions); not answered for the three}", "questions); the three not answered in FINAL's set-up}"),
+]
+for a, b in FIXES:
+    assert t.count(a) == 1, a[:70]
+    t = t.replace(a, b)
+(E / "paper_single/appendix.tex").write_text(t + "\n")
+print(len(t.splitlines()), "lines")

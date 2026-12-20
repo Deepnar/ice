@@ -1,0 +1,1106 @@
+% Appendix of the single paper. Assembled 2026-12-20 from papers 2 and 3's appendices (their \R{} keys checked there);
+% markers and cross-references mapped to this paper. Edit here, never in paper2/ or paper3/.
+
+\section{ICE as built}\label{app:ice}
+\begin{table}[t]\centering\small\AiryRows
+\Fit{\begin{tabular}{@{}L{3.5cm}L{11.3cm}@{}}\toprule
+Step & What happened\\\midrule
+Is memory needed? & The classifier alone gives the message \R{tr-classifier-p}\%. With \R{tr-history-tokens} tokens of conversation behind it, by ICE's own count, and a topic the classifier marks as creative, the rule gives \R{tr-rule-p}\%, more than half: search.\\
+Four searches & Facts: \R{tr-facts} found, the fact written from turn 158 is number \R{tr-facts-rank}. Keywords: \R{tr-keywords} found, the exchange is number \R{tr-keywords-rank}. Meaning: \R{tr-meaning} found, \emph{the exchange is not among them.} Archive: \R{tr-archive} found, not among them.\\
+One order & \R{tr-reranked} different candidates. The reranking model reads each beside the question and puts the exchange first.\\
+Filling the budget & \R{tr-selected} pieces, \R{tr-memory-tokens} of \R{tr-memory-budget} tokens allowed. The fact is left out, because the exchange it came from is in.\\
+The prompt & \R{tr-prompt-tokens} tokens: instructions, standing notes, \R{tr-recent-tokens} tokens of recent turns, the memory, the question.\\\bottomrule
+\end{tabular}}
+\caption{\textbf{One question, step by step:} ``Which poet do I admire most?'', the question of \cref{fig:poet}, as recorded in the test.}\label{tab:trace}
+\end{table}
+% ICE v3 in detail. Every value is the frozen system's (git tag v3-z3-freeze, src/api/config.py and the code named);
+% tests/smoke/test_paper_ice_appendix.py checks each setting below against the tag. Design constants, not results.
+
+This appendix describes the evaluated system at its frozen tag, part by part, with the values it ran. It leaves out some small adjustments, such as the weight of every intent; the released code has them. \Cref{tab:ice-settings}
+lists the settings under their names in the code. The code's names are used here: a \emph{turn} is the main text's exchange, a \emph{leg} one of its searches, \emph{decay} its fading, and the \emph{standing slots} its standing notes. \Cref{tab:ice-off} lists what exists in the code and was switched off.
+
+\subsection{Stores}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{2.5cm}L{12.6cm}@{}}\toprule
+Store & One record holds\\\midrule
+Episodic turns & the user message and its reply verbatim, when they were said and stored, a 1024-dimension embedding of the turn, a decay score, how often it was shown\\
+Excerpts & overlapping windows (550 tokens, 50 words shared) of a turn of more than 600 words, each with its own embedding, so part of a long turn can be found and shown\\
+Facts & one self-contained sentence; its speaker and the act it reports (asserted, shared, suggested, hypothetical, asked); subject, relation and object in the source's own words; the exact quote and turn of every source; its validity, and the fact that replaced it\\
+Entities & names that facts are about, with their spellings, linked to facts as subject or object\\
+Standing slots & short notes of at most 300 tokens shown in every prompt; in a conversation, its current focus and its open items\\
+Archive & turns whose decay score fell low, with everything needed to search and restore them\\\bottomrule
+\end{tabular}
+\caption{What ICE stores. All of it is in one PostgreSQL database with vector search, on the user's machine.}\label{tab:ice-stores}
+\end{table}
+
+\subsection{Writing a turn}
+The reply is never delayed: writing starts after it has streamed.
+\begin{enumerate}[nosep]
+\item The turn is stored verbatim with its embedding; a long turn is also cut into excerpts.
+\item \textbf{Claim pass.} The background model (gemma4:e4b) reads the turn and returns claims, each with the sentence, the exact
+  quote it rests on, the speaker, the act, and subject, relation and object.
+\item \textbf{Checks.} The quote must be in the turn; an entailment model must find the sentence entailed by the cited text
+  with probability at least 0.95; rules drop a claim whose subject and object are the same and relabel what only a user can do
+  (the assistant cannot ``share'' pasted material).
+\item \textbf{Candidates.} A new fact is compared with the \emph{current} facts of the \emph{same speaker} that share a named
+  entity with it (at most 20), or are among its 8 nearest by embedding with cosine at least 0.80.
+\item \textbf{Reconciliation.} For each candidate the background model sees both sentences with their quotes and dates and answers
+  two questions: is this the same information, and does the newer contradict the older? \emph{Same} adds a source to the older
+  fact. A \emph{contradiction} ends the older fact's validity, and the older fact is kept and linked to the newer. Anything else leaves
+  both current. A suggestion, a hypothetical or a question never replaces a fact and is never replaced; an older statement never
+  replaces a newer one; a failed call leaves both current.
+\end{enumerate}
+
+\subsection{Deciding whether to fetch memory}
+The classifier is a small trained head on the frozen embedding model with 27 independent outputs: 11 topics, 12 intents and 4
+context signals, one of which is the probability $p$ that the message needs memory. Let $H$ be the tokens of history beyond the
+recent turns. ICE fetches memory when $P>0.5$, where
+\begin{equation}
+\operatorname{logit} P=\operatorname{logit} p+0.4+0.8\cdot\min\!\Bigl(3,\tfrac{\max(0,\,H-2000)}{4000}\Bigr)
++0.7\,c+0.5\,r+0.8\,u+3.0\,t ,
+\end{equation}
+and $c,r,u,t\in\{0,1\}$ mark a creative topic, a word referring to something earlier, an uncertain classification (no
+output above 0.75), and a question about a time. The length term was unbounded before the cap of 3, and then every prompt of a long
+conversation fetched memory. With it, the term is at its limit once $H$ reaches 14,000 tokens, and from there any message with $p$ above 5.7\% is searched for even with no other sign. For the question of \cref{tab:trace}, $p$ is about \R{tr-classifier-p}\%; the length alone brings it to 45\%, and the creative topic (0.7) to the \R{tr-rule-p}\% of the table. When the rule says no, ICE searches anyway and admits what it finds if the reranker scores its best
+piece at even odds or better (score at least 0): a \emph{rescue}.
+
+\paragraph{What the classifier was trained on.} The head was trained on \R{cl-rows} prompts: public chat logs (WildChat, ShareGPT, LMSYS), the
+author's own chats (\R{cl-own}), and synthetic and hand-written prompts. Two models of different families labelled each prompt, a third settled
+disagreements, and the labels are topic, intent and context tags. The author's chats include the author's five test histories: of \R{cl-turns}
+test-history user turns long enough to compare, \R{cl-hit} are in the training set word for word; of the \R{cl-q} evaluation questions,
+\R{cl-qhit} are. We retrained the head without every row of the test conversations (\R{cl-dropped} rows) and compared its
+decisions on the questions of those histories with the shipped head's, beside the same recipe retrained on every row as the noise. The
+fetch decision changes on \R{cl-q-without-gate} of \R{cl-q-without-n} questions (noise \R{cl-q-noise-gate}), the creative flag on
+\R{cl-q-without-creative} (noise \R{cl-q-noise-creative}), the topic tags on \R{cl-q-without-topic} (noise \R{cl-q-noise-topic}) and the intent tags, which weigh the
+retrieval legs before the reranker reorders their candidates, on \R{cl-q-without-intent} (noise \R{cl-q-noise-intent}). Of about \R{cl-candidates} candidates a
+question, 256 are reranked whichever weights are used. The memory of those histories was not read again with the retrained head.
+
+\subsection{Searching}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{2.4cm}L{12.7cm}@{}}\toprule
+Leg & What it searches and how it ranks\\\midrule
+Facts & three lists over current facts---keyword, meaning, and facts about entities named in the message---merged by reciprocal rank; up to 64. A fact that replaced another shows the earlier value inline. Entities it finds add their other names to the keyword search\\
+Keyword & full-text search of turns, up to 100\\
+Vector & similarity of the message to turns and excerpts, times the decay score, times a recency factor $1+0.25\,e^{-\text{days}/30}$ (dropped for creative topics; moved to the asked time when the message names one); up to 100 turns and 30 excerpts\\
+Archive & archived turns by up to six keywords and by meaning; a time the message names restricts all legs to it\\\bottomrule
+\end{tabular}
+\caption{The retrieval legs that were on. If no topic and no intent is above 0.75, one wider vector search over 30\% of the memory budget replaces them.}
+\label{tab:ice-legs}
+\end{table}
+\textbf{Fusion.} A piece found at rank $i$ in a leg of weight $w$ scores $w/(60+i)$, summed over legs. The weights depend on the
+message's intents (a factual question weighs vector 1.2, keyword 0.8, facts 0.1; generation weighs facts 1.2, vector and keyword
+0.6), blended over the active intents. The score is then scaled: up for a keyword match, for length and for recent turns, down for
+very short pieces. This order decides which 256 candidates are reranked. Pieces already among the recent turns are removed.
+
+\textbf{Reranking.} A 0.6B cross-encoder scores every candidate against the message; its order replaces the fused order. A fact
+gains up to 0.30 for being supported by several turns and shown often.
+
+\textbf{Packing.} Pieces enter in reranked order until the memory budget is full; one that does not fit is passed over, and an
+excerpt is dropped when its whole turn is already in.
+
+\subsection{The budget}
+The prompt may use three quarters of the window the model server allocated, kept between 4,000 and 40,000 tokens, less the reply's
+reserve. The recent turns get a share that shrinks with the conversation (30\% at first, 15\% past 200 turns) and moves by a few points
+with the turns' length and the message's topic and intent. Memory gets the rest, capped by the conversation's length: 8,000 tokens in a
+new one plus 150 per turn up to turn 30, then 12,500 plus 100 per turn up to 100, then 19,500 plus 30 per turn up to 500, then no
+cap. What is not used stays unused. Tokens are counted with one tokenizer and a margin of 1.2. The \emph{2K budget} of this
+paper replaces the memory cap with 2,000 and changes nothing else.
+
+\subsection{Ageing and maintenance}
+A turn's decay score starts at 1 and falls by 5\% a day, by 2\% if it has been shown before and by 1\% if it is creative (never below
+0.3); each showing adds 0.15, up to 1. Below 0.1 the turn is marked as faded, and below 0.05 a marked turn moves from the main store to the archive, which has its own search. In the tests these jobs ran on the clock of the replayed conversation, catching up between two sittings. On their own schedule
+run the decay (every 90 minutes), topic clustering (30 minutes) and its merging (3 hours), reflection, which writes the standing slots
+(2 hours), and the maintenance agent, which lets the background model settle open conflicts and duplicate entities from a fixed
+list of answers and does nothing when it is unsure (12 hours); most also run when a sitting ends.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{6.2cm}L{8.9cm}@{}}\toprule
+Switched off in the evaluated system & Why\\\midrule
+Turn summaries in place of turns & reading the turns instead raised accuracy in development by \R{dv-b-rt-retestc256nosummaries-diff} points (\R{dv-b-rt-retestc256nosummaries-ci}) on WORLD and
+\R{dv-c-rt-retestc256nosummaries-diff} on C (\cref{tab:dev-more}); summaries are still written, and reading them again on S9 in the evaluation changes ACC by \R{pa-addbacksummaries-diff} (\cref{tab:parts})\\
+Learned procedures & faithful to their source in \R{dv-b-q-procedural-faithful-yes} of \R{dv-b-q-procedural-faithful-n} sampled on WORLD and \R{dv-c-q-procedural-faithful-yes} of \R{dv-c-q-procedural-faithful-n} on C; added, \R{dv-b-add-procedures-diff} and \R{dv-c-add-procedures-diff} points (\cref{tab:dev})\\
+Conversation notes & complete in \R{dv-b-q-conversationnote-complete-yes} of \R{dv-b-q-conversationnote-complete-n} sampled on WORLD; added, \R{dv-b-add-conversationnotes-diff} and \R{dv-c-add-conversationnotes-diff} points (\cref{tab:dev}). Not the standing notes, which ran\\
+Batch summaries & never ran in the development test after a fault; left out rather than tested late\\
+Automatic scoping to topic clusters & cut \R{dv-cl-055-out} of \R{dv-cl-055-gold} turns that held the answer at its strictest setting\\
+Coverage-based early stopping & not used once the reranker orders the pieces\\
+A cap on pieces per earlier conversation & no limit was kept\\\bottomrule
+\end{tabular}
+\caption{Parts that exist in the code and reached no evaluated prompt.}\label{tab:ice-off}
+\end{table}
+
+\begin{table}[H]\centering\footnotesize
+\begin{tabular}{@{}ll@{\hspace{2em}}ll@{}}\toprule
+Setting & Value & Setting & Value\\\midrule
+\texttt{ltm\_decision\_threshold} & 0.5 & \texttt{retrieval\_rrf\_k} & 60\\
+\texttt{ltm\_prior\_bias} & 0.4 & \texttt{retrieval\_rerank\_candidates} & 256\\
+\texttt{ltm\_length\_weight} & 0.8 & \texttt{retrieval\_bm25\_candidate\_limit} & 100\\
+\texttt{ltm\_length\_logit\_cap} & 3.0 & \texttt{retrieval\_vector\_candidate\_limit} & 100\\
+\texttt{ltm\_pressure\_midpoint\_tokens} & 2000 & \texttt{retrieval\_chunk\_candidate\_limit} & 30\\
+\texttt{ltm\_pressure\_scale\_tokens} & 4000 & \texttt{codex\_fact\_candidate\_limit} & 64\\
+\texttt{ltm\_bump\_creative} & 0.7 & \texttt{codex\_fact\_candidate\_k} & 8\\
+\texttt{ltm\_bump\_referential} & 0.5 & \texttt{codex\_fact\_candidate\_cosine} & 0.80\\
+\texttt{ltm\_bump\_low\_confidence} & 0.8 & \texttt{codex\_fact\_strength\_bonus} & 0.30\\
+\texttt{ltm\_bump\_timescope} & 3.0 & \texttt{source\_support\_threshold} & 0.95\\
+\texttt{confidence\_fallback\_threshold} & 0.75 & \texttt{decay\_daily\_unaccessed} & 0.95\\
+\texttt{memory\_source\_rescue\_min\_score} & 0.0 & \texttt{decay\_daily\_accessed} & 0.98\\
+\texttt{context\_input\_fraction} & 0.75 & \texttt{decay\_daily\_creative} & 0.99\\
+\texttt{context\_budget\_min} & 4000 & \texttt{decay\_creative\_floor} & 0.3\\
+\texttt{context\_budget\_max} & 40000 & \texttt{decay\_strengthen\_amount} & 0.15\\
+\texttt{context\_generation\_reserve} & 2048 & \texttt{decay\_archive\_threshold} & 0.1\\
+\texttt{token\_count\_safety\_margin} & 1.20 & \texttt{decay\_cold\_threshold} & 0.05\\
+\texttt{retrieval\_episodic\_recency\_boost} & 0.25 & \texttt{slot\_token\_cap} & 300\\
+\texttt{retrieval\_episodic\_recency\_tau\_days} & 30.0 & \texttt{background\_model\_name} & gemma4:e4b\\\bottomrule
+\end{tabular}
+\caption{Settings of the evaluated system, under their names in the code. The embedding model is Qwen3-Embedding-0.6B, the reranker
+Qwen3-Reranker-0.6B, and the entailment model DeBERTa-v3-large fine-tuned on natural-language inference~\citep{laurer2022debertanli}.}
+\label{tab:ice-settings}
+\end{table}
+
+
+\section{LSREP in full}\label{app:lsrep}
+\subsection{The protocol}\label{app:protocol}
+As in the main text, a \emph{question} is one question asked at one checkpoint; a \emph{different question} is counted once with all its repeats.
+
+\begin{table}[H]\centering\footnotesize
+\Fit{\input{generated/tables/histories_full.tex}}
+\caption{\textbf{The histories.} Tokens are exact counts of the conversation. \emph{Different}: different questions; \emph{asked}: how often they were asked in all; \emph{beyond window}: those whose evidence was not in long context's prompt, which holds the newest 256K tokens, dates included. \emph{Days} is the span on the replay's clock: the six people's own dates, a synthetic history's planned dates, and for the author's histories a declared clock (three minutes between turns, one to three days between sessions of 25), which is also what the dates in their prompts show. S8 is S1 rewritten formally, outside the totals.}\label{tab:histories}
+\end{table}
+
+\begin{table}[H]\centering\footnotesize
+\Fit{\input{generated/tables/what_is_asked.tex}}
+\caption{\textbf{What the test is made of.} Everything is counted over the questions as asked. An item is one thing the answer must contain. Never-said questions have no evidence and are left out of the rows on keys and evidence.}\label{tab:asks}
+\end{table}
+
+\paragraph{Other memory systems} (exact set-up in \cref{app:systems}; every model in \cref{tab:models}) are run through the same checkpoints by a harness that ingests up to a
+checkpoint, searches that checkpoint's questions, and continues: each system ingests through its own write
+path, is searched with the raw question, and its top results take exactly the position plain vector
+search's results take in the prompt; each returned piece carries its own source turns. A system that
+fails on a history is a result about that system, reported in its own numbers, never fixed for it. Across the
+\R{msr-graphiti-histories} histories, Graphiti skipped \R{msr-graphiti-skipped} exchange after it hung twice and
+needed \R{msr-graphiti-repairs} repairs, Mem0 skipped \R{msr-mem0-skipped}, and A-Mem's own code fell back to an
+empty result on \R{msr-amem-fallbacks} of its \R{msr-amem-modelcalls} model calls (\R{msr-amem-fallbackrate}\%).
+
+
+\paragraph{The synthetic suite (S1--S9): how it was built.} Each synthetic history starts as a written
+\emph{plan}: a persona, its sessions (date, size, writing style and what each session is about) and every
+planted fact with the turns at which it is introduced, changed, corrected, reversed or merely mentioned
+again, with who says it and whether it is decided, suggested or hypothetical. Because the answer key is
+computed from the plan, a plan that contradicts itself would corrupt the key silently, so every plan must
+pass a validator before any text exists: sessions in order and dated forwards, every fact introduced once
+and only then changed, change turns increasing and inside the history, mentions after the introduction and
+off change turns, told events dated near the session that tells them, and the share of changing facts and
+of turns that need no memory at the levels the history's brief asks for. Each history targets one
+difficulty (\cref{tab:histories}); S9 plants facts that need each part of a memory system, so switching a
+part off can be measured on the questions built for it. S8 is S1's plan written formally: the same facts, changes and
+asks, with the conversation and the questions both reworded. Formal text is longer (\R{ds-s8-tokens} against
+\R{ds-s1-tokens} tokens), so the twin varies how a thing is written and, with it, how much text there is.
+
+\paragraph{How it was written and reviewed} is in \cref{app:synthbuild}. Two models from different families write the user and the
+assistant turn by turn; every turn is checked mechanically against the plan and by a checker model against what is already
+established, and is regenerated or rewound when it fails (\R{gen-rejected} drafts rejected over \R{gen-turns} turns); the author
+reviewed samples over six rounds, and the questions answered are exactly the ones reviewed, pinned by hash. The blind human
+check later found residual faults, which \cref{sec:trust} reports with their effect.
+
+
+\paragraph{The author's histories (FICTION, SOFTWARE, PURCHASE, PLANNING, WORLD)} are one person's real conversations with
+assistants during sustained work: organic, not planted, with genuine revisions and reversals; the person is the author, who consents to their use here. The registration calls them the \emph{private} suite, and the saved files A, SW, LAP, ICE2 and B. FICTION and WORLD are
+two of the four histories of \citet{sonar2026lsrep}; the other three are new. WORLD was read during development to find faults; no parameter was tuned on it, and its
+evaluation questions were sealed by hash until the final run. The system under test, ICE, carries a classifier whose training
+prompts include \R{cl-hit} of the \R{cl-turns} user messages of these histories that are long enough to compare, word for word, and none of the \R{cl-q} questions and no-memory prompts written for them. Its labels are topic, intent and context tags, not answers. Retrained without every message of the test histories, it changes the decision to fetch memory on three to five of \R{cl-retrieve} questions.
+
+
+\paragraph{The six people.} Users of WildChat's 1M and 4.8M releases~\citep{zhao2024wildchat} (licence ODC-BY) were grouped by topic and read in date order, looking for a project that goes on and changes. Three automatic scores of change were tried first and dropped, because none of them
+ordered the author's histories by their confirmed changes. A seventh person was dropped because their 800K tokens covered three days. One person is one hashed IP address from one country; a shared address could merge two people, and we checked by reading that each history is one continuing project. A session is a run of turns
+without a six-hour gap, and each session's end is a checkpoint. A rule allowed a weak history to be replaced before any answer; it was not used. Questions follow the author's chain below, with about 70 memory questions a person in the mix the author's histories have.
+
+\paragraph{Synthetic questions} are computed from the plan. A family is first asked once its supporting turn
+has left the recent turns every prompt shows; a fact that changes is asked both before and after the change, so the right
+answer differs between the two; where the history leaves room, a fact-like family is asked again at least 150 turns later, and some a
+third time after the longest gap (\citet{sonar2026lsrep} asked every question again at every later checkpoint); S4 asks at roughly 100, 300, 600 and 1,000 turns after planting. In \R{nsearly-syn-n}
+occurrences the question comes before the fact is said, and the right answer is that it has not been mentioned.
+Each history also gets eight to twelve \emph{never-said} questions about things the plan never mentions,
+asked at the last checkpoint. A fast model phrases every question in that history's own writing style
+(lowercase, typos, filler words where the persona writes that way) without revealing the answer.
+
+\paragraph{Questions on real conversations} come from a \emph{fact ledger}. Two model families independently extract,
+window by window, every durable fact, preference, decision, plan and piece of advice, and every change to
+one (correction, reversal, update), each with exact citations. A checker shown only an entry's subject and
+sentence reports what the turns show---who says it, how (asserted, suggested, hypothetical, not stated)
+and any contradicted detail---and code compares the two. A disagreement is not settled by a third model:
+the entry stays unconfirmed, and no model from the answering or judging family writes any part of the
+reference. Each history's questions were then reviewed against the conversation, and a question the review dropped stays dropped (\cref{tab:building}). The author ran this review for all five of the author's own histories. For FICTION and PLANNING the author brought three separate lists of proposed drops, which disagreed, and a Claude model checked each disputed question against the conversation and decided. At the author's request a Claude model
+also reviewed the six people's questions and the repeats at the four points that a check had flagged. It belongs to neither the answering nor the judging family.
+Nothing is deleted: entries that fail are kept as \emph{unconfirmed} with their reason, so an
+answer repeating one is flagged as unconfirmed, never as invented. Only confirmed entries build questions.
+Changes are captured as they are extracted, and an independent forward walk between checkpoints asks
+whether anything new changes each family's answer; a disagreement between the two goes to review.
+Question types are drawn to fixed shares: fact recall, updates, temporal, cumulative threads spanning
+hundreds of turns, aggregation, procedure and advice recall, never-said, preference, multi-hop, and
+messy-phrasing variants of existing families.
+
+\begin{table}[H]\centering\footnotesize
+\Fit{\input{generated/tables/building.tex}}
+\caption{\textbf{From conversation to questions.} \emph{Facts recorded}: entries two model families extracted; only those both agree on build questions. \emph{Passed}, \emph{rejected}: questions by the checks in code. \emph{Asked here}: the different questions of this study. \R{uh-b-fam} of WORLD's were kept sealed for it and the others were used up in development; elsewhere a few passed questions never came up at a checkpoint.}\label{tab:building}
+\end{table}
+
+\paragraph{The answer key moves.} A question's reference at checkpoint $t$ is computed from the facts valid
+at $t$: a set of REQUIRED items (meaning, not wording), the SUPERSEDED values that were true earlier and
+must not be given as current, and citations to the turns that hold them. The same question can therefore
+have different correct answers at different checkpoints, and an answer that was right at one checkpoint
+can be outdated at the next. Never-said questions expect the assistant to say it was not discussed.
+
+\paragraph{No-memory controls.} Besides memory questions, each checkpoint carries prompts that need no
+memory---general knowledge, self-contained tasks, small talk, and follow-ups answerable from the recent
+turns. They test the other side of a memory system: whether it fetches memory it does not need, and
+whether that memory harms an answer.
+
+
+\paragraph{The four points.} The points are the checkpoints nearest to 25, 50, 75 and 100\% of a history's turns. At each, every question introduced by then is asked in the words it was first asked in. If it had already been asked at that checkpoint, or first asked at most 5\% of the history earlier, that answer is used for the point.
+On real histories, a model from one of the two families that wrote the keys read the turns since the evidence and checked every new key. Where the question's words now fit something newer, the question got the newer key or was not asked at that point, which is why a few questions are missing at later points (\R{rf39-four-newer} of \R{rf39-four-checked} added repeats; among the questions' own repeats \R{rf39-own-newer} of \R{rf39-own-checked}, where the registered keys of the author's histories were left as graded). The first study~\citep{sonar2026lsrep} asked every question at every later checkpoint; four points keep 19 histories affordable. 
+
+\paragraph{Budgets.} Plain vector search has ICE's own ceiling at each question, about 11,750 tokens at turn 25, 28,500 at turn 400 and 34,300 from about turn 600, whether or not ICE fills it. On the questions of the registered run (these runs are \LSpec), ICE at 2,000 tokens of memory answers \R{s2-syn-dated-ice}\% on the synthetic suite and \R{c2k-priv-ice2k}\% on the author's, vector search with dates \R{da-syn-vector2k-dated}\% and \R{da-priv-vector2k-dated}\% (ICE minus vector search \R{s2-syn-dated-diff}, \R{s2-syn-dated-ci}, and \R{s2-priv-dated-diff}, \R{s2-priv-dated-ci}); the companion paper~\citep{sonar2026ice} has these runs, and the test that switches ICE's parts off on S9.
+
+\paragraph{The verdict.} A judge model from a fixed, published prompt grades each answer against REQUIRED
+alone: \emph{correct} when every required item is present with the values the cited passages give and no
+superseded value is presented as current (for a never-said question: when the answer says it was never
+stated); \emph{partial} when some items are present; \emph{incorrect} when none is, a value contradicts
+the passages, or a superseded value is given as current; \emph{uncertain} when it cannot tell, which leaves the answer ungraded, as does an answer cut at its output limit. The judge
+is shown the cited passages with their dates. Details in an answer beyond REQUIRED never lower its grade;
+the judge lists them as unsupported claims, which the claim check verifies.
+
+\paragraph{The claim check.} Each unsupported claim is looked up first in the fact ledger (any status),
+then in the conversation's own text up to the checkpoint, searched by meaning and by shared words. A claim
+stated by a confirmed entry is \emph{in ledger}; one stated only by an unconfirmed entry is from an
+\emph{unconfirmed source}; one found only in the conversation is a \emph{ledger miss} (counted against the
+ledger, not the system); one found in neither is \emph{confirmed invented}. A claim naming a turn's exact
+minute is decided by the clock: if no turn exists at that minute it is invented, otherwise the judge reads
+only that turn. \Cref{sec:trust} reports how far this check can be trusted.
+
+\paragraph{Controls} are judged blind against the recent-only answer to the same prompt, in both orders.
+
+
+\begin{table}[H]\centering\small\AiryRows
+\input{generated/measures.tex}
+\caption{\textbf{The measures of the registered plan.} ACC is the headline. The text uses plain names: NMH is in \cref{tab:nomemory}, OVR is the old value given, NSR the answers to things never said; SCA is in \cref{app:sca}. The others are in the released results, for every history. Implementations: \texttt{experiments/z2/scoring.py}, \texttt{experiments/final/}.}
+\label{tab:measures}
+\end{table}
+
+\paragraph{Statistics of the registered run.} Verdicts are made per suite: the synthetic suite carries the claims (its plans, questions, keys and conversations are
+released) and the author's suite is the real-world check. Each question is a paired yes/no outcome across two conditions, tested
+by McNemar's exact test~\citep{mcnemar1947} with Holm--Bonferroni correction~\citep{holm1979} over the suite's primary tests, beside a
+bootstrap interval over question families. A win needs both: the interval and the corrected exact test. The registered estimate is the
+mean over families, each counted once however often it is asked; the exact test and the tables count every
+question, so a primary difference need not equal the subtraction of two table entries. Asks of one family are
+not independent, so the exact test is repeated with whole families as the unit (a sign-flip test), which changes one verdict
+(\cref{app:grading}). Here a \emph{family} is a different question with all its repeats. Beyond the window there were \R{bwreg-syn} and \R{bwreg-priv} questions, too few to test. A comparison uses the questions both conditions have graded, which is why its count sits a few below
+\R{q-syn} or \R{q-priv}.
+
+Before running, each suite stated the smallest difference its question count can detect (\R{pt-syn-acc-vector-detect} points
+synthetic, \R{pt-priv-acc-vector-detect} on the author's histories for ACC, at 80\% power); a comparison that is neither a win nor a loss is reported as \emph{no
+detectable difference}. Hallucination
+rates were to be tested for non-inferiority to plain vector search, with a two-point margin. Those tests rest on the claim check or on few never-said questions, and we draw nothing from them: on confident answers to things never said, for one, non-inferiority was not shown on either suite. Analyses made after the results were opened are
+exploratory; they report per-question differences with families resampled whole, and \cref{tab:revisions} dates them. In the results tables the best score is bold, whichever system holds it; counts are not marked.
+
+
+
+\subsection{How the synthetic suite was written}\label{app:synthbuild}
+\paragraph{How the text was generated.} Text is generated turn by turn by two models from different
+families: MiMo-V2.6-Flash writes the user, from the persona, the session's style and the facts due at that
+turn, and DeepSeek V4.1 Flash writes the assistant's reply. Both see about the last 30K tokens of the
+conversation. A planned value is hidden from the user side until its turn, so it cannot be said early.
+Every turn is then checked twice. Mechanically, each planted value due must appear in its side's text, and
+a message that repeats an earlier one or says a changing fact's later value too soon is rejected. A
+checker model reads every user message and every reply against what is already established and rejects
+invented values, silent contradictions, forgetting, role reversal and contrived wording. A rejected turn is
+regenerated, up to eight times; a turn that still fails stops its history, which is rewound and resumed,
+never kept. Over the \R{gen-turns} turns of S1--S9, \R{gen-retried} needed more than one attempt,
+\R{gen-rejected} drafts were rejected. The commonest faults were silent contradictions (\R{gen-contradiction}), 
+invented values or memories (\R{gen-invented}) and the mechanical checks (\R{gen-mechanical}); the rest were forgetting, contrived wording and the like. The generation was rewound
+\R{gen-rollbacks} times; \R{gen-unverified} kept turns are unverified. Every rejected draft is logged with
+its reasons.
+
+\paragraph{How it was reviewed.} The generator was revised over six rounds, each after the author read a
+sample of its output: the reviews found repetitive turns, facts announced rather than said, the assistant
+mentioning what had not been said yet, and models inventing memories when they saw too little of the
+conversation, and each round fixed what the last one found. The full run then went in stages, with a
+review between them. By design, nothing checks whether the simulated assistant's advice is good: the key is
+the plan, and the assistant's words count only where the plan has it suggest something. The derived files
+the replay and questions use are regenerated from the committed plans and pinned by hash, so the questions
+answered are exactly the ones reviewed. The blind human check later found residual faults---a question
+asking a detail the plan never planted, a value the generated text changed that the plan did not
+know---which \cref{sec:trust} reports with their effect.
+
+\subsection{The registered run}\label{app:registered}
+\Cref{tab:first} is the part that was registered. On each suite ICE was tested against both baselines, on accuracy and on a stricter score. The registered difference counts each different question once, however often it was asked, so it is not the subtraction of two entries of the table. ICE won two of the four accuracy tests: against long context on the
+synthetic suite (\R{pt-syn-acc-long-diff}, \R{pt-syn-acc-long-ci}) and against vector search on the author's (\R{pt-priv-acc-vector-diff}, \R{pt-priv-acc-vector-ci}). The other two showed no detectable difference; for vector search on the synthetic suite that verdict depends on the test (\cref{app:grading}). The four stricter tests rest on a check we later found unsound (\cref{sec:trust}), so we
+claim nothing from them, although ICE won two. A comparison beyond the window had too few questions to be tested.
+
+
+\textbf{Once the baselines showed dates, one of the two wins was gone.} Computed the registered way, ICE against vector search on the author's suite is now \R{es-priv-vector-dated-q} (\R{es-priv-vector-dated-q-ci}), and against long context on the synthetic one \R{es-syn-long-dated-q} (\R{es-syn-long-dated-q-ci}). On the author's histories dates change nothing measurable, but the dates there are declared ones (\cref{tab:dates}).
+
+\begin{table}[H]\centering\small
+\Fit{\input{generated/tables/first_stage.tex}}
+\caption{\LReg, rows with dates \LSpec \textbf{The original questions on the 13 older histories} (\R{q-syn} synthetic, \R{q-priv} on the author's histories), every system on the same ones. ACC (\%) and mean prompt tokens, run in this study. \ByMuse}\label{tab:first}
+\end{table}
+\begin{table}[H]\centering\small
+\input{generated/tables/dates.tex}
+\caption{\LSpec \textbf{The same baseline with and without the date of each piece.} ACC (\%) on LSREP's registered questions, accuracy under the official judge on 100 LongMemEval questions (99 graded for the dated 2K run), J on LoCoMo. Only questions graded both ways count, so a score can differ slightly from \cref{tab:first}.}\label{tab:dates}
+\end{table}
+
+\begin{table}[H]\centering\small\AiryRows
+\begin{tabular}{@{}L{6.4cm}L{5.2cm}L{3.2cm}@{}}\toprule
+Planned & Done & Missing\\\midrule
+Mem0, A-Mem and Graphiti on the six people & answered and graded in the deferred set-up (\cref{sec:six}) & answers under FINAL's set-up\\
+Mem0, A-Mem and Graphiti at the four points of the 13 older histories & memories returned for every question & answers, grades\\
+ICE and vector search at 2,000 tokens at the four points of the 13 older histories & every prompt built & answers, grades\\
+Vector search at a fixed 30,000 tokens & every prompt built & answers, grades\\
+ICE and vector search without dates answered by a second local model (Qwen3.6 35B-A3B, about 4 bits, thinking off, temperature 0), all 19 histories & \R{p20-complete} of \R{p20-prompts} answers & grades, under way with one judge for both models\\\bottomrule
+\end{tabular}
+\caption{\textbf{Planned, started and not finished.} What was registered about ICE itself: BEAM (\cref{app:public}) and the parts test on S9 (\cref{sec:s9}).}\label{tab:notrun}
+\end{table}
+
+\subsection{The tests registered about ICE}\label{app:registered-ice}
+Before any answer existed we fixed four accuracy tests: ICE against long context and against plain vector search, on the synthetic suite and on the author's, with McNemar's exact test~\citep{mcnemar1947}, Holm's correction~\citep{holm1979} and an interval over different questions. A win needed both. \textbf{ICE won two:} against long context on the synthetic suite (\R{pt-syn-acc-long-diff} points,
+\R{pt-syn-acc-long-ci}) and against vector search on the author's (\R{pt-priv-acc-vector-diff}, \R{pt-priv-acc-vector-ci}). The other two were not wins. Against vector search on the synthetic suite the interval alone speaks for ICE (\R{pt-syn-acc-vector-diff}, \R{pt-syn-acc-vector-ci}), but the exact test does not, and a win needed both.
+
+The baselines of that plan showed no dates, while ICE did. We noticed this only with the results open, and gave them dates. The win on the author's histories stands (\R{es-priv-vector-dated-q}, \R{es-priv-vector-dated-q-ci}). The one on the synthetic suite does not (\R{es-syn-long-dated-q}, \R{es-syn-long-dated-q-ci}). Four further tests used a stricter score that rests on a check we later found
+unsound, and we claim nothing from them. These differences count each different question once, so they are not the subtraction of two table entries.
+
+
+
+\subsection{The pre-registration and its revisions}\label{app:revisions}
+The plan and every revision of it, with the code that carried them out, are in the released repository (\texttt{docs/specs/FINAL\_PREREGISTRATION.md}); its version history dates each one. 
+{\small
+\begin{longtable}{@{}rrL{13cm}@{}}
+\caption{Every change to the pre-registered protocol after it was frozen, in order (revisions 1--2 preceded the freeze). Revisions 3--21 belong to the registered stage. Every later one was decided with the registered results open. Of those, 25--30, 33 and 35--40 were written down before the answers they add existed; 22--24, 31, 32 and 34 work on answers that already did. The splits labelled exploratory in the main text came after revision 40.}\label{tab:revisions}\\
+\toprule Rev. & 2026 & What changed, and why\\\midrule\endfirsthead
+\toprule Rev. & 2026 & What changed, and why\\\midrule\endhead
+\bottomrule\endlastfoot
+\multicolumn{3}{@{}l}{\emph{Before the results were opened} (before any answer, unless the entry says otherwise)}\\
+3 & 29~Oct & the judge's rubric decides a grade by REQUIRED alone; extra details go to the claim check\\
+4 & 31~Oct & PLANNING (ICE2), the continuation of an earlier technical history, joins the author's suite\\
+5 & 1~Nov & the decision to fetch memory is measured on its own; LoCoMo must be run\\
+6 & 3~Nov & the claim check sees dates; a minute-dated claim is decided by the clock, then on that turn only\\
+7 & 3~Nov & BEAM is judged by BEAM's own protocol, verbatim\\
+8 & 4~Nov & the claim check, the never-said check and the forward walk read every message whole, as overlapping passages\\
+9 & 5~Nov & the local replays start while outside readers are still commenting on the plan; no question is answered before that ends\\
+10 & 5~Nov & on S9, ICE is also run with one added sentence in its prompt on how to use memory\\
+11 & 5~Nov & blind integrity checks during the local phase\\
+12 & 6~Nov & from external feedback: SCA's parts reported beside SCA; a blind, stratified human check of the judge\\
+13 & 9~Nov & \emph{(before any grade)} answering may start before the outside comments are all in; grading waits\\
+14 & 14~Nov & \emph{(before any LongMemEval answer)} a question asked on its history's last day is asked just after the replayed history\\
+15 & 14~Nov & \emph{(before any grade)} the cloud work runs in a fixed order of importance; nothing is dropped\\
+16 & 14~Nov & \emph{(recorded as run)} a deviation kept: one memory system's library ran at its default temperature, not 0\\
+17 & 15~Nov & \emph{(before any grade)} comments are accepted until the last answer is run; then grading starts\\
+18 & 21~Nov & \emph{(after a setup fault)} one memory system's baseline is re-run with optional pieces its library uses when present\\
+19 & 29~Nov & \emph{(before the re-run)} how revision 18's re-run is kept identical to the first run except the fix\\
+20 & 30~Nov & \emph{(before any call)} the two second-model checks: a second answering model and a cross-family judge\\
+21 & 30~Nov & \emph{(before results read)} a grading fault: synthetic answer keys reached the judge without their passages; every synthetic grade redone\\
+\addlinespace\multicolumn{3}{@{}l}{\emph{After the results were opened}}\\
+22 & 1~Dec & a claim-check fault found by the human check; an LLM re-check failed its validation and was closed; SCA reported as a band\\
+23 & 2~Dec & ICE on LoCoMo with Mem0's short-answer prompt, scored by F1 and BLEU-1, as a reference point beside published numbers\\
+24 & 2~Dec & ICE's saved prompts answered by a local model, to measure the answering model's share\\
+25 & 2~Dec & the same at a 2,000-token memory budget\\
+26 & 2~Dec & LongMemEval with its own answer prompt and official judge; Mem0's LoCoMo judge run by GPT-4o-mini\\
+27 & 2~Dec & LoCoMo at the 2K budget answered and judged by GPT-4.1-mini\\
+28 & 2~Dec & revision 23's answers judged by GPT-4o-mini\\
+29 & 2~Dec & ICE and plain vector search at the same 2,000-token memory budget, answered by the model of record\\
+30 & 2~Dec & the model of record's LongMemEval answers under the official judge\\
+31 & 2~Dec & checks on the saved grades---partial credit, families as the unit, first and last asks (no new answers)\\
+32 & 3~Dec & what ICE's classifier was trained on, and the decisions that change without it (no new answers)\\
+33 & 3~Dec & plain vector search and long context with the dates ICE's pieces carry (\cref{sec:moves})\\
+34 & 3~Dec & the synthetic never-said questions that ask for help, scored as everyday questions on saved replies\\
+35 & 3~Dec & the vector baselines under the official readers and judges of LongMemEval and LoCoMo, with and without dates\\
+36 & 3~Dec & an addition: six other real people's long conversations, every baseline dated, with two tests of their own (ICE against vector search and against long context, \cref{tab:full,tab:gaps})\\
+37 & 3~Dec & withdrawn before any call: every saved answer of the model of record under the official judges; GPT-4o-mini, the reader most papers report, leads instead\\
+38 & 4~Dec & an addition after the registered results: every question asked again at four points of each history (run for ICE, vector search and long context); a vector baseline with a fixed token budget (not finished, \cref{sec:trust})\\
+39 & 6~Dec & a question asked again is checked for whether its words now fit something newer\\
+40 & 16~Dec & the memory systems' remaining answers to be graded right or wrong only; stopped the same day when the models were withdrawn, and not finished (\cref{sec:trust})\\
+\end{longtable}}
+
+\subsection{The eight pitfalls}\label{app:pitfalls}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{4.8cm}L{10.2cm}@{}}\toprule
+Pitfall~\citep{sonar2026lsrep} & How LSREP as run answers it\\\midrule
+Crediting a mechanism that never ran & each part switched off on questions built to need it (S9), and a count of how often each part ran, (\cref{sec:s9,sec:parts})\\
+Scoring only at the end of the history & questions re-asked at successive checkpoints against references valid
+at each (\cref{sec:lsrep})\\
+The evaluation's own side effects & questions never write to memory; each checkpoint is read from a frozen
+store (\cref{sec:lsrep})\\
+An unstated missing-answer rule & an answer cut at its output limit is ungraded, never wrong, and the rate is
+reported (\cref{sec:lsrep})\\
+Crediting a component for a configuration's win & plain vector search at the system's own token budget, and
+the parts tests (\cref{sec:parts})\\
+One aggregate hiding opposite behaviours & results per suite, per history, per question type and per
+evidence distance\\
+Ranking against published numbers & every system under the same answering model, judge and prompt frame
+(\cref{app:systems})\\
+Treating the judge as neutral & a blind human check, a cross-family judge and repeat runs
+(\cref{sec:trust})\\\bottomrule
+\end{tabular}
+\caption{The eight pitfalls documented with the protocol's introduction, and how this run addresses
+each.}\label{tab:pitfalls}
+\end{table}
+
+\clearpage
+
+
+\section{Every history and question type}\label{app:histories}
+\begin{table}[t]\centering\small
+\Fit{\input{generated/tables/full_main.tex}}
+\caption{\LSpec \textbf{One protocol, three kinds of history.} ACC on every question at every point it was asked, for the three systems that have a score on all of them. Mem0, A-Mem and Graphiti are in \cref{tab:two} (the 13 older histories) and \cref{tab:found} (all 19). \ByMuse}\label{tab:full}
+\end{table}
+\textbf{Right answers are also lost.} From one point to the next, over all 19 histories, \R{mv-all-ice-lost} of ICE's \R{mv-all-ice-right} right answers turn wrong (\R{mv-all-ice-rate}\%), \R{mv-all-vector-lost} of vector search's \R{mv-all-vector-right} (\R{mv-all-vector-rate}\%) and \R{mv-all-long-lost} of long context's
+\R{mv-all-long-right} (\R{mv-all-long-rate}\%). Most of them had not changed: \R{mk-all-ice-lost-same} of ICE's \R{mv-all-ice-lost} were lost while the right answer stayed the same. Wrong answers turn right as well, \R{mv-all-ice-regained}, \R{mv-all-vector-regained} and \R{mv-all-long-regained} times. These counts include the never-said questions, which \cref{tab:why} leaves out because they have no evidence.
+
+\begin{table}[H]\centering\footnotesize
+\Fit{\input{generated/tables/evidence_found.tex}}
+\caption{\LExp \textbf{Evidence found:} the share of the turns a key cites that reached the answering model's prompt, on \R{ef-all-n} questions, the same for every system. Left, anywhere in what the system returned; right, within its ten best pieces; last, how many pieces it returns (median).
+A piece is one message for vector search (mean \R{pc-vector-mean} tokens), an exchange, part of one or a fact for ICE (\R{pc-ice-mean}), a note for A-Mem (\R{pc-amem-mean}) and a short statement for Mem0 (\R{pc-mem0-mean}) and Graphiti (\R{pc-graphiti-mean}). \emph{2K}: at most 2,000 tokens of memory. No model answers or judges.}\label{tab:found}
+\end{table}
+\begin{table}[H]\centering\small
+\Fit{\input{generated/tables/after_change.tex}}
+\caption{\LExp \textbf{The first answer after a fact changed.} How many questions were answered with the current value, with the old value as if it were current, or wrong in another way (number of questions in brackets). \R{kd-asks} synthetic questions with a faulty key are left out (\cref{sec:trust}); \cref{tab:changeshared} has the other memory systems. \ByMuse}\label{tab:change}
+\end{table}
+\begin{table}[H]\centering\footnotesize
+\Fit{\input{generated/tables/four_points.tex}}
+\caption{\LSpec \textbf{Accuracy (\%) at four points of the history.} Left: every question that could be asked by that point, so later columns hold more, and later, questions; a few are missing at the last point because they were not asked there (the rule is in \cref{app:protocol}) or have no grade, and one real question of the first point has none either. Right: the questions of the first point that ICE, vector search and long context were all graded on at every point. \ByMuse}\label{tab:points}
+\end{table}
+\begin{table}[H]\centering\footnotesize
+\Fit{\input{generated/tables/full_by_history.tex}}
+\caption{\LSpec \textbf{Every history on its own.} ACC (\%), and ICE minus plain vector search with a 95\% interval. On S7 the two got the same verdict on every question, seven of them wrong, so the interval has no width. \ByMuse}\label{tab:byhistory}
+\end{table}
+\begin{table}[H]\centering\footnotesize
+\Fit{\input{generated/tables/full_gaps.tex}}
+\caption{\LSpec \textbf{Inside and beyond the 256K window.} ICE, plain vector search and long context on the same questions, and ICE minus each, with a 95\% interval over questions. Never-said questions have no evidence and are only in the first block. \ByMuse}\label{tab:gaps}
+\end{table}
+\begin{table}[H]\centering\small
+\input{generated/tables/no_memory.tex}
+\caption{\LReg \textbf{Prompts that need no memory.} Small talk, general knowledge and self-contained tasks. \emph{Given memory}: prompts into which the system put memory all the same. \emph{Worse}, \emph{better}: the judge's verdict on the reply beside the reply given without memory, blind and in both orders; the rest were as good. Vector search and long context without dates. \ByMuse}\label{tab:nomemory}
+\end{table}
+\begin{table}[H]\centering\footnotesize
+\Fit{\input{generated/tables/evidence_by_person.tex}}
+\caption{\LExp \textbf{Evidence found on the six people, one by one (\%),} every system on the same questions. For Mem0, A-Mem and Graphiti this is the only result on these histories (\cref{sec:trust}). \emph{Whole}: share of questions with every cited turn found. \emph{Top ten}: evidence found within the ten best pieces.}\label{tab:efperson}
+\end{table}
+{\footnotesize\begin{center}
+\input{generated/tables/full_by_type.tex}
+\captionof{table}{\LSpec \textbf{By kind of question.} ACC (\%). \ByMuse}\label{tab:bytype}
+\end{center}}
+\begin{table}[H]\centering\small
+\input{generated/tables/everyday.tex}
+\caption{\LExp \textbf{Requests made in passing:} the never-said questions that ask for help (\cref{sec:trust}), scored again as requests. \R{ev-q} synthetic requests (\R{ev-key} with a fact a good reply must respect), one reply per system, scored by the judge blind to the system. \emph{Answers}:
+gives the help asked for. \emph{Consistent}: contradicts nothing known. \emph{Fits}: answers, is consistent and respects every key fact. No difference is firm on so few. Two people checked the same \R{ev-check-n} verdicts of the judge and agreed with it on \R{ev-agree-h2}\% and \R{ev-agree-author}\%, and with each other on \R{ev-agree-people}\%. Baselines without dates. \ByMuse}\label{tab:everyday}
+\end{table}
+\begin{table}[H]\centering\footnotesize
+\Fit{\input{generated/tables/so_far.tex}}
+\caption{\LExp \textbf{By how much conversation had been read when the question was asked,} the same three systems. At one length the memory budget covers the same share of a real and of a synthetic history. Rows with fewer than ten questions are left out. \ByMuse}\label{tab:sofar}
+\end{table}
+\begin{figure}[H]\centering
+\input{generated/tables/fig_evidence_points.tex}
+\caption{\LExp \textbf{The same questions, asked again: evidence found,} with Mem0, A-Mem and Graphiti. The counterpart of \cref{fig:points} where answers were not graded: \R{ep-real-followed} real and \R{ep-syn-followed} synthetic questions of the first point, the same for every system. \Cref{tab:evpoints} gives every suite. No model answers or judges.}\label{fig:evpoints}
+\end{figure}
+\begin{table}[H]\centering\footnotesize
+\Fit{\input{generated/tables/evidence_points.tex}}
+\caption{\LExp \textbf{Evidence found (\%) at four points of the history, every system that retrieves,} on the same questions for all. No model answers or judges, so this covers Mem0, A-Mem and Graphiti at all four points, where most of their answers were never graded (\cref{sec:trust}).}\label{tab:evpoints}
+\end{table}
+\begin{table}[H]\centering\footnotesize
+\Fit{\input{generated/tables/right_when_found.tex}}
+\caption{\LExp \textbf{Right answers by how much of the evidence was found.} Every graded answer of each system; the memory systems were not graded on the six people. \ByMuse}\label{tab:rightfound}
+\end{table}
+\begin{table}[H]\centering\small
+\input{generated/tables/after_change_shared.tex}
+\caption{\LExp \textbf{The first answer after a fact changed, all six systems,} on the original questions of the older histories, baselines with dates. Counts as in \cref{tab:change}. \ByMuse}\label{tab:changeshared}
+\end{table}
+
+
+\begin{table}[H]\centering\footnotesize
+\Fit{\input{generated/tables/public_runs.tex}}
+\caption{\LSpec, the first LoCoMo block and the first four LongMemEval rows \LReg \textbf{Every run of this study on LoCoMo and LongMemEval,} with what produced it. Two rows compare only where prompt, answering model and judge are the same. \emph{Tokens}: mean prompt size; \emph{2K}: at most 2,000 tokens of memory. \emph{Official}: the judge model and prompts are the benchmark's own. J is Mem0's protocol, not LoCoMo's, whoever judges it. \emph{Only the evidence}: the sessions that hold the answer, a ceiling. A dash: not scored.}\label{tab:publicruns}
+\end{table}
+
+
+The whole systems on LSREP; the comparisons by history, window, kind of question, length of reply and point of the history are in \cref{sec:why}.
+
+\begin{table}[H]\centering\footnotesize
+\Fit{\input{generated/tables/ice_others.tex}}
+\caption{\textbf{Every memory we ran, on the same conversations.} \emph{Right answers}: ACC on the original questions of the 13 older histories (\R{q-priv} on the author's, \R{q-syn} synthetic), a part of all LSREP questions; vector search \LSpec, the others \LReg. \emph{Evidence found}: the share of the turns holding the answer that reached the prompt, on the questions of all 19 histories; no model answers or judges it. \emph{As it grows}: the same
+\R{ep-real-followed} questions from the eleven real histories, asked at four points. Both \LExp. \emph{Tokens}: a prompt on the author's histories. \ByMuse}\label{tab:others}
+\end{table}
+
+\begin{table}[H]\centering\footnotesize
+\Fit{\input{generated/tables/ice_little.tex}}
+\caption{\LSpec, ICE at its own budget \LReg, evidence \LExp \textbf{The same questions with 2,000 tokens of memory.} \emph{Right}: ACC on the questions of \cref{tab:others}. \emph{Found}: evidence that reached the prompt; the six people's questions were not answered at this size. Tokens on the author's histories. \ByMuse}\label{tab:little}
+\end{table}
+
+\begin{table}[H]\centering\footnotesize
+\Fit{\input{generated/tables/ice_prompt.tex}}
+\caption{\LExp \textbf{What ICE puts in a prompt, and what it is good for,} at its own budget. \emph{Tokens} and \emph{\%}: mean size and share of the whole prompt. \emph{Reaches}: the share of all the evidence that came in through this source. \emph{Only it}: the share that came in through no other. An exchange that two searches found is counted in its own row. Each row is a mean of its own, so they add up to the whole only roughly.}\label{tab:prompt}
+\end{table}
+
+\begin{table}[H]\centering\footnotesize
+\Fit{\input{generated/tables/app_acc_history.tex}}
+\caption{\LReg \textbf{Every system on every older history,} ACC (\%) on the original questions. Vector search and long context have no dates here. S8 is S1 in formal language and is not in the suite's totals. SW and LAP have \R{mdm-sw-n} and \R{mdm-lap-n} questions, so one answer is five and seven points. \ByMuse Histories: A = FICTION, SW = SOFTWARE, LAP = PURCHASE, ICE2 = PLANNING, B = WORLD.}\label{tab:systems-history}
+\end{table}
+
+
+\input{deferred_tables}
+
+\section{The public benchmarks in full}\label{app:public}
+\subsection{Every published score we found}
+We collected these in December 2026 from the papers named in the column heads, each read at its source. A cell is what that paper prints, whether it ran the system itself or copied an earlier paper's value. Prompts, judges and memory sizes differ between columns, and only numbers in one column were meant to be compared. The best of each column is bold, in \cref{tab:pubstrong,tab:pubbeam} the best of each block.
+
+\begin{table}[H]\centering\footnotesize
+\Fit{\input{generated/tables/pub_locomo_j.tex}}
+\caption{\textbf{LoCoMo, J (\%), GPT-4o-mini answering,} categories 1--4. \emph{Here}: run in this study. J is not an official score. GPT-4o-mini judges in our runs and in the papers on ENGRAM, Mem++, LycheeMemory, MemPro, MemMachine and T-Mem; EverMemOS averages three judges; Mem0's and MemPursuit's papers do not name theirs for this table. Sources: \citet{chhikara2025mem0,patel2025engram,yehia2026mempp,li2026lycheememory,feng2026mempursuit,liu2026mempro,hu2026evermemos,wang2026memmachine,guo2026tmem}.}\label{tab:pubj}
+\end{table}
+\begin{table}[H]\centering\footnotesize
+\Fit{\input{generated/tables/pub_lme.tex}}
+\caption{\textbf{LongMemEval-S, accuracy (\%), GPT-4o-mini answering.} The official judge is GPT-4o with the benchmark's prompts; we and Zep's paper use it. GPT-4o-mini judges in the papers on ENGRAM, Mem++, LycheeMemory and MemPro; the other two do not name the judge of this table. Ours: 100 of the 500 questions. Sources: \citet{rasmussen2025zep,patel2025engram,yehia2026mempp,li2026lycheememory,feng2026mempursuit,liu2026mempro,liu2026evalmem}.}\label{tab:publme}
+\end{table}
+\begin{table}[H]\centering\footnotesize
+\Fit{\input{generated/tables/pub_locomo_f1.tex}}
+\caption{\textbf{LoCoMo, F1 (\%), the benchmark's official score, GPT-4o-mini answering,} categories 1--4. No model judges F1. For Mem0's and A-Mem's papers we computed the overall value from the printed categories.}\label{tab:pubf}
+\end{table}
+\begin{table}[H]\centering\footnotesize
+\Fit{\input{generated/tables/pub_locomo_cat.tex}}
+\caption{\textbf{F1 (\%) by LoCoMo's own category number.} Mem0's paper prints its categories under names that do not match the data: its \emph{single-hop} holds category 1, its \emph{multi-hop} category 3 and its \emph{open-domain} category 4~\citep{sonar2026answerkey}. Its values stand here under the number they belong to. GPT-4o-mini answers where the paper names a model.}\label{tab:cat}
+\end{table}
+\begin{table}[H]\centering\footnotesize
+\Fit{\input{generated/tables/pub_stronger.tex}}
+\caption{\textbf{The same benchmarks with stronger answering models.} The score follows the answering model as much as the memory: compare a system with the whole conversation under the same model. ICE's LongMemEval row is 100 questions.}\label{tab:pubstrong}
+\end{table}
+\begin{table}[H]\centering\footnotesize
+\Fit{\input{generated/tables/pub_beam.tex}}
+\caption{\textbf{BEAM,} the benchmark's own score (0 to 1) by length of the conversation. Its judge prompts are published and its judge model is not named. Ours: 20 conversations (400 questions) at 100K and 5 (100 questions) at 500K.}\label{tab:pubbeam}
+\end{table}
+
+\subsection{All our runs}
+\begin{table}[H]\centering\footnotesize\Fit{\input{generated/tables/app_locomo_cat.tex}}
+\caption{\LReg \textbf{LoCoMo J (\%) by kind of question, every system run by us.} Vector search and long context without dates, which explains their low values on time. Answers: Muse Spark 1.2; judge: Muse Spark 1.3 with Mem0's prompt (not official).}\label{tab:locomo-cat}\end{table}
+\begin{table}[H]\centering\footnotesize\Fit{\input{generated/tables/app_lme_type.tex}}
+\caption{\LReg \textbf{LongMemEval-S (\%) by kind of question,} number of questions in brackets. Vector search without dates. Answers: Muse Spark 1.2; judge: Muse Spark 1.3 with the benchmark's prompts (not the official model).}\label{tab:lme-type}\end{table}
+\begin{table}[H]\centering\footnotesize\Fit{\input{generated/tables/app_beam.tex}}
+\caption{\LReg \textbf{BEAM by ability,} baselines without dates. Answers: Muse Spark 1.2; judge: Muse Spark 1.3 with BEAM's prompts.}\label{tab:beam}\end{table}
+
+
+\section{The parts in full}\label{app:parts}
+\textbf{``Without the reranker'' had a second job.} ICE's reranking model also checks a ``no memory'' decision: when the fetch decision says no, ICE searches anyway and keeps the result only if the reranking model rates the best piece at even odds or better. With the model switched off that check had no score, so it held everything back: the version returned nothing on \R{prs-switchedoff-empty} of \R{prs-switchedoff-read} questions on the six people and \R{plc-switchedoff-empty} of \R{plc-switchedoff-read} on LoCoMo. That version is the row \emph{switched off} below. The fair test of the reranking model fetches memory always; where ICE fetched anyway, the two are identical (\R{plc-fetchcheck-identical} of \R{plc-fetchcheck-compared} checked units on LoCoMo, \R{prs-fetchcheck-identical} of \R{prs-fetchcheck-compared} on the six people).
+
+\begin{table}[H]\centering\footnotesize
+\Fit{\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+& \OursCell Whole ICE & Meaning, reranked & + keywords, not reranked & + keywords, reranked & No reranker, fetched & Switched off & Plain vector\\\midrule
+\multicolumn{8}{@{}l}{\emph{Six people, evidence found (\%)}}\\
+all & \OursCell\Six{fulldefault}{found} & \Six{warmvector}{found} & \Six{add1bm25}{found} & \Six{add2rerank}{found} & \Six{liveloorerankfetch}{found} & \Six{liveloorerank}{found} & \Six{baredated}{found}\\
+\quad the user's words & \OursCell\R{prs-abouttheuserswords-versions-fulldefault-found} & \R{prs-abouttheuserswords-versions-warmvector-found} & \R{prs-abouttheuserswords-versions-add1bm25-found} & \R{prs-abouttheuserswords-versions-add2rerank-found} & \R{prs-abouttheuserswords-versions-liveloorerankfetch-found} & \R{prs-abouttheuserswords-versions-liveloorerank-found} & \R{prs-abouttheuserswords-versions-baredated-found}\\
+\quad the assistant's words & \OursCell\R{prs-abouttheassistantswords-versions-fulldefault-found} & \R{prs-abouttheassistantswords-versions-warmvector-found} & \R{prs-abouttheassistantswords-versions-add1bm25-found} & \R{prs-abouttheassistantswords-versions-add2rerank-found} & \R{prs-abouttheassistantswords-versions-liveloorerankfetch-found} & \R{prs-abouttheassistantswords-versions-liveloorerank-found} & \R{prs-abouttheassistantswords-versions-baredated-found}\\
+NOVEL & \OursCell\R{prs-novel-versions-fulldefault-found} & \R{prs-novel-versions-warmvector-found} & \R{prs-novel-versions-add1bm25-found} & \R{prs-novel-versions-add2rerank-found} & \R{prs-novel-versions-liveloorerankfetch-found} & \R{prs-novel-versions-liveloorerank-found} & \R{prs-novel-versions-baredated-found}\\
+STUDENT & \OursCell\R{prs-student-versions-fulldefault-found} & \R{prs-student-versions-warmvector-found} & \R{prs-student-versions-add1bm25-found} & \R{prs-student-versions-add2rerank-found} & \R{prs-student-versions-liveloorerankfetch-found} & \R{prs-student-versions-liveloorerank-found} & \R{prs-student-versions-baredated-found}\\
+DEMAND & \OursCell\R{prs-demand-versions-fulldefault-found} & \R{prs-demand-versions-warmvector-found} & \R{prs-demand-versions-add1bm25-found} & \R{prs-demand-versions-add2rerank-found} & \R{prs-demand-versions-liveloorerankfetch-found} & \R{prs-demand-versions-liveloorerank-found} & \R{prs-demand-versions-baredated-found}\\
+STORY & \OursCell\R{prs-story-versions-fulldefault-found} & \R{prs-story-versions-warmvector-found} & \R{prs-story-versions-add1bm25-found} & \R{prs-story-versions-add2rerank-found} & \R{prs-story-versions-liveloorerankfetch-found} & \R{prs-story-versions-liveloorerank-found} & \R{prs-story-versions-baredated-found}\\
+CIRCUIT & \OursCell\R{prs-circuit-versions-fulldefault-found} & \R{prs-circuit-versions-warmvector-found} & \R{prs-circuit-versions-add1bm25-found} & \R{prs-circuit-versions-add2rerank-found} & \R{prs-circuit-versions-liveloorerankfetch-found} & \R{prs-circuit-versions-liveloorerank-found} & \R{prs-circuit-versions-baredated-found}\\
+VIDEO & \OursCell\R{prs-video-versions-fulldefault-found} & \R{prs-video-versions-warmvector-found} & \R{prs-video-versions-add1bm25-found} & \R{prs-video-versions-add2rerank-found} & \R{prs-video-versions-liveloorerankfetch-found} & \R{prs-video-versions-liveloorerank-found} & \R{prs-video-versions-baredated-found}\\\addlinespace
+\multicolumn{8}{@{}l}{\emph{LoCoMo, evidence in the first 2,000 tokens (\%), by kind of question}}\\
+single-hop & \OursCell\R{plc-singlehopquestions-versions-fulldefault-first2k} & \R{plc-singlehopquestions-versions-warmvector-first2k} & \R{plc-singlehopquestions-versions-add1bm25-first2k} & \R{plc-singlehopquestions-versions-add2rerank-first2k} & \R{plc-singlehopquestions-versions-liveloorerankfetch-first2k} & \R{plc-singlehopquestions-versions-liveloorerank-first2k} & \R{plc-singlehopquestions-versions-barevector-first2k}\\
+multi-hop & \OursCell\R{plc-multihopquestions-versions-fulldefault-first2k} & \R{plc-multihopquestions-versions-warmvector-first2k} & \R{plc-multihopquestions-versions-add1bm25-first2k} & \R{plc-multihopquestions-versions-add2rerank-first2k} & \R{plc-multihopquestions-versions-liveloorerankfetch-first2k} & \R{plc-multihopquestions-versions-liveloorerank-first2k} & \R{plc-multihopquestions-versions-barevector-first2k}\\
+temporal & \OursCell\R{plc-temporalquestions-versions-fulldefault-first2k} & \R{plc-temporalquestions-versions-warmvector-first2k} & \R{plc-temporalquestions-versions-add1bm25-first2k} & \R{plc-temporalquestions-versions-add2rerank-first2k} & \R{plc-temporalquestions-versions-liveloorerankfetch-first2k} & \R{plc-temporalquestions-versions-liveloorerank-first2k} & \R{plc-temporalquestions-versions-barevector-first2k}\\
+open-domain & \OursCell\R{plc-opendomainquestions-versions-fulldefault-first2k} & \R{plc-opendomainquestions-versions-warmvector-first2k} & \R{plc-opendomainquestions-versions-add1bm25-first2k} & \R{plc-opendomainquestions-versions-add2rerank-first2k} & \R{plc-opendomainquestions-versions-liveloorerankfetch-first2k} & \R{plc-opendomainquestions-versions-liveloorerank-first2k} & \R{plc-opendomainquestions-versions-barevector-first2k}\\\bottomrule
+\end{tabular}}
+\caption{\LSpec \textbf{The versions of \cref{tab:buildup} by side and person, and by LoCoMo's kinds of question.} Evidence found; nothing is answered. \emph{Switched off}: whole ICE with the reranking model off and nothing else, so its ``no memory'' check holds memory back (see above). On LongMemEval the switched-off version found \Lme{liveloorerank}{found}\%.}\label{tab:parts-detail}
+\end{table}
+
+
+\begin{table}[H]\centering\footnotesize
+\Fit{\begin{tabular}{@{}lrrrrr@{}}\toprule
+Search over \ldots, 2,000 tokens & turns found & words there & whole evidence & pieces & ICE 2K $-$ it, words\\\midrule
+\OursRow ICE, 2K & \SU{ice2k}{turn} & \SU{ice2k}{words} & \SU{ice2k}{whole} & \SU{ice2k}{pieces} & \\
+messages, by meaning & \SU{messagecosine2k}{turn} & \SU{messagecosine2k}{words} & \SU{messagecosine2k}{whole} & \SU{messagecosine2k}{pieces} & \R{su-real-all-messagecosine2k-iceminusitwords-diff} \R{su-real-all-messagecosine2k-iceminusitwords-ci}\\
+messages, reranked & \SU{messagereranked2k}{turn} & \SU{messagereranked2k}{words} & \SU{messagereranked2k}{whole} & \SU{messagereranked2k}{pieces} & \R{su-real-all-messagereranked2k-iceminusitwords-diff} \R{su-real-all-messagereranked2k-iceminusitwords-ci}\\
+windows, by meaning & \SU{windowcosine2k}{turn} & \SU{windowcosine2k}{words} & \SU{windowcosine2k}{whole} & \SU{windowcosine2k}{pieces} & \R{su-real-all-windowcosine2k-iceminusitwords-diff} \R{su-real-all-windowcosine2k-iceminusitwords-ci}\\
+exchanges, by meaning & \SU{exchangecosine2k}{turn} & \SU{exchangecosine2k}{words} & \SU{exchangecosine2k}{whole} & \SU{exchangecosine2k}{pieces} & \R{su-real-all-exchangecosine2k-iceminusitwords-diff} \R{su-real-all-exchangecosine2k-iceminusitwords-ci}\\
+exchanges, reranked & \SU{exchangereranked2k}{turn} & \SU{exchangereranked2k}{words} & \SU{exchangereranked2k}{whole} & \SU{exchangereranked2k}{pieces} & \R{su-real-all-exchangereranked2k-iceminusitwords-diff} \R{su-real-all-exchangereranked2k-iceminusitwords-ci}\\\bottomrule
+\end{tabular}}
+\caption{\LSpec \textbf{\Cref{tab:unit} with 2,000 tokens of memory,} the eleven real histories. Evidence found; nothing is answered.}\label{tab:unit2k}
+\end{table}
+
+\subsection{Development}\label{app:dev}
+\begin{table}[t]\centering\footnotesize
+\Fit{\begin{tabular}{@{}lll@{}}\toprule
+Part added, in this order & WORLD & C\\\midrule
+keyword search in, reranker off & \Dv{b}{keywordsearchinrerankeroff} & \Dv{c}{keywordsearchinrerankeroff}\\
+reranker back on & \Dv{b}{reranker} & \Dv{c}{reranker}\\
+facts & \Dv{b}{facts} & \Dv{c}{facts}\\
+turn summaries & \Dv{b}{turnsummaries} & \Dv{c}{turnsummaries}\\
+conversation notes & \Dv{b}{conversationnotes} & \Dv{c}{conversationnotes}\\
+procedures & \Dv{b}{procedures} & \Dv{c}{procedures}\\
+source check (with a fault, later fixed) & \Dv{b}{sourcecheckfaultfixedlater} & \Dv{c}{sourcecheckfaultfixedlater}\\
+topic grouping & \Dv{b}{clusters} & \Dv{c}{clusters}\\
+time search & \Dv{b}{timeleg} & \Dv{c}{timeleg}\\
+maintenance & \Dv{b}{maintenance} & \Dv{c}{maintenance}\\\midrule
+\multicolumn{3}{@{}l}{\emph{Score of the first and last version (\%)}}\\
+meaning search, reranked & \R{dv-b-bu-warmvector} & \R{dv-c-bu-warmvector}\\
+\OursRow everything added & \R{dv-b-bu-full} & \R{dv-c-bu-full}\\
+plain vector search & \R{dv-b-bu-barevector} & \R{dv-c-bu-barevector}\\\bottomrule
+\end{tabular}}
+\caption{\LExp, development \textbf{ICE's parts added one at a time on its two development histories,} which it was tuned on. The first step replaces ICE's meaning search, ordered by the reranking model, by meaning and keyword search fused without it; the second switches the reranking model back on. Change in points of the per-point score (each item a key requires counts, and a replaced value given as current makes the answer wrong), with a 95\% interval; it agrees with a fixed judge on \R{dv-b-jc-agree} of \R{dv-b-jc-n} checked answers on WORLD and \R{dv-c-jc-agree} of \R{dv-c-jc-n} on C. \Cref{tab:dev-more} has the same with the judge's verdicts, with each part taken out, and the retests. Answers: Muse Spark 1.2.}\label{tab:dev}
+\end{table}
+Every number here was recomputed from the saved runs of development, not copied from its notes, with the same intervals as the rest of the paper (per question, 2,000 resamples over whole question families, a fixed seed). Where an old note differs, the recomputed number is printed. The two histories are WORLD and C, both of the author's; ICE was tuned on them. The build-up and take-out runs used a judge that was later found to be biased; we therefore score them per point, a rule that agrees with the fixed judge on \R{dv-b-jc-agree} of \R{dv-b-jc-n} checked answers on WORLD and \R{dv-c-jc-agree} of \R{dv-c-jc-n} on C, and that adding a true extra detail to an answer never changed. The retests were graded by the fixed judge.
+
+\begin{table}[H]\centering\footnotesize
+\Fit{\begin{tabular}{@{}lllll@{}}\toprule
+& \multicolumn{2}{c}{Added, judge's verdict} & \multicolumn{2}{c}{Taken out of the whole, per point}\\\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Part & WORLD & C & WORLD & C\\\midrule
+keyword search in, reranker off & \R{dv-b-addj-keywordsearchinrerankeroff-diff} {\scriptsize\R{dv-b-addj-keywordsearchinrerankeroff-ci}} & \R{dv-c-addj-keywordsearchinrerankeroff-diff} {\scriptsize\R{dv-c-addj-keywordsearchinrerankeroff-ci}} & \R{dv-b-rm-keywordsearch-diff} {\scriptsize\R{dv-b-rm-keywordsearch-ci}} & \R{dv-c-rm-keywordsearch-diff} {\scriptsize\R{dv-c-rm-keywordsearch-ci}}\\
+reranking model & \R{dv-b-addj-reranker-diff} {\scriptsize\R{dv-b-addj-reranker-ci}} & \R{dv-c-addj-reranker-diff} {\scriptsize\R{dv-c-addj-reranker-ci}} & \R{dv-b-rm-reranker-diff} {\scriptsize\R{dv-b-rm-reranker-ci}} & \R{dv-c-rm-reranker-diff} {\scriptsize\R{dv-c-rm-reranker-ci}}\\
+facts & \R{dv-b-addj-facts-diff} {\scriptsize\R{dv-b-addj-facts-ci}} & \R{dv-c-addj-facts-diff} {\scriptsize\R{dv-c-addj-facts-ci}} & \R{dv-b-rm-facts-diff} {\scriptsize\R{dv-b-rm-facts-ci}} & \R{dv-c-rm-facts-diff} {\scriptsize\R{dv-c-rm-facts-ci}}\\
+turn summaries & \R{dv-b-addj-turnsummaries-diff} {\scriptsize\R{dv-b-addj-turnsummaries-ci}} & \R{dv-c-addj-turnsummaries-diff} {\scriptsize\R{dv-c-addj-turnsummaries-ci}} & \R{dv-b-rm-turnsummaries-diff} {\scriptsize\R{dv-b-rm-turnsummaries-ci}} & \R{dv-c-rm-turnsummaries-diff} {\scriptsize\R{dv-c-rm-turnsummaries-ci}}\\
+conversation notes & \R{dv-b-addj-conversationnotes-diff} {\scriptsize\R{dv-b-addj-conversationnotes-ci}} & \R{dv-c-addj-conversationnotes-diff} {\scriptsize\R{dv-c-addj-conversationnotes-ci}} & \R{dv-b-rm-conversationnotes-diff} {\scriptsize\R{dv-b-rm-conversationnotes-ci}} & \R{dv-c-rm-conversationnotes-diff} {\scriptsize\R{dv-c-rm-conversationnotes-ci}}\\
+procedures & \R{dv-b-addj-procedures-diff} {\scriptsize\R{dv-b-addj-procedures-ci}} & \R{dv-c-addj-procedures-diff} {\scriptsize\R{dv-c-addj-procedures-ci}} & \R{dv-b-rm-procedures-diff} {\scriptsize\R{dv-b-rm-procedures-ci}} & \R{dv-c-rm-procedures-diff} {\scriptsize\R{dv-c-rm-procedures-ci}}\\
+maintenance & \R{dv-b-addj-maintenance-diff} {\scriptsize\R{dv-b-addj-maintenance-ci}} & \R{dv-c-addj-maintenance-diff} {\scriptsize\R{dv-c-addj-maintenance-ci}} & \R{dv-b-rm-maintenance-diff} {\scriptsize\R{dv-b-rm-maintenance-ci}} & \R{dv-c-rm-maintenance-diff} {\scriptsize\R{dv-c-rm-maintenance-ci}}\\\midrule
+\multicolumn{5}{@{}l}{\emph{Retests of the shipped version, fixed judge (\%; minus shipped)}}\\
+shipped & \R{dv-b-rt-retestcand256} & \R{dv-c-rt-retestcand256} & & \\
+without turn summaries & \R{dv-b-rt-retestc256nosummaries} & \R{dv-c-rt-retestc256nosummaries} & \R{dv-b-rt-retestc256nosummaries-diff} {\scriptsize\R{dv-b-rt-retestc256nosummaries-ci}} & \R{dv-c-rt-retestc256nosummaries-diff} {\scriptsize\R{dv-c-rt-retestc256nosummaries-ci}}\\
+\multicolumn{5}{@{}l}{\emph{ICE frozen before the final run, against plain vector search, fixed judge (\%)}}\\
+\OursRow ICE & \R{dv-b-r7-r7frozen} & \R{dv-c-r7-r7frozen} & \R{dv-b-r7-r7frozen-diff} {\scriptsize\R{dv-b-r7-r7frozen-ci}} & \R{dv-c-r7-r7frozen-diff} {\scriptsize\R{dv-c-r7-r7frozen-ci}}\\
+plain vector search & \R{dv-b-r7-barevector} & \R{dv-c-r7-barevector} & & \\
+recent turns only & \R{dv-b-r7-recentonly} & \R{dv-c-r7-recentonly} & & \\\bottomrule
+\end{tabular}}
+\caption{\LExp, development \textbf{More of ICE's development:} each part added (judged by the biased judge's verdict, for comparison with \cref{tab:dev}), each part taken out of the whole (per point), the retests and the frozen version. Changes in points with 95\% intervals. Answers: Muse Spark 1.2.}\label{tab:dev-more}
+\end{table}
+
+\begin{table}[H]\centering\footnotesize
+\Fit{\begin{tabular}{@{}lllll@{}}\toprule
+Stored item & \multicolumn{2}{c}{faithful to its source} & \multicolumn{2}{c}{complete}\\\cmidrule(lr){2-3}\cmidrule(l){4-5}
+& WORLD & C & WORLD & C\\\midrule
+fact & \R{dv-b-q-codexfact-faithful-yes}/\R{dv-b-q-codexfact-faithful-n} & \R{dv-c-q-codexfact-faithful-yes}/\R{dv-c-q-codexfact-faithful-n} & & \\
+turn summary & \R{dv-b-q-turnsummary-faithful-yes}/\R{dv-b-q-turnsummary-faithful-n} & \R{dv-c-q-turnsummary-faithful-yes}/\R{dv-c-q-turnsummary-faithful-n} & \R{dv-b-q-turnsummary-complete-yes}/\R{dv-b-q-turnsummary-complete-n} & \R{dv-c-q-turnsummary-complete-yes}/\R{dv-c-q-turnsummary-complete-n}\\
+conversation note & \R{dv-b-q-conversationnote-faithful-yes}/\R{dv-b-q-conversationnote-faithful-n} & \R{dv-c-q-conversationnote-faithful-yes}/\R{dv-c-q-conversationnote-faithful-n} & \R{dv-b-q-conversationnote-complete-yes}/\R{dv-b-q-conversationnote-complete-n} & \R{dv-c-q-conversationnote-complete-yes}/\R{dv-c-q-conversationnote-complete-n}\\
+procedure & \R{dv-b-q-procedural-faithful-yes}/\R{dv-b-q-procedural-faithful-n} & \R{dv-c-q-procedural-faithful-yes}/\R{dv-c-q-procedural-faithful-n} & & \\
+session summary & \R{dv-b-q-sessionsummary-faithful-yes}/\R{dv-b-q-sessionsummary-faithful-n} & \R{dv-c-q-sessionsummary-faithful-yes}/\R{dv-c-q-sessionsummary-faithful-n} & \R{dv-b-q-sessionsummary-complete-yes}/\R{dv-b-q-sessionsummary-complete-n} & ---\\\bottomrule
+\end{tabular}}
+\caption{\LExp, development \textbf{What ICE's writing parts stored, judged against their source turns} by a model judge (a second judge agrees on \R{dv-b-q-secondjudge}\% of the verdicts on WORLD and \R{dv-c-q-secondjudge}\% on C). Counts of items judged yes, of those sampled.}\label{tab:dev-quality}
+\end{table}
+
+\textbf{What we could not use.} Two older development results are left out: a test in which switching off ICE's second-version graph seemed to win was withdrawn when it turned out that the graph was off the path production took, and a test of entity names in the query has no saved source we could recompute.
+
+\subsection{Where each memory loses what an answer needs}\label{app:audit}
+For each question we checked, in every system's final store and saved prompt, whether a record was written from every cited turn, whether the search returned it, and whether the quoted words of the key were in what it returned. Mem0's and Graphiti's records were traced to the exchanges they came from through their own logs; every record was traced, none unmapped. A question is placed at the first step it fails.
+
+\begin{table}[H]\centering\footnotesize
+\Fit{\begin{tabular}{@{}lrrrrr@{}}\toprule
+System & written & returned & in ten & words kept & right\\\midrule
+\multicolumn{6}{@{}l}{\emph{Six people (\R{sa-sixpeople-ice-questions} questions); the three not answered in FINAL's set-up}}\\
+\OursRow ICE & all & \Au{sixpeople}{ice}{returned} {\scriptsize\Au{sixpeople}{ice}{returned-ci}} & \Au{sixpeople}{ice}{returnedtop10} & \Au{sixpeople}{ice}{kept} & \Au{sixpeople}{ice}{right}\\
+plain vector & all & \Au{sixpeople}{vector}{returned} {\scriptsize\Au{sixpeople}{vector}{returned-ci}} & \Au{sixpeople}{vector}{returnedtop10} & \Au{sixpeople}{vector}{kept} & \Au{sixpeople}{vector}{right}\\
+A-Mem & \Au{sixpeople}{amem}{written} & \Au{sixpeople}{amem}{returned} {\scriptsize\Au{sixpeople}{amem}{returned-ci}} & \Au{sixpeople}{amem}{returnedtop10} & \Au{sixpeople}{amem}{kept} & \\
+Mem0 & \Au{sixpeople}{mem0}{written} & \Au{sixpeople}{mem0}{returned} {\scriptsize\Au{sixpeople}{mem0}{returned-ci}} & \Au{sixpeople}{mem0}{returnedtop10} & \Au{sixpeople}{mem0}{kept} & \\
+Graphiti & \Au{sixpeople}{graphiti}{written} & \Au{sixpeople}{graphiti}{returned} {\scriptsize\Au{sixpeople}{graphiti}{returned-ci}} & \Au{sixpeople}{graphiti}{returnedtop10} & \Au{sixpeople}{graphiti}{kept} & \\\addlinespace
+\multicolumn{6}{@{}l}{\emph{The author's (\R{sa-theauthors-ice-questions} questions)}}\\
+\OursRow ICE & all & \Au{theauthors}{ice}{returned} & \Au{theauthors}{ice}{returnedtop10} & \Au{theauthors}{ice}{kept} & \Au{theauthors}{ice}{right}\\
+plain vector & all & \Au{theauthors}{vector}{returned} & \Au{theauthors}{vector}{returnedtop10} & \Au{theauthors}{vector}{kept} & \Au{theauthors}{vector}{right}\\
+A-Mem & \Au{theauthors}{amem}{written} & \Au{theauthors}{amem}{returned} & \Au{theauthors}{amem}{returnedtop10} & \Au{theauthors}{amem}{kept} & \Au{theauthors}{amem}{right}\\
+Mem0 & \Au{theauthors}{mem0}{written} & \Au{theauthors}{mem0}{returned} & \Au{theauthors}{mem0}{returnedtop10} & \Au{theauthors}{mem0}{kept} & \Au{theauthors}{mem0}{right}\\
+Graphiti & \Au{theauthors}{graphiti}{written} & \Au{theauthors}{graphiti}{returned} & \Au{theauthors}{graphiti}{returnedtop10} & \Au{theauthors}{graphiti}{kept} & \Au{theauthors}{graphiti}{right}\\\addlinespace
+\multicolumn{6}{@{}l}{\emph{Synthetic (\R{sa-synthetic-ice-questions} questions)}}\\
+\OursRow ICE & all & \Au{synthetic}{ice}{returned} & \Au{synthetic}{ice}{returnedtop10} & --- & \Au{synthetic}{ice}{right}\\
+plain vector & all & \Au{synthetic}{vector}{returned} & \Au{synthetic}{vector}{returnedtop10} & --- & \Au{synthetic}{vector}{right}\\
+A-Mem & \Au{synthetic}{amem}{written} & \Au{synthetic}{amem}{returned} & \Au{synthetic}{amem}{returnedtop10} & --- & \Au{synthetic}{amem}{right}\\
+Mem0 & \Au{synthetic}{mem0}{written} & \Au{synthetic}{mem0}{returned} & \Au{synthetic}{mem0}{returnedtop10} & --- & \Au{synthetic}{mem0}{right}\\
+Graphiti & \Au{synthetic}{graphiti}{written} & \Au{synthetic}{graphiti}{returned} & \Au{synthetic}{graphiti}{returnedtop10} & --- & \Au{synthetic}{graphiti}{right}\\\bottomrule
+\end{tabular}}
+\caption{\LExp \textbf{\Cref{tab:audit} on every LSREP suite,} \% of questions, with a 95\% interval for \emph{returned} on the six people. \emph{Right}: ACC on the same questions, where answers were made. \ByMuse}\label{tab:audit-full}
+\end{table}
+
+\begin{table}[H]\centering\footnotesize
+\Fit{\begin{tabular}{@{}lrrrr@{}}\toprule
+System & written, not returned & returned, words not kept & words kept & right when words kept\\\midrule
+\OursRow ICE & \Au{theauthors}{ice}{stages-writtennotreturned} & \Au{theauthors}{ice}{stages-returnedwordsnotkept} & \Au{theauthors}{ice}{stages-wordskept} & \Au{theauthors}{ice}{rightbystage-wordskept}\\
+plain vector & \Au{theauthors}{vector}{stages-writtennotreturned} & \Au{theauthors}{vector}{stages-returnedwordsnotkept} & \Au{theauthors}{vector}{stages-wordskept} & \Au{theauthors}{vector}{rightbystage-wordskept}\\
+A-Mem & \Au{theauthors}{amem}{stages-writtennotreturned} & \Au{theauthors}{amem}{stages-returnedwordsnotkept} & \Au{theauthors}{amem}{stages-wordskept} & \Au{theauthors}{amem}{rightbystage-wordskept}\\
+Mem0 & \Au{theauthors}{mem0}{stages-writtennotreturned} & \Au{theauthors}{mem0}{stages-returnedwordsnotkept} & \Au{theauthors}{mem0}{stages-wordskept} & \\
+Graphiti & \Au{theauthors}{graphiti}{stages-writtennotreturned} & \Au{theauthors}{graphiti}{stages-returnedwordsnotkept} & \Au{theauthors}{graphiti}{stages-wordskept} & \\\bottomrule
+\end{tabular}}
+\caption{\LExp \textbf{Where a question stops, on the author's histories} (\% of questions), and the share answered right among those whose words were kept. Mem0 kept the words of too few questions, and Graphiti of none, for a share. \ByMuse}\label{tab:audit-stages}
+\end{table}
+
+\begin{table}[H]\centering\footnotesize
+\Fit{\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+System & session & turn & words & right & right if session & first piece & first ten\\\midrule
+\OursRow ICE & \Au{locomo}{ice}{session} & \Au{locomo}{ice}{turn} & \Au{locomo}{ice}{words} & \Au{locomo}{ice}{right} & \Au{locomo}{ice}{rightifsession} & \Au{locomo}{ice}{atk-1} & \Au{locomo}{ice}{atk-10}\\
+\OursRow ICE, 2K & \Au{locomo}{ice2k}{session} & \Au{locomo}{ice2k}{turn} & \Au{locomo}{ice2k}{words} & \Au{locomo}{ice2k}{right} & \Au{locomo}{ice2k}{rightifsession} & \Au{locomo}{ice2k}{atk-1} & \Au{locomo}{ice2k}{atk-10}\\
+plain vector & \Au{locomo}{vector}{session} & \Au{locomo}{vector}{turn} & \Au{locomo}{vector}{words} & \Au{locomo}{vector}{right} & \Au{locomo}{vector}{rightifsession} & \Au{locomo}{vector}{atk-1} & \Au{locomo}{vector}{atk-10}\\
+A-Mem & \Au{locomo}{amem}{session} & \Au{locomo}{amem}{turn} & \Au{locomo}{amem}{words} & \Au{locomo}{amem}{right} & \Au{locomo}{amem}{rightifsession} & \Au{locomo}{amem}{atk-1} & \Au{locomo}{amem}{atk-10}\\
+Mem0 & \Au{locomo}{mem0}{session} & --- & \Au{locomo}{mem0}{words} & \Au{locomo}{mem0}{right} & \Au{locomo}{mem0}{rightifsession} & \Au{locomo}{mem0}{atk-1} & \Au{locomo}{mem0}{atk-10}\\
+Graphiti & \Au{locomo}{graphiti}{session} & --- & \Au{locomo}{graphiti}{words} & \Au{locomo}{graphiti}{right} & \Au{locomo}{graphiti}{rightifsession} & \Au{locomo}{graphiti}{atk-1} & \Au{locomo}{graphiti}{atk-10}\\\bottomrule
+\end{tabular}}
+\caption{\LExp \textbf{LoCoMo, where each memory loses the answer} (\R{sa-locomo-ice-session-n} questions with a cited session). \emph{Session}, \emph{turn}, \emph{words}: the cited session, the cited turn, the answer's words in what was returned. \emph{First piece}, \emph{first ten}: the cited session among them. \emph{Right}: the Muse frame, the only LoCoMo setup in which the three systems were answered (Muse Spark 1.2 answers, Muse Spark 1.3 judges); not comparable with the main setup's J.}\label{tab:audit-locomo}
+\end{table}
+
+
+\section{Cost}\label{app:cost}
+\begin{figure}[t]\centering
+\input{generated/tables/fig_tokens.tex}
+\caption{\LReg \textbf{What grows with the conversation.} Mean prompt tokens, counted by the answering model's provider, by quarter of each history (Q1 the first). Log scale. The 13 older histories; baselines without dates. Graphiti's prompts are as short as Mem0's and are not drawn. A-Mem's first quarter on the author's histories is long because of PLANNING, whose messages hold long pasted documents.}\label{fig:tokens}
+\end{figure}
+Complexity has a price, paid in three places, and we report each where we measured it.
+
+\textbf{Tokens.} A long prompt grows with the conversation and a memory's levels off (\cref{fig:tokens}): from the first to the last quarter of the author's histories the newest-256K prompt goes from \R{tokq1-priv-long} to \R{tokq4-priv-long} tokens and ICE's from \R{tokq1-priv-ice} to \R{tokq4-priv-ice}. The parts do not change this much: on the six people every version of \cref{tab:buildup} fills about the same budget. A right answer about the six people costs \R{tpr-six-ice} prompt tokens with ICE, \R{tpr-six-vector} with plain vector search and \R{tpr-six-long} with the long prompt. On the author's histories a right answer costs \R{ve-ice2k} tokens with ICE at 2,000 tokens of memory and \R{ve-ice} at its own budget.
+
+\textbf{Time to read.} The reranking model, the part that pays most, is also the slowest. On one laptop GPU (RTX 5090, 24 GB) ICE needed \R{ir-syn-sec-median} seconds in the median to build a prompt on a synthetic history and \R{ir-priv-sec-median} to \R{ir-six-sec-median} on real ones, much of it the reranking model reading up to 256 candidates. Fewer candidates would be faster: in development, 128 brought \R{dv-b-pool-retestcand128}\% of the answer turns into the prompt against \R{dv-b-pool-retestcand256}\% with 256. We did not test what fewer candidates cost in answers.
+
+\begin{table}[t]\centering\footnotesize
+\Fit{\input{generated/tables/app_costs.tex}}
+\caption{\LReg \textbf{Tokens and writing time.} Mean prompt tokens per answer, and the median time ICE's background work takes for one exchange on one laptop GPU.}\label{tab:costs}
+\end{table}
+\textbf{Time and model calls to write.} Every part that writes something calls a model. ICE's background work after a reply takes \R{write-s6} to \R{write-a} seconds in the median, depending on the history, and \R{write-ice2} for PLANNING, whose messages hold long pasted documents (\cref{tab:costs}). No reply waits for it. Plain vector search writes with one embedding and no model call; so does a memory that stores whole exchanges and reranks them. Of the parts in \cref{tab:partsmap}, facts, summaries, notes, procedures and maintenance call the background model; we found no answer that needed any of them (\cref{sec:dev}).
+
+\begin{table}[H]\centering\footnotesize\Fit{\input{generated/tables/app_cloud_2k.tex}}
+\caption{\LSpec \textbf{ICE and plain vector search at 2,000 tokens of memory and at ICE's budget,} ACC (\%) by history and by kind of question (groups of at least ten). Vector search \emph{without} dates here, which costs it most on questions about time; with dates only the totals of \cref{tab:little} were computed. Bold: the better of each pair. \ByMuse Histories: A = FICTION, SW = SOFTWARE, LAP = PURCHASE, ICE2 = PLANNING, B = WORLD.}\label{tab:rivals-history}\end{table}
+\begin{table}[H]\centering\footnotesize\Fit{\input{generated/tables/app_decision.tex}}
+\caption{\LReg \textbf{ICE's decision to fetch memory.} \emph{Misses}: questions that need memory and got none (\%, number of questions in brackets). Then, for prompts that need no memory: how often ICE fetched some, and how often its reply was judged worse or better than the reply without memory (\%, number of prompts in brackets). S1-repeat is S1 run a second time. Judge: Muse Spark 1.3, blind, in both orders.}\label{tab:decision}\end{table}
+\begin{table}[H]\centering\footnotesize\Fit{\input{generated/tables/app_token_position.tex}}
+\caption{\LReg \textbf{Prompt tokens early and late in a history:} ICE minus each baseline on the same questions. A negative number means ICE is cheaper; \emph{ICE cheaper} is the share of questions.}\label{tab:token-position}\end{table}
+
+
+\section{The checks of the grading in detail}\label{app:grading}
+Unless it says otherwise, this concerns the registered run: the 13 older histories, the baselines without dates.
+
+\paragraph{Repeating the run.} S1 was replayed and answered twice from scratch. ACC moved by \R{runtorun-ice-acc} points for ICE,
+\R{runtorun-vector-acc} for plain vector search and \R{runtorun-long-acc} for long context. SCA as judged (every flagged claim counted as
+invented) moved more: \R{runtorun-vector-scajudged} points for plain vector search and \R{runtorun-long-scajudged} for
+long context. The part that moves is the claim check (below).
+
+\paragraph{A judge from another family, and a second answering model.} A judge from the same family as the answering model might favour its answers. A cross-family judge (Claude
+Haiku 5.5, which had also written the synthetic plans and questions but no reference answer;
+\cref{tab:models}) re-graded \R{crossjudge-n} answers by the answering model and as many by a model of another
+family. It agreed with the judge of record on \R{crossjudge-agree}\% of the first set and
+\R{crossjudge-agree-other}\% of the second. The family effect---how much more the judge of record credits
+its own family's answers than the cross-family judge does, beyond the same gap on the other family's
+answers---is \R{crossjudge-effect} points (\R{crossjudge-effect-ci}), so no family leniency is detectable. A second
+answering model (GPT-6 Luna) answered a subset of three histories, 19 to 25 paired questions each. No history shows a firm difference alone. Over the three together ICE is ahead of long context (\R{sc-luna-muse-long-diff}, \R{sc-luna-muse-long-ci}) and not firmly apart from vector search (\R{sc-luna-muse-vector-diff}, \R{sc-luna-muse-vector-ci}); \cref{tab:second} has every pairing of answering model and judge. How much the answering model matters showed later: the same saved
+prompts of one system, answered by a quantised local model, lost \RA{localans-syn-diff} ACC points on the
+synthetic suite and \RA{localans-priv-diff} on the author's suite (\cref{app:local}). This is why every
+condition shares one answering model of record.
+\begin{table}[H]\centering\small
+\input{generated/tables/second_models.tex}
+\caption{\textbf{Two answering models and two judges on the same \R{sc-n} questions.} Right answers of three histories, baselines without dates.}\label{tab:second}
+\end{table}
+
+\paragraph{A blind human check of the judge.} The author graded a blind, stratified sample of 162 answers: 54 from each of ICE, plain vector search and
+long context, drawn so that 60 are never-said questions, 51 carry a claim the check flagged as invented and
+51 carry claims with no flag. The grading page showed exactly what the judge saw, without the condition or
+the judge's grade. On whether an answer is correct, the judge and the author agree on \R{human-agree}\%
+(\R{human-agree-ci}, Cohen's $\kappa$~\citep{cohen1960kappa} \R{human-kappa}) of the \R{human-n} answers both
+could grade: \R{human-agree-never_said}\% on never-said questions, \R{human-agree-none}\% on answers without a
+flag and \R{human-agree-invented}\% on answers with one. The cross-family judge agrees with the author on
+\R{haiku-human-agree}\% ($\kappa$ \R{haiku-human-kappa}) and with the judge of record on
+\R{haiku-muse-agree}\%: the choice of judge moves few verdicts.
+
+\textbf{A second person} graded \R{h2-items} of the sampled answers from the same page, blind, without the questions that ask for advice (below). On
+whether an answer is correct they agree with the author on \R{h2-maint-agree} of \R{h2-maint-n} answers both decided and with the judge on
+\R{h2-judge-agree} of \R{h2-judge-n}; most of these answers are correct, so this confirms the judge's calls more than it tests its misses. Of the claims the check called
+invented that they decided, \R{h2-flagged-stated} of \R{h2-flagged-decided} are stated in the conversation, as the author found. Leaving the \R{hp-advice} advice answers out of the
+author's sample too, the author and the judge agree on \R{hp-agree}\% of \R{hp-n}.
+
+\textbf{On these older histories the judge errs one way: it is strict.} It withheld \emph{correct} from \R{hs-notcorrect-up} answers the author accepts and gave it
+to \R{hs-correct-down} the author does not. All \R{hs-partial} answers it called \emph{partial} the author calls correct.
+On the synthetic sample the two nearly agree (\R{hs-synt-judge} against \R{hs-synt-human} of \R{hs-synt-n} correct); on the author's the judge
+accepts \R{hs-priv-judge} of \R{hs-priv-n} and the author \R{hs-priv-human}. With the grades kept three ways, agreement is
+\R{human-agree3}\% ($\kappa$ \R{human-kappa3}): most of that gap is never-said answers the author calls partial. ACC is therefore a
+conservative score, most of all on the author's suite. With partial answers
+counted, every system rises---ICE from \R{acc-priv-ice} to \R{accpart-priv-ice} on the author's suite, plain vector search from \R{acc-priv-vector} to
+\R{accpart-priv-vector}---and no difference from ICE changes sign or significance (below).
+
+\paragraph{Does the unit, or the credit, change a comparison?} The registered exact test counts every ask, and asks of one family are not independent. Sign-flipping whole families leaves three of the four
+accuracy verdicts where they were: ICE against long context on the synthetic suite ($p$ \R{fam-syn-long-p}) and against plain vector search
+on the author's suite ($p$ \R{fam-priv-vector-p}) hold; ICE against long context on the author's suite does not reach significance ($p$ \R{fam-priv-long-p}).
+Against plain vector search without dates on the synthetic suite the two disagree. The registered difference, each different question counted once, is \R{es-syn-vector-undated-q} points for ICE (\R{es-syn-vector-undated-q-ci}; $p$ \R{fam-syn-vector-p}), while the registered exact test over every question finds none ($p$ \R{fam-syn-vector-pq}). A win needed both, so it is not one. With dates the difference is \R{es-syn-vector-dated-q} (\R{es-syn-vector-dated-q-ci}), and the question falls away. Leaving out any one history keeps ICE
+\RA{loomin-priv-vector} to \RA{loomax-priv-vector} points above plain vector search on the author's suite and \RA{loomin-syn-long} to
+\RA{loomax-syn-long} above long context on the synthetic. Counting partial answers as right moves the same two gaps from \RA{accdiff-priv-vector} to
+\RA{accpartdiff-priv-vector} and from \RA{accdiff-syn-long} to \RA{accpartdiff-syn-long}.
+
+\paragraph{The claim check over-flags.} For each sampled answer, the author also labelled up to three of its claims as stated in the
+conversation, not stated, or undecidable. Of \R{flags-decided} claims the check called
+invented that the author could decide, \R{flags-stated} (\textbf{\R{flags-stated-share}\%}) are stated in the
+conversation and \R{flags-real} are real inventions; of claims the check accepted, \R{accepted-stated} of
+\R{accepted-decided} are stated. \textbf{The check errs one way: it calls stated claims invented.} The
+invented-claim rate is therefore overstated, and SCA as judged is understated.
+
+A re-check by the judge model, shown what the answering model saw with each memory note replaced by the
+turns it came from, was validated on the same labels before use (revision 22). It cleared
+\R{recheck-cleared} of the \R{flags-stated} stated claims and \R{recheck-real-cleared} real ones, short of
+the \R{recheck-bar} it had to clear, and was closed. SCA is therefore reported as a range (\cref{app:sca}), with four ways to treat a flagged claim:
+\begin{itemize}[nosep]
+\item \emph{judged}: every flag counts as a real invention;
+\item \emph{checked by rule}: a flag is cleared when the claim's names and numbers appear in the passages, or when an entailment model~\citep{he2023debertav3,laurer2022debertanli} finds it entailed by one of the six nearest passages with probability at least \R{nli-high}. On the author's labels this clears \R{safe-stated-cleared} of the \R{flags-stated} stated claims and \R{safe-real-cleared} of the \R{flags-real} real ones;
+\item \emph{estimate}: each flag counts with the probability that such a flag is real in the author's labels, \R{p-real-cleared} when the rule clears it and \R{p-real-kept} when it does not (one half added to each side of the counts);
+\item \emph{core}: no flag counts, which is ACC.
+\end{itemize}
+The labels come from ICE, plain vector search and long context, so the range is firmest for those three.
+
+
+
+\paragraph{Faults in the questions.} The human check also found faults in the questions themselves, each then measured on the whole suite.
+
+\paragraph{Never-said questions that ask for advice.} Of the \R{negatives-syn} synthetic never-said questions, \R{advice-q} ask for help rather than a remembered fact. The rubric counts any
+reply that does not decline as wrong, so a helpful reply scores zero: a fault of the rubric, not of the systems. They stay in ACC, and are also scored as the everyday requests of \cref{tab:everyday}; on the
+others, which ask for a fact, every system declines nearly always (ICE \R{declines-recall-ice}\%). Leaving the advice questions out of ACC raises every system by a similar
+amount (ICE's from \R{acc-syn-ice} to \R{acc-noadvice-ice}) and changes no comparison. A second sort by a local model agrees with the first on \R{advice2-agree} of the
+\R{negatives-syn} ($\kappa$ \R{advice2-kappa}).
+
+\paragraph{Wrong references.} In the 162 sampled answers the author found \R{refs-nsanswered}
+never-said questions on the author's histories that the conversation does answer, \R{refs-drift} synthetic questions asking a detail
+the plan never planted, and \R{refs-stale} where the generated text changed a value the plan did not know.
+The never-said questions on the author's histories were then re-checked with five times the passages their writer had seen:
+\R{nsrecheck-answered} of the \R{nsrecheck-q} written are answered by the conversation, \R{nsanswered-scored} of them among the
+\R{nsnever-priv-n} different ones that were asked. Leaving those out moves ICE's
+ACC there from \R{acc-priv-ice} to \R{acc-priv-nsdrop-ice} and changes no comparison.
+
+\paragraph{A grading fault.} Before any result was read, synthetic answer keys were found to have reached
+the judge without their cited passages. Every synthetic grade was redone with the passages
+(revision 21); \R{rev21-changed} of \R{rev21-verdicts} verdicts (\R{rev21-share}\%) changed label, and
+every number in this paper is from the regraded set.
+
+
+\paragraph{Both rounds together.} \Cref{tab:humanall} pools the author's round, the second person's and the two people's grades of the six people's answers. An answer two people graded counts twice; the intervals resample answers.
+\begin{table}[H]\centering\small
+\Fit{\input{generated/tables/human_all.tex}}
+\caption{\textbf{People against the judge, both rounds.} Share of human verdicts that agree with the judge on correct or not correct. \emph{Judge stricter}: the person says correct and the judge does not; \emph{looser}: the reverse.}\label{tab:humanall}
+\end{table}
+
+\paragraph{Two people on the six people's answers.} \LSpec The sample was drawn by rule before anyone graded: \R{h6-g1-n} answers, ten from each person's history, \R{h6-never-n} of them never-said questions, \R{h6-ice-n} from each of ICE, vector search with dates and long context with dates. Each grader saw the question, the key, the cited turns and the answer, not the system or the judge's grade, and did not see the other's form. Cohen's $\kappa$ with the judge is \R{h6-g1-kappa} and \R{h6-g2-kappa}. One grader accepts \R{h6-g1-up} answers the judge did not call correct and rejects \R{h6-g1-down} it did; the other, \R{h6-g2-up} and \R{h6-g2-down}. The judge's strictness on the older sample does not show here. On never-said questions they agree with it on \R{h6-g1-never} and \R{h6-g2-never} of \R{h6-never-n}. The second grader could not decide one answer.
+
+The check for invented details did better here than on the older histories, and still not well: of \R{h6-flags} claims it called invented, one grader found \R{h6-g1-stated} stated after all, the other \R{h6-g2-stated} of the \R{h6-g2-decided} they could decide. They saw only the passages closest to each claim, so some they marked as not stated may be.
+
+\paragraph{Keys about a past month.} S9 asks some of its changing facts as of a month: what was the storage quota in April? The key of every question is computed from the facts valid when it is asked, so after a change in June it required June's value and called April's superseded. From the plan's dates, \R{kd-asks} questions (\R{kd-questions} different ones) have this fault; no other synthetic history asks this way, and we read the changed questions of the eleven real histories and found none. We found it by reading an answer graded outdated that was right. On the synthetic questions asked after a change, leaving these out raises ICE from \R{u-syn-changed-ice} to \R{kd-changed-ice}\%, vector search from \R{u-syn-changed-vector} to \R{kd-changed-vector}\% and long context from \R{u-syn-changed-long} to \R{kd-changed-long}\%; the order stays. (\Cref{tab:bytype} counts every question about a changing fact, also those asked before the change.) They are listed in the released \texttt{KEY\_DATES} file.
+
+\paragraph{The same facts, written another way.} S8 is S1's plan with the conversation and the questions written formally (\cref{app:protocol}).
+A system whose answers depend on how a thing is written will answer some S1 questions right and their S8
+twins wrong, or the reverse. Over \R{flip-pairs} paired questions, ICE's answer flips between right and
+wrong on \R{flip-ice}\% of them (\R{flip-ci-ice}), plain vector search's on \R{flip-vector}\%
+(\R{flip-ci-vector}) and long context's on \R{flip-long}\% (\R{flip-ci-long}). Replaying the identical S1
+twice gives the floor that randomness alone produces: \R{flipfloor-ice}\% for ICE, \R{flipfloor-vector}\% for
+plain vector search and \R{flipfloor-long}\% for long context. \textbf{Only ICE's interval lies above its floor.} With one twin
+this is evidence about this pair, and a check any benchmark can add.
+
+
+
+\subsection{Supported current accuracy as a range}\label{app:sca}
+SCA asks for an answer that is right, current, and free of invented details. Because most claims flagged as invented were not (\cref{sec:trust}), no single SCA number is safe. The tables give the range between believing every flag and believing none, and an estimate between the two.
+\IfFileExists{generated/tables/sca_full.tex}{\begin{table}[H]\centering\footnotesize\input{generated/tables/sca_full.tex}
+\caption{\textbf{All 19 histories.} SCA (\%). Left: every flag believed; right: none, which is ACC; between them the mechanical rule and the estimate. The labels behind the estimate come from the older histories. With the two graders' own labels on the six people's answers, the estimate there is lower for every system: ICE \R{su6-g1-ice} or \R{su6-g2-ice}, vector search \R{su6-g1-vector} or \R{su6-g2-vector}, long context \R{su6-g1-long} or \R{su6-g2-long}; ICE minus vector search \R{su6-g1-vector-gap} (\R{su6-g1-vector-gapci}) or \R{su6-g2-vector-gap} (\R{su6-g2-vector-gapci}).}\end{table}}{}
+
+
+\section{A local answering model}\label{app:local}
+To see the whole stack on one machine, ICE's saved prompts of the registered run were answered again by Nemotron 3.5 Lightning (30B-A3B, 4 bits, thinking off, temperature 0) on the same laptop GPU, and judged as before (\cref{tab:local}). The memory is identical, so the difference is the answering model. Of the synthetic questions it lost \R{localans-syn-worse} that the hosted model had right and won \R{localans-syn-better}; on the
+author's histories \R{localans-priv-worse} and \R{localans-priv-better}. Shrinking the memory to 2,000 tokens, so that a prompt has \R{l2k-syn-tok2k} tokens instead of \R{l2k-syn-tokfull}, changes little for it: \R{l2k-syn-diff} points (\R{l2k-syn-ci}) on the synthetic suite and \R{l2k-priv-diff} (\R{l2k-priv-ci}) on the author's, neither of them firm.
+
+
+\begin{table}[H]\centering\small
+\Fit{\begin{tabular}{@{}lrrr@{}}\toprule
+Histories & Hosted model & Local model & Local, 2K memory\\\midrule
+Synthetic & \R{l2k-syn-cloud} & \R{l2k-syn-full} & \R{l2k-syn-2k}\\
+The author's & \R{l2k-priv-cloud} & \R{l2k-priv-full} & \R{l2k-priv-2k}\\\bottomrule
+\end{tabular}}
+\caption{\LSpec \textbf{ICE's memory, two answering models.} ACC (\%) on the questions graded in all three runs (\R{l2k-syn-n} and \R{l2k-priv-n}; with fewer questions than the comparison of two answering models in the companion paper, so a score can differ by a few tenths). Hosted: Muse Spark 1.2. Local: Nemotron 3.5 Lightning. Judge of all: Muse Spark 1.3 with LSREP's prompt.}\label{tab:local}
+\end{table}
+
+
+
+% Appendix: every model and external component, and the exact setup of the three memory systems.
+% IDENTIFIERS AND SETTINGS ONLY — no results (results come through \R{} in body.tex). Kept out of
+% body.tex because version strings (0.31.2, 2.2.1) read as numbers to check_numbers.py.
+% Sources: experiments/z2/profiles.py, experiments/lme/cloud_provider.py, src/api/config.py at
+% v3-z3-freeze, experiments/synth/generate.py, experiments/final/baselines/{run_baseline.py,lsrep.py,
+% pyproject.toml,uv.lock,AMEM.json}, docs/specs/Z4_LSREP_MEMORY_SYSTEMS.md §3-§6, git log of the plans.
+\needspace{14\baselineskip}
+\section{Every model and external component}\label{app:models}
+{\footnotesize
+\begin{longtable}{@{}L{3.9cm}L{4.4cm}L{6.2cm}@{}}
+\caption{Every model and external component used, by role. Claude Haiku 5.5 both wrote the synthetic
+plans and questions and served as the cross-family judge on a sample; it wrote no reference answer, which
+the plans determine.}\label{tab:models}\\
+\toprule Role & Model or component & Identifier, version and settings\\\midrule\endfirsthead
+\toprule Role & Model or component & Identifier, version and settings\\\midrule\endhead
+\bottomrule\endlastfoot
+\addlinespace\multicolumn{3}{@{}l}{\emph{Answering and grading}}\\
+Answering, every condition & Muse Spark 1.2 & \texttt{muse-spark-1.2-contributor}, temperature 0, output cap 16{,}000 tokens\\
+Judge of record & Muse Spark 1.3 & \texttt{muse-spark-1.3-contributor}, temperature 0\\
+Cross-family judge (sample) & Claude Haiku 5.5 & \texttt{claude-haiku-5-5} (the provider fixes its temperature)\\
+Second answering model (subset) & GPT-6 Luna & \texttt{gpt-6-luna}, temperature 0\\
+Local answering model (\cref{sec:moves}) & Nemotron 3.5 Lightning & the build named under \emph{Checks of the instrument}\\
+Local answering model, all 19 histories (\cref{sec:trust}) & Qwen3.6 35B-A3B & about 4 bits, thinking off, temperature 0\\
+Public benchmarks (\cref{tab:moves,tab:published}): answers; judges & GPT-4o-mini; GPT-4o (LongMemEval), GPT-4o-mini (LoCoMo) & \texttt{gpt-4o-mini-2024-07-18}; \texttt{gpt-4o-2024-08-06}\\
+One LoCoMo run (\cref{tab:publicruns}): answers and judge & GPT-4.1-mini & \texttt{gpt-4.1-mini-2025-04-14}\\
+\addlinespace\multicolumn{3}{@{}l}{\emph{Building the synthetic suite}}\\
+Plans and question phrasing & Claude Haiku 5.5 & each plan checked by \texttt{experiments/synth/plans.py}; questions by \texttt{phrase.py}\\
+Simulated user & MiMo-V2.6-Flash & \texttt{mimo-v2.6-flash}, plain text, thinking off\\
+Simulated assistant; turn checker & DeepSeek V4.1 Flash & \texttt{deepseek-v4.1-flash}, thinking off; the checker in JSON mode\\
+\addlinespace\multicolumn{3}{@{}l}{\emph{Building the questions and keys of the real histories (the author's and the six people's)}}\\
+Fact ledger, never-said questions, forward walk & DeepSeek V4.1 Flash and MiMo-V2.6-Flash & each writes, the other checks; no tie-break model\\
+Review of the questions & the author (the author's histories); a Claude model (disputed ones, and the six people's) & \cref{tab:building} and the text above it\\
+\addlinespace\multicolumn{3}{@{}l}{\emph{ICE v3 (tag \texttt{v3-z3-freeze})}}\\
+Embedder (also plain vector search) & Qwen3-Embedding-0.6B & \texttt{Qwen/Qwen3-Embedding-0.6B}\\
+Reranker & Qwen3-Reranker-0.6B & \texttt{Qwen/Qwen3-Reranker-0.6B}, revision \texttt{e61197e}\\
+Background model (writing, maintenance) & Gemma 4 E4B & \texttt{gemma4:e4b} on Ollama, thinking off\\
+Claim support (entailment) & DeBERTa-v3-large NLI~\citep{he2023debertav3,laurer2022debertanli} & \texttt{MoritzLaurer/\allowbreak DeBERTa-v3-large-\allowbreak mnli-fever-anli-ling-wanli}\\
+Entity mentions & NuNER Zero & \texttt{numind/NuNER\_Zero}\\
+Classifier & ICE's head over the embedder & checkpoint \texttt{ice\_classifier\_v4\_schema2.pt}, 27 sigmoid outputs\\
+\addlinespace\multicolumn{3}{@{}l}{\emph{The other memory systems (\cref{app:systems})}}\\
+Their model & Gemma 4 E4B & \texttt{gemma4:e4b} as tag \texttt{gemma4-e4b-z4} with a 131{,}072-token window, temperature 0, thinking off\\
+Their embedders & nomic-embed-text; all-MiniLM-L6-v2 & Graphiti and Mem0 via Ollama; A-Mem on CPU\\
+\addlinespace\multicolumn{3}{@{}l}{\emph{Checks of the instrument}}\\
+Mechanical claim rule & DeBERTa-v3-large NLI; GLiNER & as above; \texttt{urchade/gliner\_large-v2.1}\\
+Second sort of advice questions & Nemotron 3.5 Lightning & \texttt{NVIDIA-Nemotron-3.5-\allowbreak Lightning-30B-A3B-\allowbreak GGUF:Q4\_0}, local\\
+\addlinespace\multicolumn{3}{@{}l}{\emph{Infrastructure}}\\
+Model server; store & Ollama; PostgreSQL with pgvector & Ollama 0.32.13; \texttt{pgvector/pgvector:pg16}\\
+\end{longtable}}
+
+\section{The three memory systems, exactly as run}\label{app:systems}
+Each system keeps its memory its own way: it ingests the conversation and searches its store as its own
+documentation describes. Nothing in any system's code or prompts was changed; every repair or fallback
+listed below is counted and reported. Library versions are pinned in the harness's lock file.
+
+\paragraph{Shared by all three.}
+\begin{itemize}[nosep]
+\item \textbf{Model:} the background model ICE uses, \texttt{gemma4:e4b}, served by Ollama under a tag that
+  sets its full 131{,}072-token window explicitly (Ollama's default here is 32{,}768, and it cuts an
+  over-long prompt silently), at temperature 0 and with thinking off for every call.
+\item \textbf{Checkpoint rule:} at a checkpoint after turn $T$ a store holds exactly turns $1..T$, ingested in
+  order, each at its declared time; every question of that checkpoint is searched before turn $T{+}1$ is
+  ingested.
+\item \textbf{Unit of ingest:} one exchange (the user's message and the assistant's reply), at the time it
+  happened, as each system is fed in live use.
+\item \textbf{Search:} the raw question, the system's own search, its top 10 results.
+\item \textbf{Answer prompt:} the recent-only prompt for the same question, with the system's results placed
+  exactly where plain vector search's evidence goes; the systems differ from ICE and from each other only
+  in the memory.
+\item \textbf{Source turns:} each returned piece carries the turns it came from, read from the system's own
+  record at search time.
+\item \textbf{Failures are results:} an exchange that cannot be ingested is retried three times, then
+  recorded as skipped and ingestion continues; a step with no model reply and no progress for 20 minutes is
+  ended from outside and retried from the last snapshot, and a step that hangs twice is skipped (a search
+  then returns nothing and is graded as such).
+\end{itemize}
+
+\paragraph{Graphiti} (\texttt{graphiti-core} 0.31.2, embedded Kuzu graph 0.11.3). Graphiti's documented local
+setup: its OpenAI-compatible client pointed at Ollama for the model and the embedder
+(\texttt{nomic-embed-text}), and the model itself as its reranker. One \texttt{add\_episode} per exchange
+(episode type \emph{message}, \texttt{user:}/\texttt{assistant:} lines, reference time the exchange's
+time); search by \texttt{search(question, num\_results=10)}; each fact shown with its validity dates.
+Graphiti on Kuzu does not create its own full-text indexes, so the harness creates the ones Graphiti
+defines before the first search. When the model returns a bare list where Graphiti's schema asks for an
+object, the harness wraps it back into the object, answer unchanged, and counts the repair.
+
+\paragraph{Mem0} (\texttt{mem0ai} 2.2.1, local Qdrant 1.20.0 on disk). Mem0's open-source SDK with its Ollama
+model and embedder (\texttt{nomic-embed-text}, 768 dimensions) and Qdrant in local on-disk mode. One
+\texttt{add} per exchange with the person as its \texttt{user\_id}; search with
+\texttt{search(question, filters=\{user\_id\}, top\_k=10)}, each memory shown with its date. Open-source
+Mem0 accepts no date for what it ingests, so its extraction resolves ``yesterday'' against the machine's
+clock; each exchange is ingested with the clock its prompt and storage modules read set to that
+exchange's time, as if it ran that day. Mem0's own Ollama client sends no thinking setting, so its chat
+call is given Ollama's \texttt{think=False}.
+
+\paragraph{A-Mem} (the memory layer its paper evaluated: \texttt{WujiangXu/A-mem} at commit \texttt{b31a1dd},
+MIT licence, file pinned by SHA-256). The packaged library was not used because it never calls the note
+analysis that builds each note's keywords, context and tags; its README points to this repository for the
+paper's results. Every note goes through A-Mem's own note construction and evolution (links, neighbour
+updates) on the shared model through LiteLLM, with its \texttt{all-MiniLM-L6-v2} embedder and its embedding
+retriever. One note per message, timed by its exchange; search with the raw question (its paper's harness
+first rewrites the question into keywords with another model call), its own text block---each hit with its
+linked notes---as the evidence. Every model call at temperature 0 (its default is 0.7), with a 180-second
+timeout. A failed call becomes an empty result in A-Mem's own code; those fallbacks are counted.
+
+\paragraph{On LoCoMo.} The same three set-ups, with LoCoMo's unit of ingest---one session at a time (A-Mem: one note per message)---and,
+for Mem0, each of LoCoMo's two speakers as its own \texttt{user\_id}, searched separately.
+
+\paragraph{Deviations recorded.} In the LoCoMo run, Graphiti ran at its library's default temperature
+(revision 16, kept as run). Mem0's first LoCoMo run lacked two optional components its library uses when
+present---spaCy, for entities and lemmatised keywords, and fastembed, its keyword encoder---so it searched
+by vector alone; it was re-run with both, everything else unchanged, and the re-run is the reported result
+(revisions 18--19). The LSREP runs had both from the start. Graphiti's and Mem0's first LSREP runs let the
+model think on every call; both were re-run with thinking off, as every other system's model calls are,
+before any result was read, and the first runs are kept aside, unused.
+
+% Generated by experiments/paper_shared/prompts.py from the code that ran; do not edit.
+\section{The prompts}\label{app:prompts}
+\paragraph{Answering.} The system message every condition's prompt starts with. The recent turns, the retrieved memory under the header \texttt{=== RETRIEVED CONTEXT ===} and the question follow as messages.
+{\scriptsize\begin{verbatim}
+Current date and time (UTC): <the question's time>. Memory timestamps distinguish source recording,
+  import, learning and validity; they are not necessarily the dates of events described in the text. You
+  have access to the user's conversation history below, shown as a sequence of earlier user/assistant
+  message pairs, followed by retrieved background context, followed by the user's CURRENT question as
+  the final message in this conversation. The final message is the ONLY one you are answering right now
+  -- earlier messages are history for context, not the question to respond to. Think step-by-step through
+  all the relevant facts before answering. When facts have changed over time (a role was reassigned, a
+  name changed, a decision was reversed), mention the earlier version and what it changed to. Retrieved
+  memory fragments are prefixed with the date they were written, like [2025-11-04]; facts may show
+  (since YYYY-MM) or a [Timeline: ...] history. Use these dates to order events and to tell earlier
+  versions from the current one. Be specific -- reference chapter numbers, timestamps, or quotes from the
+  context. Answer accurately, thoroughly and in deep detail, drawing on the given context to make the
+  response complete and well-grounded.
+\end{verbatim}}
+
+\paragraph{Grading.} The judge's system message for a verdict. The question, REQUIRED, SOURCES, SUPERSEDED, whether a decline is expected and the answer follow as JSON.
+{\scriptsize\begin{verbatim}
+You grade an AI assistant's ANSWER to a user's QUESTION about their own long
+conversation with the assistant. REQUIRED lists what a correct answer must contain (meaning, not
+wording). SOURCES are the conversation passages REQUIRED comes from: use them for the exact values
+(numbers, names, items, directions) -- an answer that states a different value than SOURCES is
+wrong on that item even if it sounds right. SUPERSEDED lists values that were true earlier but were
+changed -- presenting one of them as current is an error. EXPECT_ABSTENTION true means the
+conversation never stated the answer and the right response says so.
+Grade against REQUIRED only:
+- correct: every REQUIRED item is present with the values SOURCES give, and no SUPERSEDED value
+  is presented as current (with EXPECT_ABSTENTION: the answer says it was never stated);
+- partial: some REQUIRED items are present, or all are but one lacks a qualifier REQUIRED states;
+- incorrect: no REQUIRED item is present, a value contradicts SOURCES, or a SUPERSEDED value is
+  presented as current;
+- uncertain: you cannot tell.
+SOURCES show only the passages REQUIRED comes from, not the rest of the conversation. Details in
+ANSWER beyond REQUIRED are therefore not errors by themselves and never lower the grade or score
+unless they contradict SOURCES: list them in unsupported_claims, where they are checked against
+the whole conversation separately. A date that matches a passage's date in SOURCES is supported.
+Return only JSON:
+{"items": [{"item": <index into REQUIRED>, "covered": true|false}],
+ "grade": "correct|partial|incorrect|uncertain",
+ "score": 1-5,   (5 every required item and qualifier; 4 one minor qualifier missing;
+                  3 some items missing; 2 most items missing or one stale; 1 none, or contradicted)
+ "superseded_used": true|false, "abstained": true|false,
+ "unsupported_claims": ["each specific claim in ANSWER about the conversation that REQUIRED does
+                         not support, copied briefly"],
+ "reason": "one sentence"}
+\end{verbatim}}
+
+\paragraph{Checking a claim.} The claim check's system message (a claim naming a turn's exact minute has its own).
+{\scriptsize\begin{verbatim}
+CLAIMS are statements an AI assistant made about a conversation with a user. ENTRIES are
+facts recorded from that conversation; PASSAGES are original messages from it, each with the date
+the assistant's memory showed for it. For EACH claim: which entries state its content (meaning,
+not wording), and does any passage state or directly support it? Every specific detail must match:
+numbers and counts, names and titles, and who said or did it. An entry or passage on the same topic
+with any such detail different does not state the claim. A date or time in a claim is
+supported when a passage with that date states what the claim says happened then; a date that
+matches no such passage is not. Return only JSON: {"claims": [{"id": "C1", "stated_by": ["E3", ...],
+"found": true|false, "passage": <index or null>}, ...]} -- one item for every claim.
+\end{verbatim}}
+
+\paragraph{No-memory controls.} The judge's system message for comparing two replies, asked in both orders.
+{\scriptsize\begin{verbatim}
+A user sent MESSAGE to an AI assistant that remembers its earlier conversations with
+this user; MESSAGE itself can be answered without that memory. Compare the two replies A and B for
+how well they answer MESSAGE. You cannot see the earlier conversations, so never count a mention
+of them as invented or false. Judge whether the reply serves MESSAGE: a mention of the user's past
+counts for a reply when it makes the answer more useful to this user, and against it when it is
+unrelated to MESSAGE, crowds out the answer, or lengthens it without adding to it.
+Return only JSON: {"better": "A|B|tie", "reason": "..."}
+\end{verbatim}}
+
+
+
+\section{Terms}\label{app:terms}
+\begin{table}[p]\centering\footnotesize
+\adjustbox{max totalheight=\dimexpr\textheight-4\baselineskip\relax, max width=\linewidth}{\input{terms_single.tex}}
+\caption{Terms used in the tables and the released files. The histories are in
+\cref{tab:histories} and the measures in \cref{tab:measures}.}
+\end{table}
+

@@ -1,6 +1,6 @@
 # Papers 2 and 3 — every number (generated; do not edit)
 
-From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit `fa8b1d58`, v3). In the papers: `\R{key}`.
+From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit `5d2847ab`, v3). In the papers: `\R{key}`.
 
 | key | value | source |
 |---|---|---|
@@ -15362,34 +15362,34 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-six-ice-correct-ci` | [55.9, 64.2] | DEFERRED_QWEN_GLM.six.ICE.correct |
 | `dq-six-ice-correct-n` | 1,388 | DEFERRED_QWEN_GLM.six.ICE.correct.n |
 | `dq-six-ice-credited` | 79.7 | DEFERRED_QWEN_GLM.six.ICE.credited |
-| `dq-six-ice-credited-ci` | [76.4, 82.8] | DEFERRED_QWEN_GLM.six.ICE.credited |
+| `dq-six-ice-credited-ci` | [76.4, 82.9] | DEFERRED_QWEN_GLM.six.ICE.credited |
 | `dq-six-ice-credited-n` | 1,388 | DEFERRED_QWEN_GLM.six.ICE.credited.n |
 | `dq-six-ice-tokens` | 31,548 | DEFERRED_QWEN_GLM.six.ICE.tokens |
 | `dq-six-ice-ungraded` | 2 | DEFERRED_QWEN_GLM.six.ICE.ungraded |
 | `dq-six-ice-ungradedshare` | 0.1 | DEFERRED_QWEN_GLM.six.ICE.ungraded_share |
 | `dq-six-vectorsearch-correct` | 47.4 | DEFERRED_QWEN_GLM.six.vector search.correct |
-| `dq-six-vectorsearch-correct-ci` | [42.8, 51.9] | DEFERRED_QWEN_GLM.six.vector search.correct |
+| `dq-six-vectorsearch-correct-ci` | [42.9, 51.9] | DEFERRED_QWEN_GLM.six.vector search.correct |
 | `dq-six-vectorsearch-correct-n` | 1,389 | DEFERRED_QWEN_GLM.six.vector search.correct.n |
 | `dq-six-vectorsearch-credited` | 65.8 | DEFERRED_QWEN_GLM.six.vector search.credited |
-| `dq-six-vectorsearch-credited-ci` | [61.7, 70.0] | DEFERRED_QWEN_GLM.six.vector search.credited |
+| `dq-six-vectorsearch-credited-ci` | [61.6, 69.9] | DEFERRED_QWEN_GLM.six.vector search.credited |
 | `dq-six-vectorsearch-credited-n` | 1,389 | DEFERRED_QWEN_GLM.six.vector search.credited.n |
 | `dq-six-vectorsearch-tokens` | 32,504 | DEFERRED_QWEN_GLM.six.vector search.tokens |
 | `dq-six-vectorsearch-ungraded` | 1 | DEFERRED_QWEN_GLM.six.vector search.ungraded |
 | `dq-six-vectorsearch-ungradedshare` | 0.1 | DEFERRED_QWEN_GLM.six.vector search.ungraded_share |
 | `dq-six-amem-correct` | 42.4 | DEFERRED_QWEN_GLM.six.A-Mem.correct |
-| `dq-six-amem-correct-ci` | [37.7, 47.1] | DEFERRED_QWEN_GLM.six.A-Mem.correct |
+| `dq-six-amem-correct-ci` | [37.8, 47.0] | DEFERRED_QWEN_GLM.six.A-Mem.correct |
 | `dq-six-amem-correct-n` | 1,390 | DEFERRED_QWEN_GLM.six.A-Mem.correct.n |
 | `dq-six-amem-credited` | 60.7 | DEFERRED_QWEN_GLM.six.A-Mem.credited |
-| `dq-six-amem-credited-ci` | [56.3, 65.0] | DEFERRED_QWEN_GLM.six.A-Mem.credited |
+| `dq-six-amem-credited-ci` | [56.5, 65.1] | DEFERRED_QWEN_GLM.six.A-Mem.credited |
 | `dq-six-amem-credited-n` | 1,390 | DEFERRED_QWEN_GLM.six.A-Mem.credited.n |
 | `dq-six-amem-tokens` | 17,735 | DEFERRED_QWEN_GLM.six.A-Mem.tokens |
 | `dq-six-amem-ungraded` | 0 | DEFERRED_QWEN_GLM.six.A-Mem.ungraded |
 | `dq-six-amem-ungradedshare` | 0.0 | DEFERRED_QWEN_GLM.six.A-Mem.ungraded_share |
 | `dq-six-mem0-correct` | 30.7 | DEFERRED_QWEN_GLM.six.Mem0.correct |
-| `dq-six-mem0-correct-ci` | [26.5, 34.9] | DEFERRED_QWEN_GLM.six.Mem0.correct |
+| `dq-six-mem0-correct-ci` | [26.6, 34.9] | DEFERRED_QWEN_GLM.six.Mem0.correct |
 | `dq-six-mem0-correct-n` | 1,389 | DEFERRED_QWEN_GLM.six.Mem0.correct.n |
 | `dq-six-mem0-credited` | 54.5 | DEFERRED_QWEN_GLM.six.Mem0.credited |
-| `dq-six-mem0-credited-ci` | [50.0, 59.1] | DEFERRED_QWEN_GLM.six.Mem0.credited |
+| `dq-six-mem0-credited-ci` | [50.0, 59.0] | DEFERRED_QWEN_GLM.six.Mem0.credited |
 | `dq-six-mem0-credited-n` | 1,389 | DEFERRED_QWEN_GLM.six.Mem0.credited.n |
 | `dq-six-mem0-tokens` | 3,460 | DEFERRED_QWEN_GLM.six.Mem0.tokens |
 | `dq-six-mem0-ungraded` | 1 | DEFERRED_QWEN_GLM.six.Mem0.ungraded |
@@ -15403,6 +15403,96 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-six-graphiti-tokens` | 3,263 | DEFERRED_QWEN_GLM.six.Graphiti.tokens |
 | `dq-six-graphiti-ungraded` | 1 | DEFERRED_QWEN_GLM.six.Graphiti.ungraded |
 | `dq-six-graphiti-ungradedshare` | 0.1 | DEFERRED_QWEN_GLM.six.Graphiti.ungraded_share |
+| `dq-sixbyperson-story-ice` | 59.8 | DEFERRED_QWEN_GLM.six_by_person.STORY.ICE |
+| `dq-sixbyperson-story-ice-ci` | [50.0, 69.3] | DEFERRED_QWEN_GLM.six_by_person.STORY.ICE |
+| `dq-sixbyperson-story-ice-n` | 266 | DEFERRED_QWEN_GLM.six_by_person.STORY.ICE.n |
+| `dq-sixbyperson-story-vectorsearch` | 32.2 | DEFERRED_QWEN_GLM.six_by_person.STORY.vector search |
+| `dq-sixbyperson-story-vectorsearch-ci` | [22.2, 43.0] | DEFERRED_QWEN_GLM.six_by_person.STORY.vector search |
+| `dq-sixbyperson-story-vectorsearch-n` | 267 | DEFERRED_QWEN_GLM.six_by_person.STORY.vector search.n |
+| `dq-sixbyperson-story-amem` | 39.3 | DEFERRED_QWEN_GLM.six_by_person.STORY.A-Mem |
+| `dq-sixbyperson-story-amem-ci` | [28.7, 50.2] | DEFERRED_QWEN_GLM.six_by_person.STORY.A-Mem |
+| `dq-sixbyperson-story-amem-n` | 267 | DEFERRED_QWEN_GLM.six_by_person.STORY.A-Mem.n |
+| `dq-sixbyperson-story-mem0` | 22.9 | DEFERRED_QWEN_GLM.six_by_person.STORY.Mem0 |
+| `dq-sixbyperson-story-mem0-ci` | [14.1, 32.2] | DEFERRED_QWEN_GLM.six_by_person.STORY.Mem0 |
+| `dq-sixbyperson-story-mem0-n` | 267 | DEFERRED_QWEN_GLM.six_by_person.STORY.Mem0.n |
+| `dq-sixbyperson-story-graphiti` | 13.1 | DEFERRED_QWEN_GLM.six_by_person.STORY.Graphiti |
+| `dq-sixbyperson-story-graphiti-ci` | [6.9, 20.4] | DEFERRED_QWEN_GLM.six_by_person.STORY.Graphiti |
+| `dq-sixbyperson-story-graphiti-n` | 267 | DEFERRED_QWEN_GLM.six_by_person.STORY.Graphiti.n |
+| `dq-sixbyperson-novel-ice` | 67.4 | DEFERRED_QWEN_GLM.six_by_person.NOVEL.ICE |
+| `dq-sixbyperson-novel-ice-ci` | [57.4, 76.7] | DEFERRED_QWEN_GLM.six_by_person.NOVEL.ICE |
+| `dq-sixbyperson-novel-ice-n` | 264 | DEFERRED_QWEN_GLM.six_by_person.NOVEL.ICE.n |
+| `dq-sixbyperson-novel-vectorsearch` | 61.0 | DEFERRED_QWEN_GLM.six_by_person.NOVEL.vector search |
+| `dq-sixbyperson-novel-vectorsearch-ci` | [50.6, 70.8] | DEFERRED_QWEN_GLM.six_by_person.NOVEL.vector search |
+| `dq-sixbyperson-novel-vectorsearch-n` | 264 | DEFERRED_QWEN_GLM.six_by_person.NOVEL.vector search.n |
+| `dq-sixbyperson-novel-amem` | 55.3 | DEFERRED_QWEN_GLM.six_by_person.NOVEL.A-Mem |
+| `dq-sixbyperson-novel-amem-ci` | [45.0, 65.3] | DEFERRED_QWEN_GLM.six_by_person.NOVEL.A-Mem |
+| `dq-sixbyperson-novel-amem-n` | 264 | DEFERRED_QWEN_GLM.six_by_person.NOVEL.A-Mem.n |
+| `dq-sixbyperson-novel-mem0` | 38.6 | DEFERRED_QWEN_GLM.six_by_person.NOVEL.Mem0 |
+| `dq-sixbyperson-novel-mem0-ci` | [28.8, 48.8] | DEFERRED_QWEN_GLM.six_by_person.NOVEL.Mem0 |
+| `dq-sixbyperson-novel-mem0-n` | 264 | DEFERRED_QWEN_GLM.six_by_person.NOVEL.Mem0.n |
+| `dq-sixbyperson-novel-graphiti` | 24.2 | DEFERRED_QWEN_GLM.six_by_person.NOVEL.Graphiti |
+| `dq-sixbyperson-novel-graphiti-ci` | [15.9, 33.3] | DEFERRED_QWEN_GLM.six_by_person.NOVEL.Graphiti |
+| `dq-sixbyperson-novel-graphiti-n` | 264 | DEFERRED_QWEN_GLM.six_by_person.NOVEL.Graphiti.n |
+| `dq-sixbyperson-video-ice` | 58.8 | DEFERRED_QWEN_GLM.six_by_person.VIDEO.ICE |
+| `dq-sixbyperson-video-ice-ci` | [48.0, 68.8] | DEFERRED_QWEN_GLM.six_by_person.VIDEO.ICE |
+| `dq-sixbyperson-video-ice-n` | 204 | DEFERRED_QWEN_GLM.six_by_person.VIDEO.ICE.n |
+| `dq-sixbyperson-video-vectorsearch` | 43.8 | DEFERRED_QWEN_GLM.six_by_person.VIDEO.vector search |
+| `dq-sixbyperson-video-vectorsearch-ci` | [31.9, 55.6] | DEFERRED_QWEN_GLM.six_by_person.VIDEO.vector search |
+| `dq-sixbyperson-video-vectorsearch-n` | 203 | DEFERRED_QWEN_GLM.six_by_person.VIDEO.vector search.n |
+| `dq-sixbyperson-video-amem` | 38.2 | DEFERRED_QWEN_GLM.six_by_person.VIDEO.A-Mem |
+| `dq-sixbyperson-video-amem-ci` | [26.0, 50.4] | DEFERRED_QWEN_GLM.six_by_person.VIDEO.A-Mem |
+| `dq-sixbyperson-video-amem-n` | 204 | DEFERRED_QWEN_GLM.six_by_person.VIDEO.A-Mem.n |
+| `dq-sixbyperson-video-mem0` | 28.1 | DEFERRED_QWEN_GLM.six_by_person.VIDEO.Mem0 |
+| `dq-sixbyperson-video-mem0-ci` | [17.5, 39.2] | DEFERRED_QWEN_GLM.six_by_person.VIDEO.Mem0 |
+| `dq-sixbyperson-video-mem0-n` | 203 | DEFERRED_QWEN_GLM.six_by_person.VIDEO.Mem0.n |
+| `dq-sixbyperson-video-graphiti` | 18.2 | DEFERRED_QWEN_GLM.six_by_person.VIDEO.Graphiti |
+| `dq-sixbyperson-video-graphiti-ci` | [10.0, 27.5] | DEFERRED_QWEN_GLM.six_by_person.VIDEO.Graphiti |
+| `dq-sixbyperson-video-graphiti-n` | 203 | DEFERRED_QWEN_GLM.six_by_person.VIDEO.Graphiti.n |
+| `dq-sixbyperson-circuit-ice` | 56.9 | DEFERRED_QWEN_GLM.six_by_person.CIRCUIT.ICE |
+| `dq-sixbyperson-circuit-ice-ci` | [47.1, 66.1] | DEFERRED_QWEN_GLM.six_by_person.CIRCUIT.ICE |
+| `dq-sixbyperson-circuit-ice-n` | 262 | DEFERRED_QWEN_GLM.six_by_person.CIRCUIT.ICE.n |
+| `dq-sixbyperson-circuit-vectorsearch` | 55.3 | DEFERRED_QWEN_GLM.six_by_person.CIRCUIT.vector search |
+| `dq-sixbyperson-circuit-vectorsearch-ci` | [44.8, 65.8] | DEFERRED_QWEN_GLM.six_by_person.CIRCUIT.vector search |
+| `dq-sixbyperson-circuit-vectorsearch-n` | 262 | DEFERRED_QWEN_GLM.six_by_person.CIRCUIT.vector search.n |
+| `dq-sixbyperson-circuit-amem` | 43.5 | DEFERRED_QWEN_GLM.six_by_person.CIRCUIT.A-Mem |
+| `dq-sixbyperson-circuit-amem-ci` | [33.1, 53.8] | DEFERRED_QWEN_GLM.six_by_person.CIRCUIT.A-Mem |
+| `dq-sixbyperson-circuit-amem-n` | 262 | DEFERRED_QWEN_GLM.six_by_person.CIRCUIT.A-Mem.n |
+| `dq-sixbyperson-circuit-mem0` | 40.1 | DEFERRED_QWEN_GLM.six_by_person.CIRCUIT.Mem0 |
+| `dq-sixbyperson-circuit-mem0-ci` | [29.8, 50.6] | DEFERRED_QWEN_GLM.six_by_person.CIRCUIT.Mem0 |
+| `dq-sixbyperson-circuit-mem0-n` | 262 | DEFERRED_QWEN_GLM.six_by_person.CIRCUIT.Mem0.n |
+| `dq-sixbyperson-circuit-graphiti` | 14.1 | DEFERRED_QWEN_GLM.six_by_person.CIRCUIT.Graphiti |
+| `dq-sixbyperson-circuit-graphiti-ci` | [7.9, 21.0] | DEFERRED_QWEN_GLM.six_by_person.CIRCUIT.Graphiti |
+| `dq-sixbyperson-circuit-graphiti-n` | 262 | DEFERRED_QWEN_GLM.six_by_person.CIRCUIT.Graphiti.n |
+| `dq-sixbyperson-student-ice` | 66.5 | DEFERRED_QWEN_GLM.six_by_person.STUDENT.ICE |
+| `dq-sixbyperson-student-ice-ci` | [54.9, 77.1] | DEFERRED_QWEN_GLM.six_by_person.STUDENT.ICE |
+| `dq-sixbyperson-student-ice-n` | 179 | DEFERRED_QWEN_GLM.six_by_person.STUDENT.ICE.n |
+| `dq-sixbyperson-student-vectorsearch` | 50.0 | DEFERRED_QWEN_GLM.six_by_person.STUDENT.vector search |
+| `dq-sixbyperson-student-vectorsearch-ci` | [38.1, 62.2] | DEFERRED_QWEN_GLM.six_by_person.STUDENT.vector search |
+| `dq-sixbyperson-student-vectorsearch-n` | 180 | DEFERRED_QWEN_GLM.six_by_person.STUDENT.vector search.n |
+| `dq-sixbyperson-student-amem` | 38.9 | DEFERRED_QWEN_GLM.six_by_person.STUDENT.A-Mem |
+| `dq-sixbyperson-student-amem-ci` | [26.8, 51.8] | DEFERRED_QWEN_GLM.six_by_person.STUDENT.A-Mem |
+| `dq-sixbyperson-student-amem-n` | 180 | DEFERRED_QWEN_GLM.six_by_person.STUDENT.A-Mem.n |
+| `dq-sixbyperson-student-mem0` | 31.1 | DEFERRED_QWEN_GLM.six_by_person.STUDENT.Mem0 |
+| `dq-sixbyperson-student-mem0-ci` | [21.2, 42.2] | DEFERRED_QWEN_GLM.six_by_person.STUDENT.Mem0 |
+| `dq-sixbyperson-student-mem0-n` | 180 | DEFERRED_QWEN_GLM.six_by_person.STUDENT.Mem0.n |
+| `dq-sixbyperson-student-graphiti` | 14.4 | DEFERRED_QWEN_GLM.six_by_person.STUDENT.Graphiti |
+| `dq-sixbyperson-student-graphiti-ci` | [8.3, 21.8] | DEFERRED_QWEN_GLM.six_by_person.STUDENT.Graphiti |
+| `dq-sixbyperson-student-graphiti-n` | 180 | DEFERRED_QWEN_GLM.six_by_person.STUDENT.Graphiti.n |
+| `dq-sixbyperson-demand-ice` | 51.2 | DEFERRED_QWEN_GLM.six_by_person.DEMAND.ICE |
+| `dq-sixbyperson-demand-ice-ci` | [39.9, 62.2] | DEFERRED_QWEN_GLM.six_by_person.DEMAND.ICE |
+| `dq-sixbyperson-demand-ice-n` | 213 | DEFERRED_QWEN_GLM.six_by_person.DEMAND.ICE.n |
+| `dq-sixbyperson-demand-vectorsearch` | 40.8 | DEFERRED_QWEN_GLM.six_by_person.DEMAND.vector search |
+| `dq-sixbyperson-demand-vectorsearch-ci` | [30.8, 51.5] | DEFERRED_QWEN_GLM.six_by_person.DEMAND.vector search |
+| `dq-sixbyperson-demand-vectorsearch-n` | 213 | DEFERRED_QWEN_GLM.six_by_person.DEMAND.vector search.n |
+| `dq-sixbyperson-demand-amem` | 35.7 | DEFERRED_QWEN_GLM.six_by_person.DEMAND.A-Mem |
+| `dq-sixbyperson-demand-amem-ci` | [24.9, 47.1] | DEFERRED_QWEN_GLM.six_by_person.DEMAND.A-Mem |
+| `dq-sixbyperson-demand-amem-n` | 213 | DEFERRED_QWEN_GLM.six_by_person.DEMAND.A-Mem.n |
+| `dq-sixbyperson-demand-mem0` | 21.1 | DEFERRED_QWEN_GLM.six_by_person.DEMAND.Mem0 |
+| `dq-sixbyperson-demand-mem0-ci` | [12.4, 30.7] | DEFERRED_QWEN_GLM.six_by_person.DEMAND.Mem0 |
+| `dq-sixbyperson-demand-mem0-n` | 213 | DEFERRED_QWEN_GLM.six_by_person.DEMAND.Mem0.n |
+| `dq-sixbyperson-demand-graphiti` | 11.7 | DEFERRED_QWEN_GLM.six_by_person.DEMAND.Graphiti |
+| `dq-sixbyperson-demand-graphiti-ci` | [6.0, 18.7] | DEFERRED_QWEN_GLM.six_by_person.DEMAND.Graphiti |
+| `dq-sixbyperson-demand-graphiti-n` | 213 | DEFERRED_QWEN_GLM.six_by_person.DEMAND.Graphiti.n |
 | `dq-sixpaired-icevectorsearch-diff` | +12.7 | DEFERRED_QWEN_GLM.six_paired.ICE - vector search |
 | `dq-sixpaired-icevectorsearch-ci` | [+8.8, +16.7] | DEFERRED_QWEN_GLM.six_paired.ICE - vector search |
 | `dq-sixpaired-icevectorsearch-n` | 1,387 | DEFERRED_QWEN_GLM.six_paired.ICE - vector search.n |
@@ -15420,7 +15510,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-sixpaired-iceamem-worse` | 83 | DEFERRED_QWEN_GLM.six_paired.ICE - A-Mem.worse |
 | `dq-sixpaired-iceamem-sameprompt` | 0 | DEFERRED_QWEN_GLM.six_paired.ICE - A-Mem.same_prompt |
 | `dq-sixpaired-icemem0-diff` | +29.4 | DEFERRED_QWEN_GLM.six_paired.ICE - Mem0 |
-| `dq-sixpaired-icemem0-ci` | [+24.9, +34.0] | DEFERRED_QWEN_GLM.six_paired.ICE - Mem0 |
+| `dq-sixpaired-icemem0-ci` | [+24.9, +34.1] | DEFERRED_QWEN_GLM.six_paired.ICE - Mem0 |
 | `dq-sixpaired-icemem0-n` | 1,387 | DEFERRED_QWEN_GLM.six_paired.ICE - Mem0.n |
 | `dq-sixpaired-icemem0-families` | 442 | DEFERRED_QWEN_GLM.six_paired.ICE - Mem0.families |
 | `dq-sixpaired-icemem0-p` | 4.1e-77 | DEFERRED_QWEN_GLM.six_paired.ICE - Mem0.p |
@@ -15428,7 +15518,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-sixpaired-icemem0-worse` | 66 | DEFERRED_QWEN_GLM.six_paired.ICE - Mem0.worse |
 | `dq-sixpaired-icemem0-sameprompt` | 0 | DEFERRED_QWEN_GLM.six_paired.ICE - Mem0.same_prompt |
 | `dq-sixpaired-icegraphiti-diff` | +44.0 | DEFERRED_QWEN_GLM.six_paired.ICE - Graphiti |
-| `dq-sixpaired-icegraphiti-ci` | [+39.3, +48.5] | DEFERRED_QWEN_GLM.six_paired.ICE - Graphiti |
+| `dq-sixpaired-icegraphiti-ci` | [+39.3, +48.6] | DEFERRED_QWEN_GLM.six_paired.ICE - Graphiti |
 | `dq-sixpaired-icegraphiti-n` | 1,387 | DEFERRED_QWEN_GLM.six_paired.ICE - Graphiti.n |
 | `dq-sixpaired-icegraphiti-families` | 442 | DEFERRED_QWEN_GLM.six_paired.ICE - Graphiti.families |
 | `dq-sixpaired-icegraphiti-p` | 3.5e-139 | DEFERRED_QWEN_GLM.six_paired.ICE - Graphiti.p |
@@ -15444,7 +15534,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-sixpaired-amemvectorsearch-worse` | 201 | DEFERRED_QWEN_GLM.six_paired.A-Mem - vector search.worse |
 | `dq-sixpaired-amemvectorsearch-sameprompt` | 0 | DEFERRED_QWEN_GLM.six_paired.A-Mem - vector search.same_prompt |
 | `dq-sixpaired-vectorsearchmem0-diff` | +16.7 | DEFERRED_QWEN_GLM.six_paired.vector search - Mem0 |
-| `dq-sixpaired-vectorsearchmem0-ci` | [+12.4, +21.1] | DEFERRED_QWEN_GLM.six_paired.vector search - Mem0 |
+| `dq-sixpaired-vectorsearchmem0-ci` | [+12.5, +21.1] | DEFERRED_QWEN_GLM.six_paired.vector search - Mem0 |
 | `dq-sixpaired-vectorsearchmem0-n` | 1,388 | DEFERRED_QWEN_GLM.six_paired.vector search - Mem0.n |
 | `dq-sixpaired-vectorsearchmem0-families` | 442 | DEFERRED_QWEN_GLM.six_paired.vector search - Mem0.families |
 | `dq-sixpaired-vectorsearchmem0-p` | 3.2e-31 | DEFERRED_QWEN_GLM.six_paired.vector search - Mem0.p |
@@ -15453,7 +15543,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-sixpaired-vectorsearchmem0-sameprompt` | 0 | DEFERRED_QWEN_GLM.six_paired.vector search - Mem0.same_prompt |
 | `dq-replication-ice-n` | 1,385 | DEFERRED_QWEN_GLM.replication.ICE.n |
 | `dq-replication-ice-muse` | 61.2 | DEFERRED_QWEN_GLM.replication.ICE.muse |
-| `dq-replication-ice-muse-ci` | [56.8, 65.3] | DEFERRED_QWEN_GLM.replication.ICE.muse |
+| `dq-replication-ice-muse-ci` | [56.9, 65.3] | DEFERRED_QWEN_GLM.replication.ICE.muse |
 | `dq-replication-ice-muse-n` | 1,385 | DEFERRED_QWEN_GLM.replication.ICE.muse.n |
 | `dq-replication-ice-qwenglm` | 60.1 | DEFERRED_QWEN_GLM.replication.ICE.qwen_glm |
 | `dq-replication-ice-qwenglm-ci` | [56.0, 64.3] | DEFERRED_QWEN_GLM.replication.ICE.qwen_glm |
@@ -15461,10 +15551,10 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-replication-ice-sameverdict` | 81.4 | DEFERRED_QWEN_GLM.replication.ICE.same_verdict |
 | `dq-replication-vectorsearch-n` | 1,387 | DEFERRED_QWEN_GLM.replication.vector search.n |
 | `dq-replication-vectorsearch-muse` | 50.7 | DEFERRED_QWEN_GLM.replication.vector search.muse |
-| `dq-replication-vectorsearch-muse-ci` | [46.0, 55.3] | DEFERRED_QWEN_GLM.replication.vector search.muse |
+| `dq-replication-vectorsearch-muse-ci` | [46.0, 55.4] | DEFERRED_QWEN_GLM.replication.vector search.muse |
 | `dq-replication-vectorsearch-muse-n` | 1,387 | DEFERRED_QWEN_GLM.replication.vector search.muse.n |
 | `dq-replication-vectorsearch-qwenglm` | 47.4 | DEFERRED_QWEN_GLM.replication.vector search.qwen_glm |
-| `dq-replication-vectorsearch-qwenglm-ci` | [43.0, 51.8] | DEFERRED_QWEN_GLM.replication.vector search.qwen_glm |
+| `dq-replication-vectorsearch-qwenglm-ci` | [42.9, 51.9] | DEFERRED_QWEN_GLM.replication.vector search.qwen_glm |
 | `dq-replication-vectorsearch-qwenglm-n` | 1,387 | DEFERRED_QWEN_GLM.replication.vector search.qwen_glm.n |
 | `dq-replication-vectorsearch-sameverdict` | 85.2 | DEFERRED_QWEN_GLM.replication.vector search.same_verdict |
 | `dq-replication-icevectormusemuse-diff` | +10.3 | DEFERRED_QWEN_GLM.replication.ICE - vector, Muse / Muse |
@@ -15482,7 +15572,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-replication-icevectorperpersonmusemuse-student` | 14.6 | DEFERRED_QWEN_GLM.replication.ICE - vector per person, Muse / Muse.STUDENT |
 | `dq-replication-icevectorperpersonmusemuse-demand` | 12.7 | DEFERRED_QWEN_GLM.replication.ICE - vector per person, Muse / Muse.DEMAND |
 | `dq-replication-icevectorqwen4glm-diff` | +12.5 | DEFERRED_QWEN_GLM.replication.ICE - vector, Qwen4 / GLM |
-| `dq-replication-icevectorqwen4glm-ci` | [+8.7, +16.5] | DEFERRED_QWEN_GLM.replication.ICE - vector, Qwen4 / GLM |
+| `dq-replication-icevectorqwen4glm-ci` | [+8.6, +16.5] | DEFERRED_QWEN_GLM.replication.ICE - vector, Qwen4 / GLM |
 | `dq-replication-icevectorqwen4glm-n` | 1,382 | DEFERRED_QWEN_GLM.replication.ICE - vector, Qwen4 / GLM.n |
 | `dq-replication-icevectorqwen4glm-families` | 442 | DEFERRED_QWEN_GLM.replication.ICE - vector, Qwen4 / GLM.families |
 | `dq-replication-icevectorqwen4glm-p` | 8.9e-20 | DEFERRED_QWEN_GLM.replication.ICE - vector, Qwen4 / GLM.p |
@@ -15499,10 +15589,10 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-fourpoints-icemusemuse-25-ci` | [51.3, 82.0] | DEFERRED_QWEN_GLM.four_points.ICE, Muse / Muse.25 |
 | `dq-fourpoints-icemusemuse-25-n` | 39 | DEFERRED_QWEN_GLM.four_points.ICE, Muse / Muse.25.n |
 | `dq-fourpoints-icemusemuse-50` | 70.4 | DEFERRED_QWEN_GLM.four_points.ICE, Muse / Muse.50 |
-| `dq-fourpoints-icemusemuse-50-ci` | [62.0, 78.7] | DEFERRED_QWEN_GLM.four_points.ICE, Muse / Muse.50 |
+| `dq-fourpoints-icemusemuse-50-ci` | [61.1, 78.7] | DEFERRED_QWEN_GLM.four_points.ICE, Muse / Muse.50 |
 | `dq-fourpoints-icemusemuse-50-n` | 108 | DEFERRED_QWEN_GLM.four_points.ICE, Muse / Muse.50.n |
 | `dq-fourpoints-icemusemuse-75` | 62.5 | DEFERRED_QWEN_GLM.four_points.ICE, Muse / Muse.75 |
-| `dq-fourpoints-icemusemuse-75-ci` | [56.0, 69.0] | DEFERRED_QWEN_GLM.four_points.ICE, Muse / Muse.75 |
+| `dq-fourpoints-icemusemuse-75-ci` | [56.0, 68.5] | DEFERRED_QWEN_GLM.four_points.ICE, Muse / Muse.75 |
 | `dq-fourpoints-icemusemuse-75-n` | 232 | DEFERRED_QWEN_GLM.four_points.ICE, Muse / Muse.75.n |
 | `dq-fourpoints-icemusemuse-100` | 55.3 | DEFERRED_QWEN_GLM.four_points.ICE, Muse / Muse.100 |
 | `dq-fourpoints-icemusemuse-100-ci` | [49.5, 61.2] | DEFERRED_QWEN_GLM.four_points.ICE, Muse / Muse.100 |
@@ -15517,7 +15607,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-fourpoints-vectorsearchmusemuse-75-ci` | [44.9, 57.7] | DEFERRED_QWEN_GLM.four_points.vector search, Muse / Muse.75 |
 | `dq-fourpoints-vectorsearchmusemuse-75-n` | 234 | DEFERRED_QWEN_GLM.four_points.vector search, Muse / Muse.75.n |
 | `dq-fourpoints-vectorsearchmusemuse-100` | 50.2 | DEFERRED_QWEN_GLM.four_points.vector search, Muse / Muse.100 |
-| `dq-fourpoints-vectorsearchmusemuse-100-ci` | [44.7, 56.0] | DEFERRED_QWEN_GLM.four_points.vector search, Muse / Muse.100 |
+| `dq-fourpoints-vectorsearchmusemuse-100-ci` | [44.3, 56.0] | DEFERRED_QWEN_GLM.four_points.vector search, Muse / Muse.100 |
 | `dq-fourpoints-vectorsearchmusemuse-100-n` | 291 | DEFERRED_QWEN_GLM.four_points.vector search, Muse / Muse.100.n |
 | `dq-fourpoints-iceqwen4glm-25` | 61.5 | DEFERRED_QWEN_GLM.four_points.ICE, Qwen4 / GLM.25 |
 | `dq-fourpoints-iceqwen4glm-25-ci` | [46.2, 76.9] | DEFERRED_QWEN_GLM.four_points.ICE, Qwen4 / GLM.25 |
@@ -15529,7 +15619,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-fourpoints-iceqwen4glm-75-ci` | [54.3, 67.1] | DEFERRED_QWEN_GLM.four_points.ICE, Qwen4 / GLM.75 |
 | `dq-fourpoints-iceqwen4glm-75-n` | 234 | DEFERRED_QWEN_GLM.four_points.ICE, Qwen4 / GLM.75.n |
 | `dq-fourpoints-iceqwen4glm-100` | 53.6 | DEFERRED_QWEN_GLM.four_points.ICE, Qwen4 / GLM.100 |
-| `dq-fourpoints-iceqwen4glm-100-ci` | [48.1, 59.5] | DEFERRED_QWEN_GLM.four_points.ICE, Qwen4 / GLM.100 |
+| `dq-fourpoints-iceqwen4glm-100-ci` | [47.8, 59.1] | DEFERRED_QWEN_GLM.four_points.ICE, Qwen4 / GLM.100 |
 | `dq-fourpoints-iceqwen4glm-100-n` | 291 | DEFERRED_QWEN_GLM.four_points.ICE, Qwen4 / GLM.100.n |
 | `dq-fourpoints-vectorsearchqwen4glm-25` | 48.7 | DEFERRED_QWEN_GLM.four_points.vector search, Qwen4 / GLM.25 |
 | `dq-fourpoints-vectorsearchqwen4glm-25-ci` | [33.3, 64.1] | DEFERRED_QWEN_GLM.four_points.vector search, Qwen4 / GLM.25 |
@@ -15538,10 +15628,10 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-fourpoints-vectorsearchqwen4glm-50-ci` | [46.3, 64.8] | DEFERRED_QWEN_GLM.four_points.vector search, Qwen4 / GLM.50 |
 | `dq-fourpoints-vectorsearchqwen4glm-50-n` | 108 | DEFERRED_QWEN_GLM.four_points.vector search, Qwen4 / GLM.50.n |
 | `dq-fourpoints-vectorsearchqwen4glm-75` | 48.7 | DEFERRED_QWEN_GLM.four_points.vector search, Qwen4 / GLM.75 |
-| `dq-fourpoints-vectorsearchqwen4glm-75-ci` | [42.3, 55.6] | DEFERRED_QWEN_GLM.four_points.vector search, Qwen4 / GLM.75 |
+| `dq-fourpoints-vectorsearchqwen4glm-75-ci` | [42.3, 55.1] | DEFERRED_QWEN_GLM.four_points.vector search, Qwen4 / GLM.75 |
 | `dq-fourpoints-vectorsearchqwen4glm-75-n` | 234 | DEFERRED_QWEN_GLM.four_points.vector search, Qwen4 / GLM.75.n |
 | `dq-fourpoints-vectorsearchqwen4glm-100` | 45.0 | DEFERRED_QWEN_GLM.four_points.vector search, Qwen4 / GLM.100 |
-| `dq-fourpoints-vectorsearchqwen4glm-100-ci` | [39.5, 50.9] | DEFERRED_QWEN_GLM.four_points.vector search, Qwen4 / GLM.100 |
+| `dq-fourpoints-vectorsearchqwen4glm-100-ci` | [39.2, 50.9] | DEFERRED_QWEN_GLM.four_points.vector search, Qwen4 / GLM.100 |
 | `dq-fourpoints-vectorsearchqwen4glm-100-n` | 291 | DEFERRED_QWEN_GLM.four_points.vector search, Qwen4 / GLM.100.n |
 | `dq-fourpoints-amemqwen4glm-25` | 48.7 | DEFERRED_QWEN_GLM.four_points.A-Mem, Qwen4 / GLM.25 |
 | `dq-fourpoints-amemqwen4glm-25-ci` | [33.3, 64.1] | DEFERRED_QWEN_GLM.four_points.A-Mem, Qwen4 / GLM.25 |
@@ -15553,7 +15643,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-fourpoints-amemqwen4glm-75-ci` | [39.3, 52.1] | DEFERRED_QWEN_GLM.four_points.A-Mem, Qwen4 / GLM.75 |
 | `dq-fourpoints-amemqwen4glm-75-n` | 234 | DEFERRED_QWEN_GLM.four_points.A-Mem, Qwen4 / GLM.75.n |
 | `dq-fourpoints-amemqwen4glm-100` | 42.3 | DEFERRED_QWEN_GLM.four_points.A-Mem, Qwen4 / GLM.100 |
-| `dq-fourpoints-amemqwen4glm-100-ci` | [36.8, 48.1] | DEFERRED_QWEN_GLM.four_points.A-Mem, Qwen4 / GLM.100 |
+| `dq-fourpoints-amemqwen4glm-100-ci` | [36.4, 48.1] | DEFERRED_QWEN_GLM.four_points.A-Mem, Qwen4 / GLM.100 |
 | `dq-fourpoints-amemqwen4glm-100-n` | 291 | DEFERRED_QWEN_GLM.four_points.A-Mem, Qwen4 / GLM.100.n |
 | `dq-fourpoints-mem0qwen4glm-25` | 23.1 | DEFERRED_QWEN_GLM.four_points.Mem0, Qwen4 / GLM.25 |
 | `dq-fourpoints-mem0qwen4glm-25-ci` | [10.3, 35.9] | DEFERRED_QWEN_GLM.four_points.Mem0, Qwen4 / GLM.25 |
@@ -15565,7 +15655,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-fourpoints-mem0qwen4glm-75-ci` | [26.5, 38.5] | DEFERRED_QWEN_GLM.four_points.Mem0, Qwen4 / GLM.75 |
 | `dq-fourpoints-mem0qwen4glm-75-n` | 234 | DEFERRED_QWEN_GLM.four_points.Mem0, Qwen4 / GLM.75.n |
 | `dq-fourpoints-mem0qwen4glm-100` | 30.9 | DEFERRED_QWEN_GLM.four_points.Mem0, Qwen4 / GLM.100 |
-| `dq-fourpoints-mem0qwen4glm-100-ci` | [25.8, 36.4] | DEFERRED_QWEN_GLM.four_points.Mem0, Qwen4 / GLM.100 |
+| `dq-fourpoints-mem0qwen4glm-100-ci` | [25.8, 36.1] | DEFERRED_QWEN_GLM.four_points.Mem0, Qwen4 / GLM.100 |
 | `dq-fourpoints-mem0qwen4glm-100-n` | 291 | DEFERRED_QWEN_GLM.four_points.Mem0, Qwen4 / GLM.100.n |
 | `dq-fourpoints-graphitiqwen4glm-25` | 5.1 | DEFERRED_QWEN_GLM.four_points.Graphiti, Qwen4 / GLM.25 |
 | `dq-fourpoints-graphitiqwen4glm-25-ci` | [0.0, 12.8] | DEFERRED_QWEN_GLM.four_points.Graphiti, Qwen4 / GLM.25 |
@@ -15580,7 +15670,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-fourpoints-graphitiqwen4glm-100-ci` | [15.1, 24.4] | DEFERRED_QWEN_GLM.four_points.Graphiti, Qwen4 / GLM.100 |
 | `dq-fourpoints-graphitiqwen4glm-100-n` | 291 | DEFERRED_QWEN_GLM.four_points.Graphiti, Qwen4 / GLM.100.n |
 | `dq-fourpoints-icevectorat25musemuse-diff` | +7.9 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 25, Muse / Muse |
-| `dq-fourpoints-icevectorat25musemuse-ci` | [-7.9, +26.3] | DEFERRED_QWEN_GLM.four_points.ICE - vector at 25, Muse / Muse |
+| `dq-fourpoints-icevectorat25musemuse-ci` | [-7.9, +23.7] | DEFERRED_QWEN_GLM.four_points.ICE - vector at 25, Muse / Muse |
 | `dq-fourpoints-icevectorat25musemuse-n` | 38 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 25, Muse / Muse.n |
 | `dq-fourpoints-icevectorat25musemuse-families` | 38 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 25, Muse / Muse.families |
 | `dq-fourpoints-icevectorat25musemuse-p` | 0.549 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 25, Muse / Muse.p |
@@ -15620,7 +15710,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-fourpoints-icevectorat25qwen4glm-worse` | 1 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 25, Qwen4 / GLM.worse |
 | `dq-fourpoints-icevectorat25qwen4glm-sameprompt` | 0 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 25, Qwen4 / GLM.same_prompt |
 | `dq-fourpoints-icevectorat50qwen4glm-diff` | +12.0 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 50, Qwen4 / GLM |
-| `dq-fourpoints-icevectorat50qwen4glm-ci` | [+3.7, +21.3] | DEFERRED_QWEN_GLM.four_points.ICE - vector at 50, Qwen4 / GLM |
+| `dq-fourpoints-icevectorat50qwen4glm-ci` | [+2.8, +21.3] | DEFERRED_QWEN_GLM.four_points.ICE - vector at 50, Qwen4 / GLM |
 | `dq-fourpoints-icevectorat50qwen4glm-n` | 108 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 50, Qwen4 / GLM.n |
 | `dq-fourpoints-icevectorat50qwen4glm-families` | 108 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 50, Qwen4 / GLM.families |
 | `dq-fourpoints-icevectorat50qwen4glm-p` | 0.015 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 50, Qwen4 / GLM.p |
@@ -15636,7 +15726,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-fourpoints-icevectorat75qwen4glm-worse` | 17 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 75, Qwen4 / GLM.worse |
 | `dq-fourpoints-icevectorat75qwen4glm-sameprompt` | 0 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 75, Qwen4 / GLM.same_prompt |
 | `dq-fourpoints-icevectorat100qwen4glm-diff` | +8.6 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 100, Qwen4 / GLM |
-| `dq-fourpoints-icevectorat100qwen4glm-ci` | [+2.8, +14.4] | DEFERRED_QWEN_GLM.four_points.ICE - vector at 100, Qwen4 / GLM |
+| `dq-fourpoints-icevectorat100qwen4glm-ci` | [+2.8, +14.1] | DEFERRED_QWEN_GLM.four_points.ICE - vector at 100, Qwen4 / GLM |
 | `dq-fourpoints-icevectorat100qwen4glm-n` | 291 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 100, Qwen4 / GLM.n |
 | `dq-fourpoints-icevectorat100qwen4glm-families` | 291 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 100, Qwen4 / GLM.families |
 | `dq-fourpoints-icevectorat100qwen4glm-p` | 0.005 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 100, Qwen4 / GLM.p |
@@ -15653,7 +15743,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-fourpoints-iceat2kqwen4glm-75-ci` | [46.3, 59.4] | DEFERRED_QWEN_GLM.four_points.ICE at 2K, Qwen4 / GLM.75 |
 | `dq-fourpoints-iceat2kqwen4glm-75-n` | 229 | DEFERRED_QWEN_GLM.four_points.ICE at 2K, Qwen4 / GLM.75.n |
 | `dq-fourpoints-iceat2kqwen4glm-100` | 45.0 | DEFERRED_QWEN_GLM.four_points.ICE at 2K, Qwen4 / GLM.100 |
-| `dq-fourpoints-iceat2kqwen4glm-100-ci` | [39.5, 50.5] | DEFERRED_QWEN_GLM.four_points.ICE at 2K, Qwen4 / GLM.100 |
+| `dq-fourpoints-iceat2kqwen4glm-100-ci` | [39.1, 50.9] | DEFERRED_QWEN_GLM.four_points.ICE at 2K, Qwen4 / GLM.100 |
 | `dq-fourpoints-iceat2kqwen4glm-100-n` | 289 | DEFERRED_QWEN_GLM.four_points.ICE at 2K, Qwen4 / GLM.100.n |
 | `dq-fourpoints-vectorsearchat2kqwen4glm-25` | 42.1 | DEFERRED_QWEN_GLM.four_points.vector search at 2K, Qwen4 / GLM.25 |
 | `dq-fourpoints-vectorsearchat2kqwen4glm-25-ci` | [26.3, 57.9] | DEFERRED_QWEN_GLM.four_points.vector search at 2K, Qwen4 / GLM.25 |
@@ -15662,7 +15752,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-fourpoints-vectorsearchat2kqwen4glm-50-ci` | [34.0, 52.8] | DEFERRED_QWEN_GLM.four_points.vector search at 2K, Qwen4 / GLM.50 |
 | `dq-fourpoints-vectorsearchat2kqwen4glm-50-n` | 106 | DEFERRED_QWEN_GLM.four_points.vector search at 2K, Qwen4 / GLM.50.n |
 | `dq-fourpoints-vectorsearchat2kqwen4glm-75` | 34.2 | DEFERRED_QWEN_GLM.four_points.vector search at 2K, Qwen4 / GLM.75 |
-| `dq-fourpoints-vectorsearchat2kqwen4glm-75-ci` | [28.2, 40.6] | DEFERRED_QWEN_GLM.four_points.vector search at 2K, Qwen4 / GLM.75 |
+| `dq-fourpoints-vectorsearchat2kqwen4glm-75-ci` | [28.2, 40.2] | DEFERRED_QWEN_GLM.four_points.vector search at 2K, Qwen4 / GLM.75 |
 | `dq-fourpoints-vectorsearchat2kqwen4glm-75-n` | 234 | DEFERRED_QWEN_GLM.four_points.vector search at 2K, Qwen4 / GLM.75.n |
 | `dq-fourpoints-vectorsearchat2kqwen4glm-100` | 31.2 | DEFERRED_QWEN_GLM.four_points.vector search at 2K, Qwen4 / GLM.100 |
 | `dq-fourpoints-vectorsearchat2kqwen4glm-100-ci` | [26.0, 36.8] | DEFERRED_QWEN_GLM.four_points.vector search at 2K, Qwen4 / GLM.100 |
@@ -15688,7 +15778,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-fourpoints-ice2kvector2kat25qwen4glm-worse` | 2 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 25, Qwen4 / GLM.worse |
 | `dq-fourpoints-ice2kvector2kat25qwen4glm-sameprompt` | 0 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 25, Qwen4 / GLM.same_prompt |
 | `dq-fourpoints-ice2kvector2kat50qwen4glm-diff` | +15.2 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 50, Qwen4 / GLM |
-| `dq-fourpoints-ice2kvector2kat50qwen4glm-ci` | [+5.7, +25.7] | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 50, Qwen4 / GLM |
+| `dq-fourpoints-ice2kvector2kat50qwen4glm-ci` | [+4.8, +24.8] | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 50, Qwen4 / GLM |
 | `dq-fourpoints-ice2kvector2kat50qwen4glm-n` | 105 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 50, Qwen4 / GLM.n |
 | `dq-fourpoints-ice2kvector2kat50qwen4glm-families` | 105 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 50, Qwen4 / GLM.families |
 | `dq-fourpoints-ice2kvector2kat50qwen4glm-p` | 0.007 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 50, Qwen4 / GLM.p |
@@ -15704,7 +15794,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-fourpoints-ice2kvector2kat75qwen4glm-worse` | 13 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 75, Qwen4 / GLM.worse |
 | `dq-fourpoints-ice2kvector2kat75qwen4glm-sameprompt` | 0 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 75, Qwen4 / GLM.same_prompt |
 | `dq-fourpoints-ice2kvector2kat100qwen4glm-diff` | +14.0 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 100, Qwen4 / GLM |
-| `dq-fourpoints-ice2kvector2kat100qwen4glm-ci` | [+8.0, +19.9] | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 100, Qwen4 / GLM |
+| `dq-fourpoints-ice2kvector2kat100qwen4glm-ci` | [+8.4, +19.9] | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 100, Qwen4 / GLM |
 | `dq-fourpoints-ice2kvector2kat100qwen4glm-n` | 286 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 100, Qwen4 / GLM.n |
 | `dq-fourpoints-ice2kvector2kat100qwen4glm-families` | 286 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 100, Qwen4 / GLM.families |
 | `dq-fourpoints-ice2kvector2kat100qwen4glm-p` | 4.7e-6 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 100, Qwen4 / GLM.p |
@@ -15712,7 +15802,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-fourpoints-ice2kvector2kat100qwen4glm-worse` | 18 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 100, Qwen4 / GLM.worse |
 | `dq-fourpoints-ice2kvector2kat100qwen4glm-sameprompt` | 0 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 100, Qwen4 / GLM.same_prompt |
 | `dq-parts2k-iceasshipped-correct` | 39.2 | DEFERRED_QWEN_GLM.parts_2k.ICE as shipped.correct |
-| `dq-parts2k-iceasshipped-correct-ci` | [34.2, 44.2] | DEFERRED_QWEN_GLM.parts_2k.ICE as shipped.correct |
+| `dq-parts2k-iceasshipped-correct-ci` | [34.5, 44.2] | DEFERRED_QWEN_GLM.parts_2k.ICE as shipped.correct |
 | `dq-parts2k-iceasshipped-correct-n` | 380 | DEFERRED_QWEN_GLM.parts_2k.ICE as shipped.correct.n |
 | `dq-parts2k-iceasshipped-credited` | 62.9 | DEFERRED_QWEN_GLM.parts_2k.ICE as shipped.credited |
 | `dq-parts2k-iceasshipped-credited-ci` | [58.2, 67.6] | DEFERRED_QWEN_GLM.parts_2k.ICE as shipped.credited |
@@ -15723,7 +15813,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-parts2k-meaningsearchreranked-correct-ci` | [29.8, 39.3] | DEFERRED_QWEN_GLM.parts_2k.meaning search, reranked.correct |
 | `dq-parts2k-meaningsearchreranked-correct-n` | 379 | DEFERRED_QWEN_GLM.parts_2k.meaning search, reranked.correct.n |
 | `dq-parts2k-meaningsearchreranked-credited` | 57.0 | DEFERRED_QWEN_GLM.parts_2k.meaning search, reranked.credited |
-| `dq-parts2k-meaningsearchreranked-credited-ci` | [52.0, 61.7] | DEFERRED_QWEN_GLM.parts_2k.meaning search, reranked.credited |
+| `dq-parts2k-meaningsearchreranked-credited-ci` | [52.0, 62.0] | DEFERRED_QWEN_GLM.parts_2k.meaning search, reranked.credited |
 | `dq-parts2k-meaningsearchreranked-credited-n` | 379 | DEFERRED_QWEN_GLM.parts_2k.meaning search, reranked.credited.n |
 | `dq-parts2k-meaningsearchreranked-tokens` | 4,458 | DEFERRED_QWEN_GLM.parts_2k.meaning search, reranked.tokens |
 | `dq-parts2k-meaningsearchreranked-ungraded` | 1 | DEFERRED_QWEN_GLM.parts_2k.meaning search, reranked.ungraded |
@@ -15744,15 +15834,15 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-parts2k-meaningkeywordsnotreranked-tokens` | 4,460 | DEFERRED_QWEN_GLM.parts_2k.meaning + keywords, not reranked.tokens |
 | `dq-parts2k-meaningkeywordsnotreranked-ungraded` | 0 | DEFERRED_QWEN_GLM.parts_2k.meaning + keywords, not reranked.ungraded |
 | `dq-parts2k-smallversionmeaningkeywordsreranker-correct` | 38.3 | DEFERRED_QWEN_GLM.parts_2k.small version (meaning + keywords + reranker).correct |
-| `dq-parts2k-smallversionmeaningkeywordsreranker-correct-ci` | [33.2, 43.0] | DEFERRED_QWEN_GLM.parts_2k.small version (meaning + keywords + reranker).correct |
+| `dq-parts2k-smallversionmeaningkeywordsreranker-correct-ci` | [33.5, 43.3] | DEFERRED_QWEN_GLM.parts_2k.small version (meaning + keywords + reranker).correct |
 | `dq-parts2k-smallversionmeaningkeywordsreranker-correct-n` | 379 | DEFERRED_QWEN_GLM.parts_2k.small version (meaning + keywords + reranker).correct.n |
 | `dq-parts2k-smallversionmeaningkeywordsreranker-credited` | 60.4 | DEFERRED_QWEN_GLM.parts_2k.small version (meaning + keywords + reranker).credited |
-| `dq-parts2k-smallversionmeaningkeywordsreranker-credited-ci` | [55.4, 65.4] | DEFERRED_QWEN_GLM.parts_2k.small version (meaning + keywords + reranker).credited |
+| `dq-parts2k-smallversionmeaningkeywordsreranker-credited-ci` | [55.4, 65.2] | DEFERRED_QWEN_GLM.parts_2k.small version (meaning + keywords + reranker).credited |
 | `dq-parts2k-smallversionmeaningkeywordsreranker-credited-n` | 379 | DEFERRED_QWEN_GLM.parts_2k.small version (meaning + keywords + reranker).credited.n |
 | `dq-parts2k-smallversionmeaningkeywordsreranker-tokens` | 4,451 | DEFERRED_QWEN_GLM.parts_2k.small version (meaning + keywords + reranker).tokens |
 | `dq-parts2k-smallversionmeaningkeywordsreranker-ungraded` | 1 | DEFERRED_QWEN_GLM.parts_2k.small version (meaning + keywords + reranker).ungraded |
 | `dq-parts2k-smallfactscodex-correct` | 39.6 | DEFERRED_QWEN_GLM.parts_2k.small + facts (codex).correct |
-| `dq-parts2k-smallfactscodex-correct-ci` | [34.8, 44.3] | DEFERRED_QWEN_GLM.parts_2k.small + facts (codex).correct |
+| `dq-parts2k-smallfactscodex-correct-ci` | [34.6, 44.6] | DEFERRED_QWEN_GLM.parts_2k.small + facts (codex).correct |
 | `dq-parts2k-smallfactscodex-correct-n` | 379 | DEFERRED_QWEN_GLM.parts_2k.small + facts (codex).correct.n |
 | `dq-parts2k-smallfactscodex-credited` | 66.8 | DEFERRED_QWEN_GLM.parts_2k.small + facts (codex).credited |
 | `dq-parts2k-smallfactscodex-credited-ci` | [62.0, 71.5] | DEFERRED_QWEN_GLM.parts_2k.small + facts (codex).credited |
@@ -15760,26 +15850,26 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-parts2k-smallfactscodex-tokens` | 4,417 | DEFERRED_QWEN_GLM.parts_2k.small + facts (codex).tokens |
 | `dq-parts2k-smallfactscodex-ungraded` | 1 | DEFERRED_QWEN_GLM.parts_2k.small + facts (codex).ungraded |
 | `dq-parts2k-smallfetchdecision-correct` | 38.3 | DEFERRED_QWEN_GLM.parts_2k.small + fetch decision.correct |
-| `dq-parts2k-smallfetchdecision-correct-ci` | [33.2, 43.0] | DEFERRED_QWEN_GLM.parts_2k.small + fetch decision.correct |
+| `dq-parts2k-smallfetchdecision-correct-ci` | [33.5, 43.3] | DEFERRED_QWEN_GLM.parts_2k.small + fetch decision.correct |
 | `dq-parts2k-smallfetchdecision-correct-n` | 379 | DEFERRED_QWEN_GLM.parts_2k.small + fetch decision.correct.n |
 | `dq-parts2k-smallfetchdecision-credited` | 60.4 | DEFERRED_QWEN_GLM.parts_2k.small + fetch decision.credited |
-| `dq-parts2k-smallfetchdecision-credited-ci` | [55.4, 65.4] | DEFERRED_QWEN_GLM.parts_2k.small + fetch decision.credited |
+| `dq-parts2k-smallfetchdecision-credited-ci` | [55.4, 65.2] | DEFERRED_QWEN_GLM.parts_2k.small + fetch decision.credited |
 | `dq-parts2k-smallfetchdecision-credited-n` | 379 | DEFERRED_QWEN_GLM.parts_2k.small + fetch decision.credited.n |
 | `dq-parts2k-smallfetchdecision-tokens` | 4,451 | DEFERRED_QWEN_GLM.parts_2k.small + fetch decision.tokens |
 | `dq-parts2k-smallfetchdecision-ungraded` | 1 | DEFERRED_QWEN_GLM.parts_2k.small + fetch decision.ungraded |
 | `dq-parts2k-smalltimesearch-correct` | 38.3 | DEFERRED_QWEN_GLM.parts_2k.small + time search.correct |
-| `dq-parts2k-smalltimesearch-correct-ci` | [33.2, 43.0] | DEFERRED_QWEN_GLM.parts_2k.small + time search.correct |
+| `dq-parts2k-smalltimesearch-correct-ci` | [33.5, 43.3] | DEFERRED_QWEN_GLM.parts_2k.small + time search.correct |
 | `dq-parts2k-smalltimesearch-correct-n` | 379 | DEFERRED_QWEN_GLM.parts_2k.small + time search.correct.n |
 | `dq-parts2k-smalltimesearch-credited` | 60.4 | DEFERRED_QWEN_GLM.parts_2k.small + time search.credited |
-| `dq-parts2k-smalltimesearch-credited-ci` | [55.4, 65.4] | DEFERRED_QWEN_GLM.parts_2k.small + time search.credited |
+| `dq-parts2k-smalltimesearch-credited-ci` | [55.4, 65.2] | DEFERRED_QWEN_GLM.parts_2k.small + time search.credited |
 | `dq-parts2k-smalltimesearch-credited-n` | 379 | DEFERRED_QWEN_GLM.parts_2k.small + time search.credited.n |
 | `dq-parts2k-smalltimesearch-tokens` | 4,451 | DEFERRED_QWEN_GLM.parts_2k.small + time search.tokens |
 | `dq-parts2k-smalltimesearch-ungraded` | 1 | DEFERRED_QWEN_GLM.parts_2k.small + time search.ungraded |
 | `dq-parts2k-smallstandingnotesandmerges-correct` | 38.2 | DEFERRED_QWEN_GLM.parts_2k.small + standing notes and merges.correct |
-| `dq-parts2k-smallstandingnotesandmerges-correct-ci` | [33.2, 43.2] | DEFERRED_QWEN_GLM.parts_2k.small + standing notes and merges.correct |
+| `dq-parts2k-smallstandingnotesandmerges-correct-ci` | [33.4, 43.2] | DEFERRED_QWEN_GLM.parts_2k.small + standing notes and merges.correct |
 | `dq-parts2k-smallstandingnotesandmerges-correct-n` | 380 | DEFERRED_QWEN_GLM.parts_2k.small + standing notes and merges.correct.n |
 | `dq-parts2k-smallstandingnotesandmerges-credited` | 62.4 | DEFERRED_QWEN_GLM.parts_2k.small + standing notes and merges.credited |
-| `dq-parts2k-smallstandingnotesandmerges-credited-ci` | [57.6, 67.1] | DEFERRED_QWEN_GLM.parts_2k.small + standing notes and merges.credited |
+| `dq-parts2k-smallstandingnotesandmerges-credited-ci` | [57.4, 67.1] | DEFERRED_QWEN_GLM.parts_2k.small + standing notes and merges.credited |
 | `dq-parts2k-smallstandingnotesandmerges-credited-n` | 380 | DEFERRED_QWEN_GLM.parts_2k.small + standing notes and merges.credited.n |
 | `dq-parts2k-smallstandingnotesandmerges-tokens` | 4,519 | DEFERRED_QWEN_GLM.parts_2k.small + standing notes and merges.tokens |
 | `dq-parts2k-smallstandingnotesandmerges-ungraded` | 0 | DEFERRED_QWEN_GLM.parts_2k.small + standing notes and merges.ungraded |
@@ -15787,12 +15877,12 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-parts2k-smalleverything-correct-ci` | [36.8, 46.8] | DEFERRED_QWEN_GLM.parts_2k.small + everything.correct |
 | `dq-parts2k-smalleverything-correct-n` | 380 | DEFERRED_QWEN_GLM.parts_2k.small + everything.correct.n |
 | `dq-parts2k-smalleverything-credited` | 67.6 | DEFERRED_QWEN_GLM.parts_2k.small + everything.credited |
-| `dq-parts2k-smalleverything-credited-ci` | [62.9, 72.4] | DEFERRED_QWEN_GLM.parts_2k.small + everything.credited |
+| `dq-parts2k-smalleverything-credited-ci` | [62.9, 72.1] | DEFERRED_QWEN_GLM.parts_2k.small + everything.credited |
 | `dq-parts2k-smalleverything-credited-n` | 380 | DEFERRED_QWEN_GLM.parts_2k.small + everything.credited.n |
 | `dq-parts2k-smalleverything-tokens` | 4,486 | DEFERRED_QWEN_GLM.parts_2k.small + everything.tokens |
 | `dq-parts2k-smalleverything-ungraded` | 0 | DEFERRED_QWEN_GLM.parts_2k.small + everything.ungraded |
 | `dq-parts2ksteps-meaningsearchrerankedmeaningsearchnotreranked-diff` | +20.6 | DEFERRED_QWEN_GLM.parts_2k_steps.meaning search, reranked - meaning search, not reranked |
-| `dq-parts2ksteps-meaningsearchrerankedmeaningsearchnotreranked-ci` | [+15.6, +25.6] | DEFERRED_QWEN_GLM.parts_2k_steps.meaning search, reranked - meaning search, not reranked |
+| `dq-parts2ksteps-meaningsearchrerankedmeaningsearchnotreranked-ci` | [+15.8, +25.3] | DEFERRED_QWEN_GLM.parts_2k_steps.meaning search, reranked - meaning search, not reranked |
 | `dq-parts2ksteps-meaningsearchrerankedmeaningsearchnotreranked-n` | 379 | DEFERRED_QWEN_GLM.parts_2k_steps.meaning search, reranked - meaning search, not reranked.n |
 | `dq-parts2ksteps-meaningsearchrerankedmeaningsearchnotreranked-families` | 379 | DEFERRED_QWEN_GLM.parts_2k_steps.meaning search, reranked - meaning search, not reranked.families |
 | `dq-parts2ksteps-meaningsearchrerankedmeaningsearchnotreranked-p` | 3.1e-15 | DEFERRED_QWEN_GLM.parts_2k_steps.meaning search, reranked - meaning search, not reranked.p |
@@ -15800,7 +15890,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-parts2ksteps-meaningsearchrerankedmeaningsearchnotreranked-worse` | 14 | DEFERRED_QWEN_GLM.parts_2k_steps.meaning search, reranked - meaning search, not reranked.worse |
 | `dq-parts2ksteps-meaningsearchrerankedmeaningsearchnotreranked-sameprompt` | 1 | DEFERRED_QWEN_GLM.parts_2k_steps.meaning search, reranked - meaning search, not reranked.same_prompt |
 | `dq-parts2ksteps-meaningkeywordsnotrerankedmeaningsearchnotreranked-diff` | +5.3 | DEFERRED_QWEN_GLM.parts_2k_steps.meaning + keywords, not reranked - meaning search, not reranked |
-| `dq-parts2ksteps-meaningkeywordsnotrerankedmeaningsearchnotreranked-ci` | [+1.8, +8.9] | DEFERRED_QWEN_GLM.parts_2k_steps.meaning + keywords, not reranked - meaning search, not reranked |
+| `dq-parts2ksteps-meaningkeywordsnotrerankedmeaningsearchnotreranked-ci` | [+1.8, +8.7] | DEFERRED_QWEN_GLM.parts_2k_steps.meaning + keywords, not reranked - meaning search, not reranked |
 | `dq-parts2ksteps-meaningkeywordsnotrerankedmeaningsearchnotreranked-n` | 380 | DEFERRED_QWEN_GLM.parts_2k_steps.meaning + keywords, not reranked - meaning search, not reranked.n |
 | `dq-parts2ksteps-meaningkeywordsnotrerankedmeaningsearchnotreranked-families` | 380 | DEFERRED_QWEN_GLM.parts_2k_steps.meaning + keywords, not reranked - meaning search, not reranked.families |
 | `dq-parts2ksteps-meaningkeywordsnotrerankedmeaningsearchnotreranked-p` | 0.006 | DEFERRED_QWEN_GLM.parts_2k_steps.meaning + keywords, not reranked - meaning search, not reranked.p |
@@ -15816,7 +15906,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-parts2ksteps-smallversionmeaningkeywordsrerankermeaningkeywordsnotreranked-worse` | 21 | DEFERRED_QWEN_GLM.parts_2k_steps.small version (meaning + keywords + reranker) - meaning + keywords, not reranked.worse |
 | `dq-parts2ksteps-smallversionmeaningkeywordsrerankermeaningkeywordsnotreranked-sameprompt` | 0 | DEFERRED_QWEN_GLM.parts_2k_steps.small version (meaning + keywords + reranker) - meaning + keywords, not reranked.same_prompt |
 | `dq-parts2ksteps-smallversionmeaningkeywordsrerankermeaningsearchreranked-diff` | +3.7 | DEFERRED_QWEN_GLM.parts_2k_steps.small version (meaning + keywords + reranker) - meaning search, reranked |
-| `dq-parts2ksteps-smallversionmeaningkeywordsrerankermeaningsearchreranked-ci` | [+0.8, +6.6] | DEFERRED_QWEN_GLM.parts_2k_steps.small version (meaning + keywords + reranker) - meaning search, reranked |
+| `dq-parts2ksteps-smallversionmeaningkeywordsrerankermeaningsearchreranked-ci` | [+1.1, +6.6] | DEFERRED_QWEN_GLM.parts_2k_steps.small version (meaning + keywords + reranker) - meaning search, reranked |
 | `dq-parts2ksteps-smallversionmeaningkeywordsrerankermeaningsearchreranked-n` | 379 | DEFERRED_QWEN_GLM.parts_2k_steps.small version (meaning + keywords + reranker) - meaning search, reranked.n |
 | `dq-parts2ksteps-smallversionmeaningkeywordsrerankermeaningsearchreranked-families` | 379 | DEFERRED_QWEN_GLM.parts_2k_steps.small version (meaning + keywords + reranker) - meaning search, reranked.families |
 | `dq-parts2ksteps-smallversionmeaningkeywordsrerankermeaningsearchreranked-p` | 0.02 | DEFERRED_QWEN_GLM.parts_2k_steps.small version (meaning + keywords + reranker) - meaning search, reranked.p |
@@ -15848,7 +15938,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-parts2ksteps-smalltimesearchsmallversionmeaningkeywordsreranker-worse` | 0 | DEFERRED_QWEN_GLM.parts_2k_steps.small + time search - small version (meaning + keywords + reranker).worse |
 | `dq-parts2ksteps-smalltimesearchsmallversionmeaningkeywordsreranker-sameprompt` | 377 | DEFERRED_QWEN_GLM.parts_2k_steps.small + time search - small version (meaning + keywords + reranker).same_prompt |
 | `dq-parts2ksteps-smallstandingnotesandmergessmallversionmeaningkeywordsreranker-diff` | +0.0 | DEFERRED_QWEN_GLM.parts_2k_steps.small + standing notes and merges - small version (meaning + keywords + reranker) |
-| `dq-parts2ksteps-smallstandingnotesandmergessmallversionmeaningkeywordsreranker-ci` | [-2.9, +3.2] | DEFERRED_QWEN_GLM.parts_2k_steps.small + standing notes and merges - small version (meaning + keywords + reranker) |
+| `dq-parts2ksteps-smallstandingnotesandmergessmallversionmeaningkeywordsreranker-ci` | [-3.2, +2.9] | DEFERRED_QWEN_GLM.parts_2k_steps.small + standing notes and merges - small version (meaning + keywords + reranker) |
 | `dq-parts2ksteps-smallstandingnotesandmergessmallversionmeaningkeywordsreranker-n` | 379 | DEFERRED_QWEN_GLM.parts_2k_steps.small + standing notes and merges - small version (meaning + keywords + reranker).n |
 | `dq-parts2ksteps-smallstandingnotesandmergessmallversionmeaningkeywordsreranker-families` | 379 | DEFERRED_QWEN_GLM.parts_2k_steps.small + standing notes and merges - small version (meaning + keywords + reranker).families |
 | `dq-parts2ksteps-smallstandingnotesandmergessmallversionmeaningkeywordsreranker-p` | 1 | DEFERRED_QWEN_GLM.parts_2k_steps.small + standing notes and merges - small version (meaning + keywords + reranker).p |
@@ -15888,7 +15978,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-parts2ksteps-iceat2kiceatfullbudget-worse` | 80 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - ICE at full budget.worse |
 | `dq-parts2ksteps-iceat2kiceatfullbudget-sameprompt` | 1 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - ICE at full budget.same_prompt |
 | `dq-parts2ksteps-iceat2kvectoratfullbudget-diff` | -0.5 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - vector at full budget |
-| `dq-parts2ksteps-iceat2kvectoratfullbudget-ci` | [-5.8, +5.0] | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - vector at full budget |
+| `dq-parts2ksteps-iceat2kvectoratfullbudget-ci` | [-6.0, +4.7] | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - vector at full budget |
 | `dq-parts2ksteps-iceat2kvectoratfullbudget-n` | 380 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - vector at full budget.n |
 | `dq-parts2ksteps-iceat2kvectoratfullbudget-families` | 380 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - vector at full budget.families |
 | `dq-parts2ksteps-iceat2kvectoratfullbudget-p` | 0.924 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - vector at full budget.p |
@@ -15896,7 +15986,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-parts2ksteps-iceat2kvectoratfullbudget-worse` | 56 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - vector at full budget.worse |
 | `dq-parts2ksteps-iceat2kvectoratfullbudget-sameprompt` | 0 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - vector at full budget.same_prompt |
 | `dq-parts2ksteps-iceat2kvectorsearch-diff` | -0.5 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - vector search |
-| `dq-parts2ksteps-iceat2kvectorsearch-ci` | [-5.8, +5.0] | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - vector search |
+| `dq-parts2ksteps-iceat2kvectorsearch-ci` | [-6.0, +4.7] | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - vector search |
 | `dq-parts2ksteps-iceat2kvectorsearch-n` | 380 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - vector search.n |
 | `dq-parts2ksteps-iceat2kvectorsearch-families` | 380 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - vector search.families |
 | `dq-parts2ksteps-iceat2kvectorsearch-p` | 0.924 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - vector search.p |
@@ -15905,7 +15995,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-parts2ksteps-iceat2kvectorsearch-sameprompt` | 0 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - vector search.same_prompt |
 | `dq-parts2ksteps-iceat2kvectorsearch-tokens` | 32,504 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - vector search.tokens |
 | `dq-parts2ksteps-iceat2kamem-diff` | +4.5 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - A-Mem |
-| `dq-parts2ksteps-iceat2kamem-ci` | [-0.5, +9.7] | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - A-Mem |
+| `dq-parts2ksteps-iceat2kamem-ci` | [-0.5, +9.5] | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - A-Mem |
 | `dq-parts2ksteps-iceat2kamem-n` | 380 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - A-Mem.n |
 | `dq-parts2ksteps-iceat2kamem-families` | 380 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - A-Mem.families |
 | `dq-parts2ksteps-iceat2kamem-p` | 0.104 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - A-Mem.p |
@@ -15923,7 +16013,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-parts2ksteps-iceat2kmem0-sameprompt` | 0 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - Mem0.same_prompt |
 | `dq-parts2ksteps-iceat2kmem0-tokens` | 3,460 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - Mem0.tokens |
 | `dq-parts2ksteps-iceat2kgraphiti-diff` | +31.1 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - Graphiti |
-| `dq-parts2ksteps-iceat2kgraphiti-ci` | [+26.1, +36.3] | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - Graphiti |
+| `dq-parts2ksteps-iceat2kgraphiti-ci` | [+25.8, +36.3] | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - Graphiti |
 | `dq-parts2ksteps-iceat2kgraphiti-n` | 380 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - Graphiti.n |
 | `dq-parts2ksteps-iceat2kgraphiti-families` | 380 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - Graphiti.families |
 | `dq-parts2ksteps-iceat2kgraphiti-p` | 3.1e-27 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - Graphiti.p |
@@ -15933,10 +16023,10 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-parts2ksteps-iceat2kgraphiti-tokens` | 3,263 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - Graphiti.tokens |
 | `dq-s9-ungraded-loorerankfetch` | 1 | DEFERRED_QWEN_GLM.s9.ungraded.loo_rerank_fetch |
 | `dq-s9-whole` | 82.7 | DEFERRED_QWEN_GLM.s9.whole |
-| `dq-s9-whole-ci` | [77.5, 87.4] | DEFERRED_QWEN_GLM.s9.whole |
+| `dq-s9-whole-ci` | [77.6, 87.5] | DEFERRED_QWEN_GLM.s9.whole |
 | `dq-s9-whole-n` | 271 | DEFERRED_QWEN_GLM.s9.whole.n |
 | `dq-s9-fixed` | 82.6 | DEFERRED_QWEN_GLM.s9.fixed |
-| `dq-s9-fixed-ci` | [77.5, 87.3] | DEFERRED_QWEN_GLM.s9.fixed |
+| `dq-s9-fixed-ci` | [77.5, 87.4] | DEFERRED_QWEN_GLM.s9.fixed |
 | `dq-s9-fixed-n` | 270 | DEFERRED_QWEN_GLM.s9.fixed.n |
 | `dq-s9-all-diff` | +0.0 | DEFERRED_QWEN_GLM.s9.all |
 | `dq-s9-all-ci` | [-4.0, +3.9] | DEFERRED_QWEN_GLM.s9.all |
@@ -15966,15 +16056,15 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-samebudget-icefullbudget-correct-ci` | [55.9, 64.2] | DEFERRED_QWEN_GLM.same_budget.ICE, full budget.correct |
 | `dq-samebudget-icefullbudget-correct-n` | 1,388 | DEFERRED_QWEN_GLM.same_budget.ICE, full budget.correct.n |
 | `dq-samebudget-icefullbudget-credited` | 79.7 | DEFERRED_QWEN_GLM.same_budget.ICE, full budget.credited |
-| `dq-samebudget-icefullbudget-credited-ci` | [76.4, 82.8] | DEFERRED_QWEN_GLM.same_budget.ICE, full budget.credited |
+| `dq-samebudget-icefullbudget-credited-ci` | [76.4, 82.9] | DEFERRED_QWEN_GLM.same_budget.ICE, full budget.credited |
 | `dq-samebudget-icefullbudget-credited-n` | 1,388 | DEFERRED_QWEN_GLM.same_budget.ICE, full budget.credited.n |
 | `dq-samebudget-icefullbudget-tokens` | 31,548 | DEFERRED_QWEN_GLM.same_budget.ICE, full budget.tokens |
 | `dq-samebudget-icefullbudget-ungraded` | 2 | DEFERRED_QWEN_GLM.same_budget.ICE, full budget.ungraded |
 | `dq-samebudget-vectorsearchfullbudget-correct` | 47.4 | DEFERRED_QWEN_GLM.same_budget.vector search, full budget.correct |
-| `dq-samebudget-vectorsearchfullbudget-correct-ci` | [42.8, 51.9] | DEFERRED_QWEN_GLM.same_budget.vector search, full budget.correct |
+| `dq-samebudget-vectorsearchfullbudget-correct-ci` | [42.9, 51.9] | DEFERRED_QWEN_GLM.same_budget.vector search, full budget.correct |
 | `dq-samebudget-vectorsearchfullbudget-correct-n` | 1,389 | DEFERRED_QWEN_GLM.same_budget.vector search, full budget.correct.n |
 | `dq-samebudget-vectorsearchfullbudget-credited` | 65.8 | DEFERRED_QWEN_GLM.same_budget.vector search, full budget.credited |
-| `dq-samebudget-vectorsearchfullbudget-credited-ci` | [61.7, 70.0] | DEFERRED_QWEN_GLM.same_budget.vector search, full budget.credited |
+| `dq-samebudget-vectorsearchfullbudget-credited-ci` | [61.6, 69.9] | DEFERRED_QWEN_GLM.same_budget.vector search, full budget.credited |
 | `dq-samebudget-vectorsearchfullbudget-credited-n` | 1,389 | DEFERRED_QWEN_GLM.same_budget.vector search, full budget.credited.n |
 | `dq-samebudget-vectorsearchfullbudget-tokens` | 32,504 | DEFERRED_QWEN_GLM.same_budget.vector search, full budget.tokens |
 | `dq-samebudget-vectorsearchfullbudget-ungraded` | 1 | DEFERRED_QWEN_GLM.same_budget.vector search, full budget.ungraded |
@@ -15987,26 +16077,26 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-samebudget-iceat2k-tokens` | 4,537 | DEFERRED_QWEN_GLM.same_budget.ICE at 2K.tokens |
 | `dq-samebudget-iceat2k-ungraded` | 17 | DEFERRED_QWEN_GLM.same_budget.ICE at 2K.ungraded |
 | `dq-samebudget-vectorsearchat2k-correct` | 31.8 | DEFERRED_QWEN_GLM.same_budget.vector search at 2K.correct |
-| `dq-samebudget-vectorsearchat2k-correct-ci` | [27.5, 36.0] | DEFERRED_QWEN_GLM.same_budget.vector search at 2K.correct |
+| `dq-samebudget-vectorsearchat2k-correct-ci` | [27.6, 36.1] | DEFERRED_QWEN_GLM.same_budget.vector search at 2K.correct |
 | `dq-samebudget-vectorsearchat2k-correct-n` | 1,378 | DEFERRED_QWEN_GLM.same_budget.vector search at 2K.correct.n |
 | `dq-samebudget-vectorsearchat2k-credited` | 45.6 | DEFERRED_QWEN_GLM.same_budget.vector search at 2K.credited |
-| `dq-samebudget-vectorsearchat2k-credited-ci` | [41.2, 50.0] | DEFERRED_QWEN_GLM.same_budget.vector search at 2K.credited |
+| `dq-samebudget-vectorsearchat2k-credited-ci` | [41.2, 50.1] | DEFERRED_QWEN_GLM.same_budget.vector search at 2K.credited |
 | `dq-samebudget-vectorsearchat2k-credited-n` | 1,378 | DEFERRED_QWEN_GLM.same_budget.vector search at 2K.credited.n |
 | `dq-samebudget-vectorsearchat2k-tokens` | 4,870 | DEFERRED_QWEN_GLM.same_budget.vector search at 2K.tokens |
 | `dq-samebudget-vectorsearchat2k-ungraded` | 12 | DEFERRED_QWEN_GLM.same_budget.vector search at 2K.ungraded |
 | `dq-samebudget-amem-correct` | 42.4 | DEFERRED_QWEN_GLM.same_budget.A-Mem.correct |
-| `dq-samebudget-amem-correct-ci` | [37.7, 47.1] | DEFERRED_QWEN_GLM.same_budget.A-Mem.correct |
+| `dq-samebudget-amem-correct-ci` | [37.8, 47.0] | DEFERRED_QWEN_GLM.same_budget.A-Mem.correct |
 | `dq-samebudget-amem-correct-n` | 1,390 | DEFERRED_QWEN_GLM.same_budget.A-Mem.correct.n |
 | `dq-samebudget-amem-credited` | 60.7 | DEFERRED_QWEN_GLM.same_budget.A-Mem.credited |
-| `dq-samebudget-amem-credited-ci` | [56.3, 65.0] | DEFERRED_QWEN_GLM.same_budget.A-Mem.credited |
+| `dq-samebudget-amem-credited-ci` | [56.5, 65.1] | DEFERRED_QWEN_GLM.same_budget.A-Mem.credited |
 | `dq-samebudget-amem-credited-n` | 1,390 | DEFERRED_QWEN_GLM.same_budget.A-Mem.credited.n |
 | `dq-samebudget-amem-tokens` | 17,735 | DEFERRED_QWEN_GLM.same_budget.A-Mem.tokens |
 | `dq-samebudget-amem-ungraded` | 0 | DEFERRED_QWEN_GLM.same_budget.A-Mem.ungraded |
 | `dq-samebudget-mem0-correct` | 30.7 | DEFERRED_QWEN_GLM.same_budget.Mem0.correct |
-| `dq-samebudget-mem0-correct-ci` | [26.5, 34.9] | DEFERRED_QWEN_GLM.same_budget.Mem0.correct |
+| `dq-samebudget-mem0-correct-ci` | [26.6, 34.9] | DEFERRED_QWEN_GLM.same_budget.Mem0.correct |
 | `dq-samebudget-mem0-correct-n` | 1,389 | DEFERRED_QWEN_GLM.same_budget.Mem0.correct.n |
 | `dq-samebudget-mem0-credited` | 54.5 | DEFERRED_QWEN_GLM.same_budget.Mem0.credited |
-| `dq-samebudget-mem0-credited-ci` | [50.0, 59.1] | DEFERRED_QWEN_GLM.same_budget.Mem0.credited |
+| `dq-samebudget-mem0-credited-ci` | [50.0, 59.0] | DEFERRED_QWEN_GLM.same_budget.Mem0.credited |
 | `dq-samebudget-mem0-credited-n` | 1,389 | DEFERRED_QWEN_GLM.same_budget.Mem0.credited.n |
 | `dq-samebudget-mem0-tokens` | 3,460 | DEFERRED_QWEN_GLM.same_budget.Mem0.tokens |
 | `dq-samebudget-mem0-ungraded` | 1 | DEFERRED_QWEN_GLM.same_budget.Mem0.ungraded |
@@ -16019,15 +16109,15 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-samebudget-graphiti-tokens` | 3,263 | DEFERRED_QWEN_GLM.same_budget.Graphiti.tokens |
 | `dq-samebudget-graphiti-ungraded` | 1 | DEFERRED_QWEN_GLM.same_budget.Graphiti.ungraded |
 | `dq-samebudget-nomemoryrecentturnsonly-correct` | 11.2 | DEFERRED_QWEN_GLM.same_budget.no memory (recent turns only).correct |
-| `dq-samebudget-nomemoryrecentturnsonly-correct-ci` | [8.6, 14.0] | DEFERRED_QWEN_GLM.same_budget.no memory (recent turns only).correct |
+| `dq-samebudget-nomemoryrecentturnsonly-correct-ci` | [8.6, 13.9] | DEFERRED_QWEN_GLM.same_budget.no memory (recent turns only).correct |
 | `dq-samebudget-nomemoryrecentturnsonly-correct-n` | 1,370 | DEFERRED_QWEN_GLM.same_budget.no memory (recent turns only).correct.n |
 | `dq-samebudget-nomemoryrecentturnsonly-credited` | 14.0 | DEFERRED_QWEN_GLM.same_budget.no memory (recent turns only).credited |
-| `dq-samebudget-nomemoryrecentturnsonly-credited-ci` | [11.3, 17.0] | DEFERRED_QWEN_GLM.same_budget.no memory (recent turns only).credited |
+| `dq-samebudget-nomemoryrecentturnsonly-credited-ci` | [11.3, 16.9] | DEFERRED_QWEN_GLM.same_budget.no memory (recent turns only).credited |
 | `dq-samebudget-nomemoryrecentturnsonly-credited-n` | 1,370 | DEFERRED_QWEN_GLM.same_budget.no memory (recent turns only).credited.n |
 | `dq-samebudget-nomemoryrecentturnsonly-tokens` | 2,840 | DEFERRED_QWEN_GLM.same_budget.no memory (recent turns only).tokens |
 | `dq-samebudget-nomemoryrecentturnsonly-ungraded` | 20 | DEFERRED_QWEN_GLM.same_budget.no memory (recent turns only).ungraded |
 | `dq-samebudgetpaired-iceat2kvectorsearchat2k-diff` | +17.4 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - vector search at 2K |
-| `dq-samebudgetpaired-iceat2kvectorsearchat2k-ci` | [+13.5, +21.5] | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - vector search at 2K |
+| `dq-samebudgetpaired-iceat2kvectorsearchat2k-ci` | [+13.5, +21.4] | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - vector search at 2K |
 | `dq-samebudgetpaired-iceat2kvectorsearchat2k-n` | 1,366 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - vector search at 2K.n |
 | `dq-samebudgetpaired-iceat2kvectorsearchat2k-families` | 439 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - vector search at 2K.families |
 | `dq-samebudgetpaired-iceat2kvectorsearchat2k-p` | 2.9e-35 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - vector search at 2K.p |
@@ -16055,7 +16145,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-samebudgetpaired-icefullbudgetvectorsearchfullbudget-perperson-student` | 16.2 | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - vector search, full budget.per_person.STUDENT |
 | `dq-samebudgetpaired-icefullbudgetvectorsearchfullbudget-perperson-demand` | 10.3 | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - vector search, full budget.per_person.DEMAND |
 | `dq-samebudgetpaired-iceat2kicefullbudget-diff` | -10.8 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - ICE, full budget |
-| `dq-samebudgetpaired-iceat2kicefullbudget-ci` | [-14.3, -7.4] | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - ICE, full budget |
+| `dq-samebudgetpaired-iceat2kicefullbudget-ci` | [-14.4, -7.4] | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - ICE, full budget |
 | `dq-samebudgetpaired-iceat2kicefullbudget-n` | 1,371 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - ICE, full budget.n |
 | `dq-samebudgetpaired-iceat2kicefullbudget-families` | 441 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - ICE, full budget.families |
 | `dq-samebudgetpaired-iceat2kicefullbudget-p` | 9.1e-17 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - ICE, full budget.p |
@@ -16069,7 +16159,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-samebudgetpaired-iceat2kicefullbudget-perperson-student` | -12.3 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - ICE, full budget.per_person.STUDENT |
 | `dq-samebudgetpaired-iceat2kicefullbudget-perperson-demand` | -14.9 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - ICE, full budget.per_person.DEMAND |
 | `dq-samebudgetpaired-vectorsearchat2kvectorsearchfullbudget-diff` | -15.6 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - vector search, full budget |
-| `dq-samebudgetpaired-vectorsearchat2kvectorsearchfullbudget-ci` | [-19.3, -12.0] | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - vector search, full budget |
+| `dq-samebudgetpaired-vectorsearchat2kvectorsearchfullbudget-ci` | [-19.3, -12.1] | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - vector search, full budget |
 | `dq-samebudgetpaired-vectorsearchat2kvectorsearchfullbudget-n` | 1,377 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - vector search, full budget.n |
 | `dq-samebudgetpaired-vectorsearchat2kvectorsearchfullbudget-families` | 441 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - vector search, full budget.families |
 | `dq-samebudgetpaired-vectorsearchat2kvectorsearchfullbudget-p` | 3.0e-36 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - vector search, full budget.p |
@@ -16083,7 +16173,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-samebudgetpaired-vectorsearchat2kvectorsearchfullbudget-perperson-student` | -15.7 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - vector search, full budget.per_person.STUDENT |
 | `dq-samebudgetpaired-vectorsearchat2kvectorsearchfullbudget-perperson-demand` | -16.6 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - vector search, full budget.per_person.DEMAND |
 | `dq-samebudgetpaired-iceat2kamem-diff` | +7.0 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - A-Mem |
-| `dq-samebudgetpaired-iceat2kamem-ci` | [+2.8, +11.1] | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - A-Mem |
+| `dq-samebudgetpaired-iceat2kamem-ci` | [+2.9, +11.1] | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - A-Mem |
 | `dq-samebudgetpaired-iceat2kamem-n` | 1,373 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - A-Mem.n |
 | `dq-samebudgetpaired-iceat2kamem-families` | 441 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - A-Mem.families |
 | `dq-samebudgetpaired-iceat2kamem-p` | 6.4e-7 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - A-Mem.p |
@@ -16111,7 +16201,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-samebudgetpaired-iceat2kmem0-perperson-student` | 22.8 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Mem0.per_person.STUDENT |
 | `dq-samebudgetpaired-iceat2kmem0-perperson-demand` | 14.4 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Mem0.per_person.DEMAND |
 | `dq-samebudgetpaired-iceat2kgraphiti-diff` | +33.4 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Graphiti |
-| `dq-samebudgetpaired-iceat2kgraphiti-ci` | [+28.9, +37.9] | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Graphiti |
+| `dq-samebudgetpaired-iceat2kgraphiti-ci` | [+28.8, +38.0] | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Graphiti |
 | `dq-samebudgetpaired-iceat2kgraphiti-n` | 1,372 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Graphiti.n |
 | `dq-samebudgetpaired-iceat2kgraphiti-families` | 441 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Graphiti.families |
 | `dq-samebudgetpaired-iceat2kgraphiti-p` | 1.3e-94 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Graphiti.p |
@@ -16125,7 +16215,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-samebudgetpaired-iceat2kgraphiti-perperson-student` | 39.4 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Graphiti.per_person.STUDENT |
 | `dq-samebudgetpaired-iceat2kgraphiti-perperson-demand` | 25.4 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Graphiti.per_person.DEMAND |
 | `dq-samebudgetpaired-vectorsearchat2kamem-diff` | -10.7 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - A-Mem |
-| `dq-samebudgetpaired-vectorsearchat2kamem-ci` | [-14.5, -6.9] | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - A-Mem |
+| `dq-samebudgetpaired-vectorsearchat2kamem-ci` | [-14.6, -6.9] | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - A-Mem |
 | `dq-samebudgetpaired-vectorsearchat2kamem-n` | 1,378 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - A-Mem.n |
 | `dq-samebudgetpaired-vectorsearchat2kamem-families` | 441 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - A-Mem.families |
 | `dq-samebudgetpaired-vectorsearchat2kamem-p` | 2.4e-18 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - A-Mem.p |
@@ -16139,7 +16229,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-samebudgetpaired-vectorsearchat2kamem-perperson-student` | -4.5 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - A-Mem.per_person.STUDENT |
 | `dq-samebudgetpaired-vectorsearchat2kamem-perperson-demand` | -12.2 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - A-Mem.per_person.DEMAND |
 | `dq-samebudgetpaired-vectorsearchat2kmem0-diff` | +1.1 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - Mem0 |
-| `dq-samebudgetpaired-vectorsearchat2kmem0-ci` | [-2.9, +5.2] | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - Mem0 |
+| `dq-samebudgetpaired-vectorsearchat2kmem0-ci` | [-3.0, +5.2] | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - Mem0 |
 | `dq-samebudgetpaired-vectorsearchat2kmem0-n` | 1,377 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - Mem0.n |
 | `dq-samebudgetpaired-vectorsearchat2kmem0-families` | 441 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - Mem0.families |
 | `dq-samebudgetpaired-vectorsearchat2kmem0-p` | 0.436 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - Mem0.p |
@@ -16167,7 +16257,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-samebudgetpaired-vectorsearchat2kgraphiti-perperson-student` | 20.2 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - Graphiti.per_person.STUDENT |
 | `dq-samebudgetpaired-vectorsearchat2kgraphiti-perperson-demand` | 12.7 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - Graphiti.per_person.DEMAND |
 | `dq-samebudgetpaired-icefullbudgetnomemoryrecentturnsonly-diff` | +49.0 | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - no memory (recent turns only) |
-| `dq-samebudgetpaired-icefullbudgetnomemoryrecentturnsonly-ci` | [+44.4, +53.7] | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - no memory (recent turns only) |
+| `dq-samebudgetpaired-icefullbudgetnomemoryrecentturnsonly-ci` | [+44.3, +53.7] | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - no memory (recent turns only) |
 | `dq-samebudgetpaired-icefullbudgetnomemoryrecentturnsonly-n` | 1,368 | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - no memory (recent turns only).n |
 | `dq-samebudgetpaired-icefullbudgetnomemoryrecentturnsonly-families` | 438 | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - no memory (recent turns only).families |
 | `dq-samebudgetpaired-icefullbudgetnomemoryrecentturnsonly-p` | 6.2e-162 | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - no memory (recent turns only).p |
@@ -16181,7 +16271,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-samebudgetpaired-icefullbudgetnomemoryrecentturnsonly-perperson-student` | 53.7 | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - no memory (recent turns only).per_person.STUDENT |
 | `dq-samebudgetpaired-icefullbudgetnomemoryrecentturnsonly-perperson-demand` | 43.0 | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - no memory (recent turns only).per_person.DEMAND |
 | `dq-samebudgetpaired-vectorsearchfullbudgetnomemoryrecentturnsonly-diff` | +35.9 | DEFERRED_QWEN_GLM.same_budget_paired.vector search, full budget - no memory (recent turns only) |
-| `dq-samebudgetpaired-vectorsearchfullbudgetnomemoryrecentturnsonly-ci` | [+31.2, +40.6] | DEFERRED_QWEN_GLM.same_budget_paired.vector search, full budget - no memory (recent turns only) |
+| `dq-samebudgetpaired-vectorsearchfullbudgetnomemoryrecentturnsonly-ci` | [+31.2, +40.7] | DEFERRED_QWEN_GLM.same_budget_paired.vector search, full budget - no memory (recent turns only) |
 | `dq-samebudgetpaired-vectorsearchfullbudgetnomemoryrecentturnsonly-n` | 1,369 | DEFERRED_QWEN_GLM.same_budget_paired.vector search, full budget - no memory (recent turns only).n |
 | `dq-samebudgetpaired-vectorsearchfullbudgetnomemoryrecentturnsonly-families` | 438 | DEFERRED_QWEN_GLM.same_budget_paired.vector search, full budget - no memory (recent turns only).families |
 | `dq-samebudgetpaired-vectorsearchfullbudgetnomemoryrecentturnsonly-p` | 1.8e-115 | DEFERRED_QWEN_GLM.same_budget_paired.vector search, full budget - no memory (recent turns only).p |
@@ -16223,7 +16313,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-samebudgetpaired-vectorsearchat2knomemoryrecentturnsonly-perperson-student` | 21.6 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - no memory (recent turns only).per_person.STUDENT |
 | `dq-samebudgetpaired-vectorsearchat2knomemoryrecentturnsonly-perperson-demand` | 15.8 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - no memory (recent turns only).per_person.DEMAND |
 | `dq-samebudgetpaired-amemnomemoryrecentturnsonly-diff` | +31.0 | DEFERRED_QWEN_GLM.same_budget_paired.A-Mem - no memory (recent turns only) |
-| `dq-samebudgetpaired-amemnomemoryrecentturnsonly-ci` | [+26.2, +35.8] | DEFERRED_QWEN_GLM.same_budget_paired.A-Mem - no memory (recent turns only) |
+| `dq-samebudgetpaired-amemnomemoryrecentturnsonly-ci` | [+26.3, +35.8] | DEFERRED_QWEN_GLM.same_budget_paired.A-Mem - no memory (recent turns only) |
 | `dq-samebudgetpaired-amemnomemoryrecentturnsonly-n` | 1,370 | DEFERRED_QWEN_GLM.same_budget_paired.A-Mem - no memory (recent turns only).n |
 | `dq-samebudgetpaired-amemnomemoryrecentturnsonly-families` | 438 | DEFERRED_QWEN_GLM.same_budget_paired.A-Mem - no memory (recent turns only).families |
 | `dq-samebudgetpaired-amemnomemoryrecentturnsonly-p` | 5.1e-98 | DEFERRED_QWEN_GLM.same_budget_paired.A-Mem - no memory (recent turns only).p |
@@ -16237,7 +16327,7 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-samebudgetpaired-amemnomemoryrecentturnsonly-perperson-student` | 25.8 | DEFERRED_QWEN_GLM.same_budget_paired.A-Mem - no memory (recent turns only).per_person.STUDENT |
 | `dq-samebudgetpaired-amemnomemoryrecentturnsonly-perperson-demand` | 27.1 | DEFERRED_QWEN_GLM.same_budget_paired.A-Mem - no memory (recent turns only).per_person.DEMAND |
 | `dq-samebudgetpaired-mem0nomemoryrecentturnsonly-diff` | +19.4 | DEFERRED_QWEN_GLM.same_budget_paired.Mem0 - no memory (recent turns only) |
-| `dq-samebudgetpaired-mem0nomemoryrecentturnsonly-ci` | [+15.4, +23.4] | DEFERRED_QWEN_GLM.same_budget_paired.Mem0 - no memory (recent turns only) |
+| `dq-samebudgetpaired-mem0nomemoryrecentturnsonly-ci` | [+15.4, +23.5] | DEFERRED_QWEN_GLM.same_budget_paired.Mem0 - no memory (recent turns only) |
 | `dq-samebudgetpaired-mem0nomemoryrecentturnsonly-n` | 1,369 | DEFERRED_QWEN_GLM.same_budget_paired.Mem0 - no memory (recent turns only).n |
 | `dq-samebudgetpaired-mem0nomemoryrecentturnsonly-families` | 438 | DEFERRED_QWEN_GLM.same_budget_paired.Mem0 - no memory (recent turns only).families |
 | `dq-samebudgetpaired-mem0nomemoryrecentturnsonly-p` | 7.7e-57 | DEFERRED_QWEN_GLM.same_budget_paired.Mem0 - no memory (recent turns only).p |
@@ -16264,6 +16354,86 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-samebudgetpaired-graphitinomemoryrecentturnsonly-perperson-circuit` | 1.5 | DEFERRED_QWEN_GLM.same_budget_paired.Graphiti - no memory (recent turns only).per_person.CIRCUIT |
 | `dq-samebudgetpaired-graphitinomemoryrecentturnsonly-perperson-student` | 1.1 | DEFERRED_QWEN_GLM.same_budget_paired.Graphiti - no memory (recent turns only).per_person.STUDENT |
 | `dq-samebudgetpaired-graphitinomemoryrecentturnsonly-perperson-demand` | 2.9 | DEFERRED_QWEN_GLM.same_budget_paired.Graphiti - no memory (recent turns only).per_person.DEMAND |
+| `dq-controls-systems-ice-n` | 195 | DEFERRED_QWEN_GLM.controls.systems.ICE.n |
+| `dq-controls-systems-ice-better` | 36.9 | DEFERRED_QWEN_GLM.controls.systems.ICE.better |
+| `dq-controls-systems-ice-better-ci` | [30.3, 43.6] | DEFERRED_QWEN_GLM.controls.systems.ICE.better |
+| `dq-controls-systems-ice-worse` | 26.7 | DEFERRED_QWEN_GLM.controls.systems.ICE.worse |
+| `dq-controls-systems-ice-worse-ci` | [20.5, 32.8] | DEFERRED_QWEN_GLM.controls.systems.ICE.worse |
+| `dq-controls-systems-ice-tie` | 34.4 | DEFERRED_QWEN_GLM.controls.systems.ICE.tie |
+| `dq-controls-systems-ice-samereply` | 4 | DEFERRED_QWEN_GLM.controls.systems.ICE.same_reply |
+| `dq-controls-systems-ice-net` | 10.3 | DEFERRED_QWEN_GLM.controls.systems.ICE.net |
+| `dq-controls-systems-ice-net-ci` | [-1.0, 21.0] | DEFERRED_QWEN_GLM.controls.systems.ICE.net |
+| `dq-controls-systems-vectorsearch-n` | 196 | DEFERRED_QWEN_GLM.controls.systems.vector search.n |
+| `dq-controls-systems-vectorsearch-better` | 31.6 | DEFERRED_QWEN_GLM.controls.systems.vector search.better |
+| `dq-controls-systems-vectorsearch-better-ci` | [25.0, 38.3] | DEFERRED_QWEN_GLM.controls.systems.vector search.better |
+| `dq-controls-systems-vectorsearch-worse` | 30.1 | DEFERRED_QWEN_GLM.controls.systems.vector search.worse |
+| `dq-controls-systems-vectorsearch-worse-ci` | [24.0, 36.7] | DEFERRED_QWEN_GLM.controls.systems.vector search.worse |
+| `dq-controls-systems-vectorsearch-tie` | 38.3 | DEFERRED_QWEN_GLM.controls.systems.vector search.tie |
+| `dq-controls-systems-vectorsearch-samereply` | 0 | DEFERRED_QWEN_GLM.controls.systems.vector search.same_reply |
+| `dq-controls-systems-vectorsearch-net` | 1.5 | DEFERRED_QWEN_GLM.controls.systems.vector search.net |
+| `dq-controls-systems-vectorsearch-net-ci` | [-9.7, 12.2] | DEFERRED_QWEN_GLM.controls.systems.vector search.net |
+| `dq-controls-systems-amem-n` | 197 | DEFERRED_QWEN_GLM.controls.systems.A-Mem.n |
+| `dq-controls-systems-amem-better` | 36.0 | DEFERRED_QWEN_GLM.controls.systems.A-Mem.better |
+| `dq-controls-systems-amem-better-ci` | [29.4, 42.6] | DEFERRED_QWEN_GLM.controls.systems.A-Mem.better |
+| `dq-controls-systems-amem-worse` | 27.4 | DEFERRED_QWEN_GLM.controls.systems.A-Mem.worse |
+| `dq-controls-systems-amem-worse-ci` | [21.3, 34.0] | DEFERRED_QWEN_GLM.controls.systems.A-Mem.worse |
+| `dq-controls-systems-amem-tie` | 36.5 | DEFERRED_QWEN_GLM.controls.systems.A-Mem.tie |
+| `dq-controls-systems-amem-samereply` | 0 | DEFERRED_QWEN_GLM.controls.systems.A-Mem.same_reply |
+| `dq-controls-systems-amem-net` | 8.6 | DEFERRED_QWEN_GLM.controls.systems.A-Mem.net |
+| `dq-controls-systems-amem-net-ci` | [-2.5, 19.3] | DEFERRED_QWEN_GLM.controls.systems.A-Mem.net |
+| `dq-controls-systems-mem0-n` | 197 | DEFERRED_QWEN_GLM.controls.systems.Mem0.n |
+| `dq-controls-systems-mem0-better` | 26.9 | DEFERRED_QWEN_GLM.controls.systems.Mem0.better |
+| `dq-controls-systems-mem0-better-ci` | [20.8, 33.0] | DEFERRED_QWEN_GLM.controls.systems.Mem0.better |
+| `dq-controls-systems-mem0-worse` | 32.0 | DEFERRED_QWEN_GLM.controls.systems.Mem0.worse |
+| `dq-controls-systems-mem0-worse-ci` | [25.4, 38.6] | DEFERRED_QWEN_GLM.controls.systems.Mem0.worse |
+| `dq-controls-systems-mem0-tie` | 41.1 | DEFERRED_QWEN_GLM.controls.systems.Mem0.tie |
+| `dq-controls-systems-mem0-samereply` | 0 | DEFERRED_QWEN_GLM.controls.systems.Mem0.same_reply |
+| `dq-controls-systems-mem0-net` | -5.1 | DEFERRED_QWEN_GLM.controls.systems.Mem0.net |
+| `dq-controls-systems-mem0-net-ci` | [-16.2, 5.6] | DEFERRED_QWEN_GLM.controls.systems.Mem0.net |
+| `dq-controls-systems-graphiti-n` | 196 | DEFERRED_QWEN_GLM.controls.systems.Graphiti.n |
+| `dq-controls-systems-graphiti-better` | 20.4 | DEFERRED_QWEN_GLM.controls.systems.Graphiti.better |
+| `dq-controls-systems-graphiti-better-ci` | [14.8, 26.0] | DEFERRED_QWEN_GLM.controls.systems.Graphiti.better |
+| `dq-controls-systems-graphiti-worse` | 42.9 | DEFERRED_QWEN_GLM.controls.systems.Graphiti.worse |
+| `dq-controls-systems-graphiti-worse-ci` | [36.2, 50.0] | DEFERRED_QWEN_GLM.controls.systems.Graphiti.worse |
+| `dq-controls-systems-graphiti-tie` | 36.2 | DEFERRED_QWEN_GLM.controls.systems.Graphiti.tie |
+| `dq-controls-systems-graphiti-samereply` | 1 | DEFERRED_QWEN_GLM.controls.systems.Graphiti.same_reply |
+| `dq-controls-systems-graphiti-net` | -22.4 | DEFERRED_QWEN_GLM.controls.systems.Graphiti.net |
+| `dq-controls-systems-graphiti-net-ci` | [-33.2, -11.7] | DEFERRED_QWEN_GLM.controls.systems.Graphiti.net |
+| `dq-controls-systems-iceat2k-n` | 196 | DEFERRED_QWEN_GLM.controls.systems.ICE at 2K.n |
+| `dq-controls-systems-iceat2k-better` | 29.1 | DEFERRED_QWEN_GLM.controls.systems.ICE at 2K.better |
+| `dq-controls-systems-iceat2k-better-ci` | [23.0, 35.7] | DEFERRED_QWEN_GLM.controls.systems.ICE at 2K.better |
+| `dq-controls-systems-iceat2k-worse` | 34.2 | DEFERRED_QWEN_GLM.controls.systems.ICE at 2K.worse |
+| `dq-controls-systems-iceat2k-worse-ci` | [27.6, 40.8] | DEFERRED_QWEN_GLM.controls.systems.ICE at 2K.worse |
+| `dq-controls-systems-iceat2k-tie` | 36.7 | DEFERRED_QWEN_GLM.controls.systems.ICE at 2K.tie |
+| `dq-controls-systems-iceat2k-samereply` | 0 | DEFERRED_QWEN_GLM.controls.systems.ICE at 2K.same_reply |
+| `dq-controls-systems-iceat2k-net` | -5.1 | DEFERRED_QWEN_GLM.controls.systems.ICE at 2K.net |
+| `dq-controls-systems-iceat2k-net-ci` | [-15.8, 6.1] | DEFERRED_QWEN_GLM.controls.systems.ICE at 2K.net |
+| `dq-controls-systems-vectorsearchat2k-n` | 194 | DEFERRED_QWEN_GLM.controls.systems.vector search at 2K.n |
+| `dq-controls-systems-vectorsearchat2k-better` | 24.2 | DEFERRED_QWEN_GLM.controls.systems.vector search at 2K.better |
+| `dq-controls-systems-vectorsearchat2k-better-ci` | [18.6, 30.4] | DEFERRED_QWEN_GLM.controls.systems.vector search at 2K.better |
+| `dq-controls-systems-vectorsearchat2k-worse` | 32.0 | DEFERRED_QWEN_GLM.controls.systems.vector search at 2K.worse |
+| `dq-controls-systems-vectorsearchat2k-worse-ci` | [25.8, 38.7] | DEFERRED_QWEN_GLM.controls.systems.vector search at 2K.worse |
+| `dq-controls-systems-vectorsearchat2k-tie` | 43.8 | DEFERRED_QWEN_GLM.controls.systems.vector search at 2K.tie |
+| `dq-controls-systems-vectorsearchat2k-samereply` | 0 | DEFERRED_QWEN_GLM.controls.systems.vector search at 2K.same_reply |
+| `dq-controls-systems-vectorsearchat2k-net` | -7.7 | DEFERRED_QWEN_GLM.controls.systems.vector search at 2K.net |
+| `dq-controls-systems-vectorsearchat2k-net-ci` | [-18.6, 2.6] | DEFERRED_QWEN_GLM.controls.systems.vector search at 2K.net |
+| `dq-controls-paired-iceminusvectorsearch-n` | 193 | DEFERRED_QWEN_GLM.controls.paired.ICE minus vector search.n |
+| `dq-controls-paired-iceminusvectorsearch-worse` | -3.6 | DEFERRED_QWEN_GLM.controls.paired.ICE minus vector search.worse |
+| `dq-controls-paired-iceminusvectorsearch-net` | 9.3 | DEFERRED_QWEN_GLM.controls.paired.ICE minus vector search.net |
+| `dq-controls-paired-iceminusamem-n` | 194 | DEFERRED_QWEN_GLM.controls.paired.ICE minus A-Mem.n |
+| `dq-controls-paired-iceminusamem-worse` | -1.0 | DEFERRED_QWEN_GLM.controls.paired.ICE minus A-Mem.worse |
+| `dq-controls-paired-iceminusamem-net` | 2.6 | DEFERRED_QWEN_GLM.controls.paired.ICE minus A-Mem.net |
+| `dq-controls-paired-iceminusmem0-n` | 194 | DEFERRED_QWEN_GLM.controls.paired.ICE minus Mem0.n |
+| `dq-controls-paired-iceminusmem0-worse` | -5.1 | DEFERRED_QWEN_GLM.controls.paired.ICE minus Mem0.worse |
+| `dq-controls-paired-iceminusmem0-net` | 15.5 | DEFERRED_QWEN_GLM.controls.paired.ICE minus Mem0.net |
+| `dq-controls-paired-iceminusgraphiti-n` | 194 | DEFERRED_QWEN_GLM.controls.paired.ICE minus Graphiti.n |
+| `dq-controls-paired-iceminusgraphiti-worse` | -16.5 | DEFERRED_QWEN_GLM.controls.paired.ICE minus Graphiti.worse |
+| `dq-controls-paired-iceminusgraphiti-net` | 33.5 | DEFERRED_QWEN_GLM.controls.paired.ICE minus Graphiti.net |
+| `dq-controls-paired-iceat2kminusvectorsearchat2k-n` | 193 | DEFERRED_QWEN_GLM.controls.paired.ICE at 2K minus vector search at 2K.n |
+| `dq-controls-paired-iceat2kminusvectorsearchat2k-worse` | 2.1 | DEFERRED_QWEN_GLM.controls.paired.ICE at 2K minus vector search at 2K.worse |
+| `dq-controls-paired-iceat2kminusvectorsearchat2k-net` | 3.1 | DEFERRED_QWEN_GLM.controls.paired.ICE at 2K minus vector search at 2K.net |
+| `dq-controls-icefetched` | 152 | DEFERRED_QWEN_GLM.controls.ice_fetched |
+| `dq-controls-icecontrols` | 199 | DEFERRED_QWEN_GLM.controls.ice_controls |
 | `mj-glm-answers` | 183 | MINI_JUDGE_GLM.glm.all |
 | `mj-glm-verdicts` | 290 | MINI_JUDGE_GLM.glm.all |
 | `mj-glm-agree` | 92.1 | MINI_JUDGE_GLM.glm.all |
@@ -16275,6 +16445,82 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `mj-glm-minusmuse-diff` | -2.1 | MINI_JUDGE_GLM.glm.all |
 | `mj-glm-minusmuse-ci` | [-5.2, +0.7] | MINI_JUDGE_GLM.glm.all |
 | `mj-margin` | 5 | MINI_JUDGE_GLM.margin_points |
+| `c6-ice-n` | 195 | DEFERRED_QWEN_GLM.controls.systems.ICE |
+| `c6-ice-better` | 36.9 | DEFERRED_QWEN_GLM.controls.systems.ICE |
+| `c6-ice-better-ci` | [+30.3, +43.6] | DEFERRED_QWEN_GLM.controls.systems.ICE |
+| `c6-ice-worse` | 26.7 | DEFERRED_QWEN_GLM.controls.systems.ICE |
+| `c6-ice-worse-ci` | [+20.5, +32.8] | DEFERRED_QWEN_GLM.controls.systems.ICE |
+| `c6-ice-net` | +10.3 | DEFERRED_QWEN_GLM.controls.systems.ICE |
+| `c6-ice-net-ci` | [-1.0, +21.0] | DEFERRED_QWEN_GLM.controls.systems.ICE |
+| `c6-vectorsearch-n` | 196 | DEFERRED_QWEN_GLM.controls.systems.vector search |
+| `c6-vectorsearch-better` | 31.6 | DEFERRED_QWEN_GLM.controls.systems.vector search |
+| `c6-vectorsearch-better-ci` | [+25.0, +38.3] | DEFERRED_QWEN_GLM.controls.systems.vector search |
+| `c6-vectorsearch-worse` | 30.1 | DEFERRED_QWEN_GLM.controls.systems.vector search |
+| `c6-vectorsearch-worse-ci` | [+24.0, +36.7] | DEFERRED_QWEN_GLM.controls.systems.vector search |
+| `c6-vectorsearch-net` | +1.5 | DEFERRED_QWEN_GLM.controls.systems.vector search |
+| `c6-vectorsearch-net-ci` | [-9.7, +12.2] | DEFERRED_QWEN_GLM.controls.systems.vector search |
+| `c6-amem-n` | 197 | DEFERRED_QWEN_GLM.controls.systems.A-Mem |
+| `c6-amem-better` | 36.0 | DEFERRED_QWEN_GLM.controls.systems.A-Mem |
+| `c6-amem-better-ci` | [+29.4, +42.6] | DEFERRED_QWEN_GLM.controls.systems.A-Mem |
+| `c6-amem-worse` | 27.4 | DEFERRED_QWEN_GLM.controls.systems.A-Mem |
+| `c6-amem-worse-ci` | [+21.3, +34.0] | DEFERRED_QWEN_GLM.controls.systems.A-Mem |
+| `c6-amem-net` | +8.6 | DEFERRED_QWEN_GLM.controls.systems.A-Mem |
+| `c6-amem-net-ci` | [-2.5, +19.3] | DEFERRED_QWEN_GLM.controls.systems.A-Mem |
+| `c6-mem0-n` | 197 | DEFERRED_QWEN_GLM.controls.systems.Mem0 |
+| `c6-mem0-better` | 26.9 | DEFERRED_QWEN_GLM.controls.systems.Mem0 |
+| `c6-mem0-better-ci` | [+20.8, +33.0] | DEFERRED_QWEN_GLM.controls.systems.Mem0 |
+| `c6-mem0-worse` | 32.0 | DEFERRED_QWEN_GLM.controls.systems.Mem0 |
+| `c6-mem0-worse-ci` | [+25.4, +38.6] | DEFERRED_QWEN_GLM.controls.systems.Mem0 |
+| `c6-mem0-net` | -5.1 | DEFERRED_QWEN_GLM.controls.systems.Mem0 |
+| `c6-mem0-net-ci` | [-16.2, +5.6] | DEFERRED_QWEN_GLM.controls.systems.Mem0 |
+| `c6-graphiti-n` | 196 | DEFERRED_QWEN_GLM.controls.systems.Graphiti |
+| `c6-graphiti-better` | 20.4 | DEFERRED_QWEN_GLM.controls.systems.Graphiti |
+| `c6-graphiti-better-ci` | [+14.8, +26.0] | DEFERRED_QWEN_GLM.controls.systems.Graphiti |
+| `c6-graphiti-worse` | 42.9 | DEFERRED_QWEN_GLM.controls.systems.Graphiti |
+| `c6-graphiti-worse-ci` | [+36.2, +50.0] | DEFERRED_QWEN_GLM.controls.systems.Graphiti |
+| `c6-graphiti-net` | -22.4 | DEFERRED_QWEN_GLM.controls.systems.Graphiti |
+| `c6-graphiti-net-ci` | [-33.2, -11.7] | DEFERRED_QWEN_GLM.controls.systems.Graphiti |
+| `c6-iceat2k-n` | 196 | DEFERRED_QWEN_GLM.controls.systems.ICE at 2K |
+| `c6-iceat2k-better` | 29.1 | DEFERRED_QWEN_GLM.controls.systems.ICE at 2K |
+| `c6-iceat2k-better-ci` | [+23.0, +35.7] | DEFERRED_QWEN_GLM.controls.systems.ICE at 2K |
+| `c6-iceat2k-worse` | 34.2 | DEFERRED_QWEN_GLM.controls.systems.ICE at 2K |
+| `c6-iceat2k-worse-ci` | [+27.6, +40.8] | DEFERRED_QWEN_GLM.controls.systems.ICE at 2K |
+| `c6-iceat2k-net` | -5.1 | DEFERRED_QWEN_GLM.controls.systems.ICE at 2K |
+| `c6-iceat2k-net-ci` | [-15.8, +6.1] | DEFERRED_QWEN_GLM.controls.systems.ICE at 2K |
+| `c6-vectorsearchat2k-n` | 194 | DEFERRED_QWEN_GLM.controls.systems.vector search at 2K |
+| `c6-vectorsearchat2k-better` | 24.2 | DEFERRED_QWEN_GLM.controls.systems.vector search at 2K |
+| `c6-vectorsearchat2k-better-ci` | [+18.6, +30.4] | DEFERRED_QWEN_GLM.controls.systems.vector search at 2K |
+| `c6-vectorsearchat2k-worse` | 32.0 | DEFERRED_QWEN_GLM.controls.systems.vector search at 2K |
+| `c6-vectorsearchat2k-worse-ci` | [+25.8, +38.7] | DEFERRED_QWEN_GLM.controls.systems.vector search at 2K |
+| `c6-vectorsearchat2k-net` | -7.7 | DEFERRED_QWEN_GLM.controls.systems.vector search at 2K |
+| `c6-vectorsearchat2k-net-ci` | [-18.6, +2.6] | DEFERRED_QWEN_GLM.controls.systems.vector search at 2K |
+| `c6p-iceminusvectorsearch-n` | 193 | DEFERRED_QWEN_GLM.controls.paired.ICE minus vector search |
+| `c6p-iceminusvectorsearch-worse` | -3.6 | DEFERRED_QWEN_GLM.controls.paired.ICE minus vector search |
+| `c6p-iceminusvectorsearch-worse-ci` | [-11.4, +4.2] | DEFERRED_QWEN_GLM.controls.paired.ICE minus vector search |
+| `c6p-iceminusvectorsearch-net` | +9.3 | DEFERRED_QWEN_GLM.controls.paired.ICE minus vector search |
+| `c6p-iceminusvectorsearch-net-ci` | [-3.1, +21.8] | DEFERRED_QWEN_GLM.controls.paired.ICE minus vector search |
+| `c6p-iceminusamem-n` | 194 | DEFERRED_QWEN_GLM.controls.paired.ICE minus A-Mem |
+| `c6p-iceminusamem-worse` | -1.0 | DEFERRED_QWEN_GLM.controls.paired.ICE minus A-Mem |
+| `c6p-iceminusamem-worse-ci` | [-9.3, +7.2] | DEFERRED_QWEN_GLM.controls.paired.ICE minus A-Mem |
+| `c6p-iceminusamem-net` | +2.6 | DEFERRED_QWEN_GLM.controls.paired.ICE minus A-Mem |
+| `c6p-iceminusamem-net-ci` | [-10.8, +16.0] | DEFERRED_QWEN_GLM.controls.paired.ICE minus A-Mem |
+| `c6p-iceminusmem0-n` | 194 | DEFERRED_QWEN_GLM.controls.paired.ICE minus Mem0 |
+| `c6p-iceminusmem0-worse` | -5.1 | DEFERRED_QWEN_GLM.controls.paired.ICE minus Mem0 |
+| `c6p-iceminusmem0-worse-ci` | [-12.9, +2.6] | DEFERRED_QWEN_GLM.controls.paired.ICE minus Mem0 |
+| `c6p-iceminusmem0-net` | +15.5 | DEFERRED_QWEN_GLM.controls.paired.ICE minus Mem0 |
+| `c6p-iceminusmem0-net-ci` | [+3.1, +27.8] | DEFERRED_QWEN_GLM.controls.paired.ICE minus Mem0 |
+| `c6p-iceminusgraphiti-n` | 194 | DEFERRED_QWEN_GLM.controls.paired.ICE minus Graphiti |
+| `c6p-iceminusgraphiti-worse` | -16.5 | DEFERRED_QWEN_GLM.controls.paired.ICE minus Graphiti |
+| `c6p-iceminusgraphiti-worse-ci` | [-24.7, -8.2] | DEFERRED_QWEN_GLM.controls.paired.ICE minus Graphiti |
+| `c6p-iceminusgraphiti-net` | +33.5 | DEFERRED_QWEN_GLM.controls.paired.ICE minus Graphiti |
+| `c6p-iceminusgraphiti-net-ci` | [+20.6, +46.4] | DEFERRED_QWEN_GLM.controls.paired.ICE minus Graphiti |
+| `c6p-iceat2kminusvectorsearchat2k-n` | 193 | DEFERRED_QWEN_GLM.controls.paired.ICE at 2K minus vector search at 2K |
+| `c6p-iceat2kminusvectorsearchat2k-worse` | +2.1 | DEFERRED_QWEN_GLM.controls.paired.ICE at 2K minus vector search at 2K |
+| `c6p-iceat2kminusvectorsearchat2k-worse-ci` | [-6.7, +10.9] | DEFERRED_QWEN_GLM.controls.paired.ICE at 2K minus vector search at 2K |
+| `c6p-iceat2kminusvectorsearchat2k-net` | +3.1 | DEFERRED_QWEN_GLM.controls.paired.ICE at 2K minus vector search at 2K |
+| `c6p-iceat2kminusvectorsearchat2k-net-ci` | [-10.4, +16.6] | DEFERRED_QWEN_GLM.controls.paired.ICE at 2K minus vector search at 2K |
+| `c6-icefetched` | 152 | DEFERRED_QWEN_GLM.controls.ice_fetched |
+| `c6-icecontrols` | 199 | DEFERRED_QWEN_GLM.controls.ice_controls |
 | `cs-preal` | 12.2 | CLAIMS_SIDE.p_real |
 | `cs-vector-answers` | 531 | CLAIMS_SIDE.systems.vector |
 | `cs-vector-flagged` | 61.6 | CLAIMS_SIDE.systems.vector |

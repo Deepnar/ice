@@ -54,3 +54,37 @@
 25%     # design: the four points are 25, 50, 75 and 100% of a history (revision 38)
 50%     # design: the four points (revision 38)
 75%     # design: the four points (revision 38)
+# Appendix A (ICE as built): ICE's settings, every value checked against src/api/config.py on 2026-12-20 (all 38 match).
+0.0     # setting: memory_source_rescue_min_score
+0.05    # setting: decay_cold_threshold
+0.1     # setting: decay_archive_threshold; an intent weight in the RRF table
+0.15    # setting: decay_strengthen_amount
+0.25    # setting: retrieval_episodic_recency_boost
+0.3     # setting: decay_creative_floor
+0.30    # setting: codex_fact_strength_bonus
+0.4     # setting: ltm_prior_bias
+0.5     # setting: ltm_decision_threshold, ltm_bump_referential
+0.7     # setting: ltm_bump_creative; a memory system's documented default temperature (appendix, as run)
+0.75    # setting: context_input_fraction, confidence_fallback_threshold
+0.8     # setting: ltm_length_weight, ltm_bump_low_confidence; an intent weight
+0.80    # setting: codex_fact_candidate_cosine
+0.95    # setting: source_support_threshold, decay_daily_unaccessed
+0.98    # setting: decay_daily_accessed
+0.99    # setting: decay_daily_creative
+1.20    # setting: token_count_safety_margin; Qdrant version 1.20.0
+3.0     # setting: ltm_length_logit_cap, ltm_bump_timescope
+30.0    # setting: retrieval_episodic_recency_tau_days
+1%      # design: decay rates per day (settings above, as percentages)
+2%      # design: decay rates per day (settings above, as percentages)
+15%     # design: the recent-turns share past 200 turns (budget rule)
+30%     # design: the recent-turns share at first; the fallback search's share of the budget
+12,500  # design: the memory-budget schedule by turn
+19,500  # design: the memory-budget schedule by turn
+5.7     # arithmetic of the fetch rule: the p at which logit P = 0 with the length term at its cap
+45%     # arithmetic of the fetch rule: the trace question's p with the length term alone
+131,072 # a model's context window (Gemma 4 E4B), a configuration fact
+32,768  # Ollama's default context window, a configuration fact
+0.11    # a software version (Kuzu 0.11.3)
+0.31    # a software version (graphiti-core 0.31.2)
+0.32    # a software version (Ollama 0.32.13)
+2.2     # a software version (mem0ai 2.2.1)

@@ -1,0 +1,50 @@
+% The deferred set-up's detail tables (DEFERRED_QWEN_GLM). Hand-written; every number through \R{}.
+\section{The deferred set-up in full}\label{app:deferred}
+The six people answered by Qwen4 35B A3B (low reasoning) and judged right or wrong by GLM~5.3 Flash (low reasoning), the judge chosen on
+the human verdicts before it graded anything (\cref{sec:trust}). Every rate is per answer; intervals resample question families whole.
+These numbers are never set beside FINAL's except where a table pairs the two set-ups on the same questions.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lrrrrr@{}}	oprule
+Person & \OursCell ICE & Vector search & A-Mem & Mem0 & Graphiti\\\midrule
+STORY & \OursCell \R{dq-sixbyperson-story-ice} & \R{dq-sixbyperson-story-vectorsearch} & \R{dq-sixbyperson-story-amem} & \R{dq-sixbyperson-story-mem0} & \R{dq-sixbyperson-story-graphiti}\\
+NOVEL & \OursCell \R{dq-sixbyperson-novel-ice} & \R{dq-sixbyperson-novel-vectorsearch} & \R{dq-sixbyperson-novel-amem} & \R{dq-sixbyperson-novel-mem0} & \R{dq-sixbyperson-novel-graphiti}\\
+VIDEO & \OursCell \R{dq-sixbyperson-video-ice} & \R{dq-sixbyperson-video-vectorsearch} & \R{dq-sixbyperson-video-amem} & \R{dq-sixbyperson-video-mem0} & \R{dq-sixbyperson-video-graphiti}\\
+CIRCUIT & \OursCell \R{dq-sixbyperson-circuit-ice} & \R{dq-sixbyperson-circuit-vectorsearch} & \R{dq-sixbyperson-circuit-amem} & \R{dq-sixbyperson-circuit-mem0} & \R{dq-sixbyperson-circuit-graphiti}\\
+STUDENT & \OursCell \R{dq-sixbyperson-student-ice} & \R{dq-sixbyperson-student-vectorsearch} & \R{dq-sixbyperson-student-amem} & \R{dq-sixbyperson-student-mem0} & \R{dq-sixbyperson-student-graphiti}\\
+DEMAND & \OursCell \R{dq-sixbyperson-demand-ice} & \R{dq-sixbyperson-demand-vectorsearch} & \R{dq-sixbyperson-demand-amem} & \R{dq-sixbyperson-demand-mem0} & \R{dq-sixbyperson-demand-graphiti}\\
+\midrule All six & \OursCell \R{dq-six-ice-correct} & \R{dq-six-vectorsearch-correct} & \R{dq-six-amem-correct} & \R{dq-six-mem0-correct} & \R{dq-six-graphiti-correct}\\\bottomrule
+\end{tabular}
+\caption{\LSpec \textbf{Every memory, person by person} (\% correct, deferred set-up).}\label{tab:sixperson}
+\end{table}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Memory & 25\% & 50\% & 75\% & 100\%\\\midrule
+\OursRow ICE, FINAL set-up & \R{dq-fourpoints-icemusemuse-25} & \R{dq-fourpoints-icemusemuse-50} & \R{dq-fourpoints-icemusemuse-75} & \R{dq-fourpoints-icemusemuse-100}\\
+Vector search, FINAL set-up & \R{dq-fourpoints-vectorsearchmusemuse-25} & \R{dq-fourpoints-vectorsearchmusemuse-50} & \R{dq-fourpoints-vectorsearchmusemuse-75} & \R{dq-fourpoints-vectorsearchmusemuse-100}\\\addlinespace
+\OursRow ICE & \R{dq-fourpoints-iceqwen4glm-25} & \R{dq-fourpoints-iceqwen4glm-50} & \R{dq-fourpoints-iceqwen4glm-75} & \R{dq-fourpoints-iceqwen4glm-100}\\
+Vector search & \R{dq-fourpoints-vectorsearchqwen4glm-25} & \R{dq-fourpoints-vectorsearchqwen4glm-50} & \R{dq-fourpoints-vectorsearchqwen4glm-75} & \R{dq-fourpoints-vectorsearchqwen4glm-100}\\
+A-Mem & \R{dq-fourpoints-amemqwen4glm-25} & \R{dq-fourpoints-amemqwen4glm-50} & \R{dq-fourpoints-amemqwen4glm-75} & \R{dq-fourpoints-amemqwen4glm-100}\\
+Mem0 & \R{dq-fourpoints-mem0qwen4glm-25} & \R{dq-fourpoints-mem0qwen4glm-50} & \R{dq-fourpoints-mem0qwen4glm-75} & \R{dq-fourpoints-mem0qwen4glm-100}\\
+Graphiti & \R{dq-fourpoints-graphitiqwen4glm-25} & \R{dq-fourpoints-graphitiqwen4glm-50} & \R{dq-fourpoints-graphitiqwen4glm-75} & \R{dq-fourpoints-graphitiqwen4glm-100}\\
+\OursRow ICE at 2K & \R{dq-fourpoints-iceat2kqwen4glm-25} & \R{dq-fourpoints-iceat2kqwen4glm-50} & \R{dq-fourpoints-iceat2kqwen4glm-75} & \R{dq-fourpoints-iceat2kqwen4glm-100}\\
+Vector search at 2K & \R{dq-fourpoints-vectorsearchat2kqwen4glm-25} & \R{dq-fourpoints-vectorsearchat2kqwen4glm-50} & \R{dq-fourpoints-vectorsearchat2kqwen4glm-75} & \R{dq-fourpoints-vectorsearchat2kqwen4glm-100}\\
+No memory & \R{dq-fourpoints-nomemoryrecentturnsonlyqwen4glm-25} & \R{dq-fourpoints-nomemoryrecentturnsonlyqwen4glm-50} & \R{dq-fourpoints-nomemoryrecentturnsonlyqwen4glm-75} & \R{dq-fourpoints-nomemoryrecentturnsonlyqwen4glm-100}\\
+\bottomrule\end{tabular}
+\caption{\LSpec \textbf{The six people at the four points} (\% correct; deferred set-up unless marked). Questions per point: \R{dq-fourpoints-iceqwen4glm-25-n}, \R{dq-fourpoints-iceqwen4glm-50-n}, \R{dq-fourpoints-iceqwen4glm-75-n} and \R{dq-fourpoints-iceqwen4glm-100-n} for ICE.}\label{tab:sixpoints}
+\end{table}
+
+\begin{table}[H]\centering\small
+\Fit{\begin{tabular}{@{}lrllr@{}}\toprule
+Memory & Prompts & Better with memory (\%) & Worse with memory (\%) & Net\\\midrule
+\OursRow ICE & \R{c6-ice-n} & \R{c6-ice-better} \R{c6-ice-better-ci} & \R{c6-ice-worse} \R{c6-ice-worse-ci} & \R{c6-ice-net} \R{c6-ice-net-ci}\\
+Vector search & \R{c6-vectorsearch-n} & \R{c6-vectorsearch-better} \R{c6-vectorsearch-better-ci} & \R{c6-vectorsearch-worse} \R{c6-vectorsearch-worse-ci} & \R{c6-vectorsearch-net} \R{c6-vectorsearch-net-ci}\\
+A-Mem & \R{c6-amem-n} & \R{c6-amem-better} \R{c6-amem-better-ci} & \R{c6-amem-worse} \R{c6-amem-worse-ci} & \R{c6-amem-net} \R{c6-amem-net-ci}\\
+Mem0 & \R{c6-mem0-n} & \R{c6-mem0-better} \R{c6-mem0-better-ci} & \R{c6-mem0-worse} \R{c6-mem0-worse-ci} & \R{c6-mem0-net} \R{c6-mem0-net-ci}\\
+Graphiti & \R{c6-graphiti-n} & \R{c6-graphiti-better} \R{c6-graphiti-better-ci} & \R{c6-graphiti-worse} \R{c6-graphiti-worse-ci} & \R{c6-graphiti-net} \R{c6-graphiti-net-ci}\\
+\OursRow ICE at 2K & \R{c6-iceat2k-n} & \R{c6-iceat2k-better} \R{c6-iceat2k-better-ci} & \R{c6-iceat2k-worse} \R{c6-iceat2k-worse-ci} & \R{c6-iceat2k-net} \R{c6-iceat2k-net-ci}\\
+Vector search at 2K & \R{c6-vectorsearchat2k-n} & \R{c6-vectorsearchat2k-better} \R{c6-vectorsearchat2k-better-ci} & \R{c6-vectorsearchat2k-worse} \R{c6-vectorsearchat2k-worse-ci} & \R{c6-vectorsearchat2k-net} \R{c6-vectorsearchat2k-net-ci}\\
+\bottomrule\end{tabular}}
+\caption{\LSpec \textbf{Prompts that need no memory, the six people} (deferred set-up). Each reply against the reply with recent turns only, blind, in both orders; a verdict counts when both agree. Net: better minus worse, in points.}\label{tab:sixcontrols}
+\end{table}

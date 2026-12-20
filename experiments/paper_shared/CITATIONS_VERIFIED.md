@@ -132,3 +132,8 @@ Values as printed; "summary" marks a value the reader did not see verbatim.
 - `wu2026backtobasics` 2604.11628 v1 (13 Apr 2026, no venue): Wu, Chen, Huang, Chen, Liu, Wang, Zhou, Liang. Table 2 LoCoMo (gpt-4o-mini J): plain Contriever top-3 40.33; A-Mem 40.81; HippoRAG 2 45.62; their turn retrieval + filter 48.84 at 1,403 tokens.
 - `huang2026harness` 2608.15008 v2 (NeurIPS 2026 Evaluations and Datasets): 11 memory substrates, fixed harness, three backbones; "no single substrate consistently dominates" (abstract). LoCoMo values summary only.
 - `liu2026evalmem` 2609.22231 v2 (EMNLP 2026 Findings): Table 2, LoCoMo with gpt-4o-mini, 1,986 questions: encoding 7.7, retrieval 22.1, generation 6.5 % of all questions (multi-label), accuracy 68.1.
+
+### Added for the single paper (arXiv abstract pages, read 2026-12-20)
+- `zhang2025qwen3embedding` 2506.05176 (v1 5 Jun 2025): "Qwen3 Embedding: Advancing Text Embedding and Reranking Through Foundation Models", 12 authors (Zhang, Li, Long, Zhang, Lin, Yang, Xie, Yang, Liu, Lin, Huang, Zhou); 0.6B/4B/8B embedding and reranking models. ICE's encoder and reranker.
+- `nogueira2019passage` 1901.04085 (v1 13 Jan 2019): "Passage Re-ranking with BERT", Nogueira and Cho; a cross-encoder reranker over retrieved passages, state of the art on MS MARCO and TREC-CAR.
+- Paper 1's bibliography (`experiments/paper/arxiv/ICE_references.bib`, cited in the published arXiv paper 2609.16730) supplies `robertson2009bm25`, `cormack2009rrf`, `karpukhin2020dpr`, `lewis2020rag`, `park2023generative`, `asai2024selfrag`, `yan2024crag`: standard sources for BM25, RRF, dense retrieval, RAG, the generative agents' memory stream (recency, importance, relevance), retrieving on demand (Self-RAG) and grading what was retrieved (CRAG).
