@@ -24,11 +24,16 @@ against the results files before a sentence is strengthened.
 > even if no question asks for it. Read this PDF and the results list beside it (the title of every result table the project produced, what
 > it measures and the conclusion it supports; no numbers).
 >
-> **Calibrate before you criticise.** Before calling a sample small, a set-up unusual or a choice a flaw, state what the published
-> memory papers and benchmarks this paper cites actually use (how many conversations, people, questions, models) and judge this paper
-> against that, not against an ideal no paper in the field meets. Choices the paper states as deliberate design (for example, every
-> memory system writing with the same small local model) are judged as choices: say what each costs and whether the paper says so,
-> not merely that it exists. Separate what is wrong from what is a stated limit.
+> **Calibrate before you criticise: strict, at the level of what gets accepted.** Review this as it would be reviewed at the venues it
+> is aimed at: TMLR, JMLR, NeurIPS (main track and Datasets and Benchmarks), ICML, ICLR, ACL/EMNLP, and their good workshops. Be as strict
+> as those venues are, and no stricter than they were with the papers they accepted in this area. Before calling a sample small, a set-up
+> unusual or a choice a flaw, state what the accepted papers this one cites actually used: memory systems (Mem0, A-Mem, Zep/Graphiti and
+> the like), memory benchmarks (LoCoMo, LongMemEval, BEAM, MemoryAgentBench), and evaluation and audit papers (on judges, prompts, keys
+> and what a score depends on). Give their numbers of conversations, people, questions, models and judges, and set this paper beside
+> them. Choices the paper states as deliberate design (for example, every memory system writing with the same small local model) are
+> judged as choices: say what each costs and whether the paper says so, not merely that it exists. Separate what is wrong from what is
+> a stated limit. Where this paper is as strong as or stronger than accepted work but does not read that way, say so, and give the
+> change of framing that would make it read that way. Read the paper whole before judging any part of it.
 >
 > List:
 >
@@ -54,6 +59,10 @@ against the results files before a sentence is strengthened.
 >     the appendix too: which are needed, which are big for what they show, and which repeat another. List what to remove, merge or shrink,
 >     ranked by pages saved against what the reader loses, so that it becomes somewhat shorter, not drastically: no result the conclusions
 >     rest on is lost. For each: the item, its size, why it can go, and where (if anywhere) its one-line result should remain;
+> 11c. **how the histories were chosen.** The appendix (B, "The six people" and the synthetic suite's construction) says how the six
+>     public histories were selected and built and how the synthetic ones were planned. Is that enough for a reader to trust that the
+>     six were not picked to favour any memory? Should more of it be in the main text, and which sentences? Would a reviewer at the venues
+>     above ask for anything about the selection that is not there?
 > 12. **What is undersold?** Go through every table and figure, the appendices too, and list each large, real difference the text does not
 >     say, says only in passing, or leaves in an appendix. For each: the table, the two numbers, the interval or n, whether it is firm, why
 >     it matters, and the sentence you would write. Include differences that go against the authors' own system. A result goes here only if

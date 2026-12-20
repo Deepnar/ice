@@ -82,6 +82,9 @@ for a, b in (("; in the tests that happened once in some 4,900 reads.}", ".}"),
     t = t.replace(a, b)
 
 FIXES = [
+ ("A rule allowed a weak history to be replaced before any answer; it was not used. ", ""),
+ ("A seventh person was dropped because their 800K tokens covered three days.",
+  "Each was matched to the kind and density of one of the author's histories (two invented worlds like FICTION and WORLD, two technical builds like PLANNING, a student's mixed project like PURCHASE, a company's analysis like SOFTWARE), and homework and one-off requests were left out. Before the choice was final, every message was compared in 48-character pieces with the classifier's training rows, LoCoMo, LongMemEval, BEAM, the synthetic suite and the author's histories; only error messages and stock phrases matched. A seventh person was dropped because their 800K tokens covered three days. Two spares were named in advance to replace a history whose changes or questions proved weak; neither was needed."),
  ("Answering, every condition & Muse Spark 1.2 & \\texttt{muse-spark-1.2-contributor}, temperature 0, output cap 16{,}000 tokens\\\\\nJudge of record & Muse Spark 1.3 & \\texttt{muse-spark-1.3-contributor}, temperature 0\\\\",
   "Answering, Muse set-up (every history) & Muse Spark 1.2 & \\texttt{muse-spark-1.2-contributor}, temperature 0, output cap 16{,}000 tokens\\\\\nJudge, Muse set-up & Muse Spark 1.3 & \\texttt{muse-spark-1.3-contributor}, temperature 0\\\\\nAnswering, Qwen set-up (six people) & Qwen4 35B A3B & \\texttt{qwen/qwen4-35b-a3b} on OpenRouter, reasoning effort low, output cap 16{,}000 tokens\\\\\nJudge, Qwen set-up & GLM 5.3 Flash & \\texttt{z-ai/glm-5.3-flash} on OpenRouter, reasoning effort low, right or wrong only\\\\"),
  ("Local answering model, all 19 histories (\\cref{sec:trust}) & Qwen3.6 35B-A3B & about 4 bits, thinking off, temperature 0\\\\",
