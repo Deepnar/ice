@@ -27,21 +27,21 @@ Paired, % correct, same asks:
 
 | difference | asks | points | 95% CI | McNemar p | only a right / only b right | lowest person | highest person |
 |---|---|---|---|---|---|---|---|
-| ICE − vector search | 1387 | +12.7 | [+8.8, +16.7] | 0.0 | 275/99 | 1.5 | 27.4 |
-| ICE − A-Mem | 1388 | +17.6 | [+13.7, +21.7] | 0.0 | 328/83 | 12.1 | 27.4 |
-| ICE − Mem0 | 1387 | +29.4 | [+24.9, +34.0] | 0.0 | 474/66 | 16.8 | 36.8 |
-| ICE − Graphiti | 1387 | +44.0 | [+39.3, +48.5] | 0.0 | 656/46 | 39.4 | 52.0 |
-| A-Mem − vector search | 1389 | -5.0 | [-9.1, -0.9] | 0.0002 | 132/201 | -11.8 | 7.1 |
-| vector search − Mem0 | 1388 | +16.7 | [+12.4, +21.1] | 0.0 | 325/93 | 9.4 | 22.4 |
+| ICE − vector search | 1387 | +12.7 | [+8.8, +16.7] | 2.8e-20 | 275/99 | 1.5 | 27.4 |
+| ICE − A-Mem | 1388 | +17.6 | [+13.7, +21.7] | 1.6e-35 | 328/83 | 12.1 | 27.4 |
+| ICE − Mem0 | 1387 | +29.4 | [+24.9, +34.0] | 4.1e-77 | 474/66 | 16.8 | 36.8 |
+| ICE − Graphiti | 1387 | +44.0 | [+39.3, +48.5] | 3.5e-139 | 656/46 | 39.4 | 52.0 |
+| A-Mem − vector search | 1389 | -5.0 | [-9.1, -0.9] | 0.00019 | 132/201 | -11.8 | 7.1 |
+| vector search − Mem0 | 1388 | +16.7 | [+12.4, +21.1] | 3.2e-31 | 325/93 | 9.4 | 22.4 |
 
 ## 2. Same asks, FINAL's set-up (Muse reader, Muse judge) against this one
 
 |  | asks | Muse / Muse | Qwen4 / GLM | same verdict % / per person |
 |---|---|---|---|---|
-| ICE | 1385 | 61.2 [56.9, 65.3] | 60.1 [55.8, 64.2] | 81.4 |
-| vector search | 1387 | 50.7 [46.1, 55.3] | 47.4 [43.0, 52.0] | 85.2 |
-| ICE − vector, Muse / Muse | 1382 | +10.3 [+6.1, +14.4] | p 0.0 | STORY +21.6 NOVEL +4.9 VIDEO +9.9 CIRCUIT -0.4 STUDENT +14.6 DEMAND +12.7 |
-| ICE − vector, Qwen4 / GLM | 1382 | +12.5 [+8.7, +16.5] | p 0.0 | STORY +27.3 NOVEL +6.5 VIDEO +14.8 CIRCUIT +1.5 STUDENT +15.7 DEMAND +10.3 |
+| ICE | 1385 | 61.2 [56.8, 65.3] | 60.1 [56.0, 64.3] | 81.4 |
+| vector search | 1387 | 50.7 [46.0, 55.3] | 47.4 [43.0, 51.8] | 85.2 |
+| ICE − vector, Muse / Muse | 1382 | +10.3 [+6.1, +14.4] | p 1.3e-13 | STORY +21.6 NOVEL +4.9 VIDEO +9.9 CIRCUIT -0.4 STUDENT +14.6 DEMAND +12.7 |
+| ICE − vector, Qwen4 / GLM | 1382 | +12.5 [+8.7, +16.5] | p 8.9e-20 | STORY +27.3 NOVEL +6.5 VIDEO +14.8 CIRCUIT +1.5 STUDENT +15.7 DEMAND +10.3 |
 
 ## 3. Four points of the history (the re-asks at 25/50/75/100%)
 
@@ -78,22 +78,22 @@ Each part's step, paired, % correct:
 
 | what it measures | difference | asks | points | 95% CI | McNemar p | only first right / only second | same prompt |
 |---|---|---|---|---|---|---|---|
-| the reranker, on meaning search alone | meaning search, reranked − meaning search, not reranked | 379 | +20.6 | [+15.6, +25.6] | 0.0 | 92/14 | 1 |
+| the reranker, on meaning search alone | meaning search, reranked − meaning search, not reranked | 379 | +20.6 | [+15.6, +25.6] | 3.1e-15 | 92/14 | 1 |
 | keywords, without the reranker | meaning + keywords, not reranked − meaning search, not reranked | 380 | +5.3 | [+1.8, +8.9] | 0.0055 | 34/14 | 71 |
-| the reranker, on meaning + keywords | small version (meaning + keywords + reranker) − meaning + keywords, not reranked | 379 | +19.0 | [+14.0, +24.3] | 0.0 | 93/21 | 0 |
-| keywords, with the reranker | small version (meaning + keywords + reranker) − meaning search, reranked | 379 | +3.7 | [+0.8, +6.6] | 0.0201 | 23/9 | 216 |
-| facts (codex) added | small + facts (codex) − small version (meaning + keywords + reranker) | 378 | +1.3 | [-2.6, +5.3] | 0.6029 | 32/27 | 0 |
-| fetch decision added | small + fetch decision − small version (meaning + keywords + reranker) | 379 | +0.0 | [+0.0, +0.0] | 1.0 | 0/0 | 379 |
-| time search added | small + time search − small version (meaning + keywords + reranker) | 379 | +0.0 | [+0.0, +0.0] | 1.0 | 0/0 | 377 |
-| standing notes and merges added | small + standing notes and merges − small version (meaning + keywords + reranker) | 379 | +0.0 | [-2.9, +3.2] | 1.0 | 17/17 | 0 |
+| the reranker, on meaning + keywords | small version (meaning + keywords + reranker) − meaning + keywords, not reranked | 379 | +19.0 | [+14.0, +24.3] | 5.3e-12 | 93/21 | 0 |
+| keywords, with the reranker | small version (meaning + keywords + reranker) − meaning search, reranked | 379 | +3.7 | [+0.8, +6.6] | 0.02 | 23/9 | 216 |
+| facts (codex) added | small + facts (codex) − small version (meaning + keywords + reranker) | 378 | +1.3 | [-2.6, +5.3] | 0.6 | 32/27 | 0 |
+| fetch decision added | small + fetch decision − small version (meaning + keywords + reranker) | 379 | +0.0 | [+0.0, +0.0] | 1 | 0/0 | 379 |
+| time search added | small + time search − small version (meaning + keywords + reranker) | 379 | +0.0 | [+0.0, +0.0] | 1 | 0/0 | 377 |
+| standing notes and merges added | small + standing notes and merges − small version (meaning + keywords + reranker) | 379 | +0.0 | [-2.9, +3.2] | 1 | 17/17 | 0 |
 | everything added | small + everything − small version (meaning + keywords + reranker) | 379 | +3.7 | [-0.5, +7.9] | 0.098 | 38/24 | 0 |
-| ICE as shipped against small + everything (should be ~0) | ICE as shipped − small + everything | 380 | -2.6 | [-5.8, +0.5] | 0.1433 | 14/24 | 124 |
-| everything ICE ships, beyond the small version | ICE as shipped − small version (meaning + keywords + reranker) | 379 | +1.1 | [-3.4, +5.5] | 0.7239 | 38/34 | 0 |
-| what 2K costs ICE | ICE at 2K − ICE as shipped (full budget, section 1) | 380 | -15.0 | [-20.0, -10.0] | 0.0 | 23/80 | 1 |
-| ICE at 2K against vector at full budget | ICE at 2K − vector search (section 1) | 380 | -0.5 | [-5.8, +5.0] | 0.9241 | 54/56 | 0 |
-| ICE at 2K against A-Mem (~17,735 prompt tokens) | ICE at 2K − A-Mem (section 1) | 380 | +4.5 | [-0.5, +9.7] | 0.1038 | 57/40 | 0 |
-| ICE at 2K against Mem0 (~3,460 prompt tokens) | ICE at 2K − Mem0 (section 1) | 380 | +16.8 | [+11.6, +22.1] | 0.0 | 89/25 | 0 |
-| ICE at 2K against Graphiti (~3,263 prompt tokens) | ICE at 2K − Graphiti (section 1) | 380 | +31.1 | [+26.1, +36.3] | 0.0 | 128/10 | 0 |
+| ICE as shipped against small + everything (should be ~0) | ICE as shipped − small + everything | 380 | -2.6 | [-5.8, +0.5] | 0.14 | 14/24 | 124 |
+| everything ICE ships, beyond the small version | ICE as shipped − small version (meaning + keywords + reranker) | 379 | +1.1 | [-3.4, +5.5] | 0.72 | 38/34 | 0 |
+| what 2K costs ICE | ICE at 2K − ICE as shipped (full budget, section 1) | 380 | -15.0 | [-20.0, -10.0] | 1.5e-08 | 23/80 | 1 |
+| ICE at 2K against vector at full budget | ICE at 2K − vector search (section 1) | 380 | -0.5 | [-5.8, +5.0] | 0.92 | 54/56 | 0 |
+| ICE at 2K against A-Mem (~17,735 prompt tokens) | ICE at 2K − A-Mem (section 1) | 380 | +4.5 | [-0.5, +9.7] | 0.1 | 57/40 | 0 |
+| ICE at 2K against Mem0 (~3,460 prompt tokens) | ICE at 2K − Mem0 (section 1) | 380 | +16.8 | [+11.6, +22.1] | 1.3e-09 | 89/25 | 0 |
+| ICE at 2K against Graphiti (~3,263 prompt tokens) | ICE at 2K − Graphiti (section 1) | 380 | +31.1 | [+26.1, +36.3] | 3.1e-27 | 128/10 | 0 |
 
 ## 5. S9: ICE without its reranker, the lost rescue put back (memory always fetched)
 
@@ -101,9 +101,9 @@ Whole ICE 82.7% [77.5, 87.4], fixed row 82.6% [77.5, 87.3]; ungraded {'loo_reran
 
 |  | asks | fixed − whole | 95% CI | McNemar p |
 |---|---|---|---|---|
-| all asks | 270 | +0.0 | [-4.0, +3.9] | 1.0 |
-| the 27 asks read again | 27 | +0.0 | [-11.1, +11.1] | 1.0 |
-| the rest (reranker off, same read as before) | 243 | +0.0 | [-4.2, +4.3] | 1.0 |
+| all asks | 270 | +0.0 | [-4.0, +3.9] | 1 |
+| the 27 asks read again | 27 | +0.0 | [-11.1, +11.1] | 1 |
+| the rest (reranker off, same read as before) | 243 | +0.0 | [-4.2, +4.3] | 1 |
 | FINAL, Muse: reranker off WITH the lost rescue, all | 270 | -8.2 | [-12.5, -4.4] | 0.0003 |
 | FINAL, Muse: the asks that still got memory | 249 | -2.0 | [-5.3, +0.8] | 0.2998 |
 
@@ -126,23 +126,23 @@ Paired, % correct, same asks:
 
 | difference | asks | points | 95% CI | McNemar p | only first right / only second | lowest person | highest person |
 |---|---|---|---|---|---|---|---|
-| ICE at 2K − vector search at 2K | 1366 | +17.4 | [+13.5, +21.5] | 0.0 | 315/77 | 12.2 | 23.9 |
-| ICE, full budget − vector search, full budget | 1387 | +12.7 | [+8.8, +16.7] | 0.0 | 275/99 | 1.5 | 27.4 |
-| ICE at 2K − ICE, full budget | 1371 | -10.8 | [-14.3, -7.4] | 0.0 | 88/236 | -17.2 | -1.1 |
-| vector search at 2K − vector search, full budget | 1377 | -15.6 | [-19.3, -12.0] | 0.0 | 51/266 | -22.7 | -2.6 |
-| ICE at 2K − A-Mem | 1373 | +7.0 | [+2.8, +11.1] | 0.0 | 232/136 | 1.0 | 15.0 |
-| ICE at 2K − Mem0 | 1372 | +18.7 | [+14.4, +23.0] | 0.0 | 345/89 | 10.0 | 27.7 |
-| ICE at 2K − Graphiti | 1372 | +33.4 | [+28.9, +37.9] | 0.0 | 512/54 | 23.3 | 42.0 |
-| vector search at 2K − A-Mem | 1378 | -10.7 | [-14.5, -6.9] | 0.0 | 74/222 | -13.2 | -4.5 |
-| vector search at 2K − Mem0 | 1377 | +1.1 | [-2.9, +5.2] | 0.436 | 169/154 | -6.9 | 6.7 |
-| vector search at 2K − Graphiti | 1377 | +15.7 | [+11.5, +20.0] | 0.0 | 289/73 | 6.9 | 20.2 |
-| ICE, full budget − no memory (recent turns only) | 1368 | +49.0 | [+44.4, +53.7] | 0.0 | 708/37 | 43.0 | 55.8 |
-| vector search, full budget − no memory (recent turns only) | 1369 | +35.9 | [+31.2, +40.6] | 0.0 | 523/32 | 20.5 | 48.8 |
-| ICE at 2K − no memory (recent turns only) | 1355 | +38.1 | [+33.4, +42.9] | 0.0 | 555/38 | 28.4 | 54.3 |
-| vector search at 2K − no memory (recent turns only) | 1361 | +20.5 | [+16.4, +24.7] | 0.0 | 310/31 | 15.3 | 30.2 |
-| A-Mem − no memory (recent turns only) | 1370 | +31.0 | [+26.2, +35.8] | 0.0 | 456/31 | 25.8 | 43.4 |
-| Mem0 − no memory (recent turns only) | 1369 | +19.4 | [+15.4, +23.4] | 0.0 | 293/28 | 11.0 | 27.5 |
-| Graphiti − no memory (recent turns only) | 1369 | +4.5 | [+2.4, +6.8] | 0.0 | 96/34 | 1.1 | 11.6 |
+| ICE at 2K − vector search at 2K | 1366 | +17.4 | [+13.5, +21.5] | 2.9e-35 | 315/77 | 12.2 | 23.9 |
+| ICE, full budget − vector search, full budget | 1387 | +12.7 | [+8.8, +16.7] | 2.8e-20 | 275/99 | 1.5 | 27.4 |
+| ICE at 2K − ICE, full budget | 1371 | -10.8 | [-14.3, -7.4] | 9.1e-17 | 88/236 | -17.2 | -1.1 |
+| vector search at 2K − vector search, full budget | 1377 | -15.6 | [-19.3, -12.0] | 3e-36 | 51/266 | -22.7 | -2.6 |
+| ICE at 2K − A-Mem | 1373 | +7.0 | [+2.8, +11.1] | 6.4e-07 | 232/136 | 1.0 | 15.0 |
+| ICE at 2K − Mem0 | 1372 | +18.7 | [+14.4, +23.0] | 1.2e-36 | 345/89 | 10.0 | 27.7 |
+| ICE at 2K − Graphiti | 1372 | +33.4 | [+28.9, +37.9] | 1.3e-94 | 512/54 | 23.3 | 42.0 |
+| vector search at 2K − A-Mem | 1378 | -10.7 | [-14.5, -6.9] | 2.4e-18 | 74/222 | -13.2 | -4.5 |
+| vector search at 2K − Mem0 | 1377 | +1.1 | [-2.9, +5.2] | 0.44 | 169/154 | -6.9 | 6.7 |
+| vector search at 2K − Graphiti | 1377 | +15.7 | [+11.5, +20.0] | 1.6e-31 | 289/73 | 6.9 | 20.2 |
+| ICE, full budget − no memory (recent turns only) | 1368 | +49.0 | [+44.4, +53.7] | 6.2e-162 | 708/37 | 43.0 | 55.8 |
+| vector search, full budget − no memory (recent turns only) | 1369 | +35.9 | [+31.2, +40.6] | 1.8e-115 | 523/32 | 20.5 | 48.8 |
+| ICE at 2K − no memory (recent turns only) | 1355 | +38.1 | [+33.4, +42.9] | 9e-119 | 555/38 | 28.4 | 54.3 |
+| vector search at 2K − no memory (recent turns only) | 1361 | +20.5 | [+16.4, +24.7] | 4.8e-59 | 310/31 | 15.3 | 30.2 |
+| A-Mem − no memory (recent turns only) | 1370 | +31.0 | [+26.2, +35.8] | 5.1e-98 | 456/31 | 25.8 | 43.4 |
+| Mem0 − no memory (recent turns only) | 1369 | +19.4 | [+15.4, +23.4] | 7.7e-57 | 293/28 | 11.0 | 27.5 |
+| Graphiti − no memory (recent turns only) | 1369 | +4.5 | [+2.4, +6.8] | 4.9e-08 | 96/34 | 1.1 | 11.6 |
 
 At the four points (section 3's asks), % correct:
 

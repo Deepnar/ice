@@ -1,6 +1,6 @@
 # Papers 2 and 3 — every number (generated; do not edit)
 
-From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit `0d25592`, v3). In the papers: `\R{key}`.
+From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit `fa8b1d58`, v3). In the papers: `\R{key}`.
 
 | key | value | source |
 |---|---|---|
@@ -15358,6 +15358,923 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `sg-withmemory-asks` | 249 | S9_GATE.with_memory.asks |
 | `sg-withmemory-questions` | 187 | S9_GATE.with_memory.questions |
 | `sg-withmemory-p` | 0.3 | S9_GATE.with_memory.p |
+| `dq-six-ice-correct` | 60.1 | DEFERRED_QWEN_GLM.six.ICE.correct |
+| `dq-six-ice-correct-ci` | [55.9, 64.2] | DEFERRED_QWEN_GLM.six.ICE.correct |
+| `dq-six-ice-correct-n` | 1,388 | DEFERRED_QWEN_GLM.six.ICE.correct.n |
+| `dq-six-ice-credited` | 79.7 | DEFERRED_QWEN_GLM.six.ICE.credited |
+| `dq-six-ice-credited-ci` | [76.4, 82.8] | DEFERRED_QWEN_GLM.six.ICE.credited |
+| `dq-six-ice-credited-n` | 1,388 | DEFERRED_QWEN_GLM.six.ICE.credited.n |
+| `dq-six-ice-tokens` | 31,548 | DEFERRED_QWEN_GLM.six.ICE.tokens |
+| `dq-six-ice-ungraded` | 2 | DEFERRED_QWEN_GLM.six.ICE.ungraded |
+| `dq-six-ice-ungradedshare` | 0.1 | DEFERRED_QWEN_GLM.six.ICE.ungraded_share |
+| `dq-six-vectorsearch-correct` | 47.4 | DEFERRED_QWEN_GLM.six.vector search.correct |
+| `dq-six-vectorsearch-correct-ci` | [42.8, 51.9] | DEFERRED_QWEN_GLM.six.vector search.correct |
+| `dq-six-vectorsearch-correct-n` | 1,389 | DEFERRED_QWEN_GLM.six.vector search.correct.n |
+| `dq-six-vectorsearch-credited` | 65.8 | DEFERRED_QWEN_GLM.six.vector search.credited |
+| `dq-six-vectorsearch-credited-ci` | [61.7, 70.0] | DEFERRED_QWEN_GLM.six.vector search.credited |
+| `dq-six-vectorsearch-credited-n` | 1,389 | DEFERRED_QWEN_GLM.six.vector search.credited.n |
+| `dq-six-vectorsearch-tokens` | 32,504 | DEFERRED_QWEN_GLM.six.vector search.tokens |
+| `dq-six-vectorsearch-ungraded` | 1 | DEFERRED_QWEN_GLM.six.vector search.ungraded |
+| `dq-six-vectorsearch-ungradedshare` | 0.1 | DEFERRED_QWEN_GLM.six.vector search.ungraded_share |
+| `dq-six-amem-correct` | 42.4 | DEFERRED_QWEN_GLM.six.A-Mem.correct |
+| `dq-six-amem-correct-ci` | [37.7, 47.1] | DEFERRED_QWEN_GLM.six.A-Mem.correct |
+| `dq-six-amem-correct-n` | 1,390 | DEFERRED_QWEN_GLM.six.A-Mem.correct.n |
+| `dq-six-amem-credited` | 60.7 | DEFERRED_QWEN_GLM.six.A-Mem.credited |
+| `dq-six-amem-credited-ci` | [56.3, 65.0] | DEFERRED_QWEN_GLM.six.A-Mem.credited |
+| `dq-six-amem-credited-n` | 1,390 | DEFERRED_QWEN_GLM.six.A-Mem.credited.n |
+| `dq-six-amem-tokens` | 17,735 | DEFERRED_QWEN_GLM.six.A-Mem.tokens |
+| `dq-six-amem-ungraded` | 0 | DEFERRED_QWEN_GLM.six.A-Mem.ungraded |
+| `dq-six-amem-ungradedshare` | 0.0 | DEFERRED_QWEN_GLM.six.A-Mem.ungraded_share |
+| `dq-six-mem0-correct` | 30.7 | DEFERRED_QWEN_GLM.six.Mem0.correct |
+| `dq-six-mem0-correct-ci` | [26.5, 34.9] | DEFERRED_QWEN_GLM.six.Mem0.correct |
+| `dq-six-mem0-correct-n` | 1,389 | DEFERRED_QWEN_GLM.six.Mem0.correct.n |
+| `dq-six-mem0-credited` | 54.5 | DEFERRED_QWEN_GLM.six.Mem0.credited |
+| `dq-six-mem0-credited-ci` | [50.0, 59.1] | DEFERRED_QWEN_GLM.six.Mem0.credited |
+| `dq-six-mem0-credited-n` | 1,389 | DEFERRED_QWEN_GLM.six.Mem0.credited.n |
+| `dq-six-mem0-tokens` | 3,460 | DEFERRED_QWEN_GLM.six.Mem0.tokens |
+| `dq-six-mem0-ungraded` | 1 | DEFERRED_QWEN_GLM.six.Mem0.ungraded |
+| `dq-six-mem0-ungradedshare` | 0.1 | DEFERRED_QWEN_GLM.six.Mem0.ungraded_share |
+| `dq-six-graphiti-correct` | 16.1 | DEFERRED_QWEN_GLM.six.Graphiti.correct |
+| `dq-six-graphiti-correct-ci` | [13.1, 19.3] | DEFERRED_QWEN_GLM.six.Graphiti.correct |
+| `dq-six-graphiti-correct-n` | 1,389 | DEFERRED_QWEN_GLM.six.Graphiti.correct.n |
+| `dq-six-graphiti-credited` | 29.7 | DEFERRED_QWEN_GLM.six.Graphiti.credited |
+| `dq-six-graphiti-credited-ci` | [25.9, 33.7] | DEFERRED_QWEN_GLM.six.Graphiti.credited |
+| `dq-six-graphiti-credited-n` | 1,389 | DEFERRED_QWEN_GLM.six.Graphiti.credited.n |
+| `dq-six-graphiti-tokens` | 3,263 | DEFERRED_QWEN_GLM.six.Graphiti.tokens |
+| `dq-six-graphiti-ungraded` | 1 | DEFERRED_QWEN_GLM.six.Graphiti.ungraded |
+| `dq-six-graphiti-ungradedshare` | 0.1 | DEFERRED_QWEN_GLM.six.Graphiti.ungraded_share |
+| `dq-sixpaired-icevectorsearch-diff` | +12.7 | DEFERRED_QWEN_GLM.six_paired.ICE - vector search |
+| `dq-sixpaired-icevectorsearch-ci` | [+8.8, +16.7] | DEFERRED_QWEN_GLM.six_paired.ICE - vector search |
+| `dq-sixpaired-icevectorsearch-n` | 1,387 | DEFERRED_QWEN_GLM.six_paired.ICE - vector search.n |
+| `dq-sixpaired-icevectorsearch-families` | 442 | DEFERRED_QWEN_GLM.six_paired.ICE - vector search.families |
+| `dq-sixpaired-icevectorsearch-p` | 2.8e-20 | DEFERRED_QWEN_GLM.six_paired.ICE - vector search.p |
+| `dq-sixpaired-icevectorsearch-better` | 275 | DEFERRED_QWEN_GLM.six_paired.ICE - vector search.better |
+| `dq-sixpaired-icevectorsearch-worse` | 99 | DEFERRED_QWEN_GLM.six_paired.ICE - vector search.worse |
+| `dq-sixpaired-icevectorsearch-sameprompt` | 0 | DEFERRED_QWEN_GLM.six_paired.ICE - vector search.same_prompt |
+| `dq-sixpaired-iceamem-diff` | +17.6 | DEFERRED_QWEN_GLM.six_paired.ICE - A-Mem |
+| `dq-sixpaired-iceamem-ci` | [+13.7, +21.7] | DEFERRED_QWEN_GLM.six_paired.ICE - A-Mem |
+| `dq-sixpaired-iceamem-n` | 1,388 | DEFERRED_QWEN_GLM.six_paired.ICE - A-Mem.n |
+| `dq-sixpaired-iceamem-families` | 442 | DEFERRED_QWEN_GLM.six_paired.ICE - A-Mem.families |
+| `dq-sixpaired-iceamem-p` | 1.6e-35 | DEFERRED_QWEN_GLM.six_paired.ICE - A-Mem.p |
+| `dq-sixpaired-iceamem-better` | 328 | DEFERRED_QWEN_GLM.six_paired.ICE - A-Mem.better |
+| `dq-sixpaired-iceamem-worse` | 83 | DEFERRED_QWEN_GLM.six_paired.ICE - A-Mem.worse |
+| `dq-sixpaired-iceamem-sameprompt` | 0 | DEFERRED_QWEN_GLM.six_paired.ICE - A-Mem.same_prompt |
+| `dq-sixpaired-icemem0-diff` | +29.4 | DEFERRED_QWEN_GLM.six_paired.ICE - Mem0 |
+| `dq-sixpaired-icemem0-ci` | [+24.9, +34.0] | DEFERRED_QWEN_GLM.six_paired.ICE - Mem0 |
+| `dq-sixpaired-icemem0-n` | 1,387 | DEFERRED_QWEN_GLM.six_paired.ICE - Mem0.n |
+| `dq-sixpaired-icemem0-families` | 442 | DEFERRED_QWEN_GLM.six_paired.ICE - Mem0.families |
+| `dq-sixpaired-icemem0-p` | 4.1e-77 | DEFERRED_QWEN_GLM.six_paired.ICE - Mem0.p |
+| `dq-sixpaired-icemem0-better` | 474 | DEFERRED_QWEN_GLM.six_paired.ICE - Mem0.better |
+| `dq-sixpaired-icemem0-worse` | 66 | DEFERRED_QWEN_GLM.six_paired.ICE - Mem0.worse |
+| `dq-sixpaired-icemem0-sameprompt` | 0 | DEFERRED_QWEN_GLM.six_paired.ICE - Mem0.same_prompt |
+| `dq-sixpaired-icegraphiti-diff` | +44.0 | DEFERRED_QWEN_GLM.six_paired.ICE - Graphiti |
+| `dq-sixpaired-icegraphiti-ci` | [+39.3, +48.5] | DEFERRED_QWEN_GLM.six_paired.ICE - Graphiti |
+| `dq-sixpaired-icegraphiti-n` | 1,387 | DEFERRED_QWEN_GLM.six_paired.ICE - Graphiti.n |
+| `dq-sixpaired-icegraphiti-families` | 442 | DEFERRED_QWEN_GLM.six_paired.ICE - Graphiti.families |
+| `dq-sixpaired-icegraphiti-p` | 3.5e-139 | DEFERRED_QWEN_GLM.six_paired.ICE - Graphiti.p |
+| `dq-sixpaired-icegraphiti-better` | 656 | DEFERRED_QWEN_GLM.six_paired.ICE - Graphiti.better |
+| `dq-sixpaired-icegraphiti-worse` | 46 | DEFERRED_QWEN_GLM.six_paired.ICE - Graphiti.worse |
+| `dq-sixpaired-icegraphiti-sameprompt` | 0 | DEFERRED_QWEN_GLM.six_paired.ICE - Graphiti.same_prompt |
+| `dq-sixpaired-amemvectorsearch-diff` | -5.0 | DEFERRED_QWEN_GLM.six_paired.A-Mem - vector search |
+| `dq-sixpaired-amemvectorsearch-ci` | [-9.1, -0.9] | DEFERRED_QWEN_GLM.six_paired.A-Mem - vector search |
+| `dq-sixpaired-amemvectorsearch-n` | 1,389 | DEFERRED_QWEN_GLM.six_paired.A-Mem - vector search.n |
+| `dq-sixpaired-amemvectorsearch-families` | 442 | DEFERRED_QWEN_GLM.six_paired.A-Mem - vector search.families |
+| `dq-sixpaired-amemvectorsearch-p` | 1.9e-4 | DEFERRED_QWEN_GLM.six_paired.A-Mem - vector search.p |
+| `dq-sixpaired-amemvectorsearch-better` | 132 | DEFERRED_QWEN_GLM.six_paired.A-Mem - vector search.better |
+| `dq-sixpaired-amemvectorsearch-worse` | 201 | DEFERRED_QWEN_GLM.six_paired.A-Mem - vector search.worse |
+| `dq-sixpaired-amemvectorsearch-sameprompt` | 0 | DEFERRED_QWEN_GLM.six_paired.A-Mem - vector search.same_prompt |
+| `dq-sixpaired-vectorsearchmem0-diff` | +16.7 | DEFERRED_QWEN_GLM.six_paired.vector search - Mem0 |
+| `dq-sixpaired-vectorsearchmem0-ci` | [+12.4, +21.1] | DEFERRED_QWEN_GLM.six_paired.vector search - Mem0 |
+| `dq-sixpaired-vectorsearchmem0-n` | 1,388 | DEFERRED_QWEN_GLM.six_paired.vector search - Mem0.n |
+| `dq-sixpaired-vectorsearchmem0-families` | 442 | DEFERRED_QWEN_GLM.six_paired.vector search - Mem0.families |
+| `dq-sixpaired-vectorsearchmem0-p` | 3.2e-31 | DEFERRED_QWEN_GLM.six_paired.vector search - Mem0.p |
+| `dq-sixpaired-vectorsearchmem0-better` | 325 | DEFERRED_QWEN_GLM.six_paired.vector search - Mem0.better |
+| `dq-sixpaired-vectorsearchmem0-worse` | 93 | DEFERRED_QWEN_GLM.six_paired.vector search - Mem0.worse |
+| `dq-sixpaired-vectorsearchmem0-sameprompt` | 0 | DEFERRED_QWEN_GLM.six_paired.vector search - Mem0.same_prompt |
+| `dq-replication-ice-n` | 1,385 | DEFERRED_QWEN_GLM.replication.ICE.n |
+| `dq-replication-ice-muse` | 61.2 | DEFERRED_QWEN_GLM.replication.ICE.muse |
+| `dq-replication-ice-muse-ci` | [56.8, 65.3] | DEFERRED_QWEN_GLM.replication.ICE.muse |
+| `dq-replication-ice-muse-n` | 1,385 | DEFERRED_QWEN_GLM.replication.ICE.muse.n |
+| `dq-replication-ice-qwenglm` | 60.1 | DEFERRED_QWEN_GLM.replication.ICE.qwen_glm |
+| `dq-replication-ice-qwenglm-ci` | [56.0, 64.3] | DEFERRED_QWEN_GLM.replication.ICE.qwen_glm |
+| `dq-replication-ice-qwenglm-n` | 1,385 | DEFERRED_QWEN_GLM.replication.ICE.qwen_glm.n |
+| `dq-replication-ice-sameverdict` | 81.4 | DEFERRED_QWEN_GLM.replication.ICE.same_verdict |
+| `dq-replication-vectorsearch-n` | 1,387 | DEFERRED_QWEN_GLM.replication.vector search.n |
+| `dq-replication-vectorsearch-muse` | 50.7 | DEFERRED_QWEN_GLM.replication.vector search.muse |
+| `dq-replication-vectorsearch-muse-ci` | [46.0, 55.3] | DEFERRED_QWEN_GLM.replication.vector search.muse |
+| `dq-replication-vectorsearch-muse-n` | 1,387 | DEFERRED_QWEN_GLM.replication.vector search.muse.n |
+| `dq-replication-vectorsearch-qwenglm` | 47.4 | DEFERRED_QWEN_GLM.replication.vector search.qwen_glm |
+| `dq-replication-vectorsearch-qwenglm-ci` | [43.0, 51.8] | DEFERRED_QWEN_GLM.replication.vector search.qwen_glm |
+| `dq-replication-vectorsearch-qwenglm-n` | 1,387 | DEFERRED_QWEN_GLM.replication.vector search.qwen_glm.n |
+| `dq-replication-vectorsearch-sameverdict` | 85.2 | DEFERRED_QWEN_GLM.replication.vector search.same_verdict |
+| `dq-replication-icevectormusemuse-diff` | +10.3 | DEFERRED_QWEN_GLM.replication.ICE - vector, Muse / Muse |
+| `dq-replication-icevectormusemuse-ci` | [+6.1, +14.4] | DEFERRED_QWEN_GLM.replication.ICE - vector, Muse / Muse |
+| `dq-replication-icevectormusemuse-n` | 1,382 | DEFERRED_QWEN_GLM.replication.ICE - vector, Muse / Muse.n |
+| `dq-replication-icevectormusemuse-families` | 442 | DEFERRED_QWEN_GLM.replication.ICE - vector, Muse / Muse.families |
+| `dq-replication-icevectormusemuse-p` | 1.3e-13 | DEFERRED_QWEN_GLM.replication.ICE - vector, Muse / Muse.p |
+| `dq-replication-icevectormusemuse-better` | 257 | DEFERRED_QWEN_GLM.replication.ICE - vector, Muse / Muse.better |
+| `dq-replication-icevectormusemuse-worse` | 115 | DEFERRED_QWEN_GLM.replication.ICE - vector, Muse / Muse.worse |
+| `dq-replication-icevectormusemuse-sameprompt` | 0 | DEFERRED_QWEN_GLM.replication.ICE - vector, Muse / Muse.same_prompt |
+| `dq-replication-icevectorperpersonmusemuse-story` | 21.6 | DEFERRED_QWEN_GLM.replication.ICE - vector per person, Muse / Muse.STORY |
+| `dq-replication-icevectorperpersonmusemuse-novel` | 4.9 | DEFERRED_QWEN_GLM.replication.ICE - vector per person, Muse / Muse.NOVEL |
+| `dq-replication-icevectorperpersonmusemuse-video` | 9.9 | DEFERRED_QWEN_GLM.replication.ICE - vector per person, Muse / Muse.VIDEO |
+| `dq-replication-icevectorperpersonmusemuse-circuit` | -40.0 | DEFERRED_QWEN_GLM.replication.ICE - vector per person, Muse / Muse.CIRCUIT |
+| `dq-replication-icevectorperpersonmusemuse-student` | 14.6 | DEFERRED_QWEN_GLM.replication.ICE - vector per person, Muse / Muse.STUDENT |
+| `dq-replication-icevectorperpersonmusemuse-demand` | 12.7 | DEFERRED_QWEN_GLM.replication.ICE - vector per person, Muse / Muse.DEMAND |
+| `dq-replication-icevectorqwen4glm-diff` | +12.5 | DEFERRED_QWEN_GLM.replication.ICE - vector, Qwen4 / GLM |
+| `dq-replication-icevectorqwen4glm-ci` | [+8.7, +16.5] | DEFERRED_QWEN_GLM.replication.ICE - vector, Qwen4 / GLM |
+| `dq-replication-icevectorqwen4glm-n` | 1,382 | DEFERRED_QWEN_GLM.replication.ICE - vector, Qwen4 / GLM.n |
+| `dq-replication-icevectorqwen4glm-families` | 442 | DEFERRED_QWEN_GLM.replication.ICE - vector, Qwen4 / GLM.families |
+| `dq-replication-icevectorqwen4glm-p` | 8.9e-20 | DEFERRED_QWEN_GLM.replication.ICE - vector, Qwen4 / GLM.p |
+| `dq-replication-icevectorqwen4glm-better` | 272 | DEFERRED_QWEN_GLM.replication.ICE - vector, Qwen4 / GLM.better |
+| `dq-replication-icevectorqwen4glm-worse` | 99 | DEFERRED_QWEN_GLM.replication.ICE - vector, Qwen4 / GLM.worse |
+| `dq-replication-icevectorqwen4glm-sameprompt` | 0 | DEFERRED_QWEN_GLM.replication.ICE - vector, Qwen4 / GLM.same_prompt |
+| `dq-replication-icevectorperpersonqwen4glm-story` | 27.3 | DEFERRED_QWEN_GLM.replication.ICE - vector per person, Qwen4 / GLM.STORY |
+| `dq-replication-icevectorperpersonqwen4glm-novel` | 6.5 | DEFERRED_QWEN_GLM.replication.ICE - vector per person, Qwen4 / GLM.NOVEL |
+| `dq-replication-icevectorperpersonqwen4glm-video` | 14.8 | DEFERRED_QWEN_GLM.replication.ICE - vector per person, Qwen4 / GLM.VIDEO |
+| `dq-replication-icevectorperpersonqwen4glm-circuit` | 1.5 | DEFERRED_QWEN_GLM.replication.ICE - vector per person, Qwen4 / GLM.CIRCUIT |
+| `dq-replication-icevectorperpersonqwen4glm-student` | 15.7 | DEFERRED_QWEN_GLM.replication.ICE - vector per person, Qwen4 / GLM.STUDENT |
+| `dq-replication-icevectorperpersonqwen4glm-demand` | 10.3 | DEFERRED_QWEN_GLM.replication.ICE - vector per person, Qwen4 / GLM.DEMAND |
+| `dq-fourpoints-icemusemuse-25` | 66.7 | DEFERRED_QWEN_GLM.four_points.ICE, Muse / Muse.25 |
+| `dq-fourpoints-icemusemuse-25-ci` | [51.3, 82.0] | DEFERRED_QWEN_GLM.four_points.ICE, Muse / Muse.25 |
+| `dq-fourpoints-icemusemuse-25-n` | 39 | DEFERRED_QWEN_GLM.four_points.ICE, Muse / Muse.25.n |
+| `dq-fourpoints-icemusemuse-50` | 70.4 | DEFERRED_QWEN_GLM.four_points.ICE, Muse / Muse.50 |
+| `dq-fourpoints-icemusemuse-50-ci` | [62.0, 78.7] | DEFERRED_QWEN_GLM.four_points.ICE, Muse / Muse.50 |
+| `dq-fourpoints-icemusemuse-50-n` | 108 | DEFERRED_QWEN_GLM.four_points.ICE, Muse / Muse.50.n |
+| `dq-fourpoints-icemusemuse-75` | 62.5 | DEFERRED_QWEN_GLM.four_points.ICE, Muse / Muse.75 |
+| `dq-fourpoints-icemusemuse-75-ci` | [56.0, 69.0] | DEFERRED_QWEN_GLM.four_points.ICE, Muse / Muse.75 |
+| `dq-fourpoints-icemusemuse-75-n` | 232 | DEFERRED_QWEN_GLM.four_points.ICE, Muse / Muse.75.n |
+| `dq-fourpoints-icemusemuse-100` | 55.3 | DEFERRED_QWEN_GLM.four_points.ICE, Muse / Muse.100 |
+| `dq-fourpoints-icemusemuse-100-ci` | [49.5, 61.2] | DEFERRED_QWEN_GLM.four_points.ICE, Muse / Muse.100 |
+| `dq-fourpoints-icemusemuse-100-n` | 291 | DEFERRED_QWEN_GLM.four_points.ICE, Muse / Muse.100.n |
+| `dq-fourpoints-vectorsearchmusemuse-25` | 57.9 | DEFERRED_QWEN_GLM.four_points.vector search, Muse / Muse.25 |
+| `dq-fourpoints-vectorsearchmusemuse-25-ci` | [42.1, 73.7] | DEFERRED_QWEN_GLM.four_points.vector search, Muse / Muse.25 |
+| `dq-fourpoints-vectorsearchmusemuse-25-n` | 38 | DEFERRED_QWEN_GLM.four_points.vector search, Muse / Muse.25.n |
+| `dq-fourpoints-vectorsearchmusemuse-50` | 58.3 | DEFERRED_QWEN_GLM.four_points.vector search, Muse / Muse.50 |
+| `dq-fourpoints-vectorsearchmusemuse-50-ci` | [49.1, 67.6] | DEFERRED_QWEN_GLM.four_points.vector search, Muse / Muse.50 |
+| `dq-fourpoints-vectorsearchmusemuse-50-n` | 108 | DEFERRED_QWEN_GLM.four_points.vector search, Muse / Muse.50.n |
+| `dq-fourpoints-vectorsearchmusemuse-75` | 51.3 | DEFERRED_QWEN_GLM.four_points.vector search, Muse / Muse.75 |
+| `dq-fourpoints-vectorsearchmusemuse-75-ci` | [44.9, 57.7] | DEFERRED_QWEN_GLM.four_points.vector search, Muse / Muse.75 |
+| `dq-fourpoints-vectorsearchmusemuse-75-n` | 234 | DEFERRED_QWEN_GLM.four_points.vector search, Muse / Muse.75.n |
+| `dq-fourpoints-vectorsearchmusemuse-100` | 50.2 | DEFERRED_QWEN_GLM.four_points.vector search, Muse / Muse.100 |
+| `dq-fourpoints-vectorsearchmusemuse-100-ci` | [44.7, 56.0] | DEFERRED_QWEN_GLM.four_points.vector search, Muse / Muse.100 |
+| `dq-fourpoints-vectorsearchmusemuse-100-n` | 291 | DEFERRED_QWEN_GLM.four_points.vector search, Muse / Muse.100.n |
+| `dq-fourpoints-iceqwen4glm-25` | 61.5 | DEFERRED_QWEN_GLM.four_points.ICE, Qwen4 / GLM.25 |
+| `dq-fourpoints-iceqwen4glm-25-ci` | [46.2, 76.9] | DEFERRED_QWEN_GLM.four_points.ICE, Qwen4 / GLM.25 |
+| `dq-fourpoints-iceqwen4glm-25-n` | 39 | DEFERRED_QWEN_GLM.four_points.ICE, Qwen4 / GLM.25.n |
+| `dq-fourpoints-iceqwen4glm-50` | 67.6 | DEFERRED_QWEN_GLM.four_points.ICE, Qwen4 / GLM.50 |
+| `dq-fourpoints-iceqwen4glm-50-ci` | [58.3, 75.9] | DEFERRED_QWEN_GLM.four_points.ICE, Qwen4 / GLM.50 |
+| `dq-fourpoints-iceqwen4glm-50-n` | 108 | DEFERRED_QWEN_GLM.four_points.ICE, Qwen4 / GLM.50.n |
+| `dq-fourpoints-iceqwen4glm-75` | 60.7 | DEFERRED_QWEN_GLM.four_points.ICE, Qwen4 / GLM.75 |
+| `dq-fourpoints-iceqwen4glm-75-ci` | [54.3, 67.1] | DEFERRED_QWEN_GLM.four_points.ICE, Qwen4 / GLM.75 |
+| `dq-fourpoints-iceqwen4glm-75-n` | 234 | DEFERRED_QWEN_GLM.four_points.ICE, Qwen4 / GLM.75.n |
+| `dq-fourpoints-iceqwen4glm-100` | 53.6 | DEFERRED_QWEN_GLM.four_points.ICE, Qwen4 / GLM.100 |
+| `dq-fourpoints-iceqwen4glm-100-ci` | [48.1, 59.5] | DEFERRED_QWEN_GLM.four_points.ICE, Qwen4 / GLM.100 |
+| `dq-fourpoints-iceqwen4glm-100-n` | 291 | DEFERRED_QWEN_GLM.four_points.ICE, Qwen4 / GLM.100.n |
+| `dq-fourpoints-vectorsearchqwen4glm-25` | 48.7 | DEFERRED_QWEN_GLM.four_points.vector search, Qwen4 / GLM.25 |
+| `dq-fourpoints-vectorsearchqwen4glm-25-ci` | [33.3, 64.1] | DEFERRED_QWEN_GLM.four_points.vector search, Qwen4 / GLM.25 |
+| `dq-fourpoints-vectorsearchqwen4glm-25-n` | 39 | DEFERRED_QWEN_GLM.four_points.vector search, Qwen4 / GLM.25.n |
+| `dq-fourpoints-vectorsearchqwen4glm-50` | 55.6 | DEFERRED_QWEN_GLM.four_points.vector search, Qwen4 / GLM.50 |
+| `dq-fourpoints-vectorsearchqwen4glm-50-ci` | [46.3, 64.8] | DEFERRED_QWEN_GLM.four_points.vector search, Qwen4 / GLM.50 |
+| `dq-fourpoints-vectorsearchqwen4glm-50-n` | 108 | DEFERRED_QWEN_GLM.four_points.vector search, Qwen4 / GLM.50.n |
+| `dq-fourpoints-vectorsearchqwen4glm-75` | 48.7 | DEFERRED_QWEN_GLM.four_points.vector search, Qwen4 / GLM.75 |
+| `dq-fourpoints-vectorsearchqwen4glm-75-ci` | [42.3, 55.6] | DEFERRED_QWEN_GLM.four_points.vector search, Qwen4 / GLM.75 |
+| `dq-fourpoints-vectorsearchqwen4glm-75-n` | 234 | DEFERRED_QWEN_GLM.four_points.vector search, Qwen4 / GLM.75.n |
+| `dq-fourpoints-vectorsearchqwen4glm-100` | 45.0 | DEFERRED_QWEN_GLM.four_points.vector search, Qwen4 / GLM.100 |
+| `dq-fourpoints-vectorsearchqwen4glm-100-ci` | [39.5, 50.9] | DEFERRED_QWEN_GLM.four_points.vector search, Qwen4 / GLM.100 |
+| `dq-fourpoints-vectorsearchqwen4glm-100-n` | 291 | DEFERRED_QWEN_GLM.four_points.vector search, Qwen4 / GLM.100.n |
+| `dq-fourpoints-amemqwen4glm-25` | 48.7 | DEFERRED_QWEN_GLM.four_points.A-Mem, Qwen4 / GLM.25 |
+| `dq-fourpoints-amemqwen4glm-25-ci` | [33.3, 64.1] | DEFERRED_QWEN_GLM.four_points.A-Mem, Qwen4 / GLM.25 |
+| `dq-fourpoints-amemqwen4glm-25-n` | 39 | DEFERRED_QWEN_GLM.four_points.A-Mem, Qwen4 / GLM.25.n |
+| `dq-fourpoints-amemqwen4glm-50` | 50.0 | DEFERRED_QWEN_GLM.four_points.A-Mem, Qwen4 / GLM.50 |
+| `dq-fourpoints-amemqwen4glm-50-ci` | [40.7, 59.3] | DEFERRED_QWEN_GLM.four_points.A-Mem, Qwen4 / GLM.50 |
+| `dq-fourpoints-amemqwen4glm-50-n` | 108 | DEFERRED_QWEN_GLM.four_points.A-Mem, Qwen4 / GLM.50.n |
+| `dq-fourpoints-amemqwen4glm-75` | 45.7 | DEFERRED_QWEN_GLM.four_points.A-Mem, Qwen4 / GLM.75 |
+| `dq-fourpoints-amemqwen4glm-75-ci` | [39.3, 52.1] | DEFERRED_QWEN_GLM.four_points.A-Mem, Qwen4 / GLM.75 |
+| `dq-fourpoints-amemqwen4glm-75-n` | 234 | DEFERRED_QWEN_GLM.four_points.A-Mem, Qwen4 / GLM.75.n |
+| `dq-fourpoints-amemqwen4glm-100` | 42.3 | DEFERRED_QWEN_GLM.four_points.A-Mem, Qwen4 / GLM.100 |
+| `dq-fourpoints-amemqwen4glm-100-ci` | [36.8, 48.1] | DEFERRED_QWEN_GLM.four_points.A-Mem, Qwen4 / GLM.100 |
+| `dq-fourpoints-amemqwen4glm-100-n` | 291 | DEFERRED_QWEN_GLM.four_points.A-Mem, Qwen4 / GLM.100.n |
+| `dq-fourpoints-mem0qwen4glm-25` | 23.1 | DEFERRED_QWEN_GLM.four_points.Mem0, Qwen4 / GLM.25 |
+| `dq-fourpoints-mem0qwen4glm-25-ci` | [10.3, 35.9] | DEFERRED_QWEN_GLM.four_points.Mem0, Qwen4 / GLM.25 |
+| `dq-fourpoints-mem0qwen4glm-25-n` | 39 | DEFERRED_QWEN_GLM.four_points.Mem0, Qwen4 / GLM.25.n |
+| `dq-fourpoints-mem0qwen4glm-50` | 43.5 | DEFERRED_QWEN_GLM.four_points.Mem0, Qwen4 / GLM.50 |
+| `dq-fourpoints-mem0qwen4glm-50-ci` | [34.3, 52.8] | DEFERRED_QWEN_GLM.four_points.Mem0, Qwen4 / GLM.50 |
+| `dq-fourpoints-mem0qwen4glm-50-n` | 108 | DEFERRED_QWEN_GLM.four_points.Mem0, Qwen4 / GLM.50.n |
+| `dq-fourpoints-mem0qwen4glm-75` | 32.5 | DEFERRED_QWEN_GLM.four_points.Mem0, Qwen4 / GLM.75 |
+| `dq-fourpoints-mem0qwen4glm-75-ci` | [26.5, 38.5] | DEFERRED_QWEN_GLM.four_points.Mem0, Qwen4 / GLM.75 |
+| `dq-fourpoints-mem0qwen4glm-75-n` | 234 | DEFERRED_QWEN_GLM.four_points.Mem0, Qwen4 / GLM.75.n |
+| `dq-fourpoints-mem0qwen4glm-100` | 30.9 | DEFERRED_QWEN_GLM.four_points.Mem0, Qwen4 / GLM.100 |
+| `dq-fourpoints-mem0qwen4glm-100-ci` | [25.8, 36.4] | DEFERRED_QWEN_GLM.four_points.Mem0, Qwen4 / GLM.100 |
+| `dq-fourpoints-mem0qwen4glm-100-n` | 291 | DEFERRED_QWEN_GLM.four_points.Mem0, Qwen4 / GLM.100.n |
+| `dq-fourpoints-graphitiqwen4glm-25` | 5.1 | DEFERRED_QWEN_GLM.four_points.Graphiti, Qwen4 / GLM.25 |
+| `dq-fourpoints-graphitiqwen4glm-25-ci` | [0.0, 12.8] | DEFERRED_QWEN_GLM.four_points.Graphiti, Qwen4 / GLM.25 |
+| `dq-fourpoints-graphitiqwen4glm-25-n` | 39 | DEFERRED_QWEN_GLM.four_points.Graphiti, Qwen4 / GLM.25.n |
+| `dq-fourpoints-graphitiqwen4glm-50` | 16.7 | DEFERRED_QWEN_GLM.four_points.Graphiti, Qwen4 / GLM.50 |
+| `dq-fourpoints-graphitiqwen4glm-50-ci` | [10.2, 24.1] | DEFERRED_QWEN_GLM.four_points.Graphiti, Qwen4 / GLM.50 |
+| `dq-fourpoints-graphitiqwen4glm-50-n` | 108 | DEFERRED_QWEN_GLM.four_points.Graphiti, Qwen4 / GLM.50.n |
+| `dq-fourpoints-graphitiqwen4glm-75` | 17.6 | DEFERRED_QWEN_GLM.four_points.Graphiti, Qwen4 / GLM.75 |
+| `dq-fourpoints-graphitiqwen4glm-75-ci` | [12.9, 22.8] | DEFERRED_QWEN_GLM.four_points.Graphiti, Qwen4 / GLM.75 |
+| `dq-fourpoints-graphitiqwen4glm-75-n` | 233 | DEFERRED_QWEN_GLM.four_points.Graphiti, Qwen4 / GLM.75.n |
+| `dq-fourpoints-graphitiqwen4glm-100` | 19.6 | DEFERRED_QWEN_GLM.four_points.Graphiti, Qwen4 / GLM.100 |
+| `dq-fourpoints-graphitiqwen4glm-100-ci` | [15.1, 24.4] | DEFERRED_QWEN_GLM.four_points.Graphiti, Qwen4 / GLM.100 |
+| `dq-fourpoints-graphitiqwen4glm-100-n` | 291 | DEFERRED_QWEN_GLM.four_points.Graphiti, Qwen4 / GLM.100.n |
+| `dq-fourpoints-icevectorat25musemuse-diff` | +7.9 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 25, Muse / Muse |
+| `dq-fourpoints-icevectorat25musemuse-ci` | [-7.9, +26.3] | DEFERRED_QWEN_GLM.four_points.ICE - vector at 25, Muse / Muse |
+| `dq-fourpoints-icevectorat25musemuse-n` | 38 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 25, Muse / Muse.n |
+| `dq-fourpoints-icevectorat25musemuse-families` | 38 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 25, Muse / Muse.families |
+| `dq-fourpoints-icevectorat25musemuse-p` | 0.549 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 25, Muse / Muse.p |
+| `dq-fourpoints-icevectorat25musemuse-better` | 7 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 25, Muse / Muse.better |
+| `dq-fourpoints-icevectorat25musemuse-worse` | 4 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 25, Muse / Muse.worse |
+| `dq-fourpoints-icevectorat25musemuse-sameprompt` | 0 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 25, Muse / Muse.same_prompt |
+| `dq-fourpoints-icevectorat50musemuse-diff` | +12.0 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 50, Muse / Muse |
+| `dq-fourpoints-icevectorat50musemuse-ci` | [+3.7, +21.3] | DEFERRED_QWEN_GLM.four_points.ICE - vector at 50, Muse / Muse |
+| `dq-fourpoints-icevectorat50musemuse-n` | 108 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 50, Muse / Muse.n |
+| `dq-fourpoints-icevectorat50musemuse-families` | 108 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 50, Muse / Muse.families |
+| `dq-fourpoints-icevectorat50musemuse-p` | 0.015 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 50, Muse / Muse.p |
+| `dq-fourpoints-icevectorat50musemuse-better` | 19 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 50, Muse / Muse.better |
+| `dq-fourpoints-icevectorat50musemuse-worse` | 6 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 50, Muse / Muse.worse |
+| `dq-fourpoints-icevectorat50musemuse-sameprompt` | 0 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 50, Muse / Muse.same_prompt |
+| `dq-fourpoints-icevectorat75musemuse-diff` | +10.8 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 75, Muse / Muse |
+| `dq-fourpoints-icevectorat75musemuse-ci` | [+4.7, +17.2] | DEFERRED_QWEN_GLM.four_points.ICE - vector at 75, Muse / Muse |
+| `dq-fourpoints-icevectorat75musemuse-n` | 232 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 75, Muse / Muse.n |
+| `dq-fourpoints-icevectorat75musemuse-families` | 232 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 75, Muse / Muse.families |
+| `dq-fourpoints-icevectorat75musemuse-p` | 0.002 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 75, Muse / Muse.p |
+| `dq-fourpoints-icevectorat75musemuse-better` | 42 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 75, Muse / Muse.better |
+| `dq-fourpoints-icevectorat75musemuse-worse` | 17 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 75, Muse / Muse.worse |
+| `dq-fourpoints-icevectorat75musemuse-sameprompt` | 0 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 75, Muse / Muse.same_prompt |
+| `dq-fourpoints-icevectorat100musemuse-diff` | +5.1 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 100, Muse / Muse |
+| `dq-fourpoints-icevectorat100musemuse-ci` | [-0.3, +10.7] | DEFERRED_QWEN_GLM.four_points.ICE - vector at 100, Muse / Muse |
+| `dq-fourpoints-icevectorat100musemuse-n` | 291 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 100, Muse / Muse.n |
+| `dq-fourpoints-icevectorat100musemuse-families` | 291 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 100, Muse / Muse.families |
+| `dq-fourpoints-icevectorat100musemuse-p` | 0.096 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 100, Muse / Muse.p |
+| `dq-fourpoints-icevectorat100musemuse-better` | 43 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 100, Muse / Muse.better |
+| `dq-fourpoints-icevectorat100musemuse-worse` | 28 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 100, Muse / Muse.worse |
+| `dq-fourpoints-icevectorat100musemuse-sameprompt` | 0 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 100, Muse / Muse.same_prompt |
+| `dq-fourpoints-icevectorat25qwen4glm-diff` | +12.8 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 25, Qwen4 / GLM |
+| `dq-fourpoints-icevectorat25qwen4glm-ci` | [+0.0, +25.6] | DEFERRED_QWEN_GLM.four_points.ICE - vector at 25, Qwen4 / GLM |
+| `dq-fourpoints-icevectorat25qwen4glm-n` | 39 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 25, Qwen4 / GLM.n |
+| `dq-fourpoints-icevectorat25qwen4glm-families` | 39 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 25, Qwen4 / GLM.families |
+| `dq-fourpoints-icevectorat25qwen4glm-p` | 0.125 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 25, Qwen4 / GLM.p |
+| `dq-fourpoints-icevectorat25qwen4glm-better` | 6 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 25, Qwen4 / GLM.better |
+| `dq-fourpoints-icevectorat25qwen4glm-worse` | 1 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 25, Qwen4 / GLM.worse |
+| `dq-fourpoints-icevectorat25qwen4glm-sameprompt` | 0 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 25, Qwen4 / GLM.same_prompt |
+| `dq-fourpoints-icevectorat50qwen4glm-diff` | +12.0 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 50, Qwen4 / GLM |
+| `dq-fourpoints-icevectorat50qwen4glm-ci` | [+3.7, +21.3] | DEFERRED_QWEN_GLM.four_points.ICE - vector at 50, Qwen4 / GLM |
+| `dq-fourpoints-icevectorat50qwen4glm-n` | 108 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 50, Qwen4 / GLM.n |
+| `dq-fourpoints-icevectorat50qwen4glm-families` | 108 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 50, Qwen4 / GLM.families |
+| `dq-fourpoints-icevectorat50qwen4glm-p` | 0.015 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 50, Qwen4 / GLM.p |
+| `dq-fourpoints-icevectorat50qwen4glm-better` | 19 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 50, Qwen4 / GLM.better |
+| `dq-fourpoints-icevectorat50qwen4glm-worse` | 6 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 50, Qwen4 / GLM.worse |
+| `dq-fourpoints-icevectorat50qwen4glm-sameprompt` | 0 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 50, Qwen4 / GLM.same_prompt |
+| `dq-fourpoints-icevectorat75qwen4glm-diff` | +12.0 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 75, Qwen4 / GLM |
+| `dq-fourpoints-icevectorat75qwen4glm-ci` | [+5.6, +18.4] | DEFERRED_QWEN_GLM.four_points.ICE - vector at 75, Qwen4 / GLM |
+| `dq-fourpoints-icevectorat75qwen4glm-n` | 234 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 75, Qwen4 / GLM.n |
+| `dq-fourpoints-icevectorat75qwen4glm-families` | 234 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 75, Qwen4 / GLM.families |
+| `dq-fourpoints-icevectorat75qwen4glm-p` | 5.0e-4 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 75, Qwen4 / GLM.p |
+| `dq-fourpoints-icevectorat75qwen4glm-better` | 45 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 75, Qwen4 / GLM.better |
+| `dq-fourpoints-icevectorat75qwen4glm-worse` | 17 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 75, Qwen4 / GLM.worse |
+| `dq-fourpoints-icevectorat75qwen4glm-sameprompt` | 0 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 75, Qwen4 / GLM.same_prompt |
+| `dq-fourpoints-icevectorat100qwen4glm-diff` | +8.6 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 100, Qwen4 / GLM |
+| `dq-fourpoints-icevectorat100qwen4glm-ci` | [+2.8, +14.4] | DEFERRED_QWEN_GLM.four_points.ICE - vector at 100, Qwen4 / GLM |
+| `dq-fourpoints-icevectorat100qwen4glm-n` | 291 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 100, Qwen4 / GLM.n |
+| `dq-fourpoints-icevectorat100qwen4glm-families` | 291 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 100, Qwen4 / GLM.families |
+| `dq-fourpoints-icevectorat100qwen4glm-p` | 0.005 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 100, Qwen4 / GLM.p |
+| `dq-fourpoints-icevectorat100qwen4glm-better` | 49 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 100, Qwen4 / GLM.better |
+| `dq-fourpoints-icevectorat100qwen4glm-worse` | 24 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 100, Qwen4 / GLM.worse |
+| `dq-fourpoints-icevectorat100qwen4glm-sameprompt` | 0 | DEFERRED_QWEN_GLM.four_points.ICE - vector at 100, Qwen4 / GLM.same_prompt |
+| `dq-fourpoints-iceat2kqwen4glm-25` | 64.1 | DEFERRED_QWEN_GLM.four_points.ICE at 2K, Qwen4 / GLM.25 |
+| `dq-fourpoints-iceat2kqwen4glm-25-ci` | [48.7, 79.5] | DEFERRED_QWEN_GLM.four_points.ICE at 2K, Qwen4 / GLM.25 |
+| `dq-fourpoints-iceat2kqwen4glm-25-n` | 39 | DEFERRED_QWEN_GLM.four_points.ICE at 2K, Qwen4 / GLM.25.n |
+| `dq-fourpoints-iceat2kqwen4glm-50` | 59.4 | DEFERRED_QWEN_GLM.four_points.ICE at 2K, Qwen4 / GLM.50 |
+| `dq-fourpoints-iceat2kqwen4glm-50-ci` | [50.0, 68.9] | DEFERRED_QWEN_GLM.four_points.ICE at 2K, Qwen4 / GLM.50 |
+| `dq-fourpoints-iceat2kqwen4glm-50-n` | 106 | DEFERRED_QWEN_GLM.four_points.ICE at 2K, Qwen4 / GLM.50.n |
+| `dq-fourpoints-iceat2kqwen4glm-75` | 52.8 | DEFERRED_QWEN_GLM.four_points.ICE at 2K, Qwen4 / GLM.75 |
+| `dq-fourpoints-iceat2kqwen4glm-75-ci` | [46.3, 59.4] | DEFERRED_QWEN_GLM.four_points.ICE at 2K, Qwen4 / GLM.75 |
+| `dq-fourpoints-iceat2kqwen4glm-75-n` | 229 | DEFERRED_QWEN_GLM.four_points.ICE at 2K, Qwen4 / GLM.75.n |
+| `dq-fourpoints-iceat2kqwen4glm-100` | 45.0 | DEFERRED_QWEN_GLM.four_points.ICE at 2K, Qwen4 / GLM.100 |
+| `dq-fourpoints-iceat2kqwen4glm-100-ci` | [39.5, 50.5] | DEFERRED_QWEN_GLM.four_points.ICE at 2K, Qwen4 / GLM.100 |
+| `dq-fourpoints-iceat2kqwen4glm-100-n` | 289 | DEFERRED_QWEN_GLM.four_points.ICE at 2K, Qwen4 / GLM.100.n |
+| `dq-fourpoints-vectorsearchat2kqwen4glm-25` | 42.1 | DEFERRED_QWEN_GLM.four_points.vector search at 2K, Qwen4 / GLM.25 |
+| `dq-fourpoints-vectorsearchat2kqwen4glm-25-ci` | [26.3, 57.9] | DEFERRED_QWEN_GLM.four_points.vector search at 2K, Qwen4 / GLM.25 |
+| `dq-fourpoints-vectorsearchat2kqwen4glm-25-n` | 38 | DEFERRED_QWEN_GLM.four_points.vector search at 2K, Qwen4 / GLM.25.n |
+| `dq-fourpoints-vectorsearchat2kqwen4glm-50` | 43.4 | DEFERRED_QWEN_GLM.four_points.vector search at 2K, Qwen4 / GLM.50 |
+| `dq-fourpoints-vectorsearchat2kqwen4glm-50-ci` | [34.0, 52.8] | DEFERRED_QWEN_GLM.four_points.vector search at 2K, Qwen4 / GLM.50 |
+| `dq-fourpoints-vectorsearchat2kqwen4glm-50-n` | 106 | DEFERRED_QWEN_GLM.four_points.vector search at 2K, Qwen4 / GLM.50.n |
+| `dq-fourpoints-vectorsearchat2kqwen4glm-75` | 34.2 | DEFERRED_QWEN_GLM.four_points.vector search at 2K, Qwen4 / GLM.75 |
+| `dq-fourpoints-vectorsearchat2kqwen4glm-75-ci` | [28.2, 40.6] | DEFERRED_QWEN_GLM.four_points.vector search at 2K, Qwen4 / GLM.75 |
+| `dq-fourpoints-vectorsearchat2kqwen4glm-75-n` | 234 | DEFERRED_QWEN_GLM.four_points.vector search at 2K, Qwen4 / GLM.75.n |
+| `dq-fourpoints-vectorsearchat2kqwen4glm-100` | 31.2 | DEFERRED_QWEN_GLM.four_points.vector search at 2K, Qwen4 / GLM.100 |
+| `dq-fourpoints-vectorsearchat2kqwen4glm-100-ci` | [26.0, 36.8] | DEFERRED_QWEN_GLM.four_points.vector search at 2K, Qwen4 / GLM.100 |
+| `dq-fourpoints-vectorsearchat2kqwen4glm-100-n` | 288 | DEFERRED_QWEN_GLM.four_points.vector search at 2K, Qwen4 / GLM.100.n |
+| `dq-fourpoints-nomemoryrecentturnsonlyqwen4glm-25` | 7.7 | DEFERRED_QWEN_GLM.four_points.no memory (recent turns only), Qwen4 / GLM.25 |
+| `dq-fourpoints-nomemoryrecentturnsonlyqwen4glm-25-ci` | [0.0, 17.9] | DEFERRED_QWEN_GLM.four_points.no memory (recent turns only), Qwen4 / GLM.25 |
+| `dq-fourpoints-nomemoryrecentturnsonlyqwen4glm-25-n` | 39 | DEFERRED_QWEN_GLM.four_points.no memory (recent turns only), Qwen4 / GLM.25.n |
+| `dq-fourpoints-nomemoryrecentturnsonlyqwen4glm-50` | 13.9 | DEFERRED_QWEN_GLM.four_points.no memory (recent turns only), Qwen4 / GLM.50 |
+| `dq-fourpoints-nomemoryrecentturnsonlyqwen4glm-50-ci` | [7.4, 20.4] | DEFERRED_QWEN_GLM.four_points.no memory (recent turns only), Qwen4 / GLM.50 |
+| `dq-fourpoints-nomemoryrecentturnsonlyqwen4glm-50-n` | 108 | DEFERRED_QWEN_GLM.four_points.no memory (recent turns only), Qwen4 / GLM.50.n |
+| `dq-fourpoints-nomemoryrecentturnsonlyqwen4glm-75` | 13.1 | DEFERRED_QWEN_GLM.four_points.no memory (recent turns only), Qwen4 / GLM.75 |
+| `dq-fourpoints-nomemoryrecentturnsonlyqwen4glm-75-ci` | [8.7, 17.5] | DEFERRED_QWEN_GLM.four_points.no memory (recent turns only), Qwen4 / GLM.75 |
+| `dq-fourpoints-nomemoryrecentturnsonlyqwen4glm-75-n` | 229 | DEFERRED_QWEN_GLM.four_points.no memory (recent turns only), Qwen4 / GLM.75.n |
+| `dq-fourpoints-nomemoryrecentturnsonlyqwen4glm-100` | 13.9 | DEFERRED_QWEN_GLM.four_points.no memory (recent turns only), Qwen4 / GLM.100 |
+| `dq-fourpoints-nomemoryrecentturnsonlyqwen4glm-100-ci` | [10.1, 18.1] | DEFERRED_QWEN_GLM.four_points.no memory (recent turns only), Qwen4 / GLM.100 |
+| `dq-fourpoints-nomemoryrecentturnsonlyqwen4glm-100-n` | 287 | DEFERRED_QWEN_GLM.four_points.no memory (recent turns only), Qwen4 / GLM.100.n |
+| `dq-fourpoints-ice2kvector2kat25qwen4glm-diff` | +21.1 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 25, Qwen4 / GLM |
+| `dq-fourpoints-ice2kvector2kat25qwen4glm-ci` | [+5.3, +36.8] | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 25, Qwen4 / GLM |
+| `dq-fourpoints-ice2kvector2kat25qwen4glm-n` | 38 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 25, Qwen4 / GLM.n |
+| `dq-fourpoints-ice2kvector2kat25qwen4glm-families` | 38 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 25, Qwen4 / GLM.families |
+| `dq-fourpoints-ice2kvector2kat25qwen4glm-p` | 0.039 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 25, Qwen4 / GLM.p |
+| `dq-fourpoints-ice2kvector2kat25qwen4glm-better` | 10 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 25, Qwen4 / GLM.better |
+| `dq-fourpoints-ice2kvector2kat25qwen4glm-worse` | 2 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 25, Qwen4 / GLM.worse |
+| `dq-fourpoints-ice2kvector2kat25qwen4glm-sameprompt` | 0 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 25, Qwen4 / GLM.same_prompt |
+| `dq-fourpoints-ice2kvector2kat50qwen4glm-diff` | +15.2 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 50, Qwen4 / GLM |
+| `dq-fourpoints-ice2kvector2kat50qwen4glm-ci` | [+5.7, +25.7] | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 50, Qwen4 / GLM |
+| `dq-fourpoints-ice2kvector2kat50qwen4glm-n` | 105 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 50, Qwen4 / GLM.n |
+| `dq-fourpoints-ice2kvector2kat50qwen4glm-families` | 105 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 50, Qwen4 / GLM.families |
+| `dq-fourpoints-ice2kvector2kat50qwen4glm-p` | 0.007 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 50, Qwen4 / GLM.p |
+| `dq-fourpoints-ice2kvector2kat50qwen4glm-better` | 24 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 50, Qwen4 / GLM.better |
+| `dq-fourpoints-ice2kvector2kat50qwen4glm-worse` | 8 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 50, Qwen4 / GLM.worse |
+| `dq-fourpoints-ice2kvector2kat50qwen4glm-sameprompt` | 0 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 50, Qwen4 / GLM.same_prompt |
+| `dq-fourpoints-ice2kvector2kat75qwen4glm-diff` | +17.9 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 75, Qwen4 / GLM |
+| `dq-fourpoints-ice2kvector2kat75qwen4glm-ci` | [+11.3, +24.4] | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 75, Qwen4 / GLM |
+| `dq-fourpoints-ice2kvector2kat75qwen4glm-n` | 229 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 75, Qwen4 / GLM.n |
+| `dq-fourpoints-ice2kvector2kat75qwen4glm-families` | 229 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 75, Qwen4 / GLM.families |
+| `dq-fourpoints-ice2kvector2kat75qwen4glm-p` | 4.5e-7 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 75, Qwen4 / GLM.p |
+| `dq-fourpoints-ice2kvector2kat75qwen4glm-better` | 54 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 75, Qwen4 / GLM.better |
+| `dq-fourpoints-ice2kvector2kat75qwen4glm-worse` | 13 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 75, Qwen4 / GLM.worse |
+| `dq-fourpoints-ice2kvector2kat75qwen4glm-sameprompt` | 0 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 75, Qwen4 / GLM.same_prompt |
+| `dq-fourpoints-ice2kvector2kat100qwen4glm-diff` | +14.0 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 100, Qwen4 / GLM |
+| `dq-fourpoints-ice2kvector2kat100qwen4glm-ci` | [+8.0, +19.9] | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 100, Qwen4 / GLM |
+| `dq-fourpoints-ice2kvector2kat100qwen4glm-n` | 286 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 100, Qwen4 / GLM.n |
+| `dq-fourpoints-ice2kvector2kat100qwen4glm-families` | 286 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 100, Qwen4 / GLM.families |
+| `dq-fourpoints-ice2kvector2kat100qwen4glm-p` | 4.7e-6 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 100, Qwen4 / GLM.p |
+| `dq-fourpoints-ice2kvector2kat100qwen4glm-better` | 58 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 100, Qwen4 / GLM.better |
+| `dq-fourpoints-ice2kvector2kat100qwen4glm-worse` | 18 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 100, Qwen4 / GLM.worse |
+| `dq-fourpoints-ice2kvector2kat100qwen4glm-sameprompt` | 0 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 100, Qwen4 / GLM.same_prompt |
+| `dq-parts2k-iceasshipped-correct` | 39.2 | DEFERRED_QWEN_GLM.parts_2k.ICE as shipped.correct |
+| `dq-parts2k-iceasshipped-correct-ci` | [34.2, 44.2] | DEFERRED_QWEN_GLM.parts_2k.ICE as shipped.correct |
+| `dq-parts2k-iceasshipped-correct-n` | 380 | DEFERRED_QWEN_GLM.parts_2k.ICE as shipped.correct.n |
+| `dq-parts2k-iceasshipped-credited` | 62.9 | DEFERRED_QWEN_GLM.parts_2k.ICE as shipped.credited |
+| `dq-parts2k-iceasshipped-credited-ci` | [58.2, 67.6] | DEFERRED_QWEN_GLM.parts_2k.ICE as shipped.credited |
+| `dq-parts2k-iceasshipped-credited-n` | 380 | DEFERRED_QWEN_GLM.parts_2k.ICE as shipped.credited.n |
+| `dq-parts2k-iceasshipped-tokens` | 4,489 | DEFERRED_QWEN_GLM.parts_2k.ICE as shipped.tokens |
+| `dq-parts2k-iceasshipped-ungraded` | 0 | DEFERRED_QWEN_GLM.parts_2k.ICE as shipped.ungraded |
+| `dq-parts2k-meaningsearchreranked-correct` | 34.6 | DEFERRED_QWEN_GLM.parts_2k.meaning search, reranked.correct |
+| `dq-parts2k-meaningsearchreranked-correct-ci` | [29.8, 39.3] | DEFERRED_QWEN_GLM.parts_2k.meaning search, reranked.correct |
+| `dq-parts2k-meaningsearchreranked-correct-n` | 379 | DEFERRED_QWEN_GLM.parts_2k.meaning search, reranked.correct.n |
+| `dq-parts2k-meaningsearchreranked-credited` | 57.0 | DEFERRED_QWEN_GLM.parts_2k.meaning search, reranked.credited |
+| `dq-parts2k-meaningsearchreranked-credited-ci` | [52.0, 61.7] | DEFERRED_QWEN_GLM.parts_2k.meaning search, reranked.credited |
+| `dq-parts2k-meaningsearchreranked-credited-n` | 379 | DEFERRED_QWEN_GLM.parts_2k.meaning search, reranked.credited.n |
+| `dq-parts2k-meaningsearchreranked-tokens` | 4,458 | DEFERRED_QWEN_GLM.parts_2k.meaning search, reranked.tokens |
+| `dq-parts2k-meaningsearchreranked-ungraded` | 1 | DEFERRED_QWEN_GLM.parts_2k.meaning search, reranked.ungraded |
+| `dq-parts2k-meaningsearchnotreranked-correct` | 14.0 | DEFERRED_QWEN_GLM.parts_2k.meaning search, not reranked.correct |
+| `dq-parts2k-meaningsearchnotreranked-correct-ci` | [10.5, 17.6] | DEFERRED_QWEN_GLM.parts_2k.meaning search, not reranked.correct |
+| `dq-parts2k-meaningsearchnotreranked-correct-n` | 380 | DEFERRED_QWEN_GLM.parts_2k.meaning search, not reranked.correct.n |
+| `dq-parts2k-meaningsearchnotreranked-credited` | 25.0 | DEFERRED_QWEN_GLM.parts_2k.meaning search, not reranked.credited |
+| `dq-parts2k-meaningsearchnotreranked-credited-ci` | [20.8, 29.5] | DEFERRED_QWEN_GLM.parts_2k.meaning search, not reranked.credited |
+| `dq-parts2k-meaningsearchnotreranked-credited-n` | 380 | DEFERRED_QWEN_GLM.parts_2k.meaning search, not reranked.credited.n |
+| `dq-parts2k-meaningsearchnotreranked-tokens` | 4,461 | DEFERRED_QWEN_GLM.parts_2k.meaning search, not reranked.tokens |
+| `dq-parts2k-meaningsearchnotreranked-ungraded` | 0 | DEFERRED_QWEN_GLM.parts_2k.meaning search, not reranked.ungraded |
+| `dq-parts2k-meaningkeywordsnotreranked-correct` | 19.2 | DEFERRED_QWEN_GLM.parts_2k.meaning + keywords, not reranked.correct |
+| `dq-parts2k-meaningkeywordsnotreranked-correct-ci` | [15.3, 23.2] | DEFERRED_QWEN_GLM.parts_2k.meaning + keywords, not reranked.correct |
+| `dq-parts2k-meaningkeywordsnotreranked-correct-n` | 380 | DEFERRED_QWEN_GLM.parts_2k.meaning + keywords, not reranked.correct.n |
+| `dq-parts2k-meaningkeywordsnotreranked-credited` | 32.1 | DEFERRED_QWEN_GLM.parts_2k.meaning + keywords, not reranked.credited |
+| `dq-parts2k-meaningkeywordsnotreranked-credited-ci` | [27.6, 36.8] | DEFERRED_QWEN_GLM.parts_2k.meaning + keywords, not reranked.credited |
+| `dq-parts2k-meaningkeywordsnotreranked-credited-n` | 380 | DEFERRED_QWEN_GLM.parts_2k.meaning + keywords, not reranked.credited.n |
+| `dq-parts2k-meaningkeywordsnotreranked-tokens` | 4,460 | DEFERRED_QWEN_GLM.parts_2k.meaning + keywords, not reranked.tokens |
+| `dq-parts2k-meaningkeywordsnotreranked-ungraded` | 0 | DEFERRED_QWEN_GLM.parts_2k.meaning + keywords, not reranked.ungraded |
+| `dq-parts2k-smallversionmeaningkeywordsreranker-correct` | 38.3 | DEFERRED_QWEN_GLM.parts_2k.small version (meaning + keywords + reranker).correct |
+| `dq-parts2k-smallversionmeaningkeywordsreranker-correct-ci` | [33.2, 43.0] | DEFERRED_QWEN_GLM.parts_2k.small version (meaning + keywords + reranker).correct |
+| `dq-parts2k-smallversionmeaningkeywordsreranker-correct-n` | 379 | DEFERRED_QWEN_GLM.parts_2k.small version (meaning + keywords + reranker).correct.n |
+| `dq-parts2k-smallversionmeaningkeywordsreranker-credited` | 60.4 | DEFERRED_QWEN_GLM.parts_2k.small version (meaning + keywords + reranker).credited |
+| `dq-parts2k-smallversionmeaningkeywordsreranker-credited-ci` | [55.4, 65.4] | DEFERRED_QWEN_GLM.parts_2k.small version (meaning + keywords + reranker).credited |
+| `dq-parts2k-smallversionmeaningkeywordsreranker-credited-n` | 379 | DEFERRED_QWEN_GLM.parts_2k.small version (meaning + keywords + reranker).credited.n |
+| `dq-parts2k-smallversionmeaningkeywordsreranker-tokens` | 4,451 | DEFERRED_QWEN_GLM.parts_2k.small version (meaning + keywords + reranker).tokens |
+| `dq-parts2k-smallversionmeaningkeywordsreranker-ungraded` | 1 | DEFERRED_QWEN_GLM.parts_2k.small version (meaning + keywords + reranker).ungraded |
+| `dq-parts2k-smallfactscodex-correct` | 39.6 | DEFERRED_QWEN_GLM.parts_2k.small + facts (codex).correct |
+| `dq-parts2k-smallfactscodex-correct-ci` | [34.8, 44.3] | DEFERRED_QWEN_GLM.parts_2k.small + facts (codex).correct |
+| `dq-parts2k-smallfactscodex-correct-n` | 379 | DEFERRED_QWEN_GLM.parts_2k.small + facts (codex).correct.n |
+| `dq-parts2k-smallfactscodex-credited` | 66.8 | DEFERRED_QWEN_GLM.parts_2k.small + facts (codex).credited |
+| `dq-parts2k-smallfactscodex-credited-ci` | [62.0, 71.5] | DEFERRED_QWEN_GLM.parts_2k.small + facts (codex).credited |
+| `dq-parts2k-smallfactscodex-credited-n` | 379 | DEFERRED_QWEN_GLM.parts_2k.small + facts (codex).credited.n |
+| `dq-parts2k-smallfactscodex-tokens` | 4,417 | DEFERRED_QWEN_GLM.parts_2k.small + facts (codex).tokens |
+| `dq-parts2k-smallfactscodex-ungraded` | 1 | DEFERRED_QWEN_GLM.parts_2k.small + facts (codex).ungraded |
+| `dq-parts2k-smallfetchdecision-correct` | 38.3 | DEFERRED_QWEN_GLM.parts_2k.small + fetch decision.correct |
+| `dq-parts2k-smallfetchdecision-correct-ci` | [33.2, 43.0] | DEFERRED_QWEN_GLM.parts_2k.small + fetch decision.correct |
+| `dq-parts2k-smallfetchdecision-correct-n` | 379 | DEFERRED_QWEN_GLM.parts_2k.small + fetch decision.correct.n |
+| `dq-parts2k-smallfetchdecision-credited` | 60.4 | DEFERRED_QWEN_GLM.parts_2k.small + fetch decision.credited |
+| `dq-parts2k-smallfetchdecision-credited-ci` | [55.4, 65.4] | DEFERRED_QWEN_GLM.parts_2k.small + fetch decision.credited |
+| `dq-parts2k-smallfetchdecision-credited-n` | 379 | DEFERRED_QWEN_GLM.parts_2k.small + fetch decision.credited.n |
+| `dq-parts2k-smallfetchdecision-tokens` | 4,451 | DEFERRED_QWEN_GLM.parts_2k.small + fetch decision.tokens |
+| `dq-parts2k-smallfetchdecision-ungraded` | 1 | DEFERRED_QWEN_GLM.parts_2k.small + fetch decision.ungraded |
+| `dq-parts2k-smalltimesearch-correct` | 38.3 | DEFERRED_QWEN_GLM.parts_2k.small + time search.correct |
+| `dq-parts2k-smalltimesearch-correct-ci` | [33.2, 43.0] | DEFERRED_QWEN_GLM.parts_2k.small + time search.correct |
+| `dq-parts2k-smalltimesearch-correct-n` | 379 | DEFERRED_QWEN_GLM.parts_2k.small + time search.correct.n |
+| `dq-parts2k-smalltimesearch-credited` | 60.4 | DEFERRED_QWEN_GLM.parts_2k.small + time search.credited |
+| `dq-parts2k-smalltimesearch-credited-ci` | [55.4, 65.4] | DEFERRED_QWEN_GLM.parts_2k.small + time search.credited |
+| `dq-parts2k-smalltimesearch-credited-n` | 379 | DEFERRED_QWEN_GLM.parts_2k.small + time search.credited.n |
+| `dq-parts2k-smalltimesearch-tokens` | 4,451 | DEFERRED_QWEN_GLM.parts_2k.small + time search.tokens |
+| `dq-parts2k-smalltimesearch-ungraded` | 1 | DEFERRED_QWEN_GLM.parts_2k.small + time search.ungraded |
+| `dq-parts2k-smallstandingnotesandmerges-correct` | 38.2 | DEFERRED_QWEN_GLM.parts_2k.small + standing notes and merges.correct |
+| `dq-parts2k-smallstandingnotesandmerges-correct-ci` | [33.2, 43.2] | DEFERRED_QWEN_GLM.parts_2k.small + standing notes and merges.correct |
+| `dq-parts2k-smallstandingnotesandmerges-correct-n` | 380 | DEFERRED_QWEN_GLM.parts_2k.small + standing notes and merges.correct.n |
+| `dq-parts2k-smallstandingnotesandmerges-credited` | 62.4 | DEFERRED_QWEN_GLM.parts_2k.small + standing notes and merges.credited |
+| `dq-parts2k-smallstandingnotesandmerges-credited-ci` | [57.6, 67.1] | DEFERRED_QWEN_GLM.parts_2k.small + standing notes and merges.credited |
+| `dq-parts2k-smallstandingnotesandmerges-credited-n` | 380 | DEFERRED_QWEN_GLM.parts_2k.small + standing notes and merges.credited.n |
+| `dq-parts2k-smallstandingnotesandmerges-tokens` | 4,519 | DEFERRED_QWEN_GLM.parts_2k.small + standing notes and merges.tokens |
+| `dq-parts2k-smallstandingnotesandmerges-ungraded` | 0 | DEFERRED_QWEN_GLM.parts_2k.small + standing notes and merges.ungraded |
+| `dq-parts2k-smalleverything-correct` | 41.8 | DEFERRED_QWEN_GLM.parts_2k.small + everything.correct |
+| `dq-parts2k-smalleverything-correct-ci` | [36.8, 46.8] | DEFERRED_QWEN_GLM.parts_2k.small + everything.correct |
+| `dq-parts2k-smalleverything-correct-n` | 380 | DEFERRED_QWEN_GLM.parts_2k.small + everything.correct.n |
+| `dq-parts2k-smalleverything-credited` | 67.6 | DEFERRED_QWEN_GLM.parts_2k.small + everything.credited |
+| `dq-parts2k-smalleverything-credited-ci` | [62.9, 72.4] | DEFERRED_QWEN_GLM.parts_2k.small + everything.credited |
+| `dq-parts2k-smalleverything-credited-n` | 380 | DEFERRED_QWEN_GLM.parts_2k.small + everything.credited.n |
+| `dq-parts2k-smalleverything-tokens` | 4,486 | DEFERRED_QWEN_GLM.parts_2k.small + everything.tokens |
+| `dq-parts2k-smalleverything-ungraded` | 0 | DEFERRED_QWEN_GLM.parts_2k.small + everything.ungraded |
+| `dq-parts2ksteps-meaningsearchrerankedmeaningsearchnotreranked-diff` | +20.6 | DEFERRED_QWEN_GLM.parts_2k_steps.meaning search, reranked - meaning search, not reranked |
+| `dq-parts2ksteps-meaningsearchrerankedmeaningsearchnotreranked-ci` | [+15.6, +25.6] | DEFERRED_QWEN_GLM.parts_2k_steps.meaning search, reranked - meaning search, not reranked |
+| `dq-parts2ksteps-meaningsearchrerankedmeaningsearchnotreranked-n` | 379 | DEFERRED_QWEN_GLM.parts_2k_steps.meaning search, reranked - meaning search, not reranked.n |
+| `dq-parts2ksteps-meaningsearchrerankedmeaningsearchnotreranked-families` | 379 | DEFERRED_QWEN_GLM.parts_2k_steps.meaning search, reranked - meaning search, not reranked.families |
+| `dq-parts2ksteps-meaningsearchrerankedmeaningsearchnotreranked-p` | 3.1e-15 | DEFERRED_QWEN_GLM.parts_2k_steps.meaning search, reranked - meaning search, not reranked.p |
+| `dq-parts2ksteps-meaningsearchrerankedmeaningsearchnotreranked-better` | 92 | DEFERRED_QWEN_GLM.parts_2k_steps.meaning search, reranked - meaning search, not reranked.better |
+| `dq-parts2ksteps-meaningsearchrerankedmeaningsearchnotreranked-worse` | 14 | DEFERRED_QWEN_GLM.parts_2k_steps.meaning search, reranked - meaning search, not reranked.worse |
+| `dq-parts2ksteps-meaningsearchrerankedmeaningsearchnotreranked-sameprompt` | 1 | DEFERRED_QWEN_GLM.parts_2k_steps.meaning search, reranked - meaning search, not reranked.same_prompt |
+| `dq-parts2ksteps-meaningkeywordsnotrerankedmeaningsearchnotreranked-diff` | +5.3 | DEFERRED_QWEN_GLM.parts_2k_steps.meaning + keywords, not reranked - meaning search, not reranked |
+| `dq-parts2ksteps-meaningkeywordsnotrerankedmeaningsearchnotreranked-ci` | [+1.8, +8.9] | DEFERRED_QWEN_GLM.parts_2k_steps.meaning + keywords, not reranked - meaning search, not reranked |
+| `dq-parts2ksteps-meaningkeywordsnotrerankedmeaningsearchnotreranked-n` | 380 | DEFERRED_QWEN_GLM.parts_2k_steps.meaning + keywords, not reranked - meaning search, not reranked.n |
+| `dq-parts2ksteps-meaningkeywordsnotrerankedmeaningsearchnotreranked-families` | 380 | DEFERRED_QWEN_GLM.parts_2k_steps.meaning + keywords, not reranked - meaning search, not reranked.families |
+| `dq-parts2ksteps-meaningkeywordsnotrerankedmeaningsearchnotreranked-p` | 0.006 | DEFERRED_QWEN_GLM.parts_2k_steps.meaning + keywords, not reranked - meaning search, not reranked.p |
+| `dq-parts2ksteps-meaningkeywordsnotrerankedmeaningsearchnotreranked-better` | 34 | DEFERRED_QWEN_GLM.parts_2k_steps.meaning + keywords, not reranked - meaning search, not reranked.better |
+| `dq-parts2ksteps-meaningkeywordsnotrerankedmeaningsearchnotreranked-worse` | 14 | DEFERRED_QWEN_GLM.parts_2k_steps.meaning + keywords, not reranked - meaning search, not reranked.worse |
+| `dq-parts2ksteps-meaningkeywordsnotrerankedmeaningsearchnotreranked-sameprompt` | 71 | DEFERRED_QWEN_GLM.parts_2k_steps.meaning + keywords, not reranked - meaning search, not reranked.same_prompt |
+| `dq-parts2ksteps-smallversionmeaningkeywordsrerankermeaningkeywordsnotreranked-diff` | +19.0 | DEFERRED_QWEN_GLM.parts_2k_steps.small version (meaning + keywords + reranker) - meaning + keywords, not reranked |
+| `dq-parts2ksteps-smallversionmeaningkeywordsrerankermeaningkeywordsnotreranked-ci` | [+14.0, +24.3] | DEFERRED_QWEN_GLM.parts_2k_steps.small version (meaning + keywords + reranker) - meaning + keywords, not reranked |
+| `dq-parts2ksteps-smallversionmeaningkeywordsrerankermeaningkeywordsnotreranked-n` | 379 | DEFERRED_QWEN_GLM.parts_2k_steps.small version (meaning + keywords + reranker) - meaning + keywords, not reranked.n |
+| `dq-parts2ksteps-smallversionmeaningkeywordsrerankermeaningkeywordsnotreranked-families` | 379 | DEFERRED_QWEN_GLM.parts_2k_steps.small version (meaning + keywords + reranker) - meaning + keywords, not reranked.families |
+| `dq-parts2ksteps-smallversionmeaningkeywordsrerankermeaningkeywordsnotreranked-p` | 5.3e-12 | DEFERRED_QWEN_GLM.parts_2k_steps.small version (meaning + keywords + reranker) - meaning + keywords, not reranked.p |
+| `dq-parts2ksteps-smallversionmeaningkeywordsrerankermeaningkeywordsnotreranked-better` | 93 | DEFERRED_QWEN_GLM.parts_2k_steps.small version (meaning + keywords + reranker) - meaning + keywords, not reranked.better |
+| `dq-parts2ksteps-smallversionmeaningkeywordsrerankermeaningkeywordsnotreranked-worse` | 21 | DEFERRED_QWEN_GLM.parts_2k_steps.small version (meaning + keywords + reranker) - meaning + keywords, not reranked.worse |
+| `dq-parts2ksteps-smallversionmeaningkeywordsrerankermeaningkeywordsnotreranked-sameprompt` | 0 | DEFERRED_QWEN_GLM.parts_2k_steps.small version (meaning + keywords + reranker) - meaning + keywords, not reranked.same_prompt |
+| `dq-parts2ksteps-smallversionmeaningkeywordsrerankermeaningsearchreranked-diff` | +3.7 | DEFERRED_QWEN_GLM.parts_2k_steps.small version (meaning + keywords + reranker) - meaning search, reranked |
+| `dq-parts2ksteps-smallversionmeaningkeywordsrerankermeaningsearchreranked-ci` | [+0.8, +6.6] | DEFERRED_QWEN_GLM.parts_2k_steps.small version (meaning + keywords + reranker) - meaning search, reranked |
+| `dq-parts2ksteps-smallversionmeaningkeywordsrerankermeaningsearchreranked-n` | 379 | DEFERRED_QWEN_GLM.parts_2k_steps.small version (meaning + keywords + reranker) - meaning search, reranked.n |
+| `dq-parts2ksteps-smallversionmeaningkeywordsrerankermeaningsearchreranked-families` | 379 | DEFERRED_QWEN_GLM.parts_2k_steps.small version (meaning + keywords + reranker) - meaning search, reranked.families |
+| `dq-parts2ksteps-smallversionmeaningkeywordsrerankermeaningsearchreranked-p` | 0.02 | DEFERRED_QWEN_GLM.parts_2k_steps.small version (meaning + keywords + reranker) - meaning search, reranked.p |
+| `dq-parts2ksteps-smallversionmeaningkeywordsrerankermeaningsearchreranked-better` | 23 | DEFERRED_QWEN_GLM.parts_2k_steps.small version (meaning + keywords + reranker) - meaning search, reranked.better |
+| `dq-parts2ksteps-smallversionmeaningkeywordsrerankermeaningsearchreranked-worse` | 9 | DEFERRED_QWEN_GLM.parts_2k_steps.small version (meaning + keywords + reranker) - meaning search, reranked.worse |
+| `dq-parts2ksteps-smallversionmeaningkeywordsrerankermeaningsearchreranked-sameprompt` | 216 | DEFERRED_QWEN_GLM.parts_2k_steps.small version (meaning + keywords + reranker) - meaning search, reranked.same_prompt |
+| `dq-parts2ksteps-smallfactscodexsmallversionmeaningkeywordsreranker-diff` | +1.3 | DEFERRED_QWEN_GLM.parts_2k_steps.small + facts (codex) - small version (meaning + keywords + reranker) |
+| `dq-parts2ksteps-smallfactscodexsmallversionmeaningkeywordsreranker-ci` | [-2.6, +5.3] | DEFERRED_QWEN_GLM.parts_2k_steps.small + facts (codex) - small version (meaning + keywords + reranker) |
+| `dq-parts2ksteps-smallfactscodexsmallversionmeaningkeywordsreranker-n` | 378 | DEFERRED_QWEN_GLM.parts_2k_steps.small + facts (codex) - small version (meaning + keywords + reranker).n |
+| `dq-parts2ksteps-smallfactscodexsmallversionmeaningkeywordsreranker-families` | 378 | DEFERRED_QWEN_GLM.parts_2k_steps.small + facts (codex) - small version (meaning + keywords + reranker).families |
+| `dq-parts2ksteps-smallfactscodexsmallversionmeaningkeywordsreranker-p` | 0.603 | DEFERRED_QWEN_GLM.parts_2k_steps.small + facts (codex) - small version (meaning + keywords + reranker).p |
+| `dq-parts2ksteps-smallfactscodexsmallversionmeaningkeywordsreranker-better` | 32 | DEFERRED_QWEN_GLM.parts_2k_steps.small + facts (codex) - small version (meaning + keywords + reranker).better |
+| `dq-parts2ksteps-smallfactscodexsmallversionmeaningkeywordsreranker-worse` | 27 | DEFERRED_QWEN_GLM.parts_2k_steps.small + facts (codex) - small version (meaning + keywords + reranker).worse |
+| `dq-parts2ksteps-smallfactscodexsmallversionmeaningkeywordsreranker-sameprompt` | 0 | DEFERRED_QWEN_GLM.parts_2k_steps.small + facts (codex) - small version (meaning + keywords + reranker).same_prompt |
+| `dq-parts2ksteps-smallfetchdecisionsmallversionmeaningkeywordsreranker-diff` | +0.0 | DEFERRED_QWEN_GLM.parts_2k_steps.small + fetch decision - small version (meaning + keywords + reranker) |
+| `dq-parts2ksteps-smallfetchdecisionsmallversionmeaningkeywordsreranker-ci` | [+0.0, +0.0] | DEFERRED_QWEN_GLM.parts_2k_steps.small + fetch decision - small version (meaning + keywords + reranker) |
+| `dq-parts2ksteps-smallfetchdecisionsmallversionmeaningkeywordsreranker-n` | 379 | DEFERRED_QWEN_GLM.parts_2k_steps.small + fetch decision - small version (meaning + keywords + reranker).n |
+| `dq-parts2ksteps-smallfetchdecisionsmallversionmeaningkeywordsreranker-families` | 379 | DEFERRED_QWEN_GLM.parts_2k_steps.small + fetch decision - small version (meaning + keywords + reranker).families |
+| `dq-parts2ksteps-smallfetchdecisionsmallversionmeaningkeywordsreranker-p` | 1 | DEFERRED_QWEN_GLM.parts_2k_steps.small + fetch decision - small version (meaning + keywords + reranker).p |
+| `dq-parts2ksteps-smallfetchdecisionsmallversionmeaningkeywordsreranker-better` | 0 | DEFERRED_QWEN_GLM.parts_2k_steps.small + fetch decision - small version (meaning + keywords + reranker).better |
+| `dq-parts2ksteps-smallfetchdecisionsmallversionmeaningkeywordsreranker-worse` | 0 | DEFERRED_QWEN_GLM.parts_2k_steps.small + fetch decision - small version (meaning + keywords + reranker).worse |
+| `dq-parts2ksteps-smallfetchdecisionsmallversionmeaningkeywordsreranker-sameprompt` | 379 | DEFERRED_QWEN_GLM.parts_2k_steps.small + fetch decision - small version (meaning + keywords + reranker).same_prompt |
+| `dq-parts2ksteps-smalltimesearchsmallversionmeaningkeywordsreranker-diff` | +0.0 | DEFERRED_QWEN_GLM.parts_2k_steps.small + time search - small version (meaning + keywords + reranker) |
+| `dq-parts2ksteps-smalltimesearchsmallversionmeaningkeywordsreranker-ci` | [+0.0, +0.0] | DEFERRED_QWEN_GLM.parts_2k_steps.small + time search - small version (meaning + keywords + reranker) |
+| `dq-parts2ksteps-smalltimesearchsmallversionmeaningkeywordsreranker-n` | 379 | DEFERRED_QWEN_GLM.parts_2k_steps.small + time search - small version (meaning + keywords + reranker).n |
+| `dq-parts2ksteps-smalltimesearchsmallversionmeaningkeywordsreranker-families` | 379 | DEFERRED_QWEN_GLM.parts_2k_steps.small + time search - small version (meaning + keywords + reranker).families |
+| `dq-parts2ksteps-smalltimesearchsmallversionmeaningkeywordsreranker-p` | 1 | DEFERRED_QWEN_GLM.parts_2k_steps.small + time search - small version (meaning + keywords + reranker).p |
+| `dq-parts2ksteps-smalltimesearchsmallversionmeaningkeywordsreranker-better` | 0 | DEFERRED_QWEN_GLM.parts_2k_steps.small + time search - small version (meaning + keywords + reranker).better |
+| `dq-parts2ksteps-smalltimesearchsmallversionmeaningkeywordsreranker-worse` | 0 | DEFERRED_QWEN_GLM.parts_2k_steps.small + time search - small version (meaning + keywords + reranker).worse |
+| `dq-parts2ksteps-smalltimesearchsmallversionmeaningkeywordsreranker-sameprompt` | 377 | DEFERRED_QWEN_GLM.parts_2k_steps.small + time search - small version (meaning + keywords + reranker).same_prompt |
+| `dq-parts2ksteps-smallstandingnotesandmergessmallversionmeaningkeywordsreranker-diff` | +0.0 | DEFERRED_QWEN_GLM.parts_2k_steps.small + standing notes and merges - small version (meaning + keywords + reranker) |
+| `dq-parts2ksteps-smallstandingnotesandmergessmallversionmeaningkeywordsreranker-ci` | [-2.9, +3.2] | DEFERRED_QWEN_GLM.parts_2k_steps.small + standing notes and merges - small version (meaning + keywords + reranker) |
+| `dq-parts2ksteps-smallstandingnotesandmergessmallversionmeaningkeywordsreranker-n` | 379 | DEFERRED_QWEN_GLM.parts_2k_steps.small + standing notes and merges - small version (meaning + keywords + reranker).n |
+| `dq-parts2ksteps-smallstandingnotesandmergessmallversionmeaningkeywordsreranker-families` | 379 | DEFERRED_QWEN_GLM.parts_2k_steps.small + standing notes and merges - small version (meaning + keywords + reranker).families |
+| `dq-parts2ksteps-smallstandingnotesandmergessmallversionmeaningkeywordsreranker-p` | 1 | DEFERRED_QWEN_GLM.parts_2k_steps.small + standing notes and merges - small version (meaning + keywords + reranker).p |
+| `dq-parts2ksteps-smallstandingnotesandmergessmallversionmeaningkeywordsreranker-better` | 17 | DEFERRED_QWEN_GLM.parts_2k_steps.small + standing notes and merges - small version (meaning + keywords + reranker).better |
+| `dq-parts2ksteps-smallstandingnotesandmergessmallversionmeaningkeywordsreranker-worse` | 17 | DEFERRED_QWEN_GLM.parts_2k_steps.small + standing notes and merges - small version (meaning + keywords + reranker).worse |
+| `dq-parts2ksteps-smallstandingnotesandmergessmallversionmeaningkeywordsreranker-sameprompt` | 0 | DEFERRED_QWEN_GLM.parts_2k_steps.small + standing notes and merges - small version (meaning + keywords + reranker).same_prompt |
+| `dq-parts2ksteps-smalleverythingsmallversionmeaningkeywordsreranker-diff` | +3.7 | DEFERRED_QWEN_GLM.parts_2k_steps.small + everything - small version (meaning + keywords + reranker) |
+| `dq-parts2ksteps-smalleverythingsmallversionmeaningkeywordsreranker-ci` | [-0.5, +7.9] | DEFERRED_QWEN_GLM.parts_2k_steps.small + everything - small version (meaning + keywords + reranker) |
+| `dq-parts2ksteps-smalleverythingsmallversionmeaningkeywordsreranker-n` | 379 | DEFERRED_QWEN_GLM.parts_2k_steps.small + everything - small version (meaning + keywords + reranker).n |
+| `dq-parts2ksteps-smalleverythingsmallversionmeaningkeywordsreranker-families` | 379 | DEFERRED_QWEN_GLM.parts_2k_steps.small + everything - small version (meaning + keywords + reranker).families |
+| `dq-parts2ksteps-smalleverythingsmallversionmeaningkeywordsreranker-p` | 0.098 | DEFERRED_QWEN_GLM.parts_2k_steps.small + everything - small version (meaning + keywords + reranker).p |
+| `dq-parts2ksteps-smalleverythingsmallversionmeaningkeywordsreranker-better` | 38 | DEFERRED_QWEN_GLM.parts_2k_steps.small + everything - small version (meaning + keywords + reranker).better |
+| `dq-parts2ksteps-smalleverythingsmallversionmeaningkeywordsreranker-worse` | 24 | DEFERRED_QWEN_GLM.parts_2k_steps.small + everything - small version (meaning + keywords + reranker).worse |
+| `dq-parts2ksteps-smalleverythingsmallversionmeaningkeywordsreranker-sameprompt` | 0 | DEFERRED_QWEN_GLM.parts_2k_steps.small + everything - small version (meaning + keywords + reranker).same_prompt |
+| `dq-parts2ksteps-iceasshippedsmalleverything-diff` | -2.6 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE as shipped - small + everything |
+| `dq-parts2ksteps-iceasshippedsmalleverything-ci` | [-5.8, +0.5] | DEFERRED_QWEN_GLM.parts_2k_steps.ICE as shipped - small + everything |
+| `dq-parts2ksteps-iceasshippedsmalleverything-n` | 380 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE as shipped - small + everything.n |
+| `dq-parts2ksteps-iceasshippedsmalleverything-families` | 380 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE as shipped - small + everything.families |
+| `dq-parts2ksteps-iceasshippedsmalleverything-p` | 0.143 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE as shipped - small + everything.p |
+| `dq-parts2ksteps-iceasshippedsmalleverything-better` | 14 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE as shipped - small + everything.better |
+| `dq-parts2ksteps-iceasshippedsmalleverything-worse` | 24 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE as shipped - small + everything.worse |
+| `dq-parts2ksteps-iceasshippedsmalleverything-sameprompt` | 124 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE as shipped - small + everything.same_prompt |
+| `dq-parts2ksteps-iceasshippedsmallversionmeaningkeywordsreranker-diff` | +1.1 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE as shipped - small version (meaning + keywords + reranker) |
+| `dq-parts2ksteps-iceasshippedsmallversionmeaningkeywordsreranker-ci` | [-3.4, +5.5] | DEFERRED_QWEN_GLM.parts_2k_steps.ICE as shipped - small version (meaning + keywords + reranker) |
+| `dq-parts2ksteps-iceasshippedsmallversionmeaningkeywordsreranker-n` | 379 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE as shipped - small version (meaning + keywords + reranker).n |
+| `dq-parts2ksteps-iceasshippedsmallversionmeaningkeywordsreranker-families` | 379 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE as shipped - small version (meaning + keywords + reranker).families |
+| `dq-parts2ksteps-iceasshippedsmallversionmeaningkeywordsreranker-p` | 0.724 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE as shipped - small version (meaning + keywords + reranker).p |
+| `dq-parts2ksteps-iceasshippedsmallversionmeaningkeywordsreranker-better` | 38 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE as shipped - small version (meaning + keywords + reranker).better |
+| `dq-parts2ksteps-iceasshippedsmallversionmeaningkeywordsreranker-worse` | 34 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE as shipped - small version (meaning + keywords + reranker).worse |
+| `dq-parts2ksteps-iceasshippedsmallversionmeaningkeywordsreranker-sameprompt` | 0 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE as shipped - small version (meaning + keywords + reranker).same_prompt |
+| `dq-parts2ksteps-iceat2kiceatfullbudget-diff` | -15.0 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - ICE at full budget |
+| `dq-parts2ksteps-iceat2kiceatfullbudget-ci` | [-20.0, -10.0] | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - ICE at full budget |
+| `dq-parts2ksteps-iceat2kiceatfullbudget-n` | 380 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - ICE at full budget.n |
+| `dq-parts2ksteps-iceat2kiceatfullbudget-families` | 380 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - ICE at full budget.families |
+| `dq-parts2ksteps-iceat2kiceatfullbudget-p` | 1.5e-8 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - ICE at full budget.p |
+| `dq-parts2ksteps-iceat2kiceatfullbudget-better` | 23 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - ICE at full budget.better |
+| `dq-parts2ksteps-iceat2kiceatfullbudget-worse` | 80 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - ICE at full budget.worse |
+| `dq-parts2ksteps-iceat2kiceatfullbudget-sameprompt` | 1 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - ICE at full budget.same_prompt |
+| `dq-parts2ksteps-iceat2kvectoratfullbudget-diff` | -0.5 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - vector at full budget |
+| `dq-parts2ksteps-iceat2kvectoratfullbudget-ci` | [-5.8, +5.0] | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - vector at full budget |
+| `dq-parts2ksteps-iceat2kvectoratfullbudget-n` | 380 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - vector at full budget.n |
+| `dq-parts2ksteps-iceat2kvectoratfullbudget-families` | 380 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - vector at full budget.families |
+| `dq-parts2ksteps-iceat2kvectoratfullbudget-p` | 0.924 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - vector at full budget.p |
+| `dq-parts2ksteps-iceat2kvectoratfullbudget-better` | 54 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - vector at full budget.better |
+| `dq-parts2ksteps-iceat2kvectoratfullbudget-worse` | 56 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - vector at full budget.worse |
+| `dq-parts2ksteps-iceat2kvectoratfullbudget-sameprompt` | 0 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - vector at full budget.same_prompt |
+| `dq-parts2ksteps-iceat2kvectorsearch-diff` | -0.5 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - vector search |
+| `dq-parts2ksteps-iceat2kvectorsearch-ci` | [-5.8, +5.0] | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - vector search |
+| `dq-parts2ksteps-iceat2kvectorsearch-n` | 380 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - vector search.n |
+| `dq-parts2ksteps-iceat2kvectorsearch-families` | 380 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - vector search.families |
+| `dq-parts2ksteps-iceat2kvectorsearch-p` | 0.924 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - vector search.p |
+| `dq-parts2ksteps-iceat2kvectorsearch-better` | 54 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - vector search.better |
+| `dq-parts2ksteps-iceat2kvectorsearch-worse` | 56 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - vector search.worse |
+| `dq-parts2ksteps-iceat2kvectorsearch-sameprompt` | 0 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - vector search.same_prompt |
+| `dq-parts2ksteps-iceat2kvectorsearch-tokens` | 32,504 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - vector search.tokens |
+| `dq-parts2ksteps-iceat2kamem-diff` | +4.5 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - A-Mem |
+| `dq-parts2ksteps-iceat2kamem-ci` | [-0.5, +9.7] | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - A-Mem |
+| `dq-parts2ksteps-iceat2kamem-n` | 380 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - A-Mem.n |
+| `dq-parts2ksteps-iceat2kamem-families` | 380 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - A-Mem.families |
+| `dq-parts2ksteps-iceat2kamem-p` | 0.104 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - A-Mem.p |
+| `dq-parts2ksteps-iceat2kamem-better` | 57 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - A-Mem.better |
+| `dq-parts2ksteps-iceat2kamem-worse` | 40 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - A-Mem.worse |
+| `dq-parts2ksteps-iceat2kamem-sameprompt` | 0 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - A-Mem.same_prompt |
+| `dq-parts2ksteps-iceat2kamem-tokens` | 17,735 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - A-Mem.tokens |
+| `dq-parts2ksteps-iceat2kmem0-diff` | +16.8 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - Mem0 |
+| `dq-parts2ksteps-iceat2kmem0-ci` | [+11.6, +22.1] | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - Mem0 |
+| `dq-parts2ksteps-iceat2kmem0-n` | 380 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - Mem0.n |
+| `dq-parts2ksteps-iceat2kmem0-families` | 380 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - Mem0.families |
+| `dq-parts2ksteps-iceat2kmem0-p` | 1.3e-9 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - Mem0.p |
+| `dq-parts2ksteps-iceat2kmem0-better` | 89 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - Mem0.better |
+| `dq-parts2ksteps-iceat2kmem0-worse` | 25 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - Mem0.worse |
+| `dq-parts2ksteps-iceat2kmem0-sameprompt` | 0 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - Mem0.same_prompt |
+| `dq-parts2ksteps-iceat2kmem0-tokens` | 3,460 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - Mem0.tokens |
+| `dq-parts2ksteps-iceat2kgraphiti-diff` | +31.1 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - Graphiti |
+| `dq-parts2ksteps-iceat2kgraphiti-ci` | [+26.1, +36.3] | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - Graphiti |
+| `dq-parts2ksteps-iceat2kgraphiti-n` | 380 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - Graphiti.n |
+| `dq-parts2ksteps-iceat2kgraphiti-families` | 380 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - Graphiti.families |
+| `dq-parts2ksteps-iceat2kgraphiti-p` | 3.1e-27 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - Graphiti.p |
+| `dq-parts2ksteps-iceat2kgraphiti-better` | 128 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - Graphiti.better |
+| `dq-parts2ksteps-iceat2kgraphiti-worse` | 10 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - Graphiti.worse |
+| `dq-parts2ksteps-iceat2kgraphiti-sameprompt` | 0 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - Graphiti.same_prompt |
+| `dq-parts2ksteps-iceat2kgraphiti-tokens` | 3,263 | DEFERRED_QWEN_GLM.parts_2k_steps.ICE at 2K - Graphiti.tokens |
+| `dq-s9-ungraded-loorerankfetch` | 1 | DEFERRED_QWEN_GLM.s9.ungraded.loo_rerank_fetch |
+| `dq-s9-whole` | 82.7 | DEFERRED_QWEN_GLM.s9.whole |
+| `dq-s9-whole-ci` | [77.5, 87.4] | DEFERRED_QWEN_GLM.s9.whole |
+| `dq-s9-whole-n` | 271 | DEFERRED_QWEN_GLM.s9.whole.n |
+| `dq-s9-fixed` | 82.6 | DEFERRED_QWEN_GLM.s9.fixed |
+| `dq-s9-fixed-ci` | [77.5, 87.3] | DEFERRED_QWEN_GLM.s9.fixed |
+| `dq-s9-fixed-n` | 270 | DEFERRED_QWEN_GLM.s9.fixed.n |
+| `dq-s9-all-diff` | +0.0 | DEFERRED_QWEN_GLM.s9.all |
+| `dq-s9-all-ci` | [-4.0, +3.9] | DEFERRED_QWEN_GLM.s9.all |
+| `dq-s9-all-n` | 270 | DEFERRED_QWEN_GLM.s9.all.n |
+| `dq-s9-all-families` | 198 | DEFERRED_QWEN_GLM.s9.all.families |
+| `dq-s9-all-p` | 1 | DEFERRED_QWEN_GLM.s9.all.p |
+| `dq-s9-all-better` | 16 | DEFERRED_QWEN_GLM.s9.all.better |
+| `dq-s9-all-worse` | 16 | DEFERRED_QWEN_GLM.s9.all.worse |
+| `dq-s9-all-sameprompt` | 0 | DEFERRED_QWEN_GLM.s9.all.same_prompt |
+| `dq-s9-readagain-diff` | +0.0 | DEFERRED_QWEN_GLM.s9.read_again |
+| `dq-s9-readagain-ci` | [-11.1, +11.1] | DEFERRED_QWEN_GLM.s9.read_again |
+| `dq-s9-readagain-n` | 27 | DEFERRED_QWEN_GLM.s9.read_again.n |
+| `dq-s9-readagain-families` | 26 | DEFERRED_QWEN_GLM.s9.read_again.families |
+| `dq-s9-readagain-p` | 1 | DEFERRED_QWEN_GLM.s9.read_again.p |
+| `dq-s9-readagain-better` | 1 | DEFERRED_QWEN_GLM.s9.read_again.better |
+| `dq-s9-readagain-worse` | 1 | DEFERRED_QWEN_GLM.s9.read_again.worse |
+| `dq-s9-readagain-sameprompt` | 0 | DEFERRED_QWEN_GLM.s9.read_again.same_prompt |
+| `dq-s9-kept-diff` | +0.0 | DEFERRED_QWEN_GLM.s9.kept |
+| `dq-s9-kept-ci` | [-4.2, +4.3] | DEFERRED_QWEN_GLM.s9.kept |
+| `dq-s9-kept-n` | 243 | DEFERRED_QWEN_GLM.s9.kept.n |
+| `dq-s9-kept-families` | 183 | DEFERRED_QWEN_GLM.s9.kept.families |
+| `dq-s9-kept-p` | 1 | DEFERRED_QWEN_GLM.s9.kept.p |
+| `dq-s9-kept-better` | 15 | DEFERRED_QWEN_GLM.s9.kept.better |
+| `dq-s9-kept-worse` | 15 | DEFERRED_QWEN_GLM.s9.kept.worse |
+| `dq-s9-kept-sameprompt` | 0 | DEFERRED_QWEN_GLM.s9.kept.same_prompt |
+| `dq-samebudget-icefullbudget-correct` | 60.1 | DEFERRED_QWEN_GLM.same_budget.ICE, full budget.correct |
+| `dq-samebudget-icefullbudget-correct-ci` | [55.9, 64.2] | DEFERRED_QWEN_GLM.same_budget.ICE, full budget.correct |
+| `dq-samebudget-icefullbudget-correct-n` | 1,388 | DEFERRED_QWEN_GLM.same_budget.ICE, full budget.correct.n |
+| `dq-samebudget-icefullbudget-credited` | 79.7 | DEFERRED_QWEN_GLM.same_budget.ICE, full budget.credited |
+| `dq-samebudget-icefullbudget-credited-ci` | [76.4, 82.8] | DEFERRED_QWEN_GLM.same_budget.ICE, full budget.credited |
+| `dq-samebudget-icefullbudget-credited-n` | 1,388 | DEFERRED_QWEN_GLM.same_budget.ICE, full budget.credited.n |
+| `dq-samebudget-icefullbudget-tokens` | 31,548 | DEFERRED_QWEN_GLM.same_budget.ICE, full budget.tokens |
+| `dq-samebudget-icefullbudget-ungraded` | 2 | DEFERRED_QWEN_GLM.same_budget.ICE, full budget.ungraded |
+| `dq-samebudget-vectorsearchfullbudget-correct` | 47.4 | DEFERRED_QWEN_GLM.same_budget.vector search, full budget.correct |
+| `dq-samebudget-vectorsearchfullbudget-correct-ci` | [42.8, 51.9] | DEFERRED_QWEN_GLM.same_budget.vector search, full budget.correct |
+| `dq-samebudget-vectorsearchfullbudget-correct-n` | 1,389 | DEFERRED_QWEN_GLM.same_budget.vector search, full budget.correct.n |
+| `dq-samebudget-vectorsearchfullbudget-credited` | 65.8 | DEFERRED_QWEN_GLM.same_budget.vector search, full budget.credited |
+| `dq-samebudget-vectorsearchfullbudget-credited-ci` | [61.7, 70.0] | DEFERRED_QWEN_GLM.same_budget.vector search, full budget.credited |
+| `dq-samebudget-vectorsearchfullbudget-credited-n` | 1,389 | DEFERRED_QWEN_GLM.same_budget.vector search, full budget.credited.n |
+| `dq-samebudget-vectorsearchfullbudget-tokens` | 32,504 | DEFERRED_QWEN_GLM.same_budget.vector search, full budget.tokens |
+| `dq-samebudget-vectorsearchfullbudget-ungraded` | 1 | DEFERRED_QWEN_GLM.same_budget.vector search, full budget.ungraded |
+| `dq-samebudget-iceat2k-correct` | 49.5 | DEFERRED_QWEN_GLM.same_budget.ICE at 2K.correct |
+| `dq-samebudget-iceat2k-correct-ci` | [45.2, 53.8] | DEFERRED_QWEN_GLM.same_budget.ICE at 2K.correct |
+| `dq-samebudget-iceat2k-correct-n` | 1,373 | DEFERRED_QWEN_GLM.same_budget.ICE at 2K.correct.n |
+| `dq-samebudget-iceat2k-credited` | 69.6 | DEFERRED_QWEN_GLM.same_budget.ICE at 2K.credited |
+| `dq-samebudget-iceat2k-credited-ci` | [65.7, 73.3] | DEFERRED_QWEN_GLM.same_budget.ICE at 2K.credited |
+| `dq-samebudget-iceat2k-credited-n` | 1,373 | DEFERRED_QWEN_GLM.same_budget.ICE at 2K.credited.n |
+| `dq-samebudget-iceat2k-tokens` | 4,537 | DEFERRED_QWEN_GLM.same_budget.ICE at 2K.tokens |
+| `dq-samebudget-iceat2k-ungraded` | 17 | DEFERRED_QWEN_GLM.same_budget.ICE at 2K.ungraded |
+| `dq-samebudget-vectorsearchat2k-correct` | 31.8 | DEFERRED_QWEN_GLM.same_budget.vector search at 2K.correct |
+| `dq-samebudget-vectorsearchat2k-correct-ci` | [27.5, 36.0] | DEFERRED_QWEN_GLM.same_budget.vector search at 2K.correct |
+| `dq-samebudget-vectorsearchat2k-correct-n` | 1,378 | DEFERRED_QWEN_GLM.same_budget.vector search at 2K.correct.n |
+| `dq-samebudget-vectorsearchat2k-credited` | 45.6 | DEFERRED_QWEN_GLM.same_budget.vector search at 2K.credited |
+| `dq-samebudget-vectorsearchat2k-credited-ci` | [41.2, 50.0] | DEFERRED_QWEN_GLM.same_budget.vector search at 2K.credited |
+| `dq-samebudget-vectorsearchat2k-credited-n` | 1,378 | DEFERRED_QWEN_GLM.same_budget.vector search at 2K.credited.n |
+| `dq-samebudget-vectorsearchat2k-tokens` | 4,870 | DEFERRED_QWEN_GLM.same_budget.vector search at 2K.tokens |
+| `dq-samebudget-vectorsearchat2k-ungraded` | 12 | DEFERRED_QWEN_GLM.same_budget.vector search at 2K.ungraded |
+| `dq-samebudget-amem-correct` | 42.4 | DEFERRED_QWEN_GLM.same_budget.A-Mem.correct |
+| `dq-samebudget-amem-correct-ci` | [37.7, 47.1] | DEFERRED_QWEN_GLM.same_budget.A-Mem.correct |
+| `dq-samebudget-amem-correct-n` | 1,390 | DEFERRED_QWEN_GLM.same_budget.A-Mem.correct.n |
+| `dq-samebudget-amem-credited` | 60.7 | DEFERRED_QWEN_GLM.same_budget.A-Mem.credited |
+| `dq-samebudget-amem-credited-ci` | [56.3, 65.0] | DEFERRED_QWEN_GLM.same_budget.A-Mem.credited |
+| `dq-samebudget-amem-credited-n` | 1,390 | DEFERRED_QWEN_GLM.same_budget.A-Mem.credited.n |
+| `dq-samebudget-amem-tokens` | 17,735 | DEFERRED_QWEN_GLM.same_budget.A-Mem.tokens |
+| `dq-samebudget-amem-ungraded` | 0 | DEFERRED_QWEN_GLM.same_budget.A-Mem.ungraded |
+| `dq-samebudget-mem0-correct` | 30.7 | DEFERRED_QWEN_GLM.same_budget.Mem0.correct |
+| `dq-samebudget-mem0-correct-ci` | [26.5, 34.9] | DEFERRED_QWEN_GLM.same_budget.Mem0.correct |
+| `dq-samebudget-mem0-correct-n` | 1,389 | DEFERRED_QWEN_GLM.same_budget.Mem0.correct.n |
+| `dq-samebudget-mem0-credited` | 54.5 | DEFERRED_QWEN_GLM.same_budget.Mem0.credited |
+| `dq-samebudget-mem0-credited-ci` | [50.0, 59.1] | DEFERRED_QWEN_GLM.same_budget.Mem0.credited |
+| `dq-samebudget-mem0-credited-n` | 1,389 | DEFERRED_QWEN_GLM.same_budget.Mem0.credited.n |
+| `dq-samebudget-mem0-tokens` | 3,460 | DEFERRED_QWEN_GLM.same_budget.Mem0.tokens |
+| `dq-samebudget-mem0-ungraded` | 1 | DEFERRED_QWEN_GLM.same_budget.Mem0.ungraded |
+| `dq-samebudget-graphiti-correct` | 16.1 | DEFERRED_QWEN_GLM.same_budget.Graphiti.correct |
+| `dq-samebudget-graphiti-correct-ci` | [13.1, 19.3] | DEFERRED_QWEN_GLM.same_budget.Graphiti.correct |
+| `dq-samebudget-graphiti-correct-n` | 1,389 | DEFERRED_QWEN_GLM.same_budget.Graphiti.correct.n |
+| `dq-samebudget-graphiti-credited` | 29.7 | DEFERRED_QWEN_GLM.same_budget.Graphiti.credited |
+| `dq-samebudget-graphiti-credited-ci` | [25.9, 33.7] | DEFERRED_QWEN_GLM.same_budget.Graphiti.credited |
+| `dq-samebudget-graphiti-credited-n` | 1,389 | DEFERRED_QWEN_GLM.same_budget.Graphiti.credited.n |
+| `dq-samebudget-graphiti-tokens` | 3,263 | DEFERRED_QWEN_GLM.same_budget.Graphiti.tokens |
+| `dq-samebudget-graphiti-ungraded` | 1 | DEFERRED_QWEN_GLM.same_budget.Graphiti.ungraded |
+| `dq-samebudget-nomemoryrecentturnsonly-correct` | 11.2 | DEFERRED_QWEN_GLM.same_budget.no memory (recent turns only).correct |
+| `dq-samebudget-nomemoryrecentturnsonly-correct-ci` | [8.6, 14.0] | DEFERRED_QWEN_GLM.same_budget.no memory (recent turns only).correct |
+| `dq-samebudget-nomemoryrecentturnsonly-correct-n` | 1,370 | DEFERRED_QWEN_GLM.same_budget.no memory (recent turns only).correct.n |
+| `dq-samebudget-nomemoryrecentturnsonly-credited` | 14.0 | DEFERRED_QWEN_GLM.same_budget.no memory (recent turns only).credited |
+| `dq-samebudget-nomemoryrecentturnsonly-credited-ci` | [11.3, 17.0] | DEFERRED_QWEN_GLM.same_budget.no memory (recent turns only).credited |
+| `dq-samebudget-nomemoryrecentturnsonly-credited-n` | 1,370 | DEFERRED_QWEN_GLM.same_budget.no memory (recent turns only).credited.n |
+| `dq-samebudget-nomemoryrecentturnsonly-tokens` | 2,840 | DEFERRED_QWEN_GLM.same_budget.no memory (recent turns only).tokens |
+| `dq-samebudget-nomemoryrecentturnsonly-ungraded` | 20 | DEFERRED_QWEN_GLM.same_budget.no memory (recent turns only).ungraded |
+| `dq-samebudgetpaired-iceat2kvectorsearchat2k-diff` | +17.4 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - vector search at 2K |
+| `dq-samebudgetpaired-iceat2kvectorsearchat2k-ci` | [+13.5, +21.5] | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - vector search at 2K |
+| `dq-samebudgetpaired-iceat2kvectorsearchat2k-n` | 1,366 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - vector search at 2K.n |
+| `dq-samebudgetpaired-iceat2kvectorsearchat2k-families` | 439 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - vector search at 2K.families |
+| `dq-samebudgetpaired-iceat2kvectorsearchat2k-p` | 2.9e-35 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - vector search at 2K.p |
+| `dq-samebudgetpaired-iceat2kvectorsearchat2k-better` | 315 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - vector search at 2K.better |
+| `dq-samebudgetpaired-iceat2kvectorsearchat2k-worse` | 77 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - vector search at 2K.worse |
+| `dq-samebudgetpaired-iceat2kvectorsearchat2k-sameprompt` | 0 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - vector search at 2K.same_prompt |
+| `dq-samebudgetpaired-iceat2kvectorsearchat2k-perperson-story` | 15.8 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - vector search at 2K.per_person.STORY |
+| `dq-samebudgetpaired-iceat2kvectorsearchat2k-perperson-novel` | 23.9 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - vector search at 2K.per_person.NOVEL |
+| `dq-samebudgetpaired-iceat2kvectorsearchat2k-perperson-video` | 16.3 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - vector search at 2K.per_person.VIDEO |
+| `dq-samebudgetpaired-iceat2kvectorsearchat2k-perperson-circuit` | 16.7 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - vector search at 2K.per_person.CIRCUIT |
+| `dq-samebudgetpaired-iceat2kvectorsearchat2k-perperson-student` | 18.5 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - vector search at 2K.per_person.STUDENT |
+| `dq-samebudgetpaired-iceat2kvectorsearchat2k-perperson-demand` | 12.2 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - vector search at 2K.per_person.DEMAND |
+| `dq-samebudgetpaired-icefullbudgetvectorsearchfullbudget-diff` | +12.7 | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - vector search, full budget |
+| `dq-samebudgetpaired-icefullbudgetvectorsearchfullbudget-ci` | [+8.8, +16.7] | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - vector search, full budget |
+| `dq-samebudgetpaired-icefullbudgetvectorsearchfullbudget-n` | 1,387 | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - vector search, full budget.n |
+| `dq-samebudgetpaired-icefullbudgetvectorsearchfullbudget-families` | 442 | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - vector search, full budget.families |
+| `dq-samebudgetpaired-icefullbudgetvectorsearchfullbudget-p` | 2.8e-20 | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - vector search, full budget.p |
+| `dq-samebudgetpaired-icefullbudgetvectorsearchfullbudget-better` | 275 | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - vector search, full budget.better |
+| `dq-samebudgetpaired-icefullbudgetvectorsearchfullbudget-worse` | 99 | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - vector search, full budget.worse |
+| `dq-samebudgetpaired-icefullbudgetvectorsearchfullbudget-sameprompt` | 0 | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - vector search, full budget.same_prompt |
+| `dq-samebudgetpaired-icefullbudgetvectorsearchfullbudget-perperson-story` | 27.4 | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - vector search, full budget.per_person.STORY |
+| `dq-samebudgetpaired-icefullbudgetvectorsearchfullbudget-perperson-novel` | 6.4 | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - vector search, full budget.per_person.NOVEL |
+| `dq-samebudgetpaired-icefullbudgetvectorsearchfullbudget-perperson-video` | 15.3 | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - vector search, full budget.per_person.VIDEO |
+| `dq-samebudgetpaired-icefullbudgetvectorsearchfullbudget-perperson-circuit` | 1.5 | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - vector search, full budget.per_person.CIRCUIT |
+| `dq-samebudgetpaired-icefullbudgetvectorsearchfullbudget-perperson-student` | 16.2 | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - vector search, full budget.per_person.STUDENT |
+| `dq-samebudgetpaired-icefullbudgetvectorsearchfullbudget-perperson-demand` | 10.3 | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - vector search, full budget.per_person.DEMAND |
+| `dq-samebudgetpaired-iceat2kicefullbudget-diff` | -10.8 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - ICE, full budget |
+| `dq-samebudgetpaired-iceat2kicefullbudget-ci` | [-14.3, -7.4] | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - ICE, full budget |
+| `dq-samebudgetpaired-iceat2kicefullbudget-n` | 1,371 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - ICE, full budget.n |
+| `dq-samebudgetpaired-iceat2kicefullbudget-families` | 441 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - ICE, full budget.families |
+| `dq-samebudgetpaired-iceat2kicefullbudget-p` | 9.1e-17 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - ICE, full budget.p |
+| `dq-samebudgetpaired-iceat2kicefullbudget-better` | 88 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - ICE, full budget.better |
+| `dq-samebudgetpaired-iceat2kicefullbudget-worse` | 236 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - ICE, full budget.worse |
+| `dq-samebudgetpaired-iceat2kicefullbudget-sameprompt` | 17 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - ICE, full budget.same_prompt |
+| `dq-samebudgetpaired-iceat2kicefullbudget-perperson-story` | -14.3 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - ICE, full budget.per_person.STORY |
+| `dq-samebudgetpaired-iceat2kicefullbudget-perperson-novel` | -1.1 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - ICE, full budget.per_person.NOVEL |
+| `dq-samebudgetpaired-iceat2kicefullbudget-perperson-video` | -17.2 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - ICE, full budget.per_person.VIDEO |
+| `dq-samebudgetpaired-iceat2kicefullbudget-perperson-circuit` | -7.7 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - ICE, full budget.per_person.CIRCUIT |
+| `dq-samebudgetpaired-iceat2kicefullbudget-perperson-student` | -12.3 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - ICE, full budget.per_person.STUDENT |
+| `dq-samebudgetpaired-iceat2kicefullbudget-perperson-demand` | -14.9 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - ICE, full budget.per_person.DEMAND |
+| `dq-samebudgetpaired-vectorsearchat2kvectorsearchfullbudget-diff` | -15.6 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - vector search, full budget |
+| `dq-samebudgetpaired-vectorsearchat2kvectorsearchfullbudget-ci` | [-19.3, -12.0] | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - vector search, full budget |
+| `dq-samebudgetpaired-vectorsearchat2kvectorsearchfullbudget-n` | 1,377 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - vector search, full budget.n |
+| `dq-samebudgetpaired-vectorsearchat2kvectorsearchfullbudget-families` | 441 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - vector search, full budget.families |
+| `dq-samebudgetpaired-vectorsearchat2kvectorsearchfullbudget-p` | 3.0e-36 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - vector search, full budget.p |
+| `dq-samebudgetpaired-vectorsearchat2kvectorsearchfullbudget-better` | 51 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - vector search, full budget.better |
+| `dq-samebudgetpaired-vectorsearchat2kvectorsearchfullbudget-worse` | 266 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - vector search, full budget.worse |
+| `dq-samebudgetpaired-vectorsearchat2kvectorsearchfullbudget-sameprompt` | 0 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - vector search, full budget.same_prompt |
+| `dq-samebudgetpaired-vectorsearchat2kvectorsearchfullbudget-perperson-story` | -2.6 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - vector search, full budget.per_person.STORY |
+| `dq-samebudgetpaired-vectorsearchat2kvectorsearchfullbudget-perperson-novel` | -18.6 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - vector search, full budget.per_person.NOVEL |
+| `dq-samebudgetpaired-vectorsearchat2kvectorsearchfullbudget-perperson-video` | -18.7 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - vector search, full budget.per_person.VIDEO |
+| `dq-samebudgetpaired-vectorsearchat2kvectorsearchfullbudget-perperson-circuit` | -22.7 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - vector search, full budget.per_person.CIRCUIT |
+| `dq-samebudgetpaired-vectorsearchat2kvectorsearchfullbudget-perperson-student` | -15.7 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - vector search, full budget.per_person.STUDENT |
+| `dq-samebudgetpaired-vectorsearchat2kvectorsearchfullbudget-perperson-demand` | -16.6 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - vector search, full budget.per_person.DEMAND |
+| `dq-samebudgetpaired-iceat2kamem-diff` | +7.0 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - A-Mem |
+| `dq-samebudgetpaired-iceat2kamem-ci` | [+2.8, +11.1] | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - A-Mem |
+| `dq-samebudgetpaired-iceat2kamem-n` | 1,373 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - A-Mem.n |
+| `dq-samebudgetpaired-iceat2kamem-families` | 441 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - A-Mem.families |
+| `dq-samebudgetpaired-iceat2kamem-p` | 6.4e-7 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - A-Mem.p |
+| `dq-samebudgetpaired-iceat2kamem-better` | 232 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - A-Mem.better |
+| `dq-samebudgetpaired-iceat2kamem-worse` | 136 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - A-Mem.worse |
+| `dq-samebudgetpaired-iceat2kamem-sameprompt` | 0 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - A-Mem.same_prompt |
+| `dq-samebudgetpaired-iceat2kamem-perperson-story` | 6.0 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - A-Mem.per_person.STORY |
+| `dq-samebudgetpaired-iceat2kamem-perperson-novel` | 11.0 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - A-Mem.per_person.NOVEL |
+| `dq-samebudgetpaired-iceat2kamem-perperson-video` | 3.0 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - A-Mem.per_person.VIDEO |
+| `dq-samebudgetpaired-iceat2kamem-perperson-circuit` | 6.2 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - A-Mem.per_person.CIRCUIT |
+| `dq-samebudgetpaired-iceat2kamem-perperson-student` | 15.0 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - A-Mem.per_person.STUDENT |
+| `dq-samebudgetpaired-iceat2kamem-perperson-demand` | 100.0 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - A-Mem.per_person.DEMAND |
+| `dq-samebudgetpaired-iceat2kmem0-diff` | +18.7 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Mem0 |
+| `dq-samebudgetpaired-iceat2kmem0-ci` | [+14.4, +23.0] | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Mem0 |
+| `dq-samebudgetpaired-iceat2kmem0-n` | 1,372 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Mem0.n |
+| `dq-samebudgetpaired-iceat2kmem0-families` | 441 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Mem0.families |
+| `dq-samebudgetpaired-iceat2kmem0-p` | 1.2e-36 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Mem0.p |
+| `dq-samebudgetpaired-iceat2kmem0-better` | 345 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Mem0.better |
+| `dq-samebudgetpaired-iceat2kmem0-worse` | 89 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Mem0.worse |
+| `dq-samebudgetpaired-iceat2kmem0-sameprompt` | 0 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Mem0.same_prompt |
+| `dq-samebudgetpaired-iceat2kmem0-perperson-story` | 22.6 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Mem0.per_person.STORY |
+| `dq-samebudgetpaired-iceat2kmem0-perperson-novel` | 27.7 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Mem0.per_person.NOVEL |
+| `dq-samebudgetpaired-iceat2kmem0-perperson-video` | 13.4 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Mem0.per_person.VIDEO |
+| `dq-samebudgetpaired-iceat2kmem0-perperson-circuit` | 10.0 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Mem0.per_person.CIRCUIT |
+| `dq-samebudgetpaired-iceat2kmem0-perperson-student` | 22.8 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Mem0.per_person.STUDENT |
+| `dq-samebudgetpaired-iceat2kmem0-perperson-demand` | 14.4 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Mem0.per_person.DEMAND |
+| `dq-samebudgetpaired-iceat2kgraphiti-diff` | +33.4 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Graphiti |
+| `dq-samebudgetpaired-iceat2kgraphiti-ci` | [+28.9, +37.9] | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Graphiti |
+| `dq-samebudgetpaired-iceat2kgraphiti-n` | 1,372 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Graphiti.n |
+| `dq-samebudgetpaired-iceat2kgraphiti-families` | 441 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Graphiti.families |
+| `dq-samebudgetpaired-iceat2kgraphiti-p` | 1.3e-94 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Graphiti.p |
+| `dq-samebudgetpaired-iceat2kgraphiti-better` | 512 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Graphiti.better |
+| `dq-samebudgetpaired-iceat2kgraphiti-worse` | 54 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Graphiti.worse |
+| `dq-samebudgetpaired-iceat2kgraphiti-sameprompt` | 0 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Graphiti.same_prompt |
+| `dq-samebudgetpaired-iceat2kgraphiti-perperson-story` | 32.3 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Graphiti.per_person.STORY |
+| `dq-samebudgetpaired-iceat2kgraphiti-perperson-novel` | 42.0 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Graphiti.per_person.NOVEL |
+| `dq-samebudgetpaired-iceat2kgraphiti-perperson-video` | 23.3 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Graphiti.per_person.VIDEO |
+| `dq-samebudgetpaired-iceat2kgraphiti-perperson-circuit` | 35.5 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Graphiti.per_person.CIRCUIT |
+| `dq-samebudgetpaired-iceat2kgraphiti-perperson-student` | 39.4 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Graphiti.per_person.STUDENT |
+| `dq-samebudgetpaired-iceat2kgraphiti-perperson-demand` | 25.4 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - Graphiti.per_person.DEMAND |
+| `dq-samebudgetpaired-vectorsearchat2kamem-diff` | -10.7 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - A-Mem |
+| `dq-samebudgetpaired-vectorsearchat2kamem-ci` | [-14.5, -6.9] | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - A-Mem |
+| `dq-samebudgetpaired-vectorsearchat2kamem-n` | 1,378 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - A-Mem.n |
+| `dq-samebudgetpaired-vectorsearchat2kamem-families` | 441 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - A-Mem.families |
+| `dq-samebudgetpaired-vectorsearchat2kamem-p` | 2.4e-18 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - A-Mem.p |
+| `dq-samebudgetpaired-vectorsearchat2kamem-better` | 74 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - A-Mem.better |
+| `dq-samebudgetpaired-vectorsearchat2kamem-worse` | 222 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - A-Mem.worse |
+| `dq-samebudgetpaired-vectorsearchat2kamem-sameprompt` | 0 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - A-Mem.same_prompt |
+| `dq-samebudgetpaired-vectorsearchat2kamem-perperson-story` | -9.7 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - A-Mem.per_person.STORY |
+| `dq-samebudgetpaired-vectorsearchat2kamem-perperson-novel` | -12.9 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - A-Mem.per_person.NOVEL |
+| `dq-samebudgetpaired-vectorsearchat2kamem-perperson-video` | -13.2 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - A-Mem.per_person.VIDEO |
+| `dq-samebudgetpaired-vectorsearchat2kamem-perperson-circuit` | -10.8 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - A-Mem.per_person.CIRCUIT |
+| `dq-samebudgetpaired-vectorsearchat2kamem-perperson-student` | -4.5 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - A-Mem.per_person.STUDENT |
+| `dq-samebudgetpaired-vectorsearchat2kamem-perperson-demand` | -12.2 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - A-Mem.per_person.DEMAND |
+| `dq-samebudgetpaired-vectorsearchat2kmem0-diff` | +1.1 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - Mem0 |
+| `dq-samebudgetpaired-vectorsearchat2kmem0-ci` | [-2.9, +5.2] | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - Mem0 |
+| `dq-samebudgetpaired-vectorsearchat2kmem0-n` | 1,377 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - Mem0.n |
+| `dq-samebudgetpaired-vectorsearchat2kmem0-families` | 441 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - Mem0.families |
+| `dq-samebudgetpaired-vectorsearchat2kmem0-p` | 0.436 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - Mem0.p |
+| `dq-samebudgetpaired-vectorsearchat2kmem0-better` | 169 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - Mem0.better |
+| `dq-samebudgetpaired-vectorsearchat2kmem0-worse` | 154 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - Mem0.worse |
+| `dq-samebudgetpaired-vectorsearchat2kmem0-sameprompt` | 0 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - Mem0.same_prompt |
+| `dq-samebudgetpaired-vectorsearchat2kmem0-perperson-story` | 6.7 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - Mem0.per_person.STORY |
+| `dq-samebudgetpaired-vectorsearchat2kmem0-perperson-novel` | 3.8 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - Mem0.per_person.NOVEL |
+| `dq-samebudgetpaired-vectorsearchat2kmem0-perperson-video` | -3.0 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - Mem0.per_person.VIDEO |
+| `dq-samebudgetpaired-vectorsearchat2kmem0-perperson-circuit` | -6.9 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - Mem0.per_person.CIRCUIT |
+| `dq-samebudgetpaired-vectorsearchat2kmem0-perperson-student` | 3.4 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - Mem0.per_person.STUDENT |
+| `dq-samebudgetpaired-vectorsearchat2kmem0-perperson-demand` | 2.4 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - Mem0.per_person.DEMAND |
+| `dq-samebudgetpaired-vectorsearchat2kgraphiti-diff` | +15.7 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - Graphiti |
+| `dq-samebudgetpaired-vectorsearchat2kgraphiti-ci` | [+11.5, +20.0] | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - Graphiti |
+| `dq-samebudgetpaired-vectorsearchat2kgraphiti-n` | 1,377 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - Graphiti.n |
+| `dq-samebudgetpaired-vectorsearchat2kgraphiti-families` | 441 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - Graphiti.families |
+| `dq-samebudgetpaired-vectorsearchat2kgraphiti-p` | 1.6e-31 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - Graphiti.p |
+| `dq-samebudgetpaired-vectorsearchat2kgraphiti-better` | 289 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - Graphiti.better |
+| `dq-samebudgetpaired-vectorsearchat2kgraphiti-worse` | 73 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - Graphiti.worse |
+| `dq-samebudgetpaired-vectorsearchat2kgraphiti-sameprompt` | 0 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - Graphiti.same_prompt |
+| `dq-samebudgetpaired-vectorsearchat2kgraphiti-perperson-story` | 16.5 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - Graphiti.per_person.STORY |
+| `dq-samebudgetpaired-vectorsearchat2kgraphiti-perperson-novel` | 18.2 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - Graphiti.per_person.NOVEL |
+| `dq-samebudgetpaired-vectorsearchat2kgraphiti-perperson-video` | 6.9 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - Graphiti.per_person.VIDEO |
+| `dq-samebudgetpaired-vectorsearchat2kgraphiti-perperson-circuit` | 18.5 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - Graphiti.per_person.CIRCUIT |
+| `dq-samebudgetpaired-vectorsearchat2kgraphiti-perperson-student` | 20.2 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - Graphiti.per_person.STUDENT |
+| `dq-samebudgetpaired-vectorsearchat2kgraphiti-perperson-demand` | 12.7 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - Graphiti.per_person.DEMAND |
+| `dq-samebudgetpaired-icefullbudgetnomemoryrecentturnsonly-diff` | +49.0 | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - no memory (recent turns only) |
+| `dq-samebudgetpaired-icefullbudgetnomemoryrecentturnsonly-ci` | [+44.4, +53.7] | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - no memory (recent turns only) |
+| `dq-samebudgetpaired-icefullbudgetnomemoryrecentturnsonly-n` | 1,368 | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - no memory (recent turns only).n |
+| `dq-samebudgetpaired-icefullbudgetnomemoryrecentturnsonly-families` | 438 | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - no memory (recent turns only).families |
+| `dq-samebudgetpaired-icefullbudgetnomemoryrecentturnsonly-p` | 6.2e-162 | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - no memory (recent turns only).p |
+| `dq-samebudgetpaired-icefullbudgetnomemoryrecentturnsonly-better` | 708 | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - no memory (recent turns only).better |
+| `dq-samebudgetpaired-icefullbudgetnomemoryrecentturnsonly-worse` | 37 | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - no memory (recent turns only).worse |
+| `dq-samebudgetpaired-icefullbudgetnomemoryrecentturnsonly-sameprompt` | 0 | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - no memory (recent turns only).same_prompt |
+| `dq-samebudgetpaired-icefullbudgetnomemoryrecentturnsonly-perperson-story` | 48.5 | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - no memory (recent turns only).per_person.STORY |
+| `dq-samebudgetpaired-icefullbudgetnomemoryrecentturnsonly-perperson-novel` | 55.8 | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - no memory (recent turns only).per_person.NOVEL |
+| `dq-samebudgetpaired-icefullbudgetnomemoryrecentturnsonly-perperson-video` | 49.5 | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - no memory (recent turns only).per_person.VIDEO |
+| `dq-samebudgetpaired-icefullbudgetnomemoryrecentturnsonly-perperson-circuit` | 44.3 | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - no memory (recent turns only).per_person.CIRCUIT |
+| `dq-samebudgetpaired-icefullbudgetnomemoryrecentturnsonly-perperson-student` | 53.7 | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - no memory (recent turns only).per_person.STUDENT |
+| `dq-samebudgetpaired-icefullbudgetnomemoryrecentturnsonly-perperson-demand` | 43.0 | DEFERRED_QWEN_GLM.same_budget_paired.ICE, full budget - no memory (recent turns only).per_person.DEMAND |
+| `dq-samebudgetpaired-vectorsearchfullbudgetnomemoryrecentturnsonly-diff` | +35.9 | DEFERRED_QWEN_GLM.same_budget_paired.vector search, full budget - no memory (recent turns only) |
+| `dq-samebudgetpaired-vectorsearchfullbudgetnomemoryrecentturnsonly-ci` | [+31.2, +40.6] | DEFERRED_QWEN_GLM.same_budget_paired.vector search, full budget - no memory (recent turns only) |
+| `dq-samebudgetpaired-vectorsearchfullbudgetnomemoryrecentturnsonly-n` | 1,369 | DEFERRED_QWEN_GLM.same_budget_paired.vector search, full budget - no memory (recent turns only).n |
+| `dq-samebudgetpaired-vectorsearchfullbudgetnomemoryrecentturnsonly-families` | 438 | DEFERRED_QWEN_GLM.same_budget_paired.vector search, full budget - no memory (recent turns only).families |
+| `dq-samebudgetpaired-vectorsearchfullbudgetnomemoryrecentturnsonly-p` | 1.8e-115 | DEFERRED_QWEN_GLM.same_budget_paired.vector search, full budget - no memory (recent turns only).p |
+| `dq-samebudgetpaired-vectorsearchfullbudgetnomemoryrecentturnsonly-better` | 523 | DEFERRED_QWEN_GLM.same_budget_paired.vector search, full budget - no memory (recent turns only).better |
+| `dq-samebudgetpaired-vectorsearchfullbudgetnomemoryrecentturnsonly-worse` | 32 | DEFERRED_QWEN_GLM.same_budget_paired.vector search, full budget - no memory (recent turns only).worse |
+| `dq-samebudgetpaired-vectorsearchfullbudgetnomemoryrecentturnsonly-sameprompt` | 0 | DEFERRED_QWEN_GLM.same_budget_paired.vector search, full budget - no memory (recent turns only).same_prompt |
+| `dq-samebudgetpaired-vectorsearchfullbudgetnomemoryrecentturnsonly-perperson-story` | 20.5 | DEFERRED_QWEN_GLM.same_budget_paired.vector search, full budget - no memory (recent turns only).per_person.STORY |
+| `dq-samebudgetpaired-vectorsearchfullbudgetnomemoryrecentturnsonly-perperson-novel` | 48.8 | DEFERRED_QWEN_GLM.same_budget_paired.vector search, full budget - no memory (recent turns only).per_person.NOVEL |
+| `dq-samebudgetpaired-vectorsearchfullbudgetnomemoryrecentturnsonly-perperson-video` | 33.8 | DEFERRED_QWEN_GLM.same_budget_paired.vector search, full budget - no memory (recent turns only).per_person.VIDEO |
+| `dq-samebudgetpaired-vectorsearchfullbudgetnomemoryrecentturnsonly-perperson-circuit` | 42.8 | DEFERRED_QWEN_GLM.same_budget_paired.vector search, full budget - no memory (recent turns only).per_person.CIRCUIT |
+| `dq-samebudgetpaired-vectorsearchfullbudgetnomemoryrecentturnsonly-perperson-student` | 36.5 | DEFERRED_QWEN_GLM.same_budget_paired.vector search, full budget - no memory (recent turns only).per_person.STUDENT |
+| `dq-samebudgetpaired-vectorsearchfullbudgetnomemoryrecentturnsonly-perperson-demand` | 31.9 | DEFERRED_QWEN_GLM.same_budget_paired.vector search, full budget - no memory (recent turns only).per_person.DEMAND |
+| `dq-samebudgetpaired-iceat2knomemoryrecentturnsonly-diff` | +38.1 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - no memory (recent turns only) |
+| `dq-samebudgetpaired-iceat2knomemoryrecentturnsonly-ci` | [+33.4, +42.9] | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - no memory (recent turns only) |
+| `dq-samebudgetpaired-iceat2knomemoryrecentturnsonly-n` | 1,355 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - no memory (recent turns only).n |
+| `dq-samebudgetpaired-iceat2knomemoryrecentturnsonly-families` | 436 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - no memory (recent turns only).families |
+| `dq-samebudgetpaired-iceat2knomemoryrecentturnsonly-p` | 9.0e-119 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - no memory (recent turns only).p |
+| `dq-samebudgetpaired-iceat2knomemoryrecentturnsonly-better` | 555 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - no memory (recent turns only).better |
+| `dq-samebudgetpaired-iceat2knomemoryrecentturnsonly-worse` | 38 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - no memory (recent turns only).worse |
+| `dq-samebudgetpaired-iceat2knomemoryrecentturnsonly-sameprompt` | 0 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - no memory (recent turns only).same_prompt |
+| `dq-samebudgetpaired-iceat2knomemoryrecentturnsonly-perperson-story` | 33.6 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - no memory (recent turns only).per_person.STORY |
+| `dq-samebudgetpaired-iceat2knomemoryrecentturnsonly-perperson-novel` | 54.3 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - no memory (recent turns only).per_person.NOVEL |
+| `dq-samebudgetpaired-iceat2knomemoryrecentturnsonly-perperson-video` | 31.8 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - no memory (recent turns only).per_person.VIDEO |
+| `dq-samebudgetpaired-iceat2knomemoryrecentturnsonly-perperson-circuit` | 37.1 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - no memory (recent turns only).per_person.CIRCUIT |
+| `dq-samebudgetpaired-iceat2knomemoryrecentturnsonly-perperson-student` | 41.0 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - no memory (recent turns only).per_person.STUDENT |
+| `dq-samebudgetpaired-iceat2knomemoryrecentturnsonly-perperson-demand` | 28.4 | DEFERRED_QWEN_GLM.same_budget_paired.ICE at 2K - no memory (recent turns only).per_person.DEMAND |
+| `dq-samebudgetpaired-vectorsearchat2knomemoryrecentturnsonly-diff` | +20.5 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - no memory (recent turns only) |
+| `dq-samebudgetpaired-vectorsearchat2knomemoryrecentturnsonly-ci` | [+16.4, +24.7] | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - no memory (recent turns only) |
+| `dq-samebudgetpaired-vectorsearchat2knomemoryrecentturnsonly-n` | 1,361 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - no memory (recent turns only).n |
+| `dq-samebudgetpaired-vectorsearchat2knomemoryrecentturnsonly-families` | 437 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - no memory (recent turns only).families |
+| `dq-samebudgetpaired-vectorsearchat2knomemoryrecentturnsonly-p` | 4.8e-59 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - no memory (recent turns only).p |
+| `dq-samebudgetpaired-vectorsearchat2knomemoryrecentturnsonly-better` | 310 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - no memory (recent turns only).better |
+| `dq-samebudgetpaired-vectorsearchat2knomemoryrecentturnsonly-worse` | 31 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - no memory (recent turns only).worse |
+| `dq-samebudgetpaired-vectorsearchat2knomemoryrecentturnsonly-sameprompt` | 0 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - no memory (recent turns only).same_prompt |
+| `dq-samebudgetpaired-vectorsearchat2knomemoryrecentturnsonly-perperson-story` | 17.9 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - no memory (recent turns only).per_person.STORY |
+| `dq-samebudgetpaired-vectorsearchat2knomemoryrecentturnsonly-perperson-novel` | 30.2 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - no memory (recent turns only).per_person.NOVEL |
+| `dq-samebudgetpaired-vectorsearchat2knomemoryrecentturnsonly-perperson-video` | 15.3 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - no memory (recent turns only).per_person.VIDEO |
+| `dq-samebudgetpaired-vectorsearchat2knomemoryrecentturnsonly-perperson-circuit` | 20.4 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - no memory (recent turns only).per_person.CIRCUIT |
+| `dq-samebudgetpaired-vectorsearchat2knomemoryrecentturnsonly-perperson-student` | 21.6 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - no memory (recent turns only).per_person.STUDENT |
+| `dq-samebudgetpaired-vectorsearchat2knomemoryrecentturnsonly-perperson-demand` | 15.8 | DEFERRED_QWEN_GLM.same_budget_paired.vector search at 2K - no memory (recent turns only).per_person.DEMAND |
+| `dq-samebudgetpaired-amemnomemoryrecentturnsonly-diff` | +31.0 | DEFERRED_QWEN_GLM.same_budget_paired.A-Mem - no memory (recent turns only) |
+| `dq-samebudgetpaired-amemnomemoryrecentturnsonly-ci` | [+26.2, +35.8] | DEFERRED_QWEN_GLM.same_budget_paired.A-Mem - no memory (recent turns only) |
+| `dq-samebudgetpaired-amemnomemoryrecentturnsonly-n` | 1,370 | DEFERRED_QWEN_GLM.same_budget_paired.A-Mem - no memory (recent turns only).n |
+| `dq-samebudgetpaired-amemnomemoryrecentturnsonly-families` | 438 | DEFERRED_QWEN_GLM.same_budget_paired.A-Mem - no memory (recent turns only).families |
+| `dq-samebudgetpaired-amemnomemoryrecentturnsonly-p` | 5.1e-98 | DEFERRED_QWEN_GLM.same_budget_paired.A-Mem - no memory (recent turns only).p |
+| `dq-samebudgetpaired-amemnomemoryrecentturnsonly-better` | 456 | DEFERRED_QWEN_GLM.same_budget_paired.A-Mem - no memory (recent turns only).better |
+| `dq-samebudgetpaired-amemnomemoryrecentturnsonly-worse` | 31 | DEFERRED_QWEN_GLM.same_budget_paired.A-Mem - no memory (recent turns only).worse |
+| `dq-samebudgetpaired-amemnomemoryrecentturnsonly-sameprompt` | 0 | DEFERRED_QWEN_GLM.same_budget_paired.A-Mem - no memory (recent turns only).same_prompt |
+| `dq-samebudgetpaired-amemnomemoryrecentturnsonly-perperson-story` | 27.8 | DEFERRED_QWEN_GLM.same_budget_paired.A-Mem - no memory (recent turns only).per_person.STORY |
+| `dq-samebudgetpaired-amemnomemoryrecentturnsonly-perperson-novel` | 43.4 | DEFERRED_QWEN_GLM.same_budget_paired.A-Mem - no memory (recent turns only).per_person.NOVEL |
+| `dq-samebudgetpaired-amemnomemoryrecentturnsonly-perperson-video` | 28.2 | DEFERRED_QWEN_GLM.same_budget_paired.A-Mem - no memory (recent turns only).per_person.VIDEO |
+| `dq-samebudgetpaired-amemnomemoryrecentturnsonly-perperson-circuit` | 30.9 | DEFERRED_QWEN_GLM.same_budget_paired.A-Mem - no memory (recent turns only).per_person.CIRCUIT |
+| `dq-samebudgetpaired-amemnomemoryrecentturnsonly-perperson-student` | 25.8 | DEFERRED_QWEN_GLM.same_budget_paired.A-Mem - no memory (recent turns only).per_person.STUDENT |
+| `dq-samebudgetpaired-amemnomemoryrecentturnsonly-perperson-demand` | 27.1 | DEFERRED_QWEN_GLM.same_budget_paired.A-Mem - no memory (recent turns only).per_person.DEMAND |
+| `dq-samebudgetpaired-mem0nomemoryrecentturnsonly-diff` | +19.4 | DEFERRED_QWEN_GLM.same_budget_paired.Mem0 - no memory (recent turns only) |
+| `dq-samebudgetpaired-mem0nomemoryrecentturnsonly-ci` | [+15.4, +23.4] | DEFERRED_QWEN_GLM.same_budget_paired.Mem0 - no memory (recent turns only) |
+| `dq-samebudgetpaired-mem0nomemoryrecentturnsonly-n` | 1,369 | DEFERRED_QWEN_GLM.same_budget_paired.Mem0 - no memory (recent turns only).n |
+| `dq-samebudgetpaired-mem0nomemoryrecentturnsonly-families` | 438 | DEFERRED_QWEN_GLM.same_budget_paired.Mem0 - no memory (recent turns only).families |
+| `dq-samebudgetpaired-mem0nomemoryrecentturnsonly-p` | 7.7e-57 | DEFERRED_QWEN_GLM.same_budget_paired.Mem0 - no memory (recent turns only).p |
+| `dq-samebudgetpaired-mem0nomemoryrecentturnsonly-better` | 293 | DEFERRED_QWEN_GLM.same_budget_paired.Mem0 - no memory (recent turns only).better |
+| `dq-samebudgetpaired-mem0nomemoryrecentturnsonly-worse` | 28 | DEFERRED_QWEN_GLM.same_budget_paired.Mem0 - no memory (recent turns only).worse |
+| `dq-samebudgetpaired-mem0nomemoryrecentturnsonly-sameprompt` | 0 | DEFERRED_QWEN_GLM.same_budget_paired.Mem0 - no memory (recent turns only).same_prompt |
+| `dq-samebudgetpaired-mem0nomemoryrecentturnsonly-perperson-story` | 11.0 | DEFERRED_QWEN_GLM.same_budget_paired.Mem0 - no memory (recent turns only).per_person.STORY |
+| `dq-samebudgetpaired-mem0nomemoryrecentturnsonly-perperson-novel` | 26.4 | DEFERRED_QWEN_GLM.same_budget_paired.Mem0 - no memory (recent turns only).per_person.NOVEL |
+| `dq-samebudgetpaired-mem0nomemoryrecentturnsonly-perperson-video` | 18.4 | DEFERRED_QWEN_GLM.same_budget_paired.Mem0 - no memory (recent turns only).per_person.VIDEO |
+| `dq-samebudgetpaired-mem0nomemoryrecentturnsonly-perperson-circuit` | 27.5 | DEFERRED_QWEN_GLM.same_budget_paired.Mem0 - no memory (recent turns only).per_person.CIRCUIT |
+| `dq-samebudgetpaired-mem0nomemoryrecentturnsonly-perperson-student` | 18.0 | DEFERRED_QWEN_GLM.same_budget_paired.Mem0 - no memory (recent turns only).per_person.STUDENT |
+| `dq-samebudgetpaired-mem0nomemoryrecentturnsonly-perperson-demand` | 13.0 | DEFERRED_QWEN_GLM.same_budget_paired.Mem0 - no memory (recent turns only).per_person.DEMAND |
+| `dq-samebudgetpaired-graphitinomemoryrecentturnsonly-diff` | +4.5 | DEFERRED_QWEN_GLM.same_budget_paired.Graphiti - no memory (recent turns only) |
+| `dq-samebudgetpaired-graphitinomemoryrecentturnsonly-ci` | [+2.4, +6.8] | DEFERRED_QWEN_GLM.same_budget_paired.Graphiti - no memory (recent turns only) |
+| `dq-samebudgetpaired-graphitinomemoryrecentturnsonly-n` | 1,369 | DEFERRED_QWEN_GLM.same_budget_paired.Graphiti - no memory (recent turns only).n |
+| `dq-samebudgetpaired-graphitinomemoryrecentturnsonly-families` | 438 | DEFERRED_QWEN_GLM.same_budget_paired.Graphiti - no memory (recent turns only).families |
+| `dq-samebudgetpaired-graphitinomemoryrecentturnsonly-p` | 4.9e-8 | DEFERRED_QWEN_GLM.same_budget_paired.Graphiti - no memory (recent turns only).p |
+| `dq-samebudgetpaired-graphitinomemoryrecentturnsonly-better` | 96 | DEFERRED_QWEN_GLM.same_budget_paired.Graphiti - no memory (recent turns only).better |
+| `dq-samebudgetpaired-graphitinomemoryrecentturnsonly-worse` | 34 | DEFERRED_QWEN_GLM.same_budget_paired.Graphiti - no memory (recent turns only).worse |
+| `dq-samebudgetpaired-graphitinomemoryrecentturnsonly-sameprompt` | 11 | DEFERRED_QWEN_GLM.same_budget_paired.Graphiti - no memory (recent turns only).same_prompt |
+| `dq-samebudgetpaired-graphitinomemoryrecentturnsonly-perperson-story` | 1.5 | DEFERRED_QWEN_GLM.same_budget_paired.Graphiti - no memory (recent turns only).per_person.STORY |
+| `dq-samebudgetpaired-graphitinomemoryrecentturnsonly-perperson-novel` | 11.6 | DEFERRED_QWEN_GLM.same_budget_paired.Graphiti - no memory (recent turns only).per_person.NOVEL |
+| `dq-samebudgetpaired-graphitinomemoryrecentturnsonly-perperson-video` | 8.0 | DEFERRED_QWEN_GLM.same_budget_paired.Graphiti - no memory (recent turns only).per_person.VIDEO |
+| `dq-samebudgetpaired-graphitinomemoryrecentturnsonly-perperson-circuit` | 1.5 | DEFERRED_QWEN_GLM.same_budget_paired.Graphiti - no memory (recent turns only).per_person.CIRCUIT |
+| `dq-samebudgetpaired-graphitinomemoryrecentturnsonly-perperson-student` | 1.1 | DEFERRED_QWEN_GLM.same_budget_paired.Graphiti - no memory (recent turns only).per_person.STUDENT |
+| `dq-samebudgetpaired-graphitinomemoryrecentturnsonly-perperson-demand` | 2.9 | DEFERRED_QWEN_GLM.same_budget_paired.Graphiti - no memory (recent turns only).per_person.DEMAND |
+| `mj-glm-answers` | 183 | MINI_JUDGE_GLM.glm.all |
+| `mj-glm-verdicts` | 290 | MINI_JUDGE_GLM.glm.all |
+| `mj-glm-agree` | 92.1 | MINI_JUDGE_GLM.glm.all |
+| `mj-glm-kappa` | 0.79 | MINI_JUDGE_GLM.glm.all |
+| `mj-muse-answers` | 183 | MINI_JUDGE_GLM.muse.all |
+| `mj-muse-verdicts` | 290 | MINI_JUDGE_GLM.muse.all |
+| `mj-muse-agree` | 94.1 | MINI_JUDGE_GLM.muse.all |
+| `mj-muse-kappa` | 0.85 | MINI_JUDGE_GLM.muse.all |
+| `mj-glm-minusmuse-diff` | -2.1 | MINI_JUDGE_GLM.glm.all |
+| `mj-glm-minusmuse-ci` | [-5.2, +0.7] | MINI_JUDGE_GLM.glm.all |
+| `mj-margin` | 5 | MINI_JUDGE_GLM.margin_points |
 | `op-mem0-base` | 66.88 | published (CITATIONS_VERIFIED, read 2026-12-19) |
 | `op-mem0-graph` | 68.44 | published (CITATIONS_VERIFIED, read 2026-12-19) |
 | `op-mem0-base-tok` | 1,764 | published (CITATIONS_VERIFIED, read 2026-12-19) |

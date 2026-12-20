@@ -172,7 +172,7 @@ def own_parts(n):
         n.put(f"op-{k}", v, "published (CITATIONS_VERIFIED, read 2026-12-19)", plain=v.replace("{,}", ",").replace("$-$", "-"))
 
 
-FLAT = (("SEARCH_UNIT.json", "su"), ("PARTS_REAL.json", "prs"), ("PARTS_LME.json", "plm"), ("PARTS_LOCOMO.json", "plc"), ("SYSTEMS_AUDIT.json", "sa"), ("WITHOUT_WORLD.json", "nw"), ("S9_GATE.json", "sg"))
+FLAT = (("SEARCH_UNIT.json", "su"), ("PARTS_REAL.json", "prs"), ("PARTS_LME.json", "plm"), ("PARTS_LOCOMO.json", "plc"), ("SYSTEMS_AUDIT.json", "sa"), ("WITHOUT_WORLD.json", "nw"), ("S9_GATE.json", "sg"), ("DEFERRED_QWEN_GLM.json", "dq"))   # dq: the deferred runs, Qwen4 reader, GLM judge (20 Dec)
 
 
 def flat(n, key, x, src):
@@ -187,10 +187,11 @@ def flat(n, key, x, src):
                 n.diff(f"{key}-neg", -x["diff"], f"{src} (negated)")
                 n.interval(f"{key}-negci", [-x["ci95"][1], -x["ci95"][0]], f"{src} (negated)")
             rest = {k: v for k, v in x.items() if k not in ("diff", "ci95")}
-        elif "share" in x and "ci95" in x:
-            n.pct(key, x["share"], src)
+        elif ("share" in x or "rate" in x) and "ci95" in x:            # a rate with its interval (deferred_results.py says "rate")
+            share = x["share"] if "share" in x else x["rate"]
+            n.pct(key, share, src)
             n.rate_interval(f"{key}-ci", x["ci95"], src)
-            rest = {k: v for k, v in x.items() if k not in ("share", "ci95")}
+            rest = {k: v for k, v in x.items() if k not in ("share", "rate", "ci95")}
         else:
             rest = x
         for k, v in rest.items():
@@ -210,6 +211,17 @@ def results_keys(n, load):
     """Runs 20 and 21, ICE's parts on LongMemEval and LoCoMo, and the systems' audit (paper 2), every number by its path."""
     for name, prefix in FLAT:
         flat(n, prefix, load(name), name.removesuffix(".json"))
+    glm = load("MINI_JUDGE_GLM.json")                     # the deferred runs' judge against the human verdicts (round 4)
+    for who, r in (("glm", glm["round"]["judges"]["or-glm53flash-low"]["all"]), ("muse", glm["muse"]["all"])):
+        src = f"MINI_JUDGE_GLM.{who}.all"
+        n.int(f"mj-{who}-answers", r["answers"], src)
+        n.int(f"mj-{who}-verdicts", r["verdicts"], src)
+        n.pct(f"mj-{who}-agree", r["agreement"], src)
+        n.score(f"mj-{who}-kappa", r["kappa"], src, digits=2)
+    r = glm["round"]["judges"]["or-glm53flash-low"]["all"]
+    n.diff("mj-glm-minusmuse-diff", r["minus_muse"], "MINI_JUDGE_GLM.glm.all")
+    n.interval("mj-glm-minusmuse-ci", r["minus_muse_ci95"], "MINI_JUDGE_GLM.glm.all")
+    n.put("mj-margin", f"{glm['margin_points']:.0f}", "MINI_JUDGE_GLM.margin_points")
     own_parts(n)
 
 

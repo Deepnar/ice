@@ -127,3 +127,25 @@ gate" (docs/PUBLISHING.md).
 - **R15 (maintainer, 2026-12-16) Visit each test once.** A reader who meets a benchmark's score in one section and another score of the same benchmark two sections
   later is lost, even when both are right. Each test has one section and one table; where it has two numbers (two budgets, two answering models) they stand side by
   side with the reason. Each section answers the question the one before it raised.
+
+## The single paper (maintainer, 2026-12-20): these win over anything above that differs
+- **R16 Title: "Rashomon Recall: What Makes a Memory System Win, Architecture or Benchmark?"** (confirmed 20 Dec). The introduction says once,
+  briefly, why: Rashomon (Kurosawa's film: witnesses give conflicting accounts of one event; here one memory gets conflicting verdicts from
+  different tests) and Recall (both remembering and the retrieval measure: the memory and the test of it). Never the phrase "Rashomon effect"
+  (in ML it is Breiman's many-equally-good-models sense; check that source before citing it).
+- **R17 Professional terms (corrects R6's reading).** Reviewers are ML and AI researchers: the field's standard terms are used as they are,
+  without explanation (recall@k, precision, NDCG, 95% CI, bootstrap, McNemar's test, Cohen's kappa, ablation, RAG, dense retrieval, BM25,
+  reranker, RRF, LLM-as-judge). Plain language means clear sentences, not avoiding the field's vocabulary. OUR OWN terms (found / kept /
+  read, the four points, the fetch decision, the codex, standing notes, LSREP's measures, and the like) are used too, each defined where it
+  first appears and again in the terms table.
+- **R18 Three labels, shown quietly (replaces R14's words; R14's grey ICE rows stay).** *Pre-registered* (fixed before any answer),
+  *pre-specified* (decided later, before its own data were seen; was "added"), *exploratory* (worked out from answers already in hand).
+  Label by TIMING, never by who ran it or how long; take each label from its PROVENANCE entry and show the maintainer the list before it
+  goes in. Shown as one small marker per table with a one-line legend, plus one paragraph in the method section; never in the running text.
+  Never "post-registration" (reads as registered after the results: HARKing).
+- **R19 Short captions.** One line: what the table shows, and its marker. The set-up (reader, judge) is said once per section, not under
+  every table; token counts and other detail go in a column or the appendix.
+- **R20 What the paper must showcase** (WRITING_PLAN "THE SINGLE PAPER"): ICE as an architecture (enough to rebuild it); LSREP as an idea,
+  a design and an evaluation; most results in the main text, the rest in the appendix with a one- or two-line pointer each; paper 1
+  (arXiv 2609.16730) cited and built on; related work as one argument; small to big, numbers never jumbled. The whole pre-registration and
+  its revisions go in the appendix. Reviews: SINGLE_PAPER_REVIEW.md.

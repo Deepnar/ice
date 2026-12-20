@@ -14,12 +14,171 @@
 % One argument: memory systems; how memory is evaluated; the long-conversation line (ACL/EMNLP). CITATIONS_VERIFIED only.
 
 \section{The memories under test}\label{sec:memories}
-% ICE as an architecture (figure): stored, read, written, aged; every part in a plain sentence with an example.
-% Plain vector search, long context, Mem0, A-Mem, Graphiti, no memory.
+A conversational memory does three things: it \emph{stores} pieces of a conversation, \emph{retrieves} some of them when a message
+arrives, and \emph{places} the retrieved pieces in the prompt in some order. Every memory we test does these three things differently.
+We take one of them apart: ICE (Infinite Context Engine), whose second version paper~1 introduced~\citep{sonar2026lsrep} and whose third
+version, frozen before the final run, is the one tested here. This section describes it in enough detail to rebuild it; \cref{app:ice}
+gives the settings, the formulas and one question traced step by step (\cref{tab:trace}).
+
+\begin{figure*}[t]\centering
+\resizebox{\linewidth}{!}{\input{figure_ice.tex}}
+\caption{\textbf{ICE as tested.} Solid arrows: the path of one message. Dashed arrows: background or conditional work.}\label{fig:ice}
+\end{figure*}
+
+\paragraph{Where it sits.} ICE is middleware between an OpenAI-compatible chat client and a model server (\cref{fig:ice}). Each request
+passes through it twice. Before the answering model is called, ICE decides whether memory is needed and builds the prompt. After the reply
+has streamed, it writes the exchange into memory in the background. Three small local models do all memory work: an embedding model and a
+cross-encoder reranker (Qwen3-Embedding and Qwen3-Reranker, 0.6B parameters each), and a background LLM (Gemma~4 E4B). Any model can answer. The design follows one
+decision: \textbf{keep the conversation's own words, and spend the effort on choosing among them.}
+
+\paragraph{What is stored.} The unit of storage is the \emph{exchange}: a user message together with the reply to it, kept verbatim with its
+timestamp, a dense embedding and a salience score that decays with age and rises each time the exchange is shown. Message and reply stay
+together on purpose, so that a question resembling a short message also brings back the long reply. Exchanges longer than 600 words are
+also split into overlapping \emph{excerpts}, retrievable on their own. Beside the exchanges, the background LLM writes \emph{facts}: single
+sentences, each grounded in an exact quote, with its speaker, its date, a validity interval, and whether it was asserted, suggested or only
+asked. There is no fixed relation vocabulary, and entity names stay as the conversation spells them. A fact is an index and a summary, never
+a replacement: the exchange behind it is always kept. \emph{Standing notes}, a few lines on the current topic and on what is still open, go
+into every prompt. \Cref{tab:ice-stores} lists every store.
+
+\paragraph{Reading: from a message to a prompt.} Four steps (\cref{fig:ice}).
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item \emph{The fetch decision.} A classifier head on the embedding model estimates how likely the message is to need memory, and one rule
+combines that estimate with the amount of conversation beyond the recent turns and with cues in the message (a named time, a word pointing
+back). The length term saturates at about 14,000 tokens; beyond it, any message the classifier puts above about 6\% is retrieved for, so in
+a long conversation the decision is nearly always yes. A ``no'' is checked: ICE retrieves anyway and keeps the result if the reranker scores
+the best candidate at even odds or better.
+\item \emph{Four retrievers in parallel}, because they miss different things (\cref{tab:ice-legs}): BM25 over exchanges, expanded with the
+other names of entities the message mentions; dense retrieval over exchanges and excerpts, weighted by salience and recency (shifted to a
+time the message names); retrieval over facts, by words, embedding and entity; and an archive retriever over exchanges that have decayed
+out of the main store.
+\item \emph{One order.} Reciprocal rank fusion (RRF) merges the four lists, with weights by kind of message; its only job is to choose the
+256 candidates (of about \R{cl-candidates} a question) that the cross-encoder reranker then scores against the message. The reranker's order
+is final: it is the only step before the answer in which a model reads question and memory together.
+\item \emph{Filling the budget.} The token budget is three quarters of the answering model's window, at least 4,000 and at most 40,000 tokens.
+Recent turns get a share that shrinks as the conversation grows; memory gets the rest. Pieces enter in the reranked order, each prefixed with
+the date it was said, until the budget is full; a piece already contained in another is skipped. A run can instead fix the memory budget,
+as at 2,000 tokens (\emph{2K}) throughout this paper.
+\end{enumerate}
+
+\paragraph{Writing: from a reply to a fact.} Nothing here delays an answer. The background LLM reads the exchange once and proposes facts,
+and a proposal must pass three checks: its quote occurs in the text, its speaker took part, and an NLI model finds that the cited text entails
+the sentence. A new fact is then compared with the current facts of the same speaker that name the same entities or lie closest in
+embedding space. For each pair the background LLM answers two questions: is this the same information, and does the newer fact contradict
+the older one? The same information adds a source to the older fact; a contradiction closes the older fact's validity and links the two;
+otherwise both stay current. A suggestion or a question never replaces an assertion, an older statement never replaces a newer one, and a
+failed call changes nothing. No fact is deleted, so the answering model can be told what holds now and what held before.
+
+\paragraph{Ageing and upkeep.} An exchange's salience decays by a few percent a day, more slowly once it has been shown; one that falls far
+enough moves to the archive, where its own retriever can still return it. Scheduled background jobs group exchanges by topic, rewrite the
+standing notes, and let the background LLM settle duplicate entity names and open contradictions, choosing from a fixed list of actions and
+doing nothing when unsure.
+
+\paragraph{The parts, and what each version keeps.} \Cref{tab:partsmap} names every part a conversational memory can have and ICE's switch for
+each. Several parts exist in the code and were switched off before the final run because they did not pay in development: learned
+procedures, summaries in place of exchanges, notes on whole conversations, and restricting retrieval to one topic (\cref{sec:parts}). The
+knowledge graph of ICE's second version was replaced by the facts above. The versions we compare are built from this table: \emph{whole ICE}
+(every part that was on in the final run); \emph{meaning search} (dense retrieval over exchanges alone), reranked or not; \emph{meaning +
+keywords} (dense retrieval and BM25 fused by RRF), reranked or not, which we call the \emph{small version} when reranked; and the small
+version with one more part added at a time.
+
+\begin{table}[t]\centering\footnotesize\AiryRows
+\Fit{\begin{tabular}{@{}L{2.5cm}L{6.0cm}L{6.2cm}@{}}\toprule
+Part & What it does & In ICE (version without it)\\\midrule
+\multicolumn{3}{@{}l}{\emph{Stored}}\\
+Exchange & a user message kept with the reply to it, verbatim & always; the unit returned\\
+Excerpt & a passage of a long exchange, retrievable on its own & on\\
+Fact & one sentence about an exchange, with speaker, date and quote & on (\emph{without facts})\\
+Standing notes & a few lines on the current topic and open items, in every prompt & on\\
+Turn summary & a model's summary shown instead of an exchange & off (development only)\\
+Conversation note & a model's summary of a whole conversation & off (development only)\\
+Procedure & a how-to extracted from the conversation & off (development only)\\
+\multicolumn{3}{@{}l}{\emph{Retrieved}}\\
+Meaning search & dense retrieval: embedding similarity of message and piece & on in every version\\
+Keyword search & BM25 over the message's words & on (\emph{without keywords})\\
+Time search & pieces from a time the message names & on (\emph{without time search})\\
+Topic grouping & retrieval restricted to the message's topic cluster & off (development only)\\
+Fetch decision & whether a message gets memory at all & on (\emph{memory always fetched})\\
+\multicolumn{3}{@{}l}{\emph{Ordered and kept}}\\
+Fusion & RRF over the retrievers' ranked lists & on, weighted by kind of message\\
+Reranker & a cross-encoder scoring each candidate against the message & on (\emph{without the reranker}); 256 candidates\\
+Decay & salience falls with age and rises when shown & on (\emph{no decay})\\
+Upkeep & background merging of names, settling of contradictions & on (\emph{without upkeep})\\
+Dates & the day each piece was said, printed before it & on in ICE; a switch for the baselines\\\bottomrule
+\end{tabular}}
+\caption{\textbf{The parts of a conversational memory, and ICE's switch for each.}}\label{tab:partsmap}
+\end{table}
+
+\paragraph{The other memories.} All answer through the same answering model and prompt, with the recent turns in every prompt.
+\emph{Plain vector search} stores every message, the user's and the assistant's apart, and returns those most similar to the question, with
+ICE's embedding model and up to ICE's budget; it prints each message's date unless a table says otherwise. \emph{Long context} gives the
+newest 256K tokens of the history; the cap is ours, a window many providers offer, so that the histories outgrow it.
+\emph{Mem0}~\citep{chhikara2025mem0}, \emph{A-Mem}~\citep{xu2025amem} and \emph{Graphiti}~\citep{rasmussen2025zep}, the open-source engine
+behind Zep, write and search their own stores, driven by the same small local LLM that ICE uses for writing rather than the larger models of
+their papers (\cref{app:public}). \emph{No memory} gives the recent turns alone: the floor every memory must clear.
 
 \section{LSREP: the test, and how it is graded}\label{sec:lsrep}
-% LSREP as an idea and a design: histories (synthetic 8, the author's 5, six people), questions, keys, the four points.
-% The public benchmarks in their own scoring. Readers and judges (both set-ups); judge against people. ACC first, then found / kept / read.
+LSREP (Longitudinal State-Replay Evaluation Protocol) was introduced in paper~1 on the histories of one person~\citep{sonar2026lsrep}. This
+paper runs it at full scale: 19 histories, six of them public logs of other people, five memories and a no-memory floor, each question asked
+again at four points of its history, and three public benchmarks in their own scoring beside it.
+
+\paragraph{The idea.} Most memory benchmarks ask about a fixed conversation against a fixed answer key. A memory in use faces something else:
+facts change, and the right answer is the one that holds \emph{when the question is asked}. LSREP therefore replays a recorded history into
+the memory turn by turn, with the memory's own writing and upkeep running as in use, and stops at \emph{checkpoints} to ask
+(\cref{fig:replay}). At a checkpoint the store is frozen and every memory answers from that same state. A question never sees a later turn,
+never writes to memory, and is graded against the key valid at its checkpoint.
+
+\begin{figure}[t]\centering
+\resizebox{0.94\linewidth}{!}{\input{figure_replay.tex}}
+\caption{\textbf{One question across a replay.} The replay stops at checkpoints, freezes the store and asks; the key is the one valid at that moment.}\label{fig:replay}
+\end{figure}
+
+\paragraph{The histories.} \emph{Eight are synthetic} (S1--S7, S9). Each starts from a written plan: a persona, dated sessions, and every
+fact with the turns where it is introduced, changed or mentioned. Two LLMs from different families write the user and the assistant, every
+turn is checked against the plan, and the key is computed from it (\cref{app:lsrep}). Each targets one difficulty (\cref{tab:histories}). \emph{Five are the
+author's own} conversations with assistants (fiction, software, a purchase, technical planning, the building of a fictional world); their
+text is not published. \emph{Six are other people's}: each the log of one WildChat user~\citep{zhao2024wildchat}, \R{ds-six-turns} turns in
+all, each longer than 256K tokens. We chose them by hand, before any memory read them, for an ongoing project that changes over time, and
+left out users whose text held credentials, sexual or medical content, or other people's names; one person's separate chats are replayed
+as one conversation in date order. We call the six people and the author's five the \emph{real} histories. \Cref{tab:histories} gives each
+history's subject, length and question count.
+
+\paragraph{Questions, and a key that moves.} For a real history, two LLM families independently list every lasting fact, decision and change
+with the turns that state it, and only what both list becomes a question; the questions are then checked against the conversation
+(\cref{app:lsrep}). No model of the answering or judging family writes any part of a key. A key holds the items \emph{required} at its
+checkpoint, the \emph{superseded} values that were true earlier, and the turns that state them. Questions range from single facts to threads
+over hundreds of turns, and include things never said. Each is asked at its own checkpoints, before and after its answer changes, and again at
+\emph{four points}: the checkpoints nearest 25, 50, 75 and 100\% of the history. In all, the six people are asked \R{n-six-all} questions,
+the author's histories \R{n-priv-all}, and the synthetic histories \R{n-syn-all} (\cref{tab:asks}).
+
+\paragraph{Measures.} The main score is \textbf{accuracy (ACC)}: the share of answers the judge grades fully correct. A partial answer counts
+as wrong in ACC; the share correct or partial is reported beside it. An old value given as current is wrong. Because LSREP's keys cite
+turns, three layers of an answer can be told apart (\cref{sec:why}): \emph{found}, the share of the cited turns that reached the prompt
+(evidence recall; \emph{in ten} is recall@10 over a version's ranked pieces); \emph{kept}, whether what reached the prompt still holds the
+words or meaning asked about; and \emph{read}, whether an answer was right once the evidence was there. Found needs no answering model and
+no judge, so we have it for every version of every memory on every question. \Cref{tab:measures} defines every measure, including the stricter
+ones of the registered plan.
+
+\paragraph{The public benchmarks, in their own scoring.} Beside LSREP we run LoCoMo~\citep{maharana2024locomo} (ten conversations; J under
+Mem0's judge, F1 and BLEU-1, with GPT-4o-mini answering through Mem0's memory prompt), LongMemEval-S~\citep{wu2025longmemeval} (100 of its
+500 questions drawn by a fixed seed; GPT-4o-mini answering, the official GPT-4o judge), and BEAM~\citep{tavakoli2026beam} at its own
+scoring. These are reported as each benchmark's papers report them, so that our numbers sit beside published ones.
+
+\paragraph{Readers and judges: two set-ups, never mixed.} The registered run (\emph{FINAL}) has Muse Spark 1.2 answer and Muse Spark 1.3
+judge, both at temperature 0. Two people checked the judge's verdicts by hand: they agree with it on \R{ha-all-pct}\% overall and
+\R{ha-six-pct}\% on the six people, but only \R{ha-priv-pct}\% of \R{ha-priv-verdicts} on the author's histories, where the judge is the
+stricter (\cref{sec:trust}). The later runs on the six people (\emph{deferred} below) have Qwen4 35B A3B answer and GLM~5.3 Flash judge,
+both with low reasoning effort; that judge was chosen on the same human verdicts, agreeing on \R{mj-glm-agree}\% of \R{mj-glm-verdicts}
+($\kappa=\R{mj-glm-kappa}$) against \R{mj-muse-agree}\% for Muse, within the \R{mj-margin}-point margin fixed before the test. The judge sees
+the question, the answer, the key and the cited turns, never the memory's name. Every table states its set-up; a number from one set-up is
+never compared with a number from the other, except where the same questions are run under both (\cref{sec:who}).
+
+\paragraph{Statistics, and when each result was planned.} Repeats of one question are not independent, so every interval is a 95\%
+bootstrap that resamples question families whole (all asks of one question, at every checkpoint and point). Differences are paired on the
+questions both memories answered, tested with McNemar's exact test, and called \emph{firm} when their interval excludes zero. Only the
+registered tests are corrected for multiplicity (Holm); elsewhere a firm result among many is descriptive. Each table carries one marker
+saying when it was planned: \LReg\ \emph{pre-registered}, fixed before any answer existed; \LSpec\ \emph{pre-specified}, decided later but
+before its own data were seen; \LExp\ \emph{exploratory}, worked out from answers already in hand. The pre-registration and every revision
+to it are in \cref{app:lsrep}.
 
 \section{Who wins depends on the test}\label{sec:who}
 % Every system on every test; the six people, five systems; replication across set-ups; four points; same token budget; no-memory floor.

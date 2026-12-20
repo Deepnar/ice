@@ -1,0 +1,53 @@
+# Numbers the single paper may type by hand: settings, counts of design, model names (papers 2 and 3's lists merged, 20 Dec). Results never.
+0.10    # external, cited: BEAM's paper, Table 1, long context, lowest
+0.28    # external, cited: BEAM's paper, Table 1, long context, highest
+0.6     # a model size (the 0.6B embedding and reranking models)
+1,000   # design constants: S4's ask schedule (turns after planting) and TUR's unit (per 1,000 prompt tokens)
+1,000   # quoted from a stored fact of synthetic history S2 (fig:change), not a result
+100%    # design: the four points are 25, 50, 75 and 100% of a history's turns (revision 38)
+100%    # the last of the four points of a history, a design constant
+11,750  # design: vector search's ceiling at turn 25 (revision 38)
+1.2     # a model name (Muse Spark 1.2, the answering model of record)
+1.2     # a model's name (Muse Spark 1.2, the answering model of record)
+1.3     # a model name (Muse Spark 1.3, the judge of record)
+1.3     # a model's name (Muse Spark 1.3, the judge of record)
+14,000  # design constant: where the fetch rule's length term reaches its cap (2,000 + 3 x 4,000 tokens; config ltm_pressure_*)
+1,540   # external, cited (dial481 locomo-audit): LoCoMo's question count in that audit
+16,000  # a budget of the cut table (tab:curve), a design constant of the analysis
+2,000   # the 2K memory budget, a design constant
+2,000    # the 2K memory-budget preset (ICE's fixed memory budget in the 2K condition), a design constant
+256K    # the long-context window size, a design constant
+2.6     # a model's name (MiMo-V2.6-Flash, the simulated user)
+28,500  # design: the same at turn 400 (revision 38)
+30,000  # design constant: the fixed-budget vector baseline (revision 38)
+34,300  # design: the same from about turn 600 (revision 38)
+3.5     # a model name (NVIDIA Nemotron 3.5 Lightning, the local answering model)
+40,000  # ICE setting default at the freeze: context_budget_max
+4,000   # ICE setting default at the freeze: context_budget_min
+4.1     # a model name (GPT-4.1-mini)
+4.1     # a model's name (DeepSeek V4.1 Flash, the simulated assistant)
+42.29    # external, cited (patel2025engram Table 1): Zep's LoCoMo J
+5.5     # a model name (Claude Haiku 5.5, the second judge)
+5.5     # a model's name (Claude Haiku 5.5, the cross-family judge)
+59.22    # external, cited (guo2026tmem Table 2): Zep's LoCoMo J
+5%      # pre-registered handling rule: a condition with more than 5% ungraded answers is flagged
+62.81    # external, cited (dial481 locomo-audit): deliberately wrong answers the LoCoMo judge accepts
+6.4      # external, cited (dial481 locomo-audit): share of LoCoMo reference answers found wrong
+65.99    # external, cited (chhikara2025mem0 Table 2): Zep's LoCoMo J
+6%  # design constant: the classifier output above which the rule fetches once the length term is capped (1/(1+e^2.8) = 5.7%)
+72.3     # external, cited (yehia2026mempp Table 2, from ma2025nemori): LoCoMo full conversation, GPT-4o-mini answering
+7.2      # external, cited (jha2026locomoscore): most a LoCoMo score moves with only the judge changed
+75.14    # external, cited (wang2026memmachine Table 11): Zep's LoCoMo J
+8,000   # a budget of the cut table (tab:curve), a design constant of the analysis
+80.6     # external, cited (ma2025nemori / yehia2026mempp Table 2): LoCoMo full conversation, GPT-4.1-mini answering
+80%     # design constant: the power at which the detectable difference was stated
+81.06    # external, cited (hu2026evermemos Table 1, GPT-4o-mini answering): Zep's LoCoMo J
+81.0     # external, cited (madhu2026hanumem §4.2): LongMemEval-S, memories unchanged, the weaker answering model
+85.22    # external, cited (hu2026evermemos Table 1, GPT-4.1-mini answering): Zep's LoCoMo J
+88.5     # external, cited (madhu2026hanumem §4.1): LoCoMo, one set of answers under one judge
+88.6     # external, cited (madhu2026hanumem §4.2): the same memories, the stronger answering model
+93.57    # external, cited (dial481 locomo-audit): the score ceiling those errors imply
+9.3      # external, cited (jha2026locomoscore): most a LoCoMo score moves with only the answer prompt changed
+94.0     # external, cited (madhu2026hanumem §4.1): the same answers under the other judge
+95%     # interval level, a design constant (every interval in the paper is 95%)
+5.3     # a model name (GLM 5.3 Flash, the deferred runs' judge)

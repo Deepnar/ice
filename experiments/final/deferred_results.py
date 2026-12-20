@@ -82,7 +82,7 @@ def mcnemar(b, c):
     if not n:
         return 1.0
     k = min(b, c)
-    return round(min(1.0, 2 * sum(math.comb(n, j) for j in range(k + 1)) / 2 ** n), 4)
+    return min(1.0, 2 * sum(math.comb(n, j) for j in range(k + 1)) / 2 ** n)        # exact, never rounded to 0
 
 
 def paired(a, b, i=0):
@@ -105,6 +105,10 @@ def by(cells, cond, people=SIX):
 def tokens(cells):
     t = [v[2] for v in cells.values() if v[2]]
     return round(sum(t) / len(t)) if t else None
+
+
+def pv(p):
+    return f"{p:.2g}"
 
 
 def pct(x):
@@ -156,7 +160,7 @@ def main():
         p = paired(by(six, a), by(six, b))
         res["six_paired"][f"{SYSTEMS[a]} - {SYSTEMS[b]}"] = p
         per = [round(100 * paired(by(six, a, (h,)), by(six, b, (h,)))["diff"], 1) for h in SIX]
-        rows.append([f"{SYSTEMS[a]} − {SYSTEMS[b]}", p["n"], f"{100 * p['diff']:+.1f}", ci(p["ci95"], True), p["p"],
+        rows.append([f"{SYSTEMS[a]} − {SYSTEMS[b]}", p["n"], f"{100 * p['diff']:+.1f}", ci(p["ci95"], True), pv(p["p"]),
                      f"{p['better']}/{p['worse']}", min(per), max(per)])
     md += ["Paired, % correct, same asks:", ""] + table(
         ["difference", "asks", "points", "95% CI", "McNemar p", "only a right / only b right", "lowest person", "highest person"], rows) + [""]
@@ -180,7 +184,7 @@ def main():
         per = {h: round(100 * paired({k: v for k, v in by(cells, "full_default").items() if k in common and k[0] == h},
                                      {k: v for k, v in by(cells, "bare_dated").items() if k in common and k[0] == h})["diff"], 1) for h in SIX}
         res["replication"][f"ICE - vector per person, {name}"] = per
-        rows.append([f"ICE − vector, {name}", p["n"], f"{100 * p['diff']:+.1f} {ci(p['ci95'], True)}", f"p {p['p']}",
+        rows.append([f"ICE − vector, {name}", p["n"], f"{100 * p['diff']:+.1f} {ci(p['ci95'], True)}", f"p {pv(p['p'])}",
                      " ".join(f"{h} {v:+.1f}" for h, v in per.items())])
     md += ["## 2. Same asks, FINAL's set-up (Muse reader, Muse judge) against this one", ""] + table(
         ["", "asks", "Muse / Muse", "Qwen4 / GLM", "same verdict % / per person"], rows) + [""]
@@ -231,25 +235,25 @@ def main():
     for a, b, what in STEPS:
         p = paired(by(parts, a), by(parts, b))
         res["parts_2k_steps"][f"{PARTS[a]} - {PARTS[b]}"] = dict(p, what=what)
-        rows.append([what, f"{PARTS[a]} − {PARTS[b]}", p["n"], f"{100 * p['diff']:+.1f}", ci(p["ci95"], True), p["p"],
+        rows.append([what, f"{PARTS[a]} − {PARTS[b]}", p["n"], f"{100 * p['diff']:+.1f}", ci(p["ci95"], True), pv(p["p"]),
                      f"{p['better']}/{p['worse']}", p["same_prompt"]])
     ice32 = {(h, a): v for (h, c, a), v in six.items() if c == "full_default"}
     p = paired(by(parts, "full_default_b2000"), ice32)
     res["parts_2k_steps"]["ICE at 2K - ICE at full budget"] = p
     rows.append(["what 2K costs ICE", "ICE at 2K − ICE as shipped (full budget, section 1)", p["n"], f"{100 * p['diff']:+.1f}", ci(p["ci95"], True),
-                 p["p"], f"{p['better']}/{p['worse']}", p["same_prompt"]])
+                 pv(p["p"]), f"{p['better']}/{p['worse']}", p["same_prompt"]])
     vec32 = {(h, a): v for (h, c, a), v in six.items() if c == "bare_dated"}
     p = paired(by(parts, "full_default_b2000"), vec32)
     res["parts_2k_steps"]["ICE at 2K - vector at full budget"] = p
     rows.append(["ICE at 2K against vector at full budget", "ICE at 2K − vector search (section 1)", p["n"], f"{100 * p['diff']:+.1f}",
-                 ci(p["ci95"], True), p["p"], f"{p['better']}/{p['worse']}", p["same_prompt"]])
+                 ci(p["ci95"], True), pv(p["p"]), f"{p['better']}/{p['worse']}", p["same_prompt"]])
     for c in ("bare_dated", "amem", "mem0", "graphiti"):
         other = {(h, a): v for (h, cc, a), v in six.items() if cc == c}
         p = paired(by(parts, "full_default_b2000"), other)
         res["parts_2k_steps"][f"ICE at 2K - {SYSTEMS[c]}"] = dict(p, tokens=tokens({k: v for k, v in six.items() if k[1] == c}))
         if c != "bare_dated":
             rows.append([f"ICE at 2K against {SYSTEMS[c]} (~{res['parts_2k_steps'][f'ICE at 2K - {SYSTEMS[c]}']['tokens']:,} prompt tokens)",
-                         f"ICE at 2K − {SYSTEMS[c]} (section 1)", p["n"], f"{100 * p['diff']:+.1f}", ci(p["ci95"], True), p["p"],
+                         f"ICE at 2K − {SYSTEMS[c]} (section 1)", p["n"], f"{100 * p['diff']:+.1f}", ci(p["ci95"], True), pv(p["p"]),
                          f"{p['better']}/{p['worse']}", p["same_prompt"]])
     md += ["Each part's step, paired, % correct:", ""] + table(
         ["what it measures", "difference", "asks", "points", "95% CI", "McNemar p", "only first right / only second", "same prompt"], rows) + [""]
@@ -268,10 +272,10 @@ def main():
            f"Whole ICE {pct(s['whole']['rate'])}% {ci(s['whole']['ci95'])}, fixed row {pct(s['fixed']['rate'])}% {ci(s['fixed']['ci95'])}; "
            f"ungraded {dict(s9u) or 'none'}.", ""] + table(
         ["", "asks", "fixed − whole", "95% CI", "McNemar p"],
-        [["all asks", s["all"]["n"], f"{100 * s['all']['diff']:+.1f}", ci(s["all"]["ci95"], True), s["all"]["p"]],
+        [["all asks", s["all"]["n"], f"{100 * s['all']['diff']:+.1f}", ci(s["all"]["ci95"], True), pv(s["all"]["p"])],
          [f"the {len(empty)} asks read again", s["read_again"]["n"], f"{100 * s['read_again']['diff']:+.1f}", ci(s["read_again"]["ci95"], True),
-          s["read_again"]["p"]],
-         ["the rest (reranker off, same read as before)", s["kept"]["n"], f"{100 * s['kept']['diff']:+.1f}", ci(s["kept"]["ci95"], True), s["kept"]["p"]],
+          pv(s["read_again"]["p"])],
+         ["the rest (reranker off, same read as before)", s["kept"]["n"], f"{100 * s['kept']['diff']:+.1f}", ci(s["kept"]["ci95"], True), pv(s["kept"]["p"])],
          ["FINAL, Muse: reranker off WITH the lost rescue, all", gate["all"]["asks"], f"{100 * gate['all']['diff']:+.1f}", ci(gate["all"]["ci95"], True),
           gate["all"]["p"]],
          ["FINAL, Muse: the asks that still got memory", gate["with_memory"]["asks"], f"{100 * gate['with_memory']['diff']:+.1f}",
@@ -309,7 +313,7 @@ def main():
         p = paired(by(every, a_), by(every, b_))
         per = [round(100 * paired(by(every, a_, (h,)), by(every, b_, (h,)))["diff"], 1) for h in SIX]
         res["same_budget_paired"][f"{names[a_]} - {names[b_]}"] = dict(p, per_person=dict(zip(SIX, per)))
-        rows.append([f"{names[a_]} − {names[b_]}", p["n"], f"{100 * p['diff']:+.1f}", ci(p["ci95"], True), p["p"],
+        rows.append([f"{names[a_]} − {names[b_]}", p["n"], f"{100 * p['diff']:+.1f}", ci(p["ci95"], True), pv(p["p"]),
                      f"{p['better']}/{p['worse']}", min(per), max(per)])
     md += ["Paired, % correct, same asks:", ""] + table(
         ["difference", "asks", "points", "95% CI", "McNemar p", "only first right / only second", "lowest person", "highest person"], rows) + [""]
