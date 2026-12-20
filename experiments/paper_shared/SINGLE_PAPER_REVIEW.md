@@ -42,6 +42,10 @@ against the results files before a sentence is strengthened.
 >    take out;
 > 10. which parts should be expanded (a result in one line that deserves a paragraph, a table or a figure) and which shrunk or cut, and why;
 > 11. which tables and figures should move from the appendix to the main text, and which from the main text to the appendix, and why;
+> 11b. **the paper is too long** (about 20 pages of main text and close to 80 with the appendix). Weigh every table, figure and section,
+>     the appendix too: which are needed, which are big for what they show, and which repeat another. List what to remove, merge or shrink,
+>     ranked by pages saved against what the reader loses, so that it becomes somewhat shorter, not drastically: no result the conclusions
+>     rest on is lost. For each: the item, its size, why it can go, and where (if anywhere) its one-line result should remain;
 > 12. **What is undersold?** Go through every table and figure, the appendices too, and list each large, real difference the text does not
 >     say, says only in passing, or leaves in an appendix. For each: the table, the two numbers, the interval or n, whether it is firm, why
 >     it matters, and the sentence you would write. Include differences that go against the authors' own system. A result goes here only if

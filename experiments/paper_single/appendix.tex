@@ -64,8 +64,8 @@ output above 0.75), and a question about a time. The length term was unbounded b
 conversation fetched memory. With it, the term is at its limit once $H$ reaches 14,000 tokens, and from there any message with $p$ above 5.7\% is searched for even with no other sign. For the question of \cref{tab:trace}, $p$ is about \R{tr-classifier-p}\%; the length alone brings it to 45\%, and the creative topic (0.7) to the \R{tr-rule-p}\% of the table. When the rule says no, ICE searches anyway and admits what it finds if the reranker scores its best
 piece at even odds or better (score at least 0): a \emph{rescue}.
 
-\paragraph{What the classifier was trained on.} The head was trained on \R{cl-rows} prompts: public chat logs (WildChat, ShareGPT, LMSYS), the
-author's own chats (\R{cl-own}), and synthetic and hand-written prompts. Two models of different families labelled each prompt, a third settled
+\paragraph{What the classifier was trained on.} The head was trained on \R{cl-rows} prompts: \R{cl-public} from public chat logs (WildChat, ShareGPT, LMSYS), \R{cl-own} from the
+author's own chats, and \R{cl-made} synthetic and hand-written ones. Two models of different families labelled each prompt, a third settled
 disagreements, and the labels are topic, intent and context tags. The author's chats include the author's five test histories: of \R{cl-turns}
 test-history user turns long enough to compare, \R{cl-hit} are in the training set word for word; of the \R{cl-q} evaluation questions,
 \R{cl-qhit} are. We retrained the head without every row of the test conversations (\R{cl-dropped} rows) and compared its
@@ -205,8 +205,8 @@ check later found residual faults, which \cref{sec:trust} reports with their eff
 \paragraph{The author's histories (FICTION, SOFTWARE, PURCHASE, PLANNING, WORLD)} are one person's real conversations with
 assistants during sustained work: organic, not planted, with genuine revisions and reversals; the person is the author, who consents to their use here. The registration calls them the \emph{private} suite, and the saved files A, SW, LAP, ICE2 and B. FICTION and WORLD are
 two of the four histories of \citet{sonar2026lsrep}; the other three are new. WORLD was read during development to find faults; no parameter was tuned on it, and its
-evaluation questions were sealed by hash until the final run. The system under test, ICE, carries a classifier whose training
-prompts include \R{cl-hit} of the \R{cl-turns} user messages of these histories that are long enough to compare, word for word, and none of the \R{cl-q} questions and no-memory prompts written for them. Its labels are topic, intent and context tags, not answers. Retrained without every message of the test histories, it changes the decision to fetch memory on three to five of \R{cl-retrieve} questions.
+evaluation questions were sealed by hash until the pre-registered run. The system under test, ICE, carries a classifier whose training
+prompts include \R{cl-hit} of the \R{cl-turns} user messages of these histories that are long enough to compare, word for word, and none of the \R{cl-q} questions and no-memory prompts written for them. Its labels are topic, intent and context tags, not answers. Retrained without every message of the test histories, it changes the decision to fetch memory on three to five of \R{cl-retrieve} questions. The six people's text is not in it: none of their \R{cl6-turns} user turns is among the \R{cl6-rows} labelled rows (training, validation and test), and of their \R{cl6-q} questions \R{cl6-qhit}, of at most \R{cl6-qhit-words} words, match a generic prompt from another source.
 
 
 \paragraph{The six people.} Users of WildChat's 1M and 4.8M releases~\citep{zhao2024wildchat} (licence ODC-BY) were grouped by topic and read in date order, looking for a project that goes on and changes. Three automatic scores of change were tried first and dropped, because none of them
@@ -258,7 +258,7 @@ whether that memory harms an answer.
 \paragraph{The four points.} The points are the checkpoints nearest to 25, 50, 75 and 100\% of a history's turns. At each, every question introduced by then is asked in the words it was first asked in. If it had already been asked at that checkpoint, or first asked at most 5\% of the history earlier, that answer is used for the point.
 On real histories, a model from one of the two families that wrote the keys read the turns since the evidence and checked every new key. Where the question's words now fit something newer, the question got the newer key or was not asked at that point, which is why a few questions are missing at later points (\R{rf39-four-newer} of \R{rf39-four-checked} added repeats; among the questions' own repeats \R{rf39-own-newer} of \R{rf39-own-checked}, where the registered keys of the author's histories were left as graded). The first study~\citep{sonar2026lsrep} asked every question at every later checkpoint; four points keep 19 histories affordable. 
 
-\paragraph{Budgets.} Plain vector search has ICE's own ceiling at each question, about 11,750 tokens at turn 25, 28,500 at turn 400 and 34,300 from about turn 600, whether or not ICE fills it. On the questions of the registered run (these runs are \LSpec), ICE at 2,000 tokens of memory answers \R{s2-syn-dated-ice}\% on the synthetic suite and \R{c2k-priv-ice2k}\% on the author's, vector search with dates \R{da-syn-vector2k-dated}\% and \R{da-priv-vector2k-dated}\% (ICE minus vector search \R{s2-syn-dated-diff}, \R{s2-syn-dated-ci}, and \R{s2-priv-dated-diff}, \R{s2-priv-dated-ci}); the companion paper~\citep{sonar2026ice} has these runs, and the test that switches ICE's parts off on S9.
+\paragraph{Budgets.} Plain vector search has ICE's own ceiling at each question, about 11,750 tokens at turn 25, 28,500 at turn 400 and 34,300 from about turn 600, whether or not ICE fills it. On the questions of the pre-registered run (these runs are \LSpec), ICE at 2,000 tokens of memory answers \R{s2-syn-dated-ice}\% on the synthetic suite and \R{c2k-priv-ice2k}\% on the author's, vector search with dates \R{da-syn-vector2k-dated}\% and \R{da-priv-vector2k-dated}\% (ICE minus vector search \R{s2-syn-dated-diff}, \R{s2-syn-dated-ci}, and \R{s2-priv-dated-diff}, \R{s2-priv-dated-ci}); the companion paper~\citep{sonar2026ice} has these runs, and the test that switches ICE's parts off on S9.
 
 \paragraph{The verdict.} A judge model from a fixed, published prompt grades each answer against REQUIRED
 alone: \emph{correct} when every required item is present with the values the cited passages give and no
@@ -285,7 +285,7 @@ only that turn. \Cref{sec:trust} reports how far this check can be trusted.
 \label{tab:measures}
 \end{table}
 
-\paragraph{Statistics of the registered run.} Verdicts are made per suite: the synthetic suite carries the claims (its plans, questions, keys and conversations are
+\paragraph{Statistics of the pre-registered run.} Verdicts are made per suite: the synthetic suite carries the claims (its plans, questions, keys and conversations are
 released) and the author's suite is the real-world check. Each question is a paired yes/no outcome across two conditions, tested
 by McNemar's exact test~\citep{mcnemar1947} with Holm--Bonferroni correction~\citep{holm1979} over the suite's primary tests, beside a
 bootstrap interval over question families. A win needs both: the interval and the corrected exact test. The registered estimate is the
@@ -330,7 +330,7 @@ answered are exactly the ones reviewed. The blind human check later found residu
 asking a detail the plan never planted, a value the generated text changed that the plan did not
 know---which \cref{sec:trust} reports with their effect.
 
-\subsection{The registered run}\label{app:registered}
+\subsection{The pre-registered run}\label{app:registered}
 \Cref{tab:first} is the part that was registered. On each suite ICE was tested against both baselines, on accuracy and on a stricter score. The registered difference counts each different question once, however often it was asked, so it is not the subtraction of two entries of the table. ICE won two of the four accuracy tests: against long context on the
 synthetic suite (\R{pt-syn-acc-long-diff}, \R{pt-syn-acc-long-ci}) and against vector search on the author's (\R{pt-priv-acc-vector-diff}, \R{pt-priv-acc-vector-ci}). The other two showed no detectable difference; for vector search on the synthetic suite that verdict depends on the test (\cref{app:grading}). The four stricter tests rest on a check we later found unsound (\cref{sec:trust}), so we
 claim nothing from them, although ICE won two. A comparison beyond the window had too few questions to be tested.
@@ -350,7 +350,7 @@ claim nothing from them, although ICE won two. A comparison beyond the window ha
 \begin{table}[H]\centering\small\AiryRows
 \begin{tabular}{@{}L{6.4cm}L{5.2cm}L{3.2cm}@{}}\toprule
 Planned & Done & Missing\\\midrule
-Mem0, A-Mem and Graphiti on the six people & answered and graded in the deferred set-up (\cref{sec:six}) & answers under FINAL's set-up\\
+Mem0, A-Mem and Graphiti on the six people & answered and graded in the Qwen set-up (\cref{sec:six}) & answers under the Muse set-up\\
 Mem0, A-Mem and Graphiti at the four points of the 13 older histories & memories returned for every question & answers, grades\\
 ICE and vector search at 2,000 tokens at the four points of the 13 older histories & every prompt built & answers, grades\\
 Vector search at a fixed 30,000 tokens & every prompt built & answers, grades\\
@@ -404,15 +404,15 @@ The plan and every revision of it, with the code that carried them out, are in t
 26 & 2~Dec & LongMemEval with its own answer prompt and official judge; Mem0's LoCoMo judge run by GPT-4o-mini\\
 27 & 2~Dec & LoCoMo at the 2K budget answered and judged by GPT-4.1-mini\\
 28 & 2~Dec & revision 23's answers judged by GPT-4o-mini\\
-29 & 2~Dec & ICE and plain vector search at the same 2,000-token memory budget, answered by the model of record\\
-30 & 2~Dec & the model of record's LongMemEval answers under the official judge\\
+29 & 2~Dec & ICE and plain vector search at the same 2,000-token memory budget, answered by the Muse answering model\\
+30 & 2~Dec & the Muse answering model's LongMemEval answers under the official judge\\
 31 & 2~Dec & checks on the saved grades---partial credit, families as the unit, first and last asks (no new answers)\\
 32 & 3~Dec & what ICE's classifier was trained on, and the decisions that change without it (no new answers)\\
 33 & 3~Dec & plain vector search and long context with the dates ICE's pieces carry (\cref{sec:moves})\\
 34 & 3~Dec & the synthetic never-said questions that ask for help, scored as everyday questions on saved replies\\
 35 & 3~Dec & the vector baselines under the official readers and judges of LongMemEval and LoCoMo, with and without dates\\
 36 & 3~Dec & an addition: six other real people's long conversations, every baseline dated, with two tests of their own (ICE against vector search and against long context, \cref{tab:full,tab:gaps})\\
-37 & 3~Dec & withdrawn before any call: every saved answer of the model of record under the official judges; GPT-4o-mini, the reader most papers report, leads instead\\
+37 & 3~Dec & withdrawn before any call: every saved answer of the Muse answering model under the official judges; GPT-4o-mini, the reader most papers report, leads instead\\
 38 & 4~Dec & an addition after the registered results: every question asked again at four points of each history (run for ICE, vector search and long context); a vector baseline with a fixed token budget (not finished, \cref{sec:trust})\\
 39 & 6~Dec & a question asked again is checked for whether its words now fit something newer\\
 40 & 16~Dec & the memory systems' remaining answers to be graded right or wrong only; stopped the same day when the models were withdrawn, and not finished (\cref{sec:trust})\\
@@ -659,7 +659,7 @@ maintenance & \R{dv-b-addj-maintenance-diff} {\scriptsize\R{dv-b-addj-maintenanc
 \multicolumn{5}{@{}l}{\emph{Retests of the shipped version, fixed judge (\%; minus shipped)}}\\
 shipped & \R{dv-b-rt-retestcand256} & \R{dv-c-rt-retestcand256} & & \\
 without turn summaries & \R{dv-b-rt-retestc256nosummaries} & \R{dv-c-rt-retestc256nosummaries} & \R{dv-b-rt-retestc256nosummaries-diff} {\scriptsize\R{dv-b-rt-retestc256nosummaries-ci}} & \R{dv-c-rt-retestc256nosummaries-diff} {\scriptsize\R{dv-c-rt-retestc256nosummaries-ci}}\\
-\multicolumn{5}{@{}l}{\emph{ICE frozen before the final run, against plain vector search, fixed judge (\%)}}\\
+\multicolumn{5}{@{}l}{\emph{ICE frozen before the pre-registered run, against plain vector search, fixed judge (\%)}}\\
 \OursRow ICE & \R{dv-b-r7-r7frozen} & \R{dv-c-r7-r7frozen} & \R{dv-b-r7-r7frozen-diff} {\scriptsize\R{dv-b-r7-r7frozen-ci}} & \R{dv-c-r7-r7frozen-diff} {\scriptsize\R{dv-c-r7-r7frozen-ci}}\\
 plain vector search & \R{dv-b-r7-barevector} & \R{dv-c-r7-barevector} & & \\
 recent turns only & \R{dv-b-r7-recentonly} & \R{dv-c-r7-recentonly} & & \\\bottomrule
@@ -688,7 +688,7 @@ For each question we checked, in every system's final store and saved prompt, wh
 \begin{table}[H]\centering\footnotesize
 \Fit{\begin{tabular}{@{}lrrrrr@{}}\toprule
 System & written & returned & in ten & words kept & right\\\midrule
-\multicolumn{6}{@{}l}{\emph{Six people (\R{sa-sixpeople-ice-questions} questions); the three not answered in FINAL's set-up}}\\
+\multicolumn{6}{@{}l}{\emph{Six people (\R{sa-sixpeople-ice-questions} questions); the three not answered in the Muse set-up}}\\
 \OursRow ICE & all & \Au{sixpeople}{ice}{returned} {\scriptsize\Au{sixpeople}{ice}{returned-ci}} & \Au{sixpeople}{ice}{returnedtop10} & \Au{sixpeople}{ice}{kept} & \Au{sixpeople}{ice}{right}\\
 plain vector & all & \Au{sixpeople}{vector}{returned} {\scriptsize\Au{sixpeople}{vector}{returned-ci}} & \Au{sixpeople}{vector}{returnedtop10} & \Au{sixpeople}{vector}{kept} & \Au{sixpeople}{vector}{right}\\
 A-Mem & \Au{sixpeople}{amem}{written} & \Au{sixpeople}{amem}{returned} {\scriptsize\Au{sixpeople}{amem}{returned-ci}} & \Au{sixpeople}{amem}{returnedtop10} & \Au{sixpeople}{amem}{kept} & \\
@@ -762,7 +762,7 @@ Complexity has a price, paid in three places, and we report each where we measur
 
 
 \section{The checks of the grading in detail}\label{app:grading}
-Unless it says otherwise, this concerns the registered run: the 13 older histories, the baselines without dates.
+Unless it says otherwise, this concerns the pre-registered run: the 13 older histories, the baselines without dates.
 
 \paragraph{Repeating the run.} S1 was replayed and answered twice from scratch. ACC moved by \R{runtorun-ice-acc} points for ICE,
 \R{runtorun-vector-acc} for plain vector search and \R{runtorun-long-acc} for long context. SCA as judged (every flagged claim counted as
@@ -772,14 +772,14 @@ long context. The part that moves is the claim check (below).
 \paragraph{A judge from another family, and a second answering model.} A judge from the same family as the answering model might favour its answers. A cross-family judge (Claude
 Haiku 5.5, which had also written the synthetic plans and questions but no reference answer;
 \cref{tab:models}) re-graded \R{crossjudge-n} answers by the answering model and as many by a model of another
-family. It agreed with the judge of record on \R{crossjudge-agree}\% of the first set and
-\R{crossjudge-agree-other}\% of the second. The family effect---how much more the judge of record credits
+family. It agreed with the main judge on \R{crossjudge-agree}\% of the first set and
+\R{crossjudge-agree-other}\% of the second. The family effect---how much more the main judge credits
 its own family's answers than the cross-family judge does, beyond the same gap on the other family's
 answers---is \R{crossjudge-effect} points (\R{crossjudge-effect-ci}), so no family leniency is detectable. A second
 answering model (GPT-6 Luna) answered a subset of three histories, 19 to 25 paired questions each. No history shows a firm difference alone. Over the three together ICE is ahead of long context (\R{sc-luna-muse-long-diff}, \R{sc-luna-muse-long-ci}) and not firmly apart from vector search (\R{sc-luna-muse-vector-diff}, \R{sc-luna-muse-vector-ci}); \cref{tab:second} has every pairing of answering model and judge. How much the answering model matters showed later: the same saved
 prompts of one system, answered by a quantised local model, lost \RA{localans-syn-diff} ACC points on the
 synthetic suite and \RA{localans-priv-diff} on the author's suite (\cref{app:local}). This is why every
-condition shares one answering model of record.
+condition shares one answering model.
 \begin{table}[H]\centering\small
 \input{generated/tables/second_models.tex}
 \caption{\textbf{Two answering models and two judges on the same \R{sc-n} questions.} Right answers of three histories, baselines without dates.}\label{tab:second}
@@ -792,7 +792,7 @@ the judge's grade. On whether an answer is correct, the judge and the author agr
 (\R{human-agree-ci}, Cohen's $\kappa$~\citep{cohen1960kappa} \R{human-kappa}) of the \R{human-n} answers both
 could grade: \R{human-agree-never_said}\% on never-said questions, \R{human-agree-none}\% on answers without a
 flag and \R{human-agree-invented}\% on answers with one. The cross-family judge agrees with the author on
-\R{haiku-human-agree}\% ($\kappa$ \R{haiku-human-kappa}) and with the judge of record on
+\R{haiku-human-agree}\% ($\kappa$ \R{haiku-human-kappa}) and with the main judge on
 \R{haiku-muse-agree}\%: the choice of judge moves few verdicts.
 
 \textbf{A second person} graded \R{h2-items} of the sampled answers from the same page, blind, without the questions that ask for advice (below). On
@@ -891,7 +891,7 @@ SCA asks for an answer that is right, current, and free of invented details. Bec
 
 
 \section{A local answering model}\label{app:local}
-To see the whole stack on one machine, ICE's saved prompts of the registered run were answered again by Nemotron 3.5 Lightning (30B-A3B, 4 bits, thinking off, temperature 0) on the same laptop GPU, and judged as before (\cref{tab:local}). The memory is identical, so the difference is the answering model. Of the synthetic questions it lost \R{localans-syn-worse} that the hosted model had right and won \R{localans-syn-better}; on the
+To see the whole stack on one machine, ICE's saved prompts of the pre-registered run were answered again by Nemotron 3.5 Lightning (30B-A3B, 4 bits, thinking off, temperature 0) on the same laptop GPU, and judged as before (\cref{tab:local}). The memory is identical, so the difference is the answering model. Of the synthetic questions it lost \R{localans-syn-worse} that the hosted model had right and won \R{localans-syn-better}; on the
 author's histories \R{localans-priv-worse} and \R{localans-priv-better}. Shrinking the memory to 2,000 tokens, so that a prompt has \R{l2k-syn-tok2k} tokens instead of \R{l2k-syn-tokfull}, changes little for it: \R{l2k-syn-diff} points (\R{l2k-syn-ci}) on the synthetic suite and \R{l2k-priv-diff} (\R{l2k-priv-ci}) on the author's, neither of them firm.
 
 
@@ -924,7 +924,7 @@ the plans determine.}\label{tab:models}\\
 \bottomrule\endlastfoot
 \addlinespace\multicolumn{3}{@{}l}{\emph{Answering and grading}}\\
 Answering, every condition & Muse Spark 1.2 & \texttt{muse-spark-1.2-contributor}, temperature 0, output cap 16{,}000 tokens\\
-Judge of record & Muse Spark 1.3 & \texttt{muse-spark-1.3-contributor}, temperature 0\\
+Judge & Muse Spark 1.3 & \texttt{muse-spark-1.3-contributor}, temperature 0\\
 Cross-family judge (sample) & Claude Haiku 5.5 & \texttt{claude-haiku-5-5} (the provider fixes its temperature)\\
 Second answering model (subset) & GPT-6 Luna & \texttt{gpt-6-luna}, temperature 0\\
 Local answering model (\cref{sec:moves}) & Nemotron 3.5 Lightning & the build named under \emph{Checks of the instrument}\\

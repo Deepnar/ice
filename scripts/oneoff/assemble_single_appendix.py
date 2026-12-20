@@ -95,6 +95,10 @@ FIXES = [
  ("the parts test in the companion paper\\\\", "the parts tests (\\cref{sec:parts})\\\\"),
  ("are in the companion paper~\\citep{sonar2026answerkey}, which is their home.", "are in \\cref{sec:why}."),
  ("on the author's suite~\\citep{sonar2026ice}. This is why", "on the author's suite (\\cref{app:local}). This is why"),
+ ("The head was trained on \\R{cl-rows} prompts: public chat logs (WildChat, ShareGPT, LMSYS), the\nauthor's own chats (\\R{cl-own}), and synthetic and hand-written prompts.",
+  "The head was trained on \\R{cl-rows} prompts: \\R{cl-public} from public chat logs (WildChat, ShareGPT, LMSYS), \\R{cl-own} from the\nauthor's own chats, and \\R{cl-made} synthetic and hand-written ones."),
+ ("Retrained without every message of the test histories, it changes the decision to fetch memory on three to five of \\R{cl-retrieve} questions.",
+  "Retrained without every message of the test histories, it changes the decision to fetch memory on three to five of \\R{cl-retrieve} questions. The six people's text is not in it: none of their \\R{cl6-turns} user turns is among the \\R{cl6-rows} labelled rows (training, validation and test), and of their \\R{cl6-q} questions \\R{cl6-qhit}, of at most \\R{cl6-qhit-words} words, match a generic prompt from another source."),
  ("the companion system on LoCoMo", "ICE on LoCoMo"),
  ("{\\input{generated/terms.tex}}", "{\\input{terms_single.tex}}"),
  ("Vector search at a fixed 30,000 tokens; ICE and vector search at 2,000, on the added questions & every prompt built", "Vector search at a fixed 30,000 tokens & every prompt built"),
@@ -104,5 +108,10 @@ FIXES = [
 for a, b in FIXES:
     assert t.count(a) == 1, a[:70]
     t = t.replace(a, b)
+
+JARGON = [('sealed by hash until the final run', 'sealed by hash until the pre-registered run'), ('Judge of record &', 'Judge &'), ("the deferred set-up's", "the Qwen set-up's"), ("The deferred set-up's", "The Qwen set-up's"), ('in the deferred set-up', 'in the Qwen set-up'), ('under the deferred set-up', 'under the Qwen set-up'), ('the deferred set-up', 'the Qwen set-up'), ('The deferred set-up', 'The Qwen set-up'), ('deferred set-up', 'Qwen set-up'), ("FINAL's set-up", 'the Muse set-up'), ('FINAL set-up', 'Muse set-up'), ("under FINAL's \\(", "under the Muse set-up's ("), ("for FINAL's judge", "for the Muse set-up's judge"), ("FINAL's answers", "the Muse set-up's answers"), ("FINAL's histories", "the Muse set-up's histories"), ("the numbers here are FINAL's", "the numbers here are the Muse set-up's"), ('FINAL has one answering model', 'The Muse set-up has one answering model'), ("These numbers are never set beside FINAL's", "These numbers are never set beside the Muse set-up's"), ("judged in FINAL's set-up too", 'judged in the Muse set-up too'), ('the judge of record', 'the main judge'), ('judge of record', 'main judge'), ('answering model of record', 'answering model'), ("the model of record's", "the Muse answering model's"), ('the model of record', 'the Muse answering model'), ('the registered run', 'the pre-registered run'), ('The registered run', 'The pre-registered run'), ('before the final run', 'before the pre-registered run'), ('in the final run', 'in the pre-registered run'), ('of the registered run', 'of the pre-registered run')]
+import re as _re
+for _a,_b in JARGON:
+    t = _re.sub(_a, _b, t)
 (E / "paper_single/appendix.tex").write_text(t + "\n")
 print(len(t.splitlines()), "lines")
