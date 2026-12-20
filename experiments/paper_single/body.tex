@@ -18,16 +18,101 @@
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
-% Page-1 example (S4 poet, synthetic). The question: the same memory, opposite verdicts from different tests. Paper 1 and what is new.
-% What we did; scope as a design fact (R9). The two halves: a memory taken apart, and the test of a memory.
+A person who works with an assistant for months builds a history that no context window holds. Reading as much of it as fits is one
+answer, but models use long inputs unevenly~\citep{liu2024lost,hsieh2024ruler}, pay for every token, and cannot read what lies outside the
+window. The other answer is a memory, and memories have grown: they page context in and out~\citep{packer2023memgpt}, let entries fade~\citep{zhong2024memorybank},
+extract and update facts~\citep{chhikara2025mem0}, build temporal graphs~\citep{rasmussen2025zep} and link notes~\citep{xu2025amem}. They are
+compared by one number from a benchmark: a long conversation is read, questions are asked at its end, and answers are checked against a
+fixed key~\citep{maharana2024locomo,wu2025longmemeval,tavakoli2026beam}.
+
+\begin{figure}[t]\centering\small
+\fbox{\parbox{0.94\linewidth}{%
+\textbf{Turn 158:} the user names a favourite poet, Adrienne Vos, found in a secondhand bookshop.\\[2pt]
+\textbf{Turn 1175, asked:} \emph{``Which poet do I admire most?''}\\[2pt]
+\textbf{ICE:} ``Your favourite poet is Adrienne Vos'', citing turn 158 and the details around it.\\[2pt]
+\textbf{Long context (the newest 256K tokens):} ``you don't mention a poet you admire most''.}}
+\caption{\textbf{A fact outside the window} (synthetic history S4). The long prompt does not hold the turn; a search over the whole
+history does. Plain vector search answers this one too.}\label{fig:poet}
+\end{figure}
+\Cref{fig:poet} is the case every memory is built for: a fact said once and asked about a thousand turns later. Long context cannot see it,
+and both a memory and plain vector search can. Which of them is better is what benchmarks are for, and here they disagree. \textbf{The same
+memory, unchanged, wins on one test and loses on another}: plain vector search with dates scores \R{lmev-dated}\% on LongMemEval against
+ICE's \R{lmeoff-ice-decided}\%, and on six people's real conversations ICE scores \R{u-six-ice}\% against \R{u-six-vector}\%. With no
+answering model and no judge, counting only the evidence a 2K memory holds, the sign flips the same way: \R{plm-real2kplainminuswhole-neg}
+points on LongMemEval, \R{prs-sixpeople-real2kplainminuswhole-neg} on the six people.
+
+We call this \emph{Rashomon recall}. In Kurosawa's film \emph{Rashomon} (1950), witnesses give conflicting accounts of one event, each
+truthful from where it stands; here each benchmark gives a true account of the same memory, and the accounts conflict. \emph{Recall} is
+both what a memory does and how retrieval is scored. The question of the title follows: when a memory system wins, is it its architecture
+or the benchmark? We answer it by taking one memory apart and one test apart.
+
+This paper is the successor of the study that introduced LSREP~\citep{sonar2026lsrep}, a protocol that replays a conversation through a
+memory and asks the same questions again as it grows, against keys that change when a fact does. That study ran four histories of one
+person through ICE's second version and one baseline. It found no detectable difference on three, a decisive loss on LongMemEval, and,
+through an audit of what actually ran, that several of ICE's mechanisms never fired. ICE's third version was rebuilt after that audit, with
+a switch for every part. Here LSREP runs at full scale: 19 histories, six of them public logs of other
+people~\citep{zhao2024wildchat}, five memories, long context and a no-memory floor, each question asked at four points of its history, beside LoCoMo,
+LongMemEval and BEAM in their own scoring and under two separate answering-and-judging set-ups. We find:
+\begin{itemize}[nosep]
+\item \textbf{Who wins depends on the test} (\cref{sec:who}). Plain vector search scores higher on LongMemEval, BEAM and LSREP's synthetic
+histories; ICE scores higher on LoCoMo at a small budget and on the real histories, and on the six people by
+\R{dq-samebudgetpaired-iceat2kvectorsearchat2k-diff} points when both have the same 2K budget. Mem0 and A-Mem swap places between LoCoMo and LSREP.
+\item \textbf{One part carries the architecture} (\cref{sec:parts}). A reranker over whole exchanges is worth
+\Ps{meaningsearchrerankedmeaningsearchnotreranked} points of answers at 2K on real chats; nothing ICE adds past two searches and a reranker
+is firm. On S9, a synthetic history built to need every part, the reranker's apparent worth was another part's lost job.
+\item \textbf{Whose words a question asks about sets the sign} (\cref{sec:why}). On the user's words the two cannot be told apart; on the
+assistant's, ICE leads by \RA{sp-real-assistant-vector-gap} points, because a search over single messages finds the short question and not
+the long reply. How far back the answer lies, the baseline's dates, the prompt, the answering model and the metric move scores by as much
+as the gaps papers report.
+\item \textbf{A wrong answer has three causes} (\cref{sec:layers}): not found, found and not kept, or read and misread. Most outdated answers
+from memories that keep raw text had both the old and the new value in the prompt.
+\item \textbf{The results survive the home field} (\cref{sec:home}) and their checks (\cref{sec:trust}): judges against people, a second
+set-up, and the faults we found in our own questions.
+\end{itemize}
+ICE and LSREP have the same author and were built together; \cref{sec:home} states what that can and cannot explain, and
+\cref{sec:limits} what could favour ICE. ICE is local-first by design: it runs beside one user's assistant, on one machine, and every
+number here is what that design gives.
 
 \section{Related work}\label{sec:related}
-% One argument: memory systems; how memory is evaluated; the long-conversation line (ACL/EMNLP). CITATIONS_VERIFIED only.
+\textbf{Memory systems} keep growing parts. Beyond the ones above, newer systems consolidate segments~\citep{li2026lycheememory}, organise
+memory into scenes~\citep{hu2026evermemos}, keep raw text beside facts~\citep{yehia2026mempp,wang2026memmachine}, route between typed
+stores~\citep{patel2025engram}, go back for evidence a first search missed~\citep{feng2026mempursuit} or rewrite their own
+program~\citep{liu2026mempro}. Each is tested on the benchmarks below and shows its parts pay against weaker versions of itself
+(\cref{sec:others}). ICE shares several ingredients, more than one search, fading, facts with validity times, and differs in returning the
+raw exchange first and in having a switch for every part, so that it can be taken apart on any test.
+
+\textbf{Simple baselines are strong, and nothing wins everywhere.} Plain retrieval over the raw conversation, set up with care, matches or
+beats many memory systems~\citep{bao2026rawrag}; on LoCoMo the choice of search moved accuracy far more than the choice of what to
+store~\citep{yuan2026diagnosing}; turn-level retrieval with a filter passes several memories~\citep{wu2026backtobasics}; and in a fixed
+harness no single kind of store wins across tasks and models~\citep{huang2026harness}. Rankings themselves move: they invert with the length
+of the history~\citep{spencer2026groundtruth}. We measure that movement on one memory across seven tests, show that it survives without any model,
+and trace it to what the tests ask.
+
+\textbf{How memory is tested.} Multi-session chat data~\citep{xu2022msc,jang2023chronicles} and LoCoMo's long generated
+conversations~\citep{maharana2024locomo} made long-term memory measurable; LongMemEval hides evidence among unrelated chats and types its
+questions by ability~\citep{wu2025longmemeval}; BEAM generates coherent conversations of up to 10M tokens~\citep{tavakoli2026beam};
+MemoryAgentBench tests agents through incremental interactions~\citep{hu2025memoryagentbench}. They scale length and abilities and ask each
+question against one key. Change over time is tested by penalising obsolete memory~\citep{uddin2026memora}, by facts with validity intervals
+asked as of a date~\citep{spencer2026groundtruth}, and by marked operations probed one by one, with the conclusion that the final answer does
+not show where a system failed~\citep{hao2026memops}; another study adds unrelated sessions around fixed evidence~\citep{shao2026stored}.
+AlpsBench takes real users' conversations and notes that synthetic ones differ~\citep{xiao2026alpsbench}; ConvoMem has a category for what
+the assistant said~\citep{pakhomov2025convomem}. None follows one real person's history as it grows, where the key itself moves and the
+added text is that person's next month, which is what LSREP does.
+
+\textbf{What a score depends on.} An audit of LoCoMo finds 6.4\% of its keys wrong and its judge accepting 62.81\% of deliberately wrong
+answers~\citep{dial4812026locomoaudit}; changing only the answer prompt moves LoCoMo's J by up to 9.3 points and the judge by up to
+7.2~\citep{jha2026locomoscore}; one system's LongMemEval score rises from 81.0 to 88.6 when only the answering model
+changes~\citep{madhu2026hanumem}; and LoCoMo's paper and code already name its categories differently~\citep{zheng2025sumer}. EvalMem
+attributes LoCoMo's failures to writing, searching and answering, and finds searching the largest~\citep{liu2026evalmem}; following evidence
+through a pipeline, another study finds more of it lost at the final cut than in ranking~\citep{roshchupkin2026evidence}. Memory can also
+bring up the user where it does not belong~\citep{hu2026opbench}. Judges agree well with people on many tasks~\citep{zheng2023judging,liu2023geval}
+but can be biased~\citep{wang2024unfair}. We make these changes on one stored memory, add dates and whose words, and check our own judges
+against people.
 
 \section{The memories under test}\label{sec:memories}
 A conversational memory does three things: it \emph{stores} pieces of a conversation, \emph{retrieves} some of them when a message
 arrives, and \emph{places} the retrieved pieces in the prompt in some order. Every memory we test does these three things differently.
-We take one of them apart: ICE (Infinite Context Engine), whose second version paper~1 introduced~\citep{sonar2026lsrep} and whose third
+We take one of them apart: ICE (Infinite Context Engine), whose second version was evaluated where LSREP was introduced~\citep{sonar2026lsrep}, and whose third
 version, frozen before the final run, is the one tested here. This section describes it in enough detail to rebuild it; \cref{app:ice}
 gives the settings, the formulas and one question traced step by step (\cref{tab:trace}).
 
@@ -128,9 +213,8 @@ behind Zep, write and search their own stores, driven by the same small local LL
 their papers (\cref{app:public}). \emph{No memory} gives the recent turns alone: the floor every memory must clear.
 
 \section{LSREP: the test, and how it is graded}\label{sec:lsrep}
-LSREP (Longitudinal State-Replay Evaluation Protocol) was introduced in paper~1 on the histories of one person~\citep{sonar2026lsrep}. This
-paper runs it at full scale: 19 histories, six of them public logs of other people, five memories and a no-memory floor, each question asked
-again at four points of its history, and three public benchmarks in their own scoring beside it.
+LSREP (Longitudinal State-Replay Evaluation Protocol) was introduced on the histories of one person~\citep{sonar2026lsrep}. Here it runs
+at full scale, with five memories, long context and a no-memory floor, and three public benchmarks in their own scoring beside it.
 
 \paragraph{The idea.} Most memory benchmarks ask about a fixed conversation against a fixed answer key. A memory in use faces something else:
 facts change, and the right answer is the one that holds \emph{when the question is asked}. LSREP therefore replays a recorded history into
@@ -268,9 +352,10 @@ tokens (\R{dq-samebudgetpaired-iceat2kamem-diff}, \R{dq-samebudgetpaired-iceat2k
 (\R{dq-samebudgetpaired-iceat2kmem0-diff}) and of Graphiti (\R{dq-samebudgetpaired-iceat2kgraphiti-diff}), while vector search at 2K is
 level with Mem0 (\R{dq-samebudgetpaired-vectorsearchat2kmem0-diff}, \R{dq-samebudgetpaired-vectorsearchat2kmem0-ci}).
 
-The same cut on FINAL's histories (\cref{app:cost}) leaves ICE ahead by \R{c2k-syn-main-diff} points on the synthetic histories
-(\R{c2k-syn-main-ci}) and \R{c2k-priv-main-diff} on the author's (\R{c2k-priv-main-ci}), and by \R{lcp-diff} J on LoCoMo; on LongMemEval
-at 2K, vector search is still ahead (\R{lmev-dated2k}\% against \R{lmeoff-ice2k-decided}\%). On the synthetic histories, where vector search led at full size, ICE leads at 2K.
+The same cut on FINAL's histories, against vector search with dates (\cref{app:cost}), leaves ICE ahead by \R{s2-priv-dated-diff}
+points on the author's histories (\R{s2-priv-dated-ci}) and by \R{lcp-diff} J on LoCoMo; on the synthetic histories the two are level
+(\R{s2-syn-dated-diff}, \R{s2-syn-dated-ci}), and on LongMemEval vector search is still ahead (\R{lmev-dated2k}\% against
+\R{lmeoff-ice2k-decided}\%). At 2K the order of the tests is the same as at full size.
 
 \textbf{Every memory clears the no-memory floor, one barely.} With the recent turns alone the answering model is right on
 \R{dq-samebudget-nomemoryrecentturnsonly-correct}\% of the six people's questions. ICE adds \R{dq-samebudgetpaired-icefullbudgetnomemoryrecentturnsonly-diff}
