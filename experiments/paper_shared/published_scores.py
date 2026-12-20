@@ -222,6 +222,13 @@ def results_keys(n, load):
     n.diff("mj-glm-minusmuse-diff", r["minus_muse"], "MINI_JUDGE_GLM.glm.all")
     n.interval("mj-glm-minusmuse-ci", r["minus_muse_ci95"], "MINI_JUDGE_GLM.glm.all")
     n.put("mj-margin", f"{glm['margin_points']:.0f}", "MINI_JUDGE_GLM.margin_points")
+    cs = load("CLAIMS_SIDE.json")                         # made-up claims, STORY and NOVEL, deferred set-up (claims_side.py)
+    n.pct("cs-preal", cs["p_real"], "CLAIMS_SIDE.p_real")
+    for name, r in cs["systems"].items():
+        k, src = f"cs-{name.lower().replace('-', '')}", f"CLAIMS_SIDE.systems.{name}"
+        n.int(f"{k}-answers", int(r["answers"]), src)
+        for part in ("flagged", "rechecked", "calibrated"):
+            n.pct(f"{k}-{part}", r[part] / r["answers"], src)
     own_parts(n)
 
 

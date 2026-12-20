@@ -7,6 +7,7 @@
 \newcommand{\Lme}[2]{\R{plm-versions-#1-#2}}
 \newcommand{\SU}[2]{\R{su-real-all-#1-#2}}
 \newcommand{\Dv}[2]{\R{dv-#1-add-#2-diff} {\scriptsize\R{dv-#1-add-#2-ci}}}
+\newcommand{\Au}[3]{\R{sa-#1-#2-#3}}
 \newcommand{\Pk}[1]{\R{dq-parts2k-#1-correct}}
 \newcommand{\Pkc}[1]{\R{dq-parts2k-#1-correct-ci}}
 \newcommand{\Ps}[1]{\R{dq-parts2ksteps-#1-diff}}
@@ -414,6 +415,46 @@ summaries complete in \R{dv-b-q-turnsummary-complete-yes} of \R{dv-b-q-turnsumma
 and the old knowledge graph were switched off before the final run (\cref{tab:partsmap}); the facts stayed, as the store that holds what
 changed (\cref{sec:memories}).
 
+\subsection{What other papers report about their own parts}\label{sec:others}
+\begin{table}[t]\centering\footnotesize\AiryRows
+\Fit{\begin{tabular}{@{}L{3.3cm}L{2.7cm}L{4.4cm}L{3.6cm}@{}}\toprule
+Paper & Test, answering model & Part changed & Score\\\midrule
+Mem0~\citep{chhikara2025mem0} & LoCoMo J, GPT-4o-mini & a graph added to the facts & \R{op-mem0-base} $\to$ \R{op-mem0-graph}, at \R{op-mem0-base-tok} $\to$ \R{op-mem0-graph-tok} tokens\\
+& & the whole conversation; plain retrieval & \R{op-mem0-full}; \R{op-mem0-rag}\\
+A-Mem~\citep{xu2025amem} & LoCoMo F1, GPT-4o-mini & links and note evolution removed & multi-hop \R{op-amem-mh-full} $\to$ \R{op-amem-mh-none}; single-hop \R{op-amem-sh-full} $\to$ \R{op-amem-sh-none}\\
+LycheeMemory~\citep{li2026lycheememory} & LoCoMo, GPT-4.1-mini & fusion, reranking and diversity removed & \R{op-lychee-full} $\to$ \R{op-lychee-nofusion}\\
+& & one vector search only; summaries as records & \R{op-lychee-vectoronly}; \R{op-lychee-summaries}\\
+EverMemOS~\citep{hu2026evermemos} & LoCoMo, GPT-4.1-mini & its segmentation replaced by every ten messages & \R{op-evermem-own} $\to$ \R{op-evermem-fixed}\\
+Mem++~\citep{yehia2026mempp} & LoCoMo / LME-S, Claude Sonnet & vector search removed & \R{op-mempp-full-locomo} $\to$ \R{op-mempp-novector-locomo}; \R{op-mempp-full-lme} $\to$ \R{op-mempp-novector-lme}\\
+& & keyword search removed & \R{op-mempp-nolexical-locomo}; \R{op-mempp-nolexical-lme}\\
+& & consolidation added; a fact index added & \R{op-mempp-consolidation-locomo}, \R{op-mempp-consolidation-lme}; \R{op-mempp-facts-locomo}\\
+ENGRAM~\citep{patel2025engram} & LoCoMo, GPT-4o-mini & one store instead of three typed ones & \R{op-engram-full} $\to$ \R{op-engram-onestore}\\
+MemMachine~\citep{wang2026memmachine} & LoCoMo, GPT-5-mini & a retrieval agent added; the whole conversation & \R{op-memmachine-memory} $\to$ \R{op-memmachine-agent}; \R{op-memmachine-full}\\
+Zep~\citep{rasmussen2025zep} & LME-S, GPT-4o-mini & the whole conversation instead; on the assistant's words & \R{op-zep-zep} against \R{op-zep-full}; \R{op-zep-ssa-zep} against \R{op-zep-ssa-full}\\\midrule
+Bao et al.~\citep{bao2026rawrag} & LoCoMo, GPT-4o-mini & plain retrieval with a reranker; whole conversation; Mem0 & \R{op-rawrag}; \R{op-rawrag-full}; \R{op-rawrag-mem0}\\
+& & Mem0 without update and delete & \R{op-rawrag-mem0-addonly} against \R{op-rawrag-mem0-policy}\\
+Yuan et al.~\citep{yuan2026diagnosing} & LoCoMo, GPT-5-mini & raw chunks, facts, episodes (hybrid, reranked) & \R{op-yuan-raw}, \R{op-yuan-facts}, \R{op-yuan-episodes}\\
+& & raw chunks by meaning, keywords & \R{op-yuan-raw-cosine}, \R{op-yuan-raw-bm25}\\
+Wu et al.~\citep{wu2026backtobasics} & LoCoMo J, GPT-4o-mini & plain retrieval; A-Mem; HippoRAG~2; theirs & \R{op-wu-contriever}; \R{op-wu-amem}; \R{op-wu-hippo}; \R{op-wu-own}\\
+Roshchupkin, Khodorchenko~\citep{roshchupkin2026evidence} & LoCoMo + REALTALK, gpt-oss-120b & more evidence found & judge accepts \R{op-rk-flat} $\to$ \R{op-rk-set}, \R{op-rk-diff} \R{op-rk-ci}\\\bottomrule
+\end{tabular}}
+\caption{\textbf{Other papers' tests of their own parts, and of plain retrieval beside memories}, as each prints them, read at
+source. Models, prompts and judges differ between rows, so rows compare neither with each other nor with ours; within a row the change is
+the paper's own.}\label{tab:ownparts}
+\end{table}
+\textbf{Papers that take their own memories apart find the same three things, with exceptions} (\cref{tab:ownparts}). \emph{Search and
+order carry the weight:} removing fusion and reranking costs LycheeMemory more than any other part (\R{op-lychee-full} to
+\R{op-lychee-nofusion}); removing vector search costs Mem++ the most and removing its keyword search nothing; and choosing the search moved
+accuracy far more than choosing what to store~\citep{yuan2026diagnosing}. \emph{Extra machinery often adds little:} Mem0's graph raises J from
+\R{op-mem0-base} to \R{op-mem0-graph} at twice the tokens; EverMemOS's own segmentation is about a point above fixed ten-message segments;
+MemMachine's retrieval agent and Mem++'s consolidation add nothing; and in two papers the whole conversation read by the answering model is
+level with or above the memory. \emph{Plain retrieval is a strong floor:} with a reranker over raw windows it came first in six of seven
+benchmark and model settings in one comparison~\citep{bao2026rawrag}, and in another study more evidence found gave no gain in accepted
+answers that its sample could resolve (\R{op-rk-diff}, \R{op-rk-ci})~\citep{roshchupkin2026evidence}. The exceptions are real: A-Mem's links and
+ENGRAM's typed stores pay a great deal, each against a weaker version of itself rather than against a plain search over raw text. And Zep,
+ahead of the whole conversation on LongMemEval overall (\R{op-zep-zep} against \R{op-zep-full}\%), is behind it on questions about the
+assistant's words (\R{op-zep-ssa-zep} against \R{op-zep-ssa-full}\%), the kind of question where \cref{sec:speaker} finds search weakest.
+
 \section{Why the verdict moves}\label{sec:why}
 The same memory wins one test and loses another, and \cref{sec:parts} says which of its parts does the winning. This section asks what in a
 test decides the sign. Unless a table says otherwise, the numbers here are FINAL's, on LSREP's histories.
@@ -495,6 +536,30 @@ the statements do much better (\R{fk-syn-mem0-rightall} and \R{fk-syn-graphiti-r
 from inside: Mem0's statements suit LoCoMo's three-word keys.
 
 \begin{table}[t]\centering\footnotesize
+\Fit{\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+& \multicolumn{4}{c}{Six people (\R{sa-sixpeople-ice-questions} questions)} & \multicolumn{3}{c}{LoCoMo (\R{sa-locomo-ice-session-n})}\\\cmidrule(lr){2-5}\cmidrule(l){6-8}
+System & written & returned & in ten & words kept & session & turn & words kept\\\midrule
+\OursRow ICE & all & \Au{sixpeople}{ice}{returned} & \Au{sixpeople}{ice}{returnedtop10} & \Au{sixpeople}{ice}{kept} & \Au{locomo}{ice}{session} & \Au{locomo}{ice}{turn} & \Au{locomo}{ice}{words}\\
+Plain vector search & all & \Au{sixpeople}{vector}{returned} & \Au{sixpeople}{vector}{returnedtop10} & \Au{sixpeople}{vector}{kept} & \Au{locomo}{vector}{session} & \Au{locomo}{vector}{turn} & \Au{locomo}{vector}{words}\\
+A-Mem & \Au{sixpeople}{amem}{written} & \Au{sixpeople}{amem}{returned} & \Au{sixpeople}{amem}{returnedtop10} & \Au{sixpeople}{amem}{kept} & \Au{locomo}{amem}{session} & \Au{locomo}{amem}{turn} & \Au{locomo}{amem}{words}\\
+Mem0 & \Au{sixpeople}{mem0}{written} & \Au{sixpeople}{mem0}{returned} & \Au{sixpeople}{mem0}{returnedtop10} & \Au{sixpeople}{mem0}{kept} & \Au{locomo}{mem0}{session} & --- & \Au{locomo}{mem0}{words}\\
+Graphiti & \Au{sixpeople}{graphiti}{written} & \Au{sixpeople}{graphiti}{returned} & \Au{sixpeople}{graphiti}{returnedtop10} & \Au{sixpeople}{graphiti}{kept} & \Au{locomo}{graphiti}{session} & --- & \Au{locomo}{graphiti}{words}\\\bottomrule
+\end{tabular}}
+\caption{\textbf{Where each memory loses what an answer needs} (no model) \LExp. \emph{Written}: a stored record comes from every
+cited turn. \emph{Returned}, \emph{in ten}: it is among what the search returned, or its first ten. \emph{Words kept}: the key's quoted
+words are in what was returned. A dash: statements cannot be traced to one LoCoMo turn. With intervals: \cref{app:parts}.}\label{tab:audit}
+\end{table}
+\textbf{The heavier memories lose most at the search, and Mem0 and Graphiti lose the words} (\cref{tab:audit}). Tracing every question
+through each saved store: on the six people Mem0, A-Mem and Graphiti wrote something from every cited turn for most questions, and
+returned it for \Au{sixpeople}{graphiti}{returned} to \Au{sixpeople}{mem0}{returned}\% of them, against \Au{sixpeople}{ice}{returned}\% for
+ICE and \Au{sixpeople}{vector}{returned}\% for vector search. A-Mem's notes keep the text, so when it finds the turn the words are there.
+Mem0's and Graphiti's short statements point to the right turn but hold the key's quoted words for \Au{sixpeople}{mem0}{kept} and
+\Au{sixpeople}{graphiti}{kept}\% of questions: extraction, the part that makes them heavier than a plain search, is where the detail goes.
+On LoCoMo, whose answers rest on one or two short messages, the picture is milder and the order the same. All three wrote with the same
+small local model as ICE, Gemma~4 E4B, by design, so the writer is not a difference; their own papers use larger models and report higher
+scores (\cref{tab:published}).
+
+\begin{table}[t]\centering\footnotesize
 \Fit{\input{generated/tables/why_wrong.tex}}
 \caption{\textbf{Was the needed text in the prompt of a wrong answer?} (FINAL set-up) \LExp. \emph{Right, then wrong}: right at one point,
 wrong at the next with the key unchanged.}\label{tab:why}
@@ -571,10 +636,80 @@ The data settle which fits: LoCoMo's category 1 has \R{pr-cat-multi} questions c
 under A-Mem's names (\R{pr-mem0-jhead} under its own). Stating the category number would settle it.
 
 \section{Home field}\label{sec:home}
-% ICE and LSREP were built together; what survives it.
+The paper's thesis applies to its authors. ICE's third version was built while LSREP was being built, for the same kind of conversation:
+long, real, with facts that change. A memory designed for a kind of conversation gets good at tests built from that kind, as LoCoMo's
+three-word keys suit a memory of short statements (\cref{sec:layers}). That alone is a truism. What this study can add is how far it goes:
+\textbf{how much the verdict, and the worth of each part, move when the test changes.}
+
+\textbf{The worth of a part moves with the test.} Reranking ICE's meaning search adds \R{prs-sixpeople-rerankeronmeaning-found-diff} points
+of evidence found on the six people (\R{prs-sixpeople-rerankeronmeaning-found-ci}), \R{plm-rerankeronmeaning-found-diff} on LongMemEval
+(\R{plm-rerankeronmeaning-found-ci}) and \R{plc-tenconversations-rerankeronmeaning-found-diff} on LoCoMo, where it changes only the order:
+\R{plc-tenconversations-rerankeronmeaning-first2k-diff} points more of the evidence in the first 2K tokens. The small version is level with
+whole ICE on LoCoMo (\R{plc-tenconversations-versions-add2rerank-foundminuswhole-diff} found,
+\R{plc-tenconversations-versions-add2rerank-foundminuswhole-ci}) and firmly behind it on the six people
+(\R{prs-sixpeople-versions-add2rerank-foundminuswhole-diff}, \R{prs-sixpeople-versions-add2rerank-foundminuswhole-ci}). Off its home field
+ICE's extra machinery buys nothing measurable; on it, a few points. A builder who tuned on LoCoMo would drop every part but two; one who
+tuned on long real chats would keep a little more, and both would be right about their test.
+
+\textbf{What survives.} Three results do not rest on LSREP's own construction. The six people are public WildChat logs that played no part in
+ICE's design, and ICE leads on them under both set-ups (\cref{sec:six}). The flip of \cref{sec:verdicts} needs no answering model and no
+judge: it counts cited turns, and its sign follows the test's mix of whose words are asked about (\cref{sec:speaker}). And on the public
+benchmarks, where ICE has no home advantage, the verdict is the one an outside reader would expect: plain vector search with dates is level
+or ahead on LongMemEval and BEAM, and ICE is ahead on LoCoMo at a 2K budget (\cref{tab:who}).
+
+\textbf{What cannot be separated.} Whether ICE fits LSREP, or LSREP measures what long real chats need, this study cannot tell apart; both
+may be true. The six people and the public benchmarks bound it from two sides. We claim no home field for any other memory beyond what its
+own paper reports: Mem0's paper evaluates it on LoCoMo alone~\citep{chhikara2025mem0}, and A-Mem's on LoCoMo and
+DialSim~\citep{xu2025amem}.
 
 \section{Can the numbers be trusted?}\label{sec:trust}
-% People against the judge; the judge tests; the second answering model; the claim checker; the registered tests.
+Every question this paper asks of other tests applies to its own. The checks below are in \cref{app:grading} in full.
+
+\textbf{The judge, against people.} Two people graded answers blind to the system and to the judge's grade, \R{ha-all-verdicts} verdicts on
+\R{ha-all-answers} answers. \textbf{\R{ha-all-pct}\% agree with the judge} (\R{ha-all-ci}; Cohen's $\kappa$~\citep{cohen1960kappa}
+\R{ha-all-kappa}); weighted to the mix of answers in the suites, \R{ag-weighted}\%. The two people agree with each other on
+\R{ha-between-same} of \R{ha-between-n}. Agreement is \R{ha-ice-pct}\% on ICE's answers, \R{ha-vector-pct}\% on vector search's and
+\R{ha-long-pct}\% on long context's, so the judge favours no system. It is \R{ha-syn-pct}\% on the synthetic histories and \R{ha-six-pct}\%
+on the six people, but \textbf{only \R{ha-priv-pct}\% on the \R{ha-priv-answers} answers about the author's histories ($\kappa$
+\R{ha-priv-kappa}), where the judge is too strict}: it withheld \emph{correct} from \R{ha-priv-withheld} that the author accepts and never
+erred the other way. Scores on the author's histories are likely too low for every system, which is why the six people stand beside them
+throughout.
+
+\textbf{Other judges.} Claude Haiku 5.5 re-graded samples of FINAL's answers and agreed with the judge on \R{haiku-muse-agree} to
+\R{crossjudge-agree}\% of them, with no sign that the judge favours its own family (\R{crossjudge-effect} points,
+\R{crossjudge-effect-ci}). The deferred set-up's judge, GLM~5.3 Flash, was chosen against the same human verdicts before it graded anything:
+\R{mj-glm-agree}\% agreement ($\kappa$ \R{mj-glm-kappa}) on \R{mj-glm-verdicts} verdicts, against \R{mj-muse-agree}\% for FINAL's judge, a
+difference of \R{mj-glm-minusmuse-diff} points (\R{mj-glm-minusmuse-ci}) inside the \R{mj-margin}-point margin set in advance.
+
+\textbf{Other answering models.} Under the deferred set-up's answering model and judge, ICE's lead over vector search on the six people is
+\R{dq-replication-icevectorqwen4glm-diff} points, against \R{dq-replication-icevectormusemuse-diff} under FINAL's (\cref{sec:six}). On a
+subset of \R{sc-n} questions answered by GPT-6 Luna, of another family, ICE was right on \R{sc-luna-muse-ice}, vector search on
+\R{sc-luna-muse-vector} and long context on \R{sc-luna-muse-long}: the same order, the first two too close to call (\cref{app:grading}).
+%RUN19: the second answering model on all 19 histories, judged by one judge for both, goes here as one table when its grading is done.
+
+\textbf{A check that failed, and what it still tells.} We had registered a stricter score that also rejects invented details: a model looks
+each extra claim up in the conversation. Of \R{flags-decided} claims it called invented on the older histories, the author found
+\R{flags-stated} (\R{flags-stated-share}\%) stated in the conversation after all, and on the six people two graders found \R{h6-g1-stated}
+of \R{h6-flags} and \R{h6-g2-stated} of the \R{h6-g2-decided} one of them could decide. So accuracy is the headline, and the stricter score
+appears only as a range (\cref{app:grading}). Corrected by the share of flags people found real (\R{cs-preal}\%), the claim check still
+ranks the memories on two of the six people \LExp: an estimated \R{cs-ice-calibrated}\% of ICE's answers hold a real invention, against
+\R{cs-amem-calibrated}\% for A-Mem, \R{cs-mem0-calibrated}\% for Mem0, \R{cs-vector-calibrated}\% for vector search and
+\R{cs-graphiti-calibrated}\% for Graphiti. An automatic check of invented claims needs its own check against people before it is a score.
+
+\textbf{Faults in our own questions.} \R{advice-q} of \R{negatives-syn} synthetic never-said questions ask for help, so a helpful reply
+scored zero. \R{nsrecheck-answered} of \R{nsrecheck-q} never-said questions on the author's histories are answered somewhere after all. And
+\R{kd-questions} questions of S9 ask for a value in a past month (``wat was the postgres space cap back in april'') while their key moved on
+to the later value, so the right answer for April was graded as outdated: the palimpsest again, in the key. \textbf{Leaving out any of the
+three groups raises every system by a similar amount and changes no comparison.}
+
+\textbf{The registered tests.} ICE won two of its four registered accuracy tests: against long context on the synthetic suite
+(\R{pt-syn-acc-long-diff}, \R{pt-syn-acc-long-ci}) and against vector search on the author's histories (\R{pt-priv-acc-vector-diff},
+\R{pt-priv-acc-vector-ci}). Once the baselines showed dates, the first was gone (\R{es-syn-long-dated-q},
+\R{es-syn-long-dated-q-ci}) and the second held (\R{es-priv-vector-dated-q}, \R{es-priv-vector-dated-q-ci}). The pre-registration and
+every revision are in \cref{app:lsrep}.
+
+\textbf{Planned and not run.} Mem0, A-Mem and Graphiti at the four points of the 14 original histories, and ICE and vector search at 2K
+there, were built and not answered. Every prompt is saved, so anyone can produce them with one fixed pair of models.
 
 \section{What to build first, and how to test it}\label{sec:build}
 

@@ -16275,6 +16275,27 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `mj-glm-minusmuse-diff` | -2.1 | MINI_JUDGE_GLM.glm.all |
 | `mj-glm-minusmuse-ci` | [-5.2, +0.7] | MINI_JUDGE_GLM.glm.all |
 | `mj-margin` | 5 | MINI_JUDGE_GLM.margin_points |
+| `cs-preal` | 12.2 | CLAIMS_SIDE.p_real |
+| `cs-vector-answers` | 531 | CLAIMS_SIDE.systems.vector |
+| `cs-vector-flagged` | 61.6 | CLAIMS_SIDE.systems.vector |
+| `cs-vector-rechecked` | 52.7 | CLAIMS_SIDE.systems.vector |
+| `cs-vector-calibrated` | 11.3 | CLAIMS_SIDE.systems.vector |
+| `cs-ice-answers` | 529 | CLAIMS_SIDE.systems.ICE |
+| `cs-ice-flagged` | 49.1 | CLAIMS_SIDE.systems.ICE |
+| `cs-ice-rechecked` | 40.8 | CLAIMS_SIDE.systems.ICE |
+| `cs-ice-calibrated` | 7.8 | CLAIMS_SIDE.systems.ICE |
+| `cs-mem0-answers` | 529 | CLAIMS_SIDE.systems.Mem0 |
+| `cs-mem0-flagged` | 59.0 | CLAIMS_SIDE.systems.Mem0 |
+| `cs-mem0-rechecked` | 54.3 | CLAIMS_SIDE.systems.Mem0 |
+| `cs-mem0-calibrated` | 11.2 | CLAIMS_SIDE.systems.Mem0 |
+| `cs-amem-answers` | 531 | CLAIMS_SIDE.systems.A-Mem |
+| `cs-amem-flagged` | 56.3 | CLAIMS_SIDE.systems.A-Mem |
+| `cs-amem-rechecked` | 51.8 | CLAIMS_SIDE.systems.A-Mem |
+| `cs-amem-calibrated` | 10.7 | CLAIMS_SIDE.systems.A-Mem |
+| `cs-graphiti-answers` | 531 | CLAIMS_SIDE.systems.Graphiti |
+| `cs-graphiti-flagged` | 74.8 | CLAIMS_SIDE.systems.Graphiti |
+| `cs-graphiti-rechecked` | 70.4 | CLAIMS_SIDE.systems.Graphiti |
+| `cs-graphiti-calibrated` | 15.3 | CLAIMS_SIDE.systems.Graphiti |
 | `op-mem0-base` | 66.88 | published (CITATIONS_VERIFIED, read 2026-12-19) |
 | `op-mem0-graph` | 68.44 | published (CITATIONS_VERIFIED, read 2026-12-19) |
 | `op-mem0-base-tok` | 1,764 | published (CITATIONS_VERIFIED, read 2026-12-19) |
