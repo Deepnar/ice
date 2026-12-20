@@ -181,7 +181,102 @@ before its own data were seen; \LExp\ \emph{exploratory}, worked out from answer
 to it are in \cref{app:lsrep}.
 
 \section{Who wins depends on the test}\label{sec:who}
-% Every system on every test; the six people, five systems; replication across set-ups; four points; same token budget; no-memory floor.
+We start with the coarsest comparison, ICE against the simplest memory, on every test, and widen it step by step: more memories, the same
+token budget for all, and the whole length of a history.
+
+\subsection{One memory, opposite verdicts}\label{sec:verdicts}
+\begin{table}[t]\centering\footnotesize
+\Fit{\input{generated/tables/who_wins.tex}}
+\caption{\textbf{ICE, plain vector search and long context on every test} (\% correct; BEAM on its 0--1 scale).
+LSREP rows \LReg, public benchmarks \LSpec. Each benchmark in its own scoring and set-up (\cref{sec:lsrep}).}\label{tab:who}
+\end{table}
+\Cref{tab:who} sets ICE beside plain vector search, and long context where it was run, on all seven tests. \textbf{The verdict changes sign
+with the test.} On LongMemEval-S plain vector search with dates scores \R{lmev-dated}\% and ICE \R{lmeoff-ice-decided}\% ($p=\R{lmep-p}$,
+not firm), and at a 2K budget the gap is firm in vector search's favour ($p=\R{lmep2k-p}$). On BEAM at 100K tokens vector search is ahead
+by \RA{iv-beam100k-vector-diff} (\R{iv-beam100k-vector-ci}), and on LSREP's synthetic histories it scores \R{u-syn-vector}\% against
+\R{u-syn-ice}\%. On LoCoMo at a 2K budget ICE is ahead by \R{lcp-diff} J (\R{lcp-ci}). On the author's histories ICE scores
+\R{u-priv-ice}\% against \R{u-priv-vector}\%, and on the six people \R{u-six-ice}\% against \R{u-six-vector}\%
+(\R{ud-six-all-vector-diff} points, \R{ud-six-all-vector-ci}). Long context, capped at 256K tokens, is below both on every real history.
+
+\textbf{The flip needs no model.} An answered score depends on the answering model and the judge as well as on the memory. Evidence found
+depends on neither: it counts the cited turns that reached the prompt. With a 2K memory budget, ICE minus plain vector search in evidence
+found is \R{plm-real2kplainminuswhole-neg} points on LongMemEval (\R{plm-real2kplainminuswhole-negci}),
+\R{plc-tenconversations-real2kplainminuswhole-neg} on LoCoMo (\R{plc-tenconversations-real2kplainminuswhole-negci}) and
+\R{prs-sixpeople-real2kplainminuswhole-neg} on the six people (\R{prs-sixpeople-real2kplainminuswhole-negci}). The test sets the sign
+before any model reads the prompt. \Cref{sec:why} shows what in a test decides it.
+
+\begin{table}[t]\centering\footnotesize
+\Fit{\input{generated/tables/two_benchmarks.tex}}
+\caption{\textbf{Six memories on LoCoMo and LSREP} under one answering model, one judge and one answer prompt (FINAL set-up) \LReg.
+The last columns: of the right answers, the share wrong when the question came back later.}\label{tab:two}
+\end{table}
+\textbf{The order of the other memories moves too} (\cref{tab:two}). Under one answering model, judge and prompt, Mem0 is above A-Mem on
+LoCoMo (A-Mem minus Mem0: \R{so-loco-amem-mem0-diff} J, \R{so-loco-amem-mem0-ci}) and below it on LSREP's synthetic histories
+(\R{so-syn-amem-mem0-diff}, \R{so-syn-amem-mem0-ci}) and the author's (\R{so-priv-amem-mem0-diff}, \R{so-priv-amem-mem0-ci}).
+ICE is first and Graphiti last on both tests.
+
+\subsection{Six people, five memories}\label{sec:six}
+\begin{table}[t]\centering\footnotesize\AiryRows
+\Fit{\begin{tabular}{@{}lrlrl@{}}\toprule
+Memory & Prompt tokens & \% correct (95\% CI) & \% correct or partial & Paired with ICE at 2K\\\midrule
+\OursRow ICE, own budget & \R{dq-samebudget-icefullbudget-tokens} & \R{dq-samebudget-icefullbudget-correct} \R{dq-samebudget-icefullbudget-correct-ci} & \R{dq-samebudget-icefullbudget-credited} & \\
+Plain vector search, own budget & \R{dq-samebudget-vectorsearchfullbudget-tokens} & \R{dq-samebudget-vectorsearchfullbudget-correct} \R{dq-samebudget-vectorsearchfullbudget-correct-ci} & \R{dq-samebudget-vectorsearchfullbudget-credited} & \\
+A-Mem & \R{dq-samebudget-amem-tokens} & \R{dq-samebudget-amem-correct} \R{dq-samebudget-amem-correct-ci} & \R{dq-samebudget-amem-credited} & \R{dq-samebudgetpaired-iceat2kamem-diff} \R{dq-samebudgetpaired-iceat2kamem-ci}\\
+Mem0 & \R{dq-samebudget-mem0-tokens} & \R{dq-samebudget-mem0-correct} \R{dq-samebudget-mem0-correct-ci} & \R{dq-samebudget-mem0-credited} & \R{dq-samebudgetpaired-iceat2kmem0-diff} \R{dq-samebudgetpaired-iceat2kmem0-ci}\\
+Graphiti & \R{dq-samebudget-graphiti-tokens} & \R{dq-samebudget-graphiti-correct} \R{dq-samebudget-graphiti-correct-ci} & \R{dq-samebudget-graphiti-credited} & \R{dq-samebudgetpaired-iceat2kgraphiti-diff} \R{dq-samebudgetpaired-iceat2kgraphiti-ci}\\\midrule
+\OursRow ICE at 2K & \R{dq-samebudget-iceat2k-tokens} & \R{dq-samebudget-iceat2k-correct} \R{dq-samebudget-iceat2k-correct-ci} & \R{dq-samebudget-iceat2k-credited} & \\
+Plain vector search at 2K & \R{dq-samebudget-vectorsearchat2k-tokens} & \R{dq-samebudget-vectorsearchat2k-correct} \R{dq-samebudget-vectorsearchat2k-correct-ci} & \R{dq-samebudget-vectorsearchat2k-credited} & \R{dq-samebudgetpaired-iceat2kvectorsearchat2k-diff} \R{dq-samebudgetpaired-iceat2kvectorsearchat2k-ci}\\
+No memory (recent turns only) & \R{dq-samebudget-nomemoryrecentturnsonly-tokens} & \R{dq-samebudget-nomemoryrecentturnsonly-correct} \R{dq-samebudget-nomemoryrecentturnsonly-correct-ci} & \R{dq-samebudget-nomemoryrecentturnsonly-credited} & \\\bottomrule
+\end{tabular}}
+\caption{\textbf{The six people: every memory at its own size, ICE and vector search also at 2K, and no memory} (deferred set-up:
+Qwen4 35B A3B answering, GLM~5.3 Flash judging) \LSpec. Last column: ICE at 2K minus the row, in points, on the same asks.}\label{tab:six}
+\end{table}
+The six people are the fullest test bed we can release: every memory, every question, all four points. \Cref{tab:six} gives every memory on
+their \R{n-six-all} questions in the deferred set-up. ICE answers \R{dq-samebudget-icefullbudget-correct}\%, plain vector search
+\R{dq-samebudget-vectorsearchfullbudget-correct}\%, A-Mem \R{dq-samebudget-amem-correct}\%, Mem0 \R{dq-samebudget-mem0-correct}\% and Graphiti
+\R{dq-samebudget-graphiti-correct}\%. ICE is ahead of every other memory for every one of the six people; its smallest lead is over vector
+search on CIRCUIT (\R{dq-replication-icevectorperpersonqwen4glm-circuit} points). The pair without ICE points the same way: A-Mem is below
+plain vector search (\R{dq-sixpaired-amemvectorsearch-diff}, \R{dq-sixpaired-amemvectorsearch-ci}).
+
+\textbf{The ranking does not depend on who answers and judges.} The same \R{dq-replication-icevectormusemuse-n} questions were answered and
+judged in FINAL's set-up too. ICE minus vector search is \R{dq-replication-icevectormusemuse-diff} points
+(\R{dq-replication-icevectormusemuse-ci}) under Muse and \R{dq-replication-icevectorqwen4glm-diff} (\R{dq-replication-icevectorqwen4glm-ci})
+under Qwen4 and GLM, and the two set-ups give the same verdict on \R{dq-replication-ice-sameverdict}\% of ICE's answers and
+\R{dq-replication-vectorsearch-sameverdict}\% of vector search's.
+
+\subsection{The same budget for every memory}\label{sec:budget}
+ICE and vector search fill budgets of about \R{dq-samebudget-icefullbudget-tokens} and \R{dq-samebudget-vectorsearchfullbudget-tokens} tokens, A-Mem about half of that, and Mem0 and Graphiti about a tenth (\cref{tab:six}). So we
+cut ICE and vector search to 2K. \textbf{At equal size ICE's lead grows:} ICE at 2K answers \R{dq-samebudget-iceat2k-correct}\% and vector
+search at 2K \R{dq-samebudget-vectorsearchat2k-correct}\%, a difference of \R{dq-samebudgetpaired-iceat2kvectorsearchat2k-diff} points
+(\R{dq-samebudgetpaired-iceat2kvectorsearchat2k-ci}) against \R{dq-samebudgetpaired-icefullbudgetvectorsearchfullbudget-diff} at full size,
+positive for every person (\R{dq-samebudgetpaired-iceat2kvectorsearchat2k-perperson-demand} to
+\R{dq-samebudgetpaired-iceat2kvectorsearchat2k-perperson-novel}). The cut costs vector search
+\RA{dq-samebudgetpaired-vectorsearchat2kvectorsearchfullbudget-diff} points and ICE \RA{dq-samebudgetpaired-iceat2kicefullbudget-diff}:
+ICE puts what is needed first. At 2K, ICE answers about as many questions as vector search does at its full budget (\R{dq-samebudget-iceat2k-correct}\% against \R{dq-samebudget-vectorsearchfullbudget-correct}\%), with about a seventh of the prompt. Close to the size of Mem0's and Graphiti's prompts, ICE at 2K is ahead of A-Mem, which uses four times the
+tokens (\R{dq-samebudgetpaired-iceat2kamem-diff}, \R{dq-samebudgetpaired-iceat2kamem-ci}), of Mem0
+(\R{dq-samebudgetpaired-iceat2kmem0-diff}) and of Graphiti (\R{dq-samebudgetpaired-iceat2kgraphiti-diff}), while vector search at 2K is
+level with Mem0 (\R{dq-samebudgetpaired-vectorsearchat2kmem0-diff}, \R{dq-samebudgetpaired-vectorsearchat2kmem0-ci}).
+
+The same cut on FINAL's histories (\cref{app:cost}) leaves ICE ahead by \R{c2k-syn-main-diff} points on the synthetic histories
+(\R{c2k-syn-main-ci}) and \R{c2k-priv-main-diff} on the author's (\R{c2k-priv-main-ci}), and by \R{lcp-diff} J on LoCoMo; on LongMemEval
+at 2K, vector search is still ahead (\R{lmev-dated2k}\% against \R{lmeoff-ice2k-decided}\%). On the synthetic histories, where vector search led at full size, ICE leads at 2K.
+
+\textbf{Every memory clears the no-memory floor, one barely.} With the recent turns alone the answering model is right on
+\R{dq-samebudget-nomemoryrecentturnsonly-correct}\% of the six people's questions. ICE adds \R{dq-samebudgetpaired-icefullbudgetnomemoryrecentturnsonly-diff}
+points to that (\R{dq-samebudgetpaired-icefullbudgetnomemoryrecentturnsonly-ci}); Graphiti adds
+\R{dq-samebudgetpaired-graphitinomemoryrecentturnsonly-diff} (\R{dq-samebudgetpaired-graphitinomemoryrecentturnsonly-ci}).
+
+\subsection{Over the length of a history}\label{sec:points}
+\begin{figure}[t]\centering
+\resizebox{\linewidth}{!}{\input{generated/tables/fig_four_points.tex}}
+\caption{\textbf{Accuracy at the four points of a history} (FINAL set-up) \LSpec: the real histories and the synthetic ones.}\label{fig:points}
+\end{figure}
+Every question was asked again at the four points of its history (\cref{fig:points}). On the real histories long context falls steeply as the
+history outgrows its window; ICE and vector search fall much less. On the six people, under the deferred set-up, ICE is ahead of vector search
+at every point: \R{dq-fourpoints-icevectorat25qwen4glm-diff} at 25\% (\R{dq-fourpoints-icevectorat25qwen4glm-n} questions) to
+\R{dq-fourpoints-icevectorat100qwen4glm-diff} at 100\%; at 2K the lead is firm at every point
+(\R{dq-fourpoints-ice2kvector2kat25qwen4glm-diff} to \R{dq-fourpoints-ice2kvector2kat100qwen4glm-diff}). ICE, vector search, A-Mem and Mem0 all answer less at
+100\% than at 50\%. \Cref{app:histories} gives every point for every history and memory.
 
 \section{Which parts earn their place}\label{sec:parts}
 % Found on three tests; answered at 2K; S9 with the rescue put back; development; what was taken out.

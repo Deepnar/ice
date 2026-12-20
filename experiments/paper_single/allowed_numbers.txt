@@ -51,3 +51,6 @@
 94.0     # external, cited (madhu2026hanumem §4.1): the same answers under the other judge
 95%     # interval level, a design constant (every interval in the paper is 95%)
 5.3     # a model name (GLM 5.3 Flash, the deferred runs' judge)
+25%     # design: the four points are 25, 50, 75 and 100% of a history (revision 38)
+50%     # design: the four points (revision 38)
+75%     # design: the four points (revision 38)
