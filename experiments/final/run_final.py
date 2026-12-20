@@ -833,6 +833,8 @@ def cheap_test_stages():
                          needs=("cheap-plan",) if who == "muse" else (f"cheap-answer-{who}",)))
     judge = Once("cheap-judge", "cheap test: the three as judges on the human verdicts, author's left out (OpenRouter + free)",
                  [MJ.CHEAP_RESULT], lambda: subprocess.run([sys.executable, "experiments/final/mini_judge.py", "3"], cwd=ROOT, check=True))
+    glm = Once("glm-judge-test", "GLM judge with low thinking and thinking off, on the human verdicts (OpenRouter)", [MJ.GLM_RESULT],
+               lambda: subprocess.run([sys.executable, "experiments/final/mini_judge.py", "4"], cwd=ROOT, check=True))
     report = Once("cheap-report", "cheap test: report (local)", [C.OUT.with_suffix(".md")],
                   lambda: subprocess.run([sys.executable, "experiments/final/cheap_test.py", "report"], cwd=ROOT, check=True))
     report.needs = tuple(f"cheap-grade-{w}" for w in ("muse", *C.ROLES))
@@ -845,7 +847,7 @@ def cheap_test_stages():
     low = [Z.Answers(h, key=f"cheap20-answers-{C.LOW}-{h}", title=f"low-thinking check {h}", units_key=f"cheap20-units-{h}",
                      needs=("cheap20-plan",), planned=2 * (4 if h in ("NOVEL", "STORY") else 3), answerer=C.LOW,
                      conditions=C.CONDITIONS) for h in C.SIX]
-    return out + [judge, report, plan20,
+    return out + [judge, glm, report, plan20,
                   Group("cheap20-answer-nothink", "thinking-off check: Qwen4 35B A3B, thinking off, 40 prompts (OpenRouter, capped)",
                         nothink, "answers", needs=("cheap20-plan",)),
                   Group("cheap20-answer-low", "low-thinking check: Qwen4 35B A3B, reasoning effort low, 40 prompts (OpenRouter, capped)",
@@ -862,7 +864,8 @@ def deferred_stages():
     level with gpt56terra and Muse 1.3). A new set-up, never mixed with FINAL's Muse tables. In order of importance, each answered then
     graded before the next: (1) the six people: ICE + vector + recent turns re-answered, and Mem0, A-Mem, Graphiti answered for the first
     time; (2) the vector controls; (3) ICE's parts at a real 2K (parts_2k.py); (4) S9's reranker row without the lost rescue (s9_fix.py).
-    Run with ICE_OPENROUTER_CAP_USD set: the cap stops every call before the money is spent."""
+    Grading is VERDICTS ONLY (maintainer 2026-12-20): correct / partial / incorrect, one judge call per answer; no claim checks,
+    controls or meaning credit. Run with ICE_OPENROUTER_CAP_USD set: the cap stops every call before the money is spent."""
     from experiments.final import parts_2k as P2
     from experiments.final import s9_fix as S9
     run, out = ROOT / "logs/final-run-main", []
@@ -882,9 +885,9 @@ def deferred_stages():
                               units_key=f"{z4}/local-z4-wrap-{s}-{k}", needs=(), answerer=DEFERRED_READER, conditions=(s,),
                               planned=max(1, len(list((ROOT / f"logs/z4-run-main/local-z4-wrap-{s}-{k}/units/{s}").glob("*.json")))))
                     for s in MEMORY_SYSTEMS]
-        grades = [grade_stage(k, judge=DEFERRED_JUDGE, units=units, answers_dir=ans, key=f"grade-dfr-real-{k}", replay=False, needs=(ans,),
+        grades = [grade_stage(k, judge=DEFERRED_JUDGE, verdicts_only=True, units=units, answers_dir=ans, key=f"grade-dfr-real-{k}", replay=False, needs=(ans,),
                               refs=refs(k), exclude=("long_dated",))]        # as FINAL's grade-real, without long context
-        grades += [grade_stage(k, judge=DEFERRED_JUDGE, units=f"{z4}/local-z4-wrap-{s}-{k}", answers_dir=f"dfr-answers-{s}-{k}",
+        grades += [grade_stage(k, judge=DEFERRED_JUDGE, verdicts_only=True, units=f"{z4}/local-z4-wrap-{s}-{k}", answers_dir=f"dfr-answers-{s}-{k}",
                                key=f"grade-dfr-{s}-{k}", replay=False, needs=(f"dfr-answers-{s}-{k}",), refs=refs(k)) for s in MEMORY_SYSTEMS]
         out.append(Group(f"dfr-six-{k}", f"deferred 1: six people, ICE + vector + Mem0 + A-Mem + Graphiti answered and graded {k}",
                          members + grades, "calls"))
@@ -893,7 +896,7 @@ def deferred_stages():
         out.append(Group(f"dfr-vecctl-{k}", f"deferred 2: vector on the controls + everyday asks, answered and graded {k}",
                          [Z.Answers(k, key=ans, title=f"deferred: vector controls answered {k}", units_key=units, needs=(), planned=80,
                                     answerer=DEFERRED_READER, conditions=("bare_dated", "bare_dated_b2000")),
-                          grade_stage(k, judge=DEFERRED_JUDGE, units=units, answers_dir=ans, key=f"grade-dfr-vecctl-{k}", replay=False,
+                          grade_stage(k, judge=DEFERRED_JUDGE, verdicts_only=True, units=units, answers_dir=ans, key=f"grade-dfr-vecctl-{k}", replay=False,
                                       needs=(ans,), refs=refs(k), baseline=(f"local-read-real-{k}", f"dfr-answers-real-{k}"))],
                          "calls", needs=(f"dfr-six-{k}",)))
     for k in REAL:
@@ -904,7 +907,7 @@ def deferred_stages():
         out.append(Group(f"dfr-parts2k-{k}", f"deferred 3: ICE's parts at a real 2K, answered and graded {k}",
                          [build, Z.Answers(k, key=ans, title=f"deferred: parts at 2K answered {k}", units_key=units, needs=(build.key,),
                                            planned=10 * 70, answerer=DEFERRED_READER, conditions=P2.conditions()),
-                          grade_stage(k, judge=DEFERRED_JUDGE, units=units, answers_dir=ans, key=f"grade-dfr-parts2k-{k}", replay=False,
+                          grade_stage(k, judge=DEFERRED_JUDGE, verdicts_only=True, units=units, answers_dir=ans, key=f"grade-dfr-parts2k-{k}", replay=False,
                                       needs=(ans,), refs=refs(k))],
                          "calls", needs=(f"parts-addone-{k}",)))
     asks = Once("dfr-s9fix-asks", "deferred 4: S9's empty reranker-off asks listed (local)", [S9.ASKS],
@@ -917,10 +920,24 @@ def deferred_stages():
     assemble.needs = ("dfr-s9fix-read",)
     s9ans = Z.Answers("S9", key="dfr-answers-s9fix", title="deferred: S9 whole ICE + fixed row answered", units_key=S9.OUT.name,
                       needs=("dfr-s9fix-units",), planned=542, answerer=DEFERRED_READER, conditions=("full", S9.FIX))
-    s9gr = grade_stage("S9", judge=DEFERRED_JUDGE, units=S9.OUT.name, answers_dir=s9ans.key, key="grade-dfr-s9fix", replay=False,
+    s9gr = grade_stage("S9", judge=DEFERRED_JUDGE, verdicts_only=True, units=S9.OUT.name, answers_dir=s9ans.key, key="grade-dfr-s9fix", replay=False,
                        needs=(s9ans.key,))
     out += [asks, read, assemble, Group("dfr-s9fix", "deferred 4: S9 whole ICE + reranker-off row without the lost rescue, answered and graded",
                                         [s9ans, s9gr], "calls", needs=("dfr-s9fix-units",))]
+    return out
+
+
+def answers_only_stages():
+    """The deferred runs, ANSWERS ONLY (maintainer 2026-12-20, after GLM grading cost ~4x its estimate): the six people's five systems,
+    then ICE's parts at a real 2K; the same answer folders as deferred_stages (what is answered is never asked again). No grading."""
+    out = []
+    for g in deferred_stages():
+        if g.key.startswith("dfr-s9fix-"):                        # S9's local steps (list, GPU read, assemble): no model
+            out.append(g)
+        elif g.key.startswith(("dfr-six-", "dfr-parts2k-", "dfr-vecctl-")) or g.key == "dfr-s9fix":
+            members = [m for m in g.members if not isinstance(m, FinalGrade)]
+            out.append(Group(g.key.replace("dfr-", "ans-", 1), g.title.replace("answered and graded", "answered only"), members, "calls",
+                             needs=tuple(n for n in g.needs if not n.startswith("dfr-six-"))))     # controls need no grading first
     return out
 
 
@@ -2608,6 +2625,7 @@ def final_stages(limit=None):
             + review1_stages()                    # paper 2's first review: meaning without reranker, paraphrase, one part added (2026-12-19)
             + cheap_test_stages()                 # the deferred runs' cheap answerer and judge test (2026-12-20)
             + deferred_stages()                   # the deferred answered runs within the budget (2026-12-20)
+            + [s for s in answers_only_stages() if s.key.startswith("ans-")]   # the same, answers only (2026-12-20)
             + second_model_stages()               # revisions 41-43: two answering models under one judge (2026-12-16)
             + p20_grade_stages()                  # P20's too-long prompts again (local), then its grades (cloud, LATER)
             + [ThermalCheck(m) for m in ("runmode", "everyday")])   # the laptop heat check (2026-12-13)

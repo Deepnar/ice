@@ -36,16 +36,19 @@ LEDGER = ROOT / "logs" / "openrouter-spend.json"
 # role -> OpenRouter model id (the maintainer's screenshots, 20 Dec 2026)
 MODELS = {"or-qwen37flash": "qwen/qwen3.7-flash", "or-hy4flash": "tencent/hy4-flash", "or-qwen4a3b": "qwen/qwen4-35b-a3b",
           "or-glm53flash": "z-ai/glm-5.3-flash", "or-qwen4a3b-nothink": "qwen/qwen4-35b-a3b",
-          "or-qwen4a3b-low": "qwen/qwen4-35b-a3b"}   # judge candidate only (maintainer, 20 Dec)
-FAMILY = {"or-qwen37flash": "qwen", "or-hy4flash": "tencent", "or-qwen4a3b": "qwen", "or-glm53flash": "zai", "or-qwen4a3b-nothink": "qwen", "or-qwen4a3b-low": "qwen"}
+          "or-qwen4a3b-low": "qwen/qwen4-35b-a3b",   # judge candidate only (maintainer, 20 Dec)
+          "or-glm53flash-low": "z-ai/glm-5.3-flash", "or-glm53flash-nothink": "z-ai/glm-5.3-flash"}   # cheaper GLM judge? (20 Dec)
+FAMILY = {"or-qwen37flash": "qwen", "or-hy4flash": "tencent", "or-qwen4a3b": "qwen", "or-glm53flash": "zai", "or-qwen4a3b-nothink": "qwen", "or-qwen4a3b-low": "qwen",
+          "or-glm53flash-low": "zai", "or-glm53flash-nothink": "zai"}
 # USD per 1M tokens, (prompt, completion): the dearest provider allowed. Listed 20 Dec: Qwen3.7 Flash 0.03/0.13 (US region
 # 0.0345/0.1495); Hy4 flash 0.035/0.1405 (Fireworks Spot) to 0.07/0.281; Qwen4 35B A3B 0.02-0.06/0.15-0.36 (the 0.12/0.72 "Fast" tier excluded).
 # GLM 5.3 Flash 20 Dec: from 0.042/0.184; Hyperbolic 0.064/0.218, Cohere 0.074/0.24, Pearl 0.07/0.24, Fireworks Spot and KT 0.075/0.25.
 PRICES = {"or-qwen37flash": (0.035, 0.15), "or-hy4flash": (0.07, 0.281), "or-qwen4a3b": (0.06, 0.36), "or-glm53flash": (0.075, 0.25),
-          "or-qwen4a3b-nothink": (0.06, 0.36), "or-qwen4a3b-low": (0.06, 0.36)}
-LOW_THINKING = {"or-qwen4a3b-low"}      # OpenRouter's reasoning.effort=low: brief thinking
-NO_THINKING = {"or-qwen4a3b-nothink"}   # thinking switched off (OpenRouter's reasoning.enabled=false): is it as good and cheaper?
-DEFAULT_CAP, HARD_CAP = 1.5, 30.0  # the maintainer's limit for the deferred runs (ledger total, tests included)
+          "or-qwen4a3b-nothink": (0.06, 0.36), "or-qwen4a3b-low": (0.06, 0.36),
+          "or-glm53flash-low": (0.075, 0.25), "or-glm53flash-nothink": (0.075, 0.25)}
+LOW_THINKING = {"or-qwen4a3b-low", "or-glm53flash-low"}      # OpenRouter's reasoning.effort=low: brief thinking
+NO_THINKING = {"or-qwen4a3b-nothink", "or-glm53flash-nothink"}   # thinking switched off (OpenRouter's reasoning.enabled=false): is it as good and cheaper?
+DEFAULT_CAP, HARD_CAP = 1.5, 40.0  # the maintainer's limit for the deferred runs (ledger total, tests included)
 RPM = (120, 600)                    # calls a minute per model: start, most (12 workers on ~6-13 s calls: ~55-120 a minute)
 WAITS = (5, 10, 20, 40, 60)
 
