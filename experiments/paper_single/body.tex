@@ -15,14 +15,15 @@
 
 \begin{abstract}
 The same conversational memory, unchanged, wins on one benchmark and loses on another. Plain vector search with dates scores
-\R{lmev-dated}\% on LongMemEval against \R{lmeoff-ice-decided}\% for ICE, a memory we built; on six people's real chat histories ICE
+\R{lmev-dated}\% on LongMemEval against \R{lmeoff-ice-decided}\% for ICE, a memory we built, a gap that is firm at a 2,000-token
+memory; on six people's real chat histories ICE
 scores \R{u-six-ice}\% against \R{u-six-vector}\%. With no answering model at all, counting only the evidence a 2,000-token memory holds,
 the sign flips the same way. We ask what makes a memory system win, its architecture or the benchmark, by taking one memory apart and one
 test apart. ICE has a switch for every part; LSREP replays a conversation through a memory and asks each question again as the history
 grows, against keys that change when a fact does. Across 19 histories, three public benchmarks, five memories and two separate
 answering-and-judging set-ups we find that (i) who wins depends on the test, and the order of other memories moves too; (ii) one part
-carries the architecture: a reranker over whole exchanges is worth \Ps{meaningsearchrerankedmeaningsearchnotreranked} points of answers at a
-2,000-token budget, and nothing ICE adds beyond two searches and a reranker is firm; (iii) the sign is set mostly by whose words a question
+carries the architecture: a reranker over whole exchanges is worth \Ps{meaningsearchrerankedmeaningsearchnotreranked} points of answers on six people's chats at a
+2,000-token budget, where nothing ICE adds beyond two searches and a reranker changes answers firmly; (iii) the sign is set mostly by whose words a question
 asks about: on the user's words ICE and vector search cannot be told apart, on the assistant's ICE leads by \RA{sp-real-assistant-vector-gap}
 points; and (iv) a wrong answer has three causes, not found, not kept, or misread, which one score adds up. We release the harness, the
 synthetic suite and the means to rebuild the six public histories.
@@ -48,12 +49,12 @@ history does. Plain vector search answers this one too.}\label{fig:poet}
 \Cref{fig:poet} is the case every memory is built for: a fact said once and asked about a thousand turns later. Long context cannot see it,
 and both a memory and plain vector search can. Which of them is better is what benchmarks are for, and here they disagree. \textbf{The same
 memory, unchanged, wins on one test and loses on another}: plain vector search with dates scores \R{lmev-dated}\% on LongMemEval against
-ICE's \R{lmeoff-ice-decided}\%, and on six people's real conversations ICE scores \R{u-six-ice}\% against \R{u-six-vector}\%. With no
+ICE's \R{lmeoff-ice-decided}\% (not firm alone; firm at a 2K memory, \R{lmev-dated2k}\% against \R{lmeoff-ice2k-decided}\%), and on six people's real conversations ICE scores \R{u-six-ice}\% against \R{u-six-vector}\%. With no
 answering model and no judge, counting only the evidence a 2K memory holds, the sign flips the same way: \R{plm-real2kplainminuswhole-neg}
 points on LongMemEval, \R{prs-sixpeople-real2kplainminuswhole-neg} on the six people.
 
 We call this \emph{Rashomon recall}. In Kurosawa's film \emph{Rashomon} (1950), witnesses give conflicting accounts of one event, each
-truthful from where it stands; here each benchmark gives a true account of the same memory, and the accounts conflict. \emph{Recall} is
+truthful from where it stands; here each benchmark gives a faithful account of the same memory under its own conditions, and the accounts conflict. \emph{Recall} is
 both what a memory does and how retrieval is scored. The question of the title follows: when a memory system wins, is it its architecture
 or the benchmark? We answer it by taking one memory apart and one test apart.
 
@@ -69,8 +70,8 @@ LongMemEval and BEAM in their own scoring and under two separate answering-and-j
 histories; ICE scores higher on LoCoMo at a small budget and on the real histories, and on the six people by
 \R{dq-samebudgetpaired-iceat2kvectorsearchat2k-diff} points when both have the same 2K budget. Mem0 and A-Mem swap places between LoCoMo and LSREP.
 \item \textbf{One part carries the architecture} (\cref{sec:parts}). A reranker over whole exchanges is worth
-\Ps{meaningsearchrerankedmeaningsearchnotreranked} points of answers at 2K on real chats; nothing ICE adds past two searches and a reranker
-is firm. On S9, a synthetic history built to need every part, the reranker's apparent worth was another part's lost job.
+\Ps{meaningsearchrerankedmeaningsearchnotreranked} points of answers at 2K on real chats; in those answers nothing ICE adds past two searches and a reranker
+is firm, though the rest still finds a little more evidence on real chats. On S9, a synthetic history built to need every part, the reranker's apparent worth was another part's lost job.
 \item \textbf{Whose words a question asks about sets the sign} (\cref{sec:why}). On the user's words the two cannot be told apart; on the
 assistant's, ICE leads by \RA{sp-real-assistant-vector-gap} points, because a search over single messages finds the short question and not
 the long reply. How far back the answer lies, the baseline's dates, the prompt, the answering model and the metric move scores by as much
@@ -730,7 +731,7 @@ ICE scores J \R{locomo-j-ice} and F1 \R{locomo-f1-ice} on LoCoMo; with a prompt 
 
 \begin{table}[tbp]\centering\footnotesize
 \Fit{\input{generated/tables/published.tex}}
-\caption{\textbf{What the memory systems' own papers report, and our runs beside them.} Each paper has its own prompt, so rows from
+\caption{\LSpec \textbf{What the memory systems' own papers report, and our runs beside them.} Each paper has its own prompt, so rows from
 different sources are not a ranking. Our runs with other models and prompts: \cref{app:public}.}\label{tab:published}
 \end{table}
 \textbf{So published numbers can rarely be compared} (\cref{tab:published}). One system has several scores: A-Mem's LoCoMo F1 is
@@ -878,13 +879,16 @@ thirds of the human verdicts. S9 plants facts that each part of ICE needs and ho
 answering prompt is ICE's own and explains its date labels to every system. ICE's classifier was trained on \R{cl-rows} prompts, \R{cl-public} of them from
 public chat logs and \R{cl-own} from the author's own chats, and those include messages of the author's histories: \R{cl-hit} of the
 \R{cl-turns} user turns we could compare, none of the questions. Without them its decision to fetch changes on at most five of
-\R{cl-retrieve} questions. The six people are untouched: none of their \R{cl6-turns} user turns is in its labelled data, and of their
+\R{cl-retrieve} questions, but its intent tags, which weight the searches before the reranker, change on \R{cl-q-without-intent}
+(\R{cl-q-noise-intent} from retraining alone); whether that moves what is found or answered was not measured (\cref{app:ice}). The six people are untouched: none of their \R{cl6-turns} user turns is in its labelled data, and of their
 \R{cl6-q} questions only \R{cl6-qhit}, generic sentences of at most \R{cl6-qhit-words} words, match a prompt from another source. WORLD, one of the author's five, was also read during development to
 find faults; without it, ICE's lead over vector search on the other four is \R{nw-ownbudget-vectorgap-diff} points
 (\R{nw-ownbudget-vectorgap-ci}) at its own budget and \R{nw-twok-diff} (\R{nw-twok-ci}) at 2K, no smaller.
 
 \textbf{What we can claim.} The eleven real histories come from seven people, six chosen by hand from one public log, before any memory had
-read them; whether the hosted models saw that log in training we cannot know. The Muse set-up has one answering model and one judge, from one family;
+read them; whether the hosted models saw that log in training we cannot know. For scale, the tests most memory papers report are smaller in
+people, not larger: LoCoMo has ten conversations~\citep{maharana2024locomo}, BEAM 100 generated ones~\citep{tavakoli2026beam}, and
+LongMemEval 500 questions over assembled histories~\citep{wu2025longmemeval}; none follows a real person's history as it grows. The Muse set-up has one answering model and one judge, from one family;
 the Qwen set-up repeats the six people under another pair, and the second answering model on every history is still being judged. The
 parts were answered on one test, the six people at 2K, and on S9; elsewhere we have what reached the prompt, which needs no model but is not
 an answer. The order in which parts were added was fixed, so a part that pays only after one added later would be missed, and one reranker

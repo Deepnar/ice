@@ -82,6 +82,18 @@ for a, b in (("; in the tests that happened once in some 4,900 reads.}", ".}"),
     t = t.replace(a, b)
 
 FIXES = [
+ ("Answering, every condition & Muse Spark 1.2 & \\texttt{muse-spark-1.2-contributor}, temperature 0, output cap 16{,}000 tokens\\\\\nJudge of record & Muse Spark 1.3 & \\texttt{muse-spark-1.3-contributor}, temperature 0\\\\",
+  "Answering, Muse set-up (every history) & Muse Spark 1.2 & \\texttt{muse-spark-1.2-contributor}, temperature 0, output cap 16{,}000 tokens\\\\\nJudge, Muse set-up & Muse Spark 1.3 & \\texttt{muse-spark-1.3-contributor}, temperature 0\\\\\nAnswering, Qwen set-up (six people) & Qwen4 35B A3B & \\texttt{qwen/qwen4-35b-a3b} on OpenRouter, reasoning effort low, output cap 16{,}000 tokens\\\\\nJudge, Qwen set-up & GLM 5.3 Flash & \\texttt{z-ai/glm-5.3-flash} on OpenRouter, reasoning effort low, right or wrong only\\\\"),
+ ("Local answering model, all 19 histories (\\cref{sec:trust}) & Qwen3.6 35B-A3B & about 4 bits, thinking off, temperature 0\\\\",
+  "Local answering model, all 19 histories (\\cref{sec:trust}; answered, grading under way) & Qwen3.6 35B-A3B & about 4 bits, thinking off, temperature 0\\\\"),
+ ("\\caption{\\textbf{LoCoMo, J (\\%), GPT-4o-mini answering,", "\\caption{\\LSpec \\textbf{LoCoMo, J (\\%), GPT-4o-mini answering,"),
+ ("\\caption{\\textbf{LongMemEval-S, accuracy (\\%), GPT-4o-mini answering.", "\\caption{\\LSpec \\textbf{LongMemEval-S, accuracy (\\%), GPT-4o-mini answering."),
+ ("\\caption{\\textbf{LoCoMo, F1 (\\%), the benchmark's official score, GPT-4o-mini answering", "\\caption{\\LSpec \\textbf{LoCoMo, F1 (\\%), the benchmark's official score, GPT-4o-mini answering"),
+ ("\\caption{\\textbf{F1 (\\%) by LoCoMo's own category number.", "\\caption{\\LSpec \\textbf{F1 (\\%) by LoCoMo's own category number."),
+ ("\\caption{\\textbf{The same benchmarks with stronger answering models.", "\\caption{\\LSpec \\textbf{The same benchmarks with stronger answering models."),
+ ("\\caption{\\textbf{BEAM,} the benchmark's own score", "\\caption{\\LSpec \\textbf{BEAM,} the benchmark's own score"),
+ ("\\caption{\\textbf{Two answering models and two judges on the same", "\\caption{\\LReg \\textbf{Two answering models and two judges on the same"),
+ ("\\caption{\\textbf{People against the judge, both rounds.", "\\caption{\\LReg \\textbf{People against the judge, both rounds."),
  ("The companion paper~\\citep{sonar2026ice} refers here for the protocol. As in the main text,", "As in the main text,"),
  ("Mem0, A-Mem and Graphiti on the six people & all six histories read; memories returned for every question & answers, grades\\\\\n",
   "Mem0, A-Mem and Graphiti on the six people & answered and graded in the deferred set-up (\\cref{sec:six}) & answers under FINAL's set-up\\\\\n"),

@@ -551,27 +551,27 @@ We collected these in December 2026 from the papers named in the column heads, e
 
 \begin{table}[H]\centering\footnotesize
 \Fit{\input{generated/tables/pub_locomo_j.tex}}
-\caption{\textbf{LoCoMo, J (\%), GPT-4o-mini answering,} categories 1--4. \emph{Here}: run in this study. J is not an official score. GPT-4o-mini judges in our runs and in the papers on ENGRAM, Mem++, LycheeMemory, MemPro, MemMachine and T-Mem; EverMemOS averages three judges; Mem0's and MemPursuit's papers do not name theirs for this table. Sources: \citet{chhikara2025mem0,patel2025engram,yehia2026mempp,li2026lycheememory,feng2026mempursuit,liu2026mempro,hu2026evermemos,wang2026memmachine,guo2026tmem}.}\label{tab:pubj}
+\caption{\LSpec \textbf{LoCoMo, J (\%), GPT-4o-mini answering,} categories 1--4. \emph{Here}: run in this study. J is not an official score. GPT-4o-mini judges in our runs and in the papers on ENGRAM, Mem++, LycheeMemory, MemPro, MemMachine and T-Mem; EverMemOS averages three judges; Mem0's and MemPursuit's papers do not name theirs for this table. Sources: \citet{chhikara2025mem0,patel2025engram,yehia2026mempp,li2026lycheememory,feng2026mempursuit,liu2026mempro,hu2026evermemos,wang2026memmachine,guo2026tmem}.}\label{tab:pubj}
 \end{table}
 \begin{table}[H]\centering\footnotesize
 \Fit{\input{generated/tables/pub_lme.tex}}
-\caption{\textbf{LongMemEval-S, accuracy (\%), GPT-4o-mini answering.} The official judge is GPT-4o with the benchmark's prompts; we and Zep's paper use it. GPT-4o-mini judges in the papers on ENGRAM, Mem++, LycheeMemory and MemPro; the other two do not name the judge of this table. Ours: 100 of the 500 questions. Sources: \citet{rasmussen2025zep,patel2025engram,yehia2026mempp,li2026lycheememory,feng2026mempursuit,liu2026mempro,liu2026evalmem}.}\label{tab:publme}
+\caption{\LSpec \textbf{LongMemEval-S, accuracy (\%), GPT-4o-mini answering.} The official judge is GPT-4o with the benchmark's prompts; we and Zep's paper use it. GPT-4o-mini judges in the papers on ENGRAM, Mem++, LycheeMemory and MemPro; the other two do not name the judge of this table. Ours: 100 of the 500 questions. Sources: \citet{rasmussen2025zep,patel2025engram,yehia2026mempp,li2026lycheememory,feng2026mempursuit,liu2026mempro,liu2026evalmem}.}\label{tab:publme}
 \end{table}
 \begin{table}[H]\centering\footnotesize
 \Fit{\input{generated/tables/pub_locomo_f1.tex}}
-\caption{\textbf{LoCoMo, F1 (\%), the benchmark's official score, GPT-4o-mini answering,} categories 1--4. No model judges F1. For Mem0's and A-Mem's papers we computed the overall value from the printed categories.}\label{tab:pubf}
+\caption{\LSpec \textbf{LoCoMo, F1 (\%), the benchmark's official score, GPT-4o-mini answering,} categories 1--4. No model judges F1. For Mem0's and A-Mem's papers we computed the overall value from the printed categories.}\label{tab:pubf}
 \end{table}
 \begin{table}[H]\centering\footnotesize
 \Fit{\input{generated/tables/pub_locomo_cat.tex}}
-\caption{\textbf{F1 (\%) by LoCoMo's own category number.} Mem0's paper prints its categories under names that do not match the data: its \emph{single-hop} holds category 1, its \emph{multi-hop} category 3 and its \emph{open-domain} category 4~\citep{sonar2026answerkey}. Its values stand here under the number they belong to. GPT-4o-mini answers where the paper names a model.}\label{tab:cat}
+\caption{\LSpec \textbf{F1 (\%) by LoCoMo's own category number.} Mem0's paper prints its categories under names that do not match the data: its \emph{single-hop} holds category 1, its \emph{multi-hop} category 3 and its \emph{open-domain} category 4~\citep{sonar2026answerkey}. Its values stand here under the number they belong to. GPT-4o-mini answers where the paper names a model.}\label{tab:cat}
 \end{table}
 \begin{table}[H]\centering\footnotesize
 \Fit{\input{generated/tables/pub_stronger.tex}}
-\caption{\textbf{The same benchmarks with stronger answering models.} The score follows the answering model as much as the memory: compare a system with the whole conversation under the same model. ICE's LongMemEval row is 100 questions.}\label{tab:pubstrong}
+\caption{\LSpec \textbf{The same benchmarks with stronger answering models.} The score follows the answering model as much as the memory: compare a system with the whole conversation under the same model. ICE's LongMemEval row is 100 questions.}\label{tab:pubstrong}
 \end{table}
 \begin{table}[H]\centering\footnotesize
 \Fit{\input{generated/tables/pub_beam.tex}}
-\caption{\textbf{BEAM,} the benchmark's own score (0 to 1) by length of the conversation. Its judge prompts are published and its judge model is not named. Ours: 20 conversations (400 questions) at 100K and 5 (100 questions) at 500K.}\label{tab:pubbeam}
+\caption{\LSpec \textbf{BEAM,} the benchmark's own score (0 to 1) by length of the conversation. Its judge prompts are published and its judge model is not named. Ours: 20 conversations (400 questions) at 100K and 5 (100 questions) at 500K.}\label{tab:pubbeam}
 \end{table}
 
 \subsection{All our runs}
@@ -782,7 +782,7 @@ synthetic suite and \RA{localans-priv-diff} on the author's suite (\cref{app:loc
 condition shares one answering model.
 \begin{table}[H]\centering\small
 \input{generated/tables/second_models.tex}
-\caption{\textbf{Two answering models and two judges on the same \R{sc-n} questions.} Right answers of three histories, baselines without dates.}\label{tab:second}
+\caption{\LReg \textbf{Two answering models and two judges on the same \R{sc-n} questions.} Right answers of three histories, baselines without dates.}\label{tab:second}
 \end{table}
 
 \paragraph{A blind human check of the judge.} The author graded a blind, stratified sample of 162 answers: 54 from each of ICE, plain vector search and
@@ -864,7 +864,7 @@ every number in this paper is from the regraded set.
 \paragraph{Both rounds together.} \Cref{tab:humanall} pools the author's round, the second person's and the two people's grades of the six people's answers. An answer two people graded counts twice; the intervals resample answers.
 \begin{table}[H]\centering\small
 \Fit{\input{generated/tables/human_all.tex}}
-\caption{\textbf{People against the judge, both rounds.} Share of human verdicts that agree with the judge on correct or not correct. \emph{Judge stricter}: the person says correct and the judge does not; \emph{looser}: the reverse.}\label{tab:humanall}
+\caption{\LReg \textbf{People against the judge, both rounds.} Share of human verdicts that agree with the judge on correct or not correct. \emph{Judge stricter}: the person says correct and the judge does not; \emph{looser}: the reverse.}\label{tab:humanall}
 \end{table}
 
 \paragraph{Two people on the six people's answers.} \LSpec The sample was drawn by rule before anyone graded: \R{h6-g1-n} answers, ten from each person's history, \R{h6-never-n} of them never-said questions, \R{h6-ice-n} from each of ICE, vector search with dates and long context with dates. Each grader saw the question, the key, the cited turns and the answer, not the system or the judge's grade, and did not see the other's form. Cohen's $\kappa$ with the judge is \R{h6-g1-kappa} and \R{h6-g2-kappa}. One grader accepts \R{h6-g1-up} answers the judge did not call correct and rejects \R{h6-g1-down} it did; the other, \R{h6-g2-up} and \R{h6-g2-down}. The judge's strictness on the older sample does not show here. On never-said questions they agree with it on \R{h6-g1-never} and \R{h6-g2-never} of \R{h6-never-n}. The second grader could not decide one answer.
@@ -923,12 +923,14 @@ the plans determine.}\label{tab:models}\\
 \toprule Role & Model or component & Identifier, version and settings\\\midrule\endhead
 \bottomrule\endlastfoot
 \addlinespace\multicolumn{3}{@{}l}{\emph{Answering and grading}}\\
-Answering, every condition & Muse Spark 1.2 & \texttt{muse-spark-1.2-contributor}, temperature 0, output cap 16{,}000 tokens\\
-Judge & Muse Spark 1.3 & \texttt{muse-spark-1.3-contributor}, temperature 0\\
+Answering, Muse set-up (every history) & Muse Spark 1.2 & \texttt{muse-spark-1.2-contributor}, temperature 0, output cap 16{,}000 tokens\\
+Judge, Muse set-up & Muse Spark 1.3 & \texttt{muse-spark-1.3-contributor}, temperature 0\\
+Answering, Qwen set-up (six people) & Qwen4 35B A3B & \texttt{qwen/qwen4-35b-a3b} on OpenRouter, reasoning effort low, output cap 16{,}000 tokens\\
+Judge, Qwen set-up & GLM 5.3 Flash & \texttt{z-ai/glm-5.3-flash} on OpenRouter, reasoning effort low, right or wrong only\\
 Cross-family judge (sample) & Claude Haiku 5.5 & \texttt{claude-haiku-5-5} (the provider fixes its temperature)\\
 Second answering model (subset) & GPT-6 Luna & \texttt{gpt-6-luna}, temperature 0\\
 Local answering model (\cref{sec:moves}) & Nemotron 3.5 Lightning & the build named under \emph{Checks of the instrument}\\
-Local answering model, all 19 histories (\cref{sec:trust}) & Qwen3.6 35B-A3B & about 4 bits, thinking off, temperature 0\\
+Local answering model, all 19 histories (\cref{sec:trust}; answered, grading under way) & Qwen3.6 35B-A3B & about 4 bits, thinking off, temperature 0\\
 Public benchmarks (\cref{tab:moves,tab:published}): answers; judges & GPT-4o-mini; GPT-4o (LongMemEval), GPT-4o-mini (LoCoMo) & \texttt{gpt-4o-mini-2024-07-18}; \texttt{gpt-4o-2024-08-06}\\
 One LoCoMo run (\cref{tab:publicruns}): answers and judge & GPT-4.1-mini & \texttt{gpt-4.1-mini-2025-04-14}\\
 \addlinespace\multicolumn{3}{@{}l}{\emph{Building the synthetic suite}}\\

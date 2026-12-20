@@ -22,7 +22,15 @@ against the results files before a sentence is strengthened.
 > reviewer, but your aim is a better paper, not only a list of faults. With every criticism, say what you would do instead. The numbered
 > questions below are where to start, not where to stop: the aim is the best version of this paper, so raise anything that would improve it
 > even if no question asks for it. Read this PDF and the results list beside it (the title of every result table the project produced, what
-> it measures and the conclusion it supports; no numbers). List:
+> it measures and the conclusion it supports; no numbers).
+>
+> **Calibrate before you criticise.** Before calling a sample small, a set-up unusual or a choice a flaw, state what the published
+> memory papers and benchmarks this paper cites actually use (how many conversations, people, questions, models) and judge this paper
+> against that, not against an ideal no paper in the field meets. Choices the paper states as deliberate design (for example, every
+> memory system writing with the same small local model) are judged as choices: say what each costs and whether the paper says so,
+> not merely that it exists. Separate what is wrong from what is a stated limit.
+>
+> List:
 >
 > **Reading it**
 > 1. every undefined term, abrupt transition, or unexplained number;
