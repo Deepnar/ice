@@ -213,6 +213,24 @@ def main():
     md += ["Paired, % correct, same asks:", ""] + table(
         ["difference", "asks", "points", "95% CI", "McNemar p", "only a right / only b right", "lowest person", "highest person"], rows) + [""]
 
+    # whose words the evidence is, as breakdowns.py splits the Muse set-up (the speaker of the cited turns; questions with evidence only)
+    from experiments.final import evidence_found as E
+    from experiments.final import retrieval_at_k as RK
+    speaker = {}
+    for h in SIX:
+        for ask, o in E.keys(h).items():
+            cites = [c for c in (o.get("reference") or {}).get("citations") or [] if c.get("turn") is not None]
+            if RK.cited(o) and not o.get("expected_abstention"):
+                speaker[(h, ask)] = "+".join(sorted({str(c.get("role")) for c in cites}))
+    res["six_speaker"], rows = {}, []
+    for name, role in (("the user", "user"), ("the assistant", "assistant"), ("both", "assistant+user")):
+        keep = lambda d: {k: v for k, v in d.items() if speaker.get(k) == role}
+        p = paired(keep(by(six, "full_default")), keep(by(six, "bare_dated")))
+        res["six_speaker"][name] = p
+        rows.append([name, p["n"], f"{100 * p['diff']:+.1f}", ci(p["ci95"], True), pv(p["p"])])
+    md += ["ICE − vector search by whose words the evidence is (Qwen set-up, the Muse split in BREAKDOWNS):", ""] + table(
+        ["evidence said by", "asks", "points", "95% CI", "McNemar p"], rows) + [""]
+
     # ---------- 2. replication against FINAL's Muse reader and Muse judge ----------
     muse = {}
     for h in SIX:
@@ -240,11 +258,16 @@ def main():
         ["", "asks", "Muse / Muse", "Qwen4 / GLM", "same verdict % / per person"], rows) + [""]
 
     # ---------- 3. four points ----------
+    # each family's ask at each point, as union.py's four-point table takes it (points-map.json): an original ask that falls on a point
+    # counts there. Until 2026-12-20 this read the "point" tag of asks-union.json, which only the asks ADDED at a point carry, so 25%
+    # held 39 of the six people's asks instead of every family asked by then, and these rows did not match the union's.
     point = {}
     for h in SIX:
-        for a in json.loads((ROOT / f"logs/final-fourpoint/{h}/asks-union.json").read_text()):
-            if a.get("point"):
-                point[(h, a["id"])] = a["point"]
+        for share, fam_ask in json.loads((ROOT / f"logs/final-fourpoint/{h}/points-map.json").read_text()).items():
+            for ask in fam_ask.values():
+                if (h, ask) in point:
+                    raise SystemExit(f"{h} {ask}: one ask at two points ({point[(h, ask)]}%, {share}%)")
+                point[(h, ask)] = int(share)
     rows, res["four_points"] = [], {}
     for name, cells, conds in (("Muse / Muse", muse, ("full_default", "bare_dated")), ("Qwen4 / GLM", six, tuple(SYSTEMS))):
         for c in conds:
@@ -287,6 +310,14 @@ def main():
         res["parts_2k_steps"][f"{PARTS[a]} - {PARTS[b]}"] = dict(p, what=what)
         rows.append([what, f"{PARTS[a]} − {PARTS[b]}", p["n"], f"{100 * p['diff']:+.1f}", ci(p["ci95"], True), pv(p["p"]),
                      f"{p['better']}/{p['worse']}", p["same_prompt"]])
+    # the smallest paired difference these steps could detect, at 80% power and 5% two-sided: 2.8 standard errors, each standard error
+    # read from the step's own family-bootstrap interval (half-width / 1.96). Steps whose prompts are identical are left out.
+    widths = sorted(2.8 * (q["ci95"][1] - q["ci95"][0]) / (2 * 1.96) for q in res["parts_2k_steps"].values()
+                    if q.get("ci95") and q["ci95"][1] > q["ci95"][0])
+    res["parts_2k_detectable"] = dict(steps=len(widths), low=round(widths[0], 4), median=round(widths[len(widths) // 2], 4),
+                                      high=round(widths[-1], 4))
+    md += [f"Smallest difference a step could detect (80% power, 2.8 standard errors from its own interval): median "
+           f"{100 * res['parts_2k_detectable']['median']:.1f} points, {100 * widths[0]:.1f} to {100 * widths[-1]:.1f} over {len(widths)} steps.", ""]
     ice32 = {(h, a): v for (h, c, a), v in six.items() if c == "full_default"}
     p = paired(by(parts, "full_default_b2000"), ice32)
     res["parts_2k_steps"]["ICE at 2K - ICE at full budget"] = p

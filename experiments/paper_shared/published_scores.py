@@ -172,7 +172,7 @@ def own_parts(n):
         n.put(f"op-{k}", v, "published (CITATIONS_VERIFIED, read 2026-12-19)", plain=v.replace("{,}", ",").replace("$-$", "-"))
 
 
-FLAT = (("SEARCH_UNIT.json", "su"), ("PARTS_REAL.json", "prs"), ("PARTS_LME.json", "plm"), ("PARTS_LOCOMO.json", "plc"), ("SYSTEMS_AUDIT.json", "sa"), ("WITHOUT_WORLD.json", "nw"), ("S9_GATE.json", "sg"), ("DEFERRED_QWEN_GLM.json", "dq"))   # dq: the deferred runs, Qwen4 reader, GLM judge (20 Dec)
+FLAT = (("SEARCH_UNIT.json", "su"), ("PARTS_REAL.json", "prs"), ("PARTS_LME.json", "plm"), ("PARTS_LOCOMO.json", "plc"), ("SYSTEMS_AUDIT.json", "sa"), ("WITHOUT_WORLD.json", "nw"), ("S9_GATE.json", "sg"), ("DEFERRED_QWEN_GLM.json", "dq"), ("MEANING_KEPT.json", "mk"))   # mk: words kept with a paraphrase credited by NLI (Z4, 20 Dec)   # dq: the deferred runs, Qwen4 reader, GLM judge (20 Dec)
 
 
 def flat(n, key, x, src):

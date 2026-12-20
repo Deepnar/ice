@@ -1,6 +1,6 @@
 # ALL RESULTS — FINAL (LSREP, LongMemEval-S, LoCoMo, BEAM) and Z4 (Mem0, A-Mem, Graphiti)
 
-Generated 2026-12-20 at commit `8b4c32e1` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
+Generated 2026-12-20 at commit `310f742f` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
 
 Grades: judge Muse 1.3, rubric grade-2 (correct / partial / incorrect / uncertain; ACC counts only 'correct'); synthetic grades re-graded with SOURCES filled (pre-registration revision 21). Second-model checks: GPT-6 Luna answers, Claude Haiku 5.5 judges (revision 20).
 
@@ -2458,6 +2458,14 @@ Paired, % correct, same asks:
 | A-Mem − vector search | 1389 | -5.0 | [-9.1, -0.9] | 0.00019 | 132/201 | -11.8 | 7.1 |
 | vector search − Mem0 | 1388 | +16.7 | [+12.5, +21.1] | 3.2e-31 | 325/93 | 9.4 | 22.4 |
 
+ICE − vector search by whose words the evidence is (Qwen set-up, the Muse split in BREAKDOWNS):
+
+| evidence said by | asks | points | 95% CI | McNemar p |
+|---|---|---|---|---|
+| the user | 330 | +3.6 | [-4.0, +11.5] | 0.22 |
+| the assistant | 734 | +20.4 | [+14.7, +26.5] | 1.2e-23 |
+| both | 169 | +13.6 | [+5.3, +22.9] | 0.00029 |
+
 #### 2. Same asks, FINAL's set-up (Muse reader, Muse judge) against this one
 
 |  | asks | Muse / Muse | Qwen4 / GLM | same verdict % / per person |
@@ -2473,15 +2481,15 @@ Only the asks re-asked at the four points; the six people's original asks carry 
 
 |  | 25% | 50% | 75% | 100% |
 |---|---|---|---|---|
-| ICE, Muse / Muse | 66.7 [51.3, 82.0] (n 39) | 70.4 [61.1, 78.7] (n 108) | 62.5 [56.0, 68.5] (n 232) | 55.3 [49.5, 61.2] (n 291) |
-| vector search, Muse / Muse | 57.9 [42.1, 73.7] (n 38) | 58.3 [49.1, 67.6] (n 108) | 51.3 [44.9, 57.7] (n 234) | 50.2 [44.3, 56.0] (n 291) |
-| ICE, Qwen4 / GLM | 61.5 [46.2, 76.9] (n 39) | 67.6 [58.3, 75.9] (n 108) | 60.7 [54.3, 67.1] (n 234) | 53.6 [47.8, 59.1] (n 291) |
-| vector search, Qwen4 / GLM | 48.7 [33.3, 64.1] (n 39) | 55.6 [46.3, 64.8] (n 108) | 48.7 [42.3, 55.1] (n 234) | 45.0 [39.2, 50.9] (n 291) |
-| A-Mem, Qwen4 / GLM | 48.7 [33.3, 64.1] (n 39) | 50.0 [40.7, 59.3] (n 108) | 45.7 [39.3, 52.1] (n 234) | 42.3 [36.4, 48.1] (n 291) |
-| Mem0, Qwen4 / GLM | 23.1 [10.3, 35.9] (n 39) | 43.5 [34.3, 52.8] (n 108) | 32.5 [26.5, 38.5] (n 234) | 30.9 [25.8, 36.1] (n 291) |
-| Graphiti, Qwen4 / GLM | 5.1 [0.0, 12.8] (n 39) | 16.7 [10.2, 24.1] (n 108) | 17.6 [12.9, 22.8] (n 233) | 19.6 [15.1, 24.4] (n 291) |
-| ICE − vector, Muse / Muse | +7.9 [-7.9, +23.7] | +12.0 [+3.7, +21.3] | +10.8 [+4.7, +17.2] | +5.1 [-0.3, +10.7] |
-| ICE − vector, Qwen4 / GLM | +12.8 [+0.0, +25.6] | +12.0 [+2.8, +21.3] | +12.0 [+5.6, +18.4] | +8.6 [+2.8, +14.1] |
+| ICE, Muse / Muse | 67.1 [56.6, 77.6] (n 76) | 66.7 [59.3, 74.0] (n 150) | 60.1 [54.5, 66.0] (n 288) | 55.9 [51.1, 60.7] (n 417) |
+| vector search, Muse / Muse | 60.0 [48.0, 70.7] (n 75) | 54.0 [46.0, 62.0] (n 150) | 47.9 [42.4, 53.8] (n 290) | 47.7 [42.9, 52.5] (n 417) |
+| ICE, Qwen4 / GLM | 64.5 [53.9, 75.0] (n 76) | 63.3 [55.3, 70.7] (n 150) | 58.3 [52.4, 64.1] (n 290) | 55.9 [51.1, 60.7] (n 417) |
+| vector search, Qwen4 / GLM | 57.9 [46.1, 68.4] (n 76) | 52.7 [44.7, 60.7] (n 150) | 45.7 [40.1, 51.6] (n 289) | 43.2 [38.4, 48.0] (n 417) |
+| A-Mem, Qwen4 / GLM | 55.3 [43.4, 65.8] (n 76) | 47.3 [39.3, 55.3] (n 150) | 43.1 [37.2, 49.0] (n 290) | 40.3 [35.5, 44.8] (n 417) |
+| Mem0, Qwen4 / GLM | 30.3 [19.7, 40.8] (n 76) | 39.3 [31.3, 47.3] (n 150) | 29.3 [24.1, 34.5] (n 290) | 29.5 [25.2, 33.8] (n 417) |
+| Graphiti, Qwen4 / GLM | 9.2 [4.0, 15.8] (n 76) | 16.7 [10.7, 22.7] (n 150) | 18.0 [13.8, 22.5] (n 289) | 19.4 [15.8, 23.3] (n 417) |
+| ICE − vector, Muse / Muse | +6.7 [-4.0, +18.7] | +12.7 [+5.3, +20.7] | +11.8 [+5.9, +17.7] | +8.2 [+3.1, +13.0] |
+| ICE − vector, Qwen4 / GLM | +6.6 [-4.0, +17.1] | +10.7 [+3.3, +18.0] | +12.8 [+6.9, +18.7] | +12.7 [+7.9, +17.5] |
 
 #### 4. ICE's parts at a real 2,000-token budget (six people, last-point questions)
 
@@ -2497,6 +2505,8 @@ Only the asks re-asked at the four points; the six people's original asks carry 
 | small + time search | 379 | 38.3 | [33.5, 43.3] | 60.4 | 4451 | 1 | 377/379 |
 | small + standing notes and merges | 380 | 38.2 | [33.4, 43.2] | 62.4 | 4519 | 0 | 0/379 |
 | small + everything | 380 | 41.8 | [36.8, 46.8] | 67.6 | 4486 | 0 | 0/379 |
+
+Smallest difference a step could detect (80% power, 2.8 standard errors from its own interval): median 5.7 points, 4.0 to 7.3 over 9 steps.
 
 Each part's step, paired, % correct:
 
@@ -2572,10 +2582,10 @@ At the four points (section 3's asks), % correct:
 
 |  | 25% | 50% | 75% | 100% |
 |---|---|---|---|---|
-| ICE at 2K | 64.1 [48.7, 79.5] (n 39) | 59.4 [50.0, 68.9] (n 106) | 52.8 [46.3, 59.4] (n 229) | 45.0 [39.1, 50.9] (n 289) |
-| vector search at 2K | 42.1 [26.3, 57.9] (n 38) | 43.4 [34.0, 52.8] (n 106) | 34.2 [28.2, 40.2] (n 234) | 31.2 [26.0, 36.8] (n 288) |
-| no memory (recent turns only) | 7.7 [0.0, 17.9] (n 39) | 13.9 [7.4, 20.4] (n 108) | 13.1 [8.7, 17.5] (n 229) | 13.9 [10.1, 18.1] (n 287) |
-| ICE at 2K − vector search at 2K | +21.1 [+5.3, +36.8] | +15.2 [+4.8, +24.8] | +17.9 [+11.3, +24.4] | +14.0 [+8.4, +19.9] |
+| ICE at 2K | 65.8 [55.3, 76.3] (n 76) | 56.2 [47.9, 64.4] (n 146) | 49.5 [43.9, 55.4] (n 285) | 42.9 [38.1, 47.7] (n 415) |
+| vector search at 2K | 48.0 [36.0, 58.7] (n 75) | 37.8 [30.4, 46.0] (n 148) | 31.7 [26.6, 37.2] (n 290) | 28.0 [23.7, 32.4] (n 414) |
+| no memory (recent turns only) | 8.1 [2.7, 14.9] (n 74) | 12.7 [7.3, 18.0] (n 150) | 12.6 [9.1, 16.5] (n 285) | 13.1 [10.0, 16.5] (n 412) |
+| ICE at 2K − vector search at 2K | +17.3 [+5.3, +29.3] | +17.2 [+9.0, +25.5] | +17.2 [+11.2, +23.5] | +15.0 [+10.2, +19.7] |
 
 #### 7. Made-up claims (STORY and NOVEL only)
 
