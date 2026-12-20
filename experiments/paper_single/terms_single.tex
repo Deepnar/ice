@@ -22,7 +22,7 @@ Plain vector search & returns the stored messages most similar in meaning to the
 Long context & no memory: the newest 256K tokens of the history, read whole\\
 Recent only & no memory: the frame alone\\
 Reranking model & a small model that reads the question and one piece together and scores how well they fit; ICE orders its pieces by it\\\addlinespace
-\multicolumn{2}{@{}l}{\emph{The parts of a memory} (paper 2; each can be switched off in ICE)}\\
+\multicolumn{2}{@{}l}{\emph{The parts of a memory} (each can be switched off in ICE)}\\
 Message; exchange & one message alone; a user's message together with the reply to it, kept as one piece\\
 Window & a run of a few consecutive messages kept as one piece, whatever the exchanges\\
 Excerpt & a passage cut from a long exchange, which can be found and shown on its own\\

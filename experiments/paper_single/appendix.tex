@@ -258,7 +258,7 @@ whether that memory harms an answer.
 \paragraph{The four points.} The points are the checkpoints nearest to 25, 50, 75 and 100\% of a history's turns. At each, every question introduced by then is asked in the words it was first asked in. If it had already been asked at that checkpoint, or first asked at most 5\% of the history earlier, that answer is used for the point.
 On real histories, a model from one of the two families that wrote the keys read the turns since the evidence and checked every new key. Where the question's words now fit something newer, the question got the newer key or was not asked at that point, which is why a few questions are missing at later points (\R{rf39-four-newer} of \R{rf39-four-checked} added repeats; among the questions' own repeats \R{rf39-own-newer} of \R{rf39-own-checked}, where the registered keys of the author's histories were left as graded). The first study~\citep{sonar2026lsrep} asked every question at every later checkpoint; four points keep 19 histories affordable. 
 
-\paragraph{Budgets.} Plain vector search has ICE's own ceiling at each question, about 11,750 tokens at turn 25, 28,500 at turn 400 and 34,300 from about turn 600, whether or not ICE fills it. On the questions of the pre-registered run (these runs are \LSpec), ICE at 2,000 tokens of memory answers \R{s2-syn-dated-ice}\% on the synthetic suite and \R{c2k-priv-ice2k}\% on the author's, vector search with dates \R{da-syn-vector2k-dated}\% and \R{da-priv-vector2k-dated}\% (ICE minus vector search \R{s2-syn-dated-diff}, \R{s2-syn-dated-ci}, and \R{s2-priv-dated-diff}, \R{s2-priv-dated-ci}); the companion paper~\citep{sonar2026ice} has these runs, and the test that switches ICE's parts off on S9.
+\paragraph{Budgets.} Plain vector search has ICE's own ceiling at each question, about 11,750 tokens at turn 25, 28,500 at turn 400 and 34,300 from about turn 600, whether or not ICE fills it. On the questions of the pre-registered run (these runs are \LSpec), ICE at 2,000 tokens of memory answers \R{s2-syn-dated-ice}\% on the synthetic suite and \R{c2k-priv-ice2k}\% on the author's, vector search with dates \R{da-syn-vector2k-dated}\% and \R{da-priv-vector2k-dated}\% (ICE minus vector search \R{s2-syn-dated-diff}, \R{s2-syn-dated-ci}, and \R{s2-priv-dated-diff}, \R{s2-priv-dated-ci}). These are the pre-registered questions; at the four points of these histories the 2K runs were built and not answered (\cref{tab:notrun}).
 
 \paragraph{The verdict.} A judge model from a fixed, published prompt grades each answer against REQUIRED
 alone: \emph{correct} when every required item is present with the values the cited passages give and no
@@ -529,12 +529,12 @@ The whole systems on LSREP; the comparisons by history, window, kind of question
 
 \begin{table}[H]\centering\footnotesize
 \Fit{\input{generated/tables/ice_little.tex}}
-\caption{\LSpec, ICE at its own budget \LReg, evidence \LExp \textbf{The same questions with 2,000 tokens of memory.} \emph{Right}: ACC on the questions of \cref{tab:others}. \emph{Found}: evidence that reached the prompt; the six people's questions were not answered at this size. Tokens on the author's histories. \ByMuse}\label{tab:little}
+\caption{\LSpec, ICE at its own budget \LReg, evidence \LExp \textbf{The same questions with 2,000 tokens of memory.} \emph{Right}: ACC on the questions of \cref{tab:others}. \emph{Found}: evidence that reached the prompt; the six people's questions were not answered at this size in the Muse set-up (the Qwen set-up's 2K runs: \cref{tab:six}). Tokens on the author's histories. \ByMuse}\label{tab:little}
 \end{table}
 
 \begin{table}[H]\centering\footnotesize
 \Fit{\input{generated/tables/ice_prompt.tex}}
-\caption{\LExp \textbf{What ICE puts in a prompt, and what it is good for,} at its own budget. \emph{Tokens} and \emph{\%}: mean size and share of the whole prompt. \emph{Reaches}: the share of all the evidence that came in through this source. \emph{Only it}: the share that came in through no other. An exchange that two searches found is counted in its own row. Each row is a mean of its own, so they add up to the whole only roughly.}\label{tab:prompt}
+\caption{\LExp \textbf{What ICE puts in a prompt, and what it is good for,} at its own budget. \emph{Tokens} and \emph{\%}: mean size and share of the whole prompt. \emph{Reaches}: the share of all the evidence that came in through this source. \emph{Only it}: the share that came in through no other. An exchange that two searches found is counted in its own row. Each row is a mean of its own, so they add up to the whole only roughly. At a 2K budget on the real conversations, facts are \R{py-real2k-facts-memory}\% of the memory, reach \R{py-real2k-facts-reach}\% of the evidence and are the only source of \R{py-real2k-facts-only}\%; exchanges found by meaning only \R{py-real2k-vector-memory}\%, \R{py-real2k-vector-reach}\% and \R{py-real2k-vector-only}\%.}\label{tab:prompt}
 \end{table}
 
 \begin{table}[H]\centering\footnotesize
@@ -563,7 +563,7 @@ We collected these in December 2026 from the papers named in the column heads, e
 \end{table}
 \begin{table}[H]\centering\footnotesize
 \Fit{\input{generated/tables/pub_locomo_cat.tex}}
-\caption{\LSpec \textbf{F1 (\%) by LoCoMo's own category number.} Mem0's paper prints its categories under names that do not match the data: its \emph{single-hop} holds category 1, its \emph{multi-hop} category 3 and its \emph{open-domain} category 4~\citep{sonar2026answerkey}. Its values stand here under the number they belong to. GPT-4o-mini answers where the paper names a model.}\label{tab:cat}
+\caption{\LSpec \textbf{F1 (\%) by LoCoMo's own category number.} Mem0's paper prints its categories under names that do not match the data: its \emph{single-hop} holds category 1, its \emph{multi-hop} category 3 and its \emph{open-domain} category 4 (we matched each name to the released data). Its values stand here under the number they belong to. GPT-4o-mini answers where the paper names a model.}\label{tab:cat}
 \end{table}
 \begin{table}[H]\centering\footnotesize
 \Fit{\input{generated/tables/pub_stronger.tex}}
@@ -864,12 +864,12 @@ every number in this paper is from the regraded set.
 \paragraph{Both rounds together.} \Cref{tab:humanall} pools the author's round, the second person's and the two people's grades of the six people's answers. An answer two people graded counts twice; the intervals resample answers.
 \begin{table}[H]\centering\small
 \Fit{\input{generated/tables/human_all.tex}}
-\caption{\LReg \textbf{People against the judge, both rounds.} Share of human verdicts that agree with the judge on correct or not correct. \emph{Judge stricter}: the person says correct and the judge does not; \emph{looser}: the reverse.}\label{tab:humanall}
+\caption{\LSpec \textbf{People against the judge, both rounds (the second, on the six people, added after the first).} Share of human verdicts that agree with the judge on correct or not correct. \emph{Judge stricter}: the person says correct and the judge does not; \emph{looser}: the reverse.}\label{tab:humanall}
 \end{table}
 
 \paragraph{Two people on the six people's answers.} \LSpec The sample was drawn by rule before anyone graded: \R{h6-g1-n} answers, ten from each person's history, \R{h6-never-n} of them never-said questions, \R{h6-ice-n} from each of ICE, vector search with dates and long context with dates. Each grader saw the question, the key, the cited turns and the answer, not the system or the judge's grade, and did not see the other's form. Cohen's $\kappa$ with the judge is \R{h6-g1-kappa} and \R{h6-g2-kappa}. One grader accepts \R{h6-g1-up} answers the judge did not call correct and rejects \R{h6-g1-down} it did; the other, \R{h6-g2-up} and \R{h6-g2-down}. The judge's strictness on the older sample does not show here. On never-said questions they agree with it on \R{h6-g1-never} and \R{h6-g2-never} of \R{h6-never-n}. The second grader could not decide one answer.
 
-The check for invented details did better here than on the older histories, and still not well: of \R{h6-flags} claims it called invented, one grader found \R{h6-g1-stated} stated after all, the other \R{h6-g2-stated} of the \R{h6-g2-decided} they could decide. They saw only the passages closest to each claim, so some they marked as not stated may be.
+The check for invented details did better here than on the older histories, and still not well: of \R{h6-flags} claims it called invented, one grader found \R{h6-g1-stated} stated after all, the other \R{h6-g2-stated} of the \R{h6-g2-decided} they could decide. They saw only the passages closest to each claim, so some they marked as not stated may be. Corrected by the share of flags people found real (\R{cs-preal}\%), the claim check still ranks the memories on two of the six people \LExp: an estimated \R{cs-ice-calibrated}\% of ICE's answers hold a real invention, against \R{cs-amem-calibrated}\% for A-Mem, \R{cs-mem0-calibrated}\% for Mem0, \R{cs-vector-calibrated}\% for vector search and \R{cs-graphiti-calibrated}\% for Graphiti.
 
 \paragraph{Keys about a past month.} S9 asks some of its changing facts as of a month: what was the storage quota in April? The key of every question is computed from the facts valid when it is asked, so after a change in June it required June's value and called April's superseded. From the plan's dates, \R{kd-asks} questions (\R{kd-questions} different ones) have this fault; no other synthetic history asks this way, and we read the changed questions of the eleven real histories and found none. We found it by reading an answer graded outdated that was right. On the synthetic questions asked after a change, leaving these out raises ICE from \R{u-syn-changed-ice} to \R{kd-changed-ice}\%, vector search from \R{u-syn-changed-vector} to \R{kd-changed-vector}\% and long context from \R{u-syn-changed-long} to \R{kd-changed-long}\%; the order stays. (\Cref{tab:bytype} counts every question about a changing fact, also those asked before the change.) They are listed in the released \texttt{KEY\_DATES} file.
 
@@ -901,7 +901,7 @@ Histories & Hosted model & Local model & Local, 2K memory\\\midrule
 Synthetic & \R{l2k-syn-cloud} & \R{l2k-syn-full} & \R{l2k-syn-2k}\\
 The author's & \R{l2k-priv-cloud} & \R{l2k-priv-full} & \R{l2k-priv-2k}\\\bottomrule
 \end{tabular}}
-\caption{\LSpec \textbf{ICE's memory, two answering models.} ACC (\%) on the questions graded in all three runs (\R{l2k-syn-n} and \R{l2k-priv-n}; with fewer questions than the comparison of two answering models in the companion paper, so a score can differ by a few tenths). Hosted: Muse Spark 1.2. Local: Nemotron 3.5 Lightning. Judge of all: Muse Spark 1.3 with LSREP's prompt.}\label{tab:local}
+\caption{\LSpec \textbf{ICE's memory, two answering models.} ACC (\%) on the questions graded in all three runs (\R{l2k-syn-n} and \R{l2k-priv-n}; fewer than the \R{localans-priv-n} pairs of \cref{tab:moves}, so a score can differ by a few tenths). Hosted: Muse Spark 1.2. Local: Nemotron 3.5 Lightning. Judge of all: Muse Spark 1.3 with LSREP's prompt.}\label{tab:local}
 \end{table}
 
 
@@ -1099,6 +1099,7 @@ Return only JSON: {"better": "A|B|tie", "reason": "..."}
 
 
 
+\clearpage
 \section{Terms}\label{app:terms}
 \begin{table}[p]\centering\footnotesize
 \adjustbox{max totalheight=\dimexpr\textheight-4\baselineskip\relax, max width=\linewidth}{\input{terms_single.tex}}

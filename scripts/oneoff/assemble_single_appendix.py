@@ -55,6 +55,7 @@ S("The checks of the grading in detail", "app:grading", P3["The checks of the in
   SS("Supported current accuracy as a range", "app:sca", P3["Supported current accuracy as a range"]))
 S("A local answering model", "app:local", P2["A local answering model"])
 out.extend([s3, pr3, ""])
+out.append(r"\clearpage")
 S("Terms", "app:terms", P3["terms"])
 t = "\n".join(l for l in "\n".join(out).splitlines() if not re.match(r"\\input\{appendix_", l))
 
@@ -96,7 +97,7 @@ FIXES = [
  ("\\caption{\\textbf{The same benchmarks with stronger answering models.", "\\caption{\\LSpec \\textbf{The same benchmarks with stronger answering models."),
  ("\\caption{\\textbf{BEAM,} the benchmark's own score", "\\caption{\\LSpec \\textbf{BEAM,} the benchmark's own score"),
  ("\\caption{\\textbf{Two answering models and two judges on the same", "\\caption{\\LReg \\textbf{Two answering models and two judges on the same"),
- ("\\caption{\\textbf{People against the judge, both rounds.", "\\caption{\\LReg \\textbf{People against the judge, both rounds."),
+ ("\\caption{\\textbf{People against the judge, both rounds.", "\\caption{\\LSpec \\textbf{People against the judge, both rounds (the second, on the six people, added after the first)."),
  ("The companion paper~\\citep{sonar2026ice} refers here for the protocol. As in the main text,", "As in the main text,"),
  ("Mem0, A-Mem and Graphiti on the six people & all six histories read; memories returned for every question & answers, grades\\\\\n",
   "Mem0, A-Mem and Graphiti on the six people & answered and graded in the deferred set-up (\\cref{sec:six}) & answers under FINAL's set-up\\\\\n"),
@@ -119,6 +120,17 @@ FIXES = [
  ("Vector search at a fixed 30,000 tokens; ICE and vector search at 2,000, on the added questions & every prompt built", "Vector search at a fixed 30,000 tokens & every prompt built"),
  ("the companion system's saved prompts", "ICE's saved prompts"),
  ("questions); not answered for the three}", "questions); the three not answered in FINAL's set-up}"),
+ ("; the companion paper~\\citep{sonar2026ice} has these runs, and the test that switches ICE's parts off on S9.",
+  ". These are the pre-registered questions; at the four points of these histories the 2K runs were built and not answered (\\cref{tab:notrun})."),
+ ("category 4~\\citep{sonar2026answerkey}.", "category 4 (we matched each name to the released data)."),
+ ("with fewer questions than the comparison of two answering models in the companion paper, so a score can differ by a few tenths",
+  "fewer than the \\R{localans-priv-n} pairs of \\cref{tab:moves}, so a score can differ by a few tenths"),
+ ("the six people's questions were not answered at this size.",
+  "the six people's questions were not answered at this size in the Muse set-up (the Qwen set-up's 2K runs: \\cref{tab:six})."),
+ ("Each row is a mean of its own, so they add up to the whole only roughly.}\\label{tab:prompt}",
+  "Each row is a mean of its own, so they add up to the whole only roughly. At a 2K budget on the real conversations, facts are \\R{py-real2k-facts-memory}\\% of the memory, reach \\R{py-real2k-facts-reach}\\% of the evidence and are the only source of \\R{py-real2k-facts-only}\\%; exchanges found by meaning only \\R{py-real2k-vector-memory}\\%, \\R{py-real2k-vector-reach}\\% and \\R{py-real2k-vector-only}\\%.}\\label{tab:prompt}"),
+ ("They saw only the passages closest to each claim, so some they marked as not stated may be.",
+  "They saw only the passages closest to each claim, so some they marked as not stated may be. Corrected by the share of flags people found real (\\R{cs-preal}\\%), the claim check still ranks the memories on two of the six people \\LExp: an estimated \\R{cs-ice-calibrated}\\% of ICE's answers hold a real invention, against \\R{cs-amem-calibrated}\\% for A-Mem, \\R{cs-mem0-calibrated}\\% for Mem0, \\R{cs-vector-calibrated}\\% for vector search and \\R{cs-graphiti-calibrated}\\% for Graphiti."),
 ]
 for a, b in FIXES:
     assert t.count(a) == 1, a[:70]
