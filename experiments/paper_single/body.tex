@@ -36,7 +36,7 @@ extract and update facts~\citep{chhikara2025mem0}, build temporal graphs~\citep{
 compared by one number from a benchmark: a long conversation is read, questions are asked at its end, and answers are checked against a
 fixed key~\citep{maharana2024locomo,wu2025longmemeval,tavakoli2026beam}.
 
-\begin{figure}[t]\centering\small
+\begin{figure}[tbp]\centering\small
 \fbox{\parbox{0.94\linewidth}{%
 \textbf{Turn 158:} the user names a favourite poet, Adrienne Vos, found in a secondhand bookshop.\\[2pt]
 \textbf{Turn 1175, asked:} \emph{``Which poet do I admire most?''}\\[2pt]
@@ -193,7 +193,7 @@ knowledge graph of ICE's second version was replaced by the facts above. The ver
 keywords} (dense retrieval and BM25 fused by RRF), reranked or not, which we call the \emph{small version} when reranked; and the small
 version with one more part added at a time.
 
-\begin{table}[t]\centering\footnotesize\AiryRows
+\begin{table}[tbp]\centering\footnotesize\AiryRows
 \Fit{\begin{tabular}{@{}L{2.5cm}L{6.0cm}L{6.2cm}@{}}\toprule
 Part & What it does & In ICE (version without it)\\\midrule
 \multicolumn{3}{@{}l}{\emph{Stored}}\\
@@ -238,7 +238,7 @@ the memory turn by turn, with the memory's own writing and upkeep running as in 
 (\cref{fig:replay}). At a checkpoint the store is frozen and every memory answers from that same state. A question never sees a later turn,
 never writes to memory, and is graded against the key valid at its checkpoint.
 
-\begin{figure}[t]\centering
+\begin{figure}[tbp]\centering
 \resizebox{0.94\linewidth}{!}{\input{figure_replay.tex}}
 \caption{\textbf{One question across a replay.} The replay stops at checkpoints, freezes the store and asks; the key is the one valid at that moment.}\label{fig:replay}
 \end{figure}
@@ -296,7 +296,7 @@ We start with the coarsest comparison, ICE against the simplest memory, on every
 token budget for all, and the whole length of a history.
 
 \subsection{One memory, opposite verdicts}\label{sec:verdicts}
-\begin{table}[t]\centering\footnotesize
+\begin{table}[tbp]\centering\footnotesize
 \Fit{\input{generated/tables/who_wins.tex}}
 \caption{\textbf{ICE, plain vector search and long context on every test.} LSREP rows \LReg, public benchmarks \LSpec; vector
 search with dates except on BEAM. $^b$~GPT-4o-mini answers; LongMemEval's official judge, Mem0's J for LoCoMo. $^c$~BEAM's own 0--1 score.}\label{tab:who}
@@ -316,7 +316,7 @@ found is \R{plm-real2kplainminuswhole-neg} points on LongMemEval (\R{plm-real2kp
 \R{prs-sixpeople-real2kplainminuswhole-neg} on the six people (\R{prs-sixpeople-real2kplainminuswhole-negci}). The test sets the sign
 before any model reads the prompt. \Cref{sec:why} shows what in a test decides it.
 
-\begin{table}[t]\centering\footnotesize
+\begin{table}[tbp]\centering\footnotesize
 \Fit{\input{generated/tables/two_benchmarks.tex}}
 \caption{\textbf{Six memories on LoCoMo and LSREP} under one answering model, one judge and one answer prompt (Muse set-up) \LReg.
 The last columns: of the right answers, the share wrong when the question came back later.}\label{tab:two}
@@ -327,7 +327,7 @@ LoCoMo (A-Mem minus Mem0: \R{so-loco-amem-mem0-diff} J, \R{so-loco-amem-mem0-ci}
 ICE is first and Graphiti last on both tests.
 
 \subsection{Six people, five memories}\label{sec:six}
-\begin{table}[t]\centering\footnotesize\AiryRows
+\begin{table}[tbp]\centering\footnotesize\AiryRows
 \Fit{\begin{tabular}{@{}lrlrl@{}}\toprule
 Memory & Prompt tokens & \% correct (95\% CI) & \% correct or partial & Paired with ICE at 2K\\\midrule
 \OursRow ICE, own budget & \R{dq-samebudget-icefullbudget-tokens} & \R{dq-samebudget-icefullbudget-correct} \R{dq-samebudget-icefullbudget-correct-ci} & \R{dq-samebudget-icefullbudget-credited} & \\
@@ -380,7 +380,7 @@ points to that (\R{dq-samebudgetpaired-icefullbudgetnomemoryrecentturnsonly-ci})
 \R{dq-samebudgetpaired-graphitinomemoryrecentturnsonly-diff} (\R{dq-samebudgetpaired-graphitinomemoryrecentturnsonly-ci}).
 
 \subsection{Over the length of a history}\label{sec:points}
-\begin{figure}[t]\centering
+\begin{figure}[tbp]\centering
 \resizebox{\linewidth}{!}{\input{generated/tables/fig_four_points.tex}}
 \caption{\textbf{Accuracy at the four points of a history} (Muse set-up) \LSpec: the real histories and the synthetic ones.}\label{fig:points}
 \end{figure}
@@ -396,7 +396,7 @@ ICE wins on long real chats and loses on the public benchmarks. Before asking wh
 its lead: if one part does it all, the rest is cost.
 
 \subsection{Built up, part by part, and answered}\label{sec:buildup}
-\begin{table}[t]\centering\footnotesize\AiryRows
+\begin{table}[tbp]\centering\footnotesize\AiryRows
 \Fit{\begin{tabular}{@{}lrlrl@{}}\toprule
 Version, each at a 2K budget & \% correct & 95\% CI & Step & Change (95\% CI)\\\midrule
 Meaning search, not reranked & \Pk{meaningsearchnotreranked} & \Pkc{meaningsearchnotreranked} & & \\
@@ -428,7 +428,7 @@ firm. Two parts do not act on these questions at all: the fetch decision leaves 
 questions that name a date, changes two.
 
 \subsection{The same parts, found, on three tests}\label{sec:found-parts}
-\begin{table}[t]\centering\footnotesize
+\begin{table}[tbp]\centering\footnotesize
 \Fit{\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
 & \multicolumn{3}{c}{Six people (\R{prs-sixpeople-questions})} & \multicolumn{3}{c}{LoCoMo (\R{plc-tenconversations-questions})} & \multicolumn{3}{c}{LongMemEval-S (\R{plm-questions})}\\\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
 Version & found & in ten & in 2K & found & in ten & in 2K & found & in ten & in 2K\\\midrule
@@ -458,7 +458,7 @@ piece beside the question and puts the answer first. Whole ICE without its reran
 with it. A second search is worth adding only with a model that orders what the two return.
 
 \subsection{The registered parts test, and a part that did two jobs}\label{sec:s9}
-\begin{table}[t]\centering\footnotesize
+\begin{table}[tbp]\centering\footnotesize
 \Fit{\input{generated/tables/ice_parts.tex}}
 \caption{\textbf{ICE with one part changed, then built up, on S9}, a synthetic history written to need each part (\R{pa-asks} questions;
 Muse set-up) \LReg. Change: against the first row. The first row has no fading.}\label{tab:parts}
@@ -474,7 +474,7 @@ replies, the order of what is fetched does not matter; on the six people at 2K i
 \Ps{meaningsearchrerankedmeaningsearchnotreranked} points. \textbf{A part's worth moves with the test,} and so does every lesson drawn from one.
 
 \subsection{What is stored matters as much as how it is searched}\label{sec:unit}
-\begin{table}[t]\centering\footnotesize
+\begin{table}[tbp]\centering\footnotesize
 \Fit{\begin{tabular}{@{}lrrrrrl@{}}\toprule
 Search over \ldots & turns found & words there & whole evidence & pieces & tokens & ICE $-$ it, words\\\midrule
 \OursRow ICE & \SU{ice}{turn} & \SU{ice}{words} & \SU{ice}{whole} & \SU{ice}{pieces} & \SU{ice}{tokens} & \\\addlinespace
@@ -517,7 +517,7 @@ and the old knowledge graph were switched off before the pre-registered run (\cr
 changed (\cref{sec:memories}).
 
 \subsection{What other papers report about their own parts}\label{sec:others}
-\begin{table}[t]\centering\footnotesize\AiryRows
+\begin{table}[tbp]\centering\footnotesize\AiryRows
 \Fit{\begin{tabular}{@{}L{3.3cm}L{2.7cm}L{4.4cm}L{3.6cm}@{}}\toprule
 Paper & Test, answering model & Part changed & Score\\\midrule
 Mem0~\citep{chhikara2025mem0} & LoCoMo J, GPT-4o-mini & a graph added to the facts & \R{op-mem0-base} $\to$ \R{op-mem0-graph}, at \R{op-mem0-base-tok} $\to$ \R{op-mem0-graph-tok} tokens\\
@@ -561,7 +561,7 @@ The same memory wins one test and loses another, and \cref{sec:parts} says which
 test decides the sign. Unless a table says otherwise, the numbers here are the Muse set-up's, on LSREP's histories.
 
 \subsection{Whose words}\label{sec:speaker}
-\begin{table}[t]\centering\footnotesize
+\begin{table}[tbp]\centering\footnotesize
 \Fit{\input{generated/tables/speaker.tex}}
 \caption{\textbf{By who said what the question asks about} (Muse set-up) \LExp. Never-said questions have no evidence and are left out.}\label{tab:speaker}
 \end{table}
@@ -603,7 +603,7 @@ leaving out any one person keeps it between \RA{loo-six-vector-min} and \RA{loo-
 against \R{u-all-vector}\%, hides that its parts disagree. Every history and kind of question: \cref{app:histories}.
 
 \subsection{How far back}\label{sec:far}
-\begin{figure}[t]\centering
+\begin{figure}[tbp]\centering
 \input{generated/tables/fig_bins.tex}
 \caption{\textbf{Accuracy by how far back the evidence is}, to the farthest cited turn (Muse set-up) \LSpec.}\label{fig:bins}
 \end{figure}
@@ -619,7 +619,7 @@ slowly: on the eleven real histories ICE reaches \R{eq-real-ice-25}\% of the cit
 the end, vector search \R{eq-real-vector-25} and \R{eq-real-vector-100}\%.
 
 \subsection{Found, kept, read: where an answer is lost}\label{sec:layers}
-\begin{table}[t]\centering\footnotesize
+\begin{table}[tbp]\centering\footnotesize
 \Fit{\input{generated/tables/found_kept.tex}}
 \caption{\textbf{Found, kept, read} on the questions every system was graded on (Muse set-up) \LExp. \emph{Right once all found}: ACC
 where every needed turn reached the prompt. \emph{Update there}: of answers giving a replaced value, how many had the new value's turn.}\label{tab:kept}
@@ -636,7 +636,7 @@ statements, and a question about what a reply contained needs the words. On the 
 the statements do much better (\R{fk-syn-mem0-rightall} and \R{fk-syn-graphiti-rightall}\%). This is the reversal of \cref{tab:two} seen
 from inside: Mem0's statements suit LoCoMo's three-word keys.
 
-\begin{table}[t]\centering\footnotesize
+\begin{table}[tbp]\centering\footnotesize
 \Fit{\begin{tabular}{@{}lrrrrrrr@{}}\toprule
 & \multicolumn{4}{c}{Six people (\R{sa-sixpeople-ice-questions} questions)} & \multicolumn{3}{c}{LoCoMo (\R{sa-locomo-ice-session-n})}\\\cmidrule(lr){2-5}\cmidrule(l){6-8}
 System & written & returned & in ten & words kept & session & turn & words kept\\\midrule
@@ -660,7 +660,7 @@ On LoCoMo, whose answers rest on one or two short messages, the picture is milde
 small local model as ICE, Gemma~4 E4B, by design, so the writer is not a difference; their own papers use larger models and report higher
 scores (\cref{tab:published}).
 
-\begin{table}[t]\centering\footnotesize
+\begin{table}[tbp]\centering\footnotesize
 \Fit{\input{generated/tables/why_wrong.tex}}
 \caption{\textbf{Was the needed text in the prompt of a wrong answer?} (Muse set-up) \LExp. \emph{Right, then wrong}: right at one point,
 wrong at the next with the key unchanged.}\label{tab:why}
@@ -700,7 +700,8 @@ for ICE, \R{ctrl-syn-vector-worse}\% for vector search and \R{ctrl-syn-long-wors
 let memory into nearly every one of these prompts (\cref{app:grading}, with the author's histories). OP-Bench finds the same kind of
 harm~\citep{hu2026opbench}. A benchmark made only of memory questions cannot see it.
 \textbf{On real people's prompts the harm is smaller, and one memory still does it} \LSpec. The six people's
-\R{c6-icecontrols} prompts that need no memory were judged the same way in the Qwen set-up, for every memory (\R{c6-ice-n} of them with
+\R{c6-icecontrols} prompts that need no memory were judged the same way in the Qwen set-up, for every memory, by a judge checked against people on right or wrong verdicts but not on
+this comparison (\R{c6-ice-n} of them with
 a verdict both orders agree on, for ICE). ICE gave memory to \R{c6-icefetched} of the \R{c6-icecontrols}. Counting better minus worse against the reply with no memory, ICE is at \R{c6-ice-net} points
 (\R{c6-ice-net-ci}), A-Mem \R{c6-amem-net}, vector search \R{c6-vectorsearch-net} and Mem0 \R{c6-mem0-net}, none firm; Graphiti made
 \R{c6-graphiti-worse}\% of replies worse and is at \R{c6-graphiti-net} (\R{c6-graphiti-net-ci}). Paired on the same prompts, ICE is ahead
@@ -709,7 +710,7 @@ of Graphiti by \R{c6p-iceminusgraphiti-net} (\R{c6p-iceminusgraphiti-net-ci}) an
 memory harms a reply that needs none depends on the conversation, and that a memory test should include such prompts.
 
 \subsection{What moves a score when the memory does not}\label{sec:moves}
-\begin{table}[t]\centering\footnotesize
+\begin{table}[tbp]\centering\footnotesize
 \Fit{\input{generated/tables/one_change.tex}}
 \caption{\textbf{One part of the test changes, the stored memory does not} (LoCoMo and LongMemEval as instruments) \LExp. Each row: one
 system, same memory, same questions. \emph{J}: share of answers a judge accepts; \emph{F1}: word overlap with the key.}\label{tab:moves}
@@ -727,7 +728,7 @@ ICE scores J \R{locomo-j-ice} and F1 \R{locomo-f1-ice} on LoCoMo; with a prompt 
 \R{lj-4omini-ice} and F1 \R{lsf1-zep4omini-ice}. \textbf{The judge} moved the same LongMemEval answers least: \R{sm-judge-before} from ours,
 \R{sm-judge-after} from the official GPT-4o (\R{sm-judge-diff}, \R{sm-judge-ci}).
 
-\begin{table}[t]\centering\footnotesize
+\begin{table}[tbp]\centering\footnotesize
 \Fit{\input{generated/tables/published.tex}}
 \caption{\textbf{What the memory systems' own papers report, and our runs beside them.} Each paper has its own prompt, so rows from
 different sources are not a ranking. Our runs with other models and prompts: \cref{app:public}.}\label{tab:published}
@@ -828,7 +829,7 @@ nearly what ICE finds on three tests (\cref{tab:buildup}), and needs no model ca
 adds on long real chats, and facts become a larger share of what reaches the prompt: at 2K they are \R{py-real2k-facts-memory}\% of the
 memory and the only source of \R{py-real2k-facts-only}\% of the evidence (\cref{app:parts}).
 
-\begin{figure}[t]\centering\small
+\begin{figure}[tbp]\centering\small
 \fbox{\parbox{0.94\linewidth}{%
 \textbf{Turn 1:} the user dislikes coriander and picks it out of everything.\\[2pt]
 \textbf{Turn 200, asked:} \emph{``making a quick guacamole for friday, what goes in it''}\\[2pt]
@@ -851,7 +852,7 @@ on questions about the user's words plain search over single messages is close t
 for word from the exchange, searched on its own and returned with its exchange, what retrieval calls small-to-big or sentence-window
 retrieval. We have not built or tested it.
 
-\begin{table}[t]\centering\footnotesize\AiryRows
+\begin{table}[tbp]\centering\footnotesize\AiryRows
 \begin{tabular}{@{}L{4.6cm}L{5.4cm}L{4.4cm}@{}}\toprule
 A memory test should & LSREP & Still missing\\\midrule
 Ask about the assistant's words too, and report message lengths (\cref{sec:speaker}) & marks who said the evidence; \R{sp-real-assistant-share}\% of real questions rest on a reply & few such questions, and short replies, in the synthetic suite\\

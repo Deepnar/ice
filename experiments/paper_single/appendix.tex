@@ -2,7 +2,7 @@
 % markers and cross-references mapped to this paper. Edit here, never in paper2/ or paper3/.
 
 \section{ICE as built}\label{app:ice}
-\begin{table}[t]\centering\small\AiryRows
+\begin{table}[tbp]\centering\small\AiryRows
 \Fit{\begin{tabular}{@{}L{3.5cm}L{11.3cm}@{}}\toprule
 Step & What happened\\\midrule
 Is memory needed? & The classifier alone gives the message \R{tr-classifier-p}\%. With \R{tr-history-tokens} tokens of conversation behind it, by ICE's own count, and a topic the classifier marks as creative, the rule gives \R{tr-rule-p}\%, more than half: search.\\
@@ -446,7 +446,7 @@ each.}\label{tab:pitfalls}
 
 
 \section{Every history and question type}\label{app:histories}
-\begin{table}[t]\centering\small
+\begin{table}[tbp]\centering\small
 \Fit{\input{generated/tables/full_main.tex}}
 \caption{\LSpec \textbf{One protocol, three kinds of history.} ACC on every question at every point it was asked, for the three systems that have a score on all of them. Mem0, A-Mem and Graphiti are in \cref{tab:two} (the 13 older histories) and \cref{tab:found} (all 19). \ByMuse}\label{tab:full}
 \end{table}
@@ -623,7 +623,7 @@ exchanges, reranked & \SU{exchangereranked2k}{turn} & \SU{exchangereranked2k}{wo
 \end{table}
 
 \subsection{Development}\label{app:dev}
-\begin{table}[t]\centering\footnotesize
+\begin{table}[tbp]\centering\footnotesize
 \Fit{\begin{tabular}{@{}lll@{}}\toprule
 Part added, in this order & WORLD & C\\\midrule
 keyword search in, reranker off & \Dv{b}{keywordsearchinrerankeroff} & \Dv{c}{keywordsearchinrerankeroff}\\
@@ -737,7 +737,7 @@ Graphiti & \Au{locomo}{graphiti}{session} & --- & \Au{locomo}{graphiti}{words} &
 
 
 \section{Cost}\label{app:cost}
-\begin{figure}[t]\centering
+\begin{figure}[tbp]\centering
 \input{generated/tables/fig_tokens.tex}
 \caption{\LReg \textbf{What grows with the conversation.} Mean prompt tokens, counted by the answering model's provider, by quarter of each history (Q1 the first). Log scale. The 13 older histories; baselines without dates. Graphiti's prompts are as short as Mem0's and are not drawn. A-Mem's first quarter on the author's histories is long because of PLANNING, whose messages hold long pasted documents.}\label{fig:tokens}
 \end{figure}
@@ -747,7 +747,7 @@ Complexity has a price, paid in three places, and we report each where we measur
 
 \textbf{Time to read.} The reranking model, the part that pays most, is also the slowest. On one laptop GPU (RTX 5090, 24 GB) ICE needed \R{ir-syn-sec-median} seconds in the median to build a prompt on a synthetic history and \R{ir-priv-sec-median} to \R{ir-six-sec-median} on real ones, much of it the reranking model reading up to 256 candidates. Fewer candidates would be faster: in development, 128 brought \R{dv-b-pool-retestcand128}\% of the answer turns into the prompt against \R{dv-b-pool-retestcand256}\% with 256. We did not test what fewer candidates cost in answers.
 
-\begin{table}[t]\centering\footnotesize
+\begin{table}[tbp]\centering\footnotesize
 \Fit{\input{generated/tables/app_costs.tex}}
 \caption{\LReg \textbf{Tokens and writing time.} Mean prompt tokens per answer, and the median time ICE's background work takes for one exchange on one laptop GPU.}\label{tab:costs}
 \end{table}
