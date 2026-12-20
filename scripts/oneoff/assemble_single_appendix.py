@@ -42,8 +42,7 @@ S("LSREP in full", "app:lsrep",
   SS("How the synthetic suite was written", "app:synthbuild", P3["How the synthetic suite was written"]),
   SS("The registered run", "app:registered", P3["The registered run"]),
   SS("The tests registered about ICE", "app:registered-ice", re.sub(r"\\begin\{table\}(?:(?!\\begin\{table\}).)*?\\input\{generated/tables/dates\.tex\}.*?\\end\{table\}", "", P2["The registered tests"], flags=re.S)),
-  SS("The pre-registration and its revisions", "app:revisions", P3["The pre-registration's revisions"]),
-  SS("The eight pitfalls", "app:pitfalls", P3["The eight pitfalls"]))
+  SS("The pre-registration and its revisions", "app:revisions", P3["The pre-registration's revisions"]))   # the eight pitfalls: rows of tab:recs (2026-12-20)
 S("Every history and question type", "app:histories", FULL, P3["More results"], P2["Whole systems on LSREP"])
 out.extend([r"\input{deferred_tables}", ""])
 S("The public benchmarks in full", "app:public", P2["The public benchmarks"])
@@ -107,8 +106,6 @@ FIXES = [
   "& \\R{p20-complete} of \\R{p20-prompts} answers & grades, under way with one judge for both models"),
  ("\\caption{\\textbf{Planned, started and not finished.} What was registered about ICE itself is in the companion paper: BEAM, and the test of its parts on S9 with the added sentence in its prompt. BLEU-1 is in \\cref{sec:moves}.}",
   "\\caption{\\textbf{Planned, started and not finished.} What was registered about ICE itself: BEAM (\\cref{app:public}) and the parts test on S9 (\\cref{sec:s9}).}"),
- ("both in the companion paper~\\citep{sonar2026ice}\\\\", "(\\cref{sec:s9,sec:parts})\\\\"),
- ("the parts test in the companion paper\\\\", "the parts tests (\\cref{sec:parts})\\\\"),
  ("are in the companion paper~\\citep{sonar2026answerkey}, which is their home.", "are in \\cref{sec:why}."),
  ("on the author's suite~\\citep{sonar2026ice}. This is why", "on the author's suite (\\cref{app:local}). This is why"),
  ("The head was trained on \\R{cl-rows} prompts: public chat logs (WildChat, ShareGPT, LMSYS), the\nauthor's own chats (\\R{cl-own}), and synthetic and hand-written prompts.",
@@ -131,6 +128,15 @@ FIXES = [
   "Each row is a mean of its own, so they add up to the whole only roughly. At a 2K budget on the real conversations, facts are \\R{py-real2k-facts-memory}\\% of the memory, reach \\R{py-real2k-facts-reach}\\% of the evidence and are the only source of \\R{py-real2k-facts-only}\\%; exchanges found by meaning only \\R{py-real2k-vector-memory}\\%, \\R{py-real2k-vector-reach}\\% and \\R{py-real2k-vector-only}\\%.}\\label{tab:prompt}"),
  ("They saw only the passages closest to each claim, so some they marked as not stated may be.",
   "They saw only the passages closest to each claim, so some they marked as not stated may be. Corrected by the share of flags people found real (\\R{cs-preal}\\%), the claim check still ranks the memories on two of the six people \\LExp: an estimated \\R{cs-ice-calibrated}\\% of ICE's answers hold a real invention, against \\R{cs-amem-calibrated}\\% for A-Mem, \\R{cs-mem0-calibrated}\\% for Mem0, \\R{cs-vector-calibrated}\\% for vector search and \\R{cs-graphiti-calibrated}\\% for Graphiti."),
+ ("generated/tables/app_locomo_cat.tex", "generated/tables/app_locomo_cat_single.tex"),
+ ("category 4 (we matched each name to the released data).",
+  "category 4 (we matched each name to the released data, by how many turns a question cites); Mem0's printed overall J, \\R{pr-mem0-jdata}, follows from its four categories only under A-Mem's names (\\R{pr-mem0-jhead} under its own)."),
+ ("which leaves the answer ungraded, as does an answer cut at its output limit.",
+  "which leaves the answer ungraded, as does an answer cut at its output limit. Over all 19 histories in the Muse set-up this left without a grade \\R{ungraded-all-ice} of ICE's answers, \\R{ungraded-all-vector} of vector search's and \\R{ungraded-all-long} of long context's; on the six people in the Qwen set-up, \\R{dq-six-ice-ungraded}, \\R{dq-six-vectorsearch-ungraded}, \\R{dq-six-amem-ungraded}, \\R{dq-six-mem0-ungraded} and \\R{dq-six-graphiti-ungraded} for ICE, vector search, A-Mem, Mem0 and Graphiti."),
+ ("Ours: 20 conversations (400 questions) at 100K and 5 (100 questions) at 500K.}\\label{tab:pubbeam}",
+  "Ours: 20 conversations (400 questions) at 100K and 5 (100 questions) at 500K. Our scores are about twice the paper's because of the answering model and the judge, not the memory: with the whole history in its prompt, ours scores \\R{beam500k-fullhistory} at 500K, against the paper's long-context rows below 0.3.}\\label{tab:pubbeam}"),
+ ("\\section{The public benchmarks in full}\\label{app:public}",
+  "\\section{The public benchmarks in full}\\label{app:public}\n\\input{others_parts}"),
 ]
 for a, b in FIXES:
     assert t.count(a) == 1, a[:70]
@@ -140,5 +146,13 @@ JARGON = [(r'\\begin\{table\}\[t\]', r'\\begin{table}[tbp]'), (r'\\begin\{figure
 import re as _re
 for _a,_b in JARGON:
     t = _re.sub(_a, _b, t)
+LINKS = [(r"\texttt{experiments/z2/scoring.py}", r"\Repo{experiments/z2/scoring.py}{experiments/z2/scoring.py}"),
+         (r"\texttt{experiments/final/}", r"\Repo{experiments/final}{experiments/final/}"),
+         (r"\texttt{docs/specs/FINAL\_PREREGISTRATION.md}", r"\Repo{docs/specs/FINAL_PREREGISTRATION.md}{docs/specs/FINAL\_PREREGISTRATION.md}"),
+         (r"\texttt{experiments/synth/plans.py}", r"\Repo{experiments/synth/plans.py}{experiments/synth/plans.py}"),
+         (r"\texttt{phrase.py}", r"\Repo{experiments/synth/phrase.py}{phrase.py}")]
+for _a, _b in LINKS:                       # the released repository's files, linked (outside review, 2026-12-20)
+    assert t.count(_a) == 1, _a
+    t = t.replace(_a, _b)
 (E / "paper_single/appendix.tex").write_text(t + "\n")
 print(len(t.splitlines()), "lines")

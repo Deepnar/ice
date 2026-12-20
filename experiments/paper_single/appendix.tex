@@ -264,7 +264,7 @@ On real histories, a model from one of the two families that wrote the keys read
 alone: \emph{correct} when every required item is present with the values the cited passages give and no
 superseded value is presented as current (for a never-said question: when the answer says it was never
 stated); \emph{partial} when some items are present; \emph{incorrect} when none is, a value contradicts
-the passages, or a superseded value is given as current; \emph{uncertain} when it cannot tell, which leaves the answer ungraded, as does an answer cut at its output limit. The judge
+the passages, or a superseded value is given as current; \emph{uncertain} when it cannot tell, which leaves the answer ungraded, as does an answer cut at its output limit. Over all 19 histories in the Muse set-up this left without a grade \R{ungraded-all-ice} of ICE's answers, \R{ungraded-all-vector} of vector search's and \R{ungraded-all-long} of long context's; on the six people in the Qwen set-up, \R{dq-six-ice-ungraded}, \R{dq-six-vectorsearch-ungraded}, \R{dq-six-amem-ungraded}, \R{dq-six-mem0-ungraded} and \R{dq-six-graphiti-ungraded} for ICE, vector search, A-Mem, Mem0 and Graphiti. The judge
 is shown the cited passages with their dates. Details in an answer beyond REQUIRED never lower its grade;
 the judge lists them as unsupported claims, which the claim check verifies.
 
@@ -281,7 +281,7 @@ only that turn. \Cref{sec:trust} reports how far this check can be trusted.
 
 \begin{table}[H]\centering\small\AiryRows
 \input{generated/measures.tex}
-\caption{\textbf{The measures of the registered plan.} ACC is the headline. The text uses plain names: NMH is in \cref{tab:nomemory}, OVR is the old value given, NSR the answers to things never said; SCA is in \cref{app:sca}. The others are in the released results, for every history. Implementations: \texttt{experiments/z2/scoring.py}, \texttt{experiments/final/}.}
+\caption{\textbf{The measures of the registered plan.} ACC is the headline. The text uses plain names: NMH is in \cref{tab:nomemory}, OVR is the old value given, NSR the answers to things never said; SCA is in \cref{app:sca}. The others are in the released results, for every history. Implementations: \Repo{experiments/z2/scoring.py}{experiments/z2/scoring.py}, \Repo{experiments/final}{experiments/final/}.}
 \label{tab:measures}
 \end{table}
 
@@ -369,7 +369,7 @@ unsound, and we claim nothing from them. These differences count each different 
 
 
 \subsection{The pre-registration and its revisions}\label{app:revisions}
-The plan and every revision of it, with the code that carried them out, are in the released repository (\texttt{docs/specs/FINAL\_PREREGISTRATION.md}); its version history dates each one. 
+The plan and every revision of it, with the code that carried them out, are in the released repository (\Repo{docs/specs/FINAL_PREREGISTRATION.md}{docs/specs/FINAL\_PREREGISTRATION.md}); its version history dates each one. 
 {\small
 \begin{longtable}{@{}rrL{13cm}@{}}
 \caption{Every change to the pre-registered protocol after it was frozen, in order (revisions 1--2 preceded the freeze). Revisions 3--21 belong to the registered stage. Every later one was decided with the registered results open. Of those, 25--30, 33 and 35--40 were written down before the answers they add existed; 22--24, 31, 32 and 34 work on answers that already did. The splits labelled exploratory in the main text came after revision 40.}\label{tab:revisions}\\
@@ -417,32 +417,6 @@ The plan and every revision of it, with the code that carried them out, are in t
 39 & 6~Dec & a question asked again is checked for whether its words now fit something newer\\
 40 & 16~Dec & the memory systems' remaining answers to be graded right or wrong only; stopped the same day when the models were withdrawn, and not finished (\cref{sec:trust})\\
 \end{longtable}}
-
-\subsection{The eight pitfalls}\label{app:pitfalls}
-\begin{table}[H]\centering\small
-\begin{tabular}{@{}L{4.8cm}L{10.2cm}@{}}\toprule
-Pitfall~\citep{sonar2026lsrep} & How LSREP as run answers it\\\midrule
-Crediting a mechanism that never ran & each part switched off on questions built to need it (S9), and a count of how often each part ran, (\cref{sec:s9,sec:parts})\\
-Scoring only at the end of the history & questions re-asked at successive checkpoints against references valid
-at each (\cref{sec:lsrep})\\
-The evaluation's own side effects & questions never write to memory; each checkpoint is read from a frozen
-store (\cref{sec:lsrep})\\
-An unstated missing-answer rule & an answer cut at its output limit is ungraded, never wrong, and the rate is
-reported (\cref{sec:lsrep})\\
-Crediting a component for a configuration's win & plain vector search at the system's own token budget, and
-the parts tests (\cref{sec:parts})\\
-One aggregate hiding opposite behaviours & results per suite, per history, per question type and per
-evidence distance\\
-Ranking against published numbers & every system under the same answering model, judge and prompt frame
-(\cref{app:systems})\\
-Treating the judge as neutral & a blind human check, a cross-family judge and repeat runs
-(\cref{sec:trust})\\\bottomrule
-\end{tabular}
-\caption{The eight pitfalls documented with the protocol's introduction, and how this run addresses
-each.}\label{tab:pitfalls}
-\end{table}
-
-\clearpage
 
 
 \section{Every history and question type}\label{app:histories}
@@ -546,6 +520,7 @@ The whole systems on LSREP; the comparisons by history, window, kind of question
 \input{deferred_tables}
 
 \section{The public benchmarks in full}\label{app:public}
+\input{others_parts}
 \subsection{Every published score we found}
 We collected these in December 2026 from the papers named in the column heads, each read at its source. A cell is what that paper prints, whether it ran the system itself or copied an earlier paper's value. Prompts, judges and memory sizes differ between columns, and only numbers in one column were meant to be compared. The best of each column is bold, in \cref{tab:pubstrong,tab:pubbeam} the best of each block.
 
@@ -563,7 +538,7 @@ We collected these in December 2026 from the papers named in the column heads, e
 \end{table}
 \begin{table}[H]\centering\footnotesize
 \Fit{\input{generated/tables/pub_locomo_cat.tex}}
-\caption{\LSpec \textbf{F1 (\%) by LoCoMo's own category number.} Mem0's paper prints its categories under names that do not match the data: its \emph{single-hop} holds category 1, its \emph{multi-hop} category 3 and its \emph{open-domain} category 4 (we matched each name to the released data). Its values stand here under the number they belong to. GPT-4o-mini answers where the paper names a model.}\label{tab:cat}
+\caption{\LSpec \textbf{F1 (\%) by LoCoMo's own category number.} Mem0's paper prints its categories under names that do not match the data: its \emph{single-hop} holds category 1, its \emph{multi-hop} category 3 and its \emph{open-domain} category 4 (we matched each name to the released data, by how many turns a question cites); Mem0's printed overall J, \R{pr-mem0-jdata}, follows from its four categories only under A-Mem's names (\R{pr-mem0-jhead} under its own). Its values stand here under the number they belong to. GPT-4o-mini answers where the paper names a model.}\label{tab:cat}
 \end{table}
 \begin{table}[H]\centering\footnotesize
 \Fit{\input{generated/tables/pub_stronger.tex}}
@@ -571,11 +546,11 @@ We collected these in December 2026 from the papers named in the column heads, e
 \end{table}
 \begin{table}[H]\centering\footnotesize
 \Fit{\input{generated/tables/pub_beam.tex}}
-\caption{\LSpec \textbf{BEAM,} the benchmark's own score (0 to 1) by length of the conversation. Its judge prompts are published and its judge model is not named. Ours: 20 conversations (400 questions) at 100K and 5 (100 questions) at 500K.}\label{tab:pubbeam}
+\caption{\LSpec \textbf{BEAM,} the benchmark's own score (0 to 1) by length of the conversation. Its judge prompts are published and its judge model is not named. Ours: 20 conversations (400 questions) at 100K and 5 (100 questions) at 500K. Our scores are about twice the paper's because of the answering model and the judge, not the memory: with the whole history in its prompt, ours scores \R{beam500k-fullhistory} at 500K, against the paper's long-context rows below 0.3.}\label{tab:pubbeam}
 \end{table}
 
 \subsection{All our runs}
-\begin{table}[H]\centering\footnotesize\Fit{\input{generated/tables/app_locomo_cat.tex}}
+\begin{table}[H]\centering\footnotesize\Fit{\input{generated/tables/app_locomo_cat_single.tex}}
 \caption{\LReg \textbf{LoCoMo J (\%) by kind of question, every system run by us.} Vector search and long context without dates, which explains their low values on time. Answers: Muse Spark 1.2; judge: Muse Spark 1.3 with Mem0's prompt (not official).}\label{tab:locomo-cat}\end{table}
 \begin{table}[H]\centering\footnotesize\Fit{\input{generated/tables/app_lme_type.tex}}
 \caption{\LReg \textbf{LongMemEval-S (\%) by kind of question,} number of questions in brackets. Vector search without dates. Answers: Muse Spark 1.2; judge: Muse Spark 1.3 with the benchmark's prompts (not the official model).}\label{tab:lme-type}\end{table}
@@ -934,7 +909,7 @@ Local answering model, all 19 histories (\cref{sec:trust}; answered, grading und
 Public benchmarks (\cref{tab:moves,tab:published}): answers; judges & GPT-4o-mini; GPT-4o (LongMemEval), GPT-4o-mini (LoCoMo) & \texttt{gpt-4o-mini-2024-07-18}; \texttt{gpt-4o-2024-08-06}\\
 One LoCoMo run (\cref{tab:publicruns}): answers and judge & GPT-4.1-mini & \texttt{gpt-4.1-mini-2025-04-14}\\
 \addlinespace\multicolumn{3}{@{}l}{\emph{Building the synthetic suite}}\\
-Plans and question phrasing & Claude Haiku 5.5 & each plan checked by \texttt{experiments/synth/plans.py}; questions by \texttt{phrase.py}\\
+Plans and question phrasing & Claude Haiku 5.5 & each plan checked by \Repo{experiments/synth/plans.py}{experiments/synth/plans.py}; questions by \Repo{experiments/synth/phrase.py}{phrase.py}\\
 Simulated user & MiMo-V2.6-Flash & \texttt{mimo-v2.6-flash}, plain text, thinking off\\
 Simulated assistant; turn checker & DeepSeek V4.1 Flash & \texttt{deepseek-v4.1-flash}, thinking off; the checker in JSON mode\\
 \addlinespace\multicolumn{3}{@{}l}{\emph{Building the questions and keys of the real histories (the author's and the six people's)}}\\

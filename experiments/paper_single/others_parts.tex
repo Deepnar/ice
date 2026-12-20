@@ -1,0 +1,27 @@
+% Other papers' tests of their own parts, moved here from section 7 (outside review, 2026-12-20).
+\begin{table}[H]\centering\footnotesize\AiryRows
+\Fit{\begin{tabular}{@{}L{3.3cm}L{2.7cm}L{4.4cm}L{3.6cm}@{}}\toprule
+Paper & Test, answering model & Part changed & Score\\\midrule
+Mem0~\citep{chhikara2025mem0} & LoCoMo J, GPT-4o-mini & a graph added to the facts & \R{op-mem0-base} $\to$ \R{op-mem0-graph}, at \R{op-mem0-base-tok} $\to$ \R{op-mem0-graph-tok} tokens\\
+& & the whole conversation; plain retrieval & \R{op-mem0-full}; \R{op-mem0-rag}\\
+A-Mem~\citep{xu2025amem} & LoCoMo F1, GPT-4o-mini & links and note evolution removed & multi-hop \R{op-amem-mh-full} $\to$ \R{op-amem-mh-none}; single-hop \R{op-amem-sh-full} $\to$ \R{op-amem-sh-none}\\
+LycheeMemory~\citep{li2026lycheememory} & LoCoMo, GPT-4.1-mini & fusion, reranking and diversity removed & \R{op-lychee-full} $\to$ \R{op-lychee-nofusion}\\
+& & one vector search only; summaries as records & \R{op-lychee-vectoronly}; \R{op-lychee-summaries}\\
+EverMemOS~\citep{hu2026evermemos} & LoCoMo, GPT-4.1-mini & its segmentation replaced by every ten messages & \R{op-evermem-own} $\to$ \R{op-evermem-fixed}\\
+Mem++~\citep{yehia2026mempp} & LoCoMo / LME-S, Claude Sonnet & vector search removed & \R{op-mempp-full-locomo} $\to$ \R{op-mempp-novector-locomo}; \R{op-mempp-full-lme} $\to$ \R{op-mempp-novector-lme}\\
+& & keyword search removed & \R{op-mempp-nolexical-locomo}; \R{op-mempp-nolexical-lme}\\
+& & consolidation added; a fact index added & \R{op-mempp-consolidation-locomo}, \R{op-mempp-consolidation-lme}; \R{op-mempp-facts-locomo}\\
+ENGRAM~\citep{patel2025engram} & LoCoMo, GPT-4o-mini & one store instead of three typed ones & \R{op-engram-full} $\to$ \R{op-engram-onestore}\\
+MemMachine~\citep{wang2026memmachine} & LoCoMo, GPT-5-mini & a retrieval agent added; the whole conversation & \R{op-memmachine-memory} $\to$ \R{op-memmachine-agent}; \R{op-memmachine-full}\\
+Zep~\citep{rasmussen2025zep} & LME-S, GPT-4o-mini & the whole conversation instead; on the assistant's words & \R{op-zep-zep} against \R{op-zep-full}; \R{op-zep-ssa-zep} against \R{op-zep-ssa-full}\\\midrule
+Bao et al.~\citep{bao2026rawrag} & LoCoMo, GPT-4o-mini & plain retrieval with a reranker; whole conversation; Mem0 & \R{op-rawrag}; \R{op-rawrag-full}; \R{op-rawrag-mem0}\\
+& & Mem0 without update and delete & \R{op-rawrag-mem0-addonly} against \R{op-rawrag-mem0-policy}\\
+Yuan et al.~\citep{yuan2026diagnosing} & LoCoMo, GPT-5-mini & raw chunks, facts, episodes (hybrid, reranked) & \R{op-yuan-raw}, \R{op-yuan-facts}, \R{op-yuan-episodes}\\
+& & raw chunks by meaning, keywords & \R{op-yuan-raw-cosine}, \R{op-yuan-raw-bm25}\\
+Wu et al.~\citep{wu2026backtobasics} & LoCoMo J, GPT-4o-mini & plain retrieval; A-Mem; HippoRAG~2; theirs & \R{op-wu-contriever}; \R{op-wu-amem}; \R{op-wu-hippo}; \R{op-wu-own}\\
+Roshchupkin, Khodorchenko~\citep{roshchupkin2026evidence} & LoCoMo + REALTALK, gpt-oss-120b & more evidence found & judge accepts \R{op-rk-flat} $\to$ \R{op-rk-set}, \R{op-rk-diff} \R{op-rk-ci}\\\bottomrule
+\end{tabular}}
+\caption{\textbf{Other papers' tests of their own parts, and of plain retrieval beside memories}, as each prints them, read at
+source. Models, prompts and judges differ between rows, so rows compare neither with each other nor with ours; within a row the change is
+the paper's own.}\label{tab:ownparts}
+\end{table}
