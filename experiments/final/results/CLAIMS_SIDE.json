@@ -1,0 +1,49 @@
+{
+ "people": [
+  "STORY",
+  "NOVEL"
+ ],
+ "p_real": 0.12195121951219512,
+ "systems": {
+  "vector": {
+   "answers": 531.0,
+   "flagged": 327.0,
+   "rechecked": 280.0,
+   "calibrated": 60.2609,
+   "flags": 748.0,
+   "flags_kept": 545.0
+  },
+  "ICE": {
+   "answers": 529.0,
+   "flagged": 260.0,
+   "rechecked": 216.0,
+   "calibrated": 41.5086,
+   "flags": 506.0,
+   "flags_kept": 374.0
+  },
+  "Mem0": {
+   "answers": 529.0,
+   "flagged": 312.0,
+   "rechecked": 287.0,
+   "calibrated": 59.4419,
+   "flags": 622.0,
+   "flags_kept": 535.0
+  },
+  "A-Mem": {
+   "answers": 531.0,
+   "flagged": 299.0,
+   "rechecked": 275.0,
+   "calibrated": 57.0272,
+   "flags": 590.0,
+   "flags_kept": 514.0
+  },
+  "Graphiti": {
+   "answers": 531.0,
+   "flagged": 397.0,
+   "rechecked": 374.0,
+   "calibrated": 81.4171,
+   "flags": 861.0,
+   "flags_kept": 732.0
+  }
+ }
+}
