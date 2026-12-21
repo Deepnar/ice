@@ -66,6 +66,7 @@ structure. Impersonal, in the repository's voice; **never narrate the session**
 
 Once **SEMIFINAL (Z1)** or **FINAL** begins, **stop pushing** until the user says
 otherwise.
+**State: LIFTED by the maintainer on 2026-12-21** (FINAL and the paper runs finished); push `main` normally.
 
 ## Never commit personal content
 

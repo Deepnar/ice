@@ -249,8 +249,8 @@ dropped, dead code and lying comments fixed in place, one-off scripts *moved*
 
 **Work only on `main`, unless the maintainer explicitly says otherwise** — no task
 branches on a session's own initiative; an authorised branch and its worktree are named in
-ROADMAP's CURRENT POSITION. The experiment-phase push freeze
-remains in force; an explicit user request to push authorizes that push only.
+ROADMAP's CURRENT POSITION. The experiment-phase push freeze was **lifted by the
+maintainer on 2026-12-21** (experiments finished): push `main` normally.
 
 **⚑ THE REPO IS PUBLIC** (`origin` → `github.com/Deepnar/ice`) — **every push is
 a publication.** Pushing during normal development is pre-authorized. The commit
