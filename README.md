@@ -34,8 +34,8 @@ flowchart TB
     H["A long history: synthetic from a plan, or a real person's chats"] --> R["Replayed turn by turn into the memory under test"]
     R --> CP["Checkpoint: the store is frozen and the questions due here are asked, each again at 25 · 50 · 75 · 100% of the history"]
     CP --> SEL["The memory fills the prompt; a model answers"]
-    SEL --> J["Judged against the key valid at this checkpoint (keys change when a fact does)"]
-    SEL -. no model, no judge .-> E["Evidence found: did the cited turns reach the prompt?"]
+    SEL --> J["Judged against the key valid at this checkpoint<br/>(keys change when a fact does)"]
+    SEL -. no model, no judge .-> E["Evidence found:<br/>did the cited turns<br/>reach the prompt?"]
 ```
 
 ## Papers
