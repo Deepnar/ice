@@ -82,6 +82,8 @@ for a, b in (("; in the tests that happened once in some 4,900 reads.}", ".}"),
     t = t.replace(a, b)
 
 FIXES = [
+ ("stopped the same day when the models were withdrawn, and not finished",
+  "stopped the same day, when the models' low price ended, and not finished"),
  ("The best of each column is bold, in \\cref{tab:pubstrong,tab:pubbeam} the best of each block.",
   "The best of each column is bold; in \\cref{tab:pubstrong,tab:pubbeam}, the best of each block."),
  ("\\begin{table}[p]\\centering\\footnotesize\n\\adjustbox{max totalheight=\\dimexpr\\textheight-4\\baselineskip\\relax",

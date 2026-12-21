@@ -133,10 +133,12 @@ scoring. These are reported as each benchmark's papers report them, so that our 
 and is one of the two people who checked the judge, giving two thirds of the human verdicts.
 
 \paragraph{Readers and judges: two set-ups, never mixed.} In the \emph{Muse set-up}, on every history, Muse Spark 1.2 answers and Muse
-Spark 1.3 judges, both at temperature 0. They were reached through contributor access and were withdrawn on 16~Dec~2026, so this set-up
-cannot be run again; its prompts, answers and grades on the synthetic suite and the six people are released. Two people checked the judge's verdicts by hand (\cref{sec:trust}). In the \emph{Qwen set-up}, on the six people, Qwen4 35B A3B answers and GLM~5.3 Flash judges,
+Spark 1.3 judges, both at temperature 0. They were reached at a low contributor price that ended on 16~Dec~2026, when the provider the study used
+also stopped; the same models are still offered under the same names at their standard price, which put further runs beyond this
+study's budget, so later runs use the Qwen set-up. The Muse set-up's prompts, answers and grades on the synthetic suite and the six people
+are released, so they can be graded again by any judge, or answered again at the standard price. Two people checked the judge's verdicts by hand (\cref{sec:trust}). In the \emph{Qwen set-up}, on the six people, Qwen4 35B A3B answers and GLM~5.3 Flash judges,
 both with low reasoning effort; that judge was chosen on the same human verdicts, agreeing on \R{mj-glm-agree}\% of \R{mj-glm-verdicts}
-($\kappa=\R{mj-glm-kappa}$) against \R{mj-muse-agree}\% for Muse, within the \R{mj-margin}-point margin fixed before the test. The Qwen set-up uses public models through OpenRouter and can be run again. The judge sees
+($\kappa=\R{mj-glm-kappa}$) against \R{mj-muse-agree}\% for Muse, within the \R{mj-margin}-point margin fixed before the test. The Qwen set-up uses public models through OpenRouter and costs little to run again. The judge sees
 the question, the answer, the key and the cited turns, never the memory's name. Every table states its set-up; a number from one set-up is
 never compared with a number from the other, except where the same questions are run under both (\cref{sec:who}).
 

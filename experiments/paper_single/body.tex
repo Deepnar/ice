@@ -189,7 +189,8 @@ found}, the share of cited turns that reached the prompt, which needs no answeri
 LongMemEval-S (100 questions) and BEAM in their own scoring.
 
 \paragraph{Two set-ups, never mixed.} In the \emph{Muse set-up}, on every history, Muse Spark 1.2 answers and Muse Spark 1.3 judges, both
-at temperature 0; reached through contributor access and withdrawn on 16~Dec~2026, it cannot be run again. In the \emph{Qwen set-up}, on
+at temperature 0. We reached them at a low contributor price that ended on 16~Dec~2026; they are still offered under the same names at
+their standard price, which put further runs beyond this study's budget. In the \emph{Qwen set-up}, on
 the six people, Qwen4 35B A3B answers and GLM~5.3 Flash judges through OpenRouter; that judge was chosen on human verdicts before it graded
 anything (\cref{sec:trust}). The judge sees the question, the answer, the key and the cited turns, never the memory's name.
 
@@ -442,7 +443,7 @@ The author built ICE and LSREP and gave most human verdicts (\cref{sec:lsrep}). 
 pre-registered results were opened, to test whether ICE's lead on the author's histories was the author's home field; they were
 matched to the kinds of the author's histories by a rule fixed before any memory read them, but randomly drawn users were not tested, and whether the
 hosted models saw WildChat in training we cannot know. The eleven real histories come from seven people, so per-person results are wide.
-Most results use one answering model and one judge, of one family, now withdrawn; the Qwen set-up repeats the six people and gives the same
+Most results use one answering model and one judge, of one family, whose low price ended during the study; the Qwen set-up repeats the six people and gives the same
 verdict on \R{dq-replication-ice-sameverdict}\% of ICE's answers and \R{dq-replication-vectorsearch-sameverdict}\% of vector search's.
 ICE's parts were answered on one test, the six people at 2K, and on S9, in a fixed order and with one reranker; elsewhere we report the
 evidence that reached the prompt. Mem0, A-Mem and Graphiti ran with ICE's writer, their default embedders and their top ten results
