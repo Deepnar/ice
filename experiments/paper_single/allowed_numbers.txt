@@ -88,3 +88,5 @@
 0.31    # a software version (graphiti-core 0.31.2)
 0.32    # a software version (Ollama 0.32.13)
 2.2     # a software version (mem0ai 2.2.1)
+5.4   # model name: GPT-5.4-mini (judge candidate, revision 42)
+5.6   # model name: GPT-5.6 Luna / GPT-5.6 Terra (judge candidates; Terra judges run 19)

@@ -360,7 +360,7 @@ Mem0, A-Mem and Graphiti on the six people & answered and graded in the Qwen set
 Mem0, A-Mem and Graphiti at the four points of the 13 older histories & memories returned for every question & answers, grades\\
 ICE and vector search at 2,000 tokens at the four points of the 13 older histories & every prompt built & answers, grades\\
 Vector search at a fixed 30,000 tokens & every prompt built & answers, grades\\
-ICE and vector search without dates answered by a second local model (Qwen3.6 35B-A3B, about 4 bits, thinking off, temperature 0), all 19 histories & \R{p20-complete} of \R{p20-prompts} answers & grades, under way with one judge for both models\\\bottomrule
+The Muse answering model's answers on the six people under the second model's judge (\cref{tab:run19}) & graded on the 13 older histories & the six people's grades\\\bottomrule
 \end{tabular}
 \caption{\textbf{Planned, started and not finished,} listed so that none drops out unseen. What was registered about ICE itself: BEAM (\cref{app:public}) and the parts test on S9 (\cref{sec:s9}).}\label{tab:notrun}
 \end{table}
@@ -422,6 +422,9 @@ The plan and every revision of it, with the code that carried them out, are in t
 38 & 4~Dec & an addition after the registered results: every question asked again at four points of each history (run for ICE, vector search and long context); a vector baseline with a fixed token budget (not finished, \cref{sec:trust})\\
 39 & 6~Dec & a question asked again is checked for whether its words now fit something newer\\
 40 & 16~Dec & the memory systems' remaining answers to be graded right or wrong only; stopped the same day, when the models' low price ended, and not finished (\cref{sec:trust})\\
+41 & 16~Dec & before any of its grades: a second answering model (Qwen3.6 35B-A3B, on a laptop) on every history, it and the Muse answering model graded by one outside judge (\cref{tab:run19})\\
+42 & 16~Dec & after the first judge test failed and before any grade of the run: a second round of judge candidates, with a rule against a tilt between systems (\cref{app:grading})\\
+43 & 17~Dec & before any vector answer of the run was graded: no new local answers, so the second model's vector search is the one without dates, and every comparison is read also without questions about time\\
 \end{longtable}}
 
 
@@ -723,18 +726,25 @@ Unless it says otherwise, this concerns the pre-registered run: the 13 older his
 invented) moved more: \R{runtorun-vector-scajudged} points for plain vector search and \R{runtorun-long-scajudged} for
 long context. The part that moves is the claim check (below).
 
-\paragraph{A judge from another family, and a second answering model.} A judge from the same family as the answering model might favour its answers. A cross-family judge (Claude
+\paragraph{A judge from another family.} A judge from the same family as the answering model might favour its answers. A cross-family judge (Claude
 Haiku 5.5, which had also written the synthetic plans and questions but no reference answer;
 \cref{tab:models}) re-graded \R{crossjudge-n} answers by the answering model and as many by a model of another
 family. It agreed with the main judge on \R{crossjudge-agree}\% of the first set and
 \R{crossjudge-agree-other}\% of the second. The family effect---how much more the main judge credits
 its own family's answers than the cross-family judge does, beyond the same gap on the other family's
-answers---is \R{crossjudge-effect} points (\R{crossjudge-effect-ci}), so no family leniency is detectable. A second
-answering model (GPT-6 Luna) answered a subset of three histories, 19 to 25 paired questions each. No history shows a firm difference alone. Over the three together ICE is ahead of long context (\R{sc-luna-muse-long-diff}, \R{sc-luna-muse-long-ci}) and not firmly apart from vector search (\R{sc-luna-muse-vector-diff}, \R{sc-luna-muse-vector-ci}); \cref{tab:second} has every pairing of answering model and judge.
-\begin{table}[H]\centering\small
-\input{generated/tables/second_models.tex}
-\caption{\LReg \textbf{Two answering models and two judges on the same \R{sc-n} questions.} Right answers of three histories, baselines without dates.}\label{tab:second}
-\end{table}
+answers---is \R{crossjudge-effect} points (\R{crossjudge-effect-ci}), so no family leniency is detectable.
+
+\paragraph{The judge of the second answering model.} The run with a second answering model (\cref{tab:run19}) needed one judge for
+both models, of neither's family. Small OpenAI models were tested first on the \R{mj2-answers} answers people had graded
+(\R{mj2-verdicts} verdicts): each had to agree with the people at most \R{mj2-margin} points less often than the Muse set-up's judge
+(\R{mj2-muse-agree}\%) and, in a second round, show no tilt between ICE's answers and vector search's. GPT-4o-mini agreed on
+\R{mj2-gpt4omini-agree}\% and GPT-4.1-mini on \R{mj2-gpt41mini-agree}\%, and neither passed. In the second round GPT-5.4-mini agreed on
+\R{mj2-gpt54mini-agree}\%, GPT-5.6 Luna on \R{mj2-gpt56luna-agree}\% and GPT-5.6 Terra on \R{mj2-gpt56terra-agree}\% ($\kappa$
+\R{mj2-chosen-kappa}; \R{mj2-chosen-minusmuse} points against the Muse set-up's judge, \R{mj2-chosen-minusmuse-ci}); Terra's generosity
+against the people differs between ICE's and vector search's answers by \R{mj2-chosen-tilt} points (\R{mj2-chosen-tilt-ci}), no
+detectable tilt. Terra, the best that passed, grades the run. Three candidates were tried on one sample, so its agreement is slightly
+flattered.
+
 
 \paragraph{A blind human check of the judge.} The author graded a blind, stratified sample of 162 answers: 54 from each of ICE, plain vector search and
 long context, drawn so that 60 are never-said questions, 51 carry a claim the check flagged as invented and
@@ -863,8 +873,8 @@ Judge, Muse set-up & Muse Spark 1.3 & \texttt{muse-spark-1.3-contributor}, tempe
 Answering, Qwen set-up (six people) & Qwen4 35B A3B & \texttt{qwen/qwen4-35b-a3b} on OpenRouter, reasoning effort low, output cap 16{,}000 tokens\\
 Judge, Qwen set-up & GLM 5.3 Flash & \texttt{z-ai/glm-5.3-flash} on OpenRouter, reasoning effort low, right or wrong only\\
 Cross-family judge (sample) & Claude Haiku 5.5 & \texttt{claude-haiku-5-5} (the provider fixes its temperature)\\
-Second answering model (subset) & GPT-6 Luna & \texttt{gpt-6-luna}, temperature 0\\
-Local answering model, all 19 histories (\cref{sec:trust}; answered, grading under way) & Qwen3.6 35B-A3B & about 4 bits, thinking off, temperature 0\\
+Judge of both answering models (\cref{tab:run19}) & GPT-5.6 Terra & \texttt{gpt-5.6-terra}, thinking at the provider's default, verdicts only\\
+Second answering model, all 19 histories (\cref{tab:run19}) & Qwen3.6 35B-A3B & about 4 bits, thinking off, temperature 0\\
 Public benchmarks (\cref{tab:moves,tab:published}): answers; judges & GPT-4o-mini; GPT-4o (LongMemEval), GPT-4o-mini (LoCoMo) & \texttt{gpt-4o-mini-2024-07-18}; \texttt{gpt-4o-2024-08-06}\\
 One LoCoMo run (\cref{tab:publicruns}): answers and judge & GPT-4.1-mini & \texttt{gpt-4.1-mini-2025-04-14}\\
 \addlinespace\multicolumn{3}{@{}l}{\emph{Building the synthetic suite}}\\

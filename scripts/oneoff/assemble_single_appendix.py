@@ -167,6 +167,38 @@ assert _n == 1, _n
 for _lab in ("tab:efperson", "fig:evpoints", "tab:rightfound", "tab:audit-stages", "tab:rivals-history"):
     t, _n = re.subn(r"\\begin\{(table|figure)\}(?:(?!\\begin\{(?:table|figure)\}).)*?\\label\{" + re.escape(_lab) + r"\}.*?\\end\{\1\}\n?", "", t, flags=re.S)
     assert _n == 1, (_lab, _n)
+# run 19 (revisions 41-43) replaces GPT-6 Luna's subset and its table (tab:second), 2026-12-21
+t, _n = re.subn(r" A second\nanswering model \(GPT-6 Luna\).*?\\label\{tab:second\}\n\\end\{table\}\n", lambda _m: "\n\n" + (
+    "\\paragraph{The judge of the second answering model.} The run with a second answering model (\\cref{tab:run19}) needed one judge for\n"
+    "both models, of neither's family. Small OpenAI models were tested first on the \\R{mj2-answers} answers people had graded\n"
+    "(\\R{mj2-verdicts} verdicts): each had to agree with the people at most \\R{mj2-margin} points less often than the Muse set-up's judge\n"
+    "(\\R{mj2-muse-agree}\\%) and, in a second round, show no tilt between ICE's answers and vector search's. GPT-4o-mini agreed on\n"
+    "\\R{mj2-gpt4omini-agree}\\% and GPT-4.1-mini on \\R{mj2-gpt41mini-agree}\\%, and neither passed. In the second round GPT-5.4-mini agreed on\n"
+    "\\R{mj2-gpt54mini-agree}\\%, GPT-5.6 Luna on \\R{mj2-gpt56luna-agree}\\% and GPT-5.6 Terra on \\R{mj2-gpt56terra-agree}\\% ($\\kappa$\n"
+    "\\R{mj2-chosen-kappa}; \\R{mj2-chosen-minusmuse} points against the Muse set-up's judge, \\R{mj2-chosen-minusmuse-ci}); Terra's generosity\n"
+    "against the people differs between ICE's and vector search's answers by \\R{mj2-chosen-tilt} points (\\R{mj2-chosen-tilt-ci}), no\n"
+    "detectable tilt. Terra, the best that passed, grades the run. Three candidates were tried on one sample, so its agreement is slightly\n"
+    "flattered.\n\n"), t, flags=re.S)
+assert _n == 1, _n
+for _a, _b in (
+    ("\\paragraph{A judge from another family, and a second answering model.}", "\\paragraph{A judge from another family.}"),
+    ("Second answering model (subset) & GPT-6 Luna & \\texttt{gpt-6-luna}, temperature 0\\\\\n", ""),
+    ("Local answering model, all 19 histories (\\cref{sec:trust}; answered, grading under way) & Qwen3.6 35B-A3B &",
+     "Second answering model, all 19 histories (\\cref{tab:run19}) & Qwen3.6 35B-A3B &"),
+    ("Cross-family judge (sample) & Claude Haiku 5.5 & \\texttt{claude-haiku-5-5} (the provider fixes its temperature)\\\\\n",
+     "Cross-family judge (sample) & Claude Haiku 5.5 & \\texttt{claude-haiku-5-5} (the provider fixes its temperature)\\\\\n"
+     "Judge of both answering models (\\cref{tab:run19}) & GPT-5.6 Terra & \\texttt{gpt-5.6-terra}, thinking at the provider's default, verdicts only\\\\\n"),
+):
+    assert t.count(_a) == 1, _a[:70]
+    t = t.replace(_a, _b)
+t, _n = re.subn(r"ICE and vector search without dates answered by a second local model \(Qwen3\.6 35B-A3B[^&]*& [^&]*& [^\\]*\\\\",
+    lambda _m: "The Muse answering model's answers on the six people under the second model's judge (\\cref{tab:run19}) & graded on the 13 older histories & the six people's grades\\\\", t)
+assert _n == 1, _n
+t, _n = re.subn(r"(\n40 & 16~Dec & [^\n]*\\\\\n)", lambda m: m.group(1) + (
+    "41 & 16~Dec & before any of its grades: a second answering model (Qwen3.6 35B-A3B, on a laptop) on every history, it and the Muse answering model graded by one outside judge (\\cref{tab:run19})\\\\\n"
+    "42 & 16~Dec & after the first judge test failed and before any grade of the run: a second round of judge candidates, with a rule against a tilt between systems (\\cref{app:grading})\\\\\n"
+    "43 & 17~Dec & before any vector answer of the run was graded: no new local answers, so the second model's vector search is the one without dates, and every comparison is read also without questions about time\\\\\n"), t)
+assert _n == 1, _n
 
 JARGON = [(r'\\begin\{table\}\[t\]', r'\\begin{table}[tbp]'), (r'\\begin\{figure\}\[t\]', r'\\begin{figure}[tbp]'), ('sealed by hash until the final run', 'sealed by hash until the pre-registered run'), ('Judge of record &', 'Judge &'), ("the deferred set-up's", "the Qwen set-up's"), ("The deferred set-up's", "The Qwen set-up's"), ('in the deferred set-up', 'in the Qwen set-up'), ('under the deferred set-up', 'under the Qwen set-up'), ('the deferred set-up', 'the Qwen set-up'), ('The deferred set-up', 'The Qwen set-up'), ('deferred set-up', 'Qwen set-up'), ("FINAL's set-up", 'the Muse set-up'), ('FINAL set-up', 'Muse set-up'), ("under FINAL's \\(", "under the Muse set-up's ("), ("for FINAL's judge", "for the Muse set-up's judge"), ("FINAL's answers", "the Muse set-up's answers"), ("FINAL's histories", "the Muse set-up's histories"), ("the numbers here are FINAL's", "the numbers here are the Muse set-up's"), ('FINAL has one answering model', 'The Muse set-up has one answering model'), ("These numbers are never set beside FINAL's", "These numbers are never set beside the Muse set-up's"), ("judged in FINAL's set-up too", 'judged in the Muse set-up too'), ('the judge of record', 'the main judge'), ('judge of record', 'main judge'), ('answering model of record', 'answering model'), ("the model of record's", "the Muse answering model's"), ('the model of record', 'the Muse answering model'), ('the registered run', 'the pre-registered run'), ('The registered run', 'The pre-registered run'), ('before the final run', 'before the pre-registered run'), ('in the final run', 'in the pre-registered run'), ('of the registered run', 'of the pre-registered run')]
 import re as _re

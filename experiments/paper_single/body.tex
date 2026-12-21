@@ -413,9 +413,9 @@ Every check is in \cref{app:trust,app:grading}. \textbf{The judge, against peopl
 on ICE it errs against it (stricter \R{ha-ice-withheld} times, looser \R{ha-ice-gave}). On the author's histories it is too strict
 (\R{ha-priv-pct}\%, never erring the other way), so those scores are conservative. Mem0, A-Mem and Zep report no check of their judge
 against people. The Qwen set-up's judge was chosen on the same verdicts before it graded anything (\R{mj-glm-agree}\%, within the margin
-set in advance). \textbf{Other answering models}: ICE's lead over vector search on the six people is \R{dq-replication-icevectorqwen4glm-diff}
-points under the Qwen set-up and \R{dq-replication-icevectormusemuse-diff} under the Muse set-up.
-%RUN19: the second answering model on all 19 histories, judged by one judge for both, goes here as one table when its grading is done.
+set in advance). \textbf{Other answering models}: with a second answering model on every history (Qwen3.6, on a laptop)
+and one outside judge for both, ICE leads on all eleven real histories (\R{s19-real-q-diff}, \R{s19-real-q-ci}), level on the synthetic
+(\R{s19-syn-q-diff}), and that judge finds ICE's lead in the Muse set-up's answers no smaller than the set-up's own (\cref{tab:run19}).
 \textbf{What did not hold.} A registered stricter score that also rejects invented details failed its human check and appears only as a
 range. Known faults in our own questions change no comparison. ICE won two of its four registered accuracy tests; once the baselines showed
 dates, the win against long context on the synthetic suite was gone (\R{es-syn-long-dated-q}, \R{es-syn-long-dated-q-ci}) and the win
@@ -446,8 +446,7 @@ counted with no answering model, judge or person. The six public histories were 
 pre-registered results were opened, to test whether ICE's lead on the author's histories was the author's home field, by a rule
 fixed before any memory read them; randomly drawn users were not tested, and whether the
 hosted models saw WildChat in training we cannot know. The eleven real histories come from seven people, so per-person results are wide.
-Most results use one answering model and one judge, of one family; the Qwen set-up repeats the six people and gives the same
-verdict on \R{dq-replication-ice-sameverdict}\% of ICE's answers and \R{dq-replication-vectorsearch-sameverdict}\% of vector search's.
+Most results use one answering model and one judge, of one family; a second of each repeats the main comparison (\cref{sec:trust}).
 ICE's parts were answered on one test, the six people at 2K, and on S9, in a fixed order and with one reranker; elsewhere we report the
 evidence that reached the prompt. Mem0, A-Mem and Graphiti ran with ICE's writer, their own smaller embedders and their top ten results
 (\cref{sec:memories}), so their scores are not their papers'. A stronger embedder could change what they return, not what a returned
