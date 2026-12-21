@@ -106,6 +106,11 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
   (each past the 256K-token window) and to hold one project that keeps changing. Measure before writing it: the share of
   WildChat users whose history is that long (from `logs/real-people/` with the build's own token count), so the sentence
   carries a real number, not a guess.
+  **More human verdicts, to do (maintainer, 2026-12-22; nothing built yet):** today 327 human verdicts on 220 answers
+  back the judge and the author gave two thirds of them, so about 110 answers were judged by the author alone (exact
+  list: `experiments/final/results/HUMAN_ALL.json`). The second grader judges those, blind, the same way as before, so
+  every answer has two independent verdicts; no model call. *Maybe:* a third person judges the same answers blind,
+  giving a majority verdict and an agreement figure that does not involve the author. Then `generate_numbers.py`, build.
   Every number through `\R{key}`; `check_numbers.py` must pass. *Example:* "Code, synthetic suite and harness:
   github.com/Deepnar/ice" becomes the LSREP repo's link, with the Hugging Face collection beside it.
 - [ ] <a id="r6"></a>**R6 An interactive website for the paper, ICE and LSREP (maintainer, 2026-12-21)** — every
