@@ -115,7 +115,7 @@ FIXES = [
  ("& \\R{p20-complete} of \\R{p20-prompts} answers & grades (one history done: no firm difference)",
   "& \\R{p20-complete} of \\R{p20-prompts} answers & grades, under way with one judge for both models"),
  ("\\caption{\\textbf{Planned, started and not finished.} What was registered about ICE itself is in the companion paper: BEAM, and the test of its parts on S9 with the added sentence in its prompt. BLEU-1 is in \\cref{sec:moves}.}",
-  "\\caption{\\textbf{Planned, started and not finished.} What was registered about ICE itself: BEAM (\\cref{app:public}) and the parts test on S9 (\\cref{sec:s9}).}"),
+  "\\caption{\\textbf{Planned, started and not finished,} listed so that none drops out unseen. What was registered about ICE itself: BEAM (\\cref{app:public}) and the parts test on S9 (\\cref{sec:s9}).}"),
  ("are in the companion paper~\\citep{sonar2026answerkey}, which is their home.", "are in \\cref{sec:why}."),
  ("on the author's suite~\\citep{sonar2026ice}. This is why", "on the author's suite (\\cref{app:local}). This is why"),
  ("The head was trained on \\R{cl-rows} prompts: public chat logs (WildChat, ShareGPT, LMSYS), the\nauthor's own chats (\\R{cl-own}), and synthetic and hand-written prompts.",

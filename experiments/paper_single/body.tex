@@ -145,16 +145,17 @@ retrievers run in parallel (BM25 over exchanges, dense retrieval over exchanges 
 reciprocal rank fusion picks 256 candidates; a cross-encoder reranker orders them; and pieces enter the prompt in that order, each with its
 date, until the memory budget is full: three quarters of the answering model's window, or a fixed 2,000 tokens (\emph{2K}). Every part has a
 switch (\cref{tab:partsmap}). The versions we compare are \emph{whole ICE} (every part on in the pre-registered run), \emph{meaning search}
-(dense retrieval over exchanges), reranked or not, and the \emph{small version}: meaning and keyword search, fused and reranked.
-\Cref{app:icemain} describes every step and \cref{app:ice} gives the settings.
+(dense retrieval over exchanges), reranked or not, and the \emph{small version}: meaning and keyword search, fused and reranked
+(every step: \cref{app:icemain}; settings: \cref{app:ice}).
 
 \paragraph{The other memories.} All answer through the same answering model and prompt, with the recent turns in every prompt.
 \emph{Plain vector search} stores every message, the user's and the assistant's apart, and returns those most similar to the question, with
 ICE's embedding model and up to ICE's budget; it prints each message's date unless a table says otherwise. \emph{Long context} reads the
 newest 256K tokens of the history. \emph{Mem0}~\citep{chhikara2025mem0}, \emph{A-Mem}~\citep{xu2025amem} and
-\emph{Graphiti}~\citep{rasmussen2025zep}, the open-source engine behind Zep, write and search their own stores. All three write with
-ICE's writer, Gemma~4 E4B, not the larger models of their papers, and search with their own default embedders (nomic-embed-text;
-all-MiniLM-L6-v2 for A-Mem), which are smaller than ICE's, returning their top ten results (\cref{app:models,app:systems}). \emph{No memory} gives the recent turns alone: the floor every memory must clear.
+\emph{Graphiti}~\citep{rasmussen2025zep}, the open-source engine behind Zep, write and search their own stores. Each runs in its documented
+local set-up, so that it is tested as it ships: its own embedder (nomic-embed-text; all-MiniLM-L6-v2 for A-Mem; both smaller than ICE's)
+and its top ten results. Only the writer is held constant: ICE's, Gemma~4 E4B, not the larger models of their papers
+(\cref{app:models,app:systems}). \emph{No memory} gives the recent turns alone: the floor every memory must clear.
 
 \section{LSREP: the test, and how it is graded}\label{sec:lsrep}
 LSREP (Longitudinal State-Replay Evaluation Protocol) was introduced on the histories of one person~\citep{sonar2026lsrep}. Here it runs
@@ -197,7 +198,8 @@ anything (\cref{sec:trust}). The judge sees the question, the answer, the key an
 \paragraph{Statistics.} Every interval is a 95\% bootstrap over question families (all asks of one question, resampled whole); differences
 are paired, tested with McNemar's exact test~\citep{mcnemar1947}, and called \emph{firm} when their interval excludes zero. Each table is
 marked \LReg\ pre-registered, \LSpec\ pre-specified (decided before its own data were seen) or \LExp\ exploratory. The author built ICE and
-LSREP, chose the six people and gave two thirds of the human verdicts. The full protocol: \cref{app:lsrepmain,app:lsrep}.
+LSREP, chose the six people and gave two thirds of the human verdicts. Every change to the plan after its freeze, dated, and every
+planned run not finished are listed (\cref{tab:revisions,tab:notrun}); the full protocol is in \cref{app:lsrepmain,app:lsrep}.
 
 \section{Who wins depends on the test}\label{sec:who}
 We start with the coarsest comparison, ICE against the simplest memory, on every test, and widen it step by step: more memories, the same
@@ -433,37 +435,37 @@ were not shown to earn their place: none changed answers firmly (a step had to m
 points to be detected), and all of them together add \Ps{smalleverythingsmallversionmeaningkeywordsreranker}
 \Psc{smalleverythingsmallversionmeaningkeywordsreranker} at 2K. The fetch decision did harm we could see: it gave no memory to
 \R{mdm-s6}\% of S6's questions that needed it (\cref{fig:guacamole}), and always fetching makes replies worse where none is needed.
-\textbf{How to test a memory} (\cref{tab:recs}): ask about the assistant's words too, use real conversations beside synthetic ones, ask again
-as the history grows, count an outdated answer as one, show whether the text arrived and still holds the answer, give the baseline dates,
-change one thing at a time, include things never said and prompts that need no memory, and check the judge against people. The first
-would have changed this paper's verdict most.
+\textbf{How to test a memory} (\cref{tab:recs}): above all, ask about the assistant's words too, which alone would have changed this
+paper's verdict; then use real conversations beside synthetic ones, ask again as a history grows, give the baseline dates, and check the
+judge against people.
 
 \section{Limitations}\label{sec:limits}
-The author built ICE and LSREP and gave most human verdicts (\cref{sec:lsrep}). The six public histories were chosen by hand after the
-pre-registered results were opened, to test whether ICE's lead on the author's histories was the author's home field; they were
-matched to the kinds of the author's histories by a rule fixed before any memory read them, but randomly drawn users were not tested, and whether the
+The author built ICE and LSREP and gave two thirds of the human verdicts (\cref{sec:lsrep}); the second grader agreed with the
+author on \R{ha-between-same} of \R{ha-between-n} answers, the judge's errors on ICE ran against it, and the flip of \cref{sec:verdicts} is
+counted with no answering model, judge or person. The six public histories were chosen by hand after the
+pre-registered results were opened, to test whether ICE's lead on the author's histories was the author's home field, by a rule
+fixed before any memory read them; randomly drawn users were not tested, and whether the
 hosted models saw WildChat in training we cannot know. The eleven real histories come from seven people, so per-person results are wide.
-Most results use one answering model and one judge, of one family, whose low price ended during the study; the Qwen set-up repeats the six people and gives the same
+Most results use one answering model and one judge, of one family; the Qwen set-up repeats the six people and gives the same
 verdict on \R{dq-replication-ice-sameverdict}\% of ICE's answers and \R{dq-replication-vectorsearch-sameverdict}\% of vector search's.
 ICE's parts were answered on one test, the six people at 2K, and on S9, in a fixed order and with one reranker; elsewhere we report the
-evidence that reached the prompt. Mem0, A-Mem and Graphiti ran with ICE's writer, their default embedders and their top ten results
-(\cref{sec:memories}), so their scores are not their papers'. The answering prompt is ICE's own and explains its date labels to every
-system. S9 holds more than a quarter of the synthetic questions and plants what ICE's parts need. ICE's classifier was trained on
-\R{cl-rows} prompts, \R{cl-own} of them from the author's own chats, which include \R{cl-hit} of the \R{cl-turns} user turns of the
-author's histories we could compare; retrained without them, the decision to fetch changes on at most five of \R{cl-retrieve} questions and
-the intent tags on \R{cl-q-without-intent} (\R{cl-q-noise-intent} from retraining alone), which was not followed to the answers
-(\cref{app:ice}). None of the six people's \R{cl6-turns} user turns is in its data. Keys cite one place for a fact that may be said in
+evidence that reached the prompt. Mem0, A-Mem and Graphiti ran with ICE's writer, their own smaller embedders and their top ten results
+(\cref{sec:memories}), so their scores are not their papers'. A stronger embedder could change what they return, not what a returned
+statement holds: on the six people Mem0 returns a record of every cited turn for \Au{sixpeople}{mem0}{returned}\% of questions, and the
+key's quoted words for \Au{sixpeople}{mem0}{kept}\% (\cref{tab:audit}). The answering prompt is ICE's own and explains its date labels to every
+system. S9 holds more than a quarter of the synthetic questions and plants what ICE's parts need. ICE's classifier was trained partly
+on the author's own chats, which include most user turns of the author's histories; retrained without them, the decision to fetch
+changes on at most five of \R{cl-retrieve} questions (\cref{app:ice}). None of the six people's turns is in its data. Keys cite one place for a fact that may be said in
 several. The chats span weeks and the author's dates are declared, so fading, built for months, is barely exercised. Each memory ran once on each history; S1, replayed from
 scratch, moved by \R{runtorun-ice-acc} points for ICE and \R{runtorun-vector-acc} for vector search.
 
-Not done: more WildChat users drawn at random, the memory systems with a larger writer and deeper retrieval, LongMemEval's other 400
+Not done: a check for invented details that people confirm, more WildChat users drawn at random, the memory systems with a larger writer and deeper retrieval, LongMemEval's other 400
 questions, and the memory systems and 2K runs at the four points of the 13 older histories (built, not answered; every prompt is saved).
 
 \section{Conclusion}\label{sec:conclusion}
 Take two memories and change nothing in them. With the same 2K of memory, the gap between them is \RA{lmeb-2k-diff} points one way on one
-test and \RA{s2-priv-dated-diff} the other way on another. Those tests differ in everything around the memory, yet with no model at all,
-counting only the evidence a 2K memory holds, the sign flips the same way: \R{plm-real2kplainminuswhole-neg} points of evidence found on LongMemEval,
-\R{plc-tenconversations-real2kplainminuswhole-neg} on LoCoMo, \R{prs-sixpeople-real2kplainminuswhole-neg} on six people's conversations.
+test and \RA{s2-priv-dated-diff} the other way on another, and counted with no model at all, as the evidence a 2K memory holds, the
+sign flips the same way (\cref{sec:verdicts}).
 Each test tells a true story about the same memory, and the stories conflict. What decides between them is mostly whose words a question
 asks about, how far back the answer lies, and what the baseline was shown.
 
@@ -474,9 +476,7 @@ ICE adds \Ps{iceasshippedsmallversionmeaningkeywordsreranker} \Psc{iceasshippeds
 a single score leaves out matters most for what memory is for: whether the text was never found, found and not kept, or read and misread. A
 long history is a palimpsest, and a test that asks once, with one key, cannot see which layer was read. One that asks again, cites its
 turns and keeps its prompts can. So the answer to the title is both, and in a known way: the benchmark decides which architecture wins, and
-it can be built to show why. Two checks remain to be made on every history: a second answering model, and a check for invented details
-that people confirm. And one unit may join two findings here, that exact words matter and that small pieces fit: a sentence searched on its
-own and returned with its exchange (sentence-window retrieval). We have not tested it.
+it can be built to show why.
 
 \section*{Ethics}
 The six people's conversations were published by their collectors under an open licence, with consent given when the chats were
