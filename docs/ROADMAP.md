@@ -46,7 +46,7 @@ Earlier position blocks, verbatim: [outdated/roadmap_top_history_2026-12-21.md](
 the split). This is the one list of next work for the
 public repo; venue, submission and outreach plans are kept outside it. Live notes of the session in hand: `docs/SESSION.md`.
 
-- [ ] <a id="r0"></a>**R0 When arXiv announces the paper** — its arXiv number goes into the README (badge and the
+- [ ] <a id="r0"></a>**R0 When arXiv announces the paper** — its arXiv number goes into the README (the Papers section and the
   `sonar2026rashomon` BibTeX: `eprint`, `archivePrefix`, `primaryClass`, `url`), `CITATION.cff`, the `rashomon-v1`
   release notes and the GitHub About box. *The About link, decided 2026-12-21:* the Hugging Face collection now
   (set that day, with a new description naming ICE, LSREP and both papers), the paper's arXiv page once it is

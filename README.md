@@ -3,21 +3,42 @@
 # ICE — Infinite Context Engine
 
 **A local-first memory layer for conversational AI, and the test bench used to study what such a memory needs.**
-
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/)
-[![Status: research](https://img.shields.io/badge/status-research%20project-orange.svg)](#status)
-[![arXiv](https://img.shields.io/badge/arXiv-2609.16730-b31b1b.svg)](https://arxiv.org/abs/2609.16730)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21759702.svg)](https://doi.org/10.5281/zenodo.21759702)
 </div>
 
 ICE sits between a chat client and any OpenAI-compatible model and gives the model a memory of
 everything it has discussed, on your own hardware.
 
+### ICE: what happens to one message
+
+```mermaid
+flowchart LR
+    C["Chat client"] --> P["ICE proxy"]
+    P --> K{"Classifier:<br/>is memory needed?"}
+    K -- no --> M
+    K -- yes --> S["Four searches in parallel<br/>keywords · meaning · facts · archive"]
+    S --> F["Fuse (RRF), rerank,<br/>pack into a token budget, dated"]
+    F --> M["Your model<br/>(Ollama or vLLM)"]
+    M --> A["Answer, streamed back"]
+    A -. after the answer .-> B["Background: store the exchange verbatim,<br/>write quoted, checked facts,<br/>scheduled tidying"]
+    B --> DB[("PostgreSQL + pgvector")]
+    DB --> S
 ```
-client  ──▶  ICE proxy  ──▶  local model (Ollama, or vLLM)
-               │
-               └── PostgreSQL + pgvector
+
+### LSREP: how a memory is tested
+
+LSREP, the test both papers use, replays a conversation through any memory and asks each question again as the
+history grows.
+
+```mermaid
+flowchart LR
+    H["A long history<br/>(synthetic from a plan,<br/>or a real person's chats)"] --> R["Replay it turn by turn<br/>into the memory under test"]
+    R --> CP["At each checkpoint:<br/>freeze the store"]
+    CP --> Q["Ask the questions due here,<br/>and every question again at<br/>25 · 50 · 75 · 100% of the history"]
+    Q --> SEL["The memory fills the prompt"]
+    SEL --> ANS["A model answers"]
+    ANS --> J["A judge grades against the key<br/>valid at this checkpoint<br/>(keys change when a fact does)"]
+    SEL -. no model, no judge .-> E["Evidence found:<br/>did the cited turns<br/>reach the prompt?"]
+    CP --> R
 ```
 
 ## Papers
@@ -49,25 +70,25 @@ bootstrap over question families.</sub>
 **LSREP needs no judge to see the flip.** Counting only whether the turns an answer needs reached the prompt (2K
 memory, no answering model): vector search is 25.1 points ahead on LongMemEval, ICE 26.9 points ahead on the six people.
 
-- 📄 Paper — arXiv link to follow; [PDF and the v3 classifier](https://github.com/Deepnar/ice/releases/tag/rashomon-v1) in release `rashomon-v1`
-- 🏷 Evaluated system — git tag `v3-z3-freeze`
-- 📊 Every number in the paper — [`ALL_RESULTS.md`](experiments/final/results/ALL_RESULTS.md), generated from the run files
-- 🤗 On Hugging Face ([collection](https://huggingface.co/collections/Deepnar/rashomon-recall-ice-v3-6b294cbd63ed64dff03b193d)):
+- **Paper:** arXiv link to follow; [PDF and the v3 classifier](https://github.com/Deepnar/ice/releases/tag/rashomon-v1) in release `rashomon-v1`
+- **Evaluated system:** git tag `v3-z3-freeze`
+- **Every number in the paper:** [`ALL_RESULTS.md`](experiments/final/results/ALL_RESULTS.md), generated from the run files
+- **On Hugging Face** ([collection](https://huggingface.co/collections/Deepnar/rashomon-recall-ice-v3-6b294cbd63ed64dff03b193d)):
   the test's histories, questions and keys ([`lsrep`](https://huggingface.co/datasets/Deepnar/lsrep)), every saved
   prompt, answer and grade ([`rashomon-recall-runs`](https://huggingface.co/datasets/Deepnar/rashomon-recall-runs)),
   and the v3 classifier ([`ice-v3-classifier`](https://huggingface.co/Deepnar/ice-v3-classifier))
-- 🧾 Pre-registration and its dated revisions — [`FINAL_PREREGISTRATION.md`](docs/specs/FINAL_PREREGISTRATION.md)
-- ✍️ Paper source — [`experiments/paper_single/`](experiments/paper_single/); every number is typeset from the results file
+- **Pre-registration and its dated revisions:** [`FINAL_PREREGISTRATION.md`](docs/specs/FINAL_PREREGISTRATION.md)
+- **Paper source:** [`experiments/paper_single/`](experiments/paper_single/); every number is typeset from the results file
 
 ### LSREP: A Longitudinal State-Replay Protocol for Evaluating Conversational Memory (2026, ICE v2)
 
 Introduces LSREP: replay a conversation through a memory and ask each question again as the history
 grows, against keys that change when a fact does. Evaluates the earlier ICE v2.
 
-- 📄 Paper — [arXiv:2609.16730](https://arxiv.org/abs/2609.16730) · [PDF copy](experiments/paper/ICE_paper_v2.pdf)
-- 🏷 Evaluated system — git tag `v2-paper-eval`
-- 🔍 [Fidelity audit](experiments/paper/notes/FIDELITY_AUDIT.md) · [artifacts](experiments/paper/ARTIFACTS.md) ·
-  🤗 [v2 models](https://huggingface.co/collections/Deepnar/ice-lsrep-reproducibility-6ac6210257541dd6f8594e14)
+- **Paper:** [arXiv:2609.16730](https://arxiv.org/abs/2609.16730) · [PDF copy](experiments/paper/ICE_paper_v2.pdf)
+- **Evaluated system:** git tag `v2-paper-eval`
+- **Checks:** [fidelity audit](experiments/paper/notes/FIDELITY_AUDIT.md) · [artifacts](experiments/paper/ARTIFACTS.md) ·
+  [v2 models](https://huggingface.co/collections/Deepnar/ice-lsrep-reproducibility-6ac6210257541dd6f8594e14)
 
 The two papers describe different versions; their numbers are not comparable.
 
