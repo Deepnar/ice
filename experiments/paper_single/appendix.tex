@@ -510,7 +510,7 @@ The whole systems on LSREP; the comparisons by history, window, kind of question
 \section{The public benchmarks in full}\label{app:public}
 \input{others_parts}
 \subsection{Every published score we found}
-We collected these in December 2026 from the papers named in the column heads, each read at its source. A cell is what that paper prints, whether it ran the system itself or copied an earlier paper's value. Prompts, judges and memory sizes differ between columns, and only numbers in one column were meant to be compared. The best of each column is bold, in \cref{tab:pubstrong,tab:pubbeam} the best of each block.
+We collected these in December 2026 from the papers named in the column heads, each read at its source. A cell is what that paper prints, whether it ran the system itself or copied an earlier paper's value. Prompts, judges and memory sizes differ between columns, and only numbers in one column were meant to be compared. The best of each column is bold; in \cref{tab:pubstrong,tab:pubbeam}, the best of each block.
 
 \begin{table}[H]\centering\footnotesize
 \Fit{\input{generated/tables/pub_locomo_j.tex}}
@@ -1029,8 +1029,8 @@ Return only JSON: {"better": "A|B|tie", "reason": "..."}
 
 \clearpage
 \section{Terms}\label{app:terms}
-\begin{table}[p]\centering\footnotesize
-\adjustbox{max totalheight=\dimexpr\textheight-4\baselineskip\relax, max width=\linewidth}{\input{terms_single.tex}}
+\begin{table}[H]\centering\footnotesize
+\adjustbox{max totalheight=\dimexpr\textheight-9\baselineskip\relax, max width=\linewidth}{\input{terms_single.tex}}
 \caption{Terms used in the tables and the released files. The histories are in
 \cref{tab:histories} and the measures in \cref{tab:measures}.}
 \end{table}

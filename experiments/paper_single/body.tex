@@ -154,7 +154,7 @@ ICE's embedding model and up to ICE's budget; it prints each message's date unle
 newest 256K tokens of the history. \emph{Mem0}~\citep{chhikara2025mem0}, \emph{A-Mem}~\citep{xu2025amem} and
 \emph{Graphiti}~\citep{rasmussen2025zep}, the open-source engine behind Zep, write and search their own stores. All three write with
 ICE's writer, Gemma~4 E4B, not the larger models of their papers, and search with their own default embedders (nomic-embed-text;
-all-MiniLM-L6-v2 for A-Mem), which are smaller than ICE's, returning their top ten results (\cref{app:public,app:systems}). \emph{No memory} gives the recent turns alone: the floor every memory must clear.
+all-MiniLM-L6-v2 for A-Mem), which are smaller than ICE's, returning their top ten results (\cref{app:models,app:systems}). \emph{No memory} gives the recent turns alone: the floor every memory must clear.
 
 \section{LSREP: the test, and how it is graded}\label{sec:lsrep}
 LSREP (Longitudinal State-Replay Evaluation Protocol) was introduced on the histories of one person~\citep{sonar2026lsrep}. Here it runs
@@ -362,7 +362,7 @@ Small + everything & \Pk{smalleverything} & \Pkc{smalleverything} & & \Ps{smalle
 \OursRow ICE as shipped & \Pk{iceasshipped} & \Pkc{iceasshipped} & vs small & \Ps{iceasshippedsmallversionmeaningkeywordsreranker} \Psc{iceasshippedsmallversionmeaningkeywordsreranker}\\\bottomrule
 \end{tabular}}
 \caption{\textbf{ICE built up from one search, answered at a 2K budget} (six people, \R{dq-parts2k-iceasshipped-correct-n} questions at
-the last point; Qwen set-up) \LSpec. The first two rows are plain vector search's own 2K prompts, the second with its 100 nearest messages put in the reranker's order. Change: paired, against the row the step starts from. $^a$~Prompt identical to the small version on
+the last point; Qwen set-up) \LSpec. The first two rows are plain vector search's own 2K prompts, the second with its 100 nearest messages put in the reranker's order. Change: paired, against the row the step starts from; each \emph{Small +} row, and ICE as shipped, against the small version. $^a$~Prompt identical to the small version on
 \R{dq-parts2ksteps-smallfetchdecisionsmallversionmeaningkeywordsreranker-sameprompt} and
 \R{dq-parts2ksteps-smalltimesearchsmallversionmeaningkeywordsreranker-sameprompt} of the \R{dq-parts2ksteps-meaningsearchrerankedmeaningsearchnotreranked-n} questions both versions were graded on. \emph{Everything}: every part ICE ships, without fading.}\label{tab:parts2k}
 \end{table}
@@ -386,8 +386,8 @@ questions that name a date, changes two.
 six people and ahead on LongMemEval, and without the reranker a second search finds more and ranks it worse (\cref{sec:found-parts}). On S9,
 the pre-registered parts test, taking the reranker out cost \RA{pa-loorerank-diff} points, but mostly because the fetch decision's rescue
 lost its score; with memory always fetched the reranker's order is worth \R{dq-s9-all-diff} (\R{dq-s9-all-ci}) there (\cref{sec:s9}).
-Searched by meaning, whole exchanges find fewer cited turns than single messages, and reranked they find more (\cref{sec:unit}); answered,
-the two units are level once reranked. In development no part beyond keyword search and the reranker earned its place (\cref{sec:dev}),
+Searched by meaning at ICE's own budget, whole exchanges find fewer cited turns than single messages; reranked, as many turns and far
+more of the quoted words (\cref{sec:unit}). At 2K reranked messages find slightly more (\cref{tab:unit2k}), and answered, the two are level. In development no part beyond keyword search and the reranker earned its place (\cref{sec:dev}),
 and papers that take their own memories apart find search and order carry the weight (\cref{sec:others}).
 
 \section{Home field}\label{sec:home}
@@ -492,6 +492,7 @@ confidential can be given access through a private repository, apart from WORLD,
 
 \clearpage
 \appendix
+\counterwithin{figure}{section}\counterwithin{table}{section}   % appendix floats read A.1, C.3, ...: a pointer says where it is
 \AiryRows
 \input{main_more}
 \input{appendix}

@@ -82,6 +82,10 @@ for a, b in (("; in the tests that happened once in some 4,900 reads.}", ".}"),
     t = t.replace(a, b)
 
 FIXES = [
+ ("The best of each column is bold, in \\cref{tab:pubstrong,tab:pubbeam} the best of each block.",
+  "The best of each column is bold; in \\cref{tab:pubstrong,tab:pubbeam}, the best of each block."),
+ ("\\begin{table}[p]\\centering\\footnotesize\n\\adjustbox{max totalheight=\\dimexpr\\textheight-4\\baselineskip\\relax",
+  "\\begin{table}[H]\\centering\\footnotesize\n\\adjustbox{max totalheight=\\dimexpr\\textheight-9\\baselineskip\\relax"),
  ("every system on the same ones. ACC (\\%) and mean prompt tokens, run in this study. \\ByMuse}",
   "every system on the same ones. ACC (\\%) and mean prompt tokens, run in this study; history by history: \\cref{tab:systems-history}. \\ByMuse}"),
  ("the median time ICE's background work takes for one exchange on one laptop GPU.}",
