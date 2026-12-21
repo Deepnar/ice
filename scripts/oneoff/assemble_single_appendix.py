@@ -82,10 +82,10 @@ for a, b in (("; in the tests that happened once in some 4,900 reads.}", ".}"),
     t = t.replace(a, b)
 
 FIXES = [
- ("For Mem0, A-Mem and Graphiti this is the only result on these histories (\\cref{sec:trust}).",
-  "Their answers, in the Qwen set-up: \\cref{tab:six,tab:sixperson}."),
- ("Every graded answer of each system; the memory systems were not graded on the six people. \\ByMuse}",
-  "Every graded answer of each system; in the Muse set-up the memory systems were not graded on the six people. \\ByMuse}"),
+ ("every system on the same ones. ACC (\\%) and mean prompt tokens, run in this study. \\ByMuse}",
+  "every system on the same ones. ACC (\\%) and mean prompt tokens, run in this study; history by history: \\cref{tab:systems-history}. \\ByMuse}"),
+ ("the median time ICE's background work takes for one exchange on one laptop GPU.}",
+  "the median time ICE's background work takes for one exchange on one laptop GPU. Early against late in a history: \\cref{tab:token-position}.}"),
  ("A rule allowed a weak history to be replaced before any answer; it was not used. ", ""),
  ("A seventh person was dropped because their 800K tokens covered three days.",
   "Each was matched to the kind and density of one of the author's histories (two invented worlds like FICTION and WORLD, two technical builds like PLANNING, a student's mixed project like PURCHASE, a company's analysis like SOFTWARE), and homework and one-off requests were left out. Before the choice was final, every message was compared in 48-character pieces with the classifier's training rows, LoCoMo, LongMemEval, BEAM, the synthetic suite and the author's histories; only error messages and stock phrases matched. A seventh person was dropped because their 800K tokens covered three days. Two spares were named in advance to replace a history whose changes or questions proved weak; neither was needed."),
@@ -148,6 +148,11 @@ t, _n = re.subn(r"\\begin\{table\}\[H\]\\centering\\footnotesize\\Fit\{\\input\{
 assert _n == 1, _n
 t, _n = re.subn(r" How much the answering model matters showed later:.*?shares one answering model(?: of record)?\.", "", t, flags=re.S)   # the local-model sentence
 assert _n == 1, _n
+# tables no text pointed to, judged low-value (2026-12-21): per-person evidence, the evidence-at-four-points figure,
+# right answers by evidence found, where a question stops (author's), ICE and undated vector at 2K by history
+for _lab in ("tab:efperson", "fig:evpoints", "tab:rightfound", "tab:audit-stages", "tab:rivals-history"):
+    t, _n = re.subn(r"\\begin\{(table|figure)\}(?:(?!\\begin\{(?:table|figure)\}).)*?\\label\{" + re.escape(_lab) + r"\}.*?\\end\{\1\}\n?", "", t, flags=re.S)
+    assert _n == 1, (_lab, _n)
 
 JARGON = [(r'\\begin\{table\}\[t\]', r'\\begin{table}[tbp]'), (r'\\begin\{figure\}\[t\]', r'\\begin{figure}[tbp]'), ('sealed by hash until the final run', 'sealed by hash until the pre-registered run'), ('Judge of record &', 'Judge &'), ("the deferred set-up's", "the Qwen set-up's"), ("The deferred set-up's", "The Qwen set-up's"), ('in the deferred set-up', 'in the Qwen set-up'), ('under the deferred set-up', 'under the Qwen set-up'), ('the deferred set-up', 'the Qwen set-up'), ('The deferred set-up', 'The Qwen set-up'), ('deferred set-up', 'Qwen set-up'), ("FINAL's set-up", 'the Muse set-up'), ('FINAL set-up', 'Muse set-up'), ("under FINAL's \\(", "under the Muse set-up's ("), ("for FINAL's judge", "for the Muse set-up's judge"), ("FINAL's answers", "the Muse set-up's answers"), ("FINAL's histories", "the Muse set-up's histories"), ("the numbers here are FINAL's", "the numbers here are the Muse set-up's"), ('FINAL has one answering model', 'The Muse set-up has one answering model'), ("These numbers are never set beside FINAL's", "These numbers are never set beside the Muse set-up's"), ("judged in FINAL's set-up too", 'judged in the Muse set-up too'), ('the judge of record', 'the main judge'), ('judge of record', 'main judge'), ('answering model of record', 'answering model'), ("the model of record's", "the Muse answering model's"), ('the model of record', 'the Muse answering model'), ('the registered run', 'the pre-registered run'), ('The registered run', 'The pre-registered run'), ('before the final run', 'before the pre-registered run'), ('in the final run', 'in the pre-registered run'), ('of the registered run', 'of the pre-registered run')]
 import re as _re

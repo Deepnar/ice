@@ -340,7 +340,7 @@ claim nothing from them, although ICE won two. A comparison beyond the window ha
 
 \begin{table}[H]\centering\small
 \Fit{\input{generated/tables/first_stage.tex}}
-\caption{\LReg, rows with dates \LSpec \textbf{The original questions on the 13 older histories} (\R{q-syn} synthetic, \R{q-priv} on the author's histories), every system on the same ones. ACC (\%) and mean prompt tokens, run in this study. \ByMuse}\label{tab:first}
+\caption{\LReg, rows with dates \LSpec \textbf{The original questions on the 13 older histories} (\R{q-syn} synthetic, \R{q-priv} on the author's histories), every system on the same ones. ACC (\%) and mean prompt tokens, run in this study; history by history: \cref{tab:systems-history}. \ByMuse}\label{tab:first}
 \end{table}
 \begin{table}[H]\centering\small
 \input{generated/tables/dates.tex}
@@ -452,10 +452,6 @@ A piece is one message for vector search (mean \R{pc-vector-mean} tokens), an ex
 \input{generated/tables/no_memory.tex}
 \caption{\LReg \textbf{Prompts that need no memory.} Small talk, general knowledge and self-contained tasks. \emph{Given memory}: prompts into which the system put memory all the same. \emph{Worse}, \emph{better}: the judge's verdict on the reply beside the reply given without memory, blind and in both orders; the rest were as good. Vector search and long context without dates. \ByMuse}\label{tab:nomemory}
 \end{table}
-\begin{table}[H]\centering\footnotesize
-\Fit{\input{generated/tables/evidence_by_person.tex}}
-\caption{\LExp \textbf{Evidence found on the six people, one by one (\%),} every system on the same questions. Their answers, in the Qwen set-up: \cref{tab:six,tab:sixperson}. \emph{Whole}: share of questions with every cited turn found. \emph{Top ten}: evidence found within the ten best pieces.}\label{tab:efperson}
-\end{table}
 {\footnotesize\begin{center}
 \input{generated/tables/full_by_type.tex}
 \captionof{table}{\LSpec \textbf{By kind of question.} ACC (\%). \ByMuse}\label{tab:bytype}
@@ -469,17 +465,9 @@ gives the help asked for. \emph{Consistent}: contradicts nothing known. \emph{Fi
 \Fit{\input{generated/tables/so_far.tex}}
 \caption{\LExp \textbf{By how much conversation had been read when the question was asked,} the same three systems. At one length the memory budget covers the same share of a real and of a synthetic history. Rows with fewer than ten questions are left out. \ByMuse}\label{tab:sofar}
 \end{table}
-\begin{figure}[H]\centering
-\input{generated/tables/fig_evidence_points.tex}
-\caption{\LExp \textbf{The same questions, asked again: evidence found,} with Mem0, A-Mem and Graphiti. The counterpart of \cref{fig:points} where answers were not graded: \R{ep-real-followed} real and \R{ep-syn-followed} synthetic questions of the first point, the same for every system. \Cref{tab:evpoints} gives every suite. No model answers or judges.}\label{fig:evpoints}
-\end{figure}
 \begin{table}[H]\centering\footnotesize
 \Fit{\input{generated/tables/evidence_points.tex}}
 \caption{\LExp \textbf{Evidence found (\%) at four points of the history, every system that retrieves,} on the same questions for all. No model answers or judges, so this covers Mem0, A-Mem and Graphiti at all four points, where most of their answers were never graded (\cref{sec:trust}).}\label{tab:evpoints}
-\end{table}
-\begin{table}[H]\centering\footnotesize
-\Fit{\input{generated/tables/right_when_found.tex}}
-\caption{\LExp \textbf{Right answers by how much of the evidence was found.} Every graded answer of each system; in the Muse set-up the memory systems were not graded on the six people. \ByMuse}\label{tab:rightfound}
 \end{table}
 \begin{table}[H]\centering\small
 \input{generated/tables/after_change_shared.tex}
@@ -683,17 +671,6 @@ Graphiti & \Au{synthetic}{graphiti}{written} & \Au{synthetic}{graphiti}{returned
 \caption{\LExp \textbf{\Cref{tab:audit} on every LSREP suite,} \% of questions, with a 95\% interval for \emph{returned} on the six people. \emph{Right}: ACC on the same questions, where answers were made. \ByMuse}\label{tab:audit-full}
 \end{table}
 
-\begin{table}[H]\centering\footnotesize
-\Fit{\begin{tabular}{@{}lrrrr@{}}\toprule
-System & written, not returned & returned, words not kept & words kept & right when words kept\\\midrule
-\OursRow ICE & \Au{theauthors}{ice}{stages-writtennotreturned} & \Au{theauthors}{ice}{stages-returnedwordsnotkept} & \Au{theauthors}{ice}{stages-wordskept} & \Au{theauthors}{ice}{rightbystage-wordskept}\\
-plain vector & \Au{theauthors}{vector}{stages-writtennotreturned} & \Au{theauthors}{vector}{stages-returnedwordsnotkept} & \Au{theauthors}{vector}{stages-wordskept} & \Au{theauthors}{vector}{rightbystage-wordskept}\\
-A-Mem & \Au{theauthors}{amem}{stages-writtennotreturned} & \Au{theauthors}{amem}{stages-returnedwordsnotkept} & \Au{theauthors}{amem}{stages-wordskept} & \Au{theauthors}{amem}{rightbystage-wordskept}\\
-Mem0 & \Au{theauthors}{mem0}{stages-writtennotreturned} & \Au{theauthors}{mem0}{stages-returnedwordsnotkept} & \Au{theauthors}{mem0}{stages-wordskept} & \\
-Graphiti & \Au{theauthors}{graphiti}{stages-writtennotreturned} & \Au{theauthors}{graphiti}{stages-returnedwordsnotkept} & \Au{theauthors}{graphiti}{stages-wordskept} & \\\bottomrule
-\end{tabular}}
-\caption{\LExp \textbf{Where a question stops, on the author's histories} (\% of questions), and the share answered right among those whose words were kept. Mem0 kept the words of too few questions, and Graphiti of none, for a share. \ByMuse}\label{tab:audit-stages}
-\end{table}
 
 \begin{table}[H]\centering\footnotesize
 \Fit{\begin{tabular}{@{}lrrrrrrr@{}}\toprule
@@ -722,12 +699,10 @@ Complexity has a price, paid in three places, and we report each where we measur
 
 \begin{table}[tbp]\centering\footnotesize
 \Fit{\input{generated/tables/app_costs.tex}}
-\caption{\LReg \textbf{Tokens and writing time.} Mean prompt tokens per answer, and the median time ICE's background work takes for one exchange on one laptop GPU.}\label{tab:costs}
+\caption{\LReg \textbf{Tokens and writing time.} Mean prompt tokens per answer, and the median time ICE's background work takes for one exchange on one laptop GPU. Early against late in a history: \cref{tab:token-position}.}\label{tab:costs}
 \end{table}
 \textbf{Time and model calls to write.} Every part that writes something calls a model. ICE's background work after a reply takes \R{write-s6} to \R{write-a} seconds in the median, depending on the history, and \R{write-ice2} for PLANNING, whose messages hold long pasted documents (\cref{tab:costs}). No reply waits for it. Plain vector search writes with one embedding and no model call; so does a memory that stores whole exchanges and reranks them. Of the parts in \cref{tab:partsmap}, facts, summaries, notes, procedures and maintenance call the background model; we found no answer that needed any of them (\cref{sec:dev}).
 
-\begin{table}[H]\centering\footnotesize\Fit{\input{generated/tables/app_cloud_2k.tex}}
-\caption{\LSpec \textbf{ICE and plain vector search at 2,000 tokens of memory and at ICE's budget,} ACC (\%) by history and by kind of question (groups of at least ten). Vector search \emph{without} dates here, which costs it most on questions about time; with dates only the totals of \cref{tab:little} were computed. Bold: the better of each pair. \ByMuse Histories: A = FICTION, SW = SOFTWARE, LAP = PURCHASE, ICE2 = PLANNING, B = WORLD.}\label{tab:rivals-history}\end{table}
 \begin{table}[H]\centering\footnotesize\Fit{\input{generated/tables/app_decision.tex}}
 \caption{\LReg \textbf{ICE's decision to fetch memory.} \emph{Misses}: questions that need memory and got none (\%, number of questions in brackets). Then, for prompts that need no memory: how often ICE fetched some, and how often its reply was judged worse or better than the reply without memory (\%, number of prompts in brackets). S1-repeat is S1 run a second time. Judge: Muse Spark 1.3, blind, in both orders.}\label{tab:decision}\end{table}
 \begin{table}[H]\centering\footnotesize\Fit{\input{generated/tables/app_token_position.tex}}
