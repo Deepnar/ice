@@ -129,7 +129,7 @@ FIXES = [
  ("The head was trained on \\R{cl-rows} prompts: public chat logs (WildChat, ShareGPT, LMSYS), the\nauthor's own chats (\\R{cl-own}), and synthetic and hand-written prompts.",
   "The head was trained on \\R{cl-rows} prompts: \\R{cl-public} from public chat logs (WildChat, ShareGPT, LMSYS), \\R{cl-own} from the\nauthor's own chats, and \\R{cl-made} synthetic and hand-written ones."),
  ("Retrained without every message of the test histories, it changes the decision to fetch memory on three to five of \\R{cl-retrieve} questions.",
-  "Retrained without every message of the test histories, it changes the decision to fetch memory on three to five of \\R{cl-retrieve} questions. The six people's text is not in it: none of their \\R{cl6-turns} user turns is among the \\R{cl6-rows} labelled rows (training, validation and test), and of their \\R{cl6-q} questions \\R{cl6-qhit}, of at most \\R{cl6-qhit-words} words, match a generic prompt from another source."),
+  "Retrained without every message of the test histories, it changes the decision to fetch memory on three to five of \\R{cl-retrieve} questions. The six people's text is not in it: none of their \\R{cl6-turns} user turns long enough to compare (the \\R{ds-six-turns} turns include short ones such as ``ok'') is among the \\R{cl6-rows} labelled rows (training, validation and test), and of their \\R{cl6-q} questions \\R{cl6-qhit}, of at most \\R{cl6-qhit-words} words, match a generic prompt from another source."),
  ("the companion system on LoCoMo", "ICE on LoCoMo"),
  ("{\\input{generated/terms.tex}}", "{\\input{terms_single.tex}}"),
  ("Vector search at a fixed 30,000 tokens; ICE and vector search at 2,000, on the added questions & every prompt built", "Vector search at a fixed 30,000 tokens & every prompt built"),
@@ -164,9 +164,31 @@ t, _n = re.subn(r" How much the answering model matters showed later:.*?shares o
 assert _n == 1, _n
 # tables no text pointed to, judged low-value (2026-12-21): per-person evidence, the evidence-at-four-points figure,
 # right answers by evidence found, where a question stops (author's), ICE and undated vector at 2K by history
-for _lab in ("tab:efperson", "fig:evpoints", "tab:rightfound", "tab:audit-stages", "tab:rivals-history"):
+# and two that repeat other tables (mentor review, 2026-12-21): tab:full (Table 1's LSREP rows and tab:gaps), tab:others
+for _lab in ("tab:efperson", "fig:evpoints", "tab:rightfound", "tab:audit-stages", "tab:rivals-history", "tab:full", "tab:others"):
     t, _n = re.subn(r"\\begin\{(table|figure)\}(?:(?!\\begin\{(?:table|figure)\}).)*?\\label\{" + re.escape(_lab) + r"\}.*?\\end\{\1\}\n?", "", t, flags=re.S)
     assert _n == 1, (_lab, _n)
+for _a, _b in (("against long context, \\cref{tab:full,tab:gaps})", "against long context, \\cref{tab:who,tab:gaps})"),
+               ("ACC on the questions of \\cref{tab:others}.", "ACC on the original questions of the 13 older histories (\\cref{tab:first}).")):
+    assert t.count(_a) == 1, _a[:60]
+    t = t.replace(_a, _b)
+# the shared writer and what it costs the memory systems (mentor review, item 17c), 2026-12-21
+_a = "\\section{The three memory systems, exactly as run}\\label{app:systems}\n"
+assert t.count(_a) == 1
+t = t.replace(_a, _a + (
+    "\\paragraph{What the shared writer costs them.} We held the writer constant (Gemma~4 E4B) to compare local-first memories at one model\n"
+    "size. That is not neutral: ICE stores each exchange verbatim and its facts were not shown to pay (\\cref{sec:parts}), so its results depend\n"
+    "little on the writer, while Mem0's and Graphiti's memory is what the writer extracts. One of the three systems' own papers tests small\n"
+    "writers: A-Mem runs LoCoMo with Llama~3.2 (1B and 3B) and Qwen2.5 (1.5B and 3B), smaller than Gemma~4 E4B, as both writer and answering\n"
+    "model, and ranks first against its baselines on LoCoMo F1 in its own set-up with all four~\\citep{xu2025amem}. On our runs Mem0 wrote a\n"
+    "record from every cited turn for \\Au{sixpeople}{mem0}{written}\\% of the six people's questions and Graphiti for\n"
+    "\\Au{sixpeople}{graphiti}{written}\\% (\\cref{tab:audit}), but kept the key's quoted words for \\Au{sixpeople}{mem0}{kept}\\% and\n"
+    "\\Au{sixpeople}{graphiti}{kept}\\%: for Mem0 the loss is in what extraction keeps, not in writing nothing. Graphiti skipped only\n"
+    "\\R{msr-graphiti-skipped} exchange (below), so its unwritten turns are extraction choices rather than failures. Our LoCoMo J for Mem0\n"
+    "(\\R{locomo-j-mem0}) and A-Mem (\\R{locomo-j-amem}) is above what papers that used GPT-4o-mini as the writer print, which we do not read as\n"
+    "Gemma matching GPT-4o-mini, because our answering and judging set-up lifts every score (\\cref{tab:moves}). Graphiti is the one system below\n"
+    "the numbers printed for it (\\R{locomo-j-graphiti}; \\cref{sec:moves}) despite that set-up; with a writer this small it may be weakened, and we\n"
+    "read its ranking as a lower bound.\n\n"))
 # run 19 (revisions 41-43) replaces GPT-6 Luna's subset and its table (tab:second), 2026-12-21
 t, _n = re.subn(r" A second\nanswering model \(GPT-6 Luna\).*?\\label\{tab:second\}\n\\end\{table\}\n", lambda _m: "\n\n" + (
     "\\paragraph{The judge of the second answering model.} The run with a second answering model (\\cref{tab:run19}) needed one judge for\n"

@@ -212,7 +212,7 @@ check later found residual faults, which \cref{sec:trust} reports with their eff
 assistants during sustained work: organic, not planted, with genuine revisions and reversals; the person is the author, who consents to their use here. The registration calls them the \emph{private} suite, and the saved files A, SW, LAP, ICE2 and B. FICTION and WORLD are
 two of the four histories of \citet{sonar2026lsrep}; the other three are new. WORLD was read during development to find faults; no parameter was tuned on it, and its
 evaluation questions were sealed by hash until the pre-registered run. The system under test, ICE, carries a classifier whose training
-prompts include \R{cl-hit} of the \R{cl-turns} user messages of these histories that are long enough to compare, word for word, and none of the \R{cl-q} questions and no-memory prompts written for them. Its labels are topic, intent and context tags, not answers. Retrained without every message of the test histories, it changes the decision to fetch memory on three to five of \R{cl-retrieve} questions. The six people's text is not in it: none of their \R{cl6-turns} user turns is among the \R{cl6-rows} labelled rows (training, validation and test), and of their \R{cl6-q} questions \R{cl6-qhit}, of at most \R{cl6-qhit-words} words, match a generic prompt from another source.
+prompts include \R{cl-hit} of the \R{cl-turns} user messages of these histories that are long enough to compare, word for word, and none of the \R{cl-q} questions and no-memory prompts written for them. Its labels are topic, intent and context tags, not answers. Retrained without every message of the test histories, it changes the decision to fetch memory on three to five of \R{cl-retrieve} questions. The six people's text is not in it: none of their \R{cl6-turns} user turns long enough to compare (the \R{ds-six-turns} turns include short ones such as ``ok'') is among the \R{cl6-rows} labelled rows (training, validation and test), and of their \R{cl6-q} questions \R{cl6-qhit}, of at most \R{cl6-qhit-words} words, match a generic prompt from another source.
 
 
 \paragraph{The six people.} Users of WildChat's 1M and 4.8M releases~\citep{zhao2024wildchat} (licence ODC-BY) were grouped by topic and read in date order, looking for a project that goes on and changes. Three automatic scores of change were tried first and dropped, because none of them
@@ -417,7 +417,7 @@ The plan and every revision of it, with the code that carried them out, are in t
 33 & 3~Dec & plain vector search and long context with the dates ICE's pieces carry (\cref{sec:moves})\\
 34 & 3~Dec & the synthetic never-said questions that ask for help, scored as everyday questions on saved replies\\
 35 & 3~Dec & the vector baselines under the official readers and judges of LongMemEval and LoCoMo, with and without dates\\
-36 & 3~Dec & an addition: six other real people's long conversations, every baseline dated, with two tests of their own (ICE against vector search and against long context, \cref{tab:full,tab:gaps})\\
+36 & 3~Dec & an addition: six other real people's long conversations, every baseline dated, with two tests of their own (ICE against vector search and against long context, \cref{tab:who,tab:gaps})\\
 37 & 3~Dec & withdrawn before any call: every saved answer of the Muse answering model under the official judges; GPT-4o-mini, the reader most papers report, leads instead\\
 38 & 4~Dec & an addition after the registered results: every question asked again at four points of each history (run for ICE, vector search and long context); a vector baseline with a fixed token budget (not finished, \cref{sec:trust})\\
 39 & 6~Dec & a question asked again is checked for whether its words now fit something newer\\
@@ -429,10 +429,6 @@ The plan and every revision of it, with the code that carried them out, are in t
 
 
 \section{Every history and question type}\label{app:histories}
-\begin{table}[tbp]\centering\small
-\Fit{\input{generated/tables/full_main.tex}}
-\caption{\LSpec \textbf{One protocol, three kinds of history.} ACC on every question at every point it was asked, for the three systems that have a score on all of them. Mem0, A-Mem and Graphiti are in \cref{tab:two} (the 13 older histories) and \cref{tab:found} (all 19). \ByMuse}\label{tab:full}
-\end{table}
 \textbf{Right answers are also lost.} From one point to the next, over all 19 histories, \R{mv-all-ice-lost} of ICE's \R{mv-all-ice-right} right answers turn wrong (\R{mv-all-ice-rate}\%), \R{mv-all-vector-lost} of vector search's \R{mv-all-vector-right} (\R{mv-all-vector-rate}\%) and \R{mv-all-long-lost} of long context's
 \R{mv-all-long-right} (\R{mv-all-long-rate}\%). Most of them had not changed: \R{mk-all-ice-lost-same} of ICE's \R{mv-all-ice-lost} were lost while the right answer stayed the same. Wrong answers turn right as well, \R{mv-all-ice-regained}, \R{mv-all-vector-regained} and \R{mv-all-long-regained} times. These counts include the never-said questions, which \cref{tab:why} leaves out because they have no evidence.
 
@@ -492,15 +488,10 @@ gives the help asked for. \emph{Consistent}: contradicts nothing known. \emph{Fi
 
 The whole systems on LSREP; the comparisons by history, window, kind of question, length of reply and point of the history are in \cref{sec:why}.
 
-\begin{table}[H]\centering\footnotesize
-\Fit{\input{generated/tables/ice_others.tex}}
-\caption{\textbf{Every memory we ran, on the same conversations.} \emph{Right answers}: ACC on the original questions of the 13 older histories (\R{q-priv} on the author's, \R{q-syn} synthetic), a part of all LSREP questions; vector search \LSpec, the others \LReg. \emph{Evidence found}: the share of the turns holding the answer that reached the prompt, on the questions of all 19 histories; no model answers or judges it. \emph{As it grows}: the same
-\R{ep-real-followed} questions from the eleven real histories, asked at four points. Both \LExp. \emph{Tokens}: a prompt on the author's histories. \ByMuse}\label{tab:others}
-\end{table}
 
 \begin{table}[H]\centering\footnotesize
 \Fit{\input{generated/tables/ice_little.tex}}
-\caption{\LSpec, ICE at its own budget \LReg, evidence \LExp \textbf{The same questions with 2,000 tokens of memory.} \emph{Right}: ACC on the questions of \cref{tab:others}. \emph{Found}: evidence that reached the prompt; the six people's questions were not answered at this size in the Muse set-up (the Qwen set-up's 2K runs: \cref{tab:six}). Tokens on the author's histories. \ByMuse}\label{tab:little}
+\caption{\LSpec, ICE at its own budget \LReg, evidence \LExp \textbf{The same questions with 2,000 tokens of memory.} \emph{Right}: ACC on the original questions of the 13 older histories (\cref{tab:first}). \emph{Found}: evidence that reached the prompt; the six people's questions were not answered at this size in the Muse set-up (the Qwen set-up's 2K runs: \cref{tab:six}). Tokens on the author's histories. \ByMuse}\label{tab:little}
 \end{table}
 
 \begin{table}[H]\centering\footnotesize
@@ -902,6 +893,20 @@ Model server; store & Ollama; PostgreSQL with pgvector & Ollama 0.32.13; \texttt
 \end{longtable}}
 
 \section{The three memory systems, exactly as run}\label{app:systems}
+\paragraph{What the shared writer costs them.} We held the writer constant (Gemma~4 E4B) to compare local-first memories at one model
+size. That is not neutral: ICE stores each exchange verbatim and its facts were not shown to pay (\cref{sec:parts}), so its results depend
+little on the writer, while Mem0's and Graphiti's memory is what the writer extracts. One of the three systems' own papers tests small
+writers: A-Mem runs LoCoMo with Llama~3.2 (1B and 3B) and Qwen2.5 (1.5B and 3B), smaller than Gemma~4 E4B, as both writer and answering
+model, and ranks first against its baselines on LoCoMo F1 in its own set-up with all four~\citep{xu2025amem}. On our runs Mem0 wrote a
+record from every cited turn for \Au{sixpeople}{mem0}{written}\% of the six people's questions and Graphiti for
+\Au{sixpeople}{graphiti}{written}\% (\cref{tab:audit}), but kept the key's quoted words for \Au{sixpeople}{mem0}{kept}\% and
+\Au{sixpeople}{graphiti}{kept}\%: for Mem0 the loss is in what extraction keeps, not in writing nothing. Graphiti skipped only
+\R{msr-graphiti-skipped} exchange (below), so its unwritten turns are extraction choices rather than failures. Our LoCoMo J for Mem0
+(\R{locomo-j-mem0}) and A-Mem (\R{locomo-j-amem}) is above what papers that used GPT-4o-mini as the writer print, which we do not read as
+Gemma matching GPT-4o-mini, because our answering and judging set-up lifts every score (\cref{tab:moves}). Graphiti is the one system below
+the numbers printed for it (\R{locomo-j-graphiti}; \cref{sec:moves}) despite that set-up; with a writer this small it may be weakened, and we
+read its ranking as a lower bound.
+
 Each system keeps its memory its own way: it ingests the conversation and searches its store as its own
 documentation describes. Nothing in any system's code or prompts was changed; every repair or fallback
 listed below is counted and reported. Library versions are pinned in the harness's lock file.

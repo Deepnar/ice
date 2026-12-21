@@ -481,11 +481,8 @@ whole ICE on LoCoMo (\R{plc-tenconversations-versions-add2rerank-foundminuswhole
 (\R{prs-sixpeople-versions-add2rerank-foundminuswhole-diff}, \R{prs-sixpeople-versions-add2rerank-foundminuswhole-ci}). Off its home field
 ICE's extra machinery buys nothing measurable; on it, a few points.
 
-\textbf{What survives.} Three results do not rest on LSREP's own construction. The six people are public WildChat logs that played no part in
-ICE's design, and ICE leads on them under both set-ups (\cref{sec:six}). The flip of \cref{sec:verdicts} needs no answering model and no
-judge: it counts cited turns, and its sign follows the test's mix of whose words are asked about (\cref{sec:speaker}). And on the public
-benchmarks, where ICE has no home advantage, the verdict is the one an outside reader would expect: plain vector search with dates is level
-or ahead on LongMemEval and BEAM, and ICE is ahead on LoCoMo at a 2K budget (\cref{tab:who}).
+\textbf{What survives}, the six people, the no-model flip and the public benchmarks, is in \cref{sec:trust}; the six people remove the
+author's conversations from the question, not LSREP's mix of questions (\cref{sec:limits}).
 
 \textbf{What cannot be separated.} Whether ICE fits LSREP, or LSREP measures what long real chats need, this study cannot tell apart; both
 may be true. The six people and the public benchmarks bound it from two sides. WORLD, one of the author's five, was also read during development;
@@ -517,7 +514,7 @@ difference of \R{mj-glm-minusmuse-diff} points (\R{mj-glm-minusmuse-ci}) inside 
 \textbf{Other answering models.} Under the Qwen set-up's answering model and judge, ICE's lead over vector search on the six people is
 \R{dq-replication-icevectorqwen4glm-diff} points, against \R{dq-replication-icevectormusemuse-diff} under the Muse set-up's (\cref{sec:six}).
 
-\textbf{A second answering model on every history, one judge for both.} Qwen3.6 35B-A3B, run on a laptop at about 4 bits, answered
+\textbf{The local-model check: a second answering model on every history, one judge for both.} Qwen3.6 35B-A3B, run on a laptop at about 4 bits, answered
 every question for ICE and for vector search without dates, and one outside judge, GPT-5.6 Terra, graded its answers and the Muse
 set-up's answers to the same questions (\cref{tab:run19}). Under Qwen3.6, ICE is level with vector search on the synthetic histories
 (\R{s19-syn-q-diff} points, \R{s19-syn-q-ci}) and ahead on the author's (\R{s19-priv-q-diff}, \R{s19-priv-q-ci}), on the six people
@@ -555,11 +552,8 @@ scored zero. \R{nsrecheck-answered} of \R{nsrecheck-q} never-said questions on t
 to the later value, so the right answer for April was graded as outdated: the palimpsest again, in the key. \textbf{Leaving out any of the
 three groups raises every system by a similar amount and changes no comparison.}
 
-\textbf{The registered tests.} ICE won two of its four registered accuracy tests: against long context on the synthetic suite
-(\R{pt-syn-acc-long-diff}, \R{pt-syn-acc-long-ci}) and against vector search on the author's histories (\R{pt-priv-acc-vector-diff},
-\R{pt-priv-acc-vector-ci}). Once the baselines showed dates, the first was gone (\R{es-syn-long-dated-q},
-\R{es-syn-long-dated-q-ci}) and the second held (\R{es-priv-vector-dated-q}, \R{es-priv-vector-dated-q-ci}). The pre-registration and
-every revision are in \cref{app:lsrep}.
+\textbf{The registered tests} and their outcome with dated baselines are in \cref{sec:trust}; the pre-registration and every revision
+in \cref{app:lsrep}.
 
 
 \subsection{What to build first, and what a memory test should do}\label{app:build}
@@ -573,8 +567,8 @@ every revision are in \cref{app:lsrep}.
 preference never reached the prompt.}}
 \caption{\textbf{A part that misfires: the fetch decision} (synthetic history S6). Plain vector search always fetches.}\label{fig:guacamole}
 \end{figure}
-\textbf{What did not pay, and what did harm.} Facts, summaries, notes, procedures, topic grouping, fading, upkeep and the fetch decision
-were not shown to earn their place: none changed answers firmly in any test we ran (\cref{sec:parts}; on the six people at 2K a step had to
+\textbf{What was not shown to pay, and what did harm.} Facts, summaries, notes, procedures, topic grouping, upkeep and the fetch
+decision were not shown to earn their place (fading was barely exercised): none changed answers firmly in any test we ran (\cref{sec:parts}; on the six people at 2K a step had to
 move accuracy by about \R{dq-parts2kdetectable-median} points, \R{dq-parts2kdetectable-low} to \R{dq-parts2kdetectable-high}, to be
 detected with 80\% power), all of them together add
 \Ps{smalleverythingsmallversionmeaningkeywordsreranker} \Psc{smalleverythingsmallversionmeaningkeywordsreranker} at 2K on the six people,

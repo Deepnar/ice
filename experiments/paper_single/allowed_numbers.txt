@@ -90,3 +90,6 @@
 2.2     # a software version (mem0ai 2.2.1)
 5.4   # model name: GPT-5.4-mini (judge candidate, revision 42)
 5.6   # model name: GPT-5.6 Luna / GPT-5.6 Terra (judge candidates; Terra judges run 19)
+1.5   # model name: Qwen2.5 1.5B (A-Mem paper small writers)
+3.2   # model name: Llama 3.2 (A-Mem paper small writers)
+2.5   # model name: Qwen2.5 (A-Mem paper small writers)
