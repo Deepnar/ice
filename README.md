@@ -32,7 +32,7 @@ finds the user's short question and not the assistant's long reply. Across 19 hi
 benchmarks and five memories, in a pre-registered study, one part carries ICE's lead on long real
 chats (a reranker), and nothing ICE adds beyond two searches and that reranker was shown to change accuracy.
 
-- 📄 Paper — arXiv link to follow; PDF in the [release](https://github.com/Deepnar/ice/releases)
+- 📄 Paper — arXiv link to follow; [PDF and the v3 classifier](https://github.com/Deepnar/ice/releases/tag/rashomon-v1) in release `rashomon-v1`
 - 🏷 Evaluated system — git tag `v3-z3-freeze`
 - 📊 Every number in the paper — [`ALL_RESULTS.md`](experiments/final/results/ALL_RESULTS.md), generated from the run files
 - 🧾 Pre-registration and its dated revisions — [`FINAL_PREREGISTRATION.md`](docs/specs/FINAL_PREREGISTRATION.md)
