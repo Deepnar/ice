@@ -3442,3 +3442,14 @@ before the run.
 
 **Rule.** Before writing anything sized in gigabytes, check what holds the target folder (`df -h <dir>`), and put large outputs
 under `logs/`, never in the scratchpad.
+
+### 191. A stop request that only the running stage can hear
+
+**What happened (2026-12-08, the 30K vector lane).** Ctrl-C logged "stop requested", yet the runner went on starting builds for
+twelve minutes (S5 → S8, then the next lane's stages). Stages that call `subprocess.run` directly never saw the flag, and the
+runner did not check it between stages, so a stop landed nowhere; the runner and its child had to be killed by hand.
+`experiments/z2/run_z2.py` now checks `ctx.stopping` between stages as well as inside them, and
+`interrupt_unmanaged_children` sends the interrupt to in-process commands' children too.
+
+**Rule.** A stop flag must be checked at every point where new work starts, not only inside the loop of the work running when
+it was set; test a stop by sending it during a stage that runs a subprocess.
