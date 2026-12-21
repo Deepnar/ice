@@ -106,6 +106,13 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
   (each past the 256K-token window) and to hold one project that keeps changing. Measure before writing it: the share of
   WildChat users whose history is that long (from `logs/real-people/` with the build's own token count), so the sentence
   carries a real number, not a guess.
+  **Say why matched in kind, and why read for change (maintainer, 2026-12-22):** (1) the six test whether ICE's lead on
+  the author's histories came from the author, so they must be the same kinds of conversation from other people, or a
+  different result could be blamed on the kind of chat rather than the person (revision 36's own reason); (2) being
+  public, they stand in for the author's histories, which cannot be released; (3) separately, each was read for one
+  project that goes on and changes because LSREP needs facts that are stated, replaced and superseded over a long
+  history (the swap rule replaced any history with fewer than 40 confirmed changes). Keep "Users drawn at random were
+  not tested."
   **More human verdicts, to do (maintainer, 2026-12-22; nothing built yet):** today 327 human verdicts on 220 answers
   back the judge and the author gave two thirds of them, so about 110 answers were judged by the author alone (exact
   list: `experiments/final/results/HUMAN_ALL.json`). The second grader judges those, blind, the same way as before, so
