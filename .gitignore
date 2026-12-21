@@ -139,3 +139,4 @@ experiments/paper_single/*.pdf
 # anonymised copies of the papers, for the maintainer only (experiments/paper_shared/anon.py)
 experiments/paper2/anon/
 experiments/paper3/anon/
+experiments/paper_single/anon/
