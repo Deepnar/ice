@@ -97,6 +97,14 @@ tone, so review A is not run separately unless the maintainer asks.
 > 17. Small additions that would strengthen it and cost little: a recount or new split of saved data, or a run of about an hour or a few
 >     dollars. For each: what to run, what it would show, which claim it strengthens or could overturn. No large new studies; say if none
 >     is needed.
+> 17b. **The limitations, one by one.** Read every limitation the paper states (the Limitations section, and every caveat in the
+>     text, captions and appendix). For each: how much does it actually weaken which conclusion? Is the reason behind the choice stated
+>     (why it was done that way, what it was meant to test), or does it read as an unexplained weakness? Is there evidence already in the
+>     paper, or a check the authors could make from their saved data, that bounds it or shows how far it reaches? Ask the authors the
+>     questions you would need answered to judge it, from any direction, so that they can check each against their records and
+>     state the limitation at its true size. Example: the six public histories were chosen after the first results were seen; does the
+>     paper say why they were added, how they were chosen, and what was fixed before any memory read them? Do not ask them to hide or
+>     soften a limitation that is real; ask what would let a reader weigh it correctly.
 > 18. What is strongest about this paper, that the authors should keep and lean on?
 > 19. Anything else you would change if this were your paper.
 >

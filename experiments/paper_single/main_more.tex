@@ -99,8 +99,11 @@ fact with the turns where it is introduced, changed or mentioned. Two LLMs from 
 turn is checked against the plan, and the key is computed from it (\cref{app:lsrep}). Each targets one difficulty (\cref{tab:histories}). \emph{Five are the
 author's own} conversations with assistants (fiction, software, a purchase, technical planning, the building of a fictional world); their
 text is not published. \emph{Six are other people's}: each the log of one WildChat user~\citep{zhao2024wildchat}, \R{ds-six-turns} turns in
-all, each longer than 256K tokens. We chose them by hand after the pre-registered results had been opened (revision~36, 3~Dec~2026), each matched to the kind of one of
-the author's histories and chosen before any memory read them, for an ongoing project that changes over time, and
+all, each longer than 256K tokens. We added them after the pre-registered results had been opened (revision~36, 3~Dec~2026) because the author's histories, where ICE
+led, are one person's and that person built ICE: the six test whether that lead was the author's home field, and unlike the author's they
+can be released in full. The rule for choosing them, a rule for replacing a weak one, their question counts and the comparisons to report
+were fixed before any memory read them, and beyond error messages and stock phrases no passage of theirs occurs in ICE's classifier data, the
+synthetic or author's histories or the public benchmarks. We chose them by hand, each matched to the kind of one of the author's histories, for an ongoing project that changes over time, and
 left out users whose text held credentials, sexual or medical content, or other people's names; one person's separate chats are replayed
 as one conversation in date order. We call the six people and the author's five the \emph{real} histories. \Cref{tab:histories} gives each
 history's subject, length and question count.

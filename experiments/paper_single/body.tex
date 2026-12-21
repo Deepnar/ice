@@ -174,7 +174,9 @@ never writes to memory, and is graded against the key valid at its checkpoint.
 \paragraph{The histories.} Eight are synthetic (S1--S7, S9), each written from a plan of a persona and every fact with the turns where
 it is introduced or changed, so that the key is computed from the plan. Five are the author's own conversations with assistants; their text
 is not published. Six are other people's: each the log of one WildChat user~\citep{zhao2024wildchat}, \R{ds-six-turns} turns in all, each
-longer than 256K tokens, chosen by hand after the pre-registered results were opened and before any memory read them. We call the six
+longer than 256K tokens. They were added after the pre-registered results were opened, because the author's histories, where ICE led,
+are one person's and that person built ICE: the six test whether that lead was the author's home field, and they can be released in full.
+The selection rule, the questions' counts and the comparisons to report were fixed before any memory read them. We call the six
 people and the author's five the \emph{real} histories (\cref{tab:histories}).
 
 \paragraph{Questions and measures.} For a real history, two LLM families independently list every lasting fact, decision and change with
@@ -437,7 +439,8 @@ would have changed this paper's verdict most.
 
 \section{Limitations}\label{sec:limits}
 The author built ICE and LSREP and gave most human verdicts (\cref{sec:lsrep}). The six public histories were chosen by hand after the
-pre-registered results were opened, to match the kinds of the author's histories; randomly drawn users were not tested, and whether the
+pre-registered results were opened, to test whether ICE's lead on the author's histories was the author's home field; they were
+matched to the kinds of the author's histories by a rule fixed before any memory read them, but randomly drawn users were not tested, and whether the
 hosted models saw WildChat in training we cannot know. The eleven real histories come from seven people, so per-person results are wide.
 Most results use one answering model and one judge, of one family, now withdrawn; the Qwen set-up repeats the six people and gives the same
 verdict on \R{dq-replication-ice-sameverdict}\% of ICE's answers and \R{dq-replication-vectorsearch-sameverdict}\% of vector search's.
