@@ -10524,3 +10524,19 @@ No model call; saved reads and grades only. Exploratory. `experiments/final/ice_
 - **"Mem0 and Graphiti find the turn" was wrong** in both papers: only 89 of Mem0's 258 and 97 of Graphiti's 286 wrong answers had everything found. All three systems miss about half or more; two also lose the detail of what they find.
 - The script's resampling ran over a set, so interval ends moved by up to 0.6 points between runs; it is sorted now and two runs are byte-identical. No count or share changed.
 
+
+## 2026-12-21 — plain vector search with ICE's reranker at 2K, answered (the review's missing corner)
+
+- **What ran:** `vector_rerank_2k.py` (built 20 Dec, CPU only, saved embeddings and reranker scores) then runner lane `last`, stages
+  `vrr2k-*` (`logs/run-commands/32-vector-rerank.sh`): 380 prompts, the six people's last-point questions; Qwen4 35B A3B low answers,
+  GLM 5.3 Flash low right/wrong verdicts; OpenRouter, capped at $0.90 over the ledger. 0 ungraded.
+- **Controls (all six):** each saved vector 2K prompt rebuilt word for word from its pieces (380/380); the re-derived cosine order finds
+  the same evidence as the saved prompts (STORY +1.5, CIRCUIT +1.0, the rest 0.0; identical pieces 93-96%, near-ties swap because the
+  cached embeddings came from other batches); the reranked selection finds exactly search_unit.py's recorded evidence (380/380).
+- **Result (DEFERRED_QWEN_GLM 4b, % correct at 2K):** messages not reranked 20.9 (377), reranked 33.2; exchanges not reranked 14.0,
+  reranked 34.6. Reranker on messages +12.5 [+8.2, +16.7]; on exchanges +20.6 [+15.8, +25.3]. Exchanges minus messages: unreranked -6.9
+  [-11.4, -2.6], reranked +1.3 [-3.7, +6.3]. Whole ICE minus reranked messages +6.0 [+1.1, +11.1]; small version +5.0 [+0.0, +10.3].
+  **Reading:** the reranker carries the gain on either unit; the exchange unit adds nothing to answers once reranked (it still finds more
+  evidence, SEARCH_UNIT). The paper's "a reranker over whole exchanges" claim was narrowed to "a reranker".
+- Also 20 Dec (late), fixed and recorded: TRAPS 188 (per-person gaps in points read as fractions) and 189 (four points from a tag only
+  added asks carry; now points-map.json). LongMemEval ICE-vector paired interval -6.0 [-13.0, +1.0] added.

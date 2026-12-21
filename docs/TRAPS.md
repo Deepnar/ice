@@ -3412,3 +3412,23 @@ On all paired questions -8.2 [-12.5, -4.4]; on those that still got memory -2.0 
 
 **Rule.** When a switch is found to change a second thing (TRAPS 183), re-check EVERY result that used the switch, answered ones too,
 not only the measure that exposed it.
+
+### 188. A value in points read as a fraction, because the reader guesses the unit from the size
+
+**What happened (2026-12-20).** `deferred_results.py` stored the per-person ICE-vector gaps in points (21.6, -0.4, 1.0); every other rate
+in the results files is a fraction. `published_scores.flatten` reads any float in [-1, 1] as a fraction and multiplies it by 100, so the
+two values that happened to be small printed as -40.0 and 100.0 while their neighbours, being larger than 1, printed right. Neither key
+was printed in a paper; a new sentence about CIRCUIT was about to use it.
+
+**Rule.** One unit per results file (fractions), whatever the markdown shows; a reader that infers a unit from a value's size fails only
+on the values near the boundary, so check a new block of keys against its JSON for every element, not a sample.
+
+### 189. A tag present on a subset was read as present on all
+
+**What happened (2026-12-20).** The six people's four-point table in the Qwen set-up took each ask's point from the `point` field of
+`asks-union.json`. Only the asks ADDED at a point carry it; an original ask that falls on a point does not. So 25% held 39 asks instead of
+the 76 families asked by then, the Muse rows differed from the union's own four-point table (66.7 / 70.4 / 62.5 / 55.3 against 67.1 /
+66.7 / 60.1 / 55.9), and the 25% gap read +12.8 where every family gives +6.6 [-4.0, +17.1], not firm. An outside reviewer found the two
+tables disagreeing. `points-map.json` (each family's ask at each point, union.py's rule) is the source; with it the rows match exactly.
+
+**Rule.** Where two scripts compute the same cell, make one read the other's mapping, and test that they agree on a shared row.

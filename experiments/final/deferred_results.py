@@ -294,6 +294,34 @@ def main():
         cells, u = load(f"vgrade-parts2k-{h}", f"dfr-answers-parts2k-{h}", h)
         parts.update(cells)
         pung.update(u)
+    # the unit x reranker square (outside review, 2026-12-20): plain vector search over single messages at 2K, not reranked (the 2K pair's
+    # own run) and reranked by ICE's reranker (vector_rerank_2k.py), on the same last-point asks as the build-up
+    asks = {(h, a) for (h, _, a) in parts}
+    for h in SIX:
+        cells, _ = load(f"vgrade-l2k-{h}", f"dfr-answers-l2k-{h}", h, keep={"bare_dated_b2000"})
+        parts.update({k: v for k, v in cells.items() if (k[0], k[2]) in asks})
+        cells, u = load(f"vgrade-vrr2k-{h}", f"dfr-answers-vrr2k-{h}", h)
+        parts.update(cells)
+        pung.update(u)
+    square = {"bare_dated_b2000": "messages, not reranked", "bare_dated_rerank_b2000": "messages, reranked",
+              "meaning_norerank_fetch_b2000": "exchanges, not reranked", "warm_vector_b2000": "exchanges, reranked"}
+    res["unit_square"] = {"cells": {}, "steps": {}}
+    for c, name in square.items():
+        cells = {k: v for k, v in parts.items() if k[1] == c}
+        res["unit_square"]["cells"][name] = dict(correct=rate(cells), tokens=tokens(cells), ungraded=pung[c])
+    for a_, b_, what in (("bare_dated_rerank_b2000", "bare_dated_b2000", "the reranker, on messages"),
+                         ("warm_vector_b2000", "meaning_norerank_fetch_b2000", "the reranker, on exchanges"),
+                         ("meaning_norerank_fetch_b2000", "bare_dated_b2000", "exchanges against messages, not reranked"),
+                         ("warm_vector_b2000", "bare_dated_rerank_b2000", "exchanges against messages, reranked"),
+                         ("add_2_rerank_b2000", "bare_dated_rerank_b2000", "small version against messages, reranked"),
+                         ("full_default_b2000", "bare_dated_rerank_b2000", "ICE as shipped against messages, reranked")):
+        res["unit_square"]["steps"][what] = paired(by(parts, a_), by(parts, b_))
+    rows = [[n, f"{pct(v['correct']['rate'])} {ci(v['correct']['ci95'])}", v["correct"]["n"], v["tokens"], v["ungraded"]]
+            for n, v in res["unit_square"]["cells"].items()]
+    md += ["## 4b. What is stored x whether it is reranked, at 2K (six people, last-point asks)", ""] + table(
+        ["version", "% correct", "answers", "prompt tokens", "ungraded"], rows) + [""]
+    rows = [[w, q["n"], f"{100 * q['diff']:+.1f}", ci(q["ci95"], True), pv(q["p"])] for w, q in res["unit_square"]["steps"].items()]
+    md += table(["step", "asks", "points", "95% CI", "McNemar p"], rows) + [""]
     rows, res["parts_2k"] = [], {}
     for c, name in PARTS.items():
         cells = {k: v for k, v in parts.items() if k[1] == c}

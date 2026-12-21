@@ -23,9 +23,10 @@ test apart. ICE has a switch for every part; LSREP replays a conversation throug
 grows, against keys that change when a fact does. Across 19 histories, three public benchmarks, five memories and two separate
 answering-and-judging set-ups we find that (i) who wins depends on the test, and the order of other memories moves too; (ii) the sign is set
 mostly by whose words a question asks about: on the user's words ICE and vector search cannot be told apart, on the assistant's ICE leads by
-\RA{sp-real-assistant-vector-gap} accuracy points; (iii) one part carries the architecture: a reranker over whole exchanges is worth
-\Ps{meaningsearchrerankedmeaningsearchnotreranked} accuracy points on six people's chats at a 2,000-token budget, where nothing ICE adds
-beyond two searches and a reranker changes accuracy firmly; and (iv) a wrong answer has three causes, not found, not kept, or misread, which one score adds up. We release the harness, the
+\RA{sp-real-assistant-vector-gap} accuracy points; (iii) one part carries the architecture: at a 2,000-token budget on six people's chats a reranker adds
+\R{dq-unitsquare-steps-thererankeronmessages-diff} accuracy points to plain vector search and \Ps{meaningsearchrerankedmeaningsearchnotreranked} to ICE's search, whole ICE is
+\R{dq-unitsquare-steps-iceasshippedagainstmessagesreranked-diff} points above reranked plain vector search, and nothing ICE adds beyond two searches and a reranker changes accuracy
+firmly; and (iv) a wrong answer has three causes, not found, not kept, or misread, which one score adds up. We release the harness, the
 synthetic suite and the means to rebuild the six public histories.
 \end{abstract}
 
@@ -73,8 +74,9 @@ histories; ICE scores higher on LoCoMo at a small budget and on the real histori
 assistant's, ICE leads by \RA{sp-real-assistant-vector-gap} accuracy points, because a search over single messages finds the short question and not
 the long reply. How far back the answer lies, the baseline's dates, the prompt, the answering model and the metric move scores by as much
 as the gaps papers report.
-\item \textbf{One part carries the architecture} (\cref{sec:parts}). A reranker over whole exchanges is worth
-\Ps{meaningsearchrerankedmeaningsearchnotreranked} accuracy points at 2K on real chats; in those answers nothing ICE adds past two searches and a reranker
+\item \textbf{One part carries the architecture} (\cref{sec:parts}). At 2K on real chats a reranker adds
+\R{dq-unitsquare-steps-thererankeronmessages-diff} accuracy points to plain vector search and \Ps{meaningsearchrerankedmeaningsearchnotreranked} to ICE's search; whole ICE is \R{dq-unitsquare-steps-iceasshippedagainstmessagesreranked-diff}
+above reranked plain vector search; in those answers nothing ICE adds past two searches and a reranker
 is firm, though the rest still finds a little more evidence on real chats. On S9, a synthetic history built to need every part, the reranker's apparent worth was another part's lost job.
 \item \textbf{A wrong answer has three causes} (\cref{sec:layers}): not found, found and not kept, or read and misread. Most outdated answers
 from memories that keep raw text had both the old and the new value in the prompt.
@@ -610,6 +612,8 @@ asks which of ICE's parts produce its lead on long real chats: if one part does 
 \begin{table}[tbp]\centering\footnotesize\AiryRows
 \Fit{\begin{tabular}{@{}lrlrl@{}}\toprule
 Version, each at a 2K budget & \% correct & 95\% CI & Step & Change (95\% CI)\\\midrule
+Plain vector search (messages), not reranked & \R{dq-unitsquare-cells-messagesnotreranked-correct} & \R{dq-unitsquare-cells-messagesnotreranked-correct-ci} & & \\
+Plain vector search, reranked & \R{dq-unitsquare-cells-messagesreranked-correct} & \R{dq-unitsquare-cells-messagesreranked-correct-ci} & + reranker & \R{dq-unitsquare-steps-thererankeronmessages-diff} \R{dq-unitsquare-steps-thererankeronmessages-ci}\\\addlinespace
 Meaning search, not reranked & \Pk{meaningsearchnotreranked} & \Pkc{meaningsearchnotreranked} & & \\
 Meaning search, reranked & \Pk{meaningsearchreranked} & \Pkc{meaningsearchreranked} & + reranker & \Ps{meaningsearchrerankedmeaningsearchnotreranked} \Psc{meaningsearchrerankedmeaningsearchnotreranked}\\
 Meaning + keywords, not reranked & \Pk{meaningkeywordsnotreranked} & \Pkc{meaningkeywordsnotreranked} & + keywords & \Ps{meaningkeywordsnotrerankedmeaningsearchnotreranked} \Psc{meaningkeywordsnotrerankedmeaningsearchnotreranked}\\
@@ -622,14 +626,18 @@ Small + everything & \Pk{smalleverything} & \Pkc{smalleverything} & & \Ps{smalle
 \OursRow ICE as shipped & \Pk{iceasshipped} & \Pkc{iceasshipped} & vs small & \Ps{iceasshippedsmallversionmeaningkeywordsreranker} \Psc{iceasshippedsmallversionmeaningkeywordsreranker}\\\bottomrule
 \end{tabular}}
 \caption{\textbf{ICE built up from one search, answered at a 2K budget} (six people, \R{dq-parts2k-iceasshipped-correct-n} questions at
-the last point; Qwen set-up) \LSpec. Change: paired, against the row the step starts from. $^a$~Prompt identical to the small version on
+the last point; Qwen set-up) \LSpec. The first two rows are plain vector search's own 2K prompts, the second with its 100 nearest messages put in the reranker's order. Change: paired, against the row the step starts from. $^a$~Prompt identical to the small version on
 \R{dq-parts2ksteps-smallfetchdecisionsmallversionmeaningkeywordsreranker-sameprompt} and
 \R{dq-parts2ksteps-smalltimesearchsmallversionmeaningkeywordsreranker-sameprompt} of the \R{dq-parts2ksteps-meaningsearchrerankedmeaningsearchnotreranked-n} questions both versions were graded on. \emph{Everything}: every part ICE ships, without fading.}\label{tab:parts2k}
 \end{table}
 \Cref{tab:parts2k} starts from a single search by meaning and adds ICE's parts in the order a builder would, each version answering the
-six people's last-point questions from a 2K memory. \textbf{One part carries the lead: the reranker.} Reranking the meaning search lifts it
+six people's last-point questions from a 2K memory. \textbf{One part carries the lead: the reranker.} Reranking the meaning search, which returns whole exchanges, lifts it
 from \Pk{meaningsearchnotreranked}\% to \Pk{meaningsearchreranked}\% (\Ps{meaningsearchrerankedmeaningsearchnotreranked} points,
-\Psc{meaningsearchrerankedmeaningsearchnotreranked}); keyword search adds \Ps{meaningkeywordsnotrerankedmeaningsearchnotreranked} without
+\Psc{meaningsearchrerankedmeaningsearchnotreranked}), and the same reranker lifts plain vector search over single messages from
+\R{dq-unitsquare-cells-messagesnotreranked-correct}\% to \R{dq-unitsquare-cells-messagesreranked-correct}\% (\R{dq-unitsquare-steps-thererankeronmessages-diff}, \R{dq-unitsquare-steps-thererankeronmessages-ci}).
+Unreranked, the exchange is the worse unit (\R{dq-unitsquare-steps-exchangesagainstmessagesnotreranked-diff}, \R{dq-unitsquare-steps-exchangesagainstmessagesnotreranked-ci});
+reranked, the two units are level (\R{dq-unitsquare-steps-exchangesagainstmessagesreranked-diff}, \R{dq-unitsquare-steps-exchangesagainstmessagesreranked-ci}).
+Whole ICE is \R{dq-unitsquare-steps-iceasshippedagainstmessagesreranked-diff} points above reranked plain vector search (\R{dq-unitsquare-steps-iceasshippedagainstmessagesreranked-ci}); keyword search adds \Ps{meaningkeywordsnotrerankedmeaningsearchnotreranked} without
 the reranker and \Ps{smallversionmeaningkeywordsrerankermeaningsearchreranked} with it. That small version, two searches and a reranker,
 answers \Pk{smallversionmeaningkeywordsreranker}\%; ICE as shipped answers \Pk{iceasshipped}\%, a difference we cannot tell from zero
 (\Ps{iceasshippedsmallversionmeaningkeywordsreranker}, \Psc{iceasshippedsmallversionmeaningkeywordsreranker}). Facts add
@@ -684,7 +692,7 @@ reranker answers \R{dq-s9-fixed}\% and whole ICE \R{dq-s9-whole}\% (\R{dq-s9-all
 replies, the order of what is fetched does not matter; on the six people at 2K it is worth
 \Ps{meaningsearchrerankedmeaningsearchnotreranked} points. \textbf{A part's worth moves with the test.}
 
-\subsection{What is stored matters as much as how it is searched}\label{sec:unit}
+\subsection{What is stored, and how it is searched}\label{sec:unit}
 \begin{table}[tbp]\centering\footnotesize
 \Fit{\begin{tabular}{@{}lrrrrrl@{}}\toprule
 Search over \ldots & turns found & words there & whole evidence & pieces & tokens & ICE $-$ it, words\\\midrule
@@ -703,8 +711,11 @@ meaning, whole exchanges find fewer cited turns than single messages (\SU{exchan
 an exchange's embedding is mostly its long reply, and a short question resembles the short message. \textbf{With the reranker the order
 turns.} Reranked exchanges find \SU{exchangererankedown}{turn}\% of the cited turns and \SU{exchangererankedown}{words}\% of the quoted
 words, within \R{su-real-all-exchangererankedown-iceminusitwords-diff} points of ICE (\R{su-real-all-exchangererankedown-iceminusitwords-ci});
-reranked messages find no more turns than before and \SU{messagererankedown}{words}\% of the words. The exchange and the reranker are one
-design: the exchange brings the reply along with the message, and the reranker, reading both beside the question, sees that the reply answers it.
+reranked messages find no more turns than before and \SU{messagererankedown}{words}\% of the words. In what is found, the exchange and the
+reranker work as one design: the exchange brings the reply along with the message, and the reranker, reading both beside the question, sees
+that the reply answers it. In what is answered they do not: at 2K on the six people, reranked messages and reranked exchanges are level
+(\R{dq-unitsquare-steps-exchangesagainstmessagesreranked-diff}, \R{dq-unitsquare-steps-exchangesagainstmessagesreranked-ci};
+\cref{tab:parts2k}), so the reranker, not the unit, is what pays.
 
 \textbf{The rest of ICE pays when room is short.} Cut to 500 and 1,000 tokens, whole ICE has more of the six people's evidence than the
 small version (\R{prs-curve-fulldefault-500} against \R{prs-curve-add2rerank-500}\%, \R{prs-curve-fulldefault-1000} against
@@ -809,10 +820,10 @@ every revision are in \cref{app:lsrep}.
 
 \section{What to build first, and how to test it}\label{sec:build}
 \textbf{What to build first.} For long real chats, our results suggest building a memory in this order. (1) Keep every exchange, the user's
-message with the reply, word for word. (2) Search it by meaning, and print the day each piece was said. (3) Add a reranker, and keyword
-search only with it. At a 2K budget the whole of ICE answers \Ps{iceasshippedsmallversionmeaningkeywordsreranker} points more than that small
-version, not firmly (\cref{tab:parts2k}); the small version finds
-nearly what ICE finds on three tests (\cref{tab:buildup}), and needs no model call when writing. With very little room the rest of ICE still
+message with the reply, word for word. (2) Search it by meaning, and print the day each piece was said. (3) Add a reranker, the step that pays most, on single
+messages as on exchanges; and keyword search only with it. At a 2K budget the whole of ICE answers \Ps{iceasshippedsmallversionmeaningkeywordsreranker} points more than that small
+version, not firmly (\cref{tab:parts2k}); the small version is
+close to ICE in evidence found on three tests (\cref{tab:buildup}), and needs no model call when writing. With very little room the rest of ICE still
 adds on long real chats, and facts become a larger share of what reaches the prompt: at 2K they are \R{py-real2k-facts-memory}\% of the
 memory and the only source of \R{py-real2k-facts-only}\% of the evidence (\cref{tab:prompt}).
 
@@ -893,8 +904,9 @@ counting only the evidence a 2K memory holds, the sign flips the same way: \R{pl
 Each test tells a true story about the same memory, and the stories conflict. What decides between them is mostly whose words a question
 asks about, how far back the answer lies, and what the baseline was shown.
 
-In ICE, two searches and a reranker over whole exchanges carry the lead on long real chats: the reranker is worth
-\Ps{meaningsearchrerankedmeaningsearchnotreranked} accuracy points at 2K on the six people and nothing measurable on S9, and the rest of
+A reranker carries most of ICE's lead on long real chats: at 2K on the six people it adds
+\Ps{meaningsearchrerankedmeaningsearchnotreranked} accuracy points to ICE's search and \R{dq-unitsquare-steps-thererankeronmessages-diff} to plain
+vector search, which, reranked, is \R{dq-unitsquare-steps-iceasshippedagainstmessagesreranked-diff} points behind whole ICE; on S9 it adds nothing measurable, and the rest of
 ICE adds \Ps{iceasshippedsmallversionmeaningkeywordsreranker} \Psc{iceasshippedsmallversionmeaningkeywordsreranker}, not firmly. What
 a single score leaves out matters most for what memory is for: whether the text was never found, found and not kept, or read and misread. A
 long history is a palimpsest, and a test that asks once, with one key, cannot see which layer was read. One that asks again, cites its

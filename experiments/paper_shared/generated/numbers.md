@@ -1,6 +1,6 @@
 # Papers 2 and 3 — every number (generated; do not edit)
 
-From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit `310f742f`, v3). In the papers: `\R{key}`.
+From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-21, commit `de30e1d3`, v3). In the papers: `\R{key}`.
 
 | key | value | source |
 |---|---|---|
@@ -15835,6 +15835,74 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-20, commit 
 | `dq-fourpoints-ice2kvector2kat100qwen4glm-better` | 86 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 100, Qwen4 / GLM.better |
 | `dq-fourpoints-ice2kvector2kat100qwen4glm-worse` | 24 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 100, Qwen4 / GLM.worse |
 | `dq-fourpoints-ice2kvector2kat100qwen4glm-sameprompt` | 0 | DEFERRED_QWEN_GLM.four_points.ICE 2K - vector 2K at 100, Qwen4 / GLM.same_prompt |
+| `dq-unitsquare-cells-messagesnotreranked-correct` | 20.9 | DEFERRED_QWEN_GLM.unit_square.cells.messages, not reranked.correct |
+| `dq-unitsquare-cells-messagesnotreranked-correct-ci` | [17.0, 25.2] | DEFERRED_QWEN_GLM.unit_square.cells.messages, not reranked.correct |
+| `dq-unitsquare-cells-messagesnotreranked-correct-n` | 377 | DEFERRED_QWEN_GLM.unit_square.cells.messages, not reranked.correct.n |
+| `dq-unitsquare-cells-messagesnotreranked-tokens` | 4,645 | DEFERRED_QWEN_GLM.unit_square.cells.messages, not reranked.tokens |
+| `dq-unitsquare-cells-messagesnotreranked-ungraded` | 0 | DEFERRED_QWEN_GLM.unit_square.cells.messages, not reranked.ungraded |
+| `dq-unitsquare-cells-messagesreranked-correct` | 33.2 | DEFERRED_QWEN_GLM.unit_square.cells.messages, reranked.correct |
+| `dq-unitsquare-cells-messagesreranked-correct-ci` | [28.4, 37.9] | DEFERRED_QWEN_GLM.unit_square.cells.messages, reranked.correct |
+| `dq-unitsquare-cells-messagesreranked-correct-n` | 380 | DEFERRED_QWEN_GLM.unit_square.cells.messages, reranked.correct.n |
+| `dq-unitsquare-cells-messagesreranked-tokens` | 4,664 | DEFERRED_QWEN_GLM.unit_square.cells.messages, reranked.tokens |
+| `dq-unitsquare-cells-messagesreranked-ungraded` | 0 | DEFERRED_QWEN_GLM.unit_square.cells.messages, reranked.ungraded |
+| `dq-unitsquare-cells-exchangesnotreranked-correct` | 14.0 | DEFERRED_QWEN_GLM.unit_square.cells.exchanges, not reranked.correct |
+| `dq-unitsquare-cells-exchangesnotreranked-correct-ci` | [10.5, 17.6] | DEFERRED_QWEN_GLM.unit_square.cells.exchanges, not reranked.correct |
+| `dq-unitsquare-cells-exchangesnotreranked-correct-n` | 380 | DEFERRED_QWEN_GLM.unit_square.cells.exchanges, not reranked.correct.n |
+| `dq-unitsquare-cells-exchangesnotreranked-tokens` | 4,461 | DEFERRED_QWEN_GLM.unit_square.cells.exchanges, not reranked.tokens |
+| `dq-unitsquare-cells-exchangesnotreranked-ungraded` | 0 | DEFERRED_QWEN_GLM.unit_square.cells.exchanges, not reranked.ungraded |
+| `dq-unitsquare-cells-exchangesreranked-correct` | 34.6 | DEFERRED_QWEN_GLM.unit_square.cells.exchanges, reranked.correct |
+| `dq-unitsquare-cells-exchangesreranked-correct-ci` | [29.8, 39.3] | DEFERRED_QWEN_GLM.unit_square.cells.exchanges, reranked.correct |
+| `dq-unitsquare-cells-exchangesreranked-correct-n` | 379 | DEFERRED_QWEN_GLM.unit_square.cells.exchanges, reranked.correct.n |
+| `dq-unitsquare-cells-exchangesreranked-tokens` | 4,458 | DEFERRED_QWEN_GLM.unit_square.cells.exchanges, reranked.tokens |
+| `dq-unitsquare-cells-exchangesreranked-ungraded` | 1 | DEFERRED_QWEN_GLM.unit_square.cells.exchanges, reranked.ungraded |
+| `dq-unitsquare-steps-thererankeronmessages-diff` | +12.5 | DEFERRED_QWEN_GLM.unit_square.steps.the reranker, on messages |
+| `dq-unitsquare-steps-thererankeronmessages-ci` | [+8.2, +16.7] | DEFERRED_QWEN_GLM.unit_square.steps.the reranker, on messages |
+| `dq-unitsquare-steps-thererankeronmessages-n` | 377 | DEFERRED_QWEN_GLM.unit_square.steps.the reranker, on messages.n |
+| `dq-unitsquare-steps-thererankeronmessages-families` | 377 | DEFERRED_QWEN_GLM.unit_square.steps.the reranker, on messages.families |
+| `dq-unitsquare-steps-thererankeronmessages-p` | 2.3e-8 | DEFERRED_QWEN_GLM.unit_square.steps.the reranker, on messages.p |
+| `dq-unitsquare-steps-thererankeronmessages-better` | 60 | DEFERRED_QWEN_GLM.unit_square.steps.the reranker, on messages.better |
+| `dq-unitsquare-steps-thererankeronmessages-worse` | 13 | DEFERRED_QWEN_GLM.unit_square.steps.the reranker, on messages.worse |
+| `dq-unitsquare-steps-thererankeronmessages-sameprompt` | 0 | DEFERRED_QWEN_GLM.unit_square.steps.the reranker, on messages.same_prompt |
+| `dq-unitsquare-steps-thererankeronexchanges-diff` | +20.6 | DEFERRED_QWEN_GLM.unit_square.steps.the reranker, on exchanges |
+| `dq-unitsquare-steps-thererankeronexchanges-ci` | [+15.8, +25.3] | DEFERRED_QWEN_GLM.unit_square.steps.the reranker, on exchanges |
+| `dq-unitsquare-steps-thererankeronexchanges-n` | 379 | DEFERRED_QWEN_GLM.unit_square.steps.the reranker, on exchanges.n |
+| `dq-unitsquare-steps-thererankeronexchanges-families` | 379 | DEFERRED_QWEN_GLM.unit_square.steps.the reranker, on exchanges.families |
+| `dq-unitsquare-steps-thererankeronexchanges-p` | 3.1e-15 | DEFERRED_QWEN_GLM.unit_square.steps.the reranker, on exchanges.p |
+| `dq-unitsquare-steps-thererankeronexchanges-better` | 92 | DEFERRED_QWEN_GLM.unit_square.steps.the reranker, on exchanges.better |
+| `dq-unitsquare-steps-thererankeronexchanges-worse` | 14 | DEFERRED_QWEN_GLM.unit_square.steps.the reranker, on exchanges.worse |
+| `dq-unitsquare-steps-thererankeronexchanges-sameprompt` | 1 | DEFERRED_QWEN_GLM.unit_square.steps.the reranker, on exchanges.same_prompt |
+| `dq-unitsquare-steps-exchangesagainstmessagesnotreranked-diff` | -6.9 | DEFERRED_QWEN_GLM.unit_square.steps.exchanges against messages, not reranked |
+| `dq-unitsquare-steps-exchangesagainstmessagesnotreranked-ci` | [-11.4, -2.6] | DEFERRED_QWEN_GLM.unit_square.steps.exchanges against messages, not reranked |
+| `dq-unitsquare-steps-exchangesagainstmessagesnotreranked-n` | 377 | DEFERRED_QWEN_GLM.unit_square.steps.exchanges against messages, not reranked.n |
+| `dq-unitsquare-steps-exchangesagainstmessagesnotreranked-families` | 377 | DEFERRED_QWEN_GLM.unit_square.steps.exchanges against messages, not reranked.families |
+| `dq-unitsquare-steps-exchangesagainstmessagesnotreranked-p` | 0.004 | DEFERRED_QWEN_GLM.unit_square.steps.exchanges against messages, not reranked.p |
+| `dq-unitsquare-steps-exchangesagainstmessagesnotreranked-better` | 25 | DEFERRED_QWEN_GLM.unit_square.steps.exchanges against messages, not reranked.better |
+| `dq-unitsquare-steps-exchangesagainstmessagesnotreranked-worse` | 51 | DEFERRED_QWEN_GLM.unit_square.steps.exchanges against messages, not reranked.worse |
+| `dq-unitsquare-steps-exchangesagainstmessagesnotreranked-sameprompt` | 0 | DEFERRED_QWEN_GLM.unit_square.steps.exchanges against messages, not reranked.same_prompt |
+| `dq-unitsquare-steps-exchangesagainstmessagesreranked-diff` | +1.3 | DEFERRED_QWEN_GLM.unit_square.steps.exchanges against messages, reranked |
+| `dq-unitsquare-steps-exchangesagainstmessagesreranked-ci` | [-3.7, +6.3] | DEFERRED_QWEN_GLM.unit_square.steps.exchanges against messages, reranked |
+| `dq-unitsquare-steps-exchangesagainstmessagesreranked-n` | 379 | DEFERRED_QWEN_GLM.unit_square.steps.exchanges against messages, reranked.n |
+| `dq-unitsquare-steps-exchangesagainstmessagesreranked-families` | 379 | DEFERRED_QWEN_GLM.unit_square.steps.exchanges against messages, reranked.families |
+| `dq-unitsquare-steps-exchangesagainstmessagesreranked-p` | 0.675 | DEFERRED_QWEN_GLM.unit_square.steps.exchanges against messages, reranked.p |
+| `dq-unitsquare-steps-exchangesagainstmessagesreranked-better` | 48 | DEFERRED_QWEN_GLM.unit_square.steps.exchanges against messages, reranked.better |
+| `dq-unitsquare-steps-exchangesagainstmessagesreranked-worse` | 43 | DEFERRED_QWEN_GLM.unit_square.steps.exchanges against messages, reranked.worse |
+| `dq-unitsquare-steps-exchangesagainstmessagesreranked-sameprompt` | 0 | DEFERRED_QWEN_GLM.unit_square.steps.exchanges against messages, reranked.same_prompt |
+| `dq-unitsquare-steps-smallversionagainstmessagesreranked-diff` | +5.0 | DEFERRED_QWEN_GLM.unit_square.steps.small version against messages, reranked |
+| `dq-unitsquare-steps-smallversionagainstmessagesreranked-ci` | [+0.0, +10.3] | DEFERRED_QWEN_GLM.unit_square.steps.small version against messages, reranked |
+| `dq-unitsquare-steps-smallversionagainstmessagesreranked-n` | 379 | DEFERRED_QWEN_GLM.unit_square.steps.small version against messages, reranked.n |
+| `dq-unitsquare-steps-smallversionagainstmessagesreranked-families` | 379 | DEFERRED_QWEN_GLM.unit_square.steps.small version against messages, reranked.families |
+| `dq-unitsquare-steps-smallversionagainstmessagesreranked-p` | 0.07 | DEFERRED_QWEN_GLM.unit_square.steps.small version against messages, reranked.p |
+| `dq-unitsquare-steps-smallversionagainstmessagesreranked-better` | 59 | DEFERRED_QWEN_GLM.unit_square.steps.small version against messages, reranked.better |
+| `dq-unitsquare-steps-smallversionagainstmessagesreranked-worse` | 40 | DEFERRED_QWEN_GLM.unit_square.steps.small version against messages, reranked.worse |
+| `dq-unitsquare-steps-smallversionagainstmessagesreranked-sameprompt` | 0 | DEFERRED_QWEN_GLM.unit_square.steps.small version against messages, reranked.same_prompt |
+| `dq-unitsquare-steps-iceasshippedagainstmessagesreranked-diff` | +6.0 | DEFERRED_QWEN_GLM.unit_square.steps.ICE as shipped against messages, reranked |
+| `dq-unitsquare-steps-iceasshippedagainstmessagesreranked-ci` | [+1.1, +11.1] | DEFERRED_QWEN_GLM.unit_square.steps.ICE as shipped against messages, reranked |
+| `dq-unitsquare-steps-iceasshippedagainstmessagesreranked-n` | 380 | DEFERRED_QWEN_GLM.unit_square.steps.ICE as shipped against messages, reranked.n |
+| `dq-unitsquare-steps-iceasshippedagainstmessagesreranked-families` | 380 | DEFERRED_QWEN_GLM.unit_square.steps.ICE as shipped against messages, reranked.families |
+| `dq-unitsquare-steps-iceasshippedagainstmessagesreranked-p` | 0.027 | DEFERRED_QWEN_GLM.unit_square.steps.ICE as shipped against messages, reranked.p |
+| `dq-unitsquare-steps-iceasshippedagainstmessagesreranked-better` | 61 | DEFERRED_QWEN_GLM.unit_square.steps.ICE as shipped against messages, reranked.better |
+| `dq-unitsquare-steps-iceasshippedagainstmessagesreranked-worse` | 38 | DEFERRED_QWEN_GLM.unit_square.steps.ICE as shipped against messages, reranked.worse |
+| `dq-unitsquare-steps-iceasshippedagainstmessagesreranked-sameprompt` | 0 | DEFERRED_QWEN_GLM.unit_square.steps.ICE as shipped against messages, reranked.same_prompt |
 | `dq-parts2k-iceasshipped-correct` | 39.2 | DEFERRED_QWEN_GLM.parts_2k.ICE as shipped.correct |
 | `dq-parts2k-iceasshipped-correct-ci` | [34.5, 44.2] | DEFERRED_QWEN_GLM.parts_2k.ICE as shipped.correct |
 | `dq-parts2k-iceasshipped-correct-n` | 380 | DEFERRED_QWEN_GLM.parts_2k.ICE as shipped.correct.n |

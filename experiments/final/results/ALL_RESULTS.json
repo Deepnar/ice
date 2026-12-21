@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-20",
- "commit": "310f742f",
+ "generated": "2026-12-21",
+ "commit": "de30e1d3",
  "version": "v3",
  "part_a": {
   "final-report": {
@@ -30978,9 +30978,9 @@
    "no_verdict": 0,
    "by_history": {
     "B": 4,
-    "ICE2": 2,
-    "A": 1,
     "SW": 1,
+    "A": 1,
+    "ICE2": 2,
     "LAP": 1
    },
    "passages": 40,
@@ -37485,6 +37485,138 @@
      "better": 86,
      "worse": 24,
      "same_prompt": 0
+    }
+   },
+   "unit_square": {
+    "cells": {
+     "messages, not reranked": {
+      "correct": {
+       "n": 377,
+       "rate": 0.2095,
+       "ci95": [
+        0.1698,
+        0.252
+       ]
+      },
+      "tokens": 4645,
+      "ungraded": 0
+     },
+     "messages, reranked": {
+      "correct": {
+       "n": 380,
+       "rate": 0.3316,
+       "ci95": [
+        0.2842,
+        0.3789
+       ]
+      },
+      "tokens": 4664,
+      "ungraded": 0
+     },
+     "exchanges, not reranked": {
+      "correct": {
+       "n": 380,
+       "rate": 0.1395,
+       "ci95": [
+        0.1053,
+        0.1763
+       ]
+      },
+      "tokens": 4461,
+      "ungraded": 0
+     },
+     "exchanges, reranked": {
+      "correct": {
+       "n": 379,
+       "rate": 0.3456,
+       "ci95": [
+        0.2982,
+        0.3931
+       ]
+      },
+      "tokens": 4458,
+      "ungraded": 1
+     }
+    },
+    "steps": {
+     "the reranker, on messages": {
+      "n": 377,
+      "families": 377,
+      "diff": 0.1247,
+      "ci95": [
+       0.0822,
+       0.1671
+      ],
+      "p": 2.3070738505242644e-08,
+      "better": 60,
+      "worse": 13,
+      "same_prompt": 0
+     },
+     "the reranker, on exchanges": {
+      "n": 379,
+      "families": 379,
+      "diff": 0.2058,
+      "ci95": [
+       0.1583,
+       0.2533
+      ],
+      "p": 3.0602379412652396e-15,
+      "better": 92,
+      "worse": 14,
+      "same_prompt": 1
+     },
+     "exchanges against messages, not reranked": {
+      "n": 377,
+      "families": 377,
+      "diff": -0.069,
+      "ci95": [
+       -0.1141,
+       -0.0265
+      ],
+      "p": 0.0038362357516146246,
+      "better": 25,
+      "worse": 51,
+      "same_prompt": 0
+     },
+     "exchanges against messages, reranked": {
+      "n": 379,
+      "families": 379,
+      "diff": 0.0132,
+      "ci95": [
+       -0.0369,
+       0.0633
+      ],
+      "p": 0.6752224599160567,
+      "better": 48,
+      "worse": 43,
+      "same_prompt": 0
+     },
+     "small version against messages, reranked": {
+      "n": 379,
+      "families": 379,
+      "diff": 0.0501,
+      "ci95": [
+       0.0,
+       0.1029
+      ],
+      "p": 0.06990057369494637,
+      "better": 59,
+      "worse": 40,
+      "same_prompt": 0
+     },
+     "ICE as shipped against messages, reranked": {
+      "n": 380,
+      "families": 380,
+      "diff": 0.0605,
+      "ci95": [
+       0.0105,
+       0.1105
+      ],
+      "p": 0.026525106848394427,
+      "better": 61,
+      "worse": 38,
+      "same_prompt": 0
+     }
     }
    },
    "parts_2k": {

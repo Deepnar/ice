@@ -1,6 +1,6 @@
 # ALL RESULTS — FINAL (LSREP, LongMemEval-S, LoCoMo, BEAM) and Z4 (Mem0, A-Mem, Graphiti)
 
-Generated 2026-12-20 at commit `310f742f` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
+Generated 2026-12-21 at commit `de30e1d3` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
 
 Grades: judge Muse 1.3, rubric grade-2 (correct / partial / incorrect / uncertain; ACC counts only 'correct'); synthetic grades re-graded with SOURCES filled (pre-registration revision 21). Second-model checks: GPT-6 Luna answers, Claude Haiku 5.5 judges (revision 20).
 
@@ -2490,6 +2490,24 @@ Only the asks re-asked at the four points; the six people's original asks carry 
 | Graphiti, Qwen4 / GLM | 9.2 [4.0, 15.8] (n 76) | 16.7 [10.7, 22.7] (n 150) | 18.0 [13.8, 22.5] (n 289) | 19.4 [15.8, 23.3] (n 417) |
 | ICE − vector, Muse / Muse | +6.7 [-4.0, +18.7] | +12.7 [+5.3, +20.7] | +11.8 [+5.9, +17.7] | +8.2 [+3.1, +13.0] |
 | ICE − vector, Qwen4 / GLM | +6.6 [-4.0, +17.1] | +10.7 [+3.3, +18.0] | +12.8 [+6.9, +18.7] | +12.7 [+7.9, +17.5] |
+
+#### 4b. What is stored x whether it is reranked, at 2K (six people, last-point asks)
+
+| version | % correct | answers | prompt tokens | ungraded |
+|---|---|---|---|---|
+| messages, not reranked | 20.9 [17.0, 25.2] | 377 | 4645 | 0 |
+| messages, reranked | 33.2 [28.4, 37.9] | 380 | 4664 | 0 |
+| exchanges, not reranked | 14.0 [10.5, 17.6] | 380 | 4461 | 0 |
+| exchanges, reranked | 34.6 [29.8, 39.3] | 379 | 4458 | 1 |
+
+| step | asks | points | 95% CI | McNemar p |
+|---|---|---|---|---|
+| the reranker, on messages | 377 | +12.5 | [+8.2, +16.7] | 2.3e-08 |
+| the reranker, on exchanges | 379 | +20.6 | [+15.8, +25.3] | 3.1e-15 |
+| exchanges against messages, not reranked | 377 | -6.9 | [-11.4, -2.6] | 0.0038 |
+| exchanges against messages, reranked | 379 | +1.3 | [-3.7, +6.3] | 0.68 |
+| small version against messages, reranked | 379 | +5.0 | [+0.0, +10.3] | 0.07 |
+| ICE as shipped against messages, reranked | 380 | +6.0 | [+1.1, +11.1] | 0.027 |
 
 #### 4. ICE's parts at a real 2,000-token budget (six people, last-point questions)
 

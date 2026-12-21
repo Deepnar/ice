@@ -67,6 +67,24 @@ Only the asks re-asked at the four points; the six people's original asks carry 
 | ICE − vector, Muse / Muse | +6.7 [-4.0, +18.7] | +12.7 [+5.3, +20.7] | +11.8 [+5.9, +17.7] | +8.2 [+3.1, +13.0] |
 | ICE − vector, Qwen4 / GLM | +6.6 [-4.0, +17.1] | +10.7 [+3.3, +18.0] | +12.8 [+6.9, +18.7] | +12.7 [+7.9, +17.5] |
 
+## 4b. What is stored x whether it is reranked, at 2K (six people, last-point asks)
+
+| version | % correct | answers | prompt tokens | ungraded |
+|---|---|---|---|---|
+| messages, not reranked | 20.9 [17.0, 25.2] | 377 | 4645 | 0 |
+| messages, reranked | 33.2 [28.4, 37.9] | 380 | 4664 | 0 |
+| exchanges, not reranked | 14.0 [10.5, 17.6] | 380 | 4461 | 0 |
+| exchanges, reranked | 34.6 [29.8, 39.3] | 379 | 4458 | 1 |
+
+| step | asks | points | 95% CI | McNemar p |
+|---|---|---|---|---|
+| the reranker, on messages | 377 | +12.5 | [+8.2, +16.7] | 2.3e-08 |
+| the reranker, on exchanges | 379 | +20.6 | [+15.8, +25.3] | 3.1e-15 |
+| exchanges against messages, not reranked | 377 | -6.9 | [-11.4, -2.6] | 0.0038 |
+| exchanges against messages, reranked | 379 | +1.3 | [-3.7, +6.3] | 0.68 |
+| small version against messages, reranked | 379 | +5.0 | [+0.0, +10.3] | 0.07 |
+| ICE as shipped against messages, reranked | 380 | +6.0 | [+1.1, +11.1] | 0.027 |
+
 ## 4. ICE's parts at a real 2,000-token budget (six people, last-point questions)
 
 | version | answers | % correct | 95% CI | % correct or partial | prompt tokens | ungraded | prompt identical to small |
