@@ -89,7 +89,8 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
   finished). In it: every "the code / the histories / the runs are in the repository" line checked against the
   final homes (the LSREP repo, the research repo's new name, the Hugging Face datasets); Muse's six-people cells,
   now "--" in the run-19 tables (needs `second-muse-six` graded, then `second_model.py`, `generate_numbers.py`,
-  build); the mentor review's leftovers (`experiments/paper_shared/SINGLE_PAPER_REVIEW.md`: ONE result figure in the main
+  build); the leftovers of Review M (a cold review by a model prompted to read as the authors' mentor, not a person;
+  `experiments/paper_shared/SINGLE_PAPER_REVIEW.md`: ONE result figure in the main
   text (see below), thin appendix sections merged, one error example per layer, Table A.2's F1 bolding); readers' fixes.
   **"Chosen by hand" goes (maintainer, 2026-12-22):** reviewers read it as cherry-picking. It is replaced by the rule as
   pre-registration revision 36 records it, which is NOT a random draw and must not be called one: users grouped by topic,
@@ -113,8 +114,8 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
   project that goes on and changes because LSREP needs facts that are stated, replaced and superseded over a long
   history (the swap rule replaced any history with fewer than 40 confirmed changes). Keep "Users drawn at random were
   not tested."
-  **One result figure in the main text (maintainer, 2026-12-22; Review M point 9 and an outside reader agree):** the
-  main text has only the two method diagrams. First choice, the mentor's: each test and each real history as a point,
+  **One result figure in the main text (maintainer, 2026-12-22; Review M point 9 and a second model's read agree):** the
+  main text has only the two method diagrams. First choice, Review M's: each test and each real history as a point,
   x = share of its questions about the assistant's words, y = ICE minus vector search in evidence found at 2K (no
   model; the saved selections hold it). If the points line up, the one figure shows both the flip and its cause; check
   that before drawing it. Fallback if they do not: paired bars, accuracy and evidence found at 2K, LongMemEval against
