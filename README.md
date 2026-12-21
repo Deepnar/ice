@@ -11,14 +11,14 @@ everything it has discussed, on your own hardware.
 ### ICE: what happens to one message
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 420, "nodeSpacing": 30, "rankSpacing": 32}}}%%
 flowchart TB
-    C["Chat client"] --> K{"Is memory needed?"}
-    K -- yes --> S["Keywords · meaning · facts · archive<br/>searched in parallel"]
-    S --> F["Fused, reranked, packed<br/>into a token budget, dated"]
-    F --> M["Your model (Ollama or vLLM)"]
+    C["Chat client"] --> K(["Is memory needed? (a small classifier)"])
+    K -- yes --> S["Keywords · meaning · facts · archive, searched in parallel"]
+    S --> F["Fused, reranked, packed into a token budget, each piece dated"]
+    F --> M["Your model answers (Ollama or vLLM); the answer streams back"]
     K -- no --> M
-    M --> A["Answer streamed back"]
-    A -. after the answer .-> B["Exchange stored verbatim;<br/>facts written, quoted and checked"]
+    M -. after the answer .-> B["Exchange stored verbatim; facts written, quoted and checked"]
     B --> DB[("PostgreSQL + pgvector")]
     DB -.-> S
 ```
@@ -29,14 +29,13 @@ LSREP, the test both papers use, replays a conversation through any memory and a
 history grows.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 420, "nodeSpacing": 30, "rankSpacing": 32}}}%%
 flowchart TB
-    H["A long history: synthetic from a plan,<br/>or a real person's chats"] --> R["Replayed turn by turn<br/>into the memory under test"]
-    R --> CP["Checkpoint: the store is frozen"]
-    CP --> Q["Questions asked; each asked again<br/>at 25 · 50 · 75 · 100% of the history"]
-    Q --> SEL["The memory fills the prompt"]
-    SEL --> ANS["A model answers"]
-    ANS --> J["Judged against the key valid now<br/>(keys change when a fact does)"]
-    SEL -. no model, no judge .-> E["Evidence found:<br/>did the cited turns reach the prompt?"]
+    H["A long history: synthetic from a plan, or a real person's chats"] --> R["Replayed turn by turn into the memory under test"]
+    R --> CP["Checkpoint: the store is frozen and the questions due here are asked, each again at 25 · 50 · 75 · 100% of the history"]
+    CP --> SEL["The memory fills the prompt; a model answers"]
+    SEL --> J["Judged against the key valid at this checkpoint (keys change when a fact does)"]
+    SEL -. no model, no judge .-> E["Evidence found: did the cited turns reach the prompt?"]
 ```
 
 ## Papers
