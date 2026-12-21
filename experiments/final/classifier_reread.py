@@ -79,6 +79,7 @@ def compare(h, head):
     """Per ask of *h* read both ways: (gate changed, selection identical) and, on questions with evidence, the three measures each way."""
     occ, shipped, new = E.keys(h), U.FINAL / f"local-read-{h}", out_dir(head, h)
     gate, same, moved, ev_new, ev_old, n = 0, 0, 0, {}, {}, 0
+    on_off = off_on = 0                                       # the fetch decision's flips, by direction
     for a in json.loads(asks_of(h).read_text()):
         p_old, p_new = unit(shipped, "full_default", a["id"]), unit(new, "full_default", a["id"])
         if not (p_old and p_new):
@@ -87,13 +88,17 @@ def compare(h, head):
         n += 1
         p = lambda st: (st.get("gate") or {}).get("classifier_p_ltm")
         moved += p(s_old) != p(s_new)                         # proof the swapped head was the one that read
-        gate += bool((s_old.get("gate") or {}).get("final_retrieve")) != bool((s_new.get("gate") or {}).get("final_retrieve"))
+        f_old, f_new = (bool((s.get("gate") or {}).get("final_retrieve")) for s in (s_old, s_new))
+        gate += f_old != f_new
+        on_off += f_old and not f_new
+        off_on += f_new and not f_old
         sel_old, sel_new = s_old.get("selected") or [], s_new.get("selected") or []
         same += [x.get("text") for x in sel_old] == [x.get("text") for x in sel_new]
         o = occ.get(a["id"])
         if a.get("kind", "question") == "question" and o and not o.get("expected_abstention") and (ev := R.cited(o)):
             ev_old[f"{h}|{a['id']}"], ev_new[f"{h}|{a['id']}"] = measure(sel_old, ev)[:3], measure(sel_new, ev)[:3]
-    return dict(read=n, head_p_differs=moved, fetch_changed=gate, selection_identical=same), ev_new, ev_old
+    return dict(read=n, head_p_differs=moved, fetch_changed=gate, fetch_on_to_off=on_off, fetch_off_to_on=off_on,
+                selection_identical=same), ev_new, ev_old
 
 
 def report():
@@ -101,9 +106,9 @@ def report():
                    "Evidence only; FINAL's saved stores; ICE as tested. *without*: head retrained without the test conversations; "
                    "*same*: the same recipe on every row (retraining noise). Differences: retrained minus shipped, points, paired per "
                    "question, 95% interval over question families.", "",
-                   "| head | asks read (probability moved) | fetch decision changed | selection identical | found | in ten | in first 2K |", "|---|---|---|---|---|---|---|"]
+                   "| head | asks read (probability moved) | fetch decision changed (on to off / off to on) | selection identical | evidence changed | found | in ten | in first 2K |", "|---|---|---|---|---|---|---|---|"]
     for head in HEADS:
-        counts, new, old = dict(read=0, head_p_differs=0, fetch_changed=0, selection_identical=0), {}, {}
+        counts, new, old = dict(read=0, head_p_differs=0, fetch_changed=0, fetch_on_to_off=0, fetch_off_to_on=0, selection_identical=0), {}, {}
         for h in U.PRIVATE:
             c, a, b = compare(h, head)
             for k in counts:
@@ -111,15 +116,17 @@ def report():
             new.update(a)
             old.update(b)
         if not counts["read"]:
-            md.append(f"| {head} | not read | | | | | |")
+            md.append(f"| {head} | not read | | | | | | |")
             continue
         if not counts["head_p_differs"]:
-            md.append(f"| {head} | {counts['read']} | **NOT SWAPPED: every classifier probability equals the shipped read's; void** | | | | |")
+            md.append(f"| {head} | {counts['read']} | **NOT SWAPPED: every classifier probability equals the shipped read's; void** | | | | | |")
             continue
         diffs = {m: paired({k: v[i] for k, v in new.items()}, {k: v[i] for k, v in old.items()}) for i, m in enumerate(("found", "top10", "first2k"))}
-        out[head] = dict(counts, questions_with_evidence=len(new), diff=diffs)
+        changed = sorted(k for k in new if new[k] != old[k])          # asks whose evidence (any of the three measures) moved
+        out[head] = dict(counts, questions_with_evidence=len(new), evidence_changed=len(changed), evidence_changed_asks=changed, diff=diffs)
         cell = lambda d: f"{100 * d['diff']:+.1f} [{100 * d['ci95'][0]:+.1f}, {100 * d['ci95'][1]:+.1f}]"
-        md.append(f"| {head} | {counts['read']} ({counts['head_p_differs']}) | {counts['fetch_changed']} | {counts['selection_identical']} | "
+        md.append(f"| {head} | {counts['read']} ({counts['head_p_differs']}) | {counts['fetch_changed']} ({counts['fetch_on_to_off']} / {counts['fetch_off_to_on']}) | "
+                  f"{counts['selection_identical']} | {len(changed)} of {len(new)} | "
                   + " | ".join(cell(diffs[m]) for m in ("found", "top10", "first2k")) + " |")
     (RESULTS / "CLASSIFIER_REREAD.json").write_text(json.dumps(out, indent=1) + "\n")
     (RESULTS / "CLASSIFIER_REREAD.md").write_text("\n".join(md) + "\n")

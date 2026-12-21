@@ -1799,6 +1799,28 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-21, commit 
 | `cl-t-noise-intent` | 489-560 | classifier_overlap.turns_changed['retraining noise'].intent |
 | `cl-t-noise-creative` | 20-22 | classifier_overlap.turns_changed['retraining noise'].creative |
 | `cl-t-noise-n` | 1,969 | classifier_overlap.turns_changed['retraining noise'].n |
+| `cr-without-read` | 408 | CLASSIFIER_REREAD.without.read |
+| `cr-without-fetch` | 4 | CLASSIFIER_REREAD.without.fetch_changed |
+| `cr-without-fetchoff` | 2 | CLASSIFIER_REREAD.without.fetch_on_to_off |
+| `cr-without-fetchon` | 2 | CLASSIFIER_REREAD.without.fetch_off_to_on |
+| `cr-without-moved` | 161 | CLASSIFIER_REREAD.without.read - selection_identical |
+| `cr-without-evq` | 322 | CLASSIFIER_REREAD.without.questions_with_evidence |
+| `cr-without-evchanged` | 1 | CLASSIFIER_REREAD.without.evidence_changed |
+| `cr-without-found-diff` | -0.3 | CLASSIFIER_REREAD.without.diff.found.diff |
+| `cr-without-found-ci` | [-1.0, +0.0] | CLASSIFIER_REREAD.without.diff.found.ci95 |
+| `cr-without-first2k-diff` | +0.0 | CLASSIFIER_REREAD.without.diff.first2k.diff |
+| `cr-without-first2k-ci` | [+0.0, +0.0] | CLASSIFIER_REREAD.without.diff.first2k.ci95 |
+| `cr-noise-read` | 408 | CLASSIFIER_REREAD.same.read |
+| `cr-noise-fetch` | 0 | CLASSIFIER_REREAD.same.fetch_changed |
+| `cr-noise-fetchoff` | 0 | CLASSIFIER_REREAD.same.fetch_on_to_off |
+| `cr-noise-fetchon` | 0 | CLASSIFIER_REREAD.same.fetch_off_to_on |
+| `cr-noise-moved` | 58 | CLASSIFIER_REREAD.same.read - selection_identical |
+| `cr-noise-evq` | 322 | CLASSIFIER_REREAD.same.questions_with_evidence |
+| `cr-noise-evchanged` | 0 | CLASSIFIER_REREAD.same.evidence_changed |
+| `cr-noise-found-diff` | +0.0 | CLASSIFIER_REREAD.same.diff.found.diff |
+| `cr-noise-found-ci` | [+0.0, +0.0] | CLASSIFIER_REREAD.same.diff.found.ci95 |
+| `cr-noise-first2k-diff` | +0.0 | CLASSIFIER_REREAD.same.diff.first2k.diff |
+| `cr-noise-first2k-ci` | [+0.0, +0.0] | CLASSIFIER_REREAD.same.diff.first2k.ci95 |
 | `write-s1` | 17 | part_b.costs.S1.write_cost.median_seconds_per_turn |
 | `write-s2` | 50 | part_b.costs.S2.write_cost.median_seconds_per_turn |
 | `write-s3` | 34 | part_b.costs.S3.write_cost.median_seconds_per_turn |

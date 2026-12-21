@@ -1,0 +1,90 @@
+{
+ "without": {
+  "read": 408,
+  "head_p_differs": 408,
+  "fetch_changed": 4,
+  "fetch_on_to_off": 2,
+  "fetch_off_to_on": 2,
+  "selection_identical": 247,
+  "questions_with_evidence": 322,
+  "evidence_changed": 1,
+  "evidence_changed_asks": [
+   "A|A:fam024@275#0"
+  ],
+  "diff": {
+   "found": {
+    "asks": 322,
+    "questions": 209,
+    "diff": -0.0031,
+    "ci95": [
+     -0.0096,
+     0.0
+    ],
+    "p": 1.0
+   },
+   "top10": {
+    "asks": 322,
+    "questions": 209,
+    "diff": -0.0031,
+    "ci95": [
+     -0.0096,
+     0.0
+    ],
+    "p": 1.0
+   },
+   "first2k": {
+    "asks": 322,
+    "questions": 209,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0
+   }
+  }
+ },
+ "same": {
+  "read": 408,
+  "head_p_differs": 408,
+  "fetch_changed": 0,
+  "fetch_on_to_off": 0,
+  "fetch_off_to_on": 0,
+  "selection_identical": 350,
+  "questions_with_evidence": 322,
+  "evidence_changed": 0,
+  "evidence_changed_asks": [],
+  "diff": {
+   "found": {
+    "asks": 322,
+    "questions": 209,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0
+   },
+   "top10": {
+    "asks": 322,
+    "questions": 209,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0
+   },
+   "first2k": {
+    "asks": 322,
+    "questions": 209,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0
+   }
+  }
+ }
+}

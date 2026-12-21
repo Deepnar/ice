@@ -653,6 +653,19 @@ def build(j):
                     n.put(f"cl-{short}-{tag}-{f}", f"{vals[0]}" if vals[0] == vals[-1] else f"{vals[0]}--{vals[-1]}",
                           f"classifier_overlap.{what}['{k}'].{f}", plain=f"{vals[0]}-{vals[-1]}")
             n.int(f"cl-{short}-{tag}-n", runs[0]["n"], f"classifier_overlap.{what}['{k}'].n")
+    rr = json.loads((ROOT / "experiments/final/results/CLASSIFIER_REREAD.json").read_text())   # classifier_reread.py: read again
+    for head, tag in (("without", "without"), ("same", "noise")):
+        x, src = rr[head], f"CLASSIFIER_REREAD.{head}"
+        n.int(f"cr-{tag}-read", x["read"], src + ".read")
+        n.int(f"cr-{tag}-fetch", x["fetch_changed"], src + ".fetch_changed")
+        n.int(f"cr-{tag}-fetchoff", x["fetch_on_to_off"], src + ".fetch_on_to_off")
+        n.int(f"cr-{tag}-fetchon", x["fetch_off_to_on"], src + ".fetch_off_to_on")
+        n.int(f"cr-{tag}-moved", x["read"] - x["selection_identical"], src + ".read - selection_identical")
+        n.int(f"cr-{tag}-evq", x["questions_with_evidence"], src + ".questions_with_evidence")
+        n.int(f"cr-{tag}-evchanged", x["evidence_changed"], src + ".evidence_changed")
+        for m in ("found", "first2k"):
+            n.diff(f"cr-{tag}-{m}-diff", x["diff"][m]["diff"], f"{src}.diff.{m}.diff")
+            n.interval(f"cr-{tag}-{m}-ci", x["diff"][m]["ci95"], f"{src}.diff.{m}.ci95")
     for h, x in b["costs"].items():
         w = (x.get("write_cost") or {}).get("median_seconds_per_turn")
         if w is not None:

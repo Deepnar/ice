@@ -10540,3 +10540,21 @@ No model call; saved reads and grades only. Exploratory. `experiments/final/ice_
   evidence, SEARCH_UNIT). The paper's "a reranker over whole exchanges" claim was narrowed to "a reranker".
 - Also 20 Dec (late), fixed and recorded: TRAPS 188 (per-person gaps in points read as fractions) and 189 (four points from a tag only
   added asks carry; now points-map.json). LongMemEval ICE-vector paired interval -6.0 [-13.0, +1.0] added.
+
+## 2026-12-21 — the author's histories read again with a classifier head never trained on them (v3; evidence only; Exploratory)
+
+- **What ran:** `classifier_reread.py --train` (both heads retrained with classifier_overlap.py's recipe: *without* every row of the five
+  test conversations; *same*, every row, as the retraining noise), then runner lane `clf` (`logs/run-commands/31-classifier-reread.sh`),
+  stages `clf-reread-<head>-<h>`: ICE as tested (`full_default`) reads FINAL's asks of A, SW, LAP, ICE2 and B again from FINAL's saved
+  stores with each head; `--report` → `results/CLASSIFIER_REREAD.{json,md}`. No answering model, no judge. Stores NOT rebuilt (written
+  with the shipped head); only the read path's classifier is swapped.
+- **Control:** the classifier probability differs from the shipped read on 408/408 asks for both heads (the swapped head did the reading).
+- **Result (without / noise):** fetch decision changed 4 / 0 (all on A: two questions shipped-fetch to no-fetch, one of them never-said;
+  two no-memory controls no-fetch to fetch); selected pieces differ on 161 / 58 of 408; evidence changed on 1 / 0 of 322 asks with
+  evidence (A:fam024@275, found 1.0 → 0.0: the retrained head would not fetch; classifier p 0.555 → 0.025). Evidence found −0.3
+  [−1.0, +0.0], in ten −0.3, in the first 2K +0.0.
+- **Reading:** the classifier's training on the author's chats moves ICE's search weights (intent tags) and so which pieces fill the
+  prompt, but not whether the cited turns reach it: one question of 322. It cannot account for ICE's lead on the author's histories
+  (+11.9 points ACC). Answers were not re-graded; the write path (stores, facts) used the shipped head and was not redone.
+- **Paper:** appendix B's "not read again" sentence replaced by the result (keys `cr-*`, generate_numbers from CLASSIFIER_REREAD.json);
+  Limitations now cites 1 of 322. `classifier_reread.py` report gained fetch flips by direction and the evidence-changed count.
