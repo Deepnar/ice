@@ -35,6 +35,10 @@ chats (a reranker), and nothing ICE adds beyond two searches and that reranker w
 - 📄 Paper — arXiv link to follow; [PDF and the v3 classifier](https://github.com/Deepnar/ice/releases/tag/rashomon-v1) in release `rashomon-v1`
 - 🏷 Evaluated system — git tag `v3-z3-freeze`
 - 📊 Every number in the paper — [`ALL_RESULTS.md`](experiments/final/results/ALL_RESULTS.md), generated from the run files
+- 🤗 On Hugging Face ([collection](https://huggingface.co/collections/Deepnar/rashomon-recall-ice-v3-6b294cbd63ed64dff03b193d)):
+  the test's histories, questions and keys ([`lsrep`](https://huggingface.co/datasets/Deepnar/lsrep)), every saved
+  prompt, answer and grade ([`rashomon-recall-runs`](https://huggingface.co/datasets/Deepnar/rashomon-recall-runs)),
+  and the v3 classifier ([`ice-v3-classifier`](https://huggingface.co/Deepnar/ice-v3-classifier))
 - 🧾 Pre-registration and its dated revisions — [`FINAL_PREREGISTRATION.md`](docs/specs/FINAL_PREREGISTRATION.md)
 - ✍️ Paper source — [`experiments/paper_single/`](experiments/paper_single/); every number is typeset from the results file
 
