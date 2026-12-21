@@ -82,6 +82,10 @@ for a, b in (("; in the tests that happened once in some 4,900 reads.}", ".}"),
     t = t.replace(a, b)
 
 FIXES = [
+ ("For Mem0, A-Mem and Graphiti this is the only result on these histories (\\cref{sec:trust}).",
+  "Their answers, in the Qwen set-up: \\cref{tab:six,tab:sixperson}."),
+ ("Every graded answer of each system; the memory systems were not graded on the six people. \\ByMuse}",
+  "Every graded answer of each system; in the Muse set-up the memory systems were not graded on the six people. \\ByMuse}"),
  ("A rule allowed a weak history to be replaced before any answer; it was not used. ", ""),
  ("A seventh person was dropped because their 800K tokens covered three days.",
   "Each was matched to the kind and density of one of the author's histories (two invented worlds like FICTION and WORLD, two technical builds like PLANNING, a student's mixed project like PURCHASE, a company's analysis like SOFTWARE), and homework and one-off requests were left out. Before the choice was final, every message was compared in 48-character pieces with the classifier's training rows, LoCoMo, LongMemEval, BEAM, the synthetic suite and the author's histories; only error messages and stock phrases matched. A seventh person was dropped because their 800K tokens covered three days. Two spares were named in advance to replace a history whose changes or questions proved weak; neither was needed."),
