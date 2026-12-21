@@ -75,6 +75,10 @@ tone, so review A is not run separately unless the maintainer asks.
 > 9. Anything unclear about what was actually done (data, systems, set-up, grading) that would make a reader distrust a result.
 >
 > **4. What the paper says**
+> 9b. **The main finding, as you read it.** Before anything else in this part: as a reader, what is the ONE main contribution, the
+>     finding this paper adds that others did not have, and the one you find hardest to argue with? Is it showcased properly: stated early,
+>     plainly, with its evidence in the main text, and carried through to the end? Or is it mixed in among other results so that a reader
+>     could miss it or come away with a different main point? What would make it stand out, without overstating it?
 > 10. In two sentences, what is the paper's message? Do the title ("Rashomon Recall"), the abstract, the introduction and the conclusion
 >     all carry it? Which two results would you lead with, and are they the ones the abstract leads with?
 > 11. What does it say about memory SYSTEMS, and what about the TESTS of them, one sentence each? Are both clear, does either swallow the
