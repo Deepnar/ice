@@ -48,8 +48,9 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
 
 - [ ] <a id="r0"></a>**R0 When arXiv announces the paper** — its arXiv number goes into the README (badge and the
   `sonar2026rashomon` BibTeX: `eprint`, `archivePrefix`, `primaryClass`, `url`), `CITATION.cff`, the `rashomon-v1`
-  release notes and the GitHub About box (its link still points at paper 1, `arxiv.org/abs/2609.16730`, and its
-  description names only LSREP); the split PDFs (`build.sh single-split`) are re-cut from arXiv's PDF so they carry
+  release notes and the GitHub About box. *The About link, decided 2026-12-21:* the Hugging Face collection now
+  (set that day, with a new description naming ICE, LSREP and both papers), the paper's arXiv page once it is
+  announced, and the [R6](#r6) website once it is live; the split PDFs (`build.sh single-split`) are re-cut from arXiv's PDF so they carry
   its stamp, then re-attached to the release. *Example:* the README's "arXiv link to follow" becomes the abs link.
   Nothing else; the paper's own text changes only in [R5](#r5).
 - [ ] <a id="r1"></a>**R1 Repository layout — three repos, decided before either is built** — this repo becomes
@@ -92,6 +93,13 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
   figure, thin appendix sections merged, one error example per layer, Table A.2's F1 bolding); readers' fixes.
   Every number through `\R{key}`; `check_numbers.py` must pass. *Example:* "Code, synthetic suite and harness:
   github.com/Deepnar/ice" becomes the LSREP repo's link, with the Hugging Face collection beside it.
+- [ ] <a id="r6"></a>**R6 An interactive website for the paper, ICE and LSREP (maintainer, 2026-12-21)** — every
+  part of the paper shown so a visitor gets the whole of it quickly: interactive diagrams, scroll-driven steps and
+  animations, each claim with its number from `ALL_RESULTS` (never retyped). *Example:* scroll through one question's
+  replay (the store frozen at each checkpoint, the key changing when the fact does), then watch ICE and vector search
+  pick their pieces for the same question and see which one holds the assistant's reply. Once live, it is the About
+  link and is linked from the README, the Hugging Face cards and the next arXiv version. Host and order not decided
+  (GitHub Pages is the obvious host).
 - [ ] <a id="r4"></a>**R4 Archive pass, after the papers** — delete what only the experiments needed: the working
   memory stores and snapshots under `logs/` (about 50 GB), the trial databases, and the store copies kept for
   replays. Each deletion with the maintainer's yes, item by item, logged in [CLEANUP.md](CLEANUP.md) first so it
