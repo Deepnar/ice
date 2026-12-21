@@ -42,26 +42,32 @@ classifier are on Hugging Face (`Deepnar/lsrep`, `Deepnar/rashomon-recall-runs`,
 Nothing below changes a paper number. Branch: `main` only. Every `src/` change still needs the maintainer's yes.
 Earlier position blocks, verbatim: [outdated/roadmap_top_history_2026-12-21.md](outdated/roadmap_top_history_2026-12-21.md).
 
-**The queue now** (R = release-and-packaging; in order, none started). This is the one list of next work for the
+**The queue now** (R = release-and-packaging; none started; order R0 → R1 → R2 → R5 → R3 → R4, R5 waiting only for
+the split). This is the one list of next work for the
 public repo; venue, submission and outreach plans are kept outside it. Live notes of the session in hand: `docs/SESSION.md`.
 
-- [ ] <a id="r0"></a>**R0 The paper's follow-ups** — *when arXiv announces the paper:* its arXiv number goes into the
-  README, `CITATION.cff`, the `rashomon-v1` release notes and the paper's own self-citations, and the split PDFs
-  (`build.sh single-split`) are re-cut from arXiv's PDF so they carry its stamp, then re-attached to the release.
-  *For arXiv v2* (one round, after readers' replies): Muse's six-people cells, now "--" in the run-19 tables (needs
-  the `second-muse-six` grading finished, then `second_model.py`, `generate_numbers.py`, build); the mentor review's
-  leftovers (`experiments/paper_shared/SINGLE_PAPER_REVIEW.md`: an optional overview figure, thin appendix sections
-  merged, one error example per layer, Table A.2's F1 bolding); the release section naming the Hugging Face
-  collection; and whatever the replies turn up. *Example:* the README's "arXiv link to follow" becomes the
-  abs link. Every number still through `\R{key}`; `check_numbers.py` must pass.
-
+- [ ] <a id="r0"></a>**R0 When arXiv announces the paper** — its arXiv number goes into the README (badge and the
+  `sonar2026rashomon` BibTeX: `eprint`, `archivePrefix`, `primaryClass`, `url`), `CITATION.cff`, the `rashomon-v1`
+  release notes and the GitHub About box (its link still points at paper 1, `arxiv.org/abs/2609.16730`, and its
+  description names only LSREP); the split PDFs (`build.sh single-split`) are re-cut from arXiv's PDF so they carry
+  its stamp, then re-attached to the release. *Example:* the README's "arXiv link to follow" becomes the abs link.
+  Nothing else; the paper's own text changes only in [R5](#r5).
 - [ ] <a id="r1"></a>**R1 Repository layout — three repos, decided before either is built** — this repo becomes
   the frozen research record (v1, v2 at `v2-paper-eval`, v3 at `v3-z3-freeze`, every experiment); LSREP gets a
   repo of its own; ICE-the-app gets a repo of its own. *Example:* a visitor who wants to test their memory system
   lands on the LSREP repo and never sees ICE's experiments. **Open, the maintainer's call:** the names (LSREP's is
   `lsrep`; the app is wanted as `ice`, which means renaming this repo first), and whether each new repo starts with
-  a fresh history (recommended: a first commit naming the source commit here) or carries the moved files' history
-  (a history rewrite; see TRAPS #12).
+  a fresh history or carries the moved files' history. **The maintainer leans to carrying it (2026-12-21)**, so the
+  six months of work stay visible in each new repo: `git filter-repo` on a COPY of this repo keeps only the moved
+  paths (renamed into the new layout) and is pushed as the new repo; this repo is never rewritten. **Check first, then
+  split:** every past version of every file to be moved is scanned for private text, keys and corpus content
+  before anything is pushed, and the new repo is checked as cloned (`check_history_clean.sh --clone`), tags included.
+  If the scan is not clean, that path starts fresh with a commit naming its source here. *Also decided here:* the
+  name clash. The papers print `github.com/Deepnar/ice`; if the app takes `ice` after this repo is renamed, GitHub's
+  redirect stops and paper readers land on the app, so the app's README must open with a pointer to the research
+  repo. `experiments/paper2/` and `paper3/` are the never-posted drafts the single paper's appendix is assembled from
+  (`scripts/oneoff/assemble_single_appendix.py`, `generate_numbers.py` writes into all three): make
+  `paper_single/` stand alone first, then remove the two from `main` (history and a tag keep them).
 - [ ] <a id="r2"></a>**R2 LSREP as its own installable package** — the runner, replay and checkpoints, answer keys,
   grader and scoring, moved out of `experiments/z2`, `experiments/final`, `experiments/synth` and `scripts/z1`;
   one command runs LSREP on any memory system through a small plug-in interface; data read from the Hugging Face
@@ -77,6 +83,15 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
   is missing. Built from v3's code with no experiments in it. The rest of Track F (frontend, F1–F16) stays in the
   backlog; the design dossier lives outside the repo (Track F preamble). *Example:* on a fresh machine,
   `uv tool install ice && ice start` gives a working proxy on :8000.
+- [ ] <a id="r5"></a>**R5 arXiv v2 of the paper — after the split, not before (maintainer, 2026-12-21)** — so every
+  link in v2 points where things live once [R1](#r1) and at least the LSREP repo of [R2](#r2) exist (R3 need not be
+  finished). In it: every "the code / the histories / the runs are in the repository" line checked against the
+  final homes (the LSREP repo, the research repo's new name, the Hugging Face datasets); Muse's six-people cells,
+  now "--" in the run-19 tables (needs `second-muse-six` graded, then `second_model.py`, `generate_numbers.py`,
+  build); the mentor review's leftovers (`experiments/paper_shared/SINGLE_PAPER_REVIEW.md`: an optional overview
+  figure, thin appendix sections merged, one error example per layer, Table A.2's F1 bolding); readers' fixes.
+  Every number through `\R{key}`; `check_numbers.py` must pass. *Example:* "Code, synthetic suite and harness:
+  github.com/Deepnar/ice" becomes the LSREP repo's link, with the Hugging Face collection beside it.
 - [ ] <a id="r4"></a>**R4 Archive pass, after the papers** — delete what only the experiments needed: the working
   memory stores and snapshots under `logs/` (about 50 GB), the trial databases, and the store copies kept for
   replays. Each deletion with the maintainer's yes, item by item, logged in [CLEANUP.md](CLEANUP.md) first so it
