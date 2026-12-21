@@ -35,7 +35,7 @@ tone, so review A is not run separately unless the maintainer asks.
 > to start, not where to stop.
 >
 > **What changed in the last revision.** The main text was cut from about 25 pages to 12. The longer passages, tables and figures went,
-> unchanged, to Appendix A ("The main text in full"), in the main text's order; each was replaced in the main text by a short summary
+> unchanged, to Appendix A ("Further analyses, by section of the main text"), in the main text's order; each was replaced in the main text by a short summary
 > with a pointer. Moved: the example of a fact outside the window (figure), ICE's storage, reading and writing in detail with the table of
 > parts, LSREP's histories, questions, measures, set-ups and statistics in detail, six memories on LoCoMo and LSREP (table), the same
 > budget for every memory, accuracy at four points (figure), how far back the evidence is (figure), whose conversation, where each memory

@@ -1,6 +1,7 @@
-% The main text's full passages, tables and figures, moved here to keep the main text to 12 pages (2026-12-21). Labels unchanged.
-\section{The main text in full}\label{app:more}
-This section holds, in the main text's order, the passages, tables and figures that the main text summarises.
+% Longer analyses moved from the main text to keep it to 12 pages (2026-12-21), in its order. Labels unchanged.
+\section{Further analyses, by section of the main text}\label{app:more}
+Each subsection extends a part of Sections~\ref{sec:memories}--\ref{sec:build}, in their order, with the longer analysis, its tables and its figures. The main text
+states every result it relies on; what is here is the evidence and the breakdowns behind it.
 \subsection{A fact outside the window}\label{app:poet}
 \begin{figure}[H]\centering\small
 \fbox{\parbox{0.94\linewidth}{%
@@ -93,7 +94,7 @@ Dates & the day each piece was said, printed before it & on in ICE; a switch for
 \end{table}
 
 
-\subsection{The test and its grading, as in the main text}\label{app:lsrepmain}
+\subsection{The test's histories, questions, set-ups and statistics}\label{app:lsrepmain}
 \paragraph{The histories.} \emph{Eight are synthetic} (S1--S7, S9). Each starts from a written plan: a persona, dated sessions, and every
 fact with the turns where it is introduced, changed or mentioned. Two LLMs from different families write the user and the assistant, every
 turn is checked against the plan, and the key is computed from it (\cref{app:lsrep}). Each targets one difficulty (\cref{tab:histories}). \emph{Five are the
@@ -201,7 +202,7 @@ questions, \R{dq-fourpoints-icevectorat25qwen4glm-ci}) to \R{dq-fourpoints-iceve
 100\% than at 50\%. \Cref{app:histories} gives every point for every history and memory.
 
 
-\subsection{Whose words, in full}\label{app:speaker}
+\subsection{Why vector search misses the reply}\label{app:speaker}
 \textbf{Vector search brings back the wrong half of the right exchange.} In the real histories a user's message has \R{wl-real-user} words
 in the median and the assistant's reply \R{wl-real-assistant}. A short question resembles a short message more than a long reply, and
 \R{pc-vector-user-real}\% of the pieces vector search returns are the user's own. On questions about the assistant's words it reaches
@@ -252,7 +253,7 @@ slowly: on the eleven real histories ICE reaches \R{eq-real-ice-25}\% of the cit
 the end, vector search \R{eq-real-vector-25} and \R{eq-real-vector-100}\%.
 
 
-\subsection{Found, kept, read, in full}\label{app:layers}
+\subsection{Where each memory loses an answer, and facts that change}\label{app:layers}
 \begin{table}[H]\centering\footnotesize
 \Fit{\begin{tabular}{@{}lrrrrrrr@{}}\toprule
 & \multicolumn{4}{c}{Six people (\R{sa-sixpeople-ice-questions} questions)} & \multicolumn{3}{c}{LoCoMo (\R{sa-locomo-ice-session-n})}\\\cmidrule(lr){2-5}\cmidrule(l){6-8}
@@ -470,7 +471,7 @@ themselves; and Zep, ahead of the whole conversation on LongMemEval overall, is 
 (\R{op-zep-ssa-zep} against \R{op-zep-ssa-full}\%), where \cref{sec:speaker} finds search weakest.
 
 
-\subsection{Home field, in full}\label{app:home}
+\subsection{The home field: what moves with the test, and what survives}\label{app:home}
 \textbf{The worth of a part moves with the test.} Reranking ICE's meaning search adds \R{prs-sixpeople-rerankeronmeaning-found-diff} points
 of evidence found (a share of cited turns, not of right answers as in \cref{tab:parts2k}) on the six people (\R{prs-sixpeople-rerankeronmeaning-found-ci}), \R{plm-rerankeronmeaning-found-diff} on LongMemEval
 (\R{plm-rerankeronmeaning-found-ci}) and \R{plc-tenconversations-rerankeronmeaning-found-diff} on LoCoMo, where it changes only the order:
@@ -492,7 +493,7 @@ without it ICE's lead over vector search on the other four is \R{nw-ownbudget-ve
 its own budget and \R{nw-twok-diff} (\R{nw-twok-ci}) at 2K, no smaller.
 
 
-\subsection{The checks of the numbers, in full}\label{app:trust}
+\subsection{Judges, answering models, failed checks and the registered tests}\label{app:trust}
 The checks below are in \cref{app:grading} in full. Their strongest part has no counterpart in the memory papers we compare with: Mem0,
 A-Mem and Zep report no check of their judge against people.
 
@@ -539,7 +540,7 @@ three groups raises every system by a similar amount and changes no comparison.}
 every revision are in \cref{app:lsrep}.
 
 
-\subsection{What to build first, in full}\label{app:build}
+\subsection{What to build first, and what a memory test should do}\label{app:build}
 \begin{figure}[H]\centering\small
 \fbox{\parbox{0.94\linewidth}{%
 \textbf{Turn 1:} the user dislikes coriander and picks it out of everything.\\[2pt]
