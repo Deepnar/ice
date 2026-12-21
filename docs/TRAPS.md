@@ -3432,3 +3432,13 @@ the 76 families asked by then, the Muse rows differed from the union's own four-
 tables disagreeing. `points-map.json` (each family's ask at each point, union.py's rule) is the source; with it the rows match exactly.
 
 **Rule.** Where two scripts compute the same cell, make one read the other's mapping, and test that they agree on a shared row.
+
+### 190. The scratch folder is RAM, so a large archive written there takes memory, not disk
+
+**What happened (2026-12-21).** Packing the run records for Hugging Face (59 GB of JSON) was about to write its archives under
+the session scratchpad in `/tmp`. On this machine `/tmp` is a `tmpfs` of 32 GB held in memory (`df -h /tmp`), not the disk with
+482 GB free. The archives went to `logs/hf-release/` (gitignored, on disk) instead; they came to 2 GB, but nothing predicted that
+before the run.
+
+**Rule.** Before writing anything sized in gigabytes, check what holds the target folder (`df -h <dir>`), and put large outputs
+under `logs/`, never in the scratchpad.

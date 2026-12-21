@@ -10576,3 +10576,26 @@ No model call; saved reads and grades only. Exploratory. `experiments/final/ice_
 - **Paper:** appendix A tab:run19 + two-judges paragraph (keys `s19-*`, `s19j-*`); appendix I the judge test (`mj2-*`); revisions
   41–43 in the log; tab:second (GPT-6 Luna subset) removed. Muse's six-people cells read "being graded" until `second-muse-six` ends:
   then rerun `second_model.py`, `generate_numbers.py`, build.
+
+## 2026-12-21 — the single paper's public release: GitHub, Zenodo, Hugging Face (v3; no model call)
+
+- **What was released:** GitHub release `rashomon-v1` (paper PDF whole and split at the appendix, the v3 classifier
+  `ice_v3_classifier.pt` = `models/classifier/ice_classifier_v4_schema2.pt`, sha256 `532474db…462c`, `SHA256SUMS`), archived
+  by Zenodo as version DOI `10.5281/zenodo.25495599`. Hugging Face collection "Rashomon Recall (ICE v3)":
+  - `Deepnar/ice-v3-classifier` — the checkpoint byte for byte, `label_schema.json`, `config.json`, and a standalone
+    `inference.py` (V2 template verbatim, `Qwen/Qwen3-Embedding-0.6B` at revision `97b0c614…`); checked against ICE's own
+    classifier at `v3-z3-freeze` on 5 prompts: maximum probability difference 0, tags identical.
+  - `Deepnar/lsrep` — 118 files, 65 MB: S1–S9 (plan, conversation `logs/final-synth/<S>/originals.json`, asks, keys
+    `<S>.final-occurrences.json`, ledger, families, controls, the four-point asks and keys) and the six public histories
+    (conversation `logs/final-real/<h>/originals.json`, ledger, families, asks and keys from `logs/final-fourpoint/<h>/*-union.json`,
+    never-said), `real_people/MANIFEST.json`, `DERIVED.sha256`. 4,900 + 4,319 turns; 1,174 + 1,494 synthetic keys, 1,390 six-people keys.
+  - `Deepnar/rashomon-recall-runs` — every run file of those 15 histories: from `logs/final-run-main` the folder-level
+    `answers.jsonl`, `grades.json`, `index.json`, `status.json` and every `units/**/*.json`; from `logs/z4-run-main` Mem0, A-Mem
+    and Graphiti's `local-z4-wrap*` units and prompt sets, `cloud-answers-z4*` answers and `grade-z4*` grades. 80,063 files,
+    59.4 GB, packed one `tar.zst` per history (zstd -12, 2.0 GB); `FOLDERS.json` maps 677 folders (412 with the runner's title).
+    Local copy: `logs/hf-release/runs/`.
+- **Checks:** each repo created private, every file's SHA-256 compared with the local copy after upload (0 mismatches), then
+  made public and fetched anonymously (HTTP 200). Scans before publishing: no API-key, token or home-path pattern; the only
+  email address in the run archives is a public trade-show address inside a six-people conversation; every question id in
+  the run files belongs to one of the 15 histories; masked names (`logs/real-people/names.json`) not published. Not
+  released: the author's histories, memory stores, the public-benchmark runs.
