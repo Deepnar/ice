@@ -3,42 +3,250 @@
  "results": {
   "qwen": {
    "syn": {
-    "finished": false
+    "questions": 1030,
+    "families": 637,
+    "acc": {
+     "qwen-ice": 70.9,
+     "qwen-vector": 71.4
+    },
+    "qwen_gap": {
+     "points": -0.5,
+     "ci95": [
+      -3.1,
+      2.1
+     ]
+    }
    },
    "syn-notime": {
-    "finished": false
+    "questions": 967,
+    "families": 574,
+    "acc": {
+     "qwen-ice": 73.5,
+     "qwen-vector": 74.0
+    },
+    "qwen_gap": {
+     "points": -0.5,
+     "ci95": [
+      -3.1,
+      2.0
+     ]
+    }
    },
    "priv": {
-    "finished": false
+    "questions": 341,
+    "families": 231,
+    "acc": {
+     "qwen-ice": 23.5,
+     "qwen-vector": 16.1
+    },
+    "qwen_gap": {
+     "points": 7.3,
+     "ci95": [
+      2.3,
+      12.5
+     ]
+    }
    },
    "priv-notime": {
-    "finished": false
+    "questions": 280,
+    "families": 193,
+    "acc": {
+     "qwen-ice": 26.4,
+     "qwen-vector": 18.6
+    },
+    "qwen_gap": {
+     "points": 7.9,
+     "ci95": [
+      2.2,
+      13.6
+     ]
+    }
    },
    "six": {
-    "finished": false
+    "questions": 1351,
+    "families": 437,
+    "acc": {
+     "qwen-ice": 31.2,
+     "qwen-vector": 25.9
+    },
+    "qwen_gap": {
+     "points": 5.3,
+     "ci95": [
+      2.3,
+      8.4
+     ]
+    }
    },
    "six-notime": {
-    "finished": false
+    "questions": 1161,
+    "families": 378,
+    "acc": {
+     "qwen-ice": 35.2,
+     "qwen-vector": 29.1
+    },
+    "qwen_gap": {
+     "points": 6.1,
+     "ci95": [
+      2.6,
+      9.7
+     ]
+    }
    },
    "real": {
-    "finished": false
+    "questions": 1692,
+    "families": 668,
+    "acc": {
+     "qwen-ice": 29.7,
+     "qwen-vector": 23.9
+    },
+    "qwen_gap": {
+     "points": 5.7,
+     "ci95": [
+      3.1,
+      8.4
+     ]
+    }
    },
    "real-notime": {
-    "finished": false
+    "questions": 1441,
+    "families": 571,
+    "acc": {
+     "qwen-ice": 33.5,
+     "qwen-vector": 27.1
+    },
+    "qwen_gap": {
+     "points": 6.5,
+     "ci95": [
+      3.5,
+      9.6
+     ]
+    }
    }
   },
   "qwen+muse": {
    "syn": {
-    "finished": false
+    "questions": 1024,
+    "families": 635,
+    "acc": {
+     "qwen-ice": 70.7,
+     "qwen-vector": 71.4,
+     "muse-ice": 85.3,
+     "muse-vector": 84.0
+    },
+    "qwen_gap": {
+     "points": -0.7,
+     "ci95": [
+      -3.2,
+      1.9
+     ]
+    },
+    "muse_gap": {
+     "points": 1.3,
+     "ci95": [
+      -0.6,
+      3.1
+     ]
+    },
+    "change": {
+     "points": -2.0,
+     "ci95": [
+      -5.1,
+      1.2
+     ]
+    }
    },
    "syn-notime": {
-    "finished": false
+    "questions": 961,
+    "families": 572,
+    "acc": {
+     "qwen-ice": 73.4,
+     "qwen-vector": 74.1,
+     "muse-ice": 86.7,
+     "muse-vector": 87.1
+    },
+    "qwen_gap": {
+     "points": -0.7,
+     "ci95": [
+      -3.4,
+      1.8
+     ]
+    },
+    "muse_gap": {
+     "points": -0.4,
+     "ci95": [
+      -2.2,
+      1.3
+     ]
+    },
+    "change": {
+     "points": -0.3,
+     "ci95": [
+      -3.5,
+      2.8
+     ]
+    }
    },
    "priv": {
-    "finished": false
+    "questions": 336,
+    "families": 229,
+    "acc": {
+     "qwen-ice": 23.5,
+     "qwen-vector": 16.4,
+     "muse-ice": 58.0,
+     "muse-vector": 44.9
+    },
+    "qwen_gap": {
+     "points": 7.1,
+     "ci95": [
+      2.1,
+      12.4
+     ]
+    },
+    "muse_gap": {
+     "points": 13.1,
+     "ci95": [
+      6.5,
+      19.8
+     ]
+    },
+    "change": {
+     "points": -6.0,
+     "ci95": [
+      -13.0,
+      1.0
+     ]
+    }
    },
    "priv-notime": {
-    "finished": false
+    "questions": 276,
+    "families": 191,
+    "acc": {
+     "qwen-ice": 26.4,
+     "qwen-vector": 18.8,
+     "muse-ice": 60.9,
+     "muse-vector": 44.2
+    },
+    "qwen_gap": {
+     "points": 7.6,
+     "ci95": [
+      1.8,
+      13.5
+     ]
+    },
+    "muse_gap": {
+     "points": 16.7,
+     "ci95": [
+      9.1,
+      24.2
+     ]
+    },
+    "change": {
+     "points": -9.1,
+     "ci95": [
+      -16.7,
+      -1.4
+     ]
+    }
    },
    "six": {
     "finished": false

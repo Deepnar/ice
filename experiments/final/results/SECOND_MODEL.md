@@ -6,16 +6,22 @@ ACC (%); differences in points with a 95% interval over families. Vector search 
 
 | histories | questions | qwen: ICE | qwen: vector | difference |
 |---|---|---|---|---|
-| Synthetic (8) | not finished | | | |
-| The author's (5) | not finished | | | |
-| Six people (6) | not finished | | | |
-| Real conversations (11) | not finished | | | |
+| Synthetic (8) | 1030 | 70.9 | 71.4 | -0.5 [-3.1, +2.1] |
+| Synthetic (8), without questions about time | 967 | 73.5 | 74.0 | -0.5 [-3.1, +2.0] |
+| The author's (5) | 341 | 23.5 | 16.1 | +7.3 [+2.3, +12.5] |
+| The author's (5), without questions about time | 280 | 26.4 | 18.6 | +7.9 [+2.2, +13.6] |
+| Six people (6) | 1351 | 31.2 | 25.9 | +5.3 [+2.3, +8.4] |
+| Six people (6), without questions about time | 1161 | 35.2 | 29.1 | +6.1 [+2.6, +9.7] |
+| Real conversations (11) | 1692 | 29.7 | 23.9 | +5.7 [+3.1, +8.4] |
+| Real conversations (11), without questions about time | 1441 | 33.5 | 27.1 | +6.5 [+3.5, +9.6] |
 
 ## Both models, the same questions
 
 | histories | questions | qwen: ICE | qwen: vector | difference | muse: ICE | muse: vector | difference | change |
 |---|---|---|---|---|---|---|---|---|
-| Synthetic (8) | not finished | | | | | | | |
-| The author's (5) | not finished | | | | | | | |
+| Synthetic (8) | 1024 | 70.7 | 71.4 | -0.7 [-3.2, +1.9] | 85.3 | 84.0 | +1.3 [-0.6, +3.1] | -2.0 [-5.1, +1.2] |
+| Synthetic (8), without questions about time | 961 | 73.4 | 74.1 | -0.7 [-3.4, +1.8] | 86.7 | 87.1 | -0.4 [-2.2, +1.3] | -0.3 [-3.5, +2.8] |
+| The author's (5) | 336 | 23.5 | 16.4 | +7.1 [+2.1, +12.4] | 58.0 | 44.9 | +13.1 [+6.5, +19.8] | -6.0 [-13.0, +1.0] |
+| The author's (5), without questions about time | 276 | 26.4 | 18.8 | +7.6 [+1.8, +13.5] | 60.9 | 44.2 | +16.7 [+9.1, +24.2] | -9.1 [-16.7, -1.4] |
 | Six people (6) | not finished | | | | | | | |
 | Real conversations (11) | not finished | | | | | | | |
