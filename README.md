@@ -31,11 +31,13 @@ history grows.
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 420, "nodeSpacing": 30, "rankSpacing": 32}}}%%
 flowchart TB
-    H["A long history: synthetic from a plan, or a real person's chats"] --> R["Replayed turn by turn into the memory under test"]
-    R --> CP["Checkpoint: the store is frozen and the questions due here are asked, each again at 25 · 50 · 75 · 100% of the history"]
-    CP --> SEL["The memory fills the prompt; a model answers"]
-    SEL --> J["Judged against the key valid at this checkpoint<br/>(keys change when a fact does)"]
-    SEL -. no model, no judge .-> E["Evidence found:<br/>did the cited turns<br/>reach the prompt?"]
+    H["A long chat history"] --> R["Replayed into the memory, turn by turn"]
+    R --> CP["Checkpoint: the store is frozen"]
+    CP --> Q["Questions asked, and asked again as the history grows"]
+    Q --> A["The memory fills the prompt; a model answers"]
+    A --> J["Graded against the key valid now"]
+    A -. no judge .-> E["Did the needed turns reach the prompt?"]
+    CP -. keep replaying .-> R
 ```
 
 ## Papers
