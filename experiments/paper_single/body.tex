@@ -16,7 +16,7 @@
 \begin{abstract}
 The same conversational memory, unchanged, wins on one benchmark and loses on another. With a 2,000-token memory, plain vector search
 with dates is \RA{lmeb-2k-diff} points ahead of ICE, a memory we built, on LongMemEval, and ICE is
-\R{dq-samebudgetpaired-iceat2kvectorsearchat2k-diff} points ahead on six people's real chat histories; counting only the evidence each memory
+\RA{dq-samebudgetpaired-iceat2kvectorsearchat2k-diff} points ahead on six people's real chat histories; counting only the evidence each memory
 puts in the prompt, with no answering model and no judge, the sign flips the same way. We ask what makes a memory system win, its
 architecture or the benchmark, by taking one memory apart and one test apart: ICE has a switch for every part, and LSREP replays a
 conversation through a memory and asks each question again as the history grows, against keys that change when a fact does. Across 19
@@ -40,7 +40,7 @@ fixed key~\citep{maharana2024locomo,wu2025longmemeval,tavakoli2026beam}.
 The case every memory is built for is a fact said once and asked about a thousand turns later (\cref{fig:poet}). Long context cannot see it,
 and both a memory and plain vector search can. Which of them is better is what benchmarks are for, and here they disagree. \textbf{The same
 memory, unchanged, wins on one test and loses on another}: with a 2,000-token (2K) memory, plain vector search with dates is
-\RA{lmeb-2k-diff} points ahead of ICE on LongMemEval, and ICE is \R{dq-samebudgetpaired-iceat2kvectorsearchat2k-diff} points ahead on six
+\RA{lmeb-2k-diff} points ahead of ICE on LongMemEval, and ICE is \RA{dq-samebudgetpaired-iceat2kvectorsearchat2k-diff} points ahead on six
 people's real conversations. With no answering model and no judge, counting only the evidence a 2K memory holds, the sign flips the same
 way: \R{plm-real2kplainminuswhole-neg} points of evidence found on LongMemEval, \R{prs-sixpeople-real2kplainminuswhole-neg} on the six people.
 
@@ -454,7 +454,7 @@ Not done: LongMemEval's other 400 questions and BEAM's other conversations (ours
 
 \section{Conclusion}\label{sec:conclusion}
 Take two memories and change nothing in them. With the same 2K of memory, the gap between them is \RA{lmeb-2k-diff} points one way on LongMemEval
-and \R{dq-samebudgetpaired-iceat2kvectorsearchat2k-diff} the other way on six people's chats, and counted with no model at all, as the evidence a 2K memory holds, the
+and \RA{dq-samebudgetpaired-iceat2kvectorsearchat2k-diff} the other way on six people's chats, and counted with no model at all, as the evidence a 2K memory holds, the
 sign flips the same way (\cref{sec:verdicts}).
 Each test tells a true story about the same memory, and the stories conflict. What decides between them is mostly whose words a question
 asks about, how far back the answer lies, and what the baseline was shown.
