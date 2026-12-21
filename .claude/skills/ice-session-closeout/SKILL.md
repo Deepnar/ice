@@ -1,45 +1,26 @@
 ---
 name: ice-session-closeout
-description: How to END an ICE session — when it is (and is not) time to write docs/HANDOFF.md, and the full propagation checklist that must be done with it (ROADMAP boxes, PROVENANCE entries, TRAPS entries, FEATURE_INVENTORY rows, ICE_Architecture sections, MODELS.md, CLEANUP ledger, README). Load when asked to close out, wrap up, hand off, switch sessions, or when context is running out. Also load before deciding to STOP work early — a convenient stopping point is not a reason to write a handoff.
+description: How to FINISH a piece of ICE work — the propagation checklist (ROADMAP, PROVENANCE, TRAPS, FEATURE_INVENTORY, ICE_Architecture, MODELS, CLEANUP, README) and what happens to docs/SESSION.md. Load when a piece of work finishes, when asked to close out or wrap up, or when context is running out.
 ---
 
-# ICE — ending a session
+# ICE — finishing a piece of work
 
-## Write docs/HANDOFF.md LAST, and only for two reasons
+**There is no handoff file** (maintainer, 2026-12-21). Where things stand lives in two
+places only: the roadmap's **CURRENT POSITION** (the queue, tracked) and
+`docs/SESSION.md` (this session's live list, gitignored). When work finishes, the
+records below are updated in the same session; that is what makes the next session
+able to pick up.
 
-One file, overwritten in place, committed as the session's **last** commit. It
-carries the datetime, what the *previous* session was told to do next (so the
-next session can compare intent against the git log), current position, the
-decisions made, and anything that would otherwise be lost.
+**If work is outstanding, say so in chat and let the user decide**; never write an
+unfinished job up as finished. Stating what is unfinished, plainly and specifically,
+is worth more than a tidy summary of what is not.
 
-**It is state, never a queue** — the roadmap is the queue, and a handoff that
-starts listing work becomes a second source of truth that drifts. Format and
-rules are in the file itself.
-
-**⚑ There are exactly two things that make it time:**
-
-1. **The work the session was given is DONE**, or
-2. **The context is genuinely running out** — and in that second case it is not a
-   shortcut: write the handoff *and* do the full end-of-session job with it,
-   propagation included.
-
-**A convenient stopping point is NOT one of the two.** Writing it early turns an
-unfinished session into a finished-looking one: the next session reads the
-handoff, trusts the position it states, and the outstanding items silently
-become nobody's.
-
-**If work is outstanding and context is not the reason, say so in chat and let
-the user decide** — never narrate a stop into HANDOFF.md as though it were an
-ending. Stating what is unfinished, plainly and specifically, is worth more to
-the next session than a tidy summary of what is not.
-
-## The propagation checklist — every row, before the handoff commits
+## The propagation checklist — every row, when the work finishes
 
 An item with no home means **the propagation is unfinished**, not that it can
 stay in the session file. Tick or write "n/a".
 
-- [ ] **`docs/HANDOFF.md`** — rewritten: told→did, state of the world, NEXT
-- [ ] **`docs/ROADMAP.md`** — items checked off; new items opened; superseded
+- [ ] **`docs/ROADMAP.md`** — CURRENT POSITION says where things stand; items checked off; new items opened; superseded
       claims corrected **in place, above the stale text**
 - [ ] **`docs/PROVENANCE.md`** — every run that produced an artifact, with its
       numbers **and what they do NOT show**
@@ -53,11 +34,11 @@ stay in the session file. Tick or write "n/a".
       deleted
 - [ ] **`README.md`** — only if what the project *is* or how it runs changed
 - [ ] **`CLAUDE.md`** — ⚑ **USER-GATED.** Propose, show the exact lines, wait.
-- [ ] `git status` clean · smoke tests green · handoff committed **last**
+- [ ] `git status` clean · smoke tests green for the code touched · pushed
 
 ## docs/SESSION.md
 
-Gitignored, one session. At the end: mined into the handoff first, then MOVED
+Gitignored, one session. At the end: mined into the tracked records above first, then MOVED
 whole to `logs/session-notes/SESSION-<YYYY-MM-DD>.md` (the session's start date;
 add `-b`, `-c` for a second session that day) and `docs/SESSION.md` starts empty —
 never deleted (maintainer, 2026-12-06). The dated file is an archive, not working

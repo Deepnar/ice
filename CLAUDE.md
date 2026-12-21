@@ -51,11 +51,10 @@ needs the same gate as any other production change.
 
 ## Start here
 
-**⚑ READ AT THE START — both short files in full, TRAPS by its titles:**
+**⚑ READ AT THE START — the session file in full, TRAPS by its titles:**
 
 | Read | What it is |
 |---|---|
-| [docs/HANDOFF.md](docs/HANDOFF.md) | **In full.** Where the last session left off, and what it was told to do. Rewritten every session. It is state, never a queue. |
 | [docs/SESSION.md](docs/SESSION.md) | **In full.** This session's live task list and findings. Gitignored; at the end MOVED to `logs/session-notes/SESSION-<date>.md`. Start one if it is absent. |
 | [docs/TRAPS.md](docs/TRAPS.md) | **Titles first, never the whole file** (~2,800 lines): `grep -n '^### ' docs/TRAPS.md`, then read in full every entry whose title touches the subsystem or kind of work at hand, and re-check the titles before a long run or a commit. Mistakes this project has actually made — failure *shapes*, so you recognise one from inside it. Add to it the same session something bites. |
 
@@ -224,15 +223,14 @@ Start `docs/SESSION.md` (gitignored) at the beginning of every session and updat
 it **as things happen** — a short task list plus findings recorded at the moment
 they land, including mistakes made. It grows and shrinks.
 
-**Moved at the end, never deleted** (maintainer, 2026-12-06): mined for the
-handoff, then moved whole to `logs/session-notes/SESSION-<YYYY-MM-DD>.md`
+**Moved at the end, never deleted** (maintainer, 2026-12-06): moved whole to `logs/session-notes/SESSION-<YYYY-MM-DD>.md`
 (gitignored, dated by the session's start) and `docs/SESSION.md` starts empty, so
 it carries nothing between sessions as working state. The dated file is an
 archive to look things up in, not a queue and not a home: an item with no home in
-HANDOFF / ROADMAP / PROVENANCE / TRAPS / FEATURE_INVENTORY / CLEANUP means **the
+ROADMAP / PROVENANCE / TRAPS / FEATURE_INVENTORY / CLEANUP means **the
 propagation is unfinished**, not that it should stay there.
 
-It is **not** HANDOFF.md and **not** the roadmap. It exists because long sessions
+It is **not** the roadmap. It exists because long sessions
 outrun what either party can hold in their head — and because a finished
 investigation left at the top of the list makes the next step invisible, which is
 the exact failure it is meant to prevent.
@@ -260,14 +258,12 @@ rewrite verification and the README/paper-link contract all live in the
 **`ice-git` skill** — **load it before writing a commit message, before pushing,
 and before rewriting history.**
 
-### Ending a session
+### Ending a piece of work
 
-`docs/HANDOFF.md` is written **LAST**, and only when either the work the session
-was given is DONE or the context is genuinely running out. **A convenient
-stopping point is not one of them** — say so in chat and let the user decide
-instead. The full rules and the end-of-session propagation checklist (ROADMAP,
-PROVENANCE, TRAPS, FEATURE_INVENTORY, ICE_Architecture, MODELS, CLEANUP, README)
-live in the **`ice-session-closeout` skill**.
+When a piece of work finishes, update ROADMAP, PROVENANCE, TRAPS, FEATURE_INVENTORY,
+ICE_Architecture, MODELS, CLEANUP and README in the same session; the checklist is in
+the **`ice-session-closeout` skill**. There is no handoff file (maintainer, 2026-12-21):
+the roadmap's CURRENT POSITION and `docs/SESSION.md` carry where things stand.
 
 ## Commands
 
