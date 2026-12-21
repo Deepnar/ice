@@ -550,8 +550,6 @@ We collected these in December 2026 from the papers named in the column heads, e
 \end{table}
 
 \subsection{All our runs}
-\begin{table}[H]\centering\footnotesize\Fit{\input{generated/tables/app_locomo_cat_single.tex}}
-\caption{\LReg \textbf{LoCoMo J (\%) by kind of question, every system run by us.} Vector search and long context without dates, which explains their low values on time. Answers: Muse Spark 1.2; judge: Muse Spark 1.3 with Mem0's prompt (not official).}\label{tab:locomo-cat}\end{table}
 \begin{table}[H]\centering\footnotesize\Fit{\input{generated/tables/app_lme_type.tex}}
 \caption{\LReg \textbf{LongMemEval-S (\%) by kind of question,} number of questions in brackets. Vector search without dates. Answers: Muse Spark 1.2; judge: Muse Spark 1.3 with the benchmark's prompts (not the official model).}\label{tab:lme-type}\end{table}
 \begin{table}[H]\centering\footnotesize\Fit{\input{generated/tables/app_beam.tex}}
@@ -751,10 +749,7 @@ family. It agreed with the main judge on \R{crossjudge-agree}\% of the first set
 \R{crossjudge-agree-other}\% of the second. The family effect---how much more the main judge credits
 its own family's answers than the cross-family judge does, beyond the same gap on the other family's
 answers---is \R{crossjudge-effect} points (\R{crossjudge-effect-ci}), so no family leniency is detectable. A second
-answering model (GPT-6 Luna) answered a subset of three histories, 19 to 25 paired questions each. No history shows a firm difference alone. Over the three together ICE is ahead of long context (\R{sc-luna-muse-long-diff}, \R{sc-luna-muse-long-ci}) and not firmly apart from vector search (\R{sc-luna-muse-vector-diff}, \R{sc-luna-muse-vector-ci}); \cref{tab:second} has every pairing of answering model and judge. How much the answering model matters showed later: the same saved
-prompts of one system, answered by a quantised local model, lost \RA{localans-syn-diff} ACC points on the
-synthetic suite and \RA{localans-priv-diff} on the author's suite (\cref{app:local}). This is why every
-condition shares one answering model.
+answering model (GPT-6 Luna) answered a subset of three histories, 19 to 25 paired questions each. No history shows a firm difference alone. Over the three together ICE is ahead of long context (\R{sc-luna-muse-long-diff}, \R{sc-luna-muse-long-ci}) and not firmly apart from vector search (\R{sc-luna-muse-vector-diff}, \R{sc-luna-muse-vector-ci}); \cref{tab:second} has every pairing of answering model and judge.
 \begin{table}[H]\centering\small
 \input{generated/tables/second_models.tex}
 \caption{\LReg \textbf{Two answering models and two judges on the same \R{sc-n} questions.} Right answers of three histories, baselines without dates.}\label{tab:second}
@@ -865,22 +860,6 @@ SCA asks for an answer that is right, current, and free of invented details. Bec
 \caption{\textbf{All 19 histories.} SCA (\%). Left: every flag believed; right: none, which is ACC; between them the mechanical rule and the estimate. The labels behind the estimate come from the older histories. With the two graders' own labels on the six people's answers, the estimate there is lower for every system: ICE \R{su6-g1-ice} or \R{su6-g2-ice}, vector search \R{su6-g1-vector} or \R{su6-g2-vector}, long context \R{su6-g1-long} or \R{su6-g2-long}; ICE minus vector search \R{su6-g1-vector-gap} (\R{su6-g1-vector-gapci}) or \R{su6-g2-vector-gap} (\R{su6-g2-vector-gapci}).}\end{table}}{}
 
 
-\section{A local answering model}\label{app:local}
-To see the whole stack on one machine, ICE's saved prompts of the pre-registered run were answered again by Nemotron 3.5 Lightning (30B-A3B, 4 bits, thinking off, temperature 0) on the same laptop GPU, and judged as before (\cref{tab:local}). The memory is identical, so the difference is the answering model. Of the synthetic questions it lost \R{localans-syn-worse} that the hosted model had right and won \R{localans-syn-better}; on the
-author's histories \R{localans-priv-worse} and \R{localans-priv-better}. Shrinking the memory to 2,000 tokens, so that a prompt has \R{l2k-syn-tok2k} tokens instead of \R{l2k-syn-tokfull}, changes little for it: \R{l2k-syn-diff} points (\R{l2k-syn-ci}) on the synthetic suite and \R{l2k-priv-diff} (\R{l2k-priv-ci}) on the author's, neither of them firm.
-
-
-\begin{table}[H]\centering\small
-\Fit{\begin{tabular}{@{}lrrr@{}}\toprule
-Histories & Hosted model & Local model & Local, 2K memory\\\midrule
-Synthetic & \R{l2k-syn-cloud} & \R{l2k-syn-full} & \R{l2k-syn-2k}\\
-The author's & \R{l2k-priv-cloud} & \R{l2k-priv-full} & \R{l2k-priv-2k}\\\bottomrule
-\end{tabular}}
-\caption{\LSpec \textbf{ICE's memory, two answering models.} ACC (\%) on the questions graded in all three runs (\R{l2k-syn-n} and \R{l2k-priv-n}; fewer than the \R{localans-priv-n} pairs of \cref{tab:moves}, so a score can differ by a few tenths). Hosted: Muse Spark 1.2. Local: Nemotron 3.5 Lightning. Judge of all: Muse Spark 1.3 with LSREP's prompt.}\label{tab:local}
-\end{table}
-
-
-
 % Appendix: every model and external component, and the exact setup of the three memory systems.
 % IDENTIFIERS AND SETTINGS ONLY — no results (results come through \R{} in body.tex). Kept out of
 % body.tex because version strings (0.31.2, 2.2.1) read as numbers to check_numbers.py.
@@ -904,7 +883,6 @@ Answering, Qwen set-up (six people) & Qwen4 35B A3B & \texttt{qwen/qwen4-35b-a3b
 Judge, Qwen set-up & GLM 5.3 Flash & \texttt{z-ai/glm-5.3-flash} on OpenRouter, reasoning effort low, right or wrong only\\
 Cross-family judge (sample) & Claude Haiku 5.5 & \texttt{claude-haiku-5-5} (the provider fixes its temperature)\\
 Second answering model (subset) & GPT-6 Luna & \texttt{gpt-6-luna}, temperature 0\\
-Local answering model (\cref{sec:moves}) & Nemotron 3.5 Lightning & the build named under \emph{Checks of the instrument}\\
 Local answering model, all 19 histories (\cref{sec:trust}; answered, grading under way) & Qwen3.6 35B-A3B & about 4 bits, thinking off, temperature 0\\
 Public benchmarks (\cref{tab:moves,tab:published}): answers; judges & GPT-4o-mini; GPT-4o (LongMemEval), GPT-4o-mini (LoCoMo) & \texttt{gpt-4o-mini-2024-07-18}; \texttt{gpt-4o-2024-08-06}\\
 One LoCoMo run (\cref{tab:publicruns}): answers and judge & GPT-4.1-mini & \texttt{gpt-4.1-mini-2025-04-14}\\
