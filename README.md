@@ -11,17 +11,16 @@ everything it has discussed, on your own hardware.
 ### ICE: what happens to one message
 
 ```mermaid
-flowchart LR
-    C["Chat client"] --> P["ICE proxy"]
-    P --> K{"Classifier:<br/>is memory needed?"}
+flowchart TB
+    C["Chat client"] --> K{"Is memory needed?"}
+    K -- yes --> S["Keywords · meaning · facts · archive<br/>searched in parallel"]
+    S --> F["Fused, reranked, packed<br/>into a token budget, dated"]
+    F --> M["Your model (Ollama or vLLM)"]
     K -- no --> M
-    K -- yes --> S["Four searches in parallel<br/>keywords · meaning · facts · archive"]
-    S --> F["Fuse (RRF), rerank,<br/>pack into a token budget, dated"]
-    F --> M["Your model<br/>(Ollama or vLLM)"]
-    M --> A["Answer, streamed back"]
-    A -. after the answer .-> B["Background: store the exchange verbatim,<br/>write quoted, checked facts,<br/>scheduled tidying"]
+    M --> A["Answer streamed back"]
+    A -. after the answer .-> B["Exchange stored verbatim;<br/>facts written, quoted and checked"]
     B --> DB[("PostgreSQL + pgvector")]
-    DB --> S
+    DB -.-> S
 ```
 
 ### LSREP: how a memory is tested
@@ -30,15 +29,14 @@ LSREP, the test both papers use, replays a conversation through any memory and a
 history grows.
 
 ```mermaid
-flowchart LR
-    H["A long history<br/>(synthetic from a plan,<br/>or a real person's chats)"] --> R["Replay it turn by turn<br/>into the memory under test"]
-    R --> CP["At each checkpoint:<br/>freeze the store"]
-    CP --> Q["Ask the questions due here,<br/>and every question again at<br/>25 · 50 · 75 · 100% of the history"]
+flowchart TB
+    H["A long history: synthetic from a plan,<br/>or a real person's chats"] --> R["Replayed turn by turn<br/>into the memory under test"]
+    R --> CP["Checkpoint: the store is frozen"]
+    CP --> Q["Questions asked; each asked again<br/>at 25 · 50 · 75 · 100% of the history"]
     Q --> SEL["The memory fills the prompt"]
     SEL --> ANS["A model answers"]
-    ANS --> J["A judge grades against the key<br/>valid at this checkpoint<br/>(keys change when a fact does)"]
-    SEL -. no model, no judge .-> E["Evidence found:<br/>did the cited turns<br/>reach the prompt?"]
-    CP --> R
+    ANS --> J["Judged against the key valid now<br/>(keys change when a fact does)"]
+    SEL -. no model, no judge .-> E["Evidence found:<br/>did the cited turns reach the prompt?"]
 ```
 
 ## Papers
