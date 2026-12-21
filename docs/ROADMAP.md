@@ -101,6 +101,11 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
   ongoing project that changes over time, each of the same kind as one of the author's histories; users whose text held
   credentials, sexual or medical content, or other people's names were left out." The disclosure that the author selected
   them ("Who did what") stays.
+  **Say why not random (maintainer, 2026-12-22):** a random draw of WildChat users gives mostly short histories, too short
+  to test memory over a long history in which facts change, which is what LSREP measures; the six were chosen to be long
+  (each past the 256K-token window) and to hold one project that keeps changing. Measure before writing it: the share of
+  WildChat users whose history is that long (from `logs/real-people/` with the build's own token count), so the sentence
+  carries a real number, not a guess.
   Every number through `\R{key}`; `check_numbers.py` must pass. *Example:* "Code, synthetic suite and harness:
   github.com/Deepnar/ice" becomes the LSREP repo's link, with the Hugging Face collection beside it.
 - [ ] <a id="r6"></a>**R6 An interactive website for the paper, ICE and LSREP (maintainer, 2026-12-21)** — every
