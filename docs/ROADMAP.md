@@ -42,7 +42,18 @@ classifier are on Hugging Face (`Deepnar/lsrep`, `Deepnar/rashomon-recall-runs`,
 Nothing below changes a paper number. Branch: `main` only. Every `src/` change still needs the maintainer's yes.
 Earlier position blocks, verbatim: [outdated/roadmap_top_history_2026-12-21.md](outdated/roadmap_top_history_2026-12-21.md).
 
-**The queue now** (R = release-and-packaging; in order, none started):
+**The queue now** (R = release-and-packaging; in order, none started). This is the one list of next work for the
+public repo; venue, submission and outreach plans are kept outside it. Live notes of the session in hand: `docs/SESSION.md`.
+
+- [ ] <a id="r0"></a>**R0 The paper's follow-ups** — *when arXiv announces the paper:* its arXiv number goes into the
+  README, `CITATION.cff`, the `rashomon-v1` release notes and the paper's own self-citations, and the split PDFs
+  (`build.sh single-split`) are re-cut from arXiv's PDF so they carry its stamp, then re-attached to the release.
+  *For arXiv v2* (one round, after readers' replies): Muse's six-people cells, now "--" in the run-19 tables (needs
+  the `second-muse-six` grading finished, then `second_model.py`, `generate_numbers.py`, build); the mentor review's
+  leftovers (`experiments/paper_shared/SINGLE_PAPER_REVIEW.md`: an optional overview figure, thin appendix sections
+  merged, one error example per layer, Table A.2's F1 bolding); the release section naming the Hugging Face
+  collection; and whatever the replies turn up. *Example:* the README's "arXiv link to follow" becomes the
+  abs link. Every number still through `\R{key}`; `check_numbers.py` must pass.
 
 - [ ] <a id="r1"></a>**R1 Repository layout — three repos, decided before either is built** — this repo becomes
   the frozen research record (v1, v2 at `v2-paper-eval`, v3 at `v3-z3-freeze`, every experiment); LSREP gets a
