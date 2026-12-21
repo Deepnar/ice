@@ -1,6 +1,15 @@
 <div align="center">
 
-# ICE — Infinite Context Engine
+<pre>
+██╗ ██████╗███████╗
+██║██╔════╝██╔════╝
+██║██║     █████╗  
+██║██║     ██╔══╝  
+██║╚██████╗███████╗
+╚═╝ ╚═════╝╚══════╝
+</pre>
+
+### Infinite Context Engine
 
 **A local-first memory layer for conversational AI, and the test bench used to study what such a memory needs.**
 </div>
@@ -44,13 +53,10 @@ flowchart TB
 
 ### Rashomon Recall: What Makes a Memory System Win, Architecture or Benchmark? (2026, ICE v3)
 
-The same memory, unchanged, wins on one benchmark and loses on another. With a 2,000-token memory,
-plain vector search with dates is 11.1 points ahead of ICE on LongMemEval, and ICE is 17.4 points ahead on six
-people's real chat histories; counted with no answering model and no judge, the sign flips the same
-way. The sign is set mostly by **whose words a question asks about**: a search over single messages
-finds the user's short question and not the assistant's long reply. Across 19 histories, three public
-benchmarks and five memories, in a pre-registered study, one part carries ICE's lead on long real
-chats (a reranker), and nothing ICE adds beyond two searches and that reranker was shown to change accuracy.
+Does a memory system win because of how it is built, or because of the benchmark it is tested on? We took one
+memory apart (ICE, with a switch for every part) and one test apart (LSREP), and found the same memory, unchanged,
+winning on real people's chat histories and losing on LongMemEval. What decides it is mostly **whose words a question
+asks about**: the user's short message, or the assistant's long reply.
 
 **Where ICE leads** (accuracy, % of answers fully correct):
 
@@ -82,8 +88,8 @@ histories (by 1.8); every result, losses included, is in the paper's Table 1 and
 
 ### LSREP: A Longitudinal State-Replay Protocol for Evaluating Conversational Memory (2026, ICE v2)
 
-Introduces LSREP: replay a conversation through a memory and ask each question again as the history
-grows, against keys that change when a fact does. Evaluates the earlier ICE v2.
+Introduces both: **LSREP**, which replays a conversation through a memory and asks each question again as the
+history grows, against keys that change when a fact does; and **ICE** (v2), the local-first memory it audits.
 
 - **Paper:** [arXiv:2609.16730](https://arxiv.org/abs/2609.16730) · [PDF copy](experiments/paper/ICE_paper_v2.pdf)
 - **Evaluated system:** git tag `v2-paper-eval`
