@@ -203,6 +203,21 @@ questions, \R{dq-fourpoints-icevectorat25qwen4glm-ci}) to \R{dq-fourpoints-iceve
 
 
 \subsection{Why vector search misses the reply}\label{app:speaker}
+\begin{figure}[H]\centering\small
+\fbox{\parbox{0.94\linewidth}{%
+\textbf{Turn 5, the user} (20 words): \emph{``What might China Special Weapons General be like if its focus on Emp, nukes, and napalm for
+this mod?..units..buildings?..upgrades?...GENERAL POWERS?...''}\\[2pt]
+\textbf{Turn 5, the assistant} (492 words), near the end: ``balancing would likely entail some drawbacks, such as higher costs, longer
+preparation or recharge times, and perhaps increased vulnerability to certain counter-strategies such as stealth or rush tactics.''\\[2pt]
+\textbf{Turn 880, asked:} \emph{``what did you say about balancing the special weapons general?''}\\[2pt]
+\textbf{Vector search at 2K:} 14 pieces, among them the user's messages of turns 4 and 5 and neither reply. ``Short answer: I don't have a
+record of saying anything about \emph{balancing} him.'' Judged wrong.\\[2pt]
+\textbf{ICE at 2K:} 7 pieces, among them the whole exchange of turn 5, message and reply. Its answer recaps cost and recharge times as the
+brake on the general's power. Judged right.}}
+\caption{\textbf{The right turn, the wrong half} (STORY, one of the six people; Qwen set-up, 2K memory). The question is about the
+assistant's words; vector search finds the user's short message and not the long reply. Asked at four earlier points it is graded the same way;
+under the Muse set-up, at each memory's own budget, ICE is right at all five and vector search wrong at four, partly right at the first.}\label{fig:balancing}
+\end{figure}
 \textbf{Vector search brings back the wrong half of the right exchange.} In the real histories a user's message has \R{wl-real-user} words
 in the median and the assistant's reply \R{wl-real-assistant}. A short question resembles a short message more than a long reply, and
 \R{pc-vector-user-real}\% of the pieces vector search returns are the user's own. On questions about the assistant's words it reaches

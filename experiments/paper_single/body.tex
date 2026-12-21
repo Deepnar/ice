@@ -152,7 +152,7 @@ newest 256K tokens of the history. \emph{Mem0}~\citep{chhikara2025mem0}, \emph{A
 \emph{Graphiti}~\citep{rasmussen2025zep}, the open-source engine behind Zep, write and search their own stores. Each runs in its documented
 local set-up, so that it is tested as it ships: its own embedder (nomic-embed-text; all-MiniLM-L6-v2 for A-Mem; both smaller than ICE's)
 and its top ten results. Only the writer is held constant: ICE's, Gemma~4 E4B, not the larger models of their papers, to compare
-local-first memories at one model size; \cref{app:systems} discusses what that costs them. \emph{No memory} gives the recent turns alone: the floor every memory must clear.
+local-first memories at one model size; \cref{app:systems} discusses what that costs them. \emph{No memory} gives the recent turns alone: the floor to clear.
 
 \section{LSREP: the test, and how it is graded}\label{sec:lsrep}
 LSREP (Longitudinal State-Replay Evaluation Protocol) was introduced on the histories of one person~\citep{sonar2026lsrep}. Here it runs
@@ -274,8 +274,8 @@ The same memory wins one test and loses another. This section asks what in a tes
 \Fit{\input{generated/tables/speaker.tex}}
 \caption{\textbf{By who said what the question asks about} (Muse set-up) \LExp. Never-said questions have no evidence and are left out.}\label{tab:speaker}
 \end{table}
-A chat has two sides, and a question can be about either. ``What budget did I give you?'' asks for the user's words; ``which three
-libraries did you suggest?'' asks for the assistant's. \Cref{tab:speaker} splits the questions this way. \textbf{When the answer is in the
+A question can be about either side of a chat: ``What budget did I give you?'' asks for the user's words; ``what did you say
+about balancing the special weapons general?'' asks for the assistant's (\cref{fig:balancing}). \Cref{tab:speaker} splits the questions this way. \textbf{When the answer is in the
 user's words, ICE and vector search cannot be told apart} on real histories: \R{sp-real-user-ice}\% against \R{sp-real-user-vector}\%
 (gap \R{sp-real-user-vector-gapci}). \textbf{When it is in the assistant's reply, vector search drops to \R{sp-real-assistant-vector}\% and
 ICE to \R{sp-real-assistant-ice}\%,} a gap of \RA{sp-real-assistant-vector-gap} points (\R{sp-real-assistant-vector-gapci}), larger than the
@@ -283,8 +283,8 @@ first by \RA{mix-between} (\R{mix-between-ci}). The six people split the same wa
 \R{dq-sixspeaker-theuser-diff} points on the user's words (\R{dq-sixspeaker-theuser-ci}, \R{dq-sixspeaker-theuser-n} questions) and
 \R{dq-sixspeaker-theassistant-diff} on the assistant's (\R{dq-sixspeaker-theassistant-ci}).
 
-\textbf{Vector search brings back the wrong half of the right exchange.} A user's message has \R{wl-real-user} words in the median and the
-reply \R{wl-real-assistant}; a short question resembles the short message, and \R{pc-vector-user-real}\% of what vector search returns is the
+\textbf{Vector search brings back the wrong half of the right exchange.} A user's message has \R{wl-real-user} words in the median, the
+reply \R{wl-real-assistant}; a short question resembles the message, and \R{pc-vector-user-real}\% of what vector search returns is the
 user's own. On questions about the assistant's words the very words a key quotes are in ICE's prompt \R{wf-real-assistant-ice}\% of the time
 and in vector search's \R{wf-real-assistant-vector}\%. \textbf{So a test's verdict depends on how many such questions it holds:}
 \R{sp-real-assistant-share}\% of our real questions with evidence rest on a reply, \R{sp-syn-assistant-share}\% of our synthetic ones and
@@ -307,7 +307,7 @@ histories and trails it by \RA{vl-real-100} at the end (\cref{sec:far}).
 \begin{table}[tbp]\centering\footnotesize
 \Fit{\input{generated/tables/found_kept.tex}}
 \caption{\textbf{Found, kept, read} on the questions every system was graded on (Muse set-up) \LExp. \emph{Right once all found}: ACC
-where every needed turn reached the prompt, on the number of such questions in \emph{Questions}. \emph{Update there}: of answers giving a replaced value, how many had the new value's turn.}\label{tab:kept}
+where every needed turn reached the prompt, on the number of such questions in \emph{Questions}. \emph{Update there}: answers giving a replaced value that had the new value's turn.}\label{tab:kept}
 \end{table}
 A wrong answer can mean that the memory did not find the text, that it found it and did not keep what was asked, or that the text was in
 the prompt and the model did not use it. The faults differ and so do the repairs; an accuracy score adds them up. Because LSREP's keys cite
@@ -318,8 +318,8 @@ turns and every prompt is saved, they can be told apart.
 \R{fk-priv-graphiti-rightall}\%; on the \R{fp-priv-mem0-amem-n} questions where Mem0 and A-Mem both found everything, Mem0 is
 \RA{fp-priv-mem0-amem-diff} points behind (\R{fp-priv-mem0-amem-ci}). A-Mem keeps each message's text; Mem0 and Graphiti keep short
 statements, and a question about what a reply contained needs the words. On the synthetic histories, whose questions ask for short facts,
-the statements do much better (\R{fk-syn-mem0-rightall} and \R{fk-syn-graphiti-rightall}\%). This is the reversal of \cref{tab:two} seen
-from inside: Mem0's statements suit LoCoMo's three-word keys.
+the statements do much better (\R{fk-syn-mem0-rightall} and \R{fk-syn-graphiti-rightall}\%). Hence the reversal of \cref{tab:two}: Mem0's
+statements suit LoCoMo's three-word keys.
 
 \textbf{The memories that use a model when writing lose most at the search, and Mem0 and Graphiti lose the words} (\cref{tab:audit}). Their short statements
 point to the right turn but hold the key's quoted words for \Au{sixpeople}{mem0}{kept} and \Au{sixpeople}{graphiti}{kept}\% of the six people's questions.
