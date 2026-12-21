@@ -1,6 +1,6 @@
 # ALL RESULTS — FINAL (LSREP, LongMemEval-S, LoCoMo, BEAM) and Z4 (Mem0, A-Mem, Graphiti)
 
-Generated 2026-12-21 at commit `de30e1d3` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
+Generated 2026-12-21 at commit `21936c30` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
 
 Grades: judge Muse 1.3, rubric grade-2 (correct / partial / incorrect / uncertain; ACC counts only 'correct'); synthetic grades re-graded with SOURCES filled (pre-registration revision 21). Second-model checks: GPT-6 Luna answers, Claude Haiku 5.5 judges (revision 20).
 
@@ -2889,7 +2889,18 @@ Registered questions whose evidence lies beyond the window: synthetic 21, privat
 | S7 | 310 | 310 | 7 |
 | S9 | 660 | 615 | 63 |
 
-## I2. DEV_EVIDENCE (dev_evidence.py)
+## I2. CLASSIFIER_REREAD (classifier_reread.py)
+
+### The author's histories read again with retrained classifier heads (classifier_reread.py)
+
+Evidence only; FINAL's saved stores; ICE as tested. *without*: head retrained without the test conversations; *same*: the same recipe on every row (retraining noise). Differences: retrained minus shipped, points, paired per question, 95% interval over question families.
+
+| head | asks read (probability moved) | fetch decision changed (on to off / off to on) | selection identical | evidence changed | found | in ten | in first 2K |
+|---|---|---|---|---|---|---|---|
+| without | 408 (408) | 4 (2 / 2) | 247 | 1 of 322 | -0.3 [-1.0, +0.0] | -0.3 [-1.0, +0.0] | +0.0 [+0.0, +0.0] |
+| same | 408 (408) | 0 (0 / 0) | 350 | 0 of 322 | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] |
+
+## I3. DEV_EVIDENCE (dev_evidence.py)
 
 ### What ICE's development showed about its parts
 
@@ -3026,7 +3037,7 @@ Stored items judged against their source turns (a second judge agrees on 78.7%):
 | retrieval-compare-final:facts | 101/108 | 61/67 | 2,981 |
 | retrieval-compare-final:no_codex | 102/108 | 62/67 | 0 |
 
-## I3. EVIDENCE_FOUND (evidence_found.py)
+## I4. EVIDENCE_FOUND (evidence_found.py)
 
 ### Evidence found on full LSREP, every retrieving system
 
@@ -3251,7 +3262,7 @@ are right far more often when the evidence was found; it is not accuracy, becaus
 | S7 | 296 | 99.3 | 99.7 | 82.0 | 83.8 | 56.1 | 75.1 | 67.4 |
 | S9 | 641 | 96.7 | 97.9 | 89.8 | 81.4 | 70.5 | 75.7 | 67.0 |
 
-## I4. KEY_DATES (key_dates.py)
+## I5. KEY_DATES (key_dates.py)
 
 ### Synthetic questions about a past month whose key had moved on
 
@@ -3317,7 +3328,7 @@ Written by `experiments/final/key_dates.py`; do not edit by hand.
 | S9|S9:F189@1000#100 | the Harrogate stand costs 320 GBP | the Harrogate stand costs 380 GBP |
 | S9|S9:F189@825#3 | the Harrogate stand costs 320 GBP | the Harrogate stand costs 380 GBP |
 
-## I5. MEANING_KEPT (meaning_kept.py)
+## I6. MEANING_KEPT (meaning_kept.py)
 
 ### Meaning kept: the audit's words kept, with a paraphrase credited (Z4, exploratory, local NLI)
 
@@ -3353,7 +3364,7 @@ Verifier MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli@b3546ea6b0346e
 | Mem0 | 0 | — | — | — | — | — |
 | Graphiti | 0 | — | — | — | — | — |
 
-## I6. PARTS (deferred_results.py, parts.py)
+## I7. PARTS (deferred_results.py, parts.py)
 
 ### ICE's parts on S9, and 2,000 tokens against 2,000 tokens
 
@@ -3399,7 +3410,7 @@ Built up one part at a time, each against the version before it: add_1_bm25 +0.8
 - ICE 2K minus vector 2K, no dates: 50.6 against 33.5, +17.1 [+9.2, +24.9] p 0.0003 (346 asks)
 - ICE 2K minus vector 2K, no dates, without time: 54.7 against 33.3, +21.4 [+12.7, +29.8] p 0.0001 (285 asks)
 
-## I7. PARTS_BUDGET (parts_budget.py)
+## I8. PARTS_BUDGET (parts_budget.py)
 
 ### Evidence found at a real memory budget, re-packed by ICE's own code (Z4, exploratory, no model)
 
@@ -3447,7 +3458,7 @@ Minus whole ICE:
 
 Reads: full_default: re-packed 1530, warm_vector: re-packed 1532, add_1_bm25: re-packed 1530, add_2_rerank: re-packed 1530, meaning_norerank_fetch: re-packed 1532, full_default: own-budget packing differs from the saved packing 2, add_1_bm25: own-budget packing differs from the saved packing 2, add_2_rerank: own-budget packing differs from the saved packing 2
 
-## I8. PARTS_LME (parts_lme.py)
+## I9. PARTS_LME (parts_lme.py)
 
 ### ICE's parts on LongMemEval-S: evidence found
 
@@ -3475,7 +3486,7 @@ Written by `experiments/final/parts_lme.py --report`; do not edit by hand. Evide
 | reranked: meaning + keywords minus meaning | -0.3 [-1.6, +0.8] | -0.6 [-2.1, +0.5] | +0.0 [+0.0, +0.0] |
 | real 2,000-token reads: plain vector search minus whole ICE (found) | +25.1 [+17.7, +32.4] | — | — |
 
-## I9. PARTS_LOCOMO (parts_locomo.py)
+## I10. PARTS_LOCOMO (parts_locomo.py)
 
 ### ICE's parts on LoCoMo: evidence found
 
@@ -3593,7 +3604,7 @@ Memory always fetched, where ICE fetched it anyway: 30 of 30 reads identical to 
 | reranked: meaning + keywords minus meaning | +6.3 [+3.6, +9.3] | +4.6 [+2.2, +7.2] | +5.0 [+2.3, +7.6] |
 | real 2,000-token reads: plain vector search minus whole ICE (found) | -0.8 [-3.9, +2.3] | — | — |
 
-## I10. PARTS_REAL (parts_real.py)
+## I11. PARTS_REAL (parts_real.py)
 
 ### ICE's parts on the six people: evidence found
 
@@ -3889,7 +3900,7 @@ Memory always fetched, where ICE fetched it anyway: 18 of 18 reads identical to 
 | reranked: meaning + keywords minus meaning | +19.2 [+10.1, +29.2] | +10.7 [+2.1, +19.8] | -3.0 [-11.3, +4.9] |
 | real 2,000-token reads: plain vector search minus whole ICE (found) | -27.5 [-38.1, -17.1] | — | — |
 
-## I11. PAYLOAD (payload.py)
+## I12. PAYLOAD (payload.py)
 
 ### What ICE's prompts are made of
 
@@ -4171,7 +4182,7 @@ All legs together reach 92.9% of the cited turns (1532 questions with evidence).
 | facts | 25.34 | 1,326.5 | 4.2 | 3.9 | — | — |
 | vector | 21.87 | 7,720.0 | 24.4 | 22.5 | — | — |
 
-## I12. SCA_UNION (sca_union.py)
+## I13. SCA_UNION (sca_union.py)
 
 ### SCA on full LSREP, the claim flags judged mechanically
 
@@ -4286,7 +4297,7 @@ not_stated can also mean not shown.
 | grader-1 | 56 | 0.525 | 0.6447 | 28.1 | 22.7 | 16.0 | +5.3 [+2.1, +8.5] | +11.9 [+9.4, +14.4] |
 | grader-2 | 28 | 0.2333 | 0.3667 | 39.2 | 31.9 | 24.4 | +7.1 [+3.6, +10.5] | +14.6 [+12.0, +17.2] |
 
-## I13. SCORE_MOVES (score_moves.py)
+## I14. SCORE_MOVES (score_moves.py)
 
 ### How far a score moves when the memory does not
 
@@ -4340,7 +4351,7 @@ Written by `experiments/final/score_moves.py`; do not edit by hand.
 | A-Mem | 39.65 | — | — | — |
 | Whole conversation | 31.21 | — | — | — |
 
-## I14. SEARCH_UNIT (search_unit.py)
+## I15. SEARCH_UNIT (search_unit.py)
 
 ### What plain vector search finds with another piece or a reranker
 
@@ -4550,7 +4561,7 @@ Written by `experiments/final/search_unit.py --report`; do not edit by hand. Evi
 | message, cosine, 2K | 64.1 | 46.8 | — | 64.1 | 8 | 1,985 | — |
 | window, cosine, 2K | 66.0 | 47.4 | — | 66.0 | 9 | 1,983 | — |
 
-## I15. SECOND_MODEL (second_model.py)
+## I16. SECOND_MODEL (second_model.py)
 
 ### ICE against vector search, two answering models (judge for all: gpt56terra)
 
@@ -4560,21 +4571,34 @@ ACC (%); differences in points with a 95% interval over families. Vector search 
 
 | histories | questions | qwen: ICE | qwen: vector | difference |
 |---|---|---|---|---|
-| Synthetic (8) | not finished | | | |
-| The author's (5) | not finished | | | |
-| Six people (6) | not finished | | | |
-| Real conversations (11) | not finished | | | |
+| Synthetic (8) | 1030 | 70.9 | 71.4 | -0.5 [-3.1, +2.1] |
+| Synthetic (8), without questions about time | 967 | 73.5 | 74.0 | -0.5 [-3.1, +2.0] |
+| The author's (5) | 341 | 23.5 | 16.1 | +7.3 [+2.3, +12.5] |
+| The author's (5), without questions about time | 280 | 26.4 | 18.6 | +7.9 [+2.2, +13.6] |
+| Six people (6) | 1351 | 31.2 | 25.9 | +5.3 [+2.3, +8.4] |
+| Six people (6), without questions about time | 1161 | 35.2 | 29.1 | +6.1 [+2.6, +9.7] |
+| Real conversations (11) | 1692 | 29.7 | 23.9 | +5.7 [+3.1, +8.4] |
+| Real conversations (11), without questions about time | 1441 | 33.5 | 27.1 | +6.5 [+3.5, +9.6] |
 
 #### Both models, the same questions
 
 | histories | questions | qwen: ICE | qwen: vector | difference | muse: ICE | muse: vector | difference | change |
 |---|---|---|---|---|---|---|---|---|
-| Synthetic (8) | not finished | | | | | | | |
-| The author's (5) | not finished | | | | | | | |
+| Synthetic (8) | 1024 | 70.7 | 71.4 | -0.7 [-3.2, +1.9] | 85.3 | 84.0 | +1.3 [-0.6, +3.1] | -2.0 [-5.1, +1.2] |
+| Synthetic (8), without questions about time | 961 | 73.4 | 74.1 | -0.7 [-3.4, +1.8] | 86.7 | 87.1 | -0.4 [-2.2, +1.3] | -0.3 [-3.5, +2.8] |
+| The author's (5) | 336 | 23.5 | 16.4 | +7.1 [+2.1, +12.4] | 58.0 | 44.9 | +13.1 [+6.5, +19.8] | -6.0 [-13.0, +1.0] |
+| The author's (5), without questions about time | 276 | 26.4 | 18.8 | +7.6 [+1.8, +13.5] | 60.9 | 44.2 | +16.7 [+9.1, +24.2] | -9.1 [-16.7, -1.4] |
 | Six people (6) | not finished | | | | | | | |
 | Real conversations (11) | not finished | | | | | | | |
 
-## I16. SYSTEMS_AUDIT (systems_audit.py)
+#### Muse's answers, two judges (Muse's own judge in the registered run, and this run's)
+
+| histories | questions | agree on ICE's | agree on vector's | own judge: ICE | vector | difference | this judge: ICE | vector | difference | change |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Synthetic (8) | 1038 | 94.6 | 95.4 | 88.9 | 87.6 | +1.3 [-0.3, +3.0] | 85.3 | 83.9 | +1.3 [-0.5, +3.2] | +0.0 [-1.9, +1.8] |
+| The author's (5) | 341 | 89.7 | 87.1 | 63.0 | 51.9 | +11.1 [+5.4, +17.0] | 58.1 | 44.9 | +13.2 [+6.7, +19.7] | +2.1 [-2.6, +6.7] |
+
+## I17. SYSTEMS_AUDIT (systems_audit.py)
 
 ### Where each memory loses what an answer needs (Added, exploratory)
 
@@ -4675,7 +4699,7 @@ Pieces in each system's own order (ICE and vector: as selected; Mem0, Graphiti: 
 | Mem0 | 46.8 [40.7, 52.8] | 53.7 [42.7, 64.6] | 85.6 [83.2, 87.9] | 86.0 [82.2, 89.8] |
 | Graphiti | 36.9 [30.8, 43.0] | 53.7 [43.9, 64.6] | 79.6 [76.7, 82.3] | 81.5 [77.4, 85.7] |
 
-## I17. UNION (breakdowns.py, sca_union.py, union.py)
+## I18. UNION (breakdowns.py, sca_union.py, union.py)
 
 ### Full LSREP — every observation counted (revision 38)
 
@@ -5153,7 +5177,7 @@ Not graded yet (left out above):
 - logs/z4-run-main/grade-z44p-mem0-S8
 - logs/z4-run-main/grade-z44p-mem0-S9
 
-## I18. WHY_WRONG (why_wrong.py)
+## I19. WHY_WRONG (why_wrong.py)
 
 ### Why answers are wrong
 
@@ -5233,7 +5257,7 @@ Which layer was on the page, after a change (asks; old value given):
 - Graphiti: both 61, 2; neither 32, 2; new only 27, 1; old only 37, 6
 - long context: both 398, 7; new only 15, 0
 
-## I19. CLASSIFIER_SIX_OVERLAP (JSON only; classifier_overlap_six.py)
+## I20. CLASSIFIER_SIX_OVERLAP (JSON only; classifier_overlap_six.py)
 
 ```json
 {
@@ -5285,7 +5309,7 @@ Which layer was on the page, after a change (asks; old value given):
 }
 ```
 
-## I20. FOUND_KEPT_READ (JSON only; found_kept_read.py)
+## I21. FOUND_KEPT_READ (JSON only; found_kept_read.py)
 
 ```json
 {
@@ -6068,7 +6092,7 @@ Which layer was on the page, after a change (asks; old value given):
 }
 ```
 
-## I21. HUMAN_ALL (JSON only; human_sample.py)
+## I22. HUMAN_ALL (JSON only; human_sample.py)
 
 ```json
 {
@@ -6211,7 +6235,7 @@ Which layer was on the page, after a change (asks; old value given):
 }
 ```
 
-## I22. HUMAN_SIX (JSON only; human_sample.py)
+## I23. HUMAN_SIX (JSON only; human_sample.py)
 
 ```json
 {
@@ -6350,7 +6374,7 @@ Which layer was on the page, after a change (asks; old value given):
 }
 ```
 
-## I23. ICE_READ (JSON only; ice_read.py)
+## I24. ICE_READ (JSON only; ice_read.py)
 
 ```json
 {
@@ -6793,7 +6817,7 @@ Which layer was on the page, after a change (asks; old value given):
 }
 ```
 
-## I24. LOCAL_SECOND (JSON only; local_second.py)
+## I25. LOCAL_SECOND (JSON only; local_second.py)
 
 ```json
 {
@@ -6899,7 +6923,7 @@ Which layer was on the page, after a change (asks; old value given):
 }
 ```
 
-## I25. LOCOMO_MEMORY (JSON only; locomo_memory.py)
+## I26. LOCOMO_MEMORY (JSON only; locomo_memory.py)
 
 ```json
 {
@@ -6995,7 +7019,7 @@ Which layer was on the page, after a change (asks; old value given):
 }
 ```
 
-## I26. LONG_WINDOW (JSON only; evidence_found.py, long_window.py, union.py, why_wrong.py)
+## I27. LONG_WINDOW (JSON only; evidence_found.py, long_window.py, union.py, why_wrong.py)
 
 4,536 rows, one per ask; values counted:
 
@@ -7024,7 +7048,7 @@ Which layer was on the page, after a change (asks; old value given):
 }
 ```
 
-## I27. MINI_JUDGE (JSON only; mini_judge.py, second_model.py)
+## I28. MINI_JUDGE (JSON only; mini_judge.py, second_model.py)
 
 ```json
 {
@@ -7768,7 +7792,7 @@ Which layer was on the page, after a change (asks; old value given):
 }
 ```
 
-## I28. MINI_JUDGE_CHEAP (JSON only; mini_judge.py)
+## I29. MINI_JUDGE_CHEAP (JSON only; mini_judge.py)
 
 ```json
 {
@@ -8439,7 +8463,7 @@ Which layer was on the page, after a change (asks; old value given):
 }
 ```
 
-## I29. MINI_JUDGE_GLM (JSON only; deferred_results.py, mini_judge.py)
+## I30. MINI_JUDGE_GLM (JSON only; deferred_results.py, mini_judge.py)
 
 ```json
 {
@@ -8893,7 +8917,7 @@ Which layer was on the page, after a change (asks; old value given):
 }
 ```
 
-## I30. QUESTION_MIX (JSON only; question_mix.py)
+## I31. QUESTION_MIX (JSON only; question_mix.py)
 
 ```json
 {
@@ -9214,7 +9238,7 @@ Which layer was on the page, after a change (asks; old value given):
 }
 ```
 
-## I31. S9_GATE (JSON only; deferred_results.py, s9_gate.py)
+## I32. S9_GATE (JSON only; deferred_results.py, s9_gate.py)
 
 ```json
 {
@@ -9247,7 +9271,7 @@ Which layer was on the page, after a change (asks; old value given):
 }
 ```
 
-## I32. SUBSET_CHECK (JSON only; subset_check.py)
+## I33. SUBSET_CHECK (JSON only; subset_check.py)
 
 ```json
 {
@@ -9355,7 +9379,7 @@ Which layer was on the page, after a change (asks; old value given):
 }
 ```
 
-## I33. TRACE_EXAMPLE (JSON only; trace_example.py)
+## I34. TRACE_EXAMPLE (JSON only; trace_example.py)
 
 ```json
 {
@@ -9394,7 +9418,7 @@ Which layer was on the page, after a change (asks; old value given):
 }
 ```
 
-## I34. WHAT_IS_ASKED (JSON only; what_is_asked.py)
+## I35. WHAT_IS_ASKED (JSON only; what_is_asked.py)
 
 ```json
 {
@@ -9457,7 +9481,7 @@ Which layer was on the page, after a change (asks; old value given):
 }
 ```
 
-## I35. WHO_IS_ASKED (JSON only; who_is_asked.py)
+## I36. WHO_IS_ASKED (JSON only; who_is_asked.py)
 
 ```json
 {
@@ -9720,7 +9744,7 @@ Which layer was on the page, after a change (asks; old value given):
 }
 ```
 
-## I36. WITHOUT_WORLD (JSON only; without_world.py)
+## I37. WITHOUT_WORLD (JSON only; without_world.py)
 
 ```json
 {

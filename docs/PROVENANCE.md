@@ -10558,3 +10558,21 @@ No model call; saved reads and grades only. Exploratory. `experiments/final/ice_
   (+11.9 points ACC). Answers were not re-graded; the write path (stores, facts) used the shipped head and was not redone.
 - **Paper:** appendix B's "not read again" sentence replaced by the result (keys `cr-*`, generate_numbers from CLASSIFIER_REREAD.json);
   Limitations now cites 1 of 322. `classifier_reread.py` report gained fetch flips by direction and the evidence-changed count.
+
+## 2026-12-21 — run 19 read out without Muse's six-people grades; the same Muse answers under two judges (v3; Registered, revisions 41–43)
+
+- **What ran:** runner lane `second_judge` (stages `second-qwen-{syn,priv,six}`, `second-muse-{syn,priv}` done; `second-muse-six` at
+  103/2,770, OpenAI free allowance, ~3 more mornings), judge GPT-5.6 Terra (`gpt56terra`, chosen by `mini_judge.py`, revision 42).
+  Read-out `second_model.py` → `results/SECOND_MODEL.{json,md}`; no model call. New in it: `two_judges()`, Muse 1.2's answers on the 13
+  older histories graded by Muse 1.3 (the registered run, `grade-<h>/grades.json`, `full_default` and `bare_vector`) and by Terra.
+- **Result:** Qwen3.6 ICE − vector (no dates): synthetic −0.5 [−3.1, +2.1], author's +7.3 [+2.3, +12.5], six people +5.3 [+2.3, +8.4],
+  all 11 real +5.7 [+3.1, +8.4]. Same questions, Muse: synthetic +1.3, author's +13.1 [+6.5, +19.8]; change −6.0 [−13.0, +1.0], without
+  questions about time −9.1 [−16.7, −1.4]. Two judges on Muse's answers: agreement synthetic 94.6/95.4% (ICE/vector), author's
+  89.7/87.1%; Terra stricter on every system; ICE − vector synthetic +1.3 under both, author's +11.1 (own) vs +13.2 (Terra), change
+  +2.1 [−2.6, +6.7]. Judge test (MINI_JUDGE): agreement with people 80.7 / 78.3 / 84.1 / 88.9 / 90.8% (4o-mini, 4.1-mini, 5.4-mini,
+  5.6 Luna, 5.6 Terra) against Muse 1.3's 90.5%; Terra's ICE−vector tilt −5.7 [−14.8, +3.9].
+- **Reading:** ICE's lead on real histories holds with a second answering model and an outside judge; it is smaller with the weaker
+  answerer on the author's histories without time questions. The answering model's own-family judge does not favour ICE.
+- **Paper:** appendix A tab:run19 + two-judges paragraph (keys `s19-*`, `s19j-*`); appendix I the judge test (`mj2-*`); revisions
+  41–43 in the log; tab:second (GPT-6 Luna subset) removed. Muse's six-people cells read "being graded" until `second-muse-six` ends:
+  then rerun `second_model.py`, `generate_numbers.py`, build.

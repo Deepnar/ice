@@ -47,6 +47,11 @@ tone, so review A is not run separately unless the maintainer asks.
 > build-up. The rest of the appendix (B–M) is ICE as built, LSREP in full, every history, the second set-up, the public benchmarks, the
 > parts, cost, the grading checks, the models, the memory systems as run, the prompts and the terms.
 >
+> **Where it stands.** The main text currently runs two lines onto page 13; the authors want your cuts rather than their own, so that
+> the same cuts serve the 12-page version and a later 8-page one (item 17d). The last addition is a second answering model on every
+> history with one outside judge (in Appendix A beside the judges, and one sentence in Section 9); one cell group of it, the Muse
+> set-up's answers on the six public histories, is still being graded and is marked so.
+>
 > **The experiments are finished.** The chance that anything more is run for this paper is very small: the budget and the models used
 > are no longer available on the same terms. So judge the paper as it stands, and put your advice in what the authors can still change:
 > the writing, the framing, the order, what sits in the main text and what in the appendix, how each limitation is stated, and new counts
