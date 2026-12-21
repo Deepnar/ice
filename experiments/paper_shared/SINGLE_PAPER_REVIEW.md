@@ -105,6 +105,24 @@ tone, so review A is not run separately unless the maintainer asks.
 >     state the limitation at its true size. Example: the six public histories were chosen after the first results were seen; does the
 >     paper say why they were added, how they were chosen, and what was fixed before any memory read them? Do not ask them to hide or
 >     soften a limitation that is real; ask what would let a reader weigh it correctly.
+> 17c. **A paragraph the authors are weighing (it is NOT in the PDF).** Should it go in, and where (the description of the other
+>     memories in Section 3, Limitations, the appendix on the three memory systems as run, or nowhere)? Would you cut, soften or
+>     strengthen any of it? Does it answer the doubt it is aimed at (that the memory systems were weakened by a small writer)?
+>
+>     "We held the writer model constant (Gemma 4 E4B) to compare local-first stacks under the same model size. One of the three
+>     systems' own papers evaluates small local writers: A-Mem reports LoCoMo results using Ollama-served Llama 3.2 (1B, 3B) and
+>     Qwen2.5 (1.5B, 3B) as both writer and answerer, smaller than Gemma 4 E4B, and remains ranked first against its baselines with all
+>     four. On our runs, the main gap for Mem0 and Graphiti is not failure to write anything (Mem0 wrote a record from every cited turn
+>     for 94.1% of the six people's questions, Graphiti for 63.3%; the table of where each memory loses an answer) but lossy extraction
+>     that discards the quoted words (0.8% and 0.2% kept). We do not treat our higher LoCoMo J for Mem0 (73.8) and A-Mem (69.2),
+>     against the papers that used GPT-4o-mini (the published LoCoMo J table), as proof that Gemma matches GPT-4o-mini, since our
+>     answering and judging set-up lifts scores substantially (the table of one change to the test); Graphiti's J (55.7) likewise
+>     mixes writer, prompt, answering model and judge."
+>
+> 17d. **A shorter version.** The main text is kept at 12 pages for TMLR. If the paper later goes to a conference or a non-archival
+>     workshop with an 8-page limit, what would you move from the main text to the appendix, and in what order, so that the central
+>     argument survives at 8 pages? Name what must stay no matter what, and for each item moved, the one sentence that should remain in
+>     its place.
 > 18. What is strongest about this paper, that the authors should keep and lean on?
 > 19. Anything else you would change if this were your paper.
 >
