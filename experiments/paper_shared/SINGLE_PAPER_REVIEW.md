@@ -47,6 +47,12 @@ tone, so review A is not run separately unless the maintainer asks.
 > build-up. The rest of the appendix (B–M) is ICE as built, LSREP in full, every history, the second set-up, the public benchmarks, the
 > parts, cost, the grading checks, the models, the memory systems as run, the prompts and the terms.
 >
+> **The experiments are finished.** The chance that anything more is run for this paper is very small: the budget and the models used
+> are no longer available on the same terms. So judge the paper as it stands, and put your advice in what the authors can still change:
+> the writing, the framing, the order, what sits in the main text and what in the appendix, how each limitation is stated, and new counts
+> or breakdowns taken from data already saved. Where you would want a new run, say so once, and then say what the paper should state
+> instead, given that the run will not happen (a limitation at its true size, a softer claim, a pointer to existing evidence).
+>
 > **1. The main text, read alone**
 > 1. Is the main text razor sharp and to the point? Point to padding, repetition, sentences that could say the same in half the words,
 >    and sections that do not earn their space. Point also to the passages that are already as tight as they should be.
@@ -93,10 +99,10 @@ tone, so review A is not run separately unless the maintainer asks.
 >     before raised?
 >
 > **5. Making it better**
-> 16. The three weaknesses a TMLR reviewer would most likely raise, and for each the change that would answer it.
-> 17. Small additions that would strengthen it and cost little: a recount or new split of saved data, or a run of about an hour or a few
->     dollars. For each: what to run, what it would show, which claim it strengthens or could overturn. No large new studies; say if none
->     is needed.
+> 16. The three weaknesses a TMLR reviewer would most likely raise, and for each the change that would answer it without a new run.
+> 17. Small additions that would strengthen it from data already saved: a recount, a new split, a breakdown. For each: what to count,
+>     what it would show, which claim it strengthens or could overturn. New runs are very unlikely (see above); name one only if a central
+>     claim cannot stand without it, and say what the paper should state if it is never run. Say if nothing is needed.
 > 17b. **The limitations, one by one.** Read every limitation the paper states (the Limitations section, and every caveat in the
 >     text, captions and appendix). For each: how much does it actually weaken which conclusion? Is the reason behind the choice stated
 >     (why it was done that way, what it was meant to test), or does it read as an unexplained weakness? Is there evidence already in the
