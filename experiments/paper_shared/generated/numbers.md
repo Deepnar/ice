@@ -1821,6 +1821,114 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-21, commit 
 | `cr-noise-found-ci` | [+0.0, +0.0] | CLASSIFIER_REREAD.same.diff.found.ci95 |
 | `cr-noise-first2k-diff` | +0.0 | CLASSIFIER_REREAD.same.diff.first2k.diff |
 | `cr-noise-first2k-ci` | [+0.0, +0.0] | CLASSIFIER_REREAD.same.diff.first2k.ci95 |
+| `s19-syn-n` | 1,024 | SECOND_MODEL.results['qwen+muse']['syn'].questions |
+| `s19-syn-q-ice` | 70.7 | SECOND_MODEL.results['qwen+muse']['syn'].acc['qwen-ice'] |
+| `s19-syn-q-vec` | 71.4 | SECOND_MODEL.results['qwen+muse']['syn'].acc['qwen-vector'] |
+| `s19-syn-q-diff` | -0.7 | SECOND_MODEL.results['qwen+muse']['syn'].qwen_gap.points |
+| `s19-syn-q-ci` | [-3.2, +1.9] | SECOND_MODEL.results['qwen+muse']['syn'].qwen_gap.ci95 |
+| `s19-syn-m-ice` | 85.3 | SECOND_MODEL.results['qwen+muse']['syn'].acc['muse-ice'] |
+| `s19-syn-m-vec` | 84.0 | SECOND_MODEL.results['qwen+muse']['syn'].acc['muse-vector'] |
+| `s19-syn-m-diff` | +1.3 | SECOND_MODEL.results['qwen+muse']['syn'].muse_gap.points |
+| `s19-syn-m-ci` | [-0.6, +3.1] | SECOND_MODEL.results['qwen+muse']['syn'].muse_gap.ci95 |
+| `s19-syn-chg` | -2.0 | SECOND_MODEL.results['qwen+muse']['syn'].change.points |
+| `s19-syn-chgci` | [-5.1, +1.2] | SECOND_MODEL.results['qwen+muse']['syn'].change.ci95 |
+| `s19-syn-nt-n` | 961 | SECOND_MODEL.results['qwen+muse']['syn-notime'].questions |
+| `s19-syn-nt-q-ice` | 73.4 | SECOND_MODEL.results['qwen+muse']['syn-notime'].acc['qwen-ice'] |
+| `s19-syn-nt-q-vec` | 74.1 | SECOND_MODEL.results['qwen+muse']['syn-notime'].acc['qwen-vector'] |
+| `s19-syn-nt-q-diff` | -0.7 | SECOND_MODEL.results['qwen+muse']['syn-notime'].qwen_gap.points |
+| `s19-syn-nt-q-ci` | [-3.4, +1.8] | SECOND_MODEL.results['qwen+muse']['syn-notime'].qwen_gap.ci95 |
+| `s19-syn-nt-m-ice` | 86.7 | SECOND_MODEL.results['qwen+muse']['syn-notime'].acc['muse-ice'] |
+| `s19-syn-nt-m-vec` | 87.1 | SECOND_MODEL.results['qwen+muse']['syn-notime'].acc['muse-vector'] |
+| `s19-syn-nt-m-diff` | -0.4 | SECOND_MODEL.results['qwen+muse']['syn-notime'].muse_gap.points |
+| `s19-syn-nt-m-ci` | [-2.2, +1.3] | SECOND_MODEL.results['qwen+muse']['syn-notime'].muse_gap.ci95 |
+| `s19-syn-nt-chg` | -0.3 | SECOND_MODEL.results['qwen+muse']['syn-notime'].change.points |
+| `s19-syn-nt-chgci` | [-3.5, +2.8] | SECOND_MODEL.results['qwen+muse']['syn-notime'].change.ci95 |
+| `s19-priv-n` | 336 | SECOND_MODEL.results['qwen+muse']['priv'].questions |
+| `s19-priv-q-ice` | 23.5 | SECOND_MODEL.results['qwen+muse']['priv'].acc['qwen-ice'] |
+| `s19-priv-q-vec` | 16.4 | SECOND_MODEL.results['qwen+muse']['priv'].acc['qwen-vector'] |
+| `s19-priv-q-diff` | +7.1 | SECOND_MODEL.results['qwen+muse']['priv'].qwen_gap.points |
+| `s19-priv-q-ci` | [+2.1, +12.4] | SECOND_MODEL.results['qwen+muse']['priv'].qwen_gap.ci95 |
+| `s19-priv-m-ice` | 58.0 | SECOND_MODEL.results['qwen+muse']['priv'].acc['muse-ice'] |
+| `s19-priv-m-vec` | 44.9 | SECOND_MODEL.results['qwen+muse']['priv'].acc['muse-vector'] |
+| `s19-priv-m-diff` | +13.1 | SECOND_MODEL.results['qwen+muse']['priv'].muse_gap.points |
+| `s19-priv-m-ci` | [+6.5, +19.8] | SECOND_MODEL.results['qwen+muse']['priv'].muse_gap.ci95 |
+| `s19-priv-chg` | -6.0 | SECOND_MODEL.results['qwen+muse']['priv'].change.points |
+| `s19-priv-chgci` | [-13.0, +1.0] | SECOND_MODEL.results['qwen+muse']['priv'].change.ci95 |
+| `s19-priv-nt-n` | 276 | SECOND_MODEL.results['qwen+muse']['priv-notime'].questions |
+| `s19-priv-nt-q-ice` | 26.4 | SECOND_MODEL.results['qwen+muse']['priv-notime'].acc['qwen-ice'] |
+| `s19-priv-nt-q-vec` | 18.8 | SECOND_MODEL.results['qwen+muse']['priv-notime'].acc['qwen-vector'] |
+| `s19-priv-nt-q-diff` | +7.6 | SECOND_MODEL.results['qwen+muse']['priv-notime'].qwen_gap.points |
+| `s19-priv-nt-q-ci` | [+1.8, +13.5] | SECOND_MODEL.results['qwen+muse']['priv-notime'].qwen_gap.ci95 |
+| `s19-priv-nt-m-ice` | 60.9 | SECOND_MODEL.results['qwen+muse']['priv-notime'].acc['muse-ice'] |
+| `s19-priv-nt-m-vec` | 44.2 | SECOND_MODEL.results['qwen+muse']['priv-notime'].acc['muse-vector'] |
+| `s19-priv-nt-m-diff` | +16.7 | SECOND_MODEL.results['qwen+muse']['priv-notime'].muse_gap.points |
+| `s19-priv-nt-m-ci` | [+9.1, +24.2] | SECOND_MODEL.results['qwen+muse']['priv-notime'].muse_gap.ci95 |
+| `s19-priv-nt-chg` | -9.1 | SECOND_MODEL.results['qwen+muse']['priv-notime'].change.points |
+| `s19-priv-nt-chgci` | [-16.7, -1.4] | SECOND_MODEL.results['qwen+muse']['priv-notime'].change.ci95 |
+| `s19-six-n` | 1,351 | SECOND_MODEL.results['qwen']['six'].questions |
+| `s19-six-q-ice` | 31.2 | SECOND_MODEL.results['qwen']['six'].acc['qwen-ice'] |
+| `s19-six-q-vec` | 25.9 | SECOND_MODEL.results['qwen']['six'].acc['qwen-vector'] |
+| `s19-six-q-diff` | +5.3 | SECOND_MODEL.results['qwen']['six'].qwen_gap.points |
+| `s19-six-q-ci` | [+2.3, +8.4] | SECOND_MODEL.results['qwen']['six'].qwen_gap.ci95 |
+| `s19-six-nt-n` | 1,161 | SECOND_MODEL.results['qwen']['six-notime'].questions |
+| `s19-six-nt-q-ice` | 35.2 | SECOND_MODEL.results['qwen']['six-notime'].acc['qwen-ice'] |
+| `s19-six-nt-q-vec` | 29.1 | SECOND_MODEL.results['qwen']['six-notime'].acc['qwen-vector'] |
+| `s19-six-nt-q-diff` | +6.1 | SECOND_MODEL.results['qwen']['six-notime'].qwen_gap.points |
+| `s19-six-nt-q-ci` | [+2.6, +9.7] | SECOND_MODEL.results['qwen']['six-notime'].qwen_gap.ci95 |
+| `s19-real-n` | 1,692 | SECOND_MODEL.results['qwen']['real'].questions |
+| `s19-real-q-ice` | 29.7 | SECOND_MODEL.results['qwen']['real'].acc['qwen-ice'] |
+| `s19-real-q-vec` | 23.9 | SECOND_MODEL.results['qwen']['real'].acc['qwen-vector'] |
+| `s19-real-q-diff` | +5.7 | SECOND_MODEL.results['qwen']['real'].qwen_gap.points |
+| `s19-real-q-ci` | [+3.1, +8.4] | SECOND_MODEL.results['qwen']['real'].qwen_gap.ci95 |
+| `s19-real-nt-n` | 1,441 | SECOND_MODEL.results['qwen']['real-notime'].questions |
+| `s19-real-nt-q-ice` | 33.5 | SECOND_MODEL.results['qwen']['real-notime'].acc['qwen-ice'] |
+| `s19-real-nt-q-vec` | 27.1 | SECOND_MODEL.results['qwen']['real-notime'].acc['qwen-vector'] |
+| `s19-real-nt-q-diff` | +6.5 | SECOND_MODEL.results['qwen']['real-notime'].qwen_gap.points |
+| `s19-real-nt-q-ci` | [+3.5, +9.6] | SECOND_MODEL.results['qwen']['real-notime'].qwen_gap.ci95 |
+| `s19j-syn-n` | 1,038 | SECOND_MODEL.two_judges.syn.questions |
+| `s19j-syn-agree-ice` | 94.6 | SECOND_MODEL.two_judges.syn.agreement['muse-ice'] |
+| `s19j-syn-own-ice` | 88.9 | SECOND_MODEL.two_judges.syn.acc['muse-ice|own'] |
+| `s19j-syn-run-ice` | 85.3 | SECOND_MODEL.two_judges.syn.acc['muse-ice|run'] |
+| `s19j-syn-stricter-ice` | -3.6 | SECOND_MODEL.two_judges.syn.acc: run minus own, muse-ice |
+| `s19j-syn-agree-vec` | 95.4 | SECOND_MODEL.two_judges.syn.agreement['muse-vector'] |
+| `s19j-syn-own-vec` | 87.6 | SECOND_MODEL.two_judges.syn.acc['muse-vector|own'] |
+| `s19j-syn-run-vec` | 83.9 | SECOND_MODEL.two_judges.syn.acc['muse-vector|run'] |
+| `s19j-syn-stricter-vec` | -3.7 | SECOND_MODEL.two_judges.syn.acc: run minus own, muse-vector |
+| `s19j-syn-own-diff` | +1.3 | SECOND_MODEL.two_judges.syn.own_gap.points |
+| `s19j-syn-own-ci` | [-0.3, +3.0] | SECOND_MODEL.two_judges.syn.own_gap.ci95 |
+| `s19j-syn-run-diff` | +1.3 | SECOND_MODEL.two_judges.syn.run_gap.points |
+| `s19j-syn-run-ci` | [-0.5, +3.2] | SECOND_MODEL.two_judges.syn.run_gap.ci95 |
+| `s19j-syn-change-diff` | +0.0 | SECOND_MODEL.two_judges.syn.change.points |
+| `s19j-syn-change-ci` | [-1.9, +1.8] | SECOND_MODEL.two_judges.syn.change.ci95 |
+| `s19j-priv-n` | 341 | SECOND_MODEL.two_judges.priv.questions |
+| `s19j-priv-agree-ice` | 89.7 | SECOND_MODEL.two_judges.priv.agreement['muse-ice'] |
+| `s19j-priv-own-ice` | 63.0 | SECOND_MODEL.two_judges.priv.acc['muse-ice|own'] |
+| `s19j-priv-run-ice` | 58.1 | SECOND_MODEL.two_judges.priv.acc['muse-ice|run'] |
+| `s19j-priv-stricter-ice` | -4.9 | SECOND_MODEL.two_judges.priv.acc: run minus own, muse-ice |
+| `s19j-priv-agree-vec` | 87.1 | SECOND_MODEL.two_judges.priv.agreement['muse-vector'] |
+| `s19j-priv-own-vec` | 51.9 | SECOND_MODEL.two_judges.priv.acc['muse-vector|own'] |
+| `s19j-priv-run-vec` | 44.9 | SECOND_MODEL.two_judges.priv.acc['muse-vector|run'] |
+| `s19j-priv-stricter-vec` | -7.0 | SECOND_MODEL.two_judges.priv.acc: run minus own, muse-vector |
+| `s19j-priv-own-diff` | +11.1 | SECOND_MODEL.two_judges.priv.own_gap.points |
+| `s19j-priv-own-ci` | [+5.4, +17.0] | SECOND_MODEL.two_judges.priv.own_gap.ci95 |
+| `s19j-priv-run-diff` | +13.2 | SECOND_MODEL.two_judges.priv.run_gap.points |
+| `s19j-priv-run-ci` | [+6.7, +19.7] | SECOND_MODEL.two_judges.priv.run_gap.ci95 |
+| `s19j-priv-change-diff` | +2.1 | SECOND_MODEL.two_judges.priv.change.points |
+| `s19j-priv-change-ci` | [-2.6, +6.7] | SECOND_MODEL.two_judges.priv.change.ci95 |
+| `mj2-answers` | 220 | MINI_JUDGE.muse.all.answers |
+| `mj2-verdicts` | 327 | MINI_JUDGE.muse.all.verdicts |
+| `mj2-muse-agree` | 90.5 | MINI_JUDGE.muse.all.agreement |
+| `mj2-margin` | 5 | MINI_JUDGE.margin_points |
+| `mj2-gpt4omini-agree` | 80.7 | MINI_JUDGE.rounds['1'].judges['gpt4omini-json'].all.agreement |
+| `mj2-gpt41mini-agree` | 78.3 | MINI_JUDGE.rounds['1'].judges['gpt41mini-json'].all.agreement |
+| `mj2-gpt54mini-agree` | 84.1 | MINI_JUDGE.rounds['2'].judges['gpt54mini'].all.agreement |
+| `mj2-gpt56luna-agree` | 88.9 | MINI_JUDGE.rounds['2'].judges['gpt56luna'].all.agreement |
+| `mj2-gpt56terra-agree` | 90.8 | MINI_JUDGE.rounds['2'].judges['gpt56terra'].all.agreement |
+| `mj2-chosen-minusmuse` | +0.3 | MINI_JUDGE: gpt56terra.all.minus_muse |
+| `mj2-chosen-minusmuse-ci` | [-1.8, +2.5] | MINI_JUDGE: gpt56terra.all.minus_muse_ci95 |
+| `mj2-chosen-tilt` | -5.7 | MINI_JUDGE: gpt56terra.tilt.ice_minus_vector |
+| `mj2-chosen-tilt-ci` | [-14.8, +3.9] | MINI_JUDGE: gpt56terra.tilt.ci95 |
+| `mj2-chosen-kappa` | 0.77 | MINI_JUDGE: gpt56terra.all.kappa |
 | `write-s1` | 17 | part_b.costs.S1.write_cost.median_seconds_per_turn |
 | `write-s2` | 50 | part_b.costs.S2.write_cost.median_seconds_per_turn |
 | `write-s3` | 34 | part_b.costs.S3.write_cost.median_seconds_per_turn |

@@ -25,3 +25,10 @@ ACC (%); differences in points with a 95% interval over families. Vector search 
 | The author's (5), without questions about time | 276 | 26.4 | 18.8 | +7.6 [+1.8, +13.5] | 60.9 | 44.2 | +16.7 [+9.1, +24.2] | -9.1 [-16.7, -1.4] |
 | Six people (6) | not finished | | | | | | | |
 | Real conversations (11) | not finished | | | | | | | |
+
+## Muse's answers, two judges (Muse's own judge in the registered run, and this run's)
+
+| histories | questions | agree on ICE's | agree on vector's | own judge: ICE | vector | difference | this judge: ICE | vector | difference | change |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Synthetic (8) | 1038 | 94.6 | 95.4 | 88.9 | 87.6 | +1.3 [-0.3, +3.0] | 85.3 | 83.9 | +1.3 [-0.5, +3.2] | +0.0 [-1.9, +1.8] |
+| The author's (5) | 341 | 89.7 | 87.1 | 63.0 | 51.9 | +11.1 [+5.4, +17.0] | 58.1 | 44.9 | +13.2 [+6.7, +19.7] | +2.1 [-2.6, +6.7] |

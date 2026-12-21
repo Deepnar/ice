@@ -666,6 +666,48 @@ def build(j):
         for m in ("found", "first2k"):
             n.diff(f"cr-{tag}-{m}-diff", x["diff"][m]["diff"], f"{src}.diff.{m}.diff")
             n.interval(f"cr-{tag}-{m}-ci", x["diff"][m]["ci95"], f"{src}.diff.{m}.ci95")
+    sm = json.loads((ROOT / "experiments/final/results/SECOND_MODEL.json").read_text())   # second_model.py: run 19 (revisions 41-43)
+    pts = lambda v: v / 100                                                                   # the file holds points; the helpers take fractions
+    for tag, part in (("syn", "qwen+muse"), ("priv", "qwen+muse"), ("six", "qwen"), ("real", "qwen")):
+        for nt in ("", "-notime"):
+            x, src, k = sm["results"][part][tag + nt], f"SECOND_MODEL.results['{part}']['{tag}{nt}']", f"s19-{tag}{nt.replace('-notime', '-nt')}"
+            n.int(f"{k}-n", x["questions"], src + ".questions")
+            for m in ("qwen", "muse"):
+                if f"{m}-ice" not in x["acc"]:
+                    continue
+                for c, short in (("ice", "ice"), ("vector", "vec")):
+                    n.pct(f"{k}-{m[0]}-{short}", pts(x["acc"][f"{m}-{c}"]), f"{src}.acc['{m}-{c}']")
+                n.diff(f"{k}-{m[0]}-diff", pts(x[f"{m}_gap"]["points"]), f"{src}.{m}_gap.points")
+                n.interval(f"{k}-{m[0]}-ci", [pts(v) for v in x[f"{m}_gap"]["ci95"]], f"{src}.{m}_gap.ci95")
+            if "change" in x:
+                n.diff(f"{k}-chg", pts(x["change"]["points"]), src + ".change.points")
+                n.interval(f"{k}-chgci", [pts(v) for v in x["change"]["ci95"]], src + ".change.ci95")
+    for tag, x in sm["two_judges"].items():
+        src, k = f"SECOND_MODEL.two_judges.{tag}", f"s19j-{tag}"
+        n.int(f"{k}-n", x["questions"], src + ".questions")
+        for c, short in (("muse-ice", "ice"), ("muse-vector", "vec")):
+            n.pct(f"{k}-agree-{short}", pts(x["agreement"][c]), f"{src}.agreement['{c}']")
+            for j in ("own", "run"):
+                n.pct(f"{k}-{j}-{short}", pts(x["acc"][f"{c}|{j}"]), f"{src}.acc['{c}|{j}']")
+            n.diff(f"{k}-stricter-{short}", pts(x["acc"][f"{c}|run"] - x["acc"][f"{c}|own"]), f"{src}.acc: run minus own, {c}")
+        for g in ("own_gap", "run_gap", "change"):
+            n.diff(f"{k}-{g.replace('_gap', '')}-diff", pts(x[g]["points"]), f"{src}.{g}.points")
+            n.interval(f"{k}-{g.replace('_gap', '')}-ci", [pts(v) for v in x[g]["ci95"]], f"{src}.{g}.ci95")
+    mj = json.loads((ROOT / "experiments/final/results/MINI_JUDGE.json").read_text())       # mini_judge.py: revisions 41-42's judge test
+    n.int("mj2-answers", mj["muse"]["all"]["answers"], "MINI_JUDGE.muse.all.answers")
+    n.int("mj2-verdicts", mj["muse"]["all"]["verdicts"], "MINI_JUDGE.muse.all.verdicts")
+    n.pct("mj2-muse-agree", mj["muse"]["all"]["agreement"], "MINI_JUDGE.muse.all.agreement")
+    n.put("mj2-margin", f"{mj['margin_points']:.0f}", "MINI_JUDGE.margin_points")
+    for r, rd in mj["rounds"].items():
+        for j, x in rd["judges"].items():
+            key = j.replace("-json", "")
+            n.pct(f"mj2-{key}-agree", x["all"]["agreement"], f"MINI_JUDGE.rounds['{r}'].judges['{j}'].all.agreement")
+    t = mj["rounds"]["2"]["judges"][mj["chosen"]]
+    n.diff("mj2-chosen-minusmuse", t["all"]["minus_muse"], f"MINI_JUDGE: {mj['chosen']}.all.minus_muse")
+    n.interval("mj2-chosen-minusmuse-ci", t["all"]["minus_muse_ci95"], f"MINI_JUDGE: {mj['chosen']}.all.minus_muse_ci95")
+    n.diff("mj2-chosen-tilt", pts(t["tilt"]["ice_minus_vector"]), f"MINI_JUDGE: {mj['chosen']}.tilt.ice_minus_vector")
+    n.interval("mj2-chosen-tilt-ci", [pts(v) for v in t["tilt"]["ci95"]], f"MINI_JUDGE: {mj['chosen']}.tilt.ci95")
+    n.score("mj2-chosen-kappa", t["all"]["kappa"], f"MINI_JUDGE: {mj['chosen']}.all.kappa", digits=2)
     for h, x in b["costs"].items():
         w = (x.get("write_cost") or {}).get("median_seconds_per_turn")
         if w is not None:
@@ -678,6 +720,19 @@ def tables(n):
     have = {k for k, *_ in n.rows}
     R = lambda k: f"\\R{{{k}}}" if k in have else "--"
     out = {}
+    run19 = []                                                       # run 19: the single paper's second answering model (SECOND_MODEL)
+    for tag, name in (("syn", "Synthetic (8)"), ("priv", "The author's (5)"), ("six", "Six people (6)"), ("real", "All 11 real")):
+        for nt, label in (("", name), ("-nt", r"\quad without questions about time")):
+            k = f"s19-{tag}{nt}"
+            muse = (f"{R(k + '-m-ice')} & {R(k + '-m-vec')} & {R(k + '-m-diff')} {R(k + '-m-ci')} & {R(k + '-chg')} {R(k + '-chgci')}"
+                    if f"{k}-m-ice" in have else r"\multicolumn{4}{c}{\emph{being graded}}")
+            run19.append(f"{label} & {R(k + '-n')} & {R(k + '-q-ice')} & {R(k + '-q-vec')} & {R(k + '-q-diff')} {R(k + '-q-ci')} & {muse} \\\\")
+    out["run19_single"] = "\n".join([
+        r"\begin{tabular}{@{}lrrrlrrll@{}}", r"\toprule",
+        r" & & \multicolumn{3}{c}{Qwen3.6 answering} & \multicolumn{3}{c}{Muse Spark 1.2 answering} & \\",
+        r"\cmidrule(lr){3-5}\cmidrule(lr){6-8}",
+        r"Histories & Questions & ICE & Vector & ICE $-$ vector & ICE & Vector & ICE $-$ vector & Change \\", r"\midrule",
+        *run19, r"\bottomrule", r"\end{tabular}"])
     rows = []
     for k in SYS:
         rows.append(f"{SHOWN[k]} & {R(f'acc-syn-{k}')} & {R(f'accpart-syn-{k}')} & {R(f'tok-syn-{k}')} & "
@@ -1203,7 +1258,7 @@ def main():
         tabs["cloud_2k"], tabs["app_cloud_2k"] = cloud_2k_table(n), cloud_2k_history_table(j)
     full = {**full_lsrep.tables(n), **published_scores.tables(n)}                                # marked where built
     plain = {k: pl for k, _, pl, _ in n.rows}
-    unknown = set(tabs) - set(MARKS) - {"app_decision", "app_decay", "pub_locomo_cat", "cloud_2k", "app_cloud_2k", "app_beam", "fig_distance", "histories", "app_token_position", "fig_tokens", "token_efficiency", "everyday"}   # ICE only, or marked where built
+    unknown = set(tabs) - set(MARKS) - {"app_decision", "app_decay", "pub_locomo_cat", "cloud_2k", "app_cloud_2k", "app_beam", "fig_distance", "histories", "app_token_position", "fig_tokens", "token_efficiency", "everyday", "run19_single"}   # ICE only, or marked where built
     if unknown:
         raise ValueError(f"tables without a marking rule: {sorted(unknown)}")
     tabs = {k: mark_table(k, b, plain) if k in MARKS else b for k, b in tabs.items()}
