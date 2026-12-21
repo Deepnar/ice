@@ -725,7 +725,7 @@ def tables(n):
         for nt, label in (("", name), ("-nt", r"\quad without questions about time")):
             k = f"s19-{tag}{nt}"
             muse = (f"{R(k + '-m-ice')} & {R(k + '-m-vec')} & {R(k + '-m-diff')} {R(k + '-m-ci')} & {R(k + '-chg')} {R(k + '-chgci')}"
-                    if f"{k}-m-ice" in have else r"\multicolumn{4}{c}{\emph{being graded}}")
+                    if f"{k}-m-ice" in have else "-- & -- & -- & --")
             run19.append(f"{label} & {R(k + '-n')} & {R(k + '-q-ice')} & {R(k + '-q-vec')} & {R(k + '-q-diff')} {R(k + '-q-ci')} & {muse} \\\\")
     out["run19_single"] = "\n".join([
         r"\begin{tabular}{@{}lrrrlrrll@{}}", r"\toprule",

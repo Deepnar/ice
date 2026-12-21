@@ -525,7 +525,8 @@ set-up's answers to the same questions (\cref{tab:run19}). Under Qwen3.6, ICE is
 answered by Muse Spark 1.2 the leads are \R{s19-syn-m-diff} and \R{s19-priv-m-diff}. The change between the two answering models is not
 firm on all questions (\R{s19-syn-chg} \R{s19-syn-chgci}; \R{s19-priv-chg} \R{s19-priv-chgci}); without the questions about time, where
 vector search here has no dates, ICE's lead on the author's histories is smaller under Qwen3.6 (\R{s19-priv-nt-chg} \R{s19-priv-nt-chgci})
-but still \R{s19-priv-nt-q-diff} (\R{s19-priv-nt-q-ci}). Muse's answers on the six people are still being graded.
+but still \R{s19-priv-nt-q-diff} (\R{s19-priv-nt-q-ci}). Muse's answers on the six people were not graded by this judge; the six people have both set-ups under their own judges
+(\cref{sec:six}).
 
 \textbf{The same answers, two judges.} The run's judge was chosen by a test before it graded anything (\cref{app:grading}). On the Muse
 set-up's answers to the 13 older histories it agrees with that set-up's own judge, of the answering model's family, on
@@ -539,7 +540,7 @@ model's own family does not favour ICE.
 \Fit{\input{generated/tables/run19_single.tex}}
 \caption{\LReg \textbf{A second answering model, one judge for both.} ACC (\%) as graded by GPT-5.6 Terra; differences in points with a
 95\% interval over question families. Vector search without dates. Where both models' grades are in, both on the same questions;
-\emph{Change}: Qwen3.6's difference minus Muse's.}\label{tab:run19}
+\emph{Change}: Qwen3.6's difference minus Muse's. --: Muse's answers on the six people not graded by this judge.}\label{tab:run19}
 \end{table}
 
 \textbf{A check that failed, and what it still tells.} We had registered a stricter score that also rejects invented details: a model looks

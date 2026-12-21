@@ -780,8 +780,10 @@ def tables(n):
     out["who_wins"] = grid("@{}lrrrrl@{}", r"Test & Questions & \OursCell ICE & Vector & Long context & ICE minus vector", rows)
     # the single paper's copy prints LongMemEval's paired difference and interval where paper 3's (frozen) prints McNemar's p
     tests[0] = tests[0][:5] + (f"{R('lmep-diff')} {R('lmep-ci')}",)
-    rows = [r"\midrule" if t is None else line(t[0], [t[1], *ice_first(best(list(t[2:5]))), t[5]]) for t in tests]
-    out["who_wins_single"] = grid("@{}lrrrrl@{}", r"Test & Questions & \OursCell ICE & Vector & Long context & ICE minus vector", rows)
+    flip = {0: "plm", 1: "plc-tenconversations", 7: "prs-sixpeople"}     # no answering model, no judge: evidence found at 2K
+    flipcell = lambda i: f"{R(flip[i] + '-real2kplainminuswhole-neg')} {R(flip[i] + '-real2kplainminuswhole-negci')}" if i in flip else "--"
+    rows = [r"\midrule" if t is None else line(t[0], [t[1], *ice_first(best(list(t[2:5]))), t[5], flipcell(i)]) for i, t in enumerate(tests)]
+    out["who_wins_single"] = grid("@{}lrrrrll@{}", r"Test & Questions & \OursCell ICE & Vector & Long context & ICE minus vector & No model: found at 2K", rows)
     cells = lambda k, sys, tag="": [R(f"ch-{k}-{sys}{tag}-{x}") for x in ("current", "old", "neither")]
     rows = [line(NAME[x], [*cells("six", x), *cells("priv", x), *cells("syn", x)], x == "ice") for x in ("ice", "vector", "long")]
     heads = " & ".join(rf"\multicolumn{{3}}{{c}}{{{t} ({R(f'ch-{k}-ice-n')})}}" for k, t in (("six", "Six people"), ("priv", "The author's"), ("syn", "Synthetic")))

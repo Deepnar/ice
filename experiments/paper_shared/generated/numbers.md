@@ -1,6 +1,6 @@
 # Papers 2 and 3 — every number (generated; do not edit)
 
-From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-21, commit `de30e1d3`, v3). In the papers: `\R{key}`.
+From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-21, commit `21936c30`, v3). In the papers: `\R{key}`.
 
 | key | value | source |
 |---|---|---|
