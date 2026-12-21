@@ -598,6 +598,8 @@ def evaluation_tables(R, line):
             moved("Judge", "Muse Spark 1.3, then GPT-4o", "ICE, LongMemEval", sm("judge")),
             moved("Nothing", "the same run twice", "three systems, S1", ("", "", rf"at most \RA{{runtorun-vector-acc}}"))]
     out["one_change"] = grid("@{}lllrrl@{}", r"What changes & From, to & Measured on & Before (\%) & After (\%) & Change (points)", rows)
+    out["one_change_single"] = grid("@{}lllrrl@{}", r"What changes & From, to & Measured on & Before (\%) & After (\%) & Change (points)",
+                                    [r for r in rows if "localans" not in r])   # the single paper drops the local-model row (2026-12-21)
     six = (("ice", "ICE"), ("vector", "Plain vector, no dates"), ("long", "Long context, no dates"), ("mem0", "Mem0"), ("amem", "A-Mem"), ("graphiti", "Graphiti"))
     rows = [line(t, [R(f"locomo-j-{k}"), R(f"locomo-f1-{k}"), R(f"acc-syn-{k}"), R(f"acc-priv-{k}"), f"{R(f'lost-syn-{k}')} {R(f'lost-ci-syn-{k}')}", f"{R(f'lost-priv-{k}')} {R(f'lost-ci-priv-{k}')}"], k == "ice") for k, t in six]
     out["two_benchmarks"] = grid("lrrrrll", r"System & J & F1 & Synthetic & The author's & Synthetic & The author's", rows,

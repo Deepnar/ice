@@ -52,7 +52,7 @@ S("The parts in full", "app:parts", P2["The parts on three tests, in detail"],
 S("Cost", "app:cost", P2["cost"], P2["Small budgets and costs, history by history"])
 S("The checks of the grading in detail", "app:grading", P3["The checks of the instrument in detail"],
   SS("Supported current accuracy as a range", "app:sca", P3["Supported current accuracy as a range"]))
-S("A local answering model", "app:local", P2["A local answering model"])
+# "A local answering model" (Nemotron, tab:local): dropped from the single paper, 2026-12-21
 out.extend([s3, pr3, ""])
 out.append(r"\clearpage")
 S("Terms", "app:terms", P3["terms"])
@@ -120,15 +120,13 @@ FIXES = [
  ("; the companion paper~\\citep{sonar2026ice} has these runs, and the test that switches ICE's parts off on S9.",
   ". These are the pre-registered questions; at the four points of these histories the 2K runs were built and not answered (\\cref{tab:notrun})."),
  ("category 4~\\citep{sonar2026answerkey}.", "category 4 (we matched each name to the released data)."),
- ("with fewer questions than the comparison of two answering models in the companion paper, so a score can differ by a few tenths",
-  "fewer than the \\R{localans-priv-n} pairs of \\cref{tab:moves}, so a score can differ by a few tenths"),
  ("the six people's questions were not answered at this size.",
   "the six people's questions were not answered at this size in the Muse set-up (the Qwen set-up's 2K runs: \\cref{tab:six})."),
  ("Each row is a mean of its own, so they add up to the whole only roughly.}\\label{tab:prompt}",
   "Each row is a mean of its own, so they add up to the whole only roughly. At a 2K budget on the real conversations, facts are \\R{py-real2k-facts-memory}\\% of the memory, reach \\R{py-real2k-facts-reach}\\% of the evidence and are the only source of \\R{py-real2k-facts-only}\\%; exchanges found by meaning only \\R{py-real2k-vector-memory}\\%, \\R{py-real2k-vector-reach}\\% and \\R{py-real2k-vector-only}\\%.}\\label{tab:prompt}"),
  ("They saw only the passages closest to each claim, so some they marked as not stated may be.",
   "They saw only the passages closest to each claim, so some they marked as not stated may be. Corrected by the share of flags people found real (\\R{cs-preal}\\%), the claim check still ranks the memories on two of the six people \\LExp: an estimated \\R{cs-ice-calibrated}\\% of ICE's answers hold a real invention, against \\R{cs-amem-calibrated}\\% for A-Mem, \\R{cs-mem0-calibrated}\\% for Mem0, \\R{cs-vector-calibrated}\\% for vector search and \\R{cs-graphiti-calibrated}\\% for Graphiti."),
- ("generated/tables/app_locomo_cat.tex", "generated/tables/app_locomo_cat_single.tex"),
+ ("Local answering model (\\cref{sec:moves}) & Nemotron 3.5 Lightning & the build named under \\emph{Checks of the instrument}\\\\\n", ""),
  ("category 4 (we matched each name to the released data).",
   "category 4 (we matched each name to the released data, by how many turns a question cites); Mem0's printed overall J, \\R{pr-mem0-jdata}, follows from its four categories only under A-Mem's names (\\R{pr-mem0-jhead} under its own)."),
  ("which leaves the answer ungraded, as does an answer cut at its output limit.",
@@ -141,6 +139,11 @@ FIXES = [
 for a, b in FIXES:
     assert t.count(a) == 1, a[:70]
     t = t.replace(a, b)
+# LoCoMo J by kind for every system run (tab:locomo-cat): dropped from the single paper, 2026-12-21
+t, _n = re.subn(r"\\begin\{table\}\[H\]\\centering\\footnotesize\\Fit\{\\input\{generated/tables/app_locomo_cat\.tex\}\}.*?\\end\{table\}\n", "", t, flags=re.S)
+assert _n == 1, _n
+t, _n = re.subn(r" How much the answering model matters showed later:.*?shares one answering model(?: of record)?\.", "", t, flags=re.S)   # the local-model sentence
+assert _n == 1, _n
 
 JARGON = [(r'\\begin\{table\}\[t\]', r'\\begin{table}[tbp]'), (r'\\begin\{figure\}\[t\]', r'\\begin{figure}[tbp]'), ('sealed by hash until the final run', 'sealed by hash until the pre-registered run'), ('Judge of record &', 'Judge &'), ("the deferred set-up's", "the Qwen set-up's"), ("The deferred set-up's", "The Qwen set-up's"), ('in the deferred set-up', 'in the Qwen set-up'), ('under the deferred set-up', 'under the Qwen set-up'), ('the deferred set-up', 'the Qwen set-up'), ('The deferred set-up', 'The Qwen set-up'), ('deferred set-up', 'Qwen set-up'), ("FINAL's set-up", 'the Muse set-up'), ('FINAL set-up', 'Muse set-up'), ("under FINAL's \\(", "under the Muse set-up's ("), ("for FINAL's judge", "for the Muse set-up's judge"), ("FINAL's answers", "the Muse set-up's answers"), ("FINAL's histories", "the Muse set-up's histories"), ("the numbers here are FINAL's", "the numbers here are the Muse set-up's"), ('FINAL has one answering model', 'The Muse set-up has one answering model'), ("These numbers are never set beside FINAL's", "These numbers are never set beside the Muse set-up's"), ("judged in FINAL's set-up too", 'judged in the Muse set-up too'), ('the judge of record', 'the main judge'), ('judge of record', 'main judge'), ('answering model of record', 'answering model'), ("the model of record's", "the Muse answering model's"), ('the model of record', 'the Muse answering model'), ('the registered run', 'the pre-registered run'), ('The registered run', 'The pre-registered run'), ('before the final run', 'before the pre-registered run'), ('in the final run', 'in the pre-registered run'), ('of the registered run', 'of the pre-registered run')]
 import re as _re
