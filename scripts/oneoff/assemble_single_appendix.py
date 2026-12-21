@@ -82,6 +82,14 @@ for a, b in (("; in the tests that happened once in some 4,900 reads.}", ".}"),
     t = t.replace(a, b)
 
 FIXES = [
+ ("question, 256 are reranked whichever weights are used. The memory of those histories was not read again with the retrained head.",
+  "question, 256 are reranked whichever weights are used. We then read the memory of those histories again with the retrained head\n"
+  "(\\R{cr-without-read} asks, from ICE's saved stores, which were written with the shipped head), beside the noise head. The fetch decision\n"
+  "changed on \\R{cr-without-fetch} (\\R{cr-without-fetchoff} from fetching to not, \\R{cr-without-fetchon} the other way; noise \\R{cr-noise-fetch}) and the\n"
+  "selected pieces on \\R{cr-without-moved} (noise \\R{cr-noise-moved}), but the evidence that reached the prompt changed on only\n"
+  "\\R{cr-without-evchanged} of \\R{cr-without-evq} questions with evidence, one the retrained head would not have fetched for: evidence found\n"
+  "\\R{cr-without-found-diff} points (\\R{cr-without-found-ci}), in the first 2K tokens \\R{cr-without-first2k-diff}. The intent tags move the\n"
+  "search weights and so which pieces fill the prompt, not whether the cited turns are among them. Answers were not graded again."),
  ("stopped the same day when the models were withdrawn, and not finished",
   "stopped the same day, when the models' low price ended, and not finished"),
  ("The best of each column is bold, in \\cref{tab:pubstrong,tab:pubbeam} the best of each block.",

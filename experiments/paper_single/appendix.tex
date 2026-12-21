@@ -73,7 +73,13 @@ decisions on the questions of those histories with the shipped head's, beside th
 fetch decision changes on \R{cl-q-without-gate} of \R{cl-q-without-n} questions (noise \R{cl-q-noise-gate}), the creative flag on
 \R{cl-q-without-creative} (noise \R{cl-q-noise-creative}), the topic tags on \R{cl-q-without-topic} (noise \R{cl-q-noise-topic}) and the intent tags, which weigh the
 retrieval legs before the reranker reorders their candidates, on \R{cl-q-without-intent} (noise \R{cl-q-noise-intent}). Of about \R{cl-candidates} candidates a
-question, 256 are reranked whichever weights are used. The memory of those histories was not read again with the retrained head.
+question, 256 are reranked whichever weights are used. We then read the memory of those histories again with the retrained head
+(\R{cr-without-read} asks, from ICE's saved stores, which were written with the shipped head), beside the noise head. The fetch decision
+changed on \R{cr-without-fetch} (\R{cr-without-fetchoff} from fetching to not, \R{cr-without-fetchon} the other way; noise \R{cr-noise-fetch}) and the
+selected pieces on \R{cr-without-moved} (noise \R{cr-noise-moved}), but the evidence that reached the prompt changed on only
+\R{cr-without-evchanged} of \R{cr-without-evq} questions with evidence, one the retrained head would not have fetched for: evidence found
+\R{cr-without-found-diff} points (\R{cr-without-found-ci}), in the first 2K tokens \R{cr-without-first2k-diff}. The intent tags move the
+search weights and so which pieces fill the prompt, not whether the cited turns are among them. Answers were not graded again.
 
 \subsection{Searching}
 \begin{table}[H]\centering\small
