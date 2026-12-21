@@ -52,22 +52,23 @@ finds the user's short question and not the assistant's long reply. Across 19 hi
 benchmarks and five memories, in a pre-registered study, one part carries ICE's lead on long real
 chats (a reranker), and nothing ICE adds beyond two searches and that reranker was shown to change accuracy.
 
-| Test | Questions | ICE | Vector search | ICE − vector [95% CI] |
+**Where ICE leads** (accuracy, % of answers fully correct):
+
+| Test | ICE | Vector search | Long context | ICE − vector [95% CI] |
 |---|--:|--:|--:|--:|
-| LongMemEval-S ¹ | 100 | 84.0 | **90.0** | −6.0 [−13.0, +1.0] |
-| LoCoMo (J), 2K memory ¹ | 1,540 | **77.7** | 71.9 | +5.8 [+4.2, +7.3] |
-| BEAM, 100K tokens ² | 400 | 0.744 | **0.776** | −0.032 [−0.048, −0.015] |
-| LSREP, synthetic histories | 2,397 | 90.1 | **91.9** | −1.8 [−2.9, −0.7] |
-| LSREP, the author's histories | 752 | **61.8** | 49.8 | +11.9 [+6.2, +17.5] |
-| LSREP, six people's histories (public) | 1,390 | **61.1** | 50.7 | +10.2 [+5.9, +14.2] |
+| Six people's real histories, both at a 2K memory ¹ | **49.5** | 31.8 | — | **+17.4** [+13.5, +21.4] |
+| Six people's real histories ² | **61.1** | 50.7 | 44.9 | **+10.2** [+5.9, +14.2] |
+| The author's own histories ² | **61.8** | 49.8 | 49.6 | **+11.9** [+6.2, +17.5] |
+| LoCoMo (J), 2K memory ³ | **77.7** | 71.9 | — | **+5.8** [+4.2, +7.3] |
 
-<sub>Accuracy (% fully correct) from the paper's Table 1, the same two memories on every test; vector search has dates
-except on BEAM. LSREP rows: Muse Spark 1.2 answers, Muse Spark 1.3 judges, every question at every point it was
-asked. ¹ GPT-4o-mini answers; LongMemEval's official judge, Mem0's J for LoCoMo. ² BEAM's own 0–1 score. Intervals:
-bootstrap over question families.</sub>
+<sub>¹ Qwen4 35B A3B answers, GLM 5.3 Flash judges; 1,366 paired questions. ² LSREP, every question at every point it
+was asked; Muse Spark 1.2 answers, Muse Spark 1.3 judges; 1,390 and 752 questions. ³ GPT-4o-mini answers, Mem0's J.
+Vector search has dates. Intervals: bootstrap over question families.</sub>
 
-**LSREP needs no judge to see the flip.** Counting only whether the turns an answer needs reached the prompt (2K
-memory, no answering model): vector search is 25.1 points ahead on LongMemEval, ICE 26.9 points ahead on the six people.
+**Measured with no model at all**, by whether the turns an answer needs reached the prompt (2K memory), ICE is
+26.9 points ahead on the six people. Vector search leads on LongMemEval-S (90.0 to 84.0), on BEAM and on the synthetic
+histories (by 1.8); every result, losses included, is in the paper's Table 1 and
+[`ALL_RESULTS.md`](experiments/final/results/ALL_RESULTS.md).
 
 - **Paper:** arXiv link to follow; [PDF and the v3 classifier](https://github.com/Deepnar/ice/releases/tag/rashomon-v1) in release `rashomon-v1`
 - **Evaluated system:** git tag `v3-z3-freeze`
