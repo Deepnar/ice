@@ -91,6 +91,16 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
   now "--" in the run-19 tables (needs `second-muse-six` graded, then `second_model.py`, `generate_numbers.py`,
   build); the mentor review's leftovers (`experiments/paper_shared/SINGLE_PAPER_REVIEW.md`: an optional overview
   figure, thin appendix sections merged, one error example per layer, Table A.2's F1 bolding); readers' fixes.
+  **"Chosen by hand" goes (maintainer, 2026-12-22):** reviewers read it as cherry-picking. It is replaced by the rule as
+  pre-registration revision 36 records it, which is NOT a random draw and must not be called one: users grouped by topic,
+  read in date order for one ongoing project that changes, each of the same kind as one of the author's histories, with no
+  system's output seen. Body, Discussion (`body.tex` ~l.434): "They were selected by a rule fixed before any memory read
+  them: WildChat users read for one long project that goes on and changes, each of the same kind as one of the author's
+  histories, with no system's output seen when choosing. Users drawn at random were not tested." Appendix (`main_more.tex`
+  ~l.107): "Selection used only the conversations' own text: users grouped by topic and read in date order for an
+  ongoing project that changes over time, each of the same kind as one of the author's histories; users whose text held
+  credentials, sexual or medical content, or other people's names were left out." The disclosure that the author selected
+  them ("Who did what") stays.
   Every number through `\R{key}`; `check_numbers.py` must pass. *Example:* "Code, synthetic suite and harness:
   github.com/Deepnar/ice" becomes the LSREP repo's link, with the Hugging Face collection beside it.
 - [ ] <a id="r6"></a>**R6 An interactive website for the paper, ICE and LSREP (maintainer, 2026-12-21)** — every
