@@ -1,5 +1,8 @@
 # Paper 3 (LSREP, examined) — content map: everything LSREP is, measures and checks, with sources
 
+> **Superseded 2026-12-19:** papers 2 and 3 became one paper, *Rashomon Recall* (`experiments/paper_single/`).
+> Kept as the map of where each LSREP measure and check is computed; the single paper's appendix follows it.
+
 **Role (maintainer, 2026-12-01):** paper 3 is the COMPLETE reference for LSREP — the protocol, every
 measure, every check of the instrument — so paper 2 (ICE v3) cites it instead of re-explaining. Nothing
 about how LSREP works or what a measure means is defined only in paper 2. Every number comes through

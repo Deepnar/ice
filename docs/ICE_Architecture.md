@@ -1084,6 +1084,11 @@ get their own claim pass. Private turns are skipped. `facts.write_turn_facts` th
   suggested / hypothetical never replaces or is replaced; an older observation never
   replaces a newer one; a failed call is both_true.
 
+  A turn with no text (an empty prompt with an empty reply, as LongMemEval-S has) writes no
+  facts and calls no model; it logs `facts_skipped_empty_turn` and commits its key
+  (`fact_extractor._claim_record`, 2026-11-21). Before, it raised `missing_source_windows`
+  and rolled the whole post-flight back.
+
 ### **4.3 Read path — the facts leg**
 
 `HybridRetrievalOrchestrator._facts_leg` fills the `codex` slot: keyword (tsvector),
