@@ -1,5 +1,8 @@
 # FINAL — Full experiment redo (evaluation redesign)
 
+> **Closed 2026-12-21 — a record now, not a plan:** FINAL ran to this contract. The experiments are finished; results in
+> `experiments/final/results/ALL_RESULTS.md`, the run record in [PROVENANCE](../PROVENANCE.md), the paper in `experiments/paper_single/`.
+
 **⚑ Current contract, 2026-10-27:** §2.1, [FINAL_PREREGISTRATION.md](FINAL_PREREGISTRATION.md)
 (r2) and [Z3_DECISIONS.md](Z3_DECISIONS.md) D10–D13. Where any older text in this file
 disagrees — answerer, judges and their families, providers, budgets, local answering — those

@@ -1,5 +1,8 @@
 # Z4 — the published memory systems through LSREP (paper 3's protocol)
 
+> **Closed 2026-12-21 — a record now, not a plan:** Z4 ran on the synthetic suite and the five private histories; on the six public histories and at the four points only in part. The experiments are finished; results in
+> `experiments/final/results/ALL_RESULTS.md`, the run record in [PROVENANCE](../PROVENANCE.md), the paper in `experiments/paper_single/`.
+
 **Status: SEALED 2026-11-14 by the maintainer — before any Z4 exchange was ingested** (drafted
 2026-11-07; Z4 confirmed 2026-11-14; §8's decisions answered, the pre-seal audit of §6 done on the real
 inputs). From here it changes only by **numbered revisions**, each recorded below with its date and

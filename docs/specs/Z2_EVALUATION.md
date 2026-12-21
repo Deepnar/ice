@@ -1,5 +1,8 @@
 # Z2 — question machinery, semi-LSREP, background-content quality, LME oracle
 
+> **Closed 2026-12-21 — a record now, not a plan:** Z2 ran; its question machinery was reused by FINAL. The experiments are finished; results in
+> `experiments/final/results/ALL_RESULTS.md`, the run record in [PROVENANCE](../PROVENANCE.md), the paper in `experiments/paper_single/`.
+
 **Version: v3.** Decided with the maintainer 2026-10-14/15. **Approved by the maintainer 2026-10-15**; build starts in the next session, after tuning closes. **Z2 is not FINAL.**
 FINAL is only the paper experiment that follows Z2 → fix pass → Z3 (roadmap
 gates). Z2 builds the evaluation machinery FINAL will reuse, then measures the

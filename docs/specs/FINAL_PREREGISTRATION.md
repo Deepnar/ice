@@ -1,5 +1,8 @@
 # FINAL — pre-registration, revision 2 (APPROVED by the maintainer, 2026-10-26)
 
+> **Closed 2026-12-21 — a record now, not a plan:** FINAL ran under this pre-registration (its last revision is the one in force). The experiments are finished; results in
+> `experiments/final/results/ALL_RESULTS.md`, the run record in [PROVENANCE](../PROVENANCE.md), the paper in `experiments/paper_single/`.
+
 **Status: revision 2 approved 2026-10-26** (revision 1 used the judge's 1–5 score as the headline;
 replaced before anything ran — 1–5 saturates: most answers in every condition score 4–5).
 Amended before anything ran, 2026-10-27: models (§1, Z3 D13) and paper 1's measures (§4).

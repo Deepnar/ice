@@ -1,5 +1,8 @@
 # Z3 — FINAL's decisions (decision sheet, DRAFT 2026-10-26)
 
+> **Closed 2026-12-21 — a record now, not a plan:** the decisions marked as decided here are the ones FINAL ran on; anything still marked as a proposal was not adopted. The experiments are finished; results in
+> `experiments/final/results/ALL_RESULTS.md`, the run record in [PROVENANCE](../PROVENANCE.md), the paper in `experiments/paper_single/`.
+
 **Status: proposal for the maintainer — nothing here is decided until marked so.** Z3 is
 the roadmap item that fixes FINAL's roster before FINAL runs ([ROADMAP Z3](../ROADMAP.md),
 [FINAL_experiments.md](FINAL_experiments.md) §2.1, [Z2_EVALUATION.md](Z2_EVALUATION.md) D13).

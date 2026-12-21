@@ -1,5 +1,8 @@
 # Z1-prep — Staged parameter tuning + whole-system coverage matrix
 
+> **Closed 2026-12-21 — a record now, not a plan:** tuning closed with the read-tuning freeze of 2026-10-15 (`experiments/v3_repair/results/tuning-freeze-2026-10-15.md`). The experiments are finished; results in
+> `experiments/final/results/ALL_RESULTS.md`, the run record in [PROVENANCE](../PROVENANCE.md), the paper in `experiments/paper_single/`.
+
 **Current v3 tuning decision, 2026-10-09:** the first complete diagnostic
 reseed is available. Repair its confirmed memory/measurement failures before
 sweeping. The bounded budget-first, actual-consumer tuning protocol and freeze
