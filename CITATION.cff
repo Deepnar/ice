@@ -3,10 +3,9 @@ cff-version: 1.2.0
 title: "ICE: Infinite Context Engine"
 
 message: >-
-  If you use LSREP, its evaluation methodology, or the reported ICE v2
-  evaluation results, please cite the paper below. If you use the ICE
-  software or frozen evaluation artifact, please also cite the archived
-  software release.
+  If you use LSREP or the results of either paper, please cite the paper
+  (the LSREP paper below, or "Rashomon Recall" listed under references).
+  If you use the ICE software, please also cite the archived release.
 
 type: software
 
@@ -20,14 +19,12 @@ authors:
 repository-code: "https://github.com/Deepnar/ice"
 
 abstract: >-
-  ICE is a local-first conversational memory middleware with typed stores,
-  retrieval fusion, and dynamic context budgets. The LSREP paper evaluates
-  the frozen v2-paper-eval snapshot using 52 checkpoints and 1,211
-  observations of 219 distinct probes from four private conversations.
-  Mechanism-fidelity and matched LongMemEval analyses bound the measured
-  capabilities; several defined paths were defective or unexercised, and
-  graph utility was not established. This software citation identifies the
-  frozen evaluation version rather than current development on main.
+  ICE is a local-first conversational memory: it stores each exchange
+  verbatim, writes grounded facts in the background, and fetches memory by
+  keyword and meaning search fused and reranked under a token budget, with
+  a switch for every part. Two papers use it: LSREP (arXiv:2609.16730)
+  evaluates ICE v2 at tag v2-paper-eval; "Rashomon Recall" (release
+  rashomon-v1) evaluates ICE v3 at tag v3-z3-freeze.
 
 keywords:
   - information retrieval
@@ -40,9 +37,9 @@ keywords:
 
 license: Apache-2.0
 
-version: "v2-paper-eval"
+version: "rashomon-v1"
 
-date-released: "2026-08-01"
+date-released: "2026-12-21"
 
 doi: "10.5281/zenodo.21759702"
 
@@ -61,3 +58,15 @@ preferred-citation:
       value: "arXiv:2609.16730"
       description: "The arXiv preprint of the paper."
   url: "https://arxiv.org/abs/2609.16730"
+
+references:
+  - type: article
+    authors:
+      - given-names: Deepesh
+        family-names: Sonar
+        orcid: "https://orcid.org/0009-0008-1762-4246"
+    title: >-
+      Rashomon Recall: What Makes a Memory System Win, Architecture or
+      Benchmark?
+    year: 2026
+    url: "https://github.com/Deepnar/ice/releases/tag/rashomon-v1"
