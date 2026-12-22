@@ -88,12 +88,25 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
   suites do. *Its own rule, unlike the paper's:* at most 4,000 tokens of recent turns. *Left:* the three plug-ins beside the
   paper's saved recalls, one full run as a new user, then publishing on the maintainer's yes. ICE's plug-in waits for
   [R3](#r3): the app is to serve `/lsrep/reset`, `/add` and `/recall`.
-- [ ] <a id="r3"></a>**R3 ICE packageable — the first slice of Track F, not all of it** — one install that brings up
-  the whole stack (Postgres with pgvector, migrations, the proxy and its maintenance runtime), checks Ollama and
-  pulls the default models, and replaces `./ice`, `./stop_ice` and `setup.sh`; plus an `ice doctor` that says what
-  is missing. Built from v3's code with no experiments in it. The rest of Track F (frontend, F1–F16) stays in the
-  backlog; the design dossier lives outside the repo (Track F preamble). *Example:* on a fresh machine,
-  `uv tool install ice && ice start` gives a working proxy on :8000.
+- [ ] <a id="r3"></a>**R3 ICE as a product: a server people host, then ICE's own chat app (maintainer, 2026-12-22)** — *what changed:* Track F
+  began as one desktop app that installs everything; it is now a **self-hosted server** with **ICE's own web chat** on top. Any other chat app
+  may connect, with memory but without ICE's own features. Open WebUI is not the interface (ruled out 2026-08-03). New repo `ice`, from
+  v3's code, no experiments in it, opening with a pointer to this one. **No code before the maintainer has seen the plan of each stage.**
+  - **Stage A, the server.** One install and start (Postgres with pgvector, migrations, the proxy and its maintenance), replacing `./ice`, `./stop_ice`
+    and `setup.sh` · `ice doctor`: what is missing and how to fix it · works on another person's machine: smaller model choices, no NVIDIA
+    assumption ([F15](#f15)) · other apps connect: a models list, and a chat recognised without ICE's own header (today every message without
+    `X-ICE-Conversation-ID` opens a new conversation, which is why Open WebUI never worked) · fetch memory only when it is needed (measured: 60–100%
+    false fetches on messages that need none) · sign-in and one memory per person (no table has an owner today: a change to every
+    retrieval leg, its own spec) · any model provider, not only Ollama ([F11](#f11)) · backup, restore, export, real deletion · requests that do not
+    block each other ([G24](#g24)) · prompt order that lets a model reuse its cache ([C14](#c14)) · the three LSREP calls, so ICE is tested like any other
+    memory ([R2](#r2)), run before and after each stage · which of the parts the ablations found worthless stay on, decided one by one.
+  - **Stage B, ICE's chat app.** Chat with streaming, model choice and branching ([F1](#f1), [B6](#b6), [F13](#f13)) · see why each memory was used and
+    where it came from ([F5](#f5)) · choose what a chat may remember, `@` another chat, incognito · edit memory notes, facts and the undo log
+    ([F2](#f2), [F3](#f3)) · documents on and off per chat, big pastes as attachments · import from ChatGPT, Claude and DeepSeek · all settings ([F4](#f4))
+    · "search deeper" ([F16](#f16)), pin a passage for the next message ([F6](#f6)), thumbs ([F9](#f9)). *Base:* a modified T3 Code web app is the lean,
+    settled by a small trial against a page of our own.
+  - **Stage C, after people use it.** Coding projects with their own memory · tools and web search ([F7](#f7)) · teams: roles, departments, audit ·
+    desktop wrapper. *Left out:* deep research ([F8](#f8)), a different product. *Parked:* several models on one answer ([F12](#f12)).
 - [ ] <a id="r5"></a>**R5 arXiv v2 of the paper — after the split, not before (maintainer, 2026-12-21)** — so every
   link in v2 points where things live once [R1](#r1) and at least the LSREP repo of [R2](#r2) exist (R3 need not be
   finished). In it: every "the code / the histories / the runs are in the repository" line checked against the
