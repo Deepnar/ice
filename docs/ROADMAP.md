@@ -119,6 +119,9 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
     *Its own window (maintainer, 2026-12-22):* the web app can be installed from the browser ("Install app"): an icon and a window of its own, no tab, no address bar, and nothing
     else to build, since it stays a web page. T3 Code's web version already has the file this needs (`manifest.webmanifest`). It works in Chrome, Edge and other Chromium browsers and on phones; browsers without
     it keep a tab. The database and the server stay in Docker. It needs `localhost` or https, so opening ICE to other devices needs https first. Electron stays out unless the window must do what a page cannot.
+    *Rules from the October product plans that must not get lost (checked against them 2026-12-22):* text from a web page or a tool is never stored as a fact about the person and can never permit an action ·
+    a tool's permission is enforced where the tool runs, not only by a button on the screen · with several checkouts of one project, ICE says which one its code facts come from · the app works by keyboard and with a
+    screen reader · uninstalling asks whether to keep the memories. *The trial's stop rule stands:* if adding an ordinary chat means changing much of T3 Code's server, ICE gets a small app of its own that borrows its parts.
     *What is ICE's own in it (maintainer, 2026-12-22: use both as bases so little is written from nothing, and bring ICE's idea into it):* what each answer remembered, from which
     chat and which date; facts with their source and what replaced them; correcting or forgetting one from where it is shown; choosing what a chat may remember.
   - **ICE's ways in (maintainer, 2026-12-22): ICE in the terminal, ICE as the web app, and MCP for coding tools.** Other chat apps are not a goal: what
@@ -127,7 +130,7 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
     web app's tools, so both share their code. It uses only the server's open addresses, like the web app.
     *How they should look (maintainer, 2026-12-22, for later):* the terminal app like the Claude Code, Codex, Qwen Code and DeepSeek command-line apps; the web app like
     T3 Code, its spacing and layout kept, with some of its visual rough edges fixed. The bare page the server ships today is for testing only and goes.
-  - **Stage C, after people use it.** Coding projects with their own memory · tools and web search ([F7](#f7)) · teams: roles, departments, audit. *Left out:* deep research ([F8](#f8)), a different product. *Parked:* several models on one answer ([F12](#f12)).
+  - **Stage C, after people use it.** Coding projects with their own memory (reading a project's own notes such as `CLAUDE.md` and never changing them) · tools and web search ([F7](#f7)) · teams: roles, departments, audit. *Left out:* deep research ([F8](#f8)), a different product. *Parked:* several models on one answer ([F12](#f12)).
 - [ ] <a id="r5"></a>**R5 arXiv v2 of the paper — after the split, not before (maintainer, 2026-12-21)** — so every
   **⚑ On the day v2 goes up: rename `Deepnar/ice-server` to `ice`** (not before: the name ends the redirect of v1's links; first repoint the
   Hugging Face cards and release notes to `ice-research`).
