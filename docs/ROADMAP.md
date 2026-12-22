@@ -145,13 +145,11 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
   the six people. A quarter page, so about 12 lines of text are cut to keep 12 pages. *Not done:* stripping the inline
   intervals and stage labels from sentences (a skimmer's comfort, at the cost of the numbers' scope); the 8-page
   workshop cut does that anyway.
-  **More human verdicts (pages built 2026-12-22, waiting for the people):** 327 human verdicts on 220 answers back the
-  judge and the author gave two thirds of them; 110 answers were judged by the author alone, 73 on the synthetic
-  histories and 37 on the author's own, where the judge and the author agree least (23 of 37, 62%). Two pages, both
-  with the author's histories in them on the maintainer's word: the second grader gets those 110 (`human_sample.py
-  build-rest`), a third person all 222 sampled answers (`build-third`). *When the files come back:* put them in
-  `logs/final-run-main/human-sample/second/` and `third/`, run `agree-all`, `generate_numbers.py`, build; report the
-  agreement between the two people who are not the author.
+  **More human verdicts (in, 2026-12-22):** the second grader judged the 110 answers only the author had judged, so every sampled
+  answer has two people's verdicts: 437 on 220 answers, 90.2% [86.5, 93.4] agreement with the judge (327 and 90.5% in v1), the
+  two people 92.2% with each other; on the author's histories 68.9% (62.2% in v1). `HUMAN_ALL.json` holds it; the paper takes it with
+  the next `generate_numbers.py`. The text must say that the second grader found matching passages with a word-matching script and
+  chose each mark himself. A third person's file was not used: it copied the second grader's.
   Every number through `\R{key}`; `check_numbers.py` must pass. *Example:* "Code, synthetic suite and harness:
   github.com/Deepnar/ice" becomes the LSREP repo's link, with the Hugging Face collection beside it.
 - [ ] <a id="r6"></a>**R6 An interactive website for the paper, ICE and LSREP (maintainer, 2026-12-21)** — every

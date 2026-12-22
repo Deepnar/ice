@@ -1,55 +1,55 @@
 {
  "all": {
   "answers": 220,
-  "verdicts": 327,
-  "agree": 296,
-  "agreement": 0.9052,
+  "verdicts": 437,
+  "agree": 394,
+  "agreement": 0.9016,
   "agreement_ci95": [
-   0.8689,
-   0.9381
+   0.865,
+   0.9339
   ],
-  "kappa": 0.7574,
+  "kappa": 0.763,
   "kappa_ci95": [
-   0.6662,
-   0.8365
+   0.6776,
+   0.839
   ],
-  "judge_withheld": 25,
-  "judge_gave": 6
+  "judge_withheld": 35,
+  "judge_gave": 8
  },
  "by_suite": {
   "synthetic": {
    "answers": 123,
-   "verdicts": 171,
-   "agree": 164,
-   "agreement": 0.9591,
+   "verdicts": 244,
+   "agree": 234,
+   "agreement": 0.959,
    "agreement_ci95": [
-    0.9177,
-    0.989
+    0.9221,
+    0.9878
    ],
-   "kappa": 0.8388,
+   "kappa": 0.8743,
    "kappa_ci95": [
-    0.6823,
-    0.9625
+    0.7582,
+    0.9636
    ],
-   "judge_withheld": 5,
-   "judge_gave": 2
+   "judge_withheld": 7,
+   "judge_gave": 3
   },
   "private": {
    "answers": 37,
-   "verdicts": 37,
-   "agree": 23,
-   "agreement": 0.6216,
+   "verdicts": 74,
+   "agree": 51,
+   "agreement": 0.6892,
    "agreement_ci95": [
-    0.4595,
-    0.7838
+    0.5541,
+    0.8108
    ],
-   "kappa": 0.2825,
+   "kappa": 0.402,
    "kappa_ci95": [
-    0.0976,
-    0.5067
+    0.2049,
+    0.6088
    ],
-   "judge_withheld": 14,
-   "judge_gave": 0
+   "judge_withheld": 22,
+   "judge_gave": 1
   },
   "six people": {
    "answers": 60,
@@ -72,67 +72,67 @@
  "by_system": {
   "full_default": {
    "answers": 72,
-   "verdicts": 107,
-   "agree": 98,
-   "agreement": 0.9159,
+   "verdicts": 142,
+   "agree": 128,
+   "agreement": 0.9014,
    "agreement_ci95": [
-    0.8585,
-    0.964
+    0.8322,
+    0.958
    ],
-   "kappa": 0.7571,
+   "kappa": 0.7428,
    "kappa_ci95": [
-    0.5764,
-    0.8915
+    0.5714,
+    0.8865
    ],
-   "judge_withheld": 9,
+   "judge_withheld": 14,
    "judge_gave": 0
   },
   "long": {
    "answers": 74,
-   "verdicts": 108,
-   "agree": 98,
-   "agreement": 0.9074,
+   "verdicts": 147,
+   "agree": 133,
+   "agreement": 0.9048,
    "agreement_ci95": [
-    0.8476,
-    0.9558
+    0.8446,
+    0.9527
    ],
-   "kappa": 0.7659,
+   "kappa": 0.7712,
    "kappa_ci95": [
-    0.6105,
-    0.8871
+    0.6304,
+    0.8891
    ],
-   "judge_withheld": 9,
-   "judge_gave": 1
+   "judge_withheld": 12,
+   "judge_gave": 2
   },
   "vector": {
    "answers": 74,
-   "verdicts": 112,
-   "agree": 100,
-   "agreement": 0.8929,
+   "verdicts": 148,
+   "agree": 133,
+   "agreement": 0.8986,
    "agreement_ci95": [
-    0.8182,
-    0.9554
+    0.8311,
+    0.9527
    ],
-   "kappa": 0.7467,
+   "kappa": 0.7701,
    "kappa_ci95": [
-    0.5697,
-    0.8935
+    0.6149,
+    0.8969
    ],
-   "judge_withheld": 7,
-   "judge_gave": 5
+   "judge_withheld": 9,
+   "judge_gave": 6
   }
  },
  "between_people": {
-  "n": 107,
-  "agreement": 0.9252,
+  "n": 217,
+  "agreement": 0.9217,
   "agreement_ci95": [
-   0.8692,
-   0.972
+   0.8848,
+   0.9539
   ],
-  "kappa": 0.7856,
+  "kappa": 0.7967,
   "kappa_ci95": [
-   0.6272,
-   0.9127
+   0.6975,
+   0.8836
   ]
  }
 }
