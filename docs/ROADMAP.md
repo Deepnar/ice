@@ -108,6 +108,13 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
     retrieval leg, its own spec) · any model provider, not only Ollama ([F11](#f11)) · backup, restore, export, real deletion · requests that do not
     block each other ([G24](#g24)) · prompt order that lets a model reuse its cache ([C14](#c14)) · the three LSREP calls, so ICE is tested like any other
     memory ([R2](#r2)), run before and after each stage · which of the parts the ablations found worthless stay on, decided one by one.
+  - **What the results say to change (maintainer agreed 2026-12-22; after the speed work; each kept only if LSREP does not fall).** The core stays: whole exchanges, meaning and
+    word search, the reranker. (1) *Reading:* in 64% of ICE's wrong answers on real histories everything needed was in the prompt, so how memory is laid out for the model comes first. (2) *Old and new
+    values* shown together and marked, since ICE gives an outdated value more often than vector search (+7.1 points). (3) *Fetch when unsure:* the fetch decision left 24.7% of S6's questions without
+    memory. (4) *Fading off by default:* no gain measured (S4 -4.7 points, S9 +0.7).
+    (5) *Dates kept in the memory, out of the answer unless asked:* counted 2026-12-22 on the six people's saved answers, 12 dates an answer, and 71% of answers to questions with no time words hold three or more. The cause is
+    ICE's own instruction ("reference chapter numbers, timestamps, or quotes", "thoroughly and in deep detail", "mention the earlier version").
+    *Say which ICE it is:* the paper's is v3, frozen here; `ice-server` is newer and its README and releases say so, with its own numbers.
   - **Stage B, ICE's chat app.** Chat with streaming, model choice and branching ([F1](#f1), [B6](#b6), [F13](#f13)) · see why each memory was used and
     where it came from ([F5](#f5)) · choose what a chat may remember, `@` another chat, incognito · edit memory notes, facts and the undo log
     ([F2](#f2), [F3](#f3)) · documents on and off per chat, big pastes as attachments · import from ChatGPT, Claude and DeepSeek · all settings ([F4](#f4))
