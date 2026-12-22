@@ -1,21 +1,27 @@
 <div align="center">
 
 <pre>
-██╗ ██████╗███████╗
-██║██╔════╝██╔════╝
-██║██║     █████╗  
-██║██║     ██╔══╝  
-██║╚██████╗███████╗
-╚═╝ ╚═════╝╚══════╝
+██╗ ██████╗███████╗    ██████╗ ███████╗███████╗███████╗ █████╗ ██████╗  ██████╗██╗  ██╗
+██║██╔════╝██╔════╝    ██╔══██╗██╔════╝██╔════╝██╔════╝██╔══██╗██╔══██╗██╔════╝██║  ██║
+██║██║     █████╗      ██████╔╝█████╗  ███████╗█████╗  ███████║██████╔╝██║     ███████║
+██║██║     ██╔══╝      ██╔══██╗██╔══╝  ╚════██║██╔══╝  ██╔══██║██╔══██╗██║     ██╔══██║
+██║╚██████╗███████╗    ██║  ██║███████╗███████║███████╗██║  ██║██║  ██║╚██████╗██║  ██║
+╚═╝ ╚═════╝╚══════╝    ╚═╝  ╚═╝╚══════╝╚══════╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝
 </pre>
 
-### Infinite Context Engine
+### The research behind ICE and LSREP
 
-**A local-first memory layer for conversational AI, and the test bench used to study what such a memory needs.**
+**A local-first memory for conversational AI, the test that takes it apart, and every run behind both papers.**
 </div>
 
-ICE sits between a chat client and any OpenAI-compatible model and gives the model a memory of
-everything it has discussed, on your own hardware.
+| You want to | Go to |
+|---|---|
+| **test your own AI's memory** | [**LSREP**](https://github.com/Deepnar/lsrep): one command, any memory |
+| **use ICE** as a memory for your own chats | its own repository, being built and not public yet |
+| **read the papers, check a number, see an experiment** | you are here |
+
+**ICE**, the Infinite Context Engine, sits between a chat client and any OpenAI-compatible model and gives the model a memory of
+everything it has discussed, on your own hardware. The versions here are the ones the papers evaluated.
 
 ### ICE: what happens to one message
 
@@ -115,25 +121,24 @@ Each message passes through a fast path before the answer and a background path 
 Every part has a switch, which is how the papers take it apart.
 [`docs/ICE_Architecture.md`](docs/ICE_Architecture.md) describes the system as built.
 
-## Running ICE
+## Running the evaluated ICE from source
 
-> [!IMPORTANT]
-> ICE is a research system built on one Linux workstation with an NVIDIA GPU. It is not packaged
-> software; expect to adapt the set-up.
+> [!NOTE]
+> To use ICE, wait for the installable server. This is for checking the research: ICE as it was measured, on one Linux
+> workstation with an NVIDIA GPU.
 
-Needs Linux, Docker, [uv](https://docs.astral.sh/uv/), Python 3.11, and a running
-[Ollama](https://ollama.com) with at least one model.
+Needs Linux, Docker, [uv](https://docs.astral.sh/uv/) and a running [Ollama](https://ollama.com) with `gemma4:e4b` and a model to answer.
 
 ```bash
-docker compose -f docker/docker-compose.yml up -d    # PostgreSQL + pgvector
-uv sync
-uv run alembic upgrade head
-uv run uvicorn src.api.main:app --host 0.0.0.0 --port 8000
+export POSTGRES_USER=ice POSTGRES_PASSWORD=ice_local_dev POSTGRES_DB=ice_db
+docker compose -f docker/docker-compose.yml up -d                       # PostgreSQL + pgvector
+docker exec -i ice_postgres psql -q -U ice -d ice_db < docker/schema.sql   # a new, empty database only
+uv sync && uv run alembic stamp head
+uv run uvicorn src.api.main:app --port 8000
 ```
 
-Settings come from `.env` (every field and default: `src/api/config.py`). Point an OpenAI-compatible
-client at `http://localhost:8000/v1`, model `ice-proxy`; an `X-ICE-Conversation-ID` header scopes
-memory to a conversation. Fast checks: `uv run pytest tests/smoke -q -m quick`.
+Then `POST` to `http://localhost:8000/v1/chat/completions`, OpenAI's format, with one `X-ICE-Conversation-ID` (any UUID) per chat.
+Every setting and its default is in `src/api/config.py`. Fast checks: `uv run pytest tests/smoke -q -m quick`.
 
 ## Repository layout
 
