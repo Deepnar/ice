@@ -91,7 +91,7 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
 - [ ] <a id="r3"></a>**R3 ICE as a product: a server people host, then ICE's own chat app (maintainer, 2026-12-22)** — *what changed:* Track F
   began as one desktop app that installs everything; it is now a **self-hosted server** with **ICE's own web chat** on top. Any other chat app
   may connect, with memory but without ICE's own features. Open WebUI is not the interface (ruled out 2026-08-03). New repo `ice`, from
-  v3's code, no experiments in it, opening with a pointer to this one. **No code before the maintainer has seen the plan of each stage.**
+  v3's code, no experiments in it, opening with a pointer to this one. **No code before the maintainer has seen the plan of each stage.** Stage A's design: [specs/R3_server_design.md](specs/R3_server_design.md).
   - **Stage A, the server.** One install and start (Postgres with pgvector, migrations, the proxy and its maintenance), replacing `./ice`, `./stop_ice`
     and `setup.sh` · `ice doctor`: what is missing and how to fix it · works on another person's machine: smaller model choices, no NVIDIA
     assumption ([F15](#f15)) · other apps connect: a models list, and a chat recognised without ICE's own header (today every message without

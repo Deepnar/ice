@@ -21,6 +21,7 @@ stays at docs/ root because the paper cites it.
   top-of-file status blocks, moved out verbatim when each phase ended; `roadmap_session_log.md` — its
   old trail of item counts.
 - `HANDOFF_2026-10-17.md` — the last handoff file, before handoffs were retired (2026-12-21).
+- `ICE_Architecture_dated_notes_2026-12-22.md` — the architecture document's development-era sections and change notes.
 - `ICE_Architecture_section4_codex_v2_v3.md` — the codex section before CODEX_V4 replaced it.
 
 Nothing in here should be edited to match the current system — staleness is the
