@@ -12,6 +12,7 @@ question's checkpoint). Human grades never enter an aggregate; they measure agre
     uv run --no-sync python experiments/final/human_sample.py agree FILE # agreement from the exported verdicts
     uv run --no-sync python experiments/final/human_sample.py build-second         # 50 synthetic items, a 2nd grader
     uv run --no-sync python experiments/final/human_sample.py agree-second FILE    # 2nd grader vs maintainer / judge
+    uv run --no-sync python experiments/final/human_sample.py build-rest           # every answer only the maintainer graded
     uv run --no-sync python experiments/final/human_sample.py build-six            # the six people: 60 answers, two graders
     uv run --no-sync python experiments/final/human_sample.py agree-six FILE FILE  # both filled files against the judge
 
@@ -335,6 +336,33 @@ def build_second_v2():
     print(f"{len(kept)} items, {sum(advice_item(key[i]) for i in chosen)} advice items replaced or left out → {SECOND / 'grade-second-v2.html'}")
 
 
+def build_rest():
+    """Every sampled answer only the maintainer graded, for the second grader (maintainer, 2026-12-22): the synthetic ones first, then the
+    maintainer's own histories, which the maintainer chose to show this person. Same page and rubric; no verdict of anyone's on it."""
+    from experiments.z2 import grade as G
+    key = json.loads((OUT / "key.json").read_text())
+    first, second = json.loads((OUT / "verdicts.json").read_text()), second_verdicts()
+    graded = lambda v, i: (v.get(i) or {}).get("grade") in GRADES
+    left = sorted(i for i in key if graded(first, i) and not graded(second, i))
+    groups = [[i for i in left if (key[i]["history"] in SYNTHETIC_SET) is synthetic] for synthetic in (True, False)]
+    rng = random.Random(SEED + 3)
+    for g in groups:
+        rng.shuffle(g)
+    items = {it["id"]: it for it in page_items()}
+    (SECOND / "items-rest.json").write_text(json.dumps(sum(groups, []), indent=1) + "\n")
+    out = SECOND / "grade-second-rest.html"
+    out.write_text(page([items[i] for i in sum(groups, [])], G.GRADE_SYSTEM, store="judge-check-second-rest", download="second-rest-verdicts.json"))
+    print(f"{len(groups[0])} synthetic + {len(groups[1])} from the maintainer's histories → {out}")
+
+
+def second_verdicts():
+    """The second grader's verdicts, every exported file together (the rounds share no answer)."""
+    merged = {}
+    for f in sorted(SECOND.glob("*verdicts*.json")):
+        merged.update({i: v for i, v in json.loads(f.read_text()).items() if (v or {}).get("grade")})
+    return merged
+
+
 def agree_second(path):
     """The second grader against the maintainer, the judge of record and (if run) Haiku, on the same answers."""
     key = json.loads((OUT / "key.json").read_text())
@@ -519,8 +547,7 @@ def agree_all():
     One pair is one person's verdict on one answer, correct or not, beside the judge's; intervals resample answers, each with all its verdicts."""
     load = lambda p: json.loads(p.read_text())
     correct = lambda g: "correct" if g == "correct" else "not correct"
-    second = next(p for p in (SECOND / "verdicts.json", *sorted(SECOND.glob("*verdicts*.json"))) if p.exists())
-    rounds = [(load(OUT / "key.json"), [load(OUT / "verdicts.json"), load(second)]),
+    rounds = [(load(OUT / "key.json"), [load(OUT / "verdicts.json"), second_verdicts()]),
               (load(SIX_OUT / "key.json"), [read_six(SIX_OUT / f"grader-{n}-verdicts.json") for n in (1, 2)])]
     answers, between = [], []
     for key, people in rounds:
@@ -558,11 +585,11 @@ def agree_all():
 
 def main():
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    p.add_argument("action", choices=("build", "agree", "build-second", "build-second-v2", "agree-second", "build-six", "agree-six", "agree-all"))
+    p.add_argument("action", choices=("build", "agree", "build-second", "build-second-v2", "build-rest", "agree-second", "build-six", "agree-six", "agree-all"))
     p.add_argument("file", nargs="*")
     a = p.parse_args()
     one = a.file[0] if a.file else None
-    {"build": lambda: build(), "agree": lambda: agree(one), "build-second": build_second, "build-second-v2": build_second_v2,
+    {"build": lambda: build(), "agree": lambda: agree(one), "build-second": build_second, "build-second-v2": build_second_v2, "build-rest": build_rest,
      "agree-second": lambda: agree_second(one), "build-six": build_six, "agree-six": lambda: agree_six(a.file), "agree-all": agree_all}[a.action]()
 
 
