@@ -92,11 +92,11 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
   began as one desktop app that installs everything; it is now a **self-hosted server** with **ICE's own web chat** on top. Any other chat app
   may connect, with memory but without ICE's own features. Open WebUI is not the interface (ruled out 2026-08-03). New repo (`ice-server`, renamed `ice` at [R5](#r5)), from
   v3's code, no experiments in it, opening with a pointer to this one. **No code before the maintainer has seen the plan of each stage.** Stage A's design: [specs/R3_server_design.md](specs/R3_server_design.md).
-    *State, 2026-12-22:* step 0 measured (reranking without a graphics card takes minutes: a faster way comes first); step 1 done:
+    *State, 2026-12-22:* step 0 measured (reranking without a graphics card takes minutes, so a card is required); step 1 done:
     `Deepnar/ice-server`, private, v3's code unchanged with 484 commits of history, 120 packages instead of 278, 676 tests (675 pass, 1 skipped).
   - **Stage A, the server.** One install and start (Postgres with pgvector, migrations, the proxy and its maintenance), replacing `./ice`, `./stop_ice`
-    and `setup.sh` · `ice doctor`: what is missing and how to fix it · works on another person's machine: smaller model choices, no NVIDIA
-    assumption ([F15](#f15)) · other apps connect: a models list, and a chat recognised without ICE's own header (today every message without
+    and `setup.sh` · `ice doctor`: what is missing and how to fix it · works on another person's machine: an NVIDIA card is required (2026-12-22),
+    with model choices by its size ([F15](#f15)) · other apps connect: a models list, and a chat recognised without ICE's own header (today every message without
     `X-ICE-Conversation-ID` opens a new conversation, which is why Open WebUI never worked) · fetch memory only when it is needed (measured: 60–100%
     false fetches on messages that need none) · sign-in and one memory per person (no table has an owner today: a change to every
     retrieval leg, its own spec) · any model provider, not only Ollama ([F11](#f11)) · backup, restore, export, real deletion · requests that do not
@@ -110,6 +110,8 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
     see how much of T3 Code has to change; it uses only the server's open addresses.
   - **Stage C, after people use it.** Coding projects with their own memory · tools and web search ([F7](#f7)) · teams: roles, departments, audit. *Left out:* deep research ([F8](#f8)), a different product. *Parked:* several models on one answer ([F12](#f12)).
 - [ ] <a id="r5"></a>**R5 arXiv v2 of the paper — after the split, not before (maintainer, 2026-12-21)** — so every
+  **⚑ On the day v2 goes up: rename `Deepnar/ice-server` to `ice` and make it public** (not before: the name ends the redirect of v1's links; first repoint the
+  Hugging Face cards and release notes to `ice-research`).
   link in v2 points where things live once [R1](#r1) and at least the LSREP repo of [R2](#r2) exist (R3 need not be
   finished). In it: every "the code / the histories / the runs are in the repository" line checked against the
   final homes (the LSREP repo, the research repo's new name, the Hugging Face datasets); Muse's six-people cells,

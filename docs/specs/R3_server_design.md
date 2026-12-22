@@ -108,8 +108,8 @@ curl -fsSL <address>/install.sh | sh
 
 | This computer has | ICE's two small models run on | Facts are written by |
 |---|---|---|
-| an NVIDIA card | the card | a local model through Ollama |
-| no NVIDIA card | the processor, slower | a small local model, or the online one if the person agrees |
+| an NVIDIA card | the card | a local model through Ollama, or an online one if the person chooses it |
+| no NVIDIA card | – | not supported: the installer says so and stops |
 
 4. Starts both containers, prepares the database and shows the address to give to a chat app.
 
@@ -153,9 +153,9 @@ teams (stage C).
 ## 9. Decided by the maintainer, 2026-12-22
 
 1. **One database per person**, as in section 6.
-2. **No graphics card and no online model:** ICE runs, more slowly, and says so. *Measured the same day (section 10): as built, that is minutes a
-   message, so this needs a faster way to rerank first.*
-3. **The app's repo gets a working name until arXiv v2**, `ice-server`, private; it is renamed `ice` when v2 prints the research repo's new address.
+2. **An NVIDIA graphics card is required** (changed the same day, after step 0). ICE's background model needs one anyway, so a machine without one was never
+   a real home for it. The installer checks and says so. Macs and AMD cards are a later question (section 10, way 1).
+3. **The app's repo gets a working name until arXiv v2**, `ice-server`, private. **⚑ TO DO AT ARXIV V2: rename `ice-server` to `ice`** (GitHub Settings, or `gh repo rename`), when v2 prints the research repo's new address.
    (Corrected 2026-12-22: creating even a private repo called `ice` takes the name and breaks every old link.) Its first lines point paper
    readers to `ice-research`.
 4. **Every feature stays.** The first version is small in what it adds, not in what it keeps: whatever v3 can do is still there and reachable by an app.
@@ -180,5 +180,5 @@ found (no model needed) beside the present one:
 3. a much smaller reranker;
 4. an online reranker, for people who already use an online model.
 
-Until one passes, the installer says plainly that ICE needs a graphics card. The rate was taken while the machine was hot and busy, so a quiet one is faster;
+None is needed now: a graphics card is required (section 9). They matter if Macs or AMD cards are wanted later. The rate was taken while the machine was hot and busy, so a quiet one is faster;
 it would have to be about a hundred times faster to matter.
