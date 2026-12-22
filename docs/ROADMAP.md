@@ -92,8 +92,17 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
   began as one desktop app that installs everything; it is now a **self-hosted server** with **ICE's own web chat** on top. Any other chat app
   may connect, with memory but without ICE's own features. Open WebUI is not the interface (ruled out 2026-08-03). New repo (`ice-server`, renamed `ice` at [R5](#r5)), from
   v3's code, no experiments in it, opening with a pointer to this one. **No code before the maintainer has seen the plan of each stage.** Stage A's design: [specs/R3_server_design.md](specs/R3_server_design.md).
-    *State, 2026-12-22:* step 0 measured (reranking without a graphics card takes minutes, so a card is required); step 1 done:
-    `Deepnar/ice-server`, private, v3's code unchanged with 484 commits of history, 120 packages instead of 278, 676 tests (675 pass, 1 skipped).
+    *State, 2026-12-22:* **steps 0 to 3 of the design are built and tested in `Deepnar/ice-server` (private).** One-line install into two containers, the `ice` command
+    (start, stop, doctor, logs, backup, restore, update), chats recognised without ICE's header, `/v1/models`, `/chats`, `/doctor`, memories kept with each
+    answer, a bare test page. Tried on a clean set-up: installed in 8 minutes (three of four models already on disk), remembers across chats, survives a crash. 702 smoke tests pass, 1 skipped.
+    *Found by trying it, and fixed:* the 52 database steps failed on an empty database (now one baseline); the memory budget fell from 37,931 to 1,500 tokens after a short
+    request, so nothing was recalled (live chat only; the paper's runs set the budget themselves); after a crash the waiting exchanges were never processed; on
+    a server that is never quiet, background work never ran (now after 15 minutes at the latest).
+    *Left in stage A:* step 3b (facts, projects, settings, uploads, backup for an app) · step 4 LSREP's three calls and a `lite` run against the paper · step 5 fetch only when needed ·
+    step 6 someone else installs it · one memory per person with sign-in · online models with a key (the server sends none today) · several people answered at once (G24, in part) · a date in a question ("due on 19 March") read as "as of
+    that date" · 13 tests in four older files that already failed on v3 (`archive_collision`, `summary_tiers`, `representation_support`, `batch_summary_sources`).
+    *Background work, for many people (asked 2026-12-22):* the design stays, one program and no separate queue service; what changes with sign-in is one queue per person served in turn,
+    the queue kept in the database, and a second model slot or an online model for background work, since one graphics card runs one job at a time.
   - **Stage A, the server.** One install and start (Postgres with pgvector, migrations, the proxy and its maintenance), replacing `./ice`, `./stop_ice`
     and `setup.sh` · `ice doctor`: what is missing and how to fix it · works on another person's machine: an NVIDIA card is required (2026-12-22),
     with model choices by its size ([F15](#f15)) · other apps connect: a models list, and a chat recognised without ICE's own header (today every message without
