@@ -92,6 +92,8 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
   began as one desktop app that installs everything; it is now a **self-hosted server** with **ICE's own web chat** on top. Any other chat app
   may connect, with memory but without ICE's own features. Open WebUI is not the interface (ruled out 2026-08-03). New repo (`ice-server`, renamed `ice` at [R5](#r5)), from
   v3's code, no experiments in it, opening with a pointer to this one. **No code before the maintainer has seen the plan of each stage.** Stage A's design: [specs/R3_server_design.md](specs/R3_server_design.md).
+    *State, 2026-12-22:* step 0 measured (reranking without a graphics card takes minutes: a faster way comes first); step 1 done:
+    `Deepnar/ice-server`, private, v3's code unchanged with 484 commits of history, 120 packages instead of 278, 676 tests (675 pass, 1 skipped).
   - **Stage A, the server.** One install and start (Postgres with pgvector, migrations, the proxy and its maintenance), replacing `./ice`, `./stop_ice`
     and `setup.sh` · `ice doctor`: what is missing and how to fix it · works on another person's machine: smaller model choices, no NVIDIA
     assumption ([F15](#f15)) · other apps connect: a models list, and a chat recognised without ICE's own header (today every message without
