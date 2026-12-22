@@ -109,15 +109,29 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
     block each other ([G24](#g24)) · prompt order that lets a model reuse its cache ([C14](#c14)) · the three LSREP calls, so ICE is tested like any other
     memory ([R2](#r2)), run before and after each stage · which of the parts the ablations found worthless stay on, decided one by one.
   - **What the results say to change (maintainer agreed 2026-12-22; in this order; each kept only if LSREP does not fall).** The core stays: whole exchanges, meaning and word search, the reranker.
-    - *Step 1, speed.* Done: middle question 11.9 to 7.3 s before the answer starts (RTX 5090 laptop, each from 65 C, 3 STORY questions). Next, by measured size:
+    - *Step 1, speed.* Done: middle question 11.9 to 7.3 s before the answer starts (RTX 5090 laptop, each from 65 C, 3 STORY questions). Then the two-step reading of (e), about 30% off that. Next, by measured size:
       (a) **the model reading the prompt is the longest wait**: a 29,800-token prompt took qwen3.8:27b 38 to 52 s, ministral-3:8b 8 to 12 s, gemma4:e4b 2.3 s. ICE writes the current time, to the second, as the first line, so a server can
       never reuse what it has read; with the time last, the same prompt again takes 1.1, 0.04 and 0.02 s. Done in `ice-server` (`8275132`): the time follows the memory. It helps retries and tool steps; a new question brings new memory and is still read.
       (b) **keep the chosen memory for the same question** in ICE's own process, dropped when anything is written: tools send the same question again at every step. No Redis or second database: ICE's own look-ups are 0.6 s of the 7.3.
-      (c) *fewer pieces for the reranker: no.* Already measured (Z2 R2): 64 pieces covered 81% of B's cited turns, 256 covered 91%. The 6.6 s it takes must come from reading each piece faster.
+      (c) *fewer pieces for the reranker: no.* Already measured (Z2 R2): 64 pieces covered 81% of B's cited turns, 256 covered 91%. The time came down by skimming all 256 and reading only the best 32 whole: see (e).
       (e) **why needed exchanges rank far down (found 2026-12-22): the meaning search compares a question with the user's message alone.** `raw_text` is the whole exchange, but its vector is made from the user's half (`main.py`, `importer.py`; known since the re-embed rules, never followed to its cost).
       Of 24 needed exchanges past the 64th place on STORY, 23 rest on the assistant's words; 58.7% of the real questions rest on a reply alone. Ruled out on the way: the bonuses (without them 77.6% in the first 64 against 82.6) and letting the searches vote per exchange (65.0).
-      The reranker is slow for a related reason: it reads about 185,000 tokens a question, whole replies. *Being built in `ice-server`:* every exchange cut into pieces of two or three sentences (places in its own text, no model, no copy), an exchange as near as its nearest piece, the reranker reading the three nearest, the model still given the whole exchange.
-      Trial, 30 STORY questions: evidence in the first 32 exchanges 86.1% against 80.8, first 4 47.5 against 58.5 (few questions), rerank 2.2 s against about 6.6; 15,000 pieces are searched in 50 ms. This is the first half of step 4 (facts in the person's own words).
+      The reranker is slow for a related reason: it reads about 185,000 tokens a question, whole replies. *Built in `ice-server`:* every exchange cut into pieces of two or three sentences (places in its own text, no model writes them, no copy), each with a vector; the model is still given the whole exchange.
+      Eleven ways through ICE's real search, copies of six public people's finished stores, 120 questions (needed exchanges found, against every candidate read whole):
+
+      | Way | Read a question | first 4K tokens | 8K | 16K | all |
+      |---|---|---|---|---|---|
+      | every candidate whole (before) | 229K tokens | 0 | 0 | 0 | 0 |
+      | three nearest pieces only, meaning search by pieces | 56K | −9.1 | −7.9 | −4.1 | −3.2 |
+      | meaning search by pieces, every candidate whole | 235K | −4.1 | −4.7 | −2.9 | −3.2 |
+      | meaning search by pieces, best 32 whole | 105K | −3.1 | −3.7 | −0.7 | −2.2 |
+      | search as before, best 32 whole; documents and sections still read whole in step one | 107K | +0.6 | 0.0 | +2.6 | −0.7 |
+      | the same, documents and sections shortened too | 84K | −1.1 (NOVEL −12.5) | −1.7 | +1.2 | 0.0 |
+      | **shortened only where it halves the text, best 48 whole** | **113K** | **+0.2** [0.0, +0.5] | **0.0** [0.0, 0.0] | **+0.3** [−1.4, +2.3] | **+1.2** [−0.3, +3.4] |
+
+      **Kept: the last one.** The reranker skims every candidate's three nearest pieces, then reads the best 48 whole; that second score decides. The rule and the 48 were chosen on NOVEL and held on the other five; NOVEL itself is 3.4 points lower in the first 16K. Whether memory is fetched at all changed on none of the 120. The whole wait, old and new in turns from 65 C, four STORY questions: 9.5 to 6.7 s in the middle (the reranker 8.2 to 5.9). The same old way took 7.3 s earlier that day, so only the two times of one run compare.
+      **Searching by pieces is worse and stays off** (`retrieval_meaning_unit`), although alone, outside the full search, it ranked needed exchanges much higher (first 16: 66.5% against 38.3 on STORY): the other searches already reach those replies, and good sentences lift long exchanges over short facts. So the user-message-only vector explains the low places in that one search, not evidence missing from an answer.
+      Not measured: the answers themselves, only what they are given; the author's own histories.
       (d) **memory size as a setting shown to the user**: six people, evidence found at 2,000 / 8,000 / 16,000 tokens 56.7 / 71.3 / 78.1% (PARTS_BUDGET), so it buys speed with quality and is not cut silently.
     - *Step 2, how memory is shown.* In 64% of ICE's wrong answers on real histories everything needed was in the prompt. With it, *dates kept in the memory and out of the answer unless asked*: 12 dates an answer on the six people, and 71% of answers to
       questions with no time words hold three or more, caused by ICE's own instruction ("reference chapter numbers, timestamps, or quotes", "thoroughly and in deep detail", "mention the earlier version").
