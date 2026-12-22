@@ -108,13 +108,21 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
     retrieval leg, its own spec) · any model provider, not only Ollama ([F11](#f11)) · backup, restore, export, real deletion · requests that do not
     block each other ([G24](#g24)) · prompt order that lets a model reuse its cache ([C14](#c14)) · the three LSREP calls, so ICE is tested like any other
     memory ([R2](#r2)), run before and after each stage · which of the parts the ablations found worthless stay on, decided one by one.
-  - **What the results say to change (maintainer agreed 2026-12-22; after the speed work; each kept only if LSREP does not fall).** The core stays: whole exchanges, meaning and
-    word search, the reranker. (1) *Reading:* in 64% of ICE's wrong answers on real histories everything needed was in the prompt, so how memory is laid out for the model comes first. (2) *Old and new
-    values* shown together and marked, since ICE gives an outdated value more often than vector search (+7.1 points). (3) *Fetch when unsure:* the fetch decision left 24.7% of S6's questions without
-    memory. (4) *Fading off by default:* no gain measured (S4 -4.7 points, S9 +0.7).
-    (5) *Dates kept in the memory, out of the answer unless asked:* counted 2026-12-22 on the six people's saved answers, 12 dates an answer, and 71% of answers to questions with no time words hold three or more. The cause is
-    ICE's own instruction ("reference chapter numbers, timestamps, or quotes", "thoroughly and in deep detail", "mention the earlier version").
-    *Say which ICE it is:* the paper's is v3, frozen here; `ice-server` is newer and its README and releases say so, with its own numbers.
+  - **What the results say to change (maintainer agreed 2026-12-22; in this order; each kept only if LSREP does not fall).** The core stays: whole exchanges, meaning and word search, the reranker.
+    - *Step 1, speed.* Done: middle question 11.9 to 7.3 s before the answer starts (RTX 5090 laptop, each from 65 C, 3 STORY questions). Next, by measured size:
+      (a) **the model reading the prompt is the longest wait**: a 29,800-token prompt took qwen3.8:27b 38 to 52 s, ministral-3:8b 8 to 12 s, gemma4:e4b 2.3 s. ICE writes the current time, to the second, as the first line, so a server can
+      never reuse what it has read; with the time last, the same prompt again takes 1.1, 0.04 and 0.02 s. Put what never changes first, and the time and the changing notes last. It helps retries and tool steps; a new question brings new memory and is still read.
+      (b) **keep the chosen memory for the same question** in ICE's own process, dropped when anything is written: tools send the same question again at every step. No Redis or second database: ICE's own look-ups are 0.6 s of the 7.3.
+      (c) **fewer pieces for the reranker** (6.6 of the 7.3 s, up to 256 pieces): check whether the later half is ever used.
+      (d) **memory size as a setting shown to the user**: six people, evidence found at 2,000 / 8,000 / 16,000 tokens 56.7 / 71.3 / 78.1% (PARTS_BUDGET), so it buys speed with quality and is not cut silently.
+    - *Step 2, how memory is shown.* In 64% of ICE's wrong answers on real histories everything needed was in the prompt. With it, *dates kept in the memory and out of the answer unless asked*: 12 dates an answer on the six people, and 71% of answers to
+      questions with no time words hold three or more, caused by ICE's own instruction ("reference chapter numbers, timestamps, or quotes", "thoroughly and in deep detail", "mention the earlier version").
+    - *Step 3.* **Old and new values shown together and marked**: when ICE gave the six people an old value, the new one was in the prompt 44 of 46 times. **Lasting preferences always shown**: only S6 (24.7%) and LongMemEval-S (8.0%) had many questions left without
+      memory, and S6's are of the kind "recipe pls", which never say a preference applies; the always-shown notes held passing things and no lasting ones in S1, S4, S6 and S9. A lower bar for fetching (now 0) is second: at -4, 22 of the 34 refused
+      synthetic questions and 2 of the 16 refused controls would pass (chosen on the same data, so it needs a new test). **Fading off by default** (S4 -4.7 points, S9 +0.7).
+    - *Step 4, facts in the person's own words* (the maintainer's idea, PAPERS_PENDING P60): show the exact quote each fact already stores, with its neighbours; then make the uncovered sentences searchable.
+    - *Not worth doing:* retraining the classifier (evidence changed on at most 1 of 322 questions, CLASSIFIER_REREAD).
+    - *Say which ICE it is:* the paper's is v3, frozen here; `ice-server` is newer and its README and releases say so, with its own numbers.
   - **Stage B, ICE's chat app.** Chat with streaming, model choice and branching ([F1](#f1), [B6](#b6), [F13](#f13)) · see why each memory was used and
     where it came from ([F5](#f5)) · choose what a chat may remember, `@` another chat, incognito · edit memory notes, facts and the undo log
     ([F2](#f2), [F3](#f3)) · documents on and off per chat, big pastes as attachments · import from ChatGPT, Claude and DeepSeek · all settings ([F4](#f4))
