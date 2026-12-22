@@ -58,7 +58,7 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
   repo of its own; ICE-the-app gets a repo of its own. *Example:* a visitor who wants to test their memory system
   lands on the LSREP repo and never sees ICE's experiments. **Open, the maintainer's call:** the names (LSREP's is
   `lsrep`; **this repo was renamed `ice-research` on 2026-12-22**, so the app can be `ice`; every old address redirects
-  until a new repo takes the name), and whether each new repo starts with
+  until a new repo, even a private one, takes the name: the app is `ice-server` until [R5](#r5)), and whether each new repo starts with
   a fresh history or carries the moved files' history. **The maintainer leans to carrying it (2026-12-21)**, so the
   six months of work stay visible in each new repo: `git filter-repo` on a COPY of this repo keeps only the moved
   paths (renamed into the new layout) and is pushed as the new repo; this repo is never rewritten. **Check first, then
@@ -90,7 +90,7 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
   [R3](#r3): the app is to serve `/lsrep/reset`, `/add` and `/recall`.
 - [ ] <a id="r3"></a>**R3 ICE as a product: a server people host, then ICE's own chat app (maintainer, 2026-12-22)** — *what changed:* Track F
   began as one desktop app that installs everything; it is now a **self-hosted server** with **ICE's own web chat** on top. Any other chat app
-  may connect, with memory but without ICE's own features. Open WebUI is not the interface (ruled out 2026-08-03). New repo `ice`, from
+  may connect, with memory but without ICE's own features. Open WebUI is not the interface (ruled out 2026-08-03). New repo (`ice-server`, renamed `ice` at [R5](#r5)), from
   v3's code, no experiments in it, opening with a pointer to this one. **No code before the maintainer has seen the plan of each stage.** Stage A's design: [specs/R3_server_design.md](specs/R3_server_design.md).
   - **Stage A, the server.** One install and start (Postgres with pgvector, migrations, the proxy and its maintenance), replacing `./ice`, `./stop_ice`
     and `setup.sh` · `ice doctor`: what is missing and how to fix it · works on another person's machine: smaller model choices, no NVIDIA

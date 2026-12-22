@@ -153,7 +153,32 @@ teams (stage C).
 ## 9. Decided by the maintainer, 2026-12-22
 
 1. **One database per person**, as in section 6.
-2. **No graphics card and no online model:** ICE runs, more slowly, and says so.
-3. **The repo `ice` is made private now** and turns public around arXiv v2, which prints the research repo's new address. Until then the old links keep
-   working. Its first lines point paper readers to `ice-research`.
+2. **No graphics card and no online model:** ICE runs, more slowly, and says so. *Measured the same day (section 10): as built, that is minutes a
+   message, so this needs a faster way to rerank first.*
+3. **The app's repo gets a working name until arXiv v2**, `ice-server`, private; it is renamed `ice` when v2 prints the research repo's new address.
+   (Corrected 2026-12-22: creating even a private repo called `ice` takes the name and breaks every old link.) Its first lines point paper
+   readers to `ice-research`.
 4. **Every feature stays.** The first version is small in what it adds, not in what it keeps: whatever v3 can do is still there and reachable by an app.
+
+## 10. Step 0, measured 2026-12-22: ICE without a graphics card
+
+ICE's own two models on 8 processor threads (Core Ultra 9 275HX, beside other work), 256 real memory pieces from the paper's STORY prompts (median 142,
+mean 434 tokens):
+
+| Part | Time |
+|---|--:|
+| turn a question into a vector | 0.07 s |
+| store: vectors for 4 short pieces | 0.6 s |
+| rerank 24 pieces | 77 s |
+| **rerank the 256 it uses now, by the same rate** | **about 13 minutes** |
+
+So reranking is the whole problem, and it cannot simply go: on the six people it carries ICE's lead. To try, cheapest first, each judged by LSREP's evidence
+found (no model needed) beside the present one:
+
+1. the same model in llama.cpp's format, which also runs on Macs and AMD cards;
+2. fewer candidates, and only the best-matching part of a long piece;
+3. a much smaller reranker;
+4. an online reranker, for people who already use an online model.
+
+Until one passes, the installer says plainly that ICE needs a graphics card. The rate was taken while the machine was hot and busy, so a quiet one is faster;
+it would have to be about a hundred times faster to matter.
