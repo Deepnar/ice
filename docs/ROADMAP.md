@@ -116,6 +116,9 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
     see how much of T3 Code has to change; it uses only the server's open addresses.
     *Checked 2026-12-22:* T3 Code and Pi are both MIT-licensed. T3 Code already drives Pi (`packages/provider-pi`). Its trademark policy covers the name, logos and look of
     the brand, not the code: ICE's app needs its own name, logo and colours, and may say in plain text that it is built on T3 Code.
+    *Its own window (maintainer, 2026-12-22):* the web app can be installed from the browser ("Install app"): an icon and a window of its own, no tab, no address bar, and nothing
+    else to build, since it stays a web page. T3 Code's web version already has the file this needs (`manifest.webmanifest`). It works in Chrome, Edge and other Chromium browsers and on phones; browsers without
+    it keep a tab. The database and the server stay in Docker. It needs `localhost` or https, so opening ICE to other devices needs https first. Electron stays out unless the window must do what a page cannot.
     *What is ICE's own in it (maintainer, 2026-12-22: use both as bases so little is written from nothing, and bring ICE's idea into it):* what each answer remembered, from which
     chat and which date; facts with their source and what replaced them; correcting or forgetting one from where it is shown; choosing what a chat may remember.
   - **ICE's ways in (maintainer, 2026-12-22): ICE in the terminal, ICE as the web app, and MCP for coding tools.** Other chat apps are not a goal: what
