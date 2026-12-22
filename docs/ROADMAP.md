@@ -78,6 +78,15 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
   re-running the paper's experiments; someone testing their own memory installs only the core. ICE is reached
   through its running server, never by importing its code. *Example:* `pip install lsrep`, write one adapter
   with `ingest(turn)` and `recall(question)`, run `lsrep run --suite lite`.
+  **State, 2026-12-22 (built, not published):** a package in a repo of its own, on the maintainer's machine only. History carried
+  by `git filter-repo` on a copy (179 commits) after 323 past versions of the 98 files to be moved were scanned against the private
+  histories, keys, emails and masked names: only Python boilerplate matched. `lsrep run MEMORY` needs two methods, `add` and
+  `recall` (or three HTTP calls); data comes from the pinned dataset; `--measure` picks evidence (no model), accuracy, claims,
+  controls or all. The scorer equals the paper on 24 of 24 table numbers and on strict accuracy, old values, invented claims,
+  changed answers and the four points (`lsrep paper`). `lite` = S5 + DEMAND, chosen because it orders the systems as the full
+  suites do. *Its own rule, unlike the paper's:* at most 4,000 tokens of recent turns. *Left:* the three plug-ins beside the
+  paper's saved recalls, one full run as a new user, then publishing on the maintainer's yes. ICE's plug-in waits for
+  [R3](#r3): the app is to serve `/lsrep/reset`, `/add` and `/recall`.
 - [ ] <a id="r3"></a>**R3 ICE packageable — the first slice of Track F, not all of it** — one install that brings up
   the whole stack (Postgres with pgvector, migrations, the proxy and its maintenance runtime), checks Ollama and
   pulls the default models, and replaces `./ice`, `./stop_ice` and `setup.sh`; plus an `ice doctor` that says what
