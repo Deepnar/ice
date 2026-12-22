@@ -25,6 +25,7 @@ Every before/after test of a change to ICE uses these two, once each. Not for pa
 | **answers** | `hf.co/unsloth/Qwen3.6-35B-A3B-GGUF:UD-IQ4_XS`, local, the paper's second answering model | Ollama, thinking off, temperature 0, seed 0, window 49,152, two questions at a time: 20 prompts in 171 s (13 Dec) |
 | **judge** | a free model on OpenRouter; now `nvidia/nemotron-3-ultra-550b-a55b:free` | LSREP's rubric (`lsrep.grade.RUBRIC`), old and new answers graded separately, without saying which is which. **1,000 free calls a day** on this account; what is left: `free_model_daily_requests` from `openrouter.ai/api/v1/key` |
 
+- **The key is shared with other work and has a limit per minute too:** at most one call every 8 seconds from here, two in flight, a 30-second wait after a refusal (429); read what is left of the day's calls first.
 - One judge, one pass. No second local judging of the same answers.
 - Only ids ending in `:free`; a paid call needs the maintainer's yes.
 - **Only public histories go to the judge** (the six WildChat people, the synthetic sets): free providers may keep and train on what they are sent. A test on the author's own histories is judged locally.
