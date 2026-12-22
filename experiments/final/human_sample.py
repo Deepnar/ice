@@ -13,6 +13,7 @@ question's checkpoint). Human grades never enter an aggregate; they measure agre
     uv run --no-sync python experiments/final/human_sample.py build-second         # 50 synthetic items, a 2nd grader
     uv run --no-sync python experiments/final/human_sample.py agree-second FILE    # 2nd grader vs maintainer / judge
     uv run --no-sync python experiments/final/human_sample.py build-rest           # every answer only the maintainer graded
+    uv run --no-sync python experiments/final/human_sample.py build-third          # all of both samples, a third person
     uv run --no-sync python experiments/final/human_sample.py build-six            # the six people: 60 answers, two graders
     uv run --no-sync python experiments/final/human_sample.py agree-six FILE FILE  # both filled files against the judge
 
@@ -20,6 +21,7 @@ Output: logs/final-run-main/human-sample/{grade.html, key.json, agreement.json}.
 """
 import argparse
 import html
+import itertools
 import json
 import random
 import re
@@ -542,13 +544,48 @@ def agree_six(paths):
     print(json.dumps(out, indent=1))
 
 
+# A third person (maintainer, 2026-12-22): every answer of both samples, so each has a verdict from someone who is not the author.
+THIRD = OUT / "third"
+
+
+def build_third():
+    """Public answers first (the synthetic histories and the six people), the maintainer's own histories last."""
+    key = json.loads((OUT / "key.json").read_text())
+    six = [dict(id=x["id"], question=x["question"], required=x["required"], superseded=x["superseded"], expect_abstention=x["never_discussed"],
+                sources=x["sources"], answer=x["answer"], claims=[dict(text=c["claim"], nearest=c["closest_passages"]) for c in x["claims"]])
+           for x in json.loads((SIX_OUT / "grader-1.json").read_text())["items"]]         # the empty form: nobody's verdict is in it
+    main = page_items()
+    public = [it for it in main if key[it["id"]]["history"] in SYNTHETIC_SET] + six
+    private = [it for it in main if key[it["id"]]["history"] not in SYNTHETIC_SET]
+    rng = random.Random(SEED + 38)
+    rng.shuffle(public)
+    rng.shuffle(private)
+    order = public + private
+    instructions = [f"You are checking {len(order)} answers an assistant gave about someone's past chats. " + SIX_INSTRUCTIONS[0].split(". ", 1)[1],
+                    SIX_INSTRUCTIONS[1].replace("the other grader until both files are finished", "the other graders until every file is finished"),
+                    *(x for x in SIX_INSTRUCTIONS[2:-1] if not x.startswith("NOTE")), "The note is optional: use it for anything odd, such as a wrong key.",
+                    "Use \"Can't tell\" only when you really cannot decide. When you finish, press \"Export verdicts (JSON)\" and send the file back."]
+    THIRD.mkdir(parents=True, exist_ok=True)
+    out = THIRD / "grade-third.html"
+    words = {"YOUR_GRADE: write": "Your grade: choose", "fill YOUR_DECLINED with yes or no": "answer yes or no below it", "fill YOUR_ANSWER": "choose",
+             "YOUR_GRADE": "your grade", "not_stated": "not stated", "closest_passages": "the closest passages", "cant_tell": "can't tell",
+             "If never_discussed is true, the thing": "If the page says the reference expects \"never discussed\", the thing"}
+    text = "\n\n".join(instructions)
+    for a, b in words.items():
+        text = text.replace(a, b)
+    out.write_text(page(order, text, store="judge-check-third", download="third-verdicts.json")
+                   .replace("The judge's rubric (grade with the same rules)", "Instructions (read first)"))
+    print(f"{len(public)} public + {len(private)} from the maintainer's histories → {out}")
+
+
 def agree_all():
     """Both rounds of the hand check together: FINAL's sample (the author on all of it, a second person on 50) and the six people's 60 (two people).
     One pair is one person's verdict on one answer, correct or not, beside the judge's; intervals resample answers, each with all its verdicts."""
     load = lambda p: json.loads(p.read_text())
     correct = lambda g: "correct" if g == "correct" else "not correct"
-    rounds = [(load(OUT / "key.json"), [load(OUT / "verdicts.json"), second_verdicts()]),
-              (load(SIX_OUT / "key.json"), [read_six(SIX_OUT / f"grader-{n}-verdicts.json") for n in (1, 2)])]
+    third = load(THIRD / "third-verdicts.json") if (THIRD / "third-verdicts.json").exists() else {}
+    rounds = [(load(OUT / "key.json"), [load(OUT / "verdicts.json"), second_verdicts(), third]),
+              (load(SIX_OUT / "key.json"), [*(read_six(SIX_OUT / f"grader-{n}-verdicts.json") for n in (1, 2)), third])]
     answers, between = [], []
     for key, people in rounds:
         for i, k in key.items():
@@ -557,8 +594,7 @@ def agree_all():
                 suite = "six people" if k["history"] in SIX else "synthetic" if k["history"] in SYNTHETIC_SET else "private"
                 answers.append((suite, k["condition"].replace("bare_vector", "vector").replace("bare_dated", "vector").replace("long_dated", "long").replace("long_context", "long"),
                                 correct(k["judge_grade"]), mine))
-                if len(mine) == 2:
-                    between.append(tuple(mine))
+                between += itertools.combinations(mine, 2)
 
     def pooled(rows):
         flat = lambda rs: [(m, j) for _, _, j, ms in rs for m in ms]
@@ -585,12 +621,12 @@ def agree_all():
 
 def main():
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    p.add_argument("action", choices=("build", "agree", "build-second", "build-second-v2", "build-rest", "agree-second", "build-six", "agree-six", "agree-all"))
+    p.add_argument("action", choices=("build", "agree", "build-second", "build-second-v2", "build-rest", "agree-second", "build-third", "build-six", "agree-six", "agree-all"))
     p.add_argument("file", nargs="*")
     a = p.parse_args()
     one = a.file[0] if a.file else None
     {"build": lambda: build(), "agree": lambda: agree(one), "build-second": build_second, "build-second-v2": build_second_v2, "build-rest": build_rest,
-     "agree-second": lambda: agree_second(one), "build-six": build_six, "agree-six": lambda: agree_six(a.file), "agree-all": agree_all}[a.action]()
+     "agree-second": lambda: agree_second(one), "build-third": build_third, "build-six": build_six, "agree-six": lambda: agree_six(a.file), "agree-all": agree_all}[a.action]()
 
 
 if __name__ == "__main__":
