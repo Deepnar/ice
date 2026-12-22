@@ -16,7 +16,7 @@ authors:
     orcid: "https://orcid.org/0009-0008-1762-4246"
     affiliation: "Thakur College of Engineering and Technology, Mumbai"
 
-repository-code: "https://github.com/Deepnar/ice"
+repository-code: "https://github.com/Deepnar/ice-research"
 
 abstract: >-
   ICE is a local-first conversational memory: it stores each exchange
@@ -69,4 +69,4 @@ references:
       Rashomon Recall: What Makes a Memory System Win, Architecture or
       Benchmark?
     year: 2026
-    url: "https://github.com/Deepnar/ice/releases/tag/rashomon-v1"
+    url: "https://github.com/Deepnar/ice-research/releases/tag/rashomon-v1"

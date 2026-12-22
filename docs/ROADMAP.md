@@ -57,7 +57,8 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
   the frozen research record (v1, v2 at `v2-paper-eval`, v3 at `v3-z3-freeze`, every experiment); LSREP gets a
   repo of its own; ICE-the-app gets a repo of its own. *Example:* a visitor who wants to test their memory system
   lands on the LSREP repo and never sees ICE's experiments. **Open, the maintainer's call:** the names (LSREP's is
-  `lsrep`; the app is wanted as `ice`, which means renaming this repo first), and whether each new repo starts with
+  `lsrep`; **this repo was renamed `ice-research` on 2026-12-22**, so the app can be `ice`; every old address redirects
+  until a new repo takes the name), and whether each new repo starts with
   a fresh history or carries the moved files' history. **The maintainer leans to carrying it (2026-12-21)**, so the
   six months of work stay visible in each new repo: `git filter-repo` on a COPY of this repo keeps only the moved
   paths (renamed into the new layout) and is pushed as the new repo; this repo is never rewritten. **Check first, then
