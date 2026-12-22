@@ -103,10 +103,10 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
   - **Stage B, ICE's chat app.** Chat with streaming, model choice and branching ([F1](#f1), [B6](#b6), [F13](#f13)) · see why each memory was used and
     where it came from ([F5](#f5)) · choose what a chat may remember, `@` another chat, incognito · edit memory notes, facts and the undo log
     ([F2](#f2), [F3](#f3)) · documents on and off per chat, big pastes as attachments · import from ChatGPT, Claude and DeepSeek · all settings ([F4](#f4))
-    · "search deeper" ([F16](#f16)), pin a passage for the next message ([F6](#f6)), thumbs ([F9](#f9)). *Base:* a modified T3 Code web app is the lean,
-    settled by a small trial against a page of our own.
-  - **Stage C, after people use it.** Coding projects with their own memory · tools and web search ([F7](#f7)) · teams: roles, departments, audit ·
-    desktop wrapper. *Left out:* deep research ([F8](#f8)), a different product. *Parked:* several models on one answer ([F12](#f12)).
+    · "search deeper" ([F16](#f16)), pin a passage for the next message ([F6](#f6)), thumbs ([F9](#f9)). *Base (maintainer, 2026-12-22):* **T3 Code as a web app,
+    with an ordinary chat added to it and Pi for the tools; a website, never a packaged desktop app.** A small trial comes first, to
+    see how much of T3 Code has to change; it uses only the server's open addresses.
+  - **Stage C, after people use it.** Coding projects with their own memory · tools and web search ([F7](#f7)) · teams: roles, departments, audit. *Left out:* deep research ([F8](#f8)), a different product. *Parked:* several models on one answer ([F12](#f12)).
 - [ ] <a id="r5"></a>**R5 arXiv v2 of the paper — after the split, not before (maintainer, 2026-12-21)** — so every
   link in v2 points where things live once [R1](#r1) and at least the LSREP repo of [R2](#r2) exist (R3 need not be
   finished). In it: every "the code / the histories / the runs are in the repository" line checked against the
