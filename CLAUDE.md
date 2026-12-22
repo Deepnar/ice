@@ -42,7 +42,7 @@ Experiment results live in `experiments/*/results*/` as `.md` summaries.
 |---|---|---|
 | **`ice-research`**, `~/Programs/ice` (this one) | the papers, every experiment, ICE v1–v3 as evaluated, the roadmap for all three | papers, results, records. `src/` is frozen as measured |
 | **`lsrep`**, `~/Programs/lsrep` | the test as a package anyone can run on their own memory | the test itself |
-| **`ice-server`**, `~/Programs/ice-server` (private) | ICE people install: server now, chat and terminal apps later | **every change to ICE from here on** |
+| **`ice-server`**, `~/Programs/ice-server` | ICE people install: server now, chat and terminal apps later | **every change to ICE from here on** |
 
 Why: a visitor who wants the test, or the product, should not meet the experiments; and the evaluated code must stay as it was measured.
 `ice-server` is renamed `ice` when arXiv v2 is up, not before: v1 prints `github.com/Deepnar/ice`, and any repo taking that name ends
