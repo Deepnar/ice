@@ -106,11 +106,15 @@ Neither docs nor comments are guaranteed current — verify against the code.
 
 ## Standing rules
 
-### RESEARCH FIRST — the measurement is the deliverable (2026-08-12)
+### THE PRODUCT NOW, MEASURED AS BEFORE (2026-12-22; until then: RESEARCH FIRST)
 
-**A product is wanted; research is what is being done** — in that *order*:
-nothing gets productised until it is measured, not believed. The unit of
-progress here is **a measurement someone can trust**, not a feature.
+**The research is finished; ICE is being made into something people use.** During the research it only had to work, so that it could be
+measured. Now the same ICE has to become fast, light, reliable and pleasant: **same features, better made. Nothing is cut to get there.**
+
+- **Speed, caching, memory use, install size and the first five minutes of use are the work now**, not an afterthought. It is done in
+  `ice-server`; `src/` here stays as measured.
+- **A change is still kept on a measurement, not a belief:** time or size before and after, and LSREP before and after for anything that can
+  change what is recalled or answered. Faster and worse is not better.
 
 **⚑ Be certain the measurement is CORRECT before believing it.** Four questions,
 each of which has caught a wrong number in this repo:
