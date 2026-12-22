@@ -123,10 +123,12 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
   intervals and stage labels from sentences (a skimmer's comfort, at the cost of the numbers' scope); the 8-page
   workshop cut does that anyway.
   **More human verdicts, to do (maintainer, 2026-12-22; nothing built yet):** today 327 human verdicts on 220 answers
-  back the judge and the author gave two thirds of them, so about 110 answers were judged by the author alone (exact
-  list: `experiments/final/results/HUMAN_ALL.json`). The second grader judges those, blind, the same way as before, so
-  every answer has two independent verdicts; no model call. *Maybe:* a third person judges the same answers blind,
-  giving a majority verdict and an agreement figure that does not involve the author. Then `generate_numbers.py`, build.
+  back the judge and the author gave two thirds of them; 110 answers were judged by the author alone, **73 on the
+  synthetic histories and 37 on the author's own** (`human_sample.py`; counted from its verdict files). The second grader
+  judges the 73 blind, the same way as before (`build-second` made the first 50); no model call. The 37 show private
+  text, which another person has never been shown: only on the maintainer's explicit yes. They matter most: it is where
+  the judge and the author agree least (23 of 37, 62%). *Maybe:* a third person on the same answers, for a majority
+  verdict and an agreement figure that does not involve the author. Then `agree_all`, `generate_numbers.py`, build.
   Every number through `\R{key}`; `check_numbers.py` must pass. *Example:* "Code, synthetic suite and harness:
   github.com/Deepnar/ice" becomes the LSREP repo's link, with the Hugging Face collection beside it.
 - [ ] <a id="r6"></a>**R6 An interactive website for the paper, ICE and LSREP (maintainer, 2026-12-21)** — every
