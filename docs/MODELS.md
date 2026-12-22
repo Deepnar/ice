@@ -16,6 +16,23 @@ concurrency** — a 27B at `--workers 3` reached 105 °C ([TRAPS #36](TRAPS.md))
 
 ---
 
+## ⚑ For work on ICE now: who answers, who judges (maintainer, 2026-12-22)
+
+Every before/after test of a change to ICE uses these two, once each. Not for papers: their models are fixed in the pre-registration.
+
+| job | model | how it runs |
+|---|---|---|
+| **answers** | `hf.co/unsloth/Qwen3.6-35B-A3B-GGUF:UD-IQ4_XS`, local, the paper's second answering model | Ollama, thinking off, temperature 0, seed 0, window 49,152, two questions at a time: 20 prompts in 171 s (13 Dec) |
+| **judge** | a free model on OpenRouter; now `nvidia/nemotron-3-ultra-550b-a55b:free` | LSREP's rubric (`lsrep.grade.RUBRIC`), old and new answers graded separately, without saying which is which. **1,000 free calls a day** on this account; what is left: `free_model_daily_requests` from `openrouter.ai/api/v1/key` |
+
+- One judge, one pass. No second local judging of the same answers.
+- Only ids ending in `:free`; a paid call needs the maintainer's yes.
+- **Only public histories go to the judge** (the six WildChat people, the synthetic sets): free providers may keep and train on what they are sent. A test on the author's own histories is judged locally.
+- `z-ai/glm-5.3:free` was refused as overloaded on 22 Dec; not a verdict on the model. The free judge is not validated against a person, so its grades compare two versions of ICE and are not quoted as scores.
+- Tests of what is *found*, not answered, need neither model.
+
+---
+
 ## 1. Roles — which model does which job
 
 | job | model | serving | notes |
