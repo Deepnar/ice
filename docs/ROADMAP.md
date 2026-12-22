@@ -150,6 +150,10 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
       memory, and S6's are of the kind "recipe pls", which never say a preference applies; the always-shown notes held passing things and no lasting ones in S1, S4, S6 and S9. A lower bar for fetching (now 0) is second: at -4, 22 of the 34 refused
       synthetic questions and 2 of the 16 refused controls would pass (chosen on the same data, so it needs a new test). **Fading off by default** (S4 -4.7 points, S9 +0.7).
     - *Step 4, facts in the person's own words* (the maintainer's idea, PAPERS_PENDING P60): show the exact quote each fact already stores, with its neighbours; then make the uncovered sentences searchable.
+      *Designed and measured, not a fixed number of sentences around every fact (maintainer, 2026-12-22).* To be settled in a short design before any code: **how much around it** (within one exchange; a limit in tokens; the question asked, when the
+      quote is the answer to it; more only when the sentence does not stand alone); **no repeats** (facts from the same place are merged into one passage, and nothing is shown that the exchange beside it already holds); **what it costs** (it competes with
+      whole exchanges inside the same memory size, so evidence found at 2K, 4K, 8K and 16K decides); **who, when, and whether it was replaced** stay on it, as in step 3. Each rule is compared with the plain version, one sentence either side, and
+      dropped if it does no better. Known risk: search by small pieces alone lost 4.7 points in the first 8K, so pieces add to whole exchanges and do not replace them.
     - *Not worth doing:* retraining the classifier (evidence changed on at most 1 of 322 questions, CLASSIFIER_REREAD).
     - *Say which ICE it is:* the paper's is v3, frozen here; `ice-server` is newer and its README and releases say so, with its own numbers.
   - **Stage B, ICE's chat app.** Chat with streaming, model choice and branching ([F1](#f1), [B6](#b6), [F13](#f13)) · see why each memory was used and
