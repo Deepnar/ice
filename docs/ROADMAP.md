@@ -135,6 +135,17 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
       (d) **memory size as a setting shown to the user**: six people, evidence found at 2,000 / 8,000 / 16,000 tokens 56.7 / 71.3 / 78.1% (PARTS_BUDGET), so it buys speed with quality and is not cut silently.
     - *Step 2, how memory is shown.* In 64% of ICE's wrong answers on real histories everything needed was in the prompt. With it, *dates kept in the memory and out of the answer unless asked*: 12 dates an answer on the six people, and 71% of answers to
       questions with no time words hold three or more, caused by ICE's own instruction ("reference chapter numbers, timestamps, or quotes", "thoroughly and in deep detail", "mention the earlier version").
+      **Dates: done in `ice-server` (2026-12-22).** The instruction no longer asks for timestamps; a date is stated only when the question is about time or it matters. 41 questions of the six public people, the same saved prompts, answered by Qwen3.6 35B-A3B, judged by a free
+      model ([MODELS.md](MODELS.md), "For work on ICE now"):
+
+      | Wording | fully correct | wrong | score of 5 | dates, ordinary / time questions | words |
+      |---|---|---|---|---|---|
+      | as in the paper | 17 | 9 | 3.51 | 0.8 / 1.4 | 318 |
+      | shorter answers, current version only, no dates | 16 | 15 | 3.10 | 0.0 / 0.6 | 112 |
+      | **dates only where they matter, length unchanged** | **20** | **11** | **3.46** [−0.41, +0.34 against the first] | **0.2 / 2.1** | 265 |
+
+      Asking for short answers loses what the question needs, so length stays. The size of the problem depends on the answering model: this one gave about 1 date an answer where the paper's cloud model gave 12, and that model was not tried with the new wording. The test cannot see a drop smaller than about 0.4 of 5.
+      *Left in step 2:* how memory is laid out for the model (order, grouping, labels), since in 64% of the wrong answers everything needed was in the prompt.
     - *Step 3.* **Old and new values shown together and marked**: when ICE gave the six people an old value, the new one was in the prompt 44 of 46 times. **Lasting preferences always shown**: only S6 (24.7%) and LongMemEval-S (8.0%) had many questions left without
       memory, and S6's are of the kind "recipe pls", which never say a preference applies; the always-shown notes held passing things and no lasting ones in S1, S4, S6 and S9. A lower bar for fetching (now 0) is second: at -4, 22 of the 34 refused
       synthetic questions and 2 of the 16 refused controls would pass (chosen on the same data, so it needs a new test). **Fading off by default** (S4 -4.7 points, S9 +0.7).
