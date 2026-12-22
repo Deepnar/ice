@@ -13,7 +13,7 @@
 | You want to | Go to |
 |---|---|
 | **test your own AI's memory** | [**LSREP**](https://github.com/Deepnar/lsrep): one command, any memory |
-| **use ICE** as a memory for your own chats | its own repository, being built and not public yet |
+| **use ICE** as a memory for your own chats | [**ice-server**](https://github.com/Deepnar/ice-server): installs with one line; early, still being built |
 | **read the papers, check a number, see an experiment** | you are here |
 
 **ICE**, the Infinite Context Engine, sits between a chat client and any OpenAI-compatible model and gives the model a memory of

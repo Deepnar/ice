@@ -155,7 +155,7 @@ teams (stage C).
 1. **One database per person**, as in section 6.
 2. **An NVIDIA graphics card is required** (changed the same day, after step 0). ICE's background model needs one anyway, so a machine without one was never
    a real home for it. The installer checks and says so. Macs and AMD cards are a later question (section 10, way 1).
-3. **The app's repo gets a working name until arXiv v2**, `ice-server`, private. **⚑ TO DO AT ARXIV V2: rename `ice-server` to `ice`** (GitHub Settings, or `gh repo rename`), when v2 prints the research repo's new address.
+3. **The app's repo gets a working name until arXiv v2**, `ice-server` (private at first, public since the evening of 2026-12-22). **⚑ TO DO AT ARXIV V2: rename `ice-server` to `ice`** (GitHub Settings, or `gh repo rename`), when v2 prints the research repo's new address.
    (Corrected 2026-12-22: creating even a private repo called `ice` takes the name and breaks every old link.) Its first lines point paper
    readers to `ice-research`.
 4. **Every feature stays.** The first version is small in what it adds, not in what it keeps: whatever v3 can do is still there and reachable by an app.

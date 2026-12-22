@@ -60,10 +60,10 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
   |---|---|---|---|
   | [`ice-research`](https://github.com/Deepnar/ice-research) (was `ice`) | papers, experiments, ICE v1–v3 as evaluated, this roadmap for all three. `src/` frozen | all of it, never rewritten | the paper, arXiv 2612.34986 |
   | [`lsrep`](https://github.com/Deepnar/lsrep) | the test as a package | 179 commits of the moved files, carried by `git filter-repo` on a copy | its data on Hugging Face |
-  | `ice-server` (private) | ICE as people install it: every change to ICE is made here | 484 commits, the same way | none until it is public |
+  | [`ice-server`](https://github.com/Deepnar/ice-server) (public since 2026-12-22) | ICE as people install it: every change to ICE is made here | 484 commits, the same way | the paper, until the website exists |
 
   Checked before each push: every past version of every moved file, against the private histories, keys, emails and masked names. *When arXiv v2 goes up:*
-  `ice-server` becomes `ice` and public ([R5](#r5)); not before, because v1 prints `github.com/Deepnar/ice` and any repo taking the name ends the redirect.
+  `ice-server` becomes `ice` ([R5](#r5)); not before, because v1 prints `github.com/Deepnar/ice` and any repo taking the name ends the redirect.
   *Left:* `experiments/paper2/` and `paper3/` are the never-posted drafts the single paper's appendix is assembled from
   (`scripts/oneoff/assemble_single_appendix.py`; `generate_numbers.py` writes into all three): make `paper_single/` stand alone, then remove the two from
   `main` (history and a tag keep them).
@@ -76,7 +76,7 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
   re-running the paper's experiments; someone testing their own memory installs only the core. ICE is reached
   through its running server, never by importing its code. *Example:* `pip install lsrep`, write one adapter
   with `ingest(turn)` and `recall(question)`, run `lsrep run --suite lite`.
-  **State, 2026-12-22 (built, not published):** a package in a repo of its own, on the maintainer's machine only. History carried
+  **State, 2026-12-22: public, release v0.1.0.** A package in a repo of its own. History carried
   by `git filter-repo` on a copy (179 commits) after 323 past versions of the 98 files to be moved were scanned against the private
   histories, keys, emails and masked names: only Python boilerplate matched. `lsrep run MEMORY` needs two methods, `add` and
   `recall` (or three HTTP calls); data comes from the pinned dataset; `--measure` picks evidence (no model), accuracy, claims,
@@ -89,7 +89,7 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
   began as one desktop app that installs everything; it is now a **self-hosted server** with **ICE's own web chat** on top. Any other chat app
   may connect, with memory but without ICE's own features. Open WebUI is not the interface (ruled out 2026-08-03). New repo (`ice-server`, renamed `ice` at [R5](#r5)), from
   v3's code, no experiments in it, opening with a pointer to this one. **No code before the maintainer has seen the plan of each stage.** Stage A's design: [specs/R3_server_design.md](specs/R3_server_design.md).
-    *State, 2026-12-22:* **steps 0 to 3 of the design are built and tested in `Deepnar/ice-server` (private).** One-line install into two containers, the `ice` command
+    *State, 2026-12-22:* **steps 0 to 3 of the design are built and tested in `Deepnar/ice-server`.** One-line install into two containers, the `ice` command
     (start, stop, doctor, logs, backup, restore, update), chats recognised without ICE's header, `/v1/models`, `/chats`, `/doctor`, memories kept with each
     answer, a bare test page. Tried on a clean set-up: installed in 8 minutes (three of four models already on disk), remembers across chats, survives a crash. 702 smoke tests pass, 1 skipped.
     *Found by trying it, and fixed:* the 52 database steps failed on an empty database (now one baseline); the memory budget fell from 37,931 to 1,500 tokens after a short
@@ -114,6 +114,10 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
     · "search deeper" ([F16](#f16)), pin a passage for the next message ([F6](#f6)), thumbs ([F9](#f9)). *Base (maintainer, 2026-12-22):* **T3 Code as a web app,
     with an ordinary chat added to it and Pi for the tools; a website, never a packaged desktop app.** A small trial comes first, to
     see how much of T3 Code has to change; it uses only the server's open addresses.
+    *Checked 2026-12-22:* T3 Code and Pi are both MIT-licensed. T3 Code already drives Pi (`packages/provider-pi`). Its trademark policy covers the name, logos and look of
+    the brand, not the code: ICE's app needs its own name, logo and colours, and may say in plain text that it is built on T3 Code.
+    *What is ICE's own in it (maintainer, 2026-12-22: use both as bases so little is written from nothing, and bring ICE's idea into it):* what each answer remembered, from which
+    chat and which date; facts with their source and what replaced them; correcting or forgetting one from where it is shown; choosing what a chat may remember.
   - **ICE's ways in (maintainer, 2026-12-22): ICE in the terminal, ICE as the web app, and MCP for coding tools.** Other chat apps are not a goal: what
     lets them connect stays, nobody maintains ICE for them. The terminal app is a full one, as good as Claude Code's or Codex's, and not written in
     Python; there is no simple stand-in called `ice chat`. *To try first:* Pi's own terminal library (TypeScript), since Pi already runs the
@@ -122,7 +126,7 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
     T3 Code, its spacing and layout kept, with some of its visual rough edges fixed. The bare page the server ships today is for testing only and goes.
   - **Stage C, after people use it.** Coding projects with their own memory · tools and web search ([F7](#f7)) · teams: roles, departments, audit. *Left out:* deep research ([F8](#f8)), a different product. *Parked:* several models on one answer ([F12](#f12)).
 - [ ] <a id="r5"></a>**R5 arXiv v2 of the paper — after the split, not before (maintainer, 2026-12-21)** — so every
-  **⚑ On the day v2 goes up: rename `Deepnar/ice-server` to `ice` and make it public** (not before: the name ends the redirect of v1's links; first repoint the
+  **⚑ On the day v2 goes up: rename `Deepnar/ice-server` to `ice`** (not before: the name ends the redirect of v1's links; first repoint the
   Hugging Face cards and release notes to `ice-research`).
   link in v2 points where things live once [R1](#r1) and at least the LSREP repo of [R2](#r2) exist (R3 need not be
   finished). In it: every "the code / the histories / the runs are in the repository" line checked against the
