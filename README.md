@@ -76,7 +76,7 @@ Vector search has dates. Intervals: bootstrap over question families.</sub>
 histories (by 1.8); every result, losses included, is in the paper's Table 1 and
 [`ALL_RESULTS.md`](experiments/final/results/ALL_RESULTS.md).
 
-- **Paper:** arXiv link to follow; [PDF and the v3 classifier](https://github.com/Deepnar/ice-research/releases/tag/rashomon-v1) in release `rashomon-v1`
+- **Paper:** [arXiv:2612.34986](https://arxiv.org/abs/2612.34986); [PDF and the v3 classifier](https://github.com/Deepnar/ice-research/releases/tag/rashomon-v1) in release `rashomon-v1`
 - **Evaluated system:** git tag `v3-z3-freeze`
 - **Every number in the paper:** [`ALL_RESULTS.md`](experiments/final/results/ALL_RESULTS.md), generated from the run files
 - **On Hugging Face** ([collection](https://huggingface.co/collections/Deepnar/rashomon-recall-ice-v3-6b294cbd63ed64dff03b193d)):
@@ -156,10 +156,13 @@ histories are rebuilt from WildChat by
 
 ```bibtex
 @misc{sonar2026rashomon,
-  author = {Sonar, Deepesh},
-  title  = {Rashomon Recall: What Makes a Memory System Win, Architecture or Benchmark?},
-  year   = {2026},
-  url    = {https://github.com/Deepnar/ice-research}
+  author        = {Sonar, Deepesh},
+  title         = {Rashomon Recall: What Makes a Memory System Win, Architecture or Benchmark?},
+  year          = {2026},
+  eprint        = {2612.34986},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2612.34986}
 }
 
 @misc{sonar2026lsrep,

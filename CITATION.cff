@@ -69,4 +69,8 @@ references:
       Rashomon Recall: What Makes a Memory System Win, Architecture or
       Benchmark?
     year: 2026
-    url: "https://github.com/Deepnar/ice-research/releases/tag/rashomon-v1"
+    identifiers:
+      - type: other
+        value: "arXiv:2612.34986"
+        description: "The arXiv preprint of the paper."
+    url: "https://arxiv.org/abs/2612.34986"
