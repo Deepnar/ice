@@ -19,8 +19,8 @@ This releases the retained original classifier checkpoint selected by frozen
 It is **not the current ICE v3 classifier**. The `v3` in the historical
 checkpoint filename denotes a classifier training generation, not ICE's system version.
 
-- Repository: [Deepnar/ice](https://github.com/Deepnar/ice).
-- Evaluated source tag: [`v2-paper-eval`](https://github.com/Deepnar/ice/tree/v2-paper-eval).
+- Repository: [Deepnar/ice-research](https://github.com/Deepnar/ice-research).
+- Evaluated source tag: [`v2-paper-eval`](https://github.com/Deepnar/ice-research/tree/v2-paper-eval).
 - Evaluated commit: `0521df9171b4a7d69f82d12d70497138c77b2678`.
 - Original path: `models/classifier/ice_classifier_v3_qwen_ft3.pt`.
 - Original file size: 212,827 bytes; bare PyTorch state dict.

@@ -53,23 +53,20 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
   announced, and the [R6](#r6) website once it is live; the split PDFs (`build.sh single-split`) are re-cut from arXiv's PDF so they carry
   its stamp, then re-attached to the release. *Example:* the README's "arXiv link to follow" becomes the abs link.
   Nothing else; the paper's own text changes only in [R5](#r5).
-- [ ] <a id="r1"></a>**R1 Repository layout — three repos, decided before either is built** — this repo becomes
-  the frozen research record (v1, v2 at `v2-paper-eval`, v3 at `v3-z3-freeze`, every experiment); LSREP gets a
-  repo of its own; ICE-the-app gets a repo of its own. *Example:* a visitor who wants to test their memory system
-  lands on the LSREP repo and never sees ICE's experiments. **Open, the maintainer's call:** the names (LSREP's is
-  `lsrep`; **this repo was renamed `ice-research` on 2026-12-22**, so the app can be `ice`; every old address redirects
-  until a new repo, even a private one, takes the name: the app is `ice-server` until [R5](#r5)), and whether each new repo starts with
-  a fresh history or carries the moved files' history. **The maintainer leans to carrying it (2026-12-21)**, so the
-  six months of work stay visible in each new repo: `git filter-repo` on a COPY of this repo keeps only the moved
-  paths (renamed into the new layout) and is pushed as the new repo; this repo is never rewritten. **Check first, then
-  split:** every past version of every file to be moved is scanned for private text, keys and corpus content
-  before anything is pushed, and the new repo is checked as cloned (`check_history_clean.sh --clone`), tags included.
-  If the scan is not clean, that path starts fresh with a commit naming its source here. *Also decided here:* the
-  name clash. The papers print `github.com/Deepnar/ice`; if the app takes `ice` after this repo is renamed, GitHub's
-  redirect stops and paper readers land on the app, so the app's README must open with a pointer to the research
-  repo. `experiments/paper2/` and `paper3/` are the never-posted drafts the single paper's appendix is assembled from
-  (`scripts/oneoff/assemble_single_appendix.py`, `generate_numbers.py` writes into all three): make
-  `paper_single/` stand alone first, then remove the two from `main` (history and a tag keep them).
+- [x] <a id="r1"></a>**R1 Three repositories** (done 2026-12-22) — *why:* someone who wants to test their memory, or to use ICE, should not have to walk through the
+  experiments; and the code the papers measured must stay as it was measured.
+
+  | Repo | What it holds | History | About link |
+  |---|---|---|---|
+  | [`ice-research`](https://github.com/Deepnar/ice-research) (was `ice`) | papers, experiments, ICE v1–v3 as evaluated, this roadmap for all three. `src/` frozen | all of it, never rewritten | the paper, arXiv 2612.34986 |
+  | [`lsrep`](https://github.com/Deepnar/lsrep) | the test as a package | 179 commits of the moved files, carried by `git filter-repo` on a copy | its data on Hugging Face |
+  | `ice-server` (private) | ICE as people install it: every change to ICE is made here | 484 commits, the same way | none until it is public |
+
+  Checked before each push: every past version of every moved file, against the private histories, keys, emails and masked names. *When arXiv v2 goes up:*
+  `ice-server` becomes `ice` and public ([R5](#r5)); not before, because v1 prints `github.com/Deepnar/ice` and any repo taking the name ends the redirect.
+  *Left:* `experiments/paper2/` and `paper3/` are the never-posted drafts the single paper's appendix is assembled from
+  (`scripts/oneoff/assemble_single_appendix.py`; `generate_numbers.py` writes into all three): make `paper_single/` stand alone, then remove the two from
+  `main` (history and a tag keep them).
 - [ ] <a id="r2"></a>**R2 LSREP as its own installable package** — the runner, replay and checkpoints, answer keys,
   grader and scoring, moved out of `experiments/z2`, `experiments/final`, `experiments/synth` and `scripts/z1`;
   one command runs LSREP on any memory system through a small plug-in interface; data read from the Hugging Face

@@ -19,8 +19,8 @@ This releases the retained original MicroNER checkpoint loaded by frozen
 **ICE v2**, evaluated in the [LSREP paper](https://arxiv.org/abs/2609.16730).
 It is **not a release of current ICE v3 research models**.
 
-- Repository: [Deepnar/ice](https://github.com/Deepnar/ice).
-- Evaluated tag: [`v2-paper-eval`](https://github.com/Deepnar/ice/tree/v2-paper-eval).
+- Repository: [Deepnar/ice-research](https://github.com/Deepnar/ice-research).
+- Evaluated tag: [`v2-paper-eval`](https://github.com/Deepnar/ice-research/tree/v2-paper-eval).
 - Evaluated commit: `0521df9171b4a7d69f82d12d70497138c77b2678`.
 - Original path: `models/ner/ner_model.pt`.
 - Original file size: 234,093 bytes; bare PyTorch state dict.

@@ -36,6 +36,18 @@ post-flight evaluator); otherwise the background model summarises it.
 Why it exists, what it is *not*, and the design principles: [docs/VISION.md](docs/VISION.md).
 Experiment results live in `experiments/*/results*/` as `.md` summaries.
 
+### ⚑ THREE REPOS (split 2026-12-22) — know which one a change belongs in
+
+| Repo, folder | Holds | Work there |
+|---|---|---|
+| **`ice-research`**, `~/Programs/ice` (this one) | the papers, every experiment, ICE v1–v3 as evaluated, the roadmap for all three | papers, results, records. `src/` is frozen as measured |
+| **`lsrep`**, `~/Programs/lsrep` | the test as a package anyone can run on their own memory | the test itself |
+| **`ice-server`**, `~/Programs/ice-server` (private) | ICE people install: server now, chat and terminal apps later | **every change to ICE from here on** |
+
+Why: a visitor who wants the test, or the product, should not meet the experiments; and the evaluated code must stay as it was measured.
+`ice-server` is renamed `ice` when arXiv v2 is up, not before: v1 prints `github.com/Deepnar/ice`, and any repo taking that name ends
+the redirect. Detail and state: ROADMAP R1–R3 and [docs/specs/R3_server_design.md](docs/specs/R3_server_design.md).
+
 ### ⚑ WHICH VERSION YOU ARE WORKING ON — say it, every time
 
 | | what it is |
@@ -250,7 +262,7 @@ branches on a session's own initiative; an authorised branch and its worktree ar
 ROADMAP's CURRENT POSITION. The experiment-phase push freeze was **lifted by the
 maintainer on 2026-12-21** (experiments finished): push `main` normally.
 
-**⚑ THE REPO IS PUBLIC** (`origin` → `github.com/Deepnar/ice`) — **every push is
+**⚑ THE REPO IS PUBLIC** (`origin` → `github.com/Deepnar/ice-research`) — **every push is
 a publication.** Pushing during normal development is pre-authorized. The commit
 format and granularity rule, the experiment-phase push freeze, the
 never-commit-personal-content rules, the USER-GATED private-detail gate, history
@@ -278,11 +290,8 @@ nothing (2026-11-25). In any command meant to be pasted, write `command grep` /
 `command cat` / `command ls`. The agent's own Bash tool is not affected.
 
 ```bash
-./ice          # start everything: docker postgres, uvicorn proxy; tails logs
-./stop_ice     # stop all services
-./setup.sh     # first-time install (Arch/CachyOS): pacman deps, pyenv, uv sync, docker up, alembic upgrade, model pull
-
-# Individual services (what ./ice runs under the hood)
+# To install and run ICE, use the `ice-server` repo. Here, start it from source (a new, empty database: README, "Running
+# the evaluated ICE from source" — the migrations fail on an empty one).
 docker compose -f docker/docker-compose.yml up -d
 uv run uvicorn src.api.main:app --host 0.0.0.0 --port 8000
 
@@ -296,14 +305,6 @@ them with an in-process maintenance runtime that the proxy owns. Background
 model mode is `shared` by default (the same Ollama server, with the small
 background model `background_model_name`, default `gemma4:e4b`); `dedicated`
 starts a separate vLLM on :8002 and is a manual, power-user path.
-
-**⚠ Assume `./ice`, `./stop_ice` and `setup.sh` DO NOT WORK.** They are dev
-scaffolding with a decided fate (Track F end-state: one packaged app, plus the
-separate headless boot path for ICE-as-MCP that shipped with E7, `ice-mcp`), so
-they are unmaintained and are not kept in step with the code. **Never debug
-them, never build on them, and never conclude anything from one of them
-failing** — bring the stack up with the individual commands above instead. Fix
-one only if the user asks. Logs go to `logs/{proxy,vllm_bg}.log`.
 
 ### Tests
 

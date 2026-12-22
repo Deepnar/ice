@@ -5,7 +5,7 @@ description: ICE's git rules — commit message format and granularity, the publ
 
 # ICE — git, commits, and the public repo
 
-**⚑ THE REPO IS PUBLIC** (`origin` → `github.com/Deepnar/ice`) and has been for a
+**⚑ THE REPO IS PUBLIC** (`origin` → `github.com/Deepnar/ice-research`) and has been for a
 while. It is not a private backup: **every push is a publication.** Pushing
 during normal development is pre-authorized — push at natural points without
 asking — but write every commit, message and file knowing it is read as soon as
