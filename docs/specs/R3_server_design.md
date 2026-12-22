@@ -1,6 +1,6 @@
 # The ICE server: design for the first version (R3, stage A)
 
-**Status: a design for the maintainer to read, 2026-12-22. Nothing here is built, and no code starts before a yes.** What exists today is
+**Status: agreed with the maintainer, 2026-12-22 (section 9). Nothing here is built yet.** What exists today is
 described in [ICE_Architecture.md](../ICE_Architecture.md); lines marked *new* do not exist yet.
 
 **The goal, in one sentence:** someone who is not the author installs ICE with one line, connects a chat, and it remembers them the
@@ -48,6 +48,43 @@ The big model stays outside, so people keep the one they have.
 **Knowing which chat a message belongs to.** Today ICE reads its own header, `X-ICE-Conversation-ID`. No other app sends it, so each
 message opens a new conversation and memory never builds up. *New:* without the header, ICE recognises a chat by its opening messages, which
 every app sends again each time. An app's own small requests, such as "write a title for this chat", are answered but never stored.
+
+An app also gets surprises today: ICE mixes its own status messages (what it classified, what it retrieved) into every answer's stream, which only ICE's
+own app will understand. *New:* they are sent only to an app that asks for them.
+
+### Talking to it before ICE's chat app exists
+
+The one-line install ends with something to type into, so nobody is left with a server and no way to use it:
+
+- **A plain chat page**, served by ICE itself at `http://localhost:8000`: a list of chats, one box to type in, and under each answer the memories it used.
+  It is small on purpose. ICE's chat app takes its place at the same address in stage B.
+- **`ice chat`** in the terminal, for a quick question.
+- **Any other chat app:** give it the address `http://localhost:8000/v1`.
+
+**The rule that lets any front end be attached:** the page uses only addresses that any app can use, and so will ICE's chat app. If the page needs
+something, the server gets an address for it. Nothing is wired in behind the scenes.
+
+### What the chat app will need, and what the server has
+
+| For the app | The server today | Stage A adds |
+|---|---|---|
+| send, stream, fall back when a model fails | yes | stop an answer half way |
+| list, open, rename and search chats | **no** | yes |
+| see which memories an answer used, and where from | partly: counts and legs in the stream | the memories themselves, saved with the answer |
+| what a chat may read; incognito | yes | – |
+| memory notes at three levels | yes | – |
+| facts: look, correct, delete, see how they changed | only through the coding tools' door (MCP) | the same for apps |
+| what ICE decided by itself, and undo | yes | also refuse |
+| documents, on and off per chat | yes | upload from the app, not only a path on the server |
+| import from ChatGPT, Claude, DeepSeek | yes, from a path | upload from the app |
+| delete a chat for good, with a preview | yes | – |
+| bookmarks, `/remember`, `/forget`, `/search` | yes | – |
+| models: list, change, refresh | yes | online models with a key |
+| projects and their decisions | only through MCP | the same for apps |
+| settings | **no**: a file on the server | read and change the ones that are safe to change |
+| backup and export | scripts only | yes |
+| edit a message and branch from it | the table has room for it, nothing uses it | with the app, stage B |
+| thumbs up and down; "search deeper"; pin a passage | **no** | with the app, stage B |
 
 ## 3. What happens to one message
 
@@ -102,14 +139,21 @@ filter shows a person someone else's memory. Separate databases cannot leak that
 | 0 | Measure ICE without a graphics card, on a normal laptop's processor | we know how long one message takes and can say who can use it |
 | 1 | New repo `ice`: v3's code and its history, checked first, with only the packages it needs | the same tests pass as here |
 | 2 | Two containers, the installer, `ice doctor` | a clean machine goes from nothing to an answer |
-| 3 | `/v1/models` and recognising chats | two different chat apps keep their memory across a restart |
+| 3 | `/v1/models`, recognising chats, the plain chat page and `ice chat` | the page and one other chat app keep their memory across a restart |
+| 3b | The addresses the chat app will need (table in section 2) | each has a test, and the page uses no other door |
 | 4 | LSREP's three calls, and a run of `lite` | ICE scores as it did in the paper, within the noise |
 | 5 | Fetch memory only when needed | fewer false fetches, and no drop in LSREP's score |
 | 6 | Someone else installs it, without help | they come back the next day and it remembers |
 
-## 8. For the maintainer to decide
+## 8. Left for later, on purpose
 
-1. **One database per person**, as proposed in section 6?
-2. **Without a graphics card and without an online model**, may ICE write facts more slowly in the background, or say the computer is not enough?
-3. **The name `ice` for the new repo.** Creating it ends the redirect from the old address, so the papers' links would then open the app. The app's
-   first line would point to the research. Go ahead at step 1, or wait for arXiv v2, which prints the new address?
+ICE's full chat app and branching (stage B) · several people on one server (its own design, on section 6's proposal) · coding projects, web search,
+teams (stage C).
+
+## 9. Decided by the maintainer, 2026-12-22
+
+1. **One database per person**, as in section 6.
+2. **No graphics card and no online model:** ICE runs, more slowly, and says so.
+3. **The repo `ice` is made private now** and turns public around arXiv v2, which prints the research repo's new address. Until then the old links keep
+   working. Its first lines point paper readers to `ice-research`.
+4. **Every feature stays.** The first version is small in what it adds, not in what it keeps: whatever v3 can do is still there and reachable by an app.
