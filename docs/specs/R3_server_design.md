@@ -58,8 +58,8 @@ The one-line install ends with something to type into, so nobody is left with a 
 
 - **A plain chat page**, served by ICE itself at `http://localhost:8000`: a list of chats, one box to type in, and under each answer the memories it used.
   It is small on purpose. ICE's chat app takes its place at the same address in stage B.
-- **`ice chat`** in the terminal, for a quick question.
-- **Any other chat app:** give it the address `http://localhost:8000/v1`.
+- **ICE in the terminal** comes later as an app of its own, as good as Claude Code's (roadmap R3); there is no stand-in until then.
+- **Any other chat app** can be given the address `http://localhost:8000/v1`, but ICE is not maintained for them.
 
 **The rule that lets any front end be attached:** the page uses only addresses that any app can use, and so will ICE's chat app. If the page needs
 something, the server gets an address for it. Nothing is wired in behind the scenes.
@@ -139,7 +139,7 @@ filter shows a person someone else's memory. Separate databases cannot leak that
 | 0 | Measure ICE without a graphics card, on a normal laptop's processor | we know how long one message takes and can say who can use it |
 | 1 | New repo `ice`: v3's code and its history, checked first, with only the packages it needs | the same tests pass as here |
 | 2 | Two containers, the installer, `ice doctor` | a clean machine goes from nothing to an answer |
-| 3 | `/v1/models`, recognising chats, the plain chat page and `ice chat` | the page and one other chat app keep their memory across a restart |
+| 3 | `/v1/models`, recognising chats, the plain chat page | the page and one other chat app keep their memory across a restart |
 | 3b | The addresses the chat app will need (table in section 2) | each has a test, and the page uses no other door |
 | 4 | LSREP's three calls, and a run of `lite` | ICE scores as it did in the paper, within the noise |
 | 5 | Fetch memory only when needed | fewer false fetches, and no drop in LSREP's score |

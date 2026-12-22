@@ -108,6 +108,10 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
     · "search deeper" ([F16](#f16)), pin a passage for the next message ([F6](#f6)), thumbs ([F9](#f9)). *Base (maintainer, 2026-12-22):* **T3 Code as a web app,
     with an ordinary chat added to it and Pi for the tools; a website, never a packaged desktop app.** A small trial comes first, to
     see how much of T3 Code has to change; it uses only the server's open addresses.
+  - **ICE's ways in (maintainer, 2026-12-22): ICE in the terminal, ICE as the web app, and MCP for coding tools.** Other chat apps are not a goal: what
+    lets them connect stays, nobody maintains ICE for them. The terminal app is a full one, as good as Claude Code's or Codex's, and not written in
+    Python; there is no simple stand-in called `ice chat`. *To try first:* Pi's own terminal library (TypeScript), since Pi already runs the
+    web app's tools, so both share their code. It uses only the server's open addresses, like the web app.
   - **Stage C, after people use it.** Coding projects with their own memory · tools and web search ([F7](#f7)) · teams: roles, departments, audit. *Left out:* deep research ([F8](#f8)), a different product. *Parked:* several models on one answer ([F12](#f12)).
 - [ ] <a id="r5"></a>**R5 arXiv v2 of the paper — after the split, not before (maintainer, 2026-12-21)** — so every
   **⚑ On the day v2 goes up: rename `Deepnar/ice-server` to `ice` and make it public** (not before: the name ends the redirect of v1's links; first repoint the
