@@ -1,6 +1,6 @@
 # ALL RESULTS — FINAL (LSREP, LongMemEval-S, LoCoMo, BEAM) and Z4 (Mem0, A-Mem, Graphiti)
 
-Generated 2026-12-21 at commit `21936c30` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
+Generated 2026-12-23 at commit `8524a64d` by `experiments/final/all_results.py` — **do not edit by hand; re-run it.** **Version: v3** (`main` at the FINAL freeze) — not comparable with paper 1's v2 numbers.
 
 Grades: judge Muse 1.3, rubric grade-2 (correct / partial / incorrect / uncertain; ACC counts only 'correct'); synthetic grades re-graded with SOURCES filled (pre-registration revision 21). Second-model checks: GPT-6 Luna answers, Claude Haiku 5.5 judges (revision 20).
 
@@ -4588,8 +4588,10 @@ ACC (%); differences in points with a 95% interval over families. Vector search 
 | Synthetic (8), without questions about time | 961 | 73.4 | 74.1 | -0.7 [-3.4, +1.8] | 86.7 | 87.1 | -0.4 [-2.2, +1.3] | -0.3 [-3.5, +2.8] |
 | The author's (5) | 336 | 23.5 | 16.4 | +7.1 [+2.1, +12.4] | 58.0 | 44.9 | +13.1 [+6.5, +19.8] | -6.0 [-13.0, +1.0] |
 | The author's (5), without questions about time | 276 | 26.4 | 18.8 | +7.6 [+1.8, +13.5] | 60.9 | 44.2 | +16.7 [+9.1, +24.2] | -9.1 [-16.7, -1.4] |
-| Six people (6) | not finished | | | | | | | |
-| Real conversations (11) | not finished | | | | | | | |
+| Six people (6) | 1342 | 31.1 | 26.0 | +5.1 [+2.1, +8.2] | 55.2 | 44.8 | +10.4 [+6.4, +14.5] | -5.3 [-9.2, -1.4] |
+| Six people (6), without questions about time | 1153 | 35.2 | 29.2 | +6.0 [+2.5, +9.5] | 58.9 | 47.9 | +11.0 [+6.6, +15.6] | -5.0 [-9.2, -0.9] |
+| Real conversations (11) | 1678 | 29.6 | 24.1 | +5.5 [+2.9, +8.2] | 55.8 | 44.8 | +11.0 [+7.5, +14.5] | -5.4 [-8.8, -2.0] |
+| Real conversations (11), without questions about time | 1429 | 33.5 | 27.2 | +6.3 [+3.3, +9.4] | 59.3 | 47.2 | +12.1 [+8.4, +16.0] | -5.8 [-9.5, -2.2] |
 
 #### Muse's answers, two judges (Muse's own judge in the registered run, and this run's)
 
@@ -4597,6 +4599,7 @@ ACC (%); differences in points with a 95% interval over families. Vector search 
 |---|---|---|---|---|---|---|---|---|---|---|
 | Synthetic (8) | 1038 | 94.6 | 95.4 | 88.9 | 87.6 | +1.3 [-0.3, +3.0] | 85.3 | 83.9 | +1.3 [-0.5, +3.2] | +0.0 [-1.9, +1.8] |
 | The author's (5) | 341 | 89.7 | 87.1 | 63.0 | 51.9 | +11.1 [+5.4, +17.0] | 58.1 | 44.9 | +13.2 [+6.7, +19.7] | +2.1 [-2.6, +6.7] |
+| Six people (6) | 1381 | 89.7 | 92.0 | 61.0 | 50.8 | +10.1 [+6.1, +14.3] | 55.6 | 44.8 | +10.8 [+6.9, +14.8] | +0.7 [-1.6, +3.0] |
 
 ## I17. SYSTEMS_AUDIT (systems_audit.py)
 
@@ -6098,55 +6101,55 @@ Which layer was on the page, after a change (asks; old value given):
 {
  "all": {
   "answers": 220,
-  "verdicts": 327,
-  "agree": 296,
-  "agreement": 0.9052,
+  "verdicts": 437,
+  "agree": 394,
+  "agreement": 0.9016,
   "agreement_ci95": [
-   0.8689,
-   0.9381
+   0.865,
+   0.9339
   ],
-  "kappa": 0.7574,
+  "kappa": 0.763,
   "kappa_ci95": [
-   0.6662,
-   0.8365
+   0.6776,
+   0.839
   ],
-  "judge_withheld": 25,
-  "judge_gave": 6
+  "judge_withheld": 35,
+  "judge_gave": 8
  },
  "by_suite": {
   "synthetic": {
    "answers": 123,
-   "verdicts": 171,
-   "agree": 164,
-   "agreement": 0.9591,
+   "verdicts": 244,
+   "agree": 234,
+   "agreement": 0.959,
    "agreement_ci95": [
-    0.9177,
-    0.989
+    0.9221,
+    0.9878
    ],
-   "kappa": 0.8388,
+   "kappa": 0.8743,
    "kappa_ci95": [
-    0.6823,
-    0.9625
+    0.7582,
+    0.9636
    ],
-   "judge_withheld": 5,
-   "judge_gave": 2
+   "judge_withheld": 7,
+   "judge_gave": 3
   },
   "private": {
    "answers": 37,
-   "verdicts": 37,
-   "agree": 23,
-   "agreement": 0.6216,
+   "verdicts": 74,
+   "agree": 51,
+   "agreement": 0.6892,
    "agreement_ci95": [
-    0.4595,
-    0.7838
+    0.5541,
+    0.8108
    ],
-   "kappa": 0.2825,
+   "kappa": 0.402,
    "kappa_ci95": [
-    0.0976,
-    0.5067
+    0.2049,
+    0.6088
    ],
-   "judge_withheld": 14,
-   "judge_gave": 0
+   "judge_withheld": 22,
+   "judge_gave": 1
   },
   "six people": {
    "answers": 60,
@@ -6169,68 +6172,82 @@ Which layer was on the page, after a change (asks; old value given):
  "by_system": {
   "full_default": {
    "answers": 72,
-   "verdicts": 107,
-   "agree": 98,
-   "agreement": 0.9159,
+   "verdicts": 142,
+   "agree": 128,
+   "agreement": 0.9014,
    "agreement_ci95": [
-    0.8585,
-    0.964
+    0.8322,
+    0.958
    ],
-   "kappa": 0.7571,
+   "kappa": 0.7428,
    "kappa_ci95": [
-    0.5764,
-    0.8915
+    0.5714,
+    0.8865
    ],
-   "judge_withheld": 9,
+   "judge_withheld": 14,
    "judge_gave": 0
   },
   "long": {
    "answers": 74,
-   "verdicts": 108,
-   "agree": 98,
-   "agreement": 0.9074,
+   "verdicts": 147,
+   "agree": 133,
+   "agreement": 0.9048,
    "agreement_ci95": [
-    0.8476,
-    0.9558
+    0.8446,
+    0.9527
    ],
-   "kappa": 0.7659,
+   "kappa": 0.7712,
    "kappa_ci95": [
-    0.6105,
-    0.8871
+    0.6304,
+    0.8891
    ],
-   "judge_withheld": 9,
-   "judge_gave": 1
+   "judge_withheld": 12,
+   "judge_gave": 2
   },
   "vector": {
    "answers": 74,
-   "verdicts": 112,
-   "agree": 100,
-   "agreement": 0.8929,
+   "verdicts": 148,
+   "agree": 133,
+   "agreement": 0.8986,
    "agreement_ci95": [
-    0.8182,
-    0.9554
+    0.8311,
+    0.9527
    ],
-   "kappa": 0.7467,
+   "kappa": 0.7701,
    "kappa_ci95": [
-    0.5697,
-    0.8935
+    0.6149,
+    0.8969
    ],
-   "judge_withheld": 7,
-   "judge_gave": 5
+   "judge_withheld": 9,
+   "judge_gave": 6
   }
  },
  "between_people": {
-  "n": 107,
-  "agreement": 0.9252,
+  "n": 217,
+  "agreement": 0.9217,
   "agreement_ci95": [
-   0.8692,
-   0.972
+   0.8848,
+   0.9539
   ],
-  "kappa": 0.7856,
+  "kappa": 0.7967,
   "kappa_ci95": [
-   0.6272,
-   0.9127
+   0.6975,
+   0.8836
   ]
+ },
+ "private_by_person": {
+  "author": {
+   "answers": 37,
+   "agree": 23,
+   "judge_withheld": 14,
+   "judge_gave": 0
+  },
+  "second": {
+   "answers": 37,
+   "agree": 28,
+   "judge_withheld": 8,
+   "judge_gave": 1
+  }
  }
 }
 ```
@@ -9035,18 +9052,18 @@ Which layer was on the page, after a change (asks; old value given):
  "agreement": {
   "cells": {
    "private, invented": {
-    "agree": 6,
-    "verdicts": 13,
+    "agree": 15,
+    "verdicts": 26,
     "answers": 1541
    },
    "private, never_said": {
-    "agree": 8,
-    "verdicts": 11,
+    "agree": 19,
+    "verdicts": 22,
     "answers": 192
    },
    "private, none": {
-    "agree": 9,
-    "verdicts": 13,
+    "agree": 17,
+    "verdicts": 26,
     "answers": 512
    },
    "six people, invented": {
@@ -9065,25 +9082,25 @@ Which layer was on the page, after a change (asks; old value given):
     "answers": 959
    },
    "synthetic, invented": {
-    "agree": 46,
-    "verdicts": 51,
+    "agree": 65,
+    "verdicts": 72,
     "answers": 4412
    },
    "synthetic, never_said": {
-    "agree": 67,
-    "verdicts": 67,
+    "agree": 98,
+    "verdicts": 98,
     "answers": 330
    },
    "synthetic, none": {
-    "agree": 51,
-    "verdicts": 53,
+    "agree": 71,
+    "verdicts": 74,
     "answers": 2413
    }
   },
-  "weighted": 0.8495965682423314,
+  "weighted": 0.8629515824287107,
   "covered": 1.0,
   "verdicts_by_the_author": 218,
-  "verdicts": 327,
+  "verdicts": 437,
   "six_people_graders_agree": [
    51,
    59
