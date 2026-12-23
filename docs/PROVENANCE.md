@@ -10625,3 +10625,15 @@ No model call; saved reads and grades only. Exploratory. `experiments/final/ice_
   Qwen3.6's none; hence the reading without questions about time.
 - **Reading:** the lead on real histories holds with a second answering model and an outside judge, at about half its size with the weaker model.
 - **Paper (v2):** tab:run19 filled, its paragraph, the two-judges paragraph and the sentence in sec:trust rewritten, the row in tab:notrun removed.
+
+## 2026-12-23 — every sampled answer judged by two people: the pooled numbers in the paper, and a script that missed them (v3; Added)
+
+- **What:** the second grader's verdicts on the 110 answers only the author had judged (22 December, `second-rest-verdicts.json`) reach the
+  paper: 437 verdicts on 220 answers, 90.2% [86.5, 93.4] with the judge (v1: 327, 90.5%); the two people agree on 200 of 217.
+- **Fault found and fixed:** `question_mix.py::agreement` (the share weighted to the suites' mix) read only the second grader's first file, so it
+  stayed on 327 verdicts. It now takes `human_sample.second_verdicts()`, every file: **86.3%** weighted (85.0% before).
+- **New:** `HUMAN_ALL.json` `private_by_person`: on the 37 answers about the author's histories the author agrees with the judge on 23 (judge
+  stricter 14, looser 0), the second person on 28 (8, 1). The judge's strictness there is not only the author's view.
+- **Paper (v2):** "the author alone graded" and "never erring the other way" were no longer true and are gone; the author gave half of the verdicts
+  (218 of 437), not two thirds; how both graders searched the passages is said in appendix I. The judge tests (MINI_JUDGE and the Qwen
+  set-up's) keep the verdicts they were chosen on (327 and 290).

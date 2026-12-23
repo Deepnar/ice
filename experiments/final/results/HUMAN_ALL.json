@@ -134,5 +134,19 @@
    0.6975,
    0.8836
   ]
+ },
+ "private_by_person": {
+  "author": {
+   "answers": 37,
+   "agree": 23,
+   "judge_withheld": 14,
+   "judge_gave": 0
+  },
+  "second": {
+   "answers": 37,
+   "agree": 28,
+   "judge_withheld": 8,
+   "judge_gave": 1
+  }
  }
 }

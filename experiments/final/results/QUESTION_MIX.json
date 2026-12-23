@@ -113,18 +113,18 @@
  "agreement": {
   "cells": {
    "private, invented": {
-    "agree": 6,
-    "verdicts": 13,
+    "agree": 15,
+    "verdicts": 26,
     "answers": 1541
    },
    "private, never_said": {
-    "agree": 8,
-    "verdicts": 11,
+    "agree": 19,
+    "verdicts": 22,
     "answers": 192
    },
    "private, none": {
-    "agree": 9,
-    "verdicts": 13,
+    "agree": 17,
+    "verdicts": 26,
     "answers": 512
    },
    "six people, invented": {
@@ -143,25 +143,25 @@
     "answers": 959
    },
    "synthetic, invented": {
-    "agree": 46,
-    "verdicts": 51,
+    "agree": 65,
+    "verdicts": 72,
     "answers": 4412
    },
    "synthetic, never_said": {
-    "agree": 67,
-    "verdicts": 67,
+    "agree": 98,
+    "verdicts": 98,
     "answers": 330
    },
    "synthetic, none": {
-    "agree": 51,
-    "verdicts": 53,
+    "agree": 71,
+    "verdicts": 74,
     "answers": 2413
    }
   },
-  "weighted": 0.8495965682423314,
+  "weighted": 0.8629515824287107,
   "covered": 1.0,
   "verdicts_by_the_author": 218,
-  "verdicts": 327,
+  "verdicts": 437,
   "six_people_graders_agree": [
    51,
    59

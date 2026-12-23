@@ -578,8 +578,15 @@ def build_third():
     print(f"{len(public)} public + {len(private)} from the maintainer's histories → {out}")
 
 
+def against_judge(key, person):
+    """One person's verdicts on the author's histories beside the judge's, correct or not: answers, the same, judge stricter, judge looser."""
+    pairs = [((person.get(i) or {}).get("grade"), k["judge_grade"]) for i, k in key.items() if k["history"] not in SYNTHETIC_SET]
+    pairs = [(a == "correct", b == "correct") for a, b in pairs if a in GRADES]
+    return dict(answers=len(pairs), agree=sum(a == b for a, b in pairs), judge_withheld=sum(a > b for a, b in pairs), judge_gave=sum(b > a for a, b in pairs))
+
+
 def agree_all():
-    """Both rounds of the hand check together: FINAL's sample (the author on all of it, a second person on 50) and the six people's 60 (two people).
+    """Both rounds of the hand check together: FINAL's sample (the author and a second person) and the six people's 60 (two people).
     One pair is one person's verdict on one answer, correct or not, beside the judge's; intervals resample answers, each with all its verdicts."""
     load = lambda p: json.loads(p.read_text())
     correct = lambda g: "correct" if g == "correct" else "not correct"
@@ -614,7 +621,8 @@ def agree_all():
                     judge_withheld=sum(a == "correct" != b for a, b in ps), judge_gave=sum(b == "correct" != a for a, b in ps))
 
     res = dict(all=pooled(answers), by_suite={s: pooled([a for a in answers if a[0] == s]) for s in ("synthetic", "private", "six people")},
-               by_system={c: pooled([a for a in answers if a[1] == c]) for c in sorted({a[1] for a in answers})}, between_people=summarise(between))
+               by_system={c: pooled([a for a in answers if a[1] == c]) for c in sorted({a[1] for a in answers})}, between_people=summarise(between),
+               private_by_person={who: against_judge(rounds[0][0], rounds[0][1][n]) for n, who in enumerate(("author", "second"))})
     (Path(__file__).parent / "results" / "HUMAN_ALL.json").write_text(json.dumps(res, indent=1) + "\n")
     print(json.dumps(res, indent=1))
 

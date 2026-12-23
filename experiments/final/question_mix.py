@@ -158,8 +158,7 @@ def agreement(hs_all):
     """People against the judge, the answers weighted as they come in the suites: the sample was drawn in equal parts from never-said questions, answers
     with a flagged claim and answers without one (human_sample.stratum), and the first kind is rare and easy to judge."""
     load = lambda p: json.loads(p.read_text())
-    second = next(p for p in (H.SECOND / "verdicts.json", *sorted(H.SECOND.glob("*verdicts*.json"))) if p.exists())
-    rounds = [(load(H.OUT / "key.json"), [load(H.OUT / "verdicts.json"), load(second)]),
+    rounds = [(load(H.OUT / "key.json"), [load(H.OUT / "verdicts.json"), H.second_verdicts()]),
               (load(H.SIX_OUT / "key.json"), [H.read_six(H.SIX_OUT / f"grader-{n}-verdicts.json") for n in (1, 2)])]
     obs, _, _ = U.observations(hs_all)
     suite = lambda h: "six people" if h in U.REAL else "private" if h in U.PRIVATE else "synthetic"
