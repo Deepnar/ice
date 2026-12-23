@@ -103,13 +103,16 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
   - **⚑ THE ORDER FROM HERE (2026-12-23; cut into even pieces the same evening, after a check against both October product plans and the July design brief).** Top to bottom, one at a time; each is tested, documented and pushed before
     the next. Size is a guess from the pieces built that day: **S** under an hour, **M** a few hours, **L** a day or more. The background model stays local by default (maintainer).
 
+    **How each piece is done (maintainer, 2026-12-23).** Before building: how it works today, tried and not only read; what in it is hard-coded or bound to one way of writing or one kind of user; how other products do it, and what is
+    worth taking. Then it is made better, not only given an address. At the start and the end the maintainer is told in plain words how it works.
+
     **Part 1. What the apps need from the server**
 
     | | Piece | Size | Done when |
     |---|---|---|---|
     | 1.1 | Import chats from anywhere ([F10](#f10)): **done 2026-12-23** (its screen is 3.6) | M | a zip is searchable in minutes |
     | 1.2 | The graph for an app ([F3](#f3)): list, page, picture, note, rename, merge, undo: **done 2026-12-23** (its screen is 3.5; code stays with 4.4) | S | an app can draw it and correct it |
-    | 1.3 | Choosing what a chat may remember ([C6](#c6)): other chats, one `@` chat, a subject, nothing; what is left out | S | each choice changes what is recalled |
+    | 1.3 | Choosing what a chat may remember ([C6](#c6)): other chats, one `@` chat, a subject, nothing; what is left out: **done 2026-12-23** (its screen is 3.4) | M | each choice changes what is recalled |
     | 1.4 | Online models with a person's own key, and other local servers (LM Studio, llama.cpp, vLLM) ([F11](#f11)) | M | an online model answers; no log, export or backup holds the key; the person is told that text leaves the computer |
     | 1.5 | One list of commands for every app ([C11](#c11)); new: tasks, decisions, import, background work | S | the menu, the terminal and typed text use the same list |
     | 1.6 | Why each memory was used, "search deeper", thumbs ([F5](#f5), [F16](#f16), [F9](#f9)) | M | an answer can explain its memories and be asked to look again |
@@ -159,6 +162,7 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
     | 5.1 | Sign-in, a database for each person, safe use from another device | L | two people, and neither can see the other |
     | 5.2 | LSREP's three calls, a `lite` run | M | the score beside the paper's |
     | 5.3 | Old failing tests cleared; Windows tried; uninstall that asks about the memories | M | a clean run |
+    | 5.0 | The same check, once, over what was built before this rule: imports (1.1), the graph (1.2), memory for other agents, background hours, documents, notes and bookmarks | M | each has its three answers written down, and what was found is fixed |
     | 5.4 | Someone else installs it, then the first release | M | they come back the next day and it remembers |
 
     *Beside these, whenever the graphics card is free, one at a time and kept only if the score does not fall:* the standing list of preferences (step 3 below, being graded) · facts in the person's own words (step 4 below) · fading checked on written answers.

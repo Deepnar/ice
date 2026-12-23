@@ -1,6 +1,6 @@
 # Coding memory: what stays, what changes (R3, Coding tab)
 
-**Status: proposed 2026-12-23, waiting for the maintainer on section 5. Nothing here is built.** It takes the October product plan's chapter on project documents, checks it against
+**Status: decided 2026-12-23 (section 5). Nothing here is built.** It takes the October product plan's chapter on project documents, checks it against
 the code, and against how this repo itself is run.
 
 ## 1. What coding ICE does today
@@ -59,7 +59,11 @@ So ICE offers the habits and keeps the files itself: written from what happened,
 - Commit hooks only with consent; other hooks untouched.
 - **Kept only if it helps.** Before and after, same agent and model, on a set of tasks that depend on an earlier decision or trap, and some that depend on neither: finished correctly, tokens, time. The test is made before the feature.
 
-## 5. To decide
+## 5. Decided (maintainer, 2026-12-23)
 
-**Does ICE write files into a coder's repo?** Proposed: **no by default.** The database holds it and the app shows it. A setting writes a `.ice/` folder (now, decisions, traps, architecture) for people who want to read
-or commit it; ICE replaces only those files and never touches the project's own.
+- **It lives in ICE's database, and fills itself.** No files to keep.
+- **The coding agent writes in the repo; ICE remembers.** ICE writes there only when asked to turn what it knows into a document (architecture, progress), and shows it first.
+- **Something that looks like a trap is offered, not filed.** A small question where the person is working: add this as a trap, yes or no. No answer keeps nothing on the list; the exchange itself is remembered as always. The same for other
+  notes of this kind. Decisions and tasks go on as they do now.
+- **Agents are reached by MCP plus a short instruction or skill they already read.** To add to that: both depend on the model remembering to call. Where an agent has hooks (Claude Code, Codex, Pi, OpenCode), ICE's connection uses them, so the
+  memory arrives and the exchange is kept without the model deciding; MCP and the skill are for looking deeper, and for agents without hooks. Which agent has which hook is checked when 2.1 is built.
