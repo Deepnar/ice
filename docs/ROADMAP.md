@@ -237,8 +237,8 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
   workshop cut does that anyway.
   **More human verdicts (in, 2026-12-22):** the second grader judged the 110 answers only the author had judged, so every sampled
   answer has two people's verdicts: 437 on 220 answers, 90.2% [86.5, 93.4] agreement with the judge (327 and 90.5% in v1), the
-  two people 92.2% with each other; on the author's histories 68.9% (62.2% in v1). `HUMAN_ALL.json` holds it; the paper takes it with
-  the next `generate_numbers.py`. The text says how they worked: both searched the page for the answer's key words (the author by
+  two people 92.2% with each other; on the author's histories 68.9% (62.2% in v1). `HUMAN_ALL.json` holds it; IN THE PAPER since
+  2026-12-23 (PROVENANCE). The text says how they worked: both searched the page for the answer's key words (the author by
   hand, the second grader with a small script) and each chose every mark himself. A third person's file was not used: it copied the second grader's.
   Every number through `\R{key}`; `check_numbers.py` must pass. *Example:* "Code, synthetic suite and harness:
   github.com/Deepnar/ice" becomes the LSREP repo's link, with the Hugging Face collection beside it.

@@ -195,7 +195,7 @@ anything (\cref{sec:trust}). The judge sees the question, the answer, the key an
 \paragraph{Statistics.} Every interval is a 95\% bootstrap over question families (all asks of one question, resampled whole); differences
 are paired, tested with McNemar's exact test~\citep{mcnemar1947}, and called \emph{firm} when their interval excludes zero. Each table is
 marked \LReg\ pre-registered, \LSpec\ pre-specified (decided before its own data were seen) or \LExp\ exploratory. The author built ICE and
-LSREP, chose the six people and gave two thirds of the human verdicts. Every change to the plan after its freeze, dated, and every
+LSREP, chose the six people and gave half of the human verdicts. Every change to the plan after its freeze, dated, and every
 planned run not finished are listed (\cref{tab:revisions,tab:notrun}); the full protocol is in \cref{app:lsrepmain,app:lsrep}.
 
 \section{Who wins depends on the test}\label{sec:who}
@@ -393,11 +393,10 @@ not LSREP's mix of questions: they played no part in ICE's design and ICE leads 
 no grader, and on the public benchmarks vector search with dates is level or ahead. Whether ICE fits LSREP or LSREP measures what long
 real chats need, this study cannot tell apart. Without WORLD, a history read during development, ICE's lead on the author's other four is
 \R{nw-ownbudget-vectorgap-diff} points (\R{nw-ownbudget-vectorgap-ci}), no smaller (\cref{app:home}).
-\textbf{The judge, against people.} Two people gave \R{ha-all-verdicts} verdicts on \R{ha-all-answers} answers, blind; the author alone
-graded the \R{ha-priv-answers} from the author's histories.
-\R{ha-all-pct}\% agree with the judge ($\kappa$~\citep{cohen1960kappa} \R{ha-all-kappa}), \R{ha-vector-pct} to \R{ha-ice-pct}\% by system, and where it errs
+\textbf{The judge, against people.} Two people gave \R{ha-all-verdicts} verdicts on \R{ha-all-answers} answers, blind, both on the same ones.
+\R{ha-all-pct}\% agree with the judge ($\kappa$~\citep{cohen1960kappa} \R{ha-all-kappa}), \R{ha-vector-pct} to \R{ha-long-pct}\% by system, and where it errs
 on ICE it errs against it (stricter \R{ha-ice-withheld} times, looser \R{ha-ice-gave}). On the author's histories it is too strict
-(\R{ha-priv-pct}\%, $\kappa$ \R{ha-priv-kappa} on \R{ha-priv-answers}, never erring the other way), so those scores are conservative. Mem0, A-Mem and Zep report no check of their judge
+(\R{ha-priv-pct}\%, $\kappa$ \R{ha-priv-kappa} on \R{ha-priv-answers} answers; stricter \R{ha-priv-withheld} times, looser \R{ha-priv-gave}), so those scores are conservative. Mem0, A-Mem and Zep report no check of their judge
 against people. The Qwen set-up's judge was chosen on the same verdicts before it graded anything (\R{mj-glm-agree}\%, within the margin
 set in advance). \textbf{The local-model check}: with a second answering model on every history (Qwen3.6, on a laptop) and one outside judge for
 both, ICE still leads on the eleven real histories pooled, by about half as much as with Muse's answers (\R{s19-real-nt-q-diff},
@@ -430,7 +429,7 @@ paper's verdict; then use real conversations beside synthetic ones, ask again as
 judge against people.
 
 \section{Limitations}\label{sec:limits}
-The author built ICE and LSREP and gave two thirds of the human verdicts (\cref{sec:lsrep}); the second grader agreed with the
+The author built ICE and LSREP and gave half of the human verdicts (\cref{sec:lsrep}); the second grader agreed with the
 author on \R{ha-between-same} of \R{ha-between-n} answers, the judge's errors on ICE ran against it, and the flip of \cref{sec:verdicts} is
 counted with no answering model, judge or person. The six public histories were chosen by hand after the
 pre-registered results were opened, to test whether ICE's lead on the author's histories was the author's home field, by a rule

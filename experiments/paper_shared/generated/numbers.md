@@ -5138,6 +5138,14 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-21, commit 
 | `ha-long-pct` | 90.5 | HUMAN_ALL |
 | `ha-long-ci` | [84.5, 95.3] | HUMAN_ALL |
 | `ha-long-kappa` | 0.77 | HUMAN_ALL |
+| `ha-priv-author-answers` | 37 | HUMAN_ALL.private_by_person |
+| `ha-priv-author-agree` | 23 | HUMAN_ALL.private_by_person |
+| `ha-priv-author-withheld` | 14 | HUMAN_ALL.private_by_person |
+| `ha-priv-author-gave` | 0 | HUMAN_ALL.private_by_person |
+| `ha-priv-second-answers` | 37 | HUMAN_ALL.private_by_person |
+| `ha-priv-second-agree` | 28 | HUMAN_ALL.private_by_person |
+| `ha-priv-second-withheld` | 8 | HUMAN_ALL.private_by_person |
+| `ha-priv-second-gave` | 1 | HUMAN_ALL.private_by_person |
 | `ha-between-n` | 217 | HUMAN_ALL |
 | `ha-between-same` | 200 | HUMAN_ALL |
 | `su6-g1-ice` | 28.1 | SCA_UNION.six_own_labels |
@@ -6449,9 +6457,9 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-21, commit 
 | `tc-ice` | 24.9 | QUESTION_MIX.threads_and_counting |
 | `tc-vector` | 15.0 | QUESTION_MIX.threads_and_counting |
 | `tc-long` | 16.1 | QUESTION_MIX.threads_and_counting |
-| `ag-weighted` | 85.0 | QUESTION_MIX.agreement |
+| `ag-weighted` | 86.3 | QUESTION_MIX.agreement |
 | `ag-author` | 218 | QUESTION_MIX.agreement |
-| `ag-verdicts` | 327 | QUESTION_MIX.agreement |
+| `ag-verdicts` | 437 | QUESTION_MIX.agreement |
 | `ag-six-same` | 51 | QUESTION_MIX.agreement |
 | `ag-six-n` | 59 | QUESTION_MIX.agreement |
 | `ww-real-three-old` | 147 | WHY_WRONG |

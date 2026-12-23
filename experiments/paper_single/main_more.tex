@@ -131,7 +131,7 @@ Mem0's judge, F1 and BLEU-1, with GPT-4o-mini answering through Mem0's memory pr
 scoring. These are reported as each benchmark's papers report them, so that our numbers sit beside published ones.
 
 \paragraph{Who did what.} The author built ICE, wrote LSREP, chose the six people, reviewed the questions of the author's own histories
-and is one of the two people who checked the judge, giving two thirds of the human verdicts.
+and is one of the two people who checked the judge, giving half of the human verdicts.
 
 \paragraph{Readers and judges: two set-ups, never mixed.} In the \emph{Muse set-up}, on every history, Muse Spark 1.2 answers and Muse
 Spark 1.3 judges, both at temperature 0. They were reached at a low contributor price that ended on 16~Dec~2026, when the provider the study used
@@ -516,8 +516,9 @@ A-Mem and Zep report no check of their judge against people.
 \R{ha-long-pct}\% on long context's, and where it errs on ICE it errs against it: stricter than people \R{ha-ice-withheld} times, looser
 \R{ha-ice-gave} (\cref{tab:humanall}). It is \R{ha-syn-pct}\% on the synthetic histories and \R{ha-six-pct}\%
 on the six people, but \textbf{only \R{ha-priv-pct}\% on the \R{ha-priv-answers} answers about the author's histories ($\kappa$
-\R{ha-priv-kappa}), where the judge is too strict}: it withheld \emph{correct} from \R{ha-priv-withheld} that the author accepts and never
-erred the other way, so scores on the author's histories are conservative for every system.
+\R{ha-priv-kappa}), where the judge is too strict}: of the \R{ha-priv-verdicts} verdicts there, it withheld \emph{correct} in \R{ha-priv-withheld} where the person
+gave it, and gave it in \R{ha-priv-gave} where the person did not. The second person, who did not live those conversations, agrees with it more often than the author does
+(\R{ha-priv-second-agree} against \R{ha-priv-author-agree} of \R{ha-priv-author-answers}) and finds the same fault. Scores on the author's histories are therefore conservative for every system.
 
 \textbf{Other judges.} Claude Haiku 5.5 re-graded samples of the Muse set-up's answers and agreed with the judge on \R{haiku-muse-agree} to
 \R{crossjudge-agree}\% of them, with no sign that the judge favours its own family (\R{crossjudge-effect} points,

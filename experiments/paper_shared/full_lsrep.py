@@ -352,6 +352,9 @@ def numbers(n, j):
             n.pct(f"ha-{k}-pct", r["agreement"], "HUMAN_ALL")
             n.rate_interval(f"ha-{k}-ci", r["agreement_ci95"], "HUMAN_ALL")
             n.put(f"ha-{k}-kappa", f"{r['kappa']:.2f}", "HUMAN_ALL")
+        for who, r in h["private_by_person"].items():
+            for x, v in r.items():
+                n.int(f"ha-priv-{who}-{x.replace('judge_', '')}", v, "HUMAN_ALL.private_by_person")
         n.int("ha-between-n", h["between_people"]["n"], "HUMAN_ALL")
         n.int("ha-between-same", round(h["between_people"]["agreement"] * h["between_people"]["n"]), "HUMAN_ALL")
     if (RESULTS / "SCA_UNION.json").exists():
