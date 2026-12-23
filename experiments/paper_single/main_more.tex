@@ -534,25 +534,27 @@ every question for ICE and for vector search without dates, and one outside judg
 set-up's answers to the same questions (\cref{tab:run19}). Under Qwen3.6, ICE is level with vector search on the synthetic histories
 (\R{s19-syn-q-diff} points, \R{s19-syn-q-ci}) and ahead on the author's (\R{s19-priv-q-diff}, \R{s19-priv-q-ci}), on the six people
 (\R{s19-six-q-diff}, \R{s19-six-q-ci}) and on all eleven real histories (\R{s19-real-q-diff}, \R{s19-real-q-ci}). On the same questions
-answered by Muse Spark 1.2 the leads are \R{s19-syn-m-diff} and \R{s19-priv-m-diff}. The change between the two answering models is not
-firm on all questions (\R{s19-syn-chg} \R{s19-syn-chgci}; \R{s19-priv-chg} \R{s19-priv-chgci}); without the questions about time, where
-vector search here has no dates, ICE's lead on the author's histories is smaller under Qwen3.6 (\R{s19-priv-nt-chg} \R{s19-priv-nt-chgci})
-but still \R{s19-priv-nt-q-diff} (\R{s19-priv-nt-q-ci}). Muse's answers on the six people were not graded by this judge; the six people have both set-ups under their own judges
-(\cref{sec:six}).
+answered by Muse Spark 1.2 the leads are \R{s19-syn-m-diff}, \R{s19-priv-m-diff}, \R{s19-six-m-diff} and \R{s19-real-m-diff}. On the six
+people vector search showed Muse the dates and Qwen3.6 none, so the two answering models are compared without the questions about time, as
+fixed in advance. ICE's lead is then smaller with Qwen3.6, the weaker of the two: the change is \R{s19-priv-nt-chg} points on the author's histories
+(\R{s19-priv-nt-chgci}), \R{s19-six-nt-chg} on the six people (\R{s19-six-nt-chgci}) and \R{s19-real-nt-chg} on all eleven
+(\R{s19-real-nt-chgci}), where it is still \R{s19-real-nt-q-diff} (\R{s19-real-nt-q-ci}). On the synthetic histories the change is not firm
+(\R{s19-syn-nt-chg}, \R{s19-syn-nt-chgci}).
 
 \textbf{The same answers, two judges.} The run's judge was chosen by a test before it graded anything (\cref{app:grading}). On the Muse
-set-up's answers to the 13 older histories it agrees with that set-up's own judge, of the answering model's family, on
-\R{s19j-syn-agree-ice}\% of ICE's and \R{s19j-syn-agree-vec}\% of vector search's synthetic answers, and \R{s19j-priv-agree-ice}\% and
-\R{s19j-priv-agree-vec}\% on the author's. It is stricter with every system, and ICE's lead is no smaller under it: on the synthetic
+set-up's answers it agrees with that set-up's own judge, of the answering model's family, on
+\R{s19j-syn-agree-ice}\% of ICE's and \R{s19j-syn-agree-vec}\% of vector search's synthetic answers, \R{s19j-priv-agree-ice}\% and
+\R{s19j-priv-agree-vec}\% on the author's, and \R{s19j-six-agree-ice}\% and \R{s19j-six-agree-vec}\% on the six people. It is stricter with every system, and ICE's lead is no smaller under it: on the synthetic
 histories \R{s19j-syn-own-diff} points under the own judge and \R{s19j-syn-run-diff} under this one, on the author's
-\R{s19j-priv-own-diff} and \R{s19j-priv-run-diff} (change \R{s19j-priv-change-diff}, \R{s19j-priv-change-ci}). The judge of the answering
+\R{s19j-priv-own-diff} and \R{s19j-priv-run-diff} (change \R{s19j-priv-change-diff}, \R{s19j-priv-change-ci}), on the six people
+\R{s19j-six-own-diff} and \R{s19j-six-run-diff} (\R{s19j-six-change-diff}, \R{s19j-six-change-ci}). The judge of the answering
 model's own family does not favour ICE.
 
 \begin{table}[H]\centering\small
 \Fit{\input{generated/tables/run19_single.tex}}
 \caption{\LReg \textbf{A second answering model, one judge for both.} ACC (\%) as graded by GPT-5.6 Terra; differences in points with a
-95\% interval over question families. Vector search without dates. Where both models' grades are in, both on the same questions;
-\emph{Change}: Qwen3.6's difference minus Muse's. --: Muse's answers on the six people not graded by this judge.}\label{tab:run19}
+95\% interval over question families. Both models on the same questions; vector search without dates, except in Muse's answers on the six
+people. \emph{Change}: Qwen3.6's difference minus Muse's.}\label{tab:run19}
 \end{table}
 
 \textbf{A check that failed, and what it still tells.} We had registered a stricter score that also rejects invented details: a model looks

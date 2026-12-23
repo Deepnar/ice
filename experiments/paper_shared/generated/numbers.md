@@ -1865,26 +1865,50 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-21, commit 
 | `s19-priv-nt-m-ci` | [+9.1, +24.2] | SECOND_MODEL.results['qwen+muse']['priv-notime'].muse_gap.ci95 |
 | `s19-priv-nt-chg` | -9.1 | SECOND_MODEL.results['qwen+muse']['priv-notime'].change.points |
 | `s19-priv-nt-chgci` | [-16.7, -1.4] | SECOND_MODEL.results['qwen+muse']['priv-notime'].change.ci95 |
-| `s19-six-n` | 1,351 | SECOND_MODEL.results['qwen']['six'].questions |
-| `s19-six-q-ice` | 31.2 | SECOND_MODEL.results['qwen']['six'].acc['qwen-ice'] |
-| `s19-six-q-vec` | 25.9 | SECOND_MODEL.results['qwen']['six'].acc['qwen-vector'] |
-| `s19-six-q-diff` | +5.3 | SECOND_MODEL.results['qwen']['six'].qwen_gap.points |
-| `s19-six-q-ci` | [+2.3, +8.4] | SECOND_MODEL.results['qwen']['six'].qwen_gap.ci95 |
-| `s19-six-nt-n` | 1,161 | SECOND_MODEL.results['qwen']['six-notime'].questions |
-| `s19-six-nt-q-ice` | 35.2 | SECOND_MODEL.results['qwen']['six-notime'].acc['qwen-ice'] |
-| `s19-six-nt-q-vec` | 29.1 | SECOND_MODEL.results['qwen']['six-notime'].acc['qwen-vector'] |
-| `s19-six-nt-q-diff` | +6.1 | SECOND_MODEL.results['qwen']['six-notime'].qwen_gap.points |
-| `s19-six-nt-q-ci` | [+2.6, +9.7] | SECOND_MODEL.results['qwen']['six-notime'].qwen_gap.ci95 |
-| `s19-real-n` | 1,692 | SECOND_MODEL.results['qwen']['real'].questions |
-| `s19-real-q-ice` | 29.7 | SECOND_MODEL.results['qwen']['real'].acc['qwen-ice'] |
-| `s19-real-q-vec` | 23.9 | SECOND_MODEL.results['qwen']['real'].acc['qwen-vector'] |
-| `s19-real-q-diff` | +5.7 | SECOND_MODEL.results['qwen']['real'].qwen_gap.points |
-| `s19-real-q-ci` | [+3.1, +8.4] | SECOND_MODEL.results['qwen']['real'].qwen_gap.ci95 |
-| `s19-real-nt-n` | 1,441 | SECOND_MODEL.results['qwen']['real-notime'].questions |
-| `s19-real-nt-q-ice` | 33.5 | SECOND_MODEL.results['qwen']['real-notime'].acc['qwen-ice'] |
-| `s19-real-nt-q-vec` | 27.1 | SECOND_MODEL.results['qwen']['real-notime'].acc['qwen-vector'] |
-| `s19-real-nt-q-diff` | +6.5 | SECOND_MODEL.results['qwen']['real-notime'].qwen_gap.points |
-| `s19-real-nt-q-ci` | [+3.5, +9.6] | SECOND_MODEL.results['qwen']['real-notime'].qwen_gap.ci95 |
+| `s19-six-n` | 1,342 | SECOND_MODEL.results['qwen+muse']['six'].questions |
+| `s19-six-q-ice` | 31.1 | SECOND_MODEL.results['qwen+muse']['six'].acc['qwen-ice'] |
+| `s19-six-q-vec` | 26.0 | SECOND_MODEL.results['qwen+muse']['six'].acc['qwen-vector'] |
+| `s19-six-q-diff` | +5.1 | SECOND_MODEL.results['qwen+muse']['six'].qwen_gap.points |
+| `s19-six-q-ci` | [+2.1, +8.2] | SECOND_MODEL.results['qwen+muse']['six'].qwen_gap.ci95 |
+| `s19-six-m-ice` | 55.2 | SECOND_MODEL.results['qwen+muse']['six'].acc['muse-ice'] |
+| `s19-six-m-vec` | 44.8 | SECOND_MODEL.results['qwen+muse']['six'].acc['muse-vector'] |
+| `s19-six-m-diff` | +10.4 | SECOND_MODEL.results['qwen+muse']['six'].muse_gap.points |
+| `s19-six-m-ci` | [+6.4, +14.5] | SECOND_MODEL.results['qwen+muse']['six'].muse_gap.ci95 |
+| `s19-six-chg` | -5.3 | SECOND_MODEL.results['qwen+muse']['six'].change.points |
+| `s19-six-chgci` | [-9.2, -1.4] | SECOND_MODEL.results['qwen+muse']['six'].change.ci95 |
+| `s19-six-nt-n` | 1,153 | SECOND_MODEL.results['qwen+muse']['six-notime'].questions |
+| `s19-six-nt-q-ice` | 35.2 | SECOND_MODEL.results['qwen+muse']['six-notime'].acc['qwen-ice'] |
+| `s19-six-nt-q-vec` | 29.2 | SECOND_MODEL.results['qwen+muse']['six-notime'].acc['qwen-vector'] |
+| `s19-six-nt-q-diff` | +6.0 | SECOND_MODEL.results['qwen+muse']['six-notime'].qwen_gap.points |
+| `s19-six-nt-q-ci` | [+2.5, +9.5] | SECOND_MODEL.results['qwen+muse']['six-notime'].qwen_gap.ci95 |
+| `s19-six-nt-m-ice` | 58.9 | SECOND_MODEL.results['qwen+muse']['six-notime'].acc['muse-ice'] |
+| `s19-six-nt-m-vec` | 47.9 | SECOND_MODEL.results['qwen+muse']['six-notime'].acc['muse-vector'] |
+| `s19-six-nt-m-diff` | +11.0 | SECOND_MODEL.results['qwen+muse']['six-notime'].muse_gap.points |
+| `s19-six-nt-m-ci` | [+6.6, +15.6] | SECOND_MODEL.results['qwen+muse']['six-notime'].muse_gap.ci95 |
+| `s19-six-nt-chg` | -5.0 | SECOND_MODEL.results['qwen+muse']['six-notime'].change.points |
+| `s19-six-nt-chgci` | [-9.2, -0.9] | SECOND_MODEL.results['qwen+muse']['six-notime'].change.ci95 |
+| `s19-real-n` | 1,678 | SECOND_MODEL.results['qwen+muse']['real'].questions |
+| `s19-real-q-ice` | 29.6 | SECOND_MODEL.results['qwen+muse']['real'].acc['qwen-ice'] |
+| `s19-real-q-vec` | 24.1 | SECOND_MODEL.results['qwen+muse']['real'].acc['qwen-vector'] |
+| `s19-real-q-diff` | +5.5 | SECOND_MODEL.results['qwen+muse']['real'].qwen_gap.points |
+| `s19-real-q-ci` | [+2.9, +8.2] | SECOND_MODEL.results['qwen+muse']['real'].qwen_gap.ci95 |
+| `s19-real-m-ice` | 55.8 | SECOND_MODEL.results['qwen+muse']['real'].acc['muse-ice'] |
+| `s19-real-m-vec` | 44.8 | SECOND_MODEL.results['qwen+muse']['real'].acc['muse-vector'] |
+| `s19-real-m-diff` | +11.0 | SECOND_MODEL.results['qwen+muse']['real'].muse_gap.points |
+| `s19-real-m-ci` | [+7.5, +14.5] | SECOND_MODEL.results['qwen+muse']['real'].muse_gap.ci95 |
+| `s19-real-chg` | -5.4 | SECOND_MODEL.results['qwen+muse']['real'].change.points |
+| `s19-real-chgci` | [-8.8, -2.0] | SECOND_MODEL.results['qwen+muse']['real'].change.ci95 |
+| `s19-real-nt-n` | 1,429 | SECOND_MODEL.results['qwen+muse']['real-notime'].questions |
+| `s19-real-nt-q-ice` | 33.5 | SECOND_MODEL.results['qwen+muse']['real-notime'].acc['qwen-ice'] |
+| `s19-real-nt-q-vec` | 27.2 | SECOND_MODEL.results['qwen+muse']['real-notime'].acc['qwen-vector'] |
+| `s19-real-nt-q-diff` | +6.3 | SECOND_MODEL.results['qwen+muse']['real-notime'].qwen_gap.points |
+| `s19-real-nt-q-ci` | [+3.3, +9.4] | SECOND_MODEL.results['qwen+muse']['real-notime'].qwen_gap.ci95 |
+| `s19-real-nt-m-ice` | 59.3 | SECOND_MODEL.results['qwen+muse']['real-notime'].acc['muse-ice'] |
+| `s19-real-nt-m-vec` | 47.2 | SECOND_MODEL.results['qwen+muse']['real-notime'].acc['muse-vector'] |
+| `s19-real-nt-m-diff` | +12.1 | SECOND_MODEL.results['qwen+muse']['real-notime'].muse_gap.points |
+| `s19-real-nt-m-ci` | [+8.4, +16.0] | SECOND_MODEL.results['qwen+muse']['real-notime'].muse_gap.ci95 |
+| `s19-real-nt-chg` | -5.8 | SECOND_MODEL.results['qwen+muse']['real-notime'].change.points |
+| `s19-real-nt-chgci` | [-9.5, -2.2] | SECOND_MODEL.results['qwen+muse']['real-notime'].change.ci95 |
 | `s19j-syn-n` | 1,038 | SECOND_MODEL.two_judges.syn.questions |
 | `s19j-syn-agree-ice` | 94.6 | SECOND_MODEL.two_judges.syn.agreement['muse-ice'] |
 | `s19j-syn-own-ice` | 88.9 | SECOND_MODEL.two_judges.syn.acc['muse-ice|own'] |
@@ -1915,6 +1939,21 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-21, commit 
 | `s19j-priv-run-ci` | [+6.7, +19.7] | SECOND_MODEL.two_judges.priv.run_gap.ci95 |
 | `s19j-priv-change-diff` | +2.1 | SECOND_MODEL.two_judges.priv.change.points |
 | `s19j-priv-change-ci` | [-2.6, +6.7] | SECOND_MODEL.two_judges.priv.change.ci95 |
+| `s19j-six-n` | 1,381 | SECOND_MODEL.two_judges.six.questions |
+| `s19j-six-agree-ice` | 89.7 | SECOND_MODEL.two_judges.six.agreement['muse-ice'] |
+| `s19j-six-own-ice` | 61.0 | SECOND_MODEL.two_judges.six.acc['muse-ice|own'] |
+| `s19j-six-run-ice` | 55.6 | SECOND_MODEL.two_judges.six.acc['muse-ice|run'] |
+| `s19j-six-stricter-ice` | -5.4 | SECOND_MODEL.two_judges.six.acc: run minus own, muse-ice |
+| `s19j-six-agree-vec` | 92.0 | SECOND_MODEL.two_judges.six.agreement['muse-vector'] |
+| `s19j-six-own-vec` | 50.8 | SECOND_MODEL.two_judges.six.acc['muse-vector|own'] |
+| `s19j-six-run-vec` | 44.8 | SECOND_MODEL.two_judges.six.acc['muse-vector|run'] |
+| `s19j-six-stricter-vec` | -6.0 | SECOND_MODEL.two_judges.six.acc: run minus own, muse-vector |
+| `s19j-six-own-diff` | +10.1 | SECOND_MODEL.two_judges.six.own_gap.points |
+| `s19j-six-own-ci` | [+6.1, +14.3] | SECOND_MODEL.two_judges.six.own_gap.ci95 |
+| `s19j-six-run-diff` | +10.8 | SECOND_MODEL.two_judges.six.run_gap.points |
+| `s19j-six-run-ci` | [+6.9, +14.8] | SECOND_MODEL.two_judges.six.run_gap.ci95 |
+| `s19j-six-change-diff` | +0.7 | SECOND_MODEL.two_judges.six.change.points |
+| `s19j-six-change-ci` | [-1.6, +3.0] | SECOND_MODEL.two_judges.six.change.ci95 |
 | `mj2-answers` | 220 | MINI_JUDGE.muse.all.answers |
 | `mj2-verdicts` | 327 | MINI_JUDGE.muse.all.verdicts |
 | `mj2-muse-agree` | 90.5 | MINI_JUDGE.muse.all.agreement |
@@ -5044,29 +5083,29 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-21, commit 
 | `sp-syn-user-share` | 93.2 | BREAKDOWNS.speaker |
 | `sp-syn-assistant-share` | 6.8 | BREAKDOWNS.speaker |
 | `ha-all-answers` | 220 | HUMAN_ALL |
-| `ha-all-verdicts` | 327 | HUMAN_ALL |
-| `ha-all-agree` | 296 | HUMAN_ALL |
-| `ha-all-withheld` | 25 | HUMAN_ALL |
-| `ha-all-gave` | 6 | HUMAN_ALL |
-| `ha-all-pct` | 90.5 | HUMAN_ALL |
-| `ha-all-ci` | [86.9, 93.8] | HUMAN_ALL |
+| `ha-all-verdicts` | 437 | HUMAN_ALL |
+| `ha-all-agree` | 394 | HUMAN_ALL |
+| `ha-all-withheld` | 35 | HUMAN_ALL |
+| `ha-all-gave` | 8 | HUMAN_ALL |
+| `ha-all-pct` | 90.2 | HUMAN_ALL |
+| `ha-all-ci` | [86.5, 93.4] | HUMAN_ALL |
 | `ha-all-kappa` | 0.76 | HUMAN_ALL |
 | `ha-syn-answers` | 123 | HUMAN_ALL |
-| `ha-syn-verdicts` | 171 | HUMAN_ALL |
-| `ha-syn-agree` | 164 | HUMAN_ALL |
-| `ha-syn-withheld` | 5 | HUMAN_ALL |
-| `ha-syn-gave` | 2 | HUMAN_ALL |
+| `ha-syn-verdicts` | 244 | HUMAN_ALL |
+| `ha-syn-agree` | 234 | HUMAN_ALL |
+| `ha-syn-withheld` | 7 | HUMAN_ALL |
+| `ha-syn-gave` | 3 | HUMAN_ALL |
 | `ha-syn-pct` | 95.9 | HUMAN_ALL |
-| `ha-syn-ci` | [91.8, 98.9] | HUMAN_ALL |
-| `ha-syn-kappa` | 0.84 | HUMAN_ALL |
+| `ha-syn-ci` | [92.2, 98.8] | HUMAN_ALL |
+| `ha-syn-kappa` | 0.87 | HUMAN_ALL |
 | `ha-priv-answers` | 37 | HUMAN_ALL |
-| `ha-priv-verdicts` | 37 | HUMAN_ALL |
-| `ha-priv-agree` | 23 | HUMAN_ALL |
-| `ha-priv-withheld` | 14 | HUMAN_ALL |
-| `ha-priv-gave` | 0 | HUMAN_ALL |
-| `ha-priv-pct` | 62.2 | HUMAN_ALL |
-| `ha-priv-ci` | [46.0, 78.4] | HUMAN_ALL |
-| `ha-priv-kappa` | 0.28 | HUMAN_ALL |
+| `ha-priv-verdicts` | 74 | HUMAN_ALL |
+| `ha-priv-agree` | 51 | HUMAN_ALL |
+| `ha-priv-withheld` | 22 | HUMAN_ALL |
+| `ha-priv-gave` | 1 | HUMAN_ALL |
+| `ha-priv-pct` | 68.9 | HUMAN_ALL |
+| `ha-priv-ci` | [55.4, 81.1] | HUMAN_ALL |
+| `ha-priv-kappa` | 0.40 | HUMAN_ALL |
 | `ha-six-answers` | 60 | HUMAN_ALL |
 | `ha-six-verdicts` | 119 | HUMAN_ALL |
 | `ha-six-agree` | 109 | HUMAN_ALL |
@@ -5076,31 +5115,31 @@ From `experiments/final/results/ALL_RESULTS.json` (generated 2026-12-21, commit 
 | `ha-six-ci` | [86.4, 96.6] | HUMAN_ALL |
 | `ha-six-kappa` | 0.83 | HUMAN_ALL |
 | `ha-ice-answers` | 72 | HUMAN_ALL |
-| `ha-ice-verdicts` | 107 | HUMAN_ALL |
-| `ha-ice-agree` | 98 | HUMAN_ALL |
-| `ha-ice-withheld` | 9 | HUMAN_ALL |
+| `ha-ice-verdicts` | 142 | HUMAN_ALL |
+| `ha-ice-agree` | 128 | HUMAN_ALL |
+| `ha-ice-withheld` | 14 | HUMAN_ALL |
 | `ha-ice-gave` | 0 | HUMAN_ALL |
-| `ha-ice-pct` | 91.6 | HUMAN_ALL |
-| `ha-ice-ci` | [85.9, 96.4] | HUMAN_ALL |
-| `ha-ice-kappa` | 0.76 | HUMAN_ALL |
+| `ha-ice-pct` | 90.1 | HUMAN_ALL |
+| `ha-ice-ci` | [83.2, 95.8] | HUMAN_ALL |
+| `ha-ice-kappa` | 0.74 | HUMAN_ALL |
 | `ha-vector-answers` | 74 | HUMAN_ALL |
-| `ha-vector-verdicts` | 112 | HUMAN_ALL |
-| `ha-vector-agree` | 100 | HUMAN_ALL |
-| `ha-vector-withheld` | 7 | HUMAN_ALL |
-| `ha-vector-gave` | 5 | HUMAN_ALL |
-| `ha-vector-pct` | 89.3 | HUMAN_ALL |
-| `ha-vector-ci` | [81.8, 95.5] | HUMAN_ALL |
-| `ha-vector-kappa` | 0.75 | HUMAN_ALL |
+| `ha-vector-verdicts` | 148 | HUMAN_ALL |
+| `ha-vector-agree` | 133 | HUMAN_ALL |
+| `ha-vector-withheld` | 9 | HUMAN_ALL |
+| `ha-vector-gave` | 6 | HUMAN_ALL |
+| `ha-vector-pct` | 89.9 | HUMAN_ALL |
+| `ha-vector-ci` | [83.1, 95.3] | HUMAN_ALL |
+| `ha-vector-kappa` | 0.77 | HUMAN_ALL |
 | `ha-long-answers` | 74 | HUMAN_ALL |
-| `ha-long-verdicts` | 108 | HUMAN_ALL |
-| `ha-long-agree` | 98 | HUMAN_ALL |
-| `ha-long-withheld` | 9 | HUMAN_ALL |
-| `ha-long-gave` | 1 | HUMAN_ALL |
-| `ha-long-pct` | 90.7 | HUMAN_ALL |
-| `ha-long-ci` | [84.8, 95.6] | HUMAN_ALL |
+| `ha-long-verdicts` | 147 | HUMAN_ALL |
+| `ha-long-agree` | 133 | HUMAN_ALL |
+| `ha-long-withheld` | 12 | HUMAN_ALL |
+| `ha-long-gave` | 2 | HUMAN_ALL |
+| `ha-long-pct` | 90.5 | HUMAN_ALL |
+| `ha-long-ci` | [84.5, 95.3] | HUMAN_ALL |
 | `ha-long-kappa` | 0.77 | HUMAN_ALL |
-| `ha-between-n` | 107 | HUMAN_ALL |
-| `ha-between-same` | 99 | HUMAN_ALL |
+| `ha-between-n` | 217 | HUMAN_ALL |
+| `ha-between-same` | 200 | HUMAN_ALL |
 | `su6-g1-ice` | 28.1 | SCA_UNION.six_own_labels |
 | `su6-g1-vector` | 22.7 | SCA_UNION.six_own_labels |
 | `su6-g1-vector-gap` | +5.3 | SCA_UNION.six_own_labels |

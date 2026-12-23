@@ -668,7 +668,7 @@ def build(j):
             n.interval(f"cr-{tag}-{m}-ci", x["diff"][m]["ci95"], f"{src}.diff.{m}.ci95")
     sm = json.loads((ROOT / "experiments/final/results/SECOND_MODEL.json").read_text())   # second_model.py: run 19 (revisions 41-43)
     pts = lambda v: v / 100                                                                   # the file holds points; the helpers take fractions
-    for tag, part in (("syn", "qwen+muse"), ("priv", "qwen+muse"), ("six", "qwen"), ("real", "qwen")):
+    for tag, part in ((t, "qwen+muse") for t in ("syn", "priv", "six", "real")):
         for nt in ("", "-notime"):
             x, src, k = sm["results"][part][tag + nt], f"SECOND_MODEL.results['{part}']['{tag}{nt}']", f"s19-{tag}{nt.replace('-notime', '-nt')}"
             n.int(f"{k}-n", x["questions"], src + ".questions")
