@@ -63,7 +63,7 @@ So ICE offers the habits and keeps the files itself: written from what happened,
 
 - **It lives in ICE's database, and fills itself.** No files to keep.
 - **The coding agent writes in the repo; ICE remembers.** ICE writes there only when asked to turn what it knows into a document (architecture, progress), and shows it first.
-- **Something that looks like a trap is offered, not filed.** A small question where the person is working: add this as a trap, yes or no. No answer keeps nothing on the list; the exchange itself is remembered as always. The same for other
-  notes of this kind. Decisions and tasks go on as they do now.
+- **Something that looks like a trap is offered, not filed.** A small question where the person is working: add this as a trap, yes or no. No answer keeps nothing on the list; the exchange itself is remembered as always. The same small
+  question serves anything else that needs a yes: a rule, a convention, a decision ICE is unsure of, a document to write, two things that may be one (maintainer, 2026-12-23). One kind of question for all of them, not one per feature. Decisions and tasks go on as they do now.
 - **Agents are reached by MCP plus a short instruction or skill they already read.** To add to that: both depend on the model remembering to call. Where an agent has hooks (Claude Code, Codex, Pi, OpenCode), ICE's connection uses them, so the
   memory arrives and the exchange is kept without the model deciding; MCP and the skill are for looking deeper, and for agents without hooks. Which agent has which hook is checked when 2.1 is built.

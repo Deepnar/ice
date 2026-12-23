@@ -1,3 +1,12 @@
+## 2026-12-23 — ICE v4 (`ice-server`): a standing list of lasting preferences, not built
+
+- **What:** 90 questions (48 of preference, 42 others) on public and synthetic histories, each answered twice: ICE as it was, and with a list of at most 12 lines of lasting preferences always in the prompt. The background model
+  (`gemma4:e4b`) picked lasting statements from the stored facts, the answering model merged them.
+- **Models:** answers `hf.co/unsloth/Qwen3.6-35B-A3B-GGUF:UD-IQ4_XS`, thinking off, temperature 0. Judge `nvidia/nemotron-3.5-super-vl:free` (OpenRouter), LSREP's rubric, one pass, blind to which was which. The earlier judge,
+  `nvidia/nemotron-3-ultra-550b-a55b:free`, stopped answering; on 25 answers graded by both they agreed on 23.
+- **Result:** preference 27 of 48 without, 27 with (4 gained, 4 lost); others 23 and 22 of 42 (0 gained, 1 lost). Outdated values used: 6 and 7. Mean length 121 and 93 words.
+- **Does not show:** that such a list never helps. A gain under about 15 points on the preference questions is not visible here. Files: `logs/ice-work-2026-12-22/prof.json`, `qwen-nemotron-3.5-super-vl.json` (local).
+
 ## 2026-11-28 — v3 Z4: Mem0 re-run with thinking off
 
 - Maintainer's call (2026-11-28), reversing the 2026-11-26 "Mem0 not re-run": Mem0 goes through Z4

@@ -99,7 +99,7 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
     step 6 someone else installs it · one memory per person with sign-in · online models with a key (the server sends none today) · several people answered at once (G24, in part) · a date in a question ("due on 19 March") read as "as of
     that date" · 13 tests in four older files that already failed on v3 (`archive_collision`, `summary_tiers`, `representation_support`, `batch_summary_sources`).
     *Background work, for many people (asked 2026-12-22):* the design stays, one program and no separate queue service; what changes with sign-in is one queue per person served in turn,
-    the queue kept in the database, and a second model slot or an online model for background work, since one graphics card runs one job at a time.
+    the queue kept in the database, and a second model slot for background work, since one graphics card runs one job at a time. *Decided 2026-12-23:* the worker stays the small local model on the server's own card, also with several people; no online worker is built.
   - **⚑ THE ORDER FROM HERE (2026-12-23; cut into even pieces the same evening, after a check against both October product plans and the July design brief).** Top to bottom, one at a time; each is tested, documented and pushed before
     the next. Size is a guess from the pieces built that day: **S** under an hour, **M** a few hours, **L** a day or more. The background model stays local by default (maintainer).
 
@@ -113,12 +113,18 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
     | 1.1 | Import chats from anywhere ([F10](#f10)): **done 2026-12-23** (its screen is 3.6) | M | a zip is searchable in minutes |
     | 1.2 | The graph for an app ([F3](#f3)): list, page, picture, note, rename, merge, undo: **done 2026-12-23** (its screen is 3.5; code stays with 4.4) | S | an app can draw it and correct it |
     | 1.3 | Choosing what a chat may remember ([C6](#c6)): other chats, one `@` chat, a subject, nothing; what is left out: **done 2026-12-23** (its screen is 3.4) | M | each choice changes what is recalled |
-    | 1.4 | Online models with a person's own key, and other local servers (LM Studio, llama.cpp, vLLM) ([F11](#f11)) | M | an online model answers; no log, export or backup holds the key; the person is told that text leaves the computer |
+    | 1.4 | Online models with a person's own key, and other local servers (LM Studio, llama.cpp, vLLM) ([F11](#f11)): **done 2026-12-23** (choosing by difficulty stays in F11) | M | an online model answers; no log, export or backup holds the key; the person is told that text leaves the computer |
     | 1.5 | One list of commands for every app ([C11](#c11)); new: tasks, decisions, import, background work | S | the menu, the terminal and typed text use the same list |
     | 1.6 | Why each memory was used, "search deeper", thumbs ([F5](#f5), [F16](#f16), [F9](#f9)) | M | an answer can explain its memories and be asked to look again |
     | 1.7 | Pictures to a model that can see | M | a picture is answered about, not dropped |
     | 1.8 | Editing a message into a branch ([B6](#b6), [F13](#f13)) | L | neither branch remembers the other's words as its own |
     | 1.9 | Several answers at once without waiting on each other ([G24](#g24)) | M | two chats answer side by side |
+    | 1.10 | **Topics**: what a person's chats have been about, across all of them, to choose memory from (below) | M | a topic holds the right exchanges from several chats; unless one is chosen, recall is exactly as before |
+
+    *Topics (asked 2026-12-23).* Today's subjects are made inside one chat each. A topic goes across chats: "clothes" gathers "looking for scarves" in one chat and "styling advice" in another. The earlier mistake is not repeated: ICE itself
+    used to search only in the likely clusters and lost 19 of 108 needed exchanges, so a topic limits a search only when the person picks it. Tried on three public stores of 49 to 52 short chats (exchange vectors, average linkage at 0.5):
+    6 to 14 groups go across chats; some are right (recipes, trips, clothes), some are only alike in form ("continue", "next", complaints). So: an exchange may be in several topics; short follow-ups take the topic of what they follow; ICE
+    proposes and fills, the person names, joins, splits and corrects, and a correction holds.
 
     **Part 2. Coding memory**: design in [specs/R3_coding_memory.md](specs/R3_coding_memory.md)
 
@@ -165,7 +171,7 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
     | 5.0 | The same check, once, over what was built before this rule: imports (1.1), the graph (1.2), memory for other agents, background hours, documents, notes and bookmarks | M | each has its three answers written down, and what was found is fixed |
     | 5.4 | Someone else installs it, then the first release | M | they come back the next day and it remembers |
 
-    *Beside these, whenever the graphics card is free, one at a time and kept only if the score does not fall:* the standing list of preferences (step 3 below, being graded) · facts in the person's own words (step 4 below) · fading checked on written answers.
+    *Beside these, whenever the graphics card is free, one at a time and kept only if the score does not fall:* facts in the person's own words (step 4 below) · fading checked on written answers.
     *Later, not forgotten:* teams and shared memory · reading scanned PDFs ([D10](specs/C12_documents.md)) · two models on one question ([F12](#f12)) · phone apps.
   - **Stage A, the server.** One install and start (Postgres with pgvector, migrations, the proxy and its maintenance), replacing `./ice`, `./stop_ice`
     and `setup.sh` · `ice doctor`: what is missing and how to fix it · works on another person's machine: an NVIDIA card is required (2026-12-22),
@@ -234,7 +240,7 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
       memory, and S6's are of the kind "recipe pls", which never say a preference applies; the always-shown notes held passing things and no lasting ones in S1, S4, S6 and S9. A lower bar for fetching (now 0) is second: at -4, 22 of the 34 refused
       synthetic questions and 2 of the 16 refused controls would pass (chosen on the same data, so it needs a new test).
       *Being tested (2026-12-23):* searching the user's own facts by the message does not find the preference (in the first 10 for 1 of 7 questions left without memory: "lentil dal recipe pls" is nothing like "prep time first"), so a standing
-      list is needed: the background model picks lasting statements from the stored facts, the answering model merges them into at most 12 lines, a line without a source is dropped. 48 preference questions and 42 others, with and without the list.
+      list is needed: the background model picks lasting statements from the stored facts, the answering model merges them into at most 12 lines, a line without a source is dropped. 48 preference questions and 42 others, with and without the list. **Result (2026-12-23): not built.** Preference questions right 27 of 48 without and 27 with (4 gained, 4 lost); the others 23 and 22 of 42. One pass, one free judge; a gain under about 15 points would not show. **Step 3 is finished.**
       **Fading: off in `ice-server` (2026-12-23).** Five rules on 240 questions (last checkpoint of S4, S9, VIDEO, STUDENT, CIRCUIT and DEMAND, 40 each), by the share of needed exchanges found, no answering model:
 
       | Rule | all shown | first 8K | first 2K |
