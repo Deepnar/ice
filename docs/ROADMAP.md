@@ -104,7 +104,8 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
     the next. Size is a guess from the pieces built that day: **S** under an hour, **M** a few hours, **L** a day or more. The background model stays local by default (maintainer).
 
     **How each piece is done (maintainer, 2026-12-23).** Before building: how it works today, tried and not only read; what in it is hard-coded or bound to one way of writing or one kind of user; how other products do it, and what is
-    worth taking. Then it is made better, not only given an address. At the start and the end the maintainer is told in plain words how it works.
+    worth taking. Then it is made better, not only given an address. At the start and the end the maintainer is told in plain words how it works. **And for every feature: how it fits T3 Code and Pi, the two projects the apps are built
+    on, and what it adds to them** (maintainer, 2026-12-23): theirs is used where it is good, ICE's names and shapes are the ones they already read, and nothing is asked of the person twice.
 
     **Part 1. What the apps need from the server**
 
@@ -114,7 +115,7 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
     | 1.2 | The graph for an app ([F3](#f3)): list, page, picture, note, rename, merge, undo: **done 2026-12-23** (its screen is 3.5; code stays with 4.4) | S | an app can draw it and correct it |
     | 1.3 | Choosing what a chat may remember ([C6](#c6)): other chats, one `@` chat, a subject, nothing; what is left out: **done 2026-12-23** (its screen is 3.4) | M | each choice changes what is recalled |
     | 1.4 | Online models with a person's own key, and other local servers (LM Studio, llama.cpp, vLLM) ([F11](#f11)): **done 2026-12-23** (choosing by difficulty stays in F11) | M | an online model answers; no log, export or backup holds the key; the person is told that text leaves the computer |
-    | 1.5 | One list of commands for every app ([C11](#c11)); new: tasks, decisions, import, background work | S | the menu, the terminal and typed text use the same list |
+    | 1.5 | One list of commands for every app ([C11](#c11)); new: tasks, decisions, import, background work: **done 2026-12-23** (its menu is 3.4, the terminal 4.5) | S | the menu, the terminal and typed text use the same list |
     | 1.6 | Why each memory was used, "search deeper", thumbs ([F5](#f5), [F16](#f16), [F9](#f9)) | M | an answer can explain its memories and be asked to look again |
     | 1.7 | Pictures to a model that can see | M | a picture is answered about, not dropped |
     | 1.8 | Editing a message into a branch ([B6](#b6), [F13](#f13)) | L | neither branch remembers the other's words as its own |
@@ -124,7 +125,19 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
     *Topics (asked 2026-12-23).* Today's subjects are made inside one chat each. A topic goes across chats: "clothes" gathers "looking for scarves" in one chat and "styling advice" in another. The earlier mistake is not repeated: ICE itself
     used to search only in the likely clusters and lost 19 of 108 needed exchanges, so a topic limits a search only when the person picks it. Tried on three public stores of 49 to 52 short chats (exchange vectors, average linkage at 0.5):
     6 to 14 groups go across chats; some are right (recipes, trips, clothes), some are only alike in form ("continue", "next", complaints). So: an exchange may be in several topics; short follow-ups take the topic of what they follow; ICE
-    proposes and fills, the person names, joins, splits and corrects, and a correction holds.
+    proposes and fills, the person names, joins, splits and corrects, and a correction holds. **Several topics can be chosen at once** (maintainer): what is in any of them is searched.
+    *Compared with GraphRAG's communities* ([its indexing](https://microsoft.github.io/graphrag/index/default_dataflow/), [its search](https://microsoft.github.io/graphrag/query/overview/)): alike in that groups are found, not typed in, come in
+    levels, and get a written description. Different in what is grouped: GraphRAG groups the *things* in its graph (hierarchical Leiden) and answers questions about a whole collection from a report a model wrote on each group; a topic groups
+    *exchanges* and answers from the exchanges themselves. Worth taking: levels ("cooking", inside it "bread"), and a short description of each topic. To try beside the exchange vectors: ICE's own graph as a second signal, two exchanges that name
+    the same things belong together, which "continue" and "next" never do. Not taken: a model's report on each group as what is searched.
+
+    *How 1.3 to 1.5 fit T3 Code and Pi (read in their code and guides, 2026-12-23; nothing of it is built in an app yet).*
+    - **Where things run.** T3 Code's environments say on which of your machines the *work* runs (a phone can drive the computer at home). ICE's `where` says where your *text* goes: this computer, your network, online. Both are shown, side by side:
+      a chat can be driven from a phone, run at home, and answered by an online model.
+    - **Keys once.** T3 Code expects each agent to have its own sign-in; Pi keeps keys in `auth.json` and other servers in `models.json` (`baseUrl`, `apiKey`). In 4.1 Pi gets ICE as one of its servers, so a key given to ICE serves chat and tools and
+      Pi never holds it. T3 Code can also read a secret from 1Password when it is needed; ICE's key file could take such a reference: noted, not built.
+    - **`@`** is a file path in T3 Code. In the chat tab it may offer chats; in the coding tab it stays a file, and chats come under a heading of their own in the same menu.
+    - **Commands.** ICE's list has the shape T3 Code shows in its `/` menu and Pi registers. None of ICE's names is one of theirs, and their own words and pasted paths are no longer swallowed.
 
     **Part 2. Coding memory**: design in [specs/R3_coding_memory.md](specs/R3_coding_memory.md)
 
@@ -172,6 +185,9 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
     | 5.4 | Someone else installs it, then the first release | M | they come back the next day and it remembers |
 
     *Beside these, whenever the graphics card is free, one at a time and kept only if the score does not fall:* facts in the person's own words (step 4 below) · fading checked on written answers.
+
+    *Waiting for the free judge* (OpenRouter, 1,000 free calls a day for the whole key, new at 05:30 IST; `GET /api/v1/key` shows what is left: 51 on 2026-12-23 at 22:20, so nothing was started). In this order: **(1)** fading off or on, by written
+    answers, on four public people; **(2)** exact words beside a fact against one sentence either side, only if (1) leaves calls. The answers are written locally first, so that only grades use the allowance. Pieces 1.6 to 1.10 need no online model.
     *Later, not forgotten:* teams and shared memory · reading scanned PDFs ([D10](specs/C12_documents.md)) · two models on one question ([F12](#f12)) · phone apps.
   - **Stage A, the server.** One install and start (Postgres with pgvector, migrations, the proxy and its maintenance), replacing `./ice`, `./stop_ice`
     and `setup.sh` · `ice doctor`: what is missing and how to fix it · works on another person's machine: an NVIDIA card is required (2026-12-22),
