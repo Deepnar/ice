@@ -100,6 +100,23 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
     that date" · 13 tests in four older files that already failed on v3 (`archive_collision`, `summary_tiers`, `representation_support`, `batch_summary_sources`).
     *Background work, for many people (asked 2026-12-22):* the design stays, one program and no separate queue service; what changes with sign-in is one queue per person served in turn,
     the queue kept in the database, and a second model slot or an online model for background work, since one graphics card runs one job at a time.
+  - **⚑ THE ORDER FROM HERE (2026-12-23). One at a time, top to bottom; each is tested, documented and pushed before the next.** Most of it exists in the server and lacks a way in from an app.
+
+    | | Step | What exists | What is missing | Done when |
+    |---|---|---|---|---|
+    | 1 | **Import chats from anywhere** ([F10](#f10)) | ChatGPT, Claude, DeepSeek, plain logs; every exchange replayed through ICE's own background work with its real date, as if the chat had been held here. **Gemini, zips and titles: done 2026-12-23** | choosing which chats; every chat findable within minutes with its facts following (today a chat is found only when its turn comes: 2,483 exchanges are about 4 hours) | a zip is searchable in minutes and a chosen chat can be continued |
+    | 2 | **The graph and entities for an app** ([F3](#f3)) | `services/graph.py`: an entity's page, its history, editing its note; only coding tools reach it | addresses for list, page and graph; merge or rename an entity by hand, with undo | an app can draw the graph and correct it |
+    | 3 | **Online models with a person's own key** ([F11](#f11)) | the model list knows an address per model | the key itself, kept safely and never shown or logged; saying plainly that text leaves the computer. **The background model stays local (maintainer, 2026-12-23)** | a chat is answered by an online model, and no log, export or backup holds the key |
+    | 4 | **Commands** ([C11](#c11)) | `/remember` `/slots` `/bookmark` `/search` `/scope` `/forget` `/delete-conversation` `/help`, typed as text | a list an app can show as a menu; the same in all three tabs and the terminal; commands for tasks, decisions, import and background work | one list drives every app |
+    | 5 | **Coding** (Track E) | the code graph, decisions, tasks, goals, reading new commits, ten tools for coding agents over MCP | reaching the running server from an agent (today `ice-mcp` starts an ICE of its own); one step that connects it to T3 Code; T3's projects tied to ICE's | an agent in the Coding tab knows a decision made last week |
+    | 6 | **Pictures, editing and branching** ([B6](#b6), [F13](#f13)) | nothing: pictures are dropped today | a picture reaches a model that can see; a message edited into a new branch | both work from the plain test page |
+    | 7 | **The app: three tabs, starting with plain Chat** ([F1](#f1)) | a trial on T3 Code that needed no change to its server | ICE's name and look; the switcher; Chat with streaming, stop, model choice, memories under each answer | the maintainer uses it instead of the test page |
+    | 8 | **The memory pages** ([F2](#f2), [F3](#f3), [F4](#f4), [F5](#f5)) | addresses for facts, notes, review and undo, settings, documents, background work | the screens: everything ICE knows, the graph, import with its preview, what ICE is doing and its hours | nothing ICE knows is out of the person's reach |
+    | 9 | **Chat with tools, and deep research** ([F7](#f7), [F8](#f8)) | `/memory/recall` and `/memory/keep`; Pi tried with both | ICE's Pi extension; web search, permissions and deep research from tried Pi packages | a researched answer with sources, remembered the next day |
+    | 10 | **The Coding tab**, then **the terminal app** | T3 Code drives Pi, Claude Code, Codex and others | ICE connected to each from the first start; the terminal app on Pi's library | the same memory in all of them |
+    | 11 | **Other people** | one server, one person | sign-in with a database each; someone else installs it; first release | they come back the next day and it remembers |
+
+    *Beside these, whenever the graphics card is free, one at a time and kept only if the score does not fall:* the standing list of preferences (step 3 below, being graded) · facts in the person's own words (step 4 below) · fading checked on written answers · LSREP's three calls and a `lite` run.
   - **Stage A, the server.** One install and start (Postgres with pgvector, migrations, the proxy and its maintenance), replacing `./ice`, `./stop_ice`
     and `setup.sh` · `ice doctor`: what is missing and how to fix it · works on another person's machine: an NVIDIA card is required (2026-12-22),
     with model choices by its size ([F15](#f15)) · other apps connect: a models list, and a chat recognised without ICE's own header (today every message without
@@ -205,7 +222,7 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
     *Decided (maintainer, 2026-12-23):* **three tabs at the top left, like the switcher in Claude Code and Codex: Chat, Chat with tools, Coding.** Coding is T3 Code; the two chat tabs are ICE's own screens.
     · deep research ([F8](#f8)) is back in, from a Pi package rather than written here · seeing and correcting memory by hand, with the graph ([F3](#f3)) · **own API key in all three tabs**: someone without a Claude Code or Codex
     subscription codes with Pi on their key · the app shows ICE's background work and lets the person choose its hours, or leaves it as it is now.
-    *Open, proposed:* the background model stays local by default, with its own setting, also when answers come from an API. It reads every exchange, so an online one would send every chat out and cost money on each; and the card is
+    *Decided (maintainer, 2026-12-23):* the background model stays local by default, with its own setting, also when answers come from an API. It reads every exchange, so an online one would send every chat out and cost money on each; and the card is
     then free, so it need not wait for quiet. An online background model is offered only after its facts are measured against `gemma4:e4b`'s.
     *Server side:* done 2026-12-23: memory for a message and keeping the exchange (`/memory/recall`, `/memory/keep`), background work (`/background`, `background_hours`). Missing: the graph and entities for apps (only MCP has them), online models with a key.
 
