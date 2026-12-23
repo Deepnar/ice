@@ -1,6 +1,6 @@
 """Revisions 41 to 43, read-out: does ICE's lead over vector search hold when another model answers? Qwen3.6 35B-A3B (this machine) and
 Muse Spark 1.2, the same small OpenAI judge for both; on all questions and without those about time, because vector search has no dates
-here (Muse's on the six people has). Also Muse's answers on the 13 older histories under two judges: its own family's (Muse Spark 1.3,
+here (Muse's on the six people has). Also Muse's answers under two judges: its own family's (Muse Spark 1.3,
 the registered run) and this run's. No model call.
 
     uv run --no-sync python experiments/final/second_model.py      # any time: a model's suite shows once ALL its grades are in
@@ -77,10 +77,11 @@ def measure(rows, seed=1, draws=DRAWS):
 
 
 def own_judge(cell, history):
-    """{ask id: right?} of Muse's answers as Muse's own judge graded them in the registered run (13 older histories only)."""
-    cond = {"muse-ice": "full_default", "muse-vector": "bare_vector"}[cell]
+    """{ask id: right?} of Muse's answers as Muse's own judge graded them in the registered runs. On the six people vector search has dates."""
+    six = history in SUITES["six"]
+    cond = {"muse-ice": "full_default", "muse-vector": "bare_dated" if six else "bare_vector"}[cell]
     try:
-        rows = json.loads((RUN / f"grade-{history}" / "grades.json").read_text())["graded"]
+        rows = json.loads((RUN / f"grade-{'real-' if six else ''}{history}" / "grades.json").read_text())["graded"]
     except OSError:
         return None
     return {k.split("|", 1)[1]: v["grade"] == "correct" for k, v in rows.items() if k.startswith(cond + "|") and v.get("status") == "graded"}
@@ -138,7 +139,7 @@ def main():
               "| histories | questions | agree on ICE's | agree on vector's | own judge: ICE | vector | difference | this judge: ICE | vector | difference | change |",
               "|---" * 11 + "|"]
     judges = {}
-    for tag in ("syn", "priv"):
+    for tag in ("syn", "priv", "six"):
         r = two_judges(SUITES[tag])
         judges[tag] = r or dict(finished=False)
         if r:

@@ -249,16 +249,128 @@
     }
    },
    "six": {
-    "finished": false
+    "questions": 1342,
+    "families": 437,
+    "acc": {
+     "qwen-ice": 31.1,
+     "qwen-vector": 26.0,
+     "muse-ice": 55.2,
+     "muse-vector": 44.8
+    },
+    "qwen_gap": {
+     "points": 5.1,
+     "ci95": [
+      2.1,
+      8.2
+     ]
+    },
+    "muse_gap": {
+     "points": 10.4,
+     "ci95": [
+      6.4,
+      14.5
+     ]
+    },
+    "change": {
+     "points": -5.3,
+     "ci95": [
+      -9.2,
+      -1.4
+     ]
+    }
    },
    "six-notime": {
-    "finished": false
+    "questions": 1153,
+    "families": 378,
+    "acc": {
+     "qwen-ice": 35.2,
+     "qwen-vector": 29.2,
+     "muse-ice": 58.9,
+     "muse-vector": 47.9
+    },
+    "qwen_gap": {
+     "points": 6.0,
+     "ci95": [
+      2.5,
+      9.5
+     ]
+    },
+    "muse_gap": {
+     "points": 11.0,
+     "ci95": [
+      6.6,
+      15.6
+     ]
+    },
+    "change": {
+     "points": -5.0,
+     "ci95": [
+      -9.2,
+      -0.9
+     ]
+    }
    },
    "real": {
-    "finished": false
+    "questions": 1678,
+    "families": 666,
+    "acc": {
+     "qwen-ice": 29.6,
+     "qwen-vector": 24.1,
+     "muse-ice": 55.8,
+     "muse-vector": 44.8
+    },
+    "qwen_gap": {
+     "points": 5.5,
+     "ci95": [
+      2.9,
+      8.2
+     ]
+    },
+    "muse_gap": {
+     "points": 11.0,
+     "ci95": [
+      7.5,
+      14.5
+     ]
+    },
+    "change": {
+     "points": -5.4,
+     "ci95": [
+      -8.8,
+      -2.0
+     ]
+    }
    },
    "real-notime": {
-    "finished": false
+    "questions": 1429,
+    "families": 569,
+    "acc": {
+     "qwen-ice": 33.5,
+     "qwen-vector": 27.2,
+     "muse-ice": 59.3,
+     "muse-vector": 47.2
+    },
+    "qwen_gap": {
+     "points": 6.3,
+     "ci95": [
+      3.3,
+      9.4
+     ]
+    },
+    "muse_gap": {
+     "points": 12.1,
+     "ci95": [
+      8.4,
+      16.0
+     ]
+    },
+    "change": {
+     "points": -5.8,
+     "ci95": [
+      -9.5,
+      -2.2
+     ]
+    }
    }
   }
  },
@@ -330,6 +442,41 @@
     "ci95": [
      -2.6,
      6.7
+    ]
+   }
+  },
+  "six": {
+   "questions": 1381,
+   "families": 442,
+   "agreement": {
+    "muse-ice": 89.7,
+    "muse-vector": 92.0
+   },
+   "acc": {
+    "muse-ice|run": 55.6,
+    "muse-ice|own": 61.0,
+    "muse-vector|run": 44.8,
+    "muse-vector|own": 50.8
+   },
+   "own_gap": {
+    "points": 10.1,
+    "ci95": [
+     6.1,
+     14.3
+    ]
+   },
+   "run_gap": {
+    "points": 10.8,
+    "ci95": [
+     6.9,
+     14.8
+    ]
+   },
+   "change": {
+    "points": 0.7,
+    "ci95": [
+     -1.6,
+     3.0
     ]
    }
   }

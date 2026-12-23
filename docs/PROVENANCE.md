@@ -10599,3 +10599,29 @@ No model call; saved reads and grades only. Exploratory. `experiments/final/ice_
   email address in the run archives is a public trade-show address inside a six-people conversation; every question id in
   the run files belongs to one of the 15 histories; masked names (`logs/real-people/names.json`) not published. Not
   released: the author's histories, memory stores, the public-benchmark runs.
+
+## 2026-12-23 — run 19 complete: Muse's six-people answers under the outside judge (v3; Registered, revisions 41–43)
+
+- **What ran:** `second-muse-six`, the last stage of runner lane `second_judge`: Muse Spark 1.2's saved answers on the six people, ICE
+  (`full_default`) and vector search with dates (`bare_dated`), 2,770 verdicts to give, judge GPT-5.6 Terra, prompt policy
+  `ice-z2-ledger-merge-2` as in the rest of the run. 21 to 23 December; free allowance, then about $5 of credits.
+  `second_model.py` now also reads the two judges on the six people (own judge: `grade-real-<h>`).
+- **Result, same questions for all four cells:**
+
+  | histories | questions | Qwen3.6: ICE − vector | Muse: ICE − vector | change |
+  |---|---|---|---|---|
+  | six people | 1,342 | +5.1 [+2.1, +8.2] | +10.4 [+6.4, +14.5] | −5.3 [−9.2, −1.4] |
+  | without questions about time (the one to quote, revision 43) | 1,153 | +6.0 [+2.5, +9.5] | +11.0 [+6.6, +15.6] | −5.0 [−9.2, −0.9] |
+  | all 11 real | 1,678 | +5.5 [+2.9, +8.2] | +11.0 [+7.5, +14.5] | −5.4 [−8.8, −2.0] |
+  | without questions about time | 1,429 | +6.3 [+3.3, +9.4] | +12.1 [+8.4, +16.0] | −5.8 [−9.5, −2.2] |
+
+  Two judges on Muse's six-people answers, 1,381 questions: agreement 89.7% (ICE), 92.0% (vector); ICE − vector +10.1 [+6.1, +14.3] under
+  Muse's own judge, +10.8 [+6.9, +14.8] under Terra, change +0.7 [−1.6, +3.0].
+- **Checked before it went into the paper:** all four cells recomputed from the grade files by separate code (another seed, 20,000 draws):
+  the same points, interval ends within 0.2; no duplicate verdict, every stage finished, one prompt policy; ICE ahead for each of the six
+  under both answering models; alone, firm under both only for STORY. Left out: 4 vector verdicts of this stage that could not be read (0.3 points at
+  most) and the questions whose Qwen vector prompt was too long (24 on STUDENT).
+- **What it does not show:** on the six people the answering model is not the only difference, since Muse's vector search had dates and
+  Qwen3.6's none; hence the reading without questions about time.
+- **Reading:** the lead on real histories holds with a second answering model and an outside judge, at about half its size with the weaker model.
+- **Paper (v2):** tab:run19 filled, its paragraph, the two-judges paragraph and the sentence in sec:trust rewritten, the row in tab:notrun removed.
