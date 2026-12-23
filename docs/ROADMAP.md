@@ -153,7 +153,16 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
       | best passage last, beside the question | 39 | −0.18 [−0.59, +0.26] | 3 / 6 |
       | in order of time | 39 | −0.33 [−0.77, +0.10] | 3 / 8 |
 
-      Time order had already failed to pay in November (B −1.7, C +6.8, neither clear). None of the three reaches the cause of the wrong answers that had everything in the prompt; step 2 is closed.
+      Time order had already failed to pay in November (B −1.7, C +6.8, neither clear). None of the three reaches the cause of the wrong answers that had everything in the prompt.
+
+      **Instruction: rewritten and tried in two places, not kept (2026-12-23).** The rules asked for the passage that matches every detail of the question, its own words and conditions, every item of a list, the current value with the earlier one, and "not discussed" when it is nowhere. Same set-up, 41 of 42 graded (one has no grade for the wording above):
+
+      | Rules placed | right (current wording 20) | score against it, of 5 | better / worse | median words (265) |
+      |---|---|---|---|---|
+      | in the system message | 16 | −0.32 [−0.80, +0.17] | 2 / 6 | 99 |
+      | just before the question | 16 | −0.27 [−0.83, +0.32] | 4 / 8 | 143 |
+
+      Answers became about half as long or shorter, and most of the lost ones left out a detail the key asks for. 41 questions show no gain, not a firm loss. Step 2 is closed with the dates wording as shipped.
     - *Step 3.* **Old and new values shown together and marked**: when ICE gave the six people an old value, the new one was in the prompt 44 of 46 times. By history (2026-12-23; about a third of them read), 25 of the 46 are in the two story histories, where many look like two scenes with nothing changed, so the room is nearer 21; to be tested on those with questions where nothing changed as controls. **Lasting preferences always shown**: only S6 (24.7%) and LongMemEval-S (8.0%) had many questions left without
       memory, and S6's are of the kind "recipe pls", which never say a preference applies; the always-shown notes held passing things and no lasting ones in S1, S4, S6 and S9. A lower bar for fetching (now 0) is second: at -4, 22 of the 34 refused
       synthetic questions and 2 of the 16 refused controls would pass (chosen on the same data, so it needs a new test). **Fading off by default** (S4 -4.7 points, S9 +0.7).
@@ -192,9 +201,8 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
   Hugging Face cards and release notes to `ice-research`).
   link in v2 points where things live once [R1](#r1) and at least the LSREP repo of [R2](#r2) exist (R3 need not be
   finished). In it: every "the code / the histories / the runs are in the repository" line checked against the
-  final homes (the LSREP repo, the research repo's new name, the Hugging Face datasets); Muse's six-people cells,
-  now "--" in the run-19 tables (needs `second-muse-six` graded, then `second_model.py`, `generate_numbers.py`,
-  build); the leftovers of Review M (a cold review by a model prompted to read as the authors' mentor, not a person;
+  final homes (the LSREP repo, the research repo's new name, the Hugging Face datasets); Muse's six-people cells
+  in the run-19 tables (DONE 2026-12-23, PROVENANCE); the leftovers of Review M (a cold review by a model prompted to read as the authors' mentor, not a person;
   `experiments/paper_shared/SINGLE_PAPER_REVIEW.md`: ONE result figure in the main
   text (see below), thin appendix sections merged, one error example per layer, Table A.2's F1 bolding); readers' fixes.
   **"Chosen by hand" goes (maintainer, 2026-12-22):** reviewers read it as cherry-picking. It is replaced by the rule as
