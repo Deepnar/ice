@@ -108,7 +108,7 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
     | | Piece | Size | Done when |
     |---|---|---|---|
     | 1.1 | Import chats from anywhere ([F10](#f10)): **done 2026-12-23** (its screen is 3.6) | M | a zip is searchable in minutes |
-    | 1.2 | The graph for an app ([F3](#f3)): list, page, picture, note, rename, merge, undo | S | an app can draw it and correct it |
+    | 1.2 | The graph for an app ([F3](#f3)): list, page, picture, note, rename, merge, undo: **done 2026-12-23** (its screen is 3.5; code stays with 4.4) | S | an app can draw it and correct it |
     | 1.3 | Choosing what a chat may remember ([C6](#c6)): other chats, one `@` chat, a subject, nothing; what is left out | S | each choice changes what is recalled |
     | 1.4 | Online models with a person's own key, and other local servers (LM Studio, llama.cpp, vLLM) ([F11](#f11)) | M | an online model answers; no log, export or backup holds the key; the person is told that text leaves the computer |
     | 1.5 | One list of commands for every app ([C11](#c11)); new: tasks, decisions, import, background work | S | the menu, the terminal and typed text use the same list |
