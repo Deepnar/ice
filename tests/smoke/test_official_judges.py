@@ -51,12 +51,46 @@ def test_free_guard_counts_real_usage_and_pauses_before_the_quota(tmp_path, monk
     guarded.generate(msg, max_output_tokens=10)
     day = json.loads((tmp_path / "ledger.json").read_text())
     assert list(day.values())[0]["large"] == 802             # prompt + completion, as reported
-    with pytest.raises(ProviderAccessError) as exc:          # 802 + 210 > 980: the third call is not sent
+    with pytest.raises(ProviderAccessError) as exc:          # 802 + 210 > 920: the third call is not sent
         guarded.generate(msg, max_output_tokens=10)
     assert exc.value.kind == "usage" and len(calls) == 2
     gen2, calls2 = _fake(1)                                  # the mini group has its own count
     P._free_guard(gen2, "gpt4omini-lme").generate(msg, max_output_tokens=10)
     assert len(calls2) == 1
+
+
+def test_free_guard_counts_calls_in_flight_and_calls_that_failed(tmp_path, monkeypatch):
+    import threading
+    import time
+    from experiments.lme.cloud_provider import ProviderAccessError
+    monkeypatch.setattr(P, "FREE_LEDGER", tmp_path / "ledger.json")
+    monkeypatch.setattr(P, "FREE_QUOTA", {"large": 1000, "mini": 10_000})
+    monkeypatch.delenv("ICE_OPENAI_PAID_USD", raising=False)
+    monkeypatch.delenv("ICE_OPENAI_STOP_AT_CAP", raising=False)
+    msg = [{"role": "user", "content": "x" * 300}]                                   # estimate 100 + 100
+
+    def slow(messages, **kwargs):
+        time.sleep(0.02)
+        return SimpleNamespace(usage={"input_tokens": 100, "output_tokens": 100})
+
+    def worker():
+        guarded = P._free_guard(SimpleNamespace(generate=slow), "gpt56terra")
+        for _ in range(10):
+            try:
+                guarded.generate(msg, max_output_tokens=100)
+            except ProviderAccessError:
+                pass
+    threads = [threading.Thread(target=worker) for _ in range(16)]
+    [t.start() for t in threads]
+    [t.join() for t in threads]
+    used = list(json.loads((tmp_path / "ledger.json").read_text()).values())[0]["mini"]
+    assert used <= 10_000 * P.FREE_SHARE and P._IN_FLIGHT["mini"] == 0                # 16 at once never pass the line
+
+    def broken(messages, **kwargs):
+        raise RuntimeError("500 from the server")
+    with pytest.raises(RuntimeError):
+        P._free_guard(SimpleNamespace(generate=broken), "gpt4o-judge").generate(msg, max_output_tokens=100)
+    assert list(json.loads((tmp_path / "ledger.json").read_text()).values())[0]["large"] == 100
 
 
 def test_free_guard_counts_the_responses_api_too_and_refuses_an_uncounted_reply(tmp_path, monkeypatch):
@@ -98,10 +132,10 @@ def test_paid_budget_spends_only_past_the_free_cap_and_never_past_the_budget(tmp
     gen, calls = _fake(400)                                   # 400 prompt + 1 completion per call
     guarded = P._free_guard(gen, "gpt41mini")
     msg = [{"role": "user", "content": "x" * 600}]           # estimate 200 + 10
-    guarded.generate(msg, max_output_tokens=10)              # free (0 + 210 <= 980)
-    guarded.generate(msg, max_output_tokens=10)              # free (401 + 210 <= 980)
+    guarded.generate(msg, max_output_tokens=10)              # free (0 + 210 <= 920)
+    guarded.generate(msg, max_output_tokens=10)              # free (401 + 210 <= 920)
     assert "paid_usd" not in json.loads((tmp_path / "ledger.json").read_text())
-    guarded.generate(msg, max_output_tokens=10)              # paid: 802 + 210 > 980; est $96, actual $161.6
+    guarded.generate(msg, max_output_tokens=10)              # paid: 802 + 210 > 920; est $96, actual $161.6
     assert json.loads((tmp_path / "ledger.json").read_text())["paid_usd"] == pytest.approx(161.6)
     with pytest.raises(ProviderAccessError):                 # 161.6 + 96 + ... the next stays inside? est 80+16=96
         for _ in range(10):

@@ -10,6 +10,7 @@ import json
 import os
 import re
 import sys
+import threading
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -404,7 +405,12 @@ def _text_generator(role, key=None):
 # `retrying` waits out (QUOTA_WAIT) until the day resets, or, with ICE_OPENAI_STOP_AT_CAP=1, ends the process:
 # saved calls stay, the run stops, and only a rerun continues it. Paid spend is a running total, never reset.
 FREE_QUOTA = {"large": 250_000, "mini": 2_500_000}
-FREE_SHARE = 0.98
+# 0.92, was 0.98 (2026-12-22): calls in flight were not counted until they returned, nor was a call that failed on the
+# server, so 16 at once ended the day at 2,472,293 by this ledger and past the quota by OpenAI's ($0.25 billed). Now a
+# call holds its estimate while it runs, a failed one is counted at its estimate, and the margin covers other processes.
+FREE_SHARE = 0.92
+_IN_FLIGHT = {"large": 0, "mini": 0}
+_FLIGHT_LOCK = threading.Lock()
 FREE_LEDGER = ROOT / "logs" / "openai-free-ledger.json"
 # USD per 1M tokens (input, output), OpenAI's price page as the maintainer showed it 2026-12-02. A model not
 # listed is never paid for.
@@ -452,15 +458,30 @@ def _free_guard(gen, role):
     def generate(messages, **kwargs):
         prompt_est = sum(len(m.get("content") or "") for m in messages) // 3
         out_max = int(kwargs.get("max_output_tokens") or 0)
-        used, spent = ledger()
-        paid = used + prompt_est + out_max > FREE_QUOTA[group] * FREE_SHARE
+        hold = prompt_est + out_max
+        with _FLIGHT_LOCK:
+            used, spent = ledger()
+            paid = used + _IN_FLIGHT[group] + hold > FREE_QUOTA[group] * FREE_SHARE
+            _IN_FLIGHT[group] += hold
+        try:
+            return _counted(messages, kwargs, prompt_est, out_max, spent, paid)
+        finally:
+            with _FLIGHT_LOCK:
+                _IN_FLIGHT[group] -= hold
+
+    def _counted(messages, kwargs, prompt_est, out_max, spent, paid):
         if paid and (price is None or spent + (prompt_est * price[0] + out_max * price[1]) / 1e6 > paid_budget()):
             why = (f"free daily {group} allowance used and paid budget ${paid_budget():.2f} "
                    f"(${spent:.4f} spent) would be exceeded")
             if os.environ.get("ICE_OPENAI_STOP_AT_CAP") == "1":     # the maintainer restarts it; nothing resumes alone
                 raise SystemExit(f"{why}; stopping (ICE_OPENAI_STOP_AT_CAP) — rerun the same command after 00:00 UTC")
             raise ProviderAccessError(prof.name, "usage", None, f"{why}; pausing until 00:00 UTC")
-        result = real(messages, **kwargs)
+        try:
+            result = real(messages, **kwargs)
+        except Exception as error:
+            if getattr(error, "status_code", None) not in (400, 401, 403, 404, 429):    # refused calls use no tokens
+                ledger(prompt_est, prompt_est * price[0] / 1e6 if paid else None)
+            raise
         usage = result.usage if isinstance(result.usage, dict) else {}
         # chat completions and the Responses API name the same counts differently; a call counted as 0 would lift the cap
         n_in = usage.get("prompt_tokens") or usage.get("input_tokens") or 0
