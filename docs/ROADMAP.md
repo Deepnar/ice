@@ -145,8 +145,16 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
       | **dates only where they matter, length unchanged** | **20** | **11** | **3.46** [−0.41, +0.34 against the first] | **0.2 / 2.1** | 265 |
 
       Asking for short answers loses what the question needs, so length stays. The size of the problem depends on the answering model: this one gave about 1 date an answer where the paper's cloud model gave 12, and that model was not tried with the new wording. The test cannot see a drop smaller than about 0.4 of 5.
-      *Left in step 2:* how memory is laid out for the model (order, grouping, labels), since in 64% of the wrong answers everything needed was in the prompt.
-    - *Step 3.* **Old and new values shown together and marked**: when ICE gave the six people an old value, the new one was in the prompt 44 of 46 times. **Lasting preferences always shown**: only S6 (24.7%) and LongMemEval-S (8.0%) had many questions left without
+      **Layout: three tried, none better, nothing changed (2026-12-23).** Same questions, prompts, answering model and judge, each against the dates wording above:
+
+      | Layout | graded | score against it, of 5 | better / worse |
+      |---|---|---|---|
+      | when several passages fit, say so (an instruction) | 41 | −0.07 [−0.44, +0.29] | 3 / 3 |
+      | best passage last, beside the question | 39 | −0.18 [−0.59, +0.26] | 3 / 6 |
+      | in order of time | 39 | −0.33 [−0.77, +0.10] | 3 / 8 |
+
+      Time order had already failed to pay in November (B −1.7, C +6.8, neither clear). None of the three reaches the cause of the wrong answers that had everything in the prompt; step 2 is closed.
+    - *Step 3.* **Old and new values shown together and marked**: when ICE gave the six people an old value, the new one was in the prompt 44 of 46 times. By history (2026-12-23; about a third of them read), 25 of the 46 are in the two story histories, where many look like two scenes with nothing changed, so the room is nearer 21; to be tested on those with questions where nothing changed as controls. **Lasting preferences always shown**: only S6 (24.7%) and LongMemEval-S (8.0%) had many questions left without
       memory, and S6's are of the kind "recipe pls", which never say a preference applies; the always-shown notes held passing things and no lasting ones in S1, S4, S6 and S9. A lower bar for fetching (now 0) is second: at -4, 22 of the 34 refused
       synthetic questions and 2 of the 16 refused controls would pass (chosen on the same data, so it needs a new test). **Fading off by default** (S4 -4.7 points, S9 +0.7).
     - *Step 4, facts in the person's own words* (the maintainer's idea, PAPERS_PENDING P60): show the exact quote each fact already stores, with its neighbours; then make the uncovered sentences searchable.
