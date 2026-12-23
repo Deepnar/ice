@@ -202,6 +202,13 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
     screen reader · uninstalling asks whether to keep the memories. *The trial's stop rule stands:* if adding an ordinary chat means changing much of T3 Code's server, ICE gets a small app of its own that borrows its parts.
     *What is ICE's own in it (maintainer, 2026-12-22: use both as bases so little is written from nothing, and bring ICE's idea into it):* what each answer remembered, from which
     chat and which date; facts with their source and what replaced them; correcting or forgetting one from where it is shown; choosing what a chat may remember.
+    *Decided (maintainer, 2026-12-23):* **three tabs at the top left, like the switcher in Claude Code and Codex: Chat, Chat with tools, Coding.** Coding is T3 Code; the two chat tabs are ICE's own screens.
+    · deep research ([F8](#f8)) is back in, from a Pi package rather than written here · seeing and correcting memory by hand, with the graph ([F3](#f3)) · **own API key in all three tabs**: someone without a Claude Code or Codex
+    subscription codes with Pi on their key · the app shows ICE's background work and lets the person choose its hours, or leaves it as it is now.
+    *Open, proposed:* the background model stays local by default, with its own setting, also when answers come from an API. It reads every exchange, so an online one would send every chat out and cost money on each; and the card is
+    then free, so it need not wait for quiet. An online background model is offered only after its facts are measured against `gemma4:e4b`'s.
+    *Server side:* done 2026-12-23: memory for a message and keeping the exchange (`/memory/recall`, `/memory/keep`), background work (`/background`, `background_hours`). Missing: the graph and entities for apps (only MCP has them), online models with a key.
+
     *Three modes, and how each runs (maintainer's modes; trial 2026-12-23, T3 Code 0.1.17 and Pi 1.11.0, a pretend ICE):*
 
     | Mode | Who answers | Memory | Tried |
@@ -212,7 +219,7 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
 
     So the stop rule is not met on the server's side; the screens (what was remembered, facts, scope, incognito) are still to be tried. *Learned:* T3 Code puts its own instructions around the person's words
     (`<user_request>`, a "came through T3 Code's tools" line, `<runtime_info>`): they are taken off before ICE sees them, or they would be stored as the person's · ICE's chat address refuses tool calls, so a mode with tools needs
-    **two addresses the server lacks: give memory for this message, and keep this exchange** (LSREP's `/recall` and `/add` need the same) · ICE's agent must resume a chat by its id · T3 Code is large and changes daily: ICE keeps
+    **two addresses: give memory for this message, and keep this exchange** (built the same day; LSREP's `/recall` and `/add` need the same) · ICE's agent must resume a chat by its id · T3 Code is large and changes daily: ICE keeps
     its server as it is, puts its own parts in folders of their own, and follows its releases · telemetry off by default in ICE's build.
   - **ICE's ways in (maintainer, 2026-12-22): ICE in the terminal, ICE as the web app, and MCP for coding tools.** Other chat apps are not a goal: what
     lets them connect stays, nobody maintains ICE for them. The terminal app is a full one, as good as Claude Code's or Codex's, and not written in
@@ -220,7 +227,7 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
     web app's tools, so both share their code. It uses only the server's open addresses, like the web app.
     *How they should look (maintainer, 2026-12-22, for later):* the terminal app like the Claude Code, Codex, Qwen Code and DeepSeek command-line apps; the web app like
     T3 Code, its spacing and layout kept, with some of its visual rough edges fixed. The bare page the server ships today is for testing only and goes.
-  - **Stage C, after people use it.** Coding projects with their own memory (reading a project's own notes such as `CLAUDE.md` and never changing them) · tools and web search ([F7](#f7)) · teams: roles, departments, audit. *Left out:* deep research ([F8](#f8)), a different product. *Parked:* several models on one answer ([F12](#f12)).
+  - **Stage C, after people use it.** Coding projects with their own memory (reading a project's own notes such as `CLAUDE.md` and never changing them) · tools and web search ([F7](#f7)) · teams: roles, departments, audit. *Parked:* several models on one answer ([F12](#f12)).
 - [ ] <a id="r5"></a>**R5 arXiv v2 of the paper — after the split, not before (maintainer, 2026-12-21)** — so every
   **⚑ On the day v2 goes up: rename `Deepnar/ice-server` to `ice`** (not before: the name ends the redirect of v1's links; first repoint the
   Hugging Face cards and release notes to `ice-research`).
