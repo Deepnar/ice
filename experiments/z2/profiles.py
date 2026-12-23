@@ -409,12 +409,19 @@ FREE_QUOTA = {"large": 250_000, "mini": 2_500_000}
 # server, so 16 at once ended the day at 2,472,293 by this ledger and past the quota by OpenAI's ($0.25 billed). Now a
 # call holds its estimate while it runs, a failed one is counted at its estimate, and the margin covers other processes.
 FREE_SHARE = 0.92
-_IN_FLIGHT = {"large": 0, "mini": 0}
+HOLD_OUTPUT = 2_000            # held for a running call's reply: the longest of 1,204 verdicts was 1,837, the limit is 16,000
+_IN_FLIGHT = {"large": 0, "mini": 0, "usd": 0.0}
 _FLIGHT_LOCK = threading.Lock()
 FREE_LEDGER = ROOT / "logs" / "openai-free-ledger.json"
 # USD per 1M tokens (input, output), OpenAI's price page as the maintainer showed it 2026-12-02. A model not
 # listed is never paid for.
-PRICES = {"gpt-4.1-mini-2025-04-14": (0.40, 1.60), "gpt-4o-mini": (0.15, 0.60), "gpt-4o-2024-08-06": (2.50, 10.00)}
+# gpt-5.6-terra: input at the cache-write price, which its calls are billed at (price page and the bill of 2026-12-22).
+PRICES = {"gpt-5.6-terra": (2.50, 12.00), "gpt-4.1-mini-2025-04-14": (0.40, 1.60), "gpt-4o-mini": (0.15, 0.60), "gpt-4o-2024-08-06": (2.50, 10.00)}
+
+
+def free_share():
+    """FREE_SHARE, or ICE_OPENAI_FREE_SHARE (0-1) for a run that pays past the line and so wants the free part used up first."""
+    return min(1.0, max(0.0, float(os.environ.get("ICE_OPENAI_FREE_SHARE") or FREE_SHARE)))
 
 
 def free_group(model):
@@ -458,16 +465,21 @@ def _free_guard(gen, role):
     def generate(messages, **kwargs):
         prompt_est = sum(len(m.get("content") or "") for m in messages) // 3
         out_max = int(kwargs.get("max_output_tokens") or 0)
-        hold = prompt_est + out_max
+        out_hold = min(out_max, HOLD_OUTPUT)
+        hold = prompt_est + out_hold
         with _FLIGHT_LOCK:
             used, spent = ledger()
-            paid = used + _IN_FLIGHT[group] + hold > FREE_QUOTA[group] * FREE_SHARE
+            paid = used + _IN_FLIGHT[group] + hold > FREE_QUOTA[group] * free_share()
+            usd = (prompt_est * price[0] + out_hold * price[1]) / 1e6 if paid and price else 0.0
+            spent += _IN_FLIGHT["usd"]
             _IN_FLIGHT[group] += hold
+            _IN_FLIGHT["usd"] += usd
         try:
-            return _counted(messages, kwargs, prompt_est, out_max, spent, paid)
+            return _counted(messages, kwargs, prompt_est, out_hold, spent, paid)
         finally:
             with _FLIGHT_LOCK:
                 _IN_FLIGHT[group] -= hold
+                _IN_FLIGHT["usd"] -= usd
 
     def _counted(messages, kwargs, prompt_est, out_max, spent, paid):
         if paid and (price is None or spent + (prompt_est * price[0] + out_max * price[1]) / 1e6 > paid_budget()):

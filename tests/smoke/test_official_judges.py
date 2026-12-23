@@ -93,6 +93,39 @@ def test_free_guard_counts_calls_in_flight_and_calls_that_failed(tmp_path, monke
     assert list(json.loads((tmp_path / "ledger.json").read_text()).values())[0]["large"] == 100
 
 
+def test_paid_calls_in_flight_never_pass_the_money_limit(tmp_path, monkeypatch):
+    import threading
+    import time
+    from experiments.lme.cloud_provider import ProviderAccessError
+    monkeypatch.setattr(P, "FREE_LEDGER", tmp_path / "ledger.json")
+    monkeypatch.setattr(P, "FREE_QUOTA", {"large": 1000, "mini": 5000})
+    monkeypatch.setattr(P, "PRICES", {"gpt-5.6-terra": (1000.0, 1000.0)})              # $0.20 a call
+    monkeypatch.setenv("ICE_OPENAI_PAID_USD", "5")
+    monkeypatch.setenv("ICE_OPENAI_FREE_SHARE", "0.96")
+    monkeypatch.delenv("ICE_OPENAI_STOP_AT_CAP", raising=False)
+
+    def slow(messages, **kwargs):
+        time.sleep(0.02)
+        return SimpleNamespace(usage={"input_tokens": 100, "output_tokens": 100})
+
+    def worker():
+        guarded = P._free_guard(SimpleNamespace(generate=slow), "gpt56terra")
+        for _ in range(10):
+            try:
+                guarded.generate([{"role": "user", "content": "x" * 300}], max_output_tokens=100)
+            except ProviderAccessError:
+                pass
+    threads = [threading.Thread(target=worker) for _ in range(12)]
+    [t.start() for t in threads]
+    [t.join() for t in threads]
+    data = json.loads((tmp_path / "ledger.json").read_text())
+    day = next(v for k, v in data.items() if k != "paid_usd")["mini"]
+    assert 4.5 < data["paid_usd"] <= 5.0                                             # used, never passed
+    assert day - data["paid_usd"] / 0.2 * 200 <= 5000 * 0.96 + 1e-6                   # the free part came first
+    assert day - data["paid_usd"] / 0.2 * 200 >= 5000 * 0.96 - 200 * 12
+    assert abs(P._IN_FLIGHT["usd"]) < 1e-9
+
+
 def test_free_guard_counts_the_responses_api_too_and_refuses_an_uncounted_reply(tmp_path, monkeypatch):
     monkeypatch.setattr(P, "FREE_LEDGER", tmp_path / "ledger.json")
     reply = SimpleNamespace(text="{}", usage=dict(input_tokens=700, output_tokens=50))
