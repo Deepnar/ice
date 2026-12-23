@@ -100,23 +100,69 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
     that date" · 13 tests in four older files that already failed on v3 (`archive_collision`, `summary_tiers`, `representation_support`, `batch_summary_sources`).
     *Background work, for many people (asked 2026-12-22):* the design stays, one program and no separate queue service; what changes with sign-in is one queue per person served in turn,
     the queue kept in the database, and a second model slot or an online model for background work, since one graphics card runs one job at a time.
-  - **⚑ THE ORDER FROM HERE (2026-12-23). One at a time, top to bottom; each is tested, documented and pushed before the next.** Most of it exists in the server and lacks a way in from an app.
+  - **⚑ THE ORDER FROM HERE (2026-12-23; cut into even pieces the same evening, after a check against both October product plans and the July design brief).** Top to bottom, one at a time; each is tested, documented and pushed before
+    the next. Size is a guess from the pieces built that day: **S** under an hour, **M** a few hours, **L** a day or more. The background model stays local by default (maintainer).
 
-    | | Step | What exists | What is missing | Done when |
-    |---|---|---|---|---|
-    | 1 | **Import chats from anywhere** ([F10](#f10)): **done 2026-12-23** | ChatGPT, Claude, DeepSeek, Gemini and plain logs, as the zip or a file in it; all of it searchable first (733 exchanges in 26 s), then ICE's own background work on each with its real date; chosen chats only; goes on after a restart | its screen, in step 8. Not tried: Gemini's JSON form on a real file, a whole import with the real background model since the change | a zip is searchable in minutes and a chosen chat can be continued |
-    | 2 | **The graph and entities for an app** ([F3](#f3)) | `services/graph.py`: an entity's page, its history, editing its note; only coding tools reach it | addresses for list, page and graph; merge or rename an entity by hand, with undo | an app can draw the graph and correct it |
-    | 3 | **Online models with a person's own key** ([F11](#f11)) | the model list knows an address per model | the key itself, kept safely and never shown or logged; saying plainly that text leaves the computer. **The background model stays local (maintainer, 2026-12-23)** | a chat is answered by an online model, and no log, export or backup holds the key |
-    | 4 | **Commands** ([C11](#c11)) | `/remember` `/slots` `/bookmark` `/search` `/scope` `/forget` `/delete-conversation` `/help`, typed as text | a list an app can show as a menu; the same in all three tabs and the terminal; commands for tasks, decisions, import and background work | one list drives every app |
-    | 5 | **Coding** (Track E) | the code graph, decisions, tasks, goals, reading new commits, ten tools for coding agents over MCP | reaching the running server from an agent (today `ice-mcp` starts an ICE of its own); one step that connects it to T3 Code; T3's projects tied to ICE's | an agent in the Coding tab knows a decision made last week |
-    | 6 | **Pictures, editing and branching** ([B6](#b6), [F13](#f13)) | nothing: pictures are dropped today | a picture reaches a model that can see; a message edited into a new branch | both work from the plain test page |
-    | 7 | **The app: three tabs, starting with plain Chat** ([F1](#f1)) | a trial on T3 Code that needed no change to its server | ICE's name and look; the switcher; Chat with streaming, stop, model choice, memories under each answer | the maintainer uses it instead of the test page |
-    | 8 | **The memory pages** ([F2](#f2), [F3](#f3), [F4](#f4), [F5](#f5)) | addresses for facts, notes, review and undo, settings, documents, background work | the screens: everything ICE knows, the graph, import with its preview, what ICE is doing and its hours | nothing ICE knows is out of the person's reach |
-    | 9 | **Chat with tools, and deep research** ([F7](#f7), [F8](#f8)) | `/memory/recall` and `/memory/keep`; Pi tried with both | ICE's Pi extension; web search, permissions and deep research from tried Pi packages | a researched answer with sources, remembered the next day |
-    | 10 | **The Coding tab**, then **the terminal app** | T3 Code drives Pi, Claude Code, Codex and others | ICE connected to each from the first start; the terminal app on Pi's library | the same memory in all of them |
-    | 11 | **Other people** | one server, one person | sign-in with a database each; someone else installs it; first release | they come back the next day and it remembers |
+    **Part 1. What the apps need from the server**
 
-    *Beside these, whenever the graphics card is free, one at a time and kept only if the score does not fall:* the standing list of preferences (step 3 below, being graded) · facts in the person's own words (step 4 below) · fading checked on written answers · LSREP's three calls and a `lite` run.
+    | | Piece | Size | Done when |
+    |---|---|---|---|
+    | 1.1 | Import chats from anywhere ([F10](#f10)): **done 2026-12-23** (its screen is 3.6) | M | a zip is searchable in minutes |
+    | 1.2 | The graph for an app ([F3](#f3)): list, page, picture, note, rename, merge, undo | S | an app can draw it and correct it |
+    | 1.3 | Choosing what a chat may remember ([C6](#c6)): other chats, one `@` chat, a subject, nothing; what is left out | S | each choice changes what is recalled |
+    | 1.4 | Online models with a person's own key, and other local servers (LM Studio, llama.cpp, vLLM) ([F11](#f11)) | M | an online model answers; no log, export or backup holds the key; the person is told that text leaves the computer |
+    | 1.5 | One list of commands for every app ([C11](#c11)); new: tasks, decisions, import, background work | S | the menu, the terminal and typed text use the same list |
+    | 1.6 | Why each memory was used, "search deeper", thumbs ([F5](#f5), [F16](#f16), [F9](#f9)) | M | an answer can explain its memories and be asked to look again |
+    | 1.7 | Pictures to a model that can see | M | a picture is answered about, not dropped |
+    | 1.8 | Editing a message into a branch ([B6](#b6), [F13](#f13)) | L | neither branch remembers the other's words as its own |
+    | 1.9 | Several answers at once without waiting on each other ([G24](#g24)) | M | two chats answer side by side |
+
+    **Part 2. Coding memory**: design in [specs/R3_coding_memory.md](specs/R3_coding_memory.md)
+
+    | | Piece | Size | Done when |
+    |---|---|---|---|
+    | 2.1 | One address for every coding agent, one command to connect them | M | Claude Code and Pi use the running ICE |
+    | 2.2 | A test of whether coding memory helps, made before the rest | M | the same tasks, with and without |
+    | 2.3 | Coding sessions reach ICE | M | a decision made in Claude Code is known in the next session |
+    | 2.4 | More languages than Python | L | T3 Code's map holds its own code (today 64 things) |
+    | 2.5 | The project's own documents ([E10](#e10)) | M | a rule in `docs/` is found, and the file never changed |
+    | 2.6 | Traps, and "where we stopped" | M | the next session starts with both |
+
+    **Part 3. The app** (T3 Code as the base, ICE's own name and look)
+
+    | | Piece | Size | Done when |
+    |---|---|---|---|
+    | 3.1 | **Drawings of every screen, for the maintainer to choose from**, before any of it is built ([F1](#f1)) | M | one is picked |
+    | 3.2 | The base: ICE's name and look, three tabs at the top left, reaching the server | L | it opens and shows the chats |
+    | 3.3 | Chat: streaming, stop, model, branches, memories under each answer | L | it replaces the test page for the maintainer |
+    | 3.4 | The message box: commands, `@`, what may be remembered, incognito, documents, a big paste as an attachment, pinning a passage ([F6](#f6)) | M | nothing needs the command line |
+    | 3.5 | Memory: facts, notes, habits, the graph, what changed with undo ([F2](#f2), [F3](#f3)) | L | nothing ICE knows is out of reach |
+    | 3.6 | Import and documents, each with its preview | M | someone brings their chats in alone |
+    | 3.7 | Settings, background work and its hours, backup, export, deleting ([F4](#f4)) | M | the same from the app as from the `ice` command |
+    | 3.8 | The first five minutes: what the computer can run, which model, a first chat ([F15](#f15)) | M | a stranger reaches an answer without help |
+    | 3.9 | Keyboard, screen reader, phone size, clear errors | M | every screen works by keyboard alone |
+
+    **Part 4. Tools, research, coding tab, terminal**
+
+    | | Piece | Size | Done when |
+    |---|---|---|---|
+    | 4.1 | Chat with tools: Pi with ICE's memory | M | it remembers, and is remembered |
+    | 4.2 | Web search and page reading, permission for each tool, what is kept from a tool ([F7](#f7)) | M | a web page can neither start an action nor become a fact about the person |
+    | 4.3 | Deep research ([F8](#f8)) | M | a report with sources that hold up |
+    | 4.4 | The Coding tab: ICE in every agent, projects tied, coding memory shown | L | the same memory in Chat and Coding |
+    | 4.5 | The terminal app, on Pi's library | L | as good to use as Claude Code |
+
+    **Part 5. Other people**
+
+    | | Piece | Size | Done when |
+    |---|---|---|---|
+    | 5.1 | Sign-in, a database for each person, safe use from another device | L | two people, and neither can see the other |
+    | 5.2 | LSREP's three calls, a `lite` run | M | the score beside the paper's |
+    | 5.3 | Old failing tests cleared; Windows tried; uninstall that asks about the memories | M | a clean run |
+    | 5.4 | Someone else installs it, then the first release | M | they come back the next day and it remembers |
+
+    *Beside these, whenever the graphics card is free, one at a time and kept only if the score does not fall:* the standing list of preferences (step 3 below, being graded) · facts in the person's own words (step 4 below) · fading checked on written answers.
+    *Later, not forgotten:* teams and shared memory · reading scanned PDFs ([D10](specs/C12_documents.md)) · two models on one question ([F12](#f12)) · phone apps.
   - **Stage A, the server.** One install and start (Postgres with pgvector, migrations, the proxy and its maintenance), replacing `./ice`, `./stop_ice`
     and `setup.sh` · `ice doctor`: what is missing and how to fix it · works on another person's machine: an NVIDIA card is required (2026-12-22),
     with model choices by its size ([F15](#f15)) · other apps connect: a models list, and a chat recognised without ICE's own header (today every message without
