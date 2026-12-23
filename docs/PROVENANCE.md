@@ -10637,3 +10637,23 @@ No model call; saved reads and grades only. Exploratory. `experiments/final/ice_
 - **Paper (v2):** "the author alone graded" and "never erring the other way" were no longer true and are gone; the author gave half of the verdicts
   (218 of 437), not two thirds; how both graders searched the passages is said in appendix I. The judge tests (MINI_JUDGE and the Qwen
   set-up's) keep the verdicts they were chosen on (327 and 290).
+
+## 2026-12-23 — 50 of ICE's 1,619 reads for the six people went out unranked (v3; found while testing fading, R3)
+
+**What happened.** On 8 December the reranker ran out of GPU memory during the reads of CIRCUIT, VIDEO and STORY
+(`retrieval_rerank_degraded reason=OutOfMemoryError` in `local-read-<H>.log`). ICE then kept the fused order, as it is built to,
+and logged a warning; the read counted as done. Reads affected: CIRCUIT 35 of 301, VIDEO 13 of 235, STORY 2 of 293. The 2K reads
+were rebuilt from the same rankings, so the same 50 are affected there. Not affected: the author's and the synthetic histories
+(0 of 3,598 at full size, 0 of 3,290 at 2K) and LongMemEval's reads (0 of 92 with memory; its 184 warnings fell in the replay).
+
+**What it does to the published numbers** (`experiments/final/unranked_reads.py`, saved grades, no model; 47 of the 50 have both grades):
+
+| ICE minus vector search, six people | all reads | without the unranked | only the unranked |
+|---|--:|--:|--:|
+| 2K, Qwen4 and GLM | +17.4 [+13.5, +21.4] | +17.9 [+13.8, +22.0] | +4.3 [-10.2, +19.1] |
+| full size, Qwen4 and GLM | +12.7 [+8.8, +16.7] | +13.3 [+9.3, +17.4] | -4.3 [-17.0, +6.5] |
+| full size, Muse | +10.2 [+6.0, +14.3] | +11.2 [+7.0, +15.4] | -19.1 [-32.0, -6.5] |
+
+The fault ran against ICE; no conclusion changes. **What this does not show:** what the 47 would have scored ranked (they were not
+read again), nor that the 50 are a fair sample (dense histories with long replies are where memory ran out). Every other table built on ICE's
+reads of these three people (evidence found, whose words, parts) contains them and was not recomputed.

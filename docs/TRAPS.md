@@ -3453,3 +3453,13 @@ runner did not check it between stages, so a stop landed nowhere; the runner and
 
 **Rule.** A stop flag must be checked at every point where new work starts, not only inside the loop of the work running when
 it was set; test a stop by sending it during a stage that runs a subprocess.
+
+### 192. A part that failed quietly inside a finished run was counted as measured
+
+**What happened (8 December, found 2026-12-23).** The reranker ran out of GPU memory on 50 of the six people's 1,619 reads. ICE fell
+back to the fused order and logged a warning, as TRAPS 11 asks; the runner saw a finished read, and the grades, tables and paper followed.
+Nobody counted the warnings. It surfaced two weeks later only because a new test compared its own selections with the saved ones and one
+history agreed on 67% of turns where the others agreed on 92 to 99%. It cost ICE about half a point; it could as easily have flattered it.
+
+**Rule.** A run is complete when every part it claims to measure ran on every item. Count the fallback warnings before grading
+(`grep -c degraded`), fail or redo those items, and compare any re-read with the saved one before trusting either.
