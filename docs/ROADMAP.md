@@ -202,6 +202,18 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
     screen reader · uninstalling asks whether to keep the memories. *The trial's stop rule stands:* if adding an ordinary chat means changing much of T3 Code's server, ICE gets a small app of its own that borrows its parts.
     *What is ICE's own in it (maintainer, 2026-12-22: use both as bases so little is written from nothing, and bring ICE's idea into it):* what each answer remembered, from which
     chat and which date; facts with their source and what replaced them; correcting or forgetting one from where it is shown; choosing what a chat may remember.
+    *Three modes, and how each runs (maintainer's modes; trial 2026-12-23, T3 Code 0.1.17 and Pi 1.11.0, a pretend ICE):*
+
+    | Mode | Who answers | Memory | Tried |
+    |---|---|---|---|
+    | **Chat**, no tools at all | ICE's own address | whole, as measured | yes: a 21-line agent in the open ACP protocol passes T3 Code's messages to ICE and shows what was recalled; **no change to T3 Code's server** |
+    | **Chat with tools** (web, files) | Pi | ICE before the run, the exchange back after it, through Pi's own hooks | yes: recall, a tool call, the answer, the exchange handed back |
+    | **Coding** | any agent T3 Code runs: Pi, Claude Code, Codex, OpenCode, any ACP agent | ICE's MCP tools for each of them, set once in T3 Code; automatic only where the agent has hooks | not yet |
+
+    So the stop rule is not met on the server's side; the screens (what was remembered, facts, scope, incognito) are still to be tried. *Learned:* T3 Code puts its own instructions around the person's words
+    (`<user_request>`, a "came through T3 Code's tools" line, `<runtime_info>`): they are taken off before ICE sees them, or they would be stored as the person's · ICE's chat address refuses tool calls, so a mode with tools needs
+    **two addresses the server lacks: give memory for this message, and keep this exchange** (LSREP's `/recall` and `/add` need the same) · ICE's agent must resume a chat by its id · T3 Code is large and changes daily: ICE keeps
+    its server as it is, puts its own parts in folders of their own, and follows its releases · telemetry off by default in ICE's build.
   - **ICE's ways in (maintainer, 2026-12-22): ICE in the terminal, ICE as the web app, and MCP for coding tools.** Other chat apps are not a goal: what
     lets them connect stays, nobody maintains ICE for them. The terminal app is a full one, as good as Claude Code's or Codex's, and not written in
     Python; there is no simple stand-in called `ice chat`. *To try first:* Pi's own terminal library (TypeScript), since Pi already runs the

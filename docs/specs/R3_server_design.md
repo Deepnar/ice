@@ -68,21 +68,21 @@ something, the server gets an address for it. Nothing is wired in behind the sce
 
 | For the app | The server today | Stage A adds |
 |---|---|---|
-| send, stream, fall back when a model fails | yes | stop an answer half way |
+| send, stream, fall back when a model fails, stop half way | yes | – |
 | list, open, rename and search chats | **no** | yes |
 | see which memories an answer used, and where from | partly: counts and legs in the stream | the memories themselves, saved with the answer |
 | what a chat may read; incognito | yes | – |
 | memory notes at three levels | yes | – |
 | facts: look, correct, delete, see how they changed | only through the coding tools' door (MCP) | the same for apps |
-| what ICE decided by itself, and undo | yes | also refuse |
-| documents, on and off per chat | yes | upload from the app, not only a path on the server |
-| import from ChatGPT, Claude, DeepSeek | yes, from a path | upload from the app |
+| what ICE decided by itself, undo and refuse | yes | – |
+| documents, on and off per chat, sent from the app | yes | – |
+| import from ChatGPT, Claude, DeepSeek, sent from the app | yes | – |
 | delete a chat for good, with a preview | yes | – |
 | bookmarks, `/remember`, `/forget`, `/search` | yes | – |
 | models: list, change, refresh | yes | online models with a key |
 | projects and their decisions | only through MCP | the same for apps |
-| settings | **no**: a file on the server | read and change the ones that are safe to change |
-| backup and export | scripts only | yes |
+| settings | yes, a fixed safe list | – |
+| backup and export | export: yes. The exact copy and putting it back: `./ice backup`, `./ice restore` | – |
 | edit a message and branch from it | the table has room for it, nothing uses it | with the app, stage B |
 | thumbs up and down; "search deeper"; pin a passage | **no** | with the app, stage B |
 
