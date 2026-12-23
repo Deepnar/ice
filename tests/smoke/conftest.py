@@ -21,7 +21,7 @@ import pytest
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 
 RESEARCH = re.compile(r"^\s*(from|import)\s+(experiments|scripts)\b", re.M)
-DATABASE = re.compile(r"ICE_TEST_DATABASE|empty_replay_database|disposable_database")
+DATABASE = re.compile(r"ICE_TEST_DATABASE|SessionLocal\(\)|empty_replay_database|disposable_database")
 
 
 def pytest_configure(config):
