@@ -3463,3 +3463,12 @@ history agreed on 67% of turns where the others agreed on 92 to 99%. It cost ICE
 
 **Rule.** A run is complete when every part it claims to measure ran on every item. Count the fallback warnings before grading
 (`grep -c degraded`), fail or redo those items, and compare any re-read with the saved one before trusting either.
+
+### 193. A cut-off request that blocked every later one
+
+**What happened (2026-12-23).** A script asking Ollama for a 24,576-token window was stopped by its time limit. After that, every request
+for that window waited for ever with the card idle, while requests with the already loaded window (8,192) were answered at once: Ollama still
+counted an unfinished request, so it would not reload the model at the new size. It looked like a slow model for four minutes.
+
+**Rule.** No output and an idle card is a stuck request, not a slow one: look at `/api/ps` (its `context_length` against the one asked for).
+Unloading the model (`keep_alive: 0`) frees it. Use one window size for all jobs that share a model.
