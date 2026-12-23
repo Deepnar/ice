@@ -10657,3 +10657,18 @@ were rebuilt from the same rankings, so the same 50 are affected there. Not affe
 The fault ran against ICE; no conclusion changes. **What this does not show:** what the 47 would have scored ranked (they were not
 read again), nor that the 50 are a fair sample (dense histories with long replies are where memory ran out). Every other table built on ICE's
 reads of these three people (evidence found, whose words, parts) contains them and was not recomputed.
+
+## 2026-12-23 — five rules for fading, by evidence found (ICE v4 decision, on v3 stores; R3 step 3; Exploratory)
+
+**Run.** `logs/ice-work-2026-12-22/fade.py` (results `fade-<H>.json`, summary `fade-sum.py`): each history's last FINAL checkpoint restored into its own
+database, every exchange's score recalculated from the replay's event log under a rule (`experiments/z2/decay_overlay.py`; the shipped rule
+reproduced all six stores exactly), the same questions read again. 240 questions with cited turns, 40 a history: S4, S9, VIDEO, STUDENT, CIRCUIT, DEMAND.
+Lift: +0.02 a use, at most +0.10. Reranker: the same model through `ice-server`'s batching. Intervals resample question families. No answering model, no judge.
+
+**Result.** No fading minus fading: found +3.0 [+1.0, +5.4] (12 better, 3 worse), first 8K +4.8 [+1.9, +7.8], first 2K +7.0 [+4.0, +10.3]; needed turns
+over 300 exchanges old +4.5 [+1.4, +7.9] (146 questions). Lift that fades minus no fading: +0.2 [0.0, +0.7]; +0.2 [-1.0, +1.5] at 2K. The table is in ROADMAP R3.
+
+**Checks.** The shipped rule against FINAL's saved reads: the same share found on S4, S9, STUDENT and DEMAND; VIDEO 79.2 against 78.0 and CIRCUIT 78.4 against 74.6,
+where FINAL's reads were partly unranked (entry above). A second round first started on a store the first had changed; its reads were dropped and it was rerun from restored checkpoints.
+
+**What this does not show.** Whether answers improve on the six people (not answered); anything beyond a year; another size of lift.

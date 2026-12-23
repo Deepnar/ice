@@ -165,7 +165,18 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
       Answers became about half as long or shorter, and most of the lost ones left out a detail the key asks for. 41 questions show no gain, not a firm loss. Step 2 is closed with the dates wording as shipped.
     - *Step 3.* **Old and new values shown together and marked**: when ICE gave the six people an old value, the new one was in the prompt 44 of 46 times. By history (2026-12-23; about a third of them read), 25 of the 46 are in the two story histories, where many look like two scenes with nothing changed, so the room is nearer 21; to be tested on those with questions where nothing changed as controls. **Lasting preferences always shown**: only S6 (24.7%) and LongMemEval-S (8.0%) had many questions left without
       memory, and S6's are of the kind "recipe pls", which never say a preference applies; the always-shown notes held passing things and no lasting ones in S1, S4, S6 and S9. A lower bar for fetching (now 0) is second: at -4, 22 of the 34 refused
-      synthetic questions and 2 of the 16 refused controls would pass (chosen on the same data, so it needs a new test). **Fading off by default** (S4 -4.7 points, S9 +0.7).
+      synthetic questions and 2 of the 16 refused controls would pass (chosen on the same data, so it needs a new test). 
+      **Fading: off in `ice-server` (2026-12-23).** Five rules on 240 questions (last checkpoint of S4, S9, VIDEO, STUDENT, CIRCUIT and DEMAND, 40 each), by the share of needed exchanges found, no answering model:
+
+      | Rule | all shown | first 8K | first 2K |
+      |---|---|---|---|
+      | fading as in the paper | 85.1 | 66.6 | 48.8 |
+      | the same, a used memory lifted up to 10% above normal | 85.9 | 66.6 | 49.2 |
+      | **no fading** | **88.1** (+3.0 [+1.0, +5.4]) | **71.4** (+4.8 [+1.9, +7.8]) | **55.7** (+7.0 [+4.0, +10.3]) |
+      | only the lift fades (the maintainer's rule) | 88.4 | 72.1 | 55.9 |
+      | a lift that never fades | 88.4 | 72.1 | 56.2 |
+
+      The lift adds +0.2 [0.0, +0.7] over no fading, +0.2 [-1.0, +1.5] at 2K, so the simpler rule was taken. Facts and procedures were left as they are. Answers were compared only in the paper's own runs (S4 -4.7 with fading, S9 +0.7), not on the six people.
     - *Step 4, facts in the person's own words* (the maintainer's idea, PAPERS_PENDING P60): show the exact quote each fact already stores, with its neighbours; then make the uncovered sentences searchable.
       *Designed and measured, not a fixed number of sentences around every fact (maintainer, 2026-12-22).* To be settled in a short design before any code: **how much around it** (within one exchange; a limit in tokens; the question asked, when the
       quote is the answer to it; more only when the sentence does not stand alone); **no repeats** (facts from the same place are merged into one passage, and nothing is shown that the exchange beside it already holds); **what it costs** (it competes with
