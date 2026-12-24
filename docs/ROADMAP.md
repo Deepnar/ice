@@ -180,6 +180,14 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
     | 4.4 | The Coding tab: ICE in every agent, projects tied, coding memory shown | L | the same memory in Chat and Coding |
     | 4.5 | The terminal app, on Pi's library | L | as good to use as Claude Code |
 
+    *Rules for parts 2 and 4 (maintainer, 2026-12-24).*
+    - **ICE is quiet wherever an agent works.** Only the plain chat gets memory put into every prompt. In chat with tools and in coding, ICE gives memory when the model asks for it, or at the few moments where giving it unasked was measured
+      to help (to be found in 2.2: for example one short start of a session). Reason: an agent sends its whole prompt again at every step, so 8,000 tokens put in once are paid for on every step and use up the person's allowance.
+      So 2.2 counts the tokens ICE adds over a whole task beside whether the task was done, and what ICE adds unasked has a small fixed limit.
+    - **"Coding ICE" is agentic ICE**: one way of working for the Coding tab and for chat with tools, not two.
+    - **Any agent program on the person's computer, not only Pi.** T3 Code already runs Claude Code, Codex, OpenCode, Cursor and others with the person's own sign-in; ICE keeps all of them, and chat with tools offers the choice too (Pi is only the one that is always there).
+    - **Computer use in chat with tools**: when 4.1 or 4.2 is reached, search for a free module that lets the model use the screen, mouse and keyboard, and compare a few on speed, how often a task succeeds, tokens per step, licence, Linux and Windows. Each use asks permission as in 4.2.
+
     **Part 5. Other people**
 
     | | Piece | Size | Done when |
