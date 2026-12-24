@@ -474,6 +474,34 @@ prefix cuts. See `PROVENANCE.md` prompt-budget repair for validation limits.
 
 # Track F — Frontend & UX (custom frontend era)
 
+## <a id="f5-f9-f16"></a>F5, F9, F16 — Why a memory was used, thumbs, and looking again (R3 piece 1.6)
+
+*Server half DONE in `ice-server` 2026-12-23; the screen is R3 piece 3.3.* [← F5](ROADMAP.md#f5) · [F9](ROADMAP.md#f9) · [F16](ROADMAP.md#f16). Design: `ice-server`, `docs/ICE_Architecture.md` §11.5.
+
+**What it does.** Every answer keeps, per memory, which search found it, the words it shares with the question, how well it fits, and where it was said. An answer can be called good, wrong or changed, and a memory can be kept out of one chat; all of it can be
+taken back. When the person writes that something is not true (any more), the background model understands it from the meaning, not from words. When the memory does not hold what is asked, the answering model says what to look for, ICE searches once more
+with twice the room, and the model answers from that, or says it is not there and names the closest memories. `/deeper` and *Look further* do that at once.
+
+**Measured** (public histories STORY and CIRCUIT unless said; few questions, so directions and not sizes):
+- *Which way to search deeper* (the 18 of 105 questions whose needed exchanges the first search did not all bring; share found, STORY / CIRCUIT): first search 11 / 14% · three times the candidates, same room 11% (STORY) · twice the room 32 / 46% · with three
+  further searches 39 / 46% · from the three best pieces 39 / 46%. More room does most of it.
+- *Does the model notice* (Qwen3.6-35B): nothing like it in memory: asks in 13 of 19; asks wrongly in 0 of 33; **something similar in memory: 1 of 21**.
+- *"Say it was not discussed"*, the paper's parts-test sentence, is now on: made-up answers 4 of 19 instead of 9. In the parts test: accuracy +0.3 [-3.5, +4.2].
+- *"That is not true"* (gemma4:e4b, 62 made-up replies): 57 judged exactly right, 0 false alarms in 31; 20 of 20 plain changes of subject left alone. **The live try still found one false alarm** (a new question about rivers marked the answer about Mongolia as wrong, and ICE then
+  doubted a right fact), so blaming an *answer* now needs a second, separate question that agrees (17 of 18; the 18th is stopped by the first). Blaming a memory is unchanged.
+- *Telling it something* ("we called the boat Marigold") starts a needless second look in 2 of 14; the reply is right and some seconds later. Wording did not change it.
+
+**Tried and not kept; can be come back to.** The small background model reading how the answer begins: it sees "it is not there", not an invented answer, and swapping it with a 35B model costs 10 s on a 24 GB card. The reranker reading the same: no clean limit.
+The best reranker score as the signal: no better than chance (AUC 0.55). A list of what is untrue instead of one judgement per memory: 36 of 62.
+**Official HyDE and ReAct** (asked by the maintainer; same 18 questions, Qwen3.6-35B writing; fully found, of 18): twice the room 5 · with three searches of its own words 5 · HyDE (five imagined exchanges, averaged with the question) 6, about 8 s more · ReAct (read what was
+found, search again, up to three rounds) 6, about 20 s more. One question more is too little to pay that on every second look; HyDE without the extra room finds 1. Worth trying again on more questions, ReAct first (STORY 43% of the needed exchanges against 32%).
+
+**Faults found on the way, fixed:** `GET /export` failed on any store with search pieces, and an import on computed columns (both from 2026-12-22); four tests had failed since pieces 1.3 and 1.5, because only a part of the database group was run then.
+
+**Not measured:** the effect of the offer on ordinary answers by a judge (waits for the free judge); other answering models.
+
+**Seen, belongs to [1.9](ROADMAP.md#g24):** on a 24 GB card a 35B answering model and the background model push each other out; a message sent while a background job runs waited 74 s.
+
 ## <a id="f10"></a>F10 — Conversation import (LSREP as migration tool)
 
 *DONE 2026-07-20.* [← back to the queue](ROADMAP.md#f10)
