@@ -161,6 +161,10 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
 
     *Left in 1.8:* the other branches inside imported ChatGPT, Claude and DeepSeek chats (counted, not read); an edited *first* message when the app does not say which one it replaces; decisions and tasks noted in a version that was left (they belong to the project: part 2).
 
+    *Where the leftovers go (2026-12-24).* **Before the first release**, inside the piece they belong to: decisions noted in a version that was left (part 2) · the other branches and the pictures of imported chats (3.6) · pictures inside Word
+    files, slides and PDFs that also have text (3.6) · HEIC, the photo format of iPhones (3.4) · real speech, measured (3.4, with voice typing). **After it**: choosing the model by how hard a question is ([F11](#f11)). **Stays as it is**: another app that
+    edits its first message without saying so cannot be told from one that sends a new message; ICE's own app says so.
+
     **Part 2. Coding memory**: design in [specs/R3_coding_memory.md](specs/R3_coding_memory.md)
 
     | | Piece | Size | Done when |
@@ -304,6 +308,14 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
       quote is the answer to it; more only when the sentence does not stand alone); **no repeats** (facts from the same place are merged into one passage, and nothing is shown that the exchange beside it already holds); **what it costs** (it competes with
       whole exchanges inside the same memory size, so evidence found at 2K, 4K, 8K and 16K decides); **who, when, and whether it was replaced** stay on it, as in step 3. Each rule is compared with the plain version, one sentence either side, and
       dropped if it does no better. Known risk: search by small pieces alone lost 4.7 points in the first 8K, so pieces add to whole exchanges and do not replace them.
+    - *Step 4b, the model's own context together with ICE* (maintainer, 2026-12-24; to be tried when step 4 is reached, not before). **Today** every message is a new prompt: ICE's memory first, then the last messages of this sitting
+      (30% of the room in a short chat, 15% in a long one; at most 40 exchanges), all of it at most 40,000 tokens however much the model can hold. **The idea:** let the model hold the chat itself, word for word and in order, as far as it
+      reads well, and let ICE bring only what is not in there: other chats, and what no longer fits.
+      *Why it is worth trying, from the paper's runs:* where the history fits, reading all of it did better (LongMemEval, 100 questions: 94 against ICE's 88, for 112K tokens against 6.7K); where it does not, ICE did better or as well for much less
+      (synthetic: 88.9% against 85.2%, 27K against 112K; BEAM 500K: 0.726 against 0.481 for the last 256K, and 0.725 for the full history). Neither run tried both together.
+      *To compare:* (a) today; (b) the whole chat up to a limit, ICE for the rest; (c) as b, with the memory beside the newest message instead of before the chat, so the beginning of the prompt stays the same and need not be read again
+      ([C14](#c14)); nothing given twice in either. At several limits (8K, 16K, 32K, 64K where the card allows), since a local model reads a long prompt worse and slower. Counted: right answers, tokens, seconds to the first word.
+      Kept only if answers do not fall. In chat with tools and coding this is already how it is: the agent holds its own context, and ICE answers when asked.
     - *Not worth doing:* retraining the classifier (evidence changed on at most 1 of 322 questions, CLASSIFIER_REREAD).
     - *Say which ICE it is:* the paper's is v3, frozen here; `ice-server` is newer and its README and releases say so, with its own numbers.
   - **Stage B, ICE's chat app.** Chat with streaming, model choice and branching ([F1](#f1), [B6](#b6), [F13](#f13)) · see why each memory was used and
