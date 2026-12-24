@@ -474,6 +474,36 @@ prefix cuts. See `PROVENANCE.md` prompt-budget repair for validation limits.
 
 # Track F — Frontend & UX (custom frontend era)
 
+## <a id="r3-1-7"></a>R3 piece 1.7 — Pictures in a chat, scanned PDFs, sound and video (`ice-server`)
+
+*DONE 2026-12-24.* [← back to the queue](ROADMAP.md#r3)
+
+**Before.** A picture in a message was dropped without a word (`client_chat.text_of` kept only the text parts), so ICE answered as if it had not come. A scanned PDF was refused; pictures, sound and video could not be sent at all.
+
+**Now.** A model that can see gets the picture itself; for one that cannot, the background model (gemma4:e4b, on the computer) first writes down what is in it. After the answer the same model writes what the picture shows, and all its words, into the exchange as something *a file* says, never the person; so it is found in later chats, and the picture is shown to the model again. Sound is put into words before the answer. Scans, pictures, recordings and videos are documents too, read page by page or five minutes at a time, going on after a restart and stepping aside for the person and for shorter work. Architecture §11.6 and §14.5 of `ice-server`.
+
+**Measured** (gemma4:e4b, RTX 5090 laptop):
+
+| What | Result |
+|---|---|
+| a slanted, noisy page, 646 words, cut in three | 99.5% right (99.7 to 100% with the first wording), about 18 s |
+| a cleaner page of 323 words, in one look | 82%; in pieces 100% |
+| tesseract on the same two | 95.7%, 94.9% |
+| a screenshot with five panels | all panels read, 16 to 44 s |
+| 176 s of a computer's voice | 4.7 s; 299 of 308 words heard, names often misspelled |
+| seven two-word clips of a person, one of noise | all right; nothing invented for the noise |
+
+Tried live with Qwen3.6-35B: a question on a screenshot, a follow-up, the same screenshot asked about from another chat, a sound note recalled from another chat, a scanned page, "what does the page say after signing in, and when" on a video, a model that cannot see (granite4.2:8b), the test page.
+
+**What trying it found.**
+- One wording for reading gave "NO TEXT" for a dark panel full of text; naming small and grey text and buttons cured it, and forbidding descriptions stopped invented labels such as "[Top Bar]".
+- Cutting a screenshot at its thinnest column cut through letters: panels are now parted only where an empty band runs from top to bottom.
+- Ollama's OpenAI address refuses a picture with error 500, not 400: the retry with words covers both.
+- ICE's fallback answering model, `qwen2.5:7b`, writes nonsense in Ollama 0.40 (intact file, card and processor alike): the default is now `gemma4:e4b`. The installer asks for a model, so only a start from source was affected.
+- A document whose job stood aside for the person was marked failed for a moment: fixed.
+
+**Not covered:** pictures inside Word files, slides and PDFs that also have text; pictures in imported chats; HEIC; longer real speech is not measured.
+
 ## <a id="f5-f9-f16"></a>F5, F9, F16 — Why a memory was used, thumbs, and looking again (R3 piece 1.6)
 
 *Server half DONE in `ice-server` 2026-12-23; the screen is R3 piece 3.3.* [← F5](ROADMAP.md#f5) · [F9](ROADMAP.md#f9) · [F16](ROADMAP.md#f16). Design: `ice-server`, `docs/ICE_Architecture.md` §11.5.
