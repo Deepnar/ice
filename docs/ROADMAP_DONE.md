@@ -474,6 +474,40 @@ prefix cuts. See `PROVENANCE.md` prompt-budget repair for validation limits.
 
 # Track F — Frontend & UX (custom frontend era)
 
+## <a id="r3-1-9"></a>R3 piece 1.9 — Several answers at once (G24; `ice-server`)
+
+*DONE 2026-12-24.* [← back to the queue](ROADMAP.md#r3) · [G24](ROADMAP.md#g24)
+
+**What this entry got wrong about its subject.** G24 blamed database calls on the event loop. Tried with two chats at once, any other request was still answered within 0.1 s. The real waits were on the graphics card: background work, a model loaded again, and thinking that nobody was shown.
+
+**Now.**
+- Background work steps aside the moment a message arrives: its model call is cut and the same call is made again afterwards, so nothing it had done is lost.
+- The answering model is loaded while the memories are looked up.
+- What a model thinks is shown beside the answer, and can be turned off (`answer_thinking`, or `think: false` for one message).
+- An app is told when another answer is being written (`waiting`).
+- No database or Ollama call is left on the event loop; a test listens for any.
+
+**Measured** (RTX 5090 laptop, Qwen3.6-35B answering, gemma4:e4b in the background, thinking off, one run each; first word of the answer):
+
+| | Before | Now |
+|---|---|---|
+| message one second after the background model was loaded | 17.7 s | 8.5 s |
+| message as it was loaded | 13.4 s | 9.9 s |
+| nothing else going on | 7 to 8 s | 7 to 8 s |
+| the same question, the model thinking or not | 12.7 s after the memories, nothing shown | thinking shown, or 1.6 s without |
+
+Two chats at once on one model: first words after 13.8 and 17.8 s, against 8.3 s alone; the second waits for the first one's memories to be sorted. The 74 s seen on 24 December was not reproduced; its cause (a long background job, then loading again) is what steps aside now.
+
+**Decisions.**
+- *Repeat the call, not the job.* A job that stands down at any point loses what it wrote so far, which is why the claim pass was never allowed to (2026-10-17). A single call has nothing to lose.
+- *One exception:* when any database session waits for a row, the job stands down after all; its own lock could be what the answer waits for.
+- *"Stand down" is no ordinary error any more* (`JobYielded`): ten hand-written guards are gone, and two places that had forgotten theirs cannot store a wrong default.
+- *Ollama's own number of places stays the owner's choice* (`OLLAMA_NUM_PARALLEL`, in the README): ICE cannot set it. With two, a short question behind a long answer began after 2.7 s instead of 5.4; the long one took 6.8 s instead of 4.8. Through ICE, a short question behind a 1,500-word story in another chat, both thinking: 52 s until the model began with one place, 15 s with two. **This setting decides whether two long answers really run side by side.**
+
+**Checked:** `tests/smoke/test_side_by_side.py`; all rails green (633 quick, 327 with a database); live runs above; the page in the browser.
+
+**Not covered:** two large models that do not fit together still take turns; a second message in a chat still being answered does not see that answer; sorting memories, about 5 s, is one question at a time.
+
 ## <a id="r3-1-8"></a>R3 piece 1.8 — Editing a message into a branch (B6, F13; `ice-server`)
 
 *DONE 2026-12-24.* [← back to the queue](ROADMAP.md#r3) · [B6](ROADMAP.md#b6) · [F13](ROADMAP.md#f13)

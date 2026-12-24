@@ -119,7 +119,7 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
     | 1.6 | Why each memory was used, "search deeper", thumbs ([F5](#f5), [F16](#f16), [F9](#f9)): **done 2026-12-23** (its screen is 3.3) | M | an answer can explain its memories and be asked to look again |
     | 1.7 | Pictures in a chat; with them scanned PDFs, sound and video: **done 2026-12-24** ([record](ROADMAP_DONE.md#r3-1-7); its screen is 3.4) | M | a picture is answered about, not dropped |
     | 1.8 | Editing a message into a branch ([B6](#b6), [F13](#f13)): **done 2026-12-24** ([record](ROADMAP_DONE.md#r3-1-8); its screen is 3.4) | L | neither branch remembers the other's words as its own |
-    | 1.9 | Several answers at once without waiting on each other ([G24](#g24)) | M | two chats answer side by side |
+    | 1.9 | Several answers at once without waiting on each other ([G24](#g24)): **done 2026-12-24** ([record](ROADMAP_DONE.md#r3-1-9)) | M | two chats answer side by side |
     | 1.10 | **Topics**: what a person's chats have been about, across all of them, to choose memory from (below) | M | a topic holds the right exchanges from several chats; unless one is chosen, recall is exactly as before |
 
     *Topics (asked 2026-12-23).* Today's subjects are made inside one chat each. A topic goes across chats: "clothes" gathers "looking for scarves" in one chat and "styling advice" in another. The earlier mistake is not repeated: ICE itself
@@ -160,6 +160,14 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
     - Code is not turned back by ICE: undoing file changes stays with T3 Code's checkpoints.
 
     *Left in 1.8:* the other branches inside imported ChatGPT, Claude and DeepSeek chats (counted, not read); an edited *first* message when the app does not say which one it replaces; decisions and tasks noted in a version that was left (they belong to the project: part 2).
+
+    *How 1.9 fits T3 Code and Pi (read in their docs and code, 2026-12-24).*
+    - **T3 Code runs many threads at once, each with its own agent**, and queues or "steers" a message typed while one works. So ICE must take several questions at once from one person, which it now does. The queue inside a chat stays T3 Code's.
+    - **Pi already reads `reasoning_content`** from any server that speaks OpenAI's format, so what a model thinks shows there through ICE without anything built.
+    - **What ICE adds:** on a home computer with one card, neither knows that something else is using it. ICE's own learning now makes way for the answer, wherever the message came from (`/memory/recall` counts too).
+    - For 3.4: show `waiting` and the thinking as T3 Code shows its own, and offer "answer without thinking" beside the model.
+
+    *Left in 1.9:* the installer could offer Ollama's second place (when someone else installs it, step 6); while another program's agent writes with a model on the same card, ICE only knows of it during `/memory/recall`: with the agent rules, part 4. Sorting memories takes about 5 s per question and one question at a time; it is the largest wait left.
 
     *Where the leftovers go (2026-12-24).* **Before the first release**, inside the piece they belong to: decisions noted in a version that was left (part 2) · the other branches and the pictures of imported chats (3.6) · pictures inside Word
     files, slides and PDFs that also have text (3.6) · HEIC, the photo format of iPhones (3.4) · real speech, measured (3.4, with voice typing). **After it**: choosing the model by how hard a question is ([F11](#f11)). **Stays as it is**: another app that
@@ -668,7 +676,7 @@ The experiments showed Codex is the most ambitious *and* most handicapped subsys
     different callers. Both are named, so this is not a dead-constant deletion —
     **merging them is a behaviour decision** about which path should win when the
     routed model is unknown to the registry. Decide, then delete one.
-- [ ] <a id="g24"></a>**G24 Async hygiene in the hot path** `(bug-adjacent — from the audit)` — `chat_completions` is `async def` but issues several **synchronous** `db.query(...)` calls directly on the event loop (only some paths use `asyncio.to_thread`), blocking all concurrent request handling during DB waits. Single-user tolerable today; fix opportunistically when E0's service-layer extraction rewrites main.py anyway (wrap DB work or move to async sessions — decide once, in the service layer, not per-call).
+- [x] <a id="g24"></a>**G24 Async hygiene in the hot path** `(bug-adjacent — from the audit)` — **DONE in `ice-server` 2026-12-24** (R3 piece 1.9, [record](ROADMAP_DONE.md#r3-1-9)). It was the smallest of the waits. The item as written: `chat_completions` is `async def` but issues several **synchronous** `db.query(...)` calls directly on the event loop (only some paths use `asyncio.to_thread`), blocking all concurrent request handling during DB waits. Single-user tolerable today; fix opportunistically when E0's service-layer extraction rewrites main.py anyway (wrap DB work or move to async sessions — decide once, in the service layer, not per-call).
   - **Schedule (2026-10-15):** parked until after the experiments (quality of life). See CURRENT POSITION at the top.
 - [ ] <a id="g25"></a>**G25 Log privacy** `(new — from the audit; ⚠ RE-MEASURED 2026-08-08, the original claim is WRONG)` — the DB is the *intended* store; logs would be an unintended second copy that never decays and gets no scoping/deletion semantics. **C10 (2026-07-19) deliberately does NOT touch logs and says so:** every deletion manifest restates the caveat verbatim (`services/conversations.py::LOGS_CAVEAT` names G25 as the owner). Add a settings toggle to redact/truncate message content in logs (keep IDs, decisions, and telemetry), defaulting to redacted once the F-track product era starts; update the caveat string when it ships.
   - **Schedule (2026-10-15):** parked until after the experiments (quality of life). See CURRENT POSITION at the top.
