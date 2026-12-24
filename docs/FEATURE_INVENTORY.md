@@ -1419,7 +1419,7 @@ and the rendered architecture doc.
 | Non-Python languages in the code graph | `src/coding/code_graph.py:22-24,208` | `iter_python_files` globs `*.py` only; the tree-sitter seam is a comment. |
 | `--http` MCP transport | `src/mcp/server.py:503,511` | Implemented, but stdio is the default and the harness path; nothing else in the repo uses streamable-http. |
 | Review-queue REJECT over REST | `src/api/routers/user_control.py:176-183` | `approve` has an endpoint, `reject` does not. `review_svc.reject` is MCP-only. |
-| `parent_message_id` branching seam | `src/memory/models.py:75` | Nullable self-FK; no chat/import-ingestion writer or retrieval traversal. State-copy portability can round-trip externally populated links, but provider conversation imports flatten branches. Cold rows do not carry the pointer. v3 working store audit 2026-09-23: 0/180 non-NULL; do not credit it as active lineage. |
+| `parent_message_id` branching seam | `src/memory/models.py:75` | Nullable self-FK; no chat/import-ingestion writer or retrieval traversal. State-copy portability can round-trip externally populated links, but provider conversation imports flatten branches. Cold rows do not carry the pointer. v3 working store audit 2026-09-23: 0/180 non-NULL; do not credit it as active lineage. In `ice-server` versions of a chat are conversations instead (R3 piece 1.8). |
 | `install_git_hook` | `src/services/projects.py:86,122` | Default `False`; the MCP description tells the model to ask first. The 10-min poll is what actually runs unless the user opts in. |
 
 ---

@@ -474,6 +474,36 @@ prefix cuts. See `PROVENANCE.md` prompt-budget repair for validation limits.
 
 # Track F — Frontend & UX (custom frontend era)
 
+## <a id="r3-1-8"></a>R3 piece 1.8 — Editing a message into a branch (B6, F13; `ice-server`)
+
+*DONE 2026-12-24.* [← back to the queue](ROADMAP.md#r3) · [B6](ROADMAP.md#b6) · [F13](ROADMAP.md#f13)
+
+**Before.** An edited message was stored as one more message of the same chat. Tried live with a made-up project: "the roof will be corrugated steel", edited to "cedar shingles". Asked afterwards what the roof is made of, ICE said "first corrugated steel, then changed to cedar shingles" in the edited chat, in the first version (where cedar was never said) and in a new chat.
+
+**Now.** An edited message, or one answered again, starts another *version* of the chat: a conversation that begins with what was said before that message. Nothing is copied or thrown away. A version remembers its own words and what came before; from another version it takes nothing: no message, no fact, and not that a fact was replaced or called untrue there. Every other chat uses the version last written in, unless the person picks one. The list shows the chat once, a message shows "2 of 3" with a way to each, and deleting the chat deletes all versions. *New chat from here* makes a chat of its own with the same beginning. Architecture §11.7 of `ice-server`.
+
+| Asked after the edit, same words (Qwen3.6-35B) | Before | Now |
+|---|---|---|
+| in the edited version | first steel, then cedar | cedar shingles |
+| in the first version | first steel, then cedar | corrugated steel, the only one told |
+| in a new chat | first steel, then cedar | corrugated steel (the version last written in) |
+
+**Decisions.**
+- *A version is a conversation, not links between messages* (`parent_message_id` had been set aside for this). Everything in ICE that chooses memory works on conversations, so choosing, privacy, projects, deletion and export hold without a second path.
+- *Nothing is marked in the store.* Which version counts is worked out when a question comes; going back to an older version needs no repair. Marking facts as "from an unused version" would have had to be undone at every switch.
+- *Apps that send the whole chat need no change:* another message after the same earlier questions, when the first was answered, is an edit. Such an app cannot show that its *first* message was edited.
+
+**What building it found.**
+- A private chat never read its own last messages, so a follow-up question there had no context. Fixed.
+- The page looked for the finished exchange while it still counted itself as busy, so a new message got no "Edit" until the chat was opened again: found by trying it in the browser, not by a test.
+- The test for stopping an answer pressed stop after 0.6 s and failed on a busy computer; it now waits for the first words.
+
+**Checked:** `tests/smoke/test_branches.py` 22/22; all rails green (633 quick, 317 with a database); migration up, down, up and `alembic check`; the page in the browser (switching, editing, answering again, new chat from here, an edit that fails). In stores without versions a chat may search exactly what it could before (compared on two).
+
+**Cost per question:** 0.1 ms in a store without versions; 12 ms in one of 950 exchanges with 21 made-up versions, 466 exchanges left out. Exchanges had no index by chat; they have one now.
+
+**Not covered:** the other branches of imported chats; an edited first message when the app does not say so; decisions and tasks of a project.
+
 ## <a id="r3-1-7"></a>R3 piece 1.7 — Pictures in a chat, scanned PDFs, sound and video (`ice-server`)
 
 *DONE 2026-12-24.* [← back to the queue](ROADMAP.md#r3)
