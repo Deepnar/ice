@@ -3487,3 +3487,9 @@ yes or no, and plant wrong ones first: a judge that accepts them says nothing. R
 **2026-12-26, R3 2.1.** To see whether a coding agent would ask ICE, OpenCode was started with every permission granted (`--auto`) and a small local model. It did not ask ICE: it tried two web searches with the question in them. The question came from a public history and both searches failed, so nothing was lost; with a private history it would have been a leak.
 
 **Check:** a live test of an agent forbids everything first and allows the one tool under test. It runs in a throwaway home folder, so the person's own settings stay as they are, and never on a private history while any tool that reaches the internet is allowed.
+
+### 196. A test of an agent whose answers lay one folder up
+
+**2026-12-26, R3 2.2.** A coding agent was given a project in a folder beside its own home folders and the results of earlier runs. In its second minute it searched `..` for a function's name. The sandbox let it: it stops writing outside the project, not reading. The run would have measured an agent that can read the other runs.
+
+**Rule.** Shut an agent under test in a box that holds the programs, the project and a new home, nothing else (`bubblewrap`), and read what it did in the first run before starting the long one. The same look showed that the model's calls to its tools were broken, which in the counts would have been "wrong answers".

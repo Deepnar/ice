@@ -474,6 +474,36 @@ prefix cuts. See `PROVENANCE.md` prompt-budget repair for validation limits.
 
 # Track F — Frontend & UX (custom frontend era)
 
+## <a id="r3-2-4"></a>R3 piece 2.4 — The code map in nine languages (`ice-server`)
+
+*DONE 2026-12-26* (`0fa4e49`, `8752666`, `8ddd259`). [← back to the queue](ROADMAP.md#r3)
+
+**Before.** Only `.py` files were read. T3 Code, 9,548 files, gave 64 things. Each function cost several questions to the database.
+
+**Now.** TypeScript, JavaScript, Go, Rust, Java, C, C++ and C# as well, with tree-sitter, by one reader and one row of a table per language: functions, methods, classes, interfaces, types, enums, top-level constants, with place, signature and first line of comment, and which calls which. Git says which files are the project's. `ice code add FOLDER` lends an ICE in Docker a folder, read-only.
+
+**Measured.**
+
+| | before | now |
+|---|--:|--:|
+| T3 Code: things found | 64 | 112,754 |
+| T3 Code: links between them | few | 146,731 (95% sure) |
+| T3 Code: first reading | 3 s | 58 s, 650 MB of memory |
+| T3 Code: one changed file | | 1.4 s |
+| T3 Code: finding a name | | 0.03 s |
+| `ice-server`'s Python: first reading | 20.0 s | 1.6 s |
+| `ice-server`'s Python: things, links | 3,217 / 5,775 | the same ones |
+
+**What this entry got wrong about its subject.** It was called a matter of languages. The reading was the small part: 27 s for all of T3 Code. What stood in the way was a map that asked the database per function, skipped every folder named `models` or `data`, and stopped altogether on a class and a function whose names differ only in case, or on a docstring of only spaces. ICE's own repo, with nine such pairs, could not be mapped any more.
+
+**Not taken.** The rules for names that come with each grammar (`tags.scm`, as Aider uses): TypeScript's leave out plain functions, C#'s package has none. A package of all grammars in one: larger, and newer versions fetch grammars while running.
+
+**Tried and corrected.** A limit of 500 KB for "made by a program" left out four of T3 Code's own adapters, written by hand; it is 2 MB. `const x = list.find((n) => …)` was taken for a function.
+
+**Not covered.** Go, Rust, Java and C#: a call into another file is linked only when one function has that name. The whole Docker image was not rebuilt; `git` in it was tried in a small one (138 MB more).
+
+---
+
 ## <a id="r3-2-1"></a>R3 piece 2.1 — One address for every coding agent (`ice-server`)
 
 *DONE 2026-12-26* (`599f28b`, `73f0478`, `f064226`, `a7763b7`). [← back to the queue](ROADMAP.md#r3)
