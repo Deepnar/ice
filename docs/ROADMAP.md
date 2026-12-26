@@ -222,6 +222,9 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
     | 3.8 | The first five minutes: what the computer can run, which model, a first chat ([F15](#f15)) | M | a stranger reaches an answer without help |
     | 3.9 | Keyboard, screen reader, phone size, clear errors | M | every screen works by keyboard alone |
 
+    *For 3.1 and 4.5 (maintainer, 2026-12-26).* The look starts from T3 Code and the maintainer's own presentation app, with ICE's own colours. Before drawing, study with screenshots how the Claude Code app and the Codex app work; for 4.5 their two terminal programs, as a mixture with Pi's.
+    *Open question, 2026-12-26:* a real desktop app after all? T3 Code already has one (`apps/desktop`, Electron). It would be the window and the installer; the database and the server stay a program of their own beside it, so nothing needs to be packed into the app. Decided before 3.2.
+
     **Part 4. Tools, research, coding tab, terminal**
 
     | | Piece | Size | Done when |
