@@ -474,6 +474,41 @@ prefix cuts. See `PROVENANCE.md` prompt-budget repair for validation limits.
 
 # Track F — Frontend & UX (custom frontend era)
 
+## <a id="r3-1-10"></a>R3 piece 1.10 — Topics across all chats (`ice-server`)
+
+*DONE 2026-12-26.* [← back to the queue](ROADMAP.md#r3)
+
+**What this entry got wrong about its subject.** It planned to group the exchanges by their vectors, with the graph as a second signal. Messages group by how they are written: "continue" is nearest to "continue". What groups well is one written line on what each subject was about.
+
+**Now.** Every half hour the background model reads what is new in each chat and writes one line per subject ("Scarves: looking for a scarf to go with a coat"). Lines alike in meaning become one topic, which the model then names. A person can rename, join, part, split, remove and make topics and put an exchange in or take it out; that holds, and what is like a corrected exchange goes the same way later. A topic changes nothing until it is chosen, for a chat or for one message; several can be chosen, and what is in any of them is searched.
+
+**Measured.** Two public stores of about 50 short chats and 270 exchanges each (LongMemEval), gemma4:e4b in the background:
+
+| | first store | second |
+|---|---|---|
+| topics; across several chats | 51; 12 | 46; 8 |
+| a larger model picks the topic a message was filed under, out of six (guessing 1 in 6) | 74 of 80 | 78 of 80 |
+| the earlier way, grouping the messages: groups across chats | 13 | 6 |
+
+- Sorting 270 exchanges: 46 s for the job. A story store of 78 chats: 20 topics; the story's characters, project and settings are apart from each other, which is right or too fine depending on the person.
+- **Unless chosen, recall is as before:** 24 messages, 1,748 pieces, the same order and scores by the code before and by this one with 31 topics present.
+- **Chosen, it holds:** 11 of 11 recalled exchanges inside the topic, 13 of 13 with two chosen; without a choice 10 of 14 were about it.
+- One reader model judged, once per message; no person did.
+
+*Found by trying it:* a topic made by hand stayed empty until two quiet minutes had passed (it is filled at once now, after any answer being written); and the first way of filling it, showing the model the messages, put jokes and a salad under "selling old things". Shown the subject lines, it picks right, and leaves "Animals" and "Quantum physics" empty where nothing fits.
+
+**Tried and dropped** (three public stores):
+- asking the small model for the topic in one question: "Miscellaneous", and one story in fifteen topics; asking it for the area first: "Interests", "Work", or the example words of the prompt itself;
+- a looser cut (0.58, 0.54 instead of 0.62): travel and jeans in one topic;
+- the classifier's saved topic and intent labels (asked by the maintainer): the topic labels of two subjects just under the cut overlap by 58 to 59%, and these are pairs like car cleaning and jeans care; above it, electric cars and car accessories share none. Eleven labels are too coarse. Intent is the kind of request, and no nearer for alike subjects;
+- two judges, not used because they failed their own check: "do these two belong in one folder", and "does this message belong under this topic" (accepted 12 to 15 of 35 topics planted wrong).
+
+**Also fixed here:** background work no longer waits while a model on another server writes the answer; the card at home is free then.
+
+**Not covered:** levels; screens; a store of many thousand exchanges.
+
+---
+
 ## <a id="r3-1-9"></a>R3 piece 1.9 — Several answers at once (G24; `ice-server`)
 
 *DONE 2026-12-24.* [← back to the queue](ROADMAP.md#r3) · [G24](ROADMAP.md#g24)

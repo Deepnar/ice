@@ -3472,3 +3472,12 @@ counted an unfinished request, so it would not reload the model at the new size.
 
 **Rule.** No output and an idle card is a stuck request, not a slow one: look at `/api/ps` (its `context_length` against the one asked for).
 Unloading the model (`keep_alive: 0`) frees it. Use one window size for all jobs that share a model.
+
+### 194. A small model asked an open question answers with the words of the prompt, or says yes
+
+**What happened (2026-12-24 and 26, topics).** Asked which area of life a chat belongs to, gemma4:e4b answered with the examples in its own prompt, or with "Interests" and "Miscellaneous". Asked which of 20
+messages belong in "selling old things", it accepted half of them, jokes included. Three times the output looked plausible in the counts (topics made, messages filed) and was wrong when read. Two judges failed
+in the same way: asked yes or no, a larger model accepted 12 to 15 of 35 topics that were planted wrong.
+
+**Rule.** Give a small model the narrow part (write a line on this; name this list) and let vectors do the grouping. Show it short lines, not raw messages, when it has to pick. Judge by a choice among several, not by
+yes or no, and plant wrong ones first: a judge that accepts them says nothing. Read ten outputs before believing a count.

@@ -120,7 +120,7 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
     | 1.7 | Pictures in a chat; with them scanned PDFs, sound and video: **done 2026-12-24** ([record](ROADMAP_DONE.md#r3-1-7); its screen is 3.4) | M | a picture is answered about, not dropped |
     | 1.8 | Editing a message into a branch ([B6](#b6), [F13](#f13)): **done 2026-12-24** ([record](ROADMAP_DONE.md#r3-1-8); its screen is 3.4) | L | neither branch remembers the other's words as its own |
     | 1.9 | Several answers at once without waiting on each other ([G24](#g24)): **done 2026-12-24** ([record](ROADMAP_DONE.md#r3-1-9)) | M | two chats answer side by side |
-    | 1.10 | **Topics**: what a person's chats have been about, across all of them, to choose memory from (below) | M | a topic holds the right exchanges from several chats; unless one is chosen, recall is exactly as before |
+    | 1.10 | **Topics**: what a person's chats have been about, across all of them, to choose memory from (below): **done 2026-12-26** ([record](ROADMAP_DONE.md#r3-1-10); its screen is 3.4 and 3.5) | M | a topic holds the right exchanges from several chats; unless one is chosen, recall is exactly as before |
 
     *Topics (asked 2026-12-23).* Today's subjects are made inside one chat each. A topic goes across chats: "clothes" gathers "looking for scarves" in one chat and "styling advice" in another. The earlier mistake is not repeated: ICE itself
     used to search only in the likely clusters and lost 19 of 108 needed exchanges, so a topic limits a search only when the person picks it. Tried on three public stores of 49 to 52 short chats (exchange vectors, average linkage at 0.5):
@@ -130,6 +130,14 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
     levels, and get a written description. Different in what is grouped: GraphRAG groups the *things* in its graph (hierarchical Leiden) and answers questions about a whole collection from a report a model wrote on each group; a topic groups
     *exchanges* and answers from the exchanges themselves. Worth taking: levels ("cooking", inside it "bread"), and a short description of each topic. To try beside the exchange vectors: ICE's own graph as a second signal, two exchanges that name
     the same things belong together, which "continue" and "next" never do. Not taken: a model's report on each group as what is searched.
+    *Built 2026-12-26, otherwise than planned here:* the messages are not grouped; the background model writes a line on each subject and the lines are. The graph was not needed as a second signal and was not tried. No levels.
+
+    *How 1.10 fits T3 Code and Pi (read in their guides, 2026-12-26; nothing of it is built in an app yet).*
+    - **T3 Code's thread groups** (a Labs setting) are made by hand, hold whole threads, and a thread is in one. ICE's topics fill themselves, hold single exchanges, and an exchange can be in several. So the app shows topics as a second way to look at chats beside groups, and may offer "make a group of the chats in this topic". Groups stay T3 Code's.
+    - **Pi** names a session (`/name`) and marks single entries (`pi.setLabel`); it has nothing across sessions. Its extension can send `topics` with `/memory/recall`, so that a session keeps to what the person chose.
+    - **Agents**: the `topics` action of ICE's MCP tool lists them, so an agent can look inside one topic when the person names it.
+
+    *Left in 1.10:* levels ("cooking", inside it "bread"), if people end up with too many topics; the screens (3.4 choosing, 3.5 correcting), with a "sort now" button: today sorting waits for quiet minutes, and `POST /background/run` starts only what is already queued; not tried on a store of many thousand exchanges.
 
     *How 1.3 to 1.5 fit T3 Code and Pi (read in their code and guides, 2026-12-23; nothing of it is built in an app yet).*
     - **Where things run.** T3 Code's environments say on which of your machines the *work* runs (a phone can drive the computer at home). ICE's `where` says where your *text* goes: this computer, your network, online. Both are shown, side by side:
