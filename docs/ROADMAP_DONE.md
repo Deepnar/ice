@@ -474,6 +474,24 @@ prefix cuts. See `PROVENANCE.md` prompt-budget repair for validation limits.
 
 # Track F — Frontend & UX (custom frontend era)
 
+## <a id="r3-2-1"></a>R3 piece 2.1 — One address for every coding agent (`ice-server`)
+
+*DONE 2026-12-26* (`599f28b`, `73f0478`, `f064226`, `a7763b7`). [← back to the queue](ROADMAP.md#r3)
+
+**Before.** `ice-mcp` started a second ICE beside the running one, with its own copy of the models. Its ten tools cost an agent 3,001 tokens at every step (`ice_control` alone 1,167), could delete chats and approve changes, and answered with up to 8,000 tokens and more of JSON.
+
+**Now.** The running server answers agents at `/mcp`: six tools, 889 tokens and 97 of instructions, text answers of at most 4,000 tokens unless more is asked for, nothing that deletes, approves or changes a setting. The ten tools are at `/mcp/all`. A project is found by the folder the agent works in. `ice connect` tells Claude Code, Codex, OpenCode and Pi the address through their own commands and installs a short skill; `ice disconnect` takes both out.
+
+**Tried.** Through the protocol on the public STORY history: 3,983 tokens by default, 1,496 when 1,500 were asked for, the needed line in both. Claude Code: connects; no run with its model, since its command line is not signed in here. Codex with the local gemma4:e4b, asked about an earlier chat without a word about ICE: it called `ice_context` and answered rightly (13,063 tokens in all). OpenCode: connects and reads the tools; no whole answer. Pi: not installed. The person's own agent settings were not touched: a throwaway home folder.
+
+**What this entry got wrong about its subject.** It asked for one address only. The larger cost was in what stood behind it: the size of the tools and of the answers, and what they allowed.
+
+**Also fixed here.** A note an agent wrote was stored as the person's own words, so that what an agent read somewhere could become "the user said". It is now the assistant's.
+
+**Not covered.** The limit of 4,000 is a first choice; 2.2 measures it on tasks. No sign-in yet: the address answers this computer only.
+
+---
+
 ## <a id="r3-1-10"></a>R3 piece 1.10 — Topics across all chats (`ice-server`)
 
 *DONE 2026-12-26.* [← back to the queue](ROADMAP.md#r3)

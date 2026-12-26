@@ -3481,3 +3481,9 @@ in the same way: asked yes or no, a larger model accepted 12 to 15 of 35 topics 
 
 **Rule.** Give a small model the narrow part (write a line on this; name this list) and let vectors do the grouping. Show it short lines, not raw messages, when it has to pick. Judge by a choice among several, not by
 yes or no, and plant wrong ones first: a judge that accepts them says nothing. Read ten outputs before believing a count.
+
+### 195. An agent let loose to test one tool used the others
+
+**2026-12-26, R3 2.1.** To see whether a coding agent would ask ICE, OpenCode was started with every permission granted (`--auto`) and a small local model. It did not ask ICE: it tried two web searches with the question in them. The question came from a public history and both searches failed, so nothing was lost; with a private history it would have been a leak.
+
+**Check:** a live test of an agent forbids everything first and allows the one tool under test. It runs in a throwaway home folder, so the person's own settings stay as they are, and never on a private history while any tool that reaches the internet is allowed.

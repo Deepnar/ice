@@ -185,12 +185,19 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
 
     | | Piece | Size | Done when |
     |---|---|---|---|
-    | 2.1 | One address for every coding agent, one command to connect them | M | Claude Code and Pi use the running ICE |
+    | 2.1 | One address for every coding agent, one command to connect them: **done 2026-12-26** ([record](ROADMAP_DONE.md#r3-2-1); Pi itself still to be tried) | M | Claude Code and Pi use the running ICE |
     | 2.2 | A test of whether coding memory helps, made before the rest | M | the same tasks, with and without |
     | 2.3 | Coding sessions reach ICE | M | a decision made in Claude Code is known in the next session |
     | 2.4 | More languages than Python | L | T3 Code's map holds its own code (today 64 things) |
     | 2.5 | The project's own documents ([E10](#e10)) | M | a rule in `docs/` is found, and the file never changed |
     | 2.6 | Traps, and "where we stopped" | M | the next session starts with both |
+
+    *How 2.1 fits T3 Code and Pi (read in their guides and code, 2026-12-26).*
+    - **T3 Code** starts Claude Code, Codex and OpenCode with the person's own settings, so an agent connected once has ICE there too, with nothing built in T3 Code. Not tried inside it yet (3.x).
+    - **Pi** speaks MCP itself (`pi mcp add`) and lists a server's tools by one line until the model asks for them, so ICE costs it even less. Its own extension (4.1) is for what MCP cannot do: memory without the model asking, and keeping the exchange.
+    - **Hooks, looked up for 2.3:** Claude Code (`UserPromptSubmit` and `SessionStart` add text, `Stop` has the final answer; a hook may be an address to post to), Codex (the same names, in `~/.codex/hooks.json`; the person must allow them once with `/hooks`), Pi (`before_agent_start`, `agent_end`), OpenCode (plugins; its events still to be looked up).
+
+    *Left in 2.1:* a whole run with Claude Code's own model and with OpenCode; Pi, when it is installed; ICE cannot ask the person something through the agent on this connection, since each request stands alone (needed for "add this as a trap?", 2.6). **An ICE installed with Docker cannot see code folders**: it needs a read-only way in (`ice code add FOLDER`), first thing in 2.4.
 
     **Part 3. The app** (T3 Code as the base, ICE's own name and look)
 
