@@ -474,6 +474,25 @@ prefix cuts. See `PROVENANCE.md` prompt-budget repair for validation limits.
 
 # Track F — Frontend & UX (custom frontend era)
 
+## <a id="r3-2-5"></a>R3 piece 2.5 — The project's own documents (`ice-server`)
+
+*DONE 2026-12-26* (`e98f289`). [← back to the queue](ROADMAP.md#r3)
+
+**Before.** A README, a guide or a rules file of a project was found only when somebody handed it to ICE by hand, and then as a copy that did not change with the file.
+
+**Now.** In a chat or an agent session of a project, its Markdown, reStructuredText, AsciiDoc and Org files are searched with every question, beside the memories. A passage says its file, line, headings and the date of its last change. Changed files are read again on a commit, every ten minutes, and before an answer. ICE never writes them.
+
+**What this entry got wrong about its subject.** [E10](ROADMAP.md#e10) had them go the way of an uploaded document: a conversation, with summaries and facts. That is about 6 s of the background model a section, ten hours for this repository's 6,354 passages, again with each large edit; and a fact taken from a file goes on being told after the file says otherwise.
+A file can be read again at any time, so nothing needs to be derived from it.
+
+**Measured.** 26 of 34 questions find the one passage they were written from ([PROVENANCE](PROVENANCE.md), 2026-12-26). This repository's 137 files are cut in 3.7 s, every line number right.
+
+**From others.** qmd: cut where the headings are, words and meaning together, a hash of the content. Anthropic's contextual retrieval: the place of a passage goes into what is embedded. Cursor: a vector is kept as long as the words are the same. Not taken: overlapping passages, a model's sentence of context for each.
+
+**Not covered.** PDF, HTML and `.txt` in a project; whether the documents make an agent's work better.
+
+---
+
 ## <a id="r3-2-4"></a>R3 piece 2.4 — The code map in nine languages (`ice-server`)
 
 *DONE 2026-12-26* (`0fa4e49`, `8752666`, `8ddd259`). [← back to the queue](ROADMAP.md#r3)

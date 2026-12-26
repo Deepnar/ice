@@ -10723,3 +10723,29 @@ whole in the prompt for 251 of 360 messages (STORY 49, NOVEL 54, VIDEO 33, CIRCU
 
 **The agent's model, run.** `pick22.sh`, four tasks of `tests/coding` with the notes in `AGENTS.md`, one try each, in Codex: `inkling-2-mini:26b-a5b` 4 of 4 (36 to 75 s), Qwen3.6-35B-A3B 2 of 4 (6 to 26 s); `gpt-oss` breaks its tool calls in Ollama.
 Four tasks choose a model for the test; they do not rank the models. Inkling had looped on LSREP answers in December ([MODELS.md](MODELS.md)): this is another job.
+
+**Followed the same evening: the wording had been tried outside ICE's own path.** In the real store the rule about one file was missing, twice, though the trial found it. ICE's shared model call puts "You output exactly one JSON object and nothing else." in front; the trial had not.
+A third set of 24 exchanges (12 repairs that taught something, 12 that settle nothing) was written before anything was changed (`third23.py`), and all three sets then run through ICE's own function (`decide23c.py`):
+
+| through ICE's own function | rules noticed, of 35 | a rule where nothing was settled, of 27 |
+|---|--:|--:|
+| as written in the afternoon | 24 | 1 |
+| without that sentence (the schema forces the form anyway) | 30 | 5 |
+| and "a repair showed something that is still true afterwards" added: **kept** | 31 | 4 |
+
+A rule read out of an exchange may say "the file" and not which. Asking the model to name it: no change. A field of its own for what the rule is about: names it, but one rule of 31 came back turned round. Kept instead: each rule is shown under the beginning of what the person said then.
+**What this does not show.** All three sets are written by us; the four extra rules are counted, not judged.
+
+## 2026-12-26 — finding a passage in a project's own documents (ICE v4; R3 2.5; Exploratory)
+
+**Run.** `pick25.py` drew passages at random (seed 25) from the documents of Pi (43 files), T3 Code (89) and `ice-server` (5); a question in other words was written for each usable one before any search had run; `find25.py` cut, embedded and searched them (Qwen3-Embedding-0.6B, words and meaning, then ICE's reranker). 34 questions, 1,394 passages at 350 tokens.
+Right is only the one passage the question was written from.
+
+| passages of about | among the 20 looked at | within the first 1,000 / 2,000 / 4,000 tokens after the reranker |
+|---|--:|--:|
+| 200 tokens | 23 | 18 / 21 / 22 |
+| **350 tokens: kept** | 26 | 18 / 22 / 24 |
+| 550 tokens | 27 | 15 / 17 / 22 |
+
+By words alone 17, by meaning alone 26 at 350. About 100 passages a second on the card, 6 ms a search, half a second to rerank twenty.
+**What this does not show.** Whether another passage answers as well: some of the eight misses have the right file first. Whether answers get better. 34 questions do not separate 26 from 27.

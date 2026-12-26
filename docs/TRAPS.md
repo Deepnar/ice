@@ -3511,3 +3511,9 @@ yes or no, and plant wrong ones first: a judge that accepts them says nothing. R
 **2026-12-23, R3.** A small script still asked a small model now and then while a large one answered. The card holds one of them, so each question threw the other out: about 10 s every time, counted as the large model's time.
 
 **Rule.** Before timing anything, look at what is loaded (`ollama ps`) and again in the middle of the run. One model at a time on one card, the others unloaded.
+
+### 200. The wording was tried without the sentence production puts in front of it
+
+**2026-12-26, R3 2.3.** A prompt was chosen by a small script of its own: 31 of 35 found. In ICE the same prompt found 24, and nothing said so. The shared model call adds one harmless-looking system sentence ("You output exactly one JSON object and nothing else."), and the small model read less carefully with it.
+
+**Rule.** Try a wording through the function that will send it, not through a copy of the request. Then compare one known case in the real store with the trial's answer for the same text.
