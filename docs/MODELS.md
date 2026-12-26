@@ -24,6 +24,7 @@ Every before/after test of a change to ICE uses these two, once each. Not for pa
 |---|---|---|
 | **answers** | `hf.co/unsloth/Qwen3.6-35B-A3B-GGUF:UD-IQ4_XS`, local, the paper's second answering model | Ollama, thinking off, temperature 0, seed 0, window 49,152, two questions at a time: 20 prompts in 171 s (13 Dec) |
 | **judge** | a free model on OpenRouter; now `nvidia/nemotron-3.5-super-vl:free` (the one before, `nemotron-3-ultra-550b-a55b:free`, stopped answering on 2026-12-23; they agreed on 23 of 25) | LSREP's rubric (`lsrep.grade.RUBRIC`), old and new answers graded separately, without saying which is which. **1,000 free calls a day** on this account; what is left: `free_model_daily_requests` from `openrouter.ai/api/v1/key` |
+| **a coding agent under test** (`tests/coding` in `ice-server`, R3 2.2) | `inkling-2-mini:26b-a5b`, local | in Codex, thinking as Codex sets it, window 32,768; with ICE's searches beside it the card is full (23.2 GB). Of four tasks with the notes in `AGENTS.md` (26 Dec): Inkling 4 right (36 to 75 s each); Qwen3.6-35B-A3B 2 right (6 to 26 s). `gpt-oss` breaks its tool calls in Ollama 0.40.22 ("error parsing tool call") |
 
 - **The key is shared with other work and has a limit per minute too:** at most one call every 8 seconds from here, two in flight, a 30-second wait after a refusal (429); read what is left of the day's calls first.
 - One judge, one pass. No second local judging of the same answers.
