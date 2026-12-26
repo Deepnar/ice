@@ -186,8 +186,8 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
     | | Piece | Size | Done when |
     |---|---|---|---|
     | 2.1 | One address for every coding agent, one command to connect them: **done 2026-12-26** ([record](ROADMAP_DONE.md#r3-2-1); Pi itself still to be tried) | M | Claude Code and Pi use the running ICE |
-    | 2.2 | A test of whether coding memory helps, made before the rest: **made 2026-12-26, first run under way** (`tests/coding` in `ice-server`) | M | the same tasks, with and without |
-    | 2.3 | Coding sessions reach ICE: **in work**; Claude Code and Codex by their hooks (in `ice-server` since 2026-12-26), decisions noticed without fixed phrases (written, waits for 2.2's result) | M | a decision made in Claude Code is known in the next session |
+    | 2.2 | A test of whether coding memory helps, made before the rest: **done 2026-12-26** (`tests/coding` in `ice-server`): no memory 6 of 24 right, asking ICE 34 of 36, rules written by hand 24 of 24 ([PROVENANCE](PROVENANCE.md), 2026-12-26) | M | the same tasks, with and without |
+    | 2.3 | Coding sessions reach ICE: **nearly done**; Claude Code, Codex and Pi, decisions noticed without fixed phrases (in `ice-server` since 2026-12-26). Left: a fact that a later decision replaced still stands beside it as current; OpenCode | M | a decision made in Claude Code is known in the next session |
     | 2.4 | More languages than Python: **done 2026-12-26**, before 2.3 because the card was busy ([record](ROADMAP_DONE.md#r3-2-4)) | L | T3 Code's map holds its own code (today 64 things) |
     | 2.5 | The project's own documents: **done 2026-12-26** ([record](ROADMAP_DONE.md#r3-2-5)) | M | a rule in `docs/` is found, and the file never changed |
     | 2.6 | Traps, and "where we stopped" | M | the next session starts with both |
@@ -204,7 +204,7 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
 
     *For 2.3, found by 2.2 (2026-12-26):* a message can only become a decision when it holds one of about 25 English phrases ("we decided", "going with", "never touch"). Twenty exchanges of earlier sessions with nine clear rules in them gave 32 facts and **no decision**. The phrases go; the model that reads the
     exchange anyway says what was decided. And `/chats/{id}/memory` refuses an app's own chat id that `/memory/keep` takes. *Both done 2026-12-26:* 12 of the 13 exchanges that settle something are now noticed, 0.8 s each
-    ([PROVENANCE](PROVENANCE.md), 2026-12-26); an app's own chat id works at every address. Left: OpenCode and Pi; whether a hook also puts memory in front of the message, decided by 2.2.
+    ([PROVENANCE](PROVENANCE.md), 2026-12-26); an app's own chat id works at every address. Left: OpenCode. A hook does not put memory in front of the message (decided by 2.2).
 
     *Left in 2.1:* a whole run with Claude Code's own model and with OpenCode; Pi, when it is installed; ICE cannot ask the person something through the agent on this connection, since each request stands alone (needed for "add this as a trap?", 2.6). An ICE installed with Docker could not see code folders: `ice code add FOLDER`, done with 2.4.
 

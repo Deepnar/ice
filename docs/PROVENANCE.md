@@ -10749,3 +10749,23 @@ Right is only the one passage the question was written from.
 
 By words alone 17, by meaning alone 26 at 350. About 100 passages a second on the card, 6 ms a search, half a second to rerank twenty.
 **What this does not show.** Whether another passage answers as well: some of the eight misses have the right file first. Whether answers get better. 34 questions do not separate 26 from 27.
+
+## 2026-12-26 — does ICE's memory help a coding agent (ICE v4; R3 2.2 and 2.3; Exploratory)
+
+**Run.** `tests/coding` in `ice-server`: 20 earlier exchanges of a small made-up shop project go into ICE through its own path, then 12 tasks in Codex with `inkling-2-mini:26b-a5b`, shut in a box, new home folder each time, checked by hidden tests. Nine tasks need something said earlier, three do not.
+Four situations: no memory; the agent may ask ICE; ICE's memory put in front of the task; all rules written by hand into `AGENTS.md`. `chain22.sh`, `chain26.sh`.
+
+| | right | tokens read, mean | seconds, mean |
+|---|--:|--:|--:|
+| no memory | 6 of 24 | 113,061 | 86 |
+| asks ICE, decisions by fixed phrases | 11 of 12 | 118,078 | 76 |
+| asks ICE, decisions by the model | 22 of 24 | 127,005 | 72 |
+| the same with the final wording and the project's documents | 12 of 12 | 123,604 | 64 |
+| memory in front, decisions by fixed phrases | 11 of 12 | 83,281 | 45 |
+| memory in front, decisions by the model | 21 of 24 | 80,876 | 50 |
+| the same with the final wording and the project's documents | 11 of 12 | 77,197 | 49 |
+| rules written by hand | 24 of 24 | 88,348 | 43 |
+
+**Decided from it.** A hook does not put memory in front of the message: it was not more often right, and ICE stays quiet where an agent works. It would read about a third fewer tokens, so it stays worth another look.
+**Open fault.** `accountant` with the memory in front was wrong in all three tries of the new way. In the last one the rule was there, but the older fact "she wants tabs so that she can paste it" stood beside it as the person's own word, and the agent followed that.
+**What this does not show.** One small project written by us, one local model, one or two tries a task: the ways of using ICE are not told apart, only memory from no memory. The agent had written three notes into ICE itself during the 24 tries; two were deleted after the first round of twelve had passed them.
