@@ -3493,3 +3493,21 @@ yes or no, and plant wrong ones first: a judge that accepts them says nothing. R
 **2026-12-26, R3 2.2.** A coding agent was given a project in a folder beside its own home folders and the results of earlier runs. In its second minute it searched `..` for a function's name. The sandbox let it: it stops writing outside the project, not reading. The run would have measured an agent that can read the other runs.
 
 **Rule.** Shut an agent under test in a box that holds the programs, the project and a new home, nothing else (`bubblewrap`), and read what it did in the first run before starting the long one. The same look showed that the model's calls to its tools were broken, which in the counts would have been "wrong answers".
+
+### 197. A word filter in front of the model threw everything away, and the output still looked full
+
+**2026-12-26, R3 2.3.** Decisions in a project were read by the background model, but only from messages that held one of about 40 English phrases ("we decided", "going with"). Twenty exchanges with thirteen clear rules gave 32 facts and no decision. Nothing failed and nothing was logged: the model was never asked, and the facts made the store look healthy.
+
+**Rule.** Count what each kind of memory gives on a text whose answer is known, one kind at a time. A zero beside a healthy total is a filter, not an absence. A list of phrases in front of a model is such a filter for everyone who writes differently.
+
+### 198. A run left over from the last try worked in the same folder
+
+**2026-12-26, R3 2.2.** The first trial of a coding agent with ICE gave a result that did not fit its log. An earlier run of the same test had been cut off from its script but not ended, and was still changing the same project folder.
+
+**Rule.** Before repeating a test that writes files, look for what is left of the last one (`ps`, by the id noted at the start), and give every try a folder of its own.
+
+### 199. Two local models taking turns on one card were measured as one slow model
+
+**2026-12-23, R3.** A small script still asked a small model now and then while a large one answered. The card holds one of them, so each question threw the other out: about 10 s every time, counted as the large model's time.
+
+**Rule.** Before timing anything, look at what is loaded (`ollama ps`) and again in the middle of the run. One model at a time on one card, the others unloaded.

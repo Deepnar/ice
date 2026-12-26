@@ -10681,3 +10681,45 @@ over 300 exchanges old +4.5 [+1.4, +7.9] (146 questions). Lift that fades minus 
 where FINAL's reads were partly unranked (entry above). A second round first started on a store the first had changed; its reads were dropped and it was rerun from restored checkpoints.
 
 **What this does not show.** Whether answers improve on the six people (not answered); anything beyond a year; another size of lift.
+
+## 2026-12-26 — the person's exact words in place of a fact, counted; and how much of the running chat a prompt holds (ICE v4 work, on v3 stores; R3 steps 4 and 4b; Exploratory)
+
+**Exact words, run.** `logs/ice-work-2026-12-22/exact.py` (reads), `exactsum.py` (counting), `exactshow.py` (table). 150 questions of the six WildChat people. Each stored fact is shown as today, or replaced by the passage it was
+taken from, with who said it, when, and whether it was replaced still in front. Same ranking, same memory size. A fact whose exchange is shown whole beside it is left out. No model.
+
+**Result**, share of the words of the needed passages that are in the memory:
+
+| Shown | first 2K | 4K | 8K | 16K |
+|---|--:|--:|--:|--:|
+| the fact, as today | 36.0 | 46.1 | 57.5 | 66.5 |
+| no facts at all | 36.5 | 47.2 | 57.5 | 65.8 |
+| its exact quote instead | 43.0 | 50.2 | 59.3 | 68.1 |
+| the quote with two sentences either side | 43.7 | 50.1 | 60.1 | 69.2 |
+| the quote with 300 tokens either side | 42.4 | 50.0 | 57.6 | 68.9 |
+| the fact and its quote | 41.6 | 50.2 | 58.4 | 67.6 |
+
+Joining passages of one exchange (`m1`, `m2`, `m4`) did no better than two plain sentences either side.
+
+**What this does not show.** Whether answers improve. The count looks for the original words, so a fact that says the same in other words earns nothing: it favours the quote by construction. No intervals were computed. 300 answers
+(fact against two sentences, 4K, Qwen3.6 35B-A3B, `exq.json`) are written and wait for the free judge.
+
+**The running chat, run.** `window2.py`, 60 random messages from each of the six people, classification left out. ICE keeps 3.5K to 5.3K tokens for the chat itself, one exchange at most 35% of that. The exchange just before the message was
+whole in the prompt for 251 of 360 messages (STORY 49, NOVEL 54, VIDEO 33, CIRCUIT 28, STUDENT 49, DEMAND 38 of 60 each), the whole sitting for 100 of 360. A shortened exchange was also left out of the search, so its missing part could not come back.
+**What this does not show:** that the shortened part was needed. 204 answers with and without 16,000 tokens of the chat word for word (`hyread.json`, 102 cases) wait for the same judge.
+
+## 2026-12-26 — decisions noticed without fixed phrases, and the model that plays the coding agent (ICE v4; R3 2.2 and 2.3; Exploratory)
+
+**Decisions, run.** `decide23.py`, `decide23b.py`, `other23.py` (log `decide-c.txt`), gemma4:e4b, temperature 0, one pass. Two sets written for this: the 20 earlier exchanges of the test project in `ice-server`'s `tests/coding` (13 settle something), and
+18 others (another project, German, commit messages, one rule said in three ways), written before any wording was tried.
+
+| | noticed | a rule where nothing was settled |
+|---|--:|--:|
+| about 40 fixed English phrases, as before (first set, whole pipeline) | 0 of 13 | 0 of 7 |
+| the model says first what kind of exchange it was, then the rules | 12 of 13 and 8 of 9 | 2 of 7 and 1 of 9 |
+
+0.75 s an exchange. The same model asked for the rules straight away made some up in 9 of the 16.
+**Corrected after reading:** the log says 9 of 10 and 0 of 8 for the second set. "Maybe we should move to TypeScript at some point" was marked as settling something and does not, so it is counted here on the other side.
+**What this does not show.** Real coding sessions: both sets are written by us, 38 exchanges. The wording was chosen on the first set. Whether an agent works better for it is the coding test's question.
+
+**The agent's model, run.** `pick22.sh`, four tasks of `tests/coding` with the notes in `AGENTS.md`, one try each, in Codex: `inkling-2-mini:26b-a5b` 4 of 4 (36 to 75 s), Qwen3.6-35B-A3B 2 of 4 (6 to 26 s); `gpt-oss` breaks its tool calls in Ollama.
+Four tasks choose a model for the test; they do not rank the models. Inkling had looped on LSREP answers in December ([MODELS.md](MODELS.md)): this is another job.

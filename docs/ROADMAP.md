@@ -187,7 +187,7 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
     |---|---|---|---|
     | 2.1 | One address for every coding agent, one command to connect them: **done 2026-12-26** ([record](ROADMAP_DONE.md#r3-2-1); Pi itself still to be tried) | M | Claude Code and Pi use the running ICE |
     | 2.2 | A test of whether coding memory helps, made before the rest: **made 2026-12-26, first run under way** (`tests/coding` in `ice-server`) | M | the same tasks, with and without |
-    | 2.3 | Coding sessions reach ICE | M | a decision made in Claude Code is known in the next session |
+    | 2.3 | Coding sessions reach ICE: **in work**; Claude Code and Codex by their hooks (in `ice-server` since 2026-12-26), decisions noticed without fixed phrases (written, waits for 2.2's result) | M | a decision made in Claude Code is known in the next session |
     | 2.4 | More languages than Python: **done 2026-12-26**, before 2.3 because the card was busy ([record](ROADMAP_DONE.md#r3-2-4)) | L | T3 Code's map holds its own code (today 64 things) |
     | 2.5 | The project's own documents ([E10](#e10)) | M | a rule in `docs/` is found, and the file never changed |
     | 2.6 | Traps, and "where we stopped" | M | the next session starts with both |
@@ -203,7 +203,8 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
     *Left in 2.4:* links between files in Go, Rust, Java and C# only by a name that is the only one; the whole image with `git` in it built and started once (when someone else installs it, step 6).
 
     *For 2.3, found by 2.2 (2026-12-26):* a message can only become a decision when it holds one of about 25 English phrases ("we decided", "going with", "never touch"). Twenty exchanges of earlier sessions with nine clear rules in them gave 32 facts and **no decision**. The phrases go; the model that reads the
-    exchange anyway says what was decided. And `/chats/{id}/memory` refuses an app's own chat id that `/memory/keep` takes.
+    exchange anyway says what was decided. And `/chats/{id}/memory` refuses an app's own chat id that `/memory/keep` takes. *Both done 2026-12-26:* 12 of the 13 exchanges that settle something are now noticed, 0.8 s each
+    ([PROVENANCE](PROVENANCE.md), 2026-12-26); an app's own chat id works at every address. Left: OpenCode and Pi; whether a hook also puts memory in front of the message, decided by 2.2.
 
     *Left in 2.1:* a whole run with Claude Code's own model and with OpenCode; Pi, when it is installed; ICE cannot ask the person something through the agent on this connection, since each request stands alone (needed for "add this as a trap?", 2.6). An ICE installed with Docker could not see code folders: `ice code add FOLDER`, done with 2.4.
 
@@ -339,6 +340,8 @@ public repo; venue, submission and outreach plans are kept outside it. Live note
       quote is the answer to it; more only when the sentence does not stand alone); **no repeats** (facts from the same place are merged into one passage, and nothing is shown that the exchange beside it already holds); **what it costs** (it competes with
       whole exchanges inside the same memory size, so evidence found at 2K, 4K, 8K and 16K decides); **who, when, and whether it was replaced** stay on it, as in step 3. Each rule is compared with the plain version, one sentence either side, and
       dropped if it does no better. Known risk: search by small pieces alone lost 4.7 points in the first 8K, so pieces add to whole exchanges and do not replace them.
+      *Counted 2026-12-26 (maintainer: the exact words in place of the fact, not beside it):* six people, 150 questions, share of the needed words in the first 2K / 4K / 8K / 16K: the fact as today 36.0 / 46.1 / 57.5 / 66.5, the quote with two sentences either
+      side 43.7 / 50.1 / 60.1 / 69.2. The count favours original words, so written answers decide: 300 are ready, the judge is waited for ([PROVENANCE](PROVENANCE.md), 2026-12-26).
     - *Step 4b, the model's own context together with ICE* (maintainer, 2026-12-24; to be tried when step 4 is reached, not before). **Today** every message is a new prompt: ICE's memory first, then the last messages of this sitting
       (30% of the room in a short chat, 15% in a long one; at most 40 exchanges), all of it at most 40,000 tokens however much the model can hold. **The idea:** let the model hold the chat itself, word for word and in order, as far as it
       reads well, and let ICE bring only what is not in there: other chats, and what no longer fits.
